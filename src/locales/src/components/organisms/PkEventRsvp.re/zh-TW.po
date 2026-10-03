@@ -33,10 +33,6 @@ msgstr "收取款項"
 msgid "Card on file"
 msgstr "已存卡片"
 
-#: src/components/atoms/PaymentIndicator.re.mjs:93
-#~ msgid "Card on file (platform account)"
-#~ msgstr "已存卡片（平台帳戶）"
-
 #: src/components/atoms/PaymentIndicator.re.mjs:80
 msgid "Charge failed"
 msgstr "扣款失敗"
@@ -57,10 +53,6 @@ msgstr "移至待審核名單"
 #: src/components/atoms/PaymentIndicator.re.mjs:91
 msgid "Payment authorized"
 msgstr "付款已授權"
-
-#: src/components/atoms/PaymentIndicator.re.mjs:73
-#~ msgid "Payment captured"
-#~ msgstr "付款已完成"
 
 #: src/components/atoms/PaymentIndicator.re.mjs:74
 msgid "Payment charged"
@@ -87,17 +79,29 @@ msgid "sent"
 msgstr "已發送"
 
 #: src/components/organisms/RsvpOptions.re.mjs:354
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "此使用者將從參加/候補名單中移除。如果您將其重新加入，原有位置將會遺失。確定要限制其報名嗎？"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"此使用者將從參加/候補名單中移除。如果您將其重新加入，原有位置將會遺失。確定要"
+"限制其報名嗎？"
 
 #: src/components/organisms/RsvpOptions.re.mjs:321
 msgid "View message thread"
-msgstr ""
+msgstr "查看訊息對話"
 
 #: src/components/organisms/PkEventRsvp.re.mjs:202
 msgid "View message thread with {name}"
-msgstr ""
+msgstr "查看與 {name} 的訊息對話"
 
 #: src/components/organisms/RsvpOptions.re.mjs:314
 msgid "View Profile"
 msgstr "查看個人資料"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:93
+#~ msgid "Card on file (platform account)"
+#~ msgstr "已存卡片（平台帳戶）"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:73
+#~ msgid "Payment captured"
+#~ msgstr "付款已完成"

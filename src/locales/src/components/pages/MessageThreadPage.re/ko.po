@@ -47,7 +47,7 @@ msgstr "{name}님에게 답장"
 
 #: src/components/organisms/MessageThread.re.mjs:220
 msgid "Send"
-msgstr "보내기"
+msgstr "전송"
 
 #: src/components/organisms/MessageThread.re.mjs:220
 msgid "Sending"

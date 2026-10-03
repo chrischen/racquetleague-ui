@@ -23,7 +23,7 @@ msgstr "· +{0} รายชื่อคอย"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
-msgstr ""
+msgstr "เหลืออีก {0} อักขระ"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid "{0} joined"
@@ -31,19 +31,15 @@ msgstr "{0} เข้าร่วมแล้ว"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
-msgstr ""
+msgstr "ต้องพิมพ์อีก {0} อักขระ"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:862
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ ทักษะ"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
-#~ msgid "A good availability match for {eventTitle}. Invite them now to reserve a place in the event conversation."
-#~ msgstr "ความพร้อมตรงกับ {eventTitle} เชิญพวกเขาเลยเพื่อจองที่ในการสนทนากิจกรรม"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
-msgstr ""
+msgstr "ต้องระบุข้อความ"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:400
 msgid "About"
@@ -51,7 +47,7 @@ msgstr "เกี่ยวกับ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
-msgstr ""
+msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 #: src/components/molecules/SkillDistributionChart.re.mjs:41
@@ -84,11 +80,11 @@ msgstr "คุณแน่ใจหรือไม่ว่าต้องกา
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:220
 msgid "Availability not shared for this day"
-msgstr ""
+msgstr "ไม่ได้แชร์เวลาว่างสำหรับวันนี้"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:228
 msgid "Available at other hours that day"
-msgstr ""
+msgstr "ว่างในช่วงเวลาอื่นของวันนั้น"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:212
 msgid "Available for the full event"
@@ -118,7 +114,7 @@ msgstr "ยกเลิก"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:115
 msgid "Cancel invite"
-msgstr ""
+msgstr "ยกเลิกคำเชิญ"
 
 #: src/components/organisms/RsvpOptions.re.mjs:220
 msgid "Capture payment"
@@ -127,10 +123,6 @@ msgstr "รับชำระเงิน"
 #: src/components/atoms/PaymentIndicator.re.mjs:91
 msgid "Card on file"
 msgstr "บัตรที่บันทึกไว้"
-
-#: src/components/atoms/PaymentIndicator.re.mjs:93
-#~ msgid "Card on file (platform account)"
-#~ msgstr "บัตรที่บันทึกไว้ (บัญชีแพลตฟอร์ม)"
 
 #: src/components/atoms/PaymentIndicator.re.mjs:80
 msgid "Charge failed"
@@ -154,7 +146,7 @@ msgstr "ปิดการเชิญแบบสไลด์"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
-msgstr ""
+msgstr "มาเล่นกับเราสิ!"
 
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
@@ -175,10 +167,6 @@ msgstr "⊡ยืนยันแล้ว · {0}"
 #: src/components/organisms/PkRSVPSection.re.mjs:1230
 msgid "Court"
 msgstr "คอร์ท"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "เรตติ้งที่แจ้งเอง"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:836
 #: src/components/organisms/PkRSVPSection.re.mjs:853
@@ -236,10 +224,6 @@ msgstr "เชิญ {0}"
 msgid "Invite players"
 msgstr "เชิญผู้เล่น"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "เชิญเข้าร่วม {0}"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:268
 msgid "Invite to {eventTitle}"
 msgstr "เชิญเข้า {eventTitle}"
@@ -251,10 +235,6 @@ msgstr "ผู้เล่นที่ได้รับเชิญและผ
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:592
 msgid "Invited players have moved into the event's invited list."
 msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายชื่อผู้รับเชิญของกิจกรรมแล้ว"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
-#~ msgid "Invited players have moved into the event’s invited list."
-#~ msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายการผู้รับเชิญของกิจกรรมแล้ว"
 
 #: src/components/organisms/EventInvites.re.mjs:486
 msgid "Invites · {0}"
@@ -318,10 +298,6 @@ msgstr "ผู้เข้าร่วม"
 msgid "Payment authorized"
 msgstr "ชำระเงินได้รับอนุมัติแล้ว"
 
-#: src/components/atoms/PaymentIndicator.re.mjs:73
-#~ msgid "Payment captured"
-#~ msgstr "ชำระเงินสำเร็จแล้ว"
-
 #: src/components/atoms/PaymentIndicator.re.mjs:74
 msgid "Payment charged"
 msgstr "เรียกเก็บเงินแล้ว"
@@ -338,17 +314,9 @@ msgstr "pkuru"
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
 
-#: src/components/organisms/MiniEventRsvp.re.mjs:57
-#~ msgid "Player"
-#~ msgstr "ผู้เล่น"
-
 #: src/components/molecules/SkillDistributionChart.re.mjs:166
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
 msgstr "การกระจายระดับผู้เล่นตั้งแต่ DUPR 2.0 ถึง 8.0 DUPR สูงสุดของคอร์ตคือ {0}"
-
-#: src/components/molecules/SkillDistributionChart.re.mjs:153
-#~ msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {topSkill}."
-#~ msgstr "การกระจายระดับผู้เล่นจาก DUPR 2.0 ถึง 8.0 คอร์ทระดับสูงสุดมี DUPR {topSkill}"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1123
 msgid "Preview Smart RSVP"
@@ -407,25 +375,17 @@ msgstr "ตรวจสอบผู้เล่นที่อาจเข้า
 msgid "Review requests"
 msgstr "ตรวจสอบคำขอ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1095
-#~ msgid "Run Smart RSVP (best-fit, test)"
-#~ msgstr "เรียกใช้ Smart RSVP (จับคู่ดีที่สุด, ทดสอบ)"
-
 #: src/components/organisms/PkRSVPSection.re.mjs:1115
 msgid "Run Smart RSVP now"
 msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
-msgstr ""
+msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "ประเมินตนเอง"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "ให้คะแนนตัวเอง"
 
 #: src/components/molecules/SkillDistributionChart.re.mjs:47
 msgid "Semi-Pro"
@@ -438,7 +398,7 @@ msgstr "ส่งคำเชิญ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
-msgstr ""
+msgstr "กำลังส่ง…"
 
 #: src/components/organisms/PkEventRsvp.re.mjs:164
 msgid "sent"
@@ -457,7 +417,8 @@ msgid "SMART RSVP"
 msgstr "SMART RSVP"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1145
-msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
+msgid ""
+"Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "Smart RSVP จะรับ {0} จาก {1} คำขอที่รอดำเนินการ โดยทำเครื่องหมายไว้ด้านล่าง"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1132
@@ -484,21 +445,25 @@ msgstr "สไลด์ซ้ายเพื่อข้าม · ขวาเ�
 msgid "Swipe review"
 msgstr "ตรวจสอบด้วยการสไวป์"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:570
-#~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
-#~ msgstr "กิจกรรมนี้รับผู้เล่นโดยอัตโนมัติ คำขอของคุณจะได้รับการตรวจสอบ และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
-
 #: src/components/organisms/PkRSVPSection.re.mjs:617
-msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
-msgstr "อีเวนต์นี้รับผู้เล่นตามระดับฝีมือ ไม่ใช่ตามลำดับการตอบรับ คำขอของคุณจะได้รับการพิจารณา และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
+msgid ""
+"This event admits players by level rather than by the time of RSVP. Your "
+"request will be reviewed and you will be notified once a spot is confirmed."
+msgstr ""
+"อีเวนต์นี้รับผู้เล่นตามระดับฝีมือ ไม่ใช่ตามลำดับการตอบรับ คำขอของคุณจะได้รับการพิจารณา "
+"และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
 
 #: src/components/organisms/RsvpOptions.re.mjs:354
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "ผู้ใช้คนนี้จะถูกลบออกจากรายชื่อไป/รายชื่อคอย ตำแหน่งของพวกเขาจะหายไป หากคุณย้ายพวกเขากลับมา คุณแน่ใจหรือไม่ว่าต้องการจำกัด RSVP ของพวกเขา?"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"ผู้ใช้คนนี้จะถูกลบออกจากรายชื่อไป/รายชื่อคอย ตำแหน่งของพวกเขาจะหายไป "
+"หากคุณย้ายพวกเขากลับมา คุณแน่ใจหรือไม่ว่าต้องการจำกัด RSVP ของพวกเขา?"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
-msgstr ""
+msgstr "คิดว่าคุณน่าจะเหมาะกับเกมนี้"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:828
 msgid "TOP 6 AVG"
@@ -539,16 +504,77 @@ msgstr "รายชื่อคอย · {0}"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
-msgstr ""
+msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง — มาร่วมได้ไหม?"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1188
 msgid "Would be admitted"
 msgstr "จะได้รับการตอบรับ"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:646
-msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-msgstr "เรตติ้งของคุณ {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) ต่ำกว่าขั้นต่ำ คุณจะถูกใส่ในรายชื่อรอดำเนินการ"
+msgid ""
+"Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
+msgstr ""
+"เรตติ้งของคุณ {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) ต่ำกว่าขั้นต่ำ คุณจะถูกใส่ในรายชื่อรอดำเนินการ"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
+#~ msgid ""
+#~ "A good availability match for {eventTitle}. Invite them now to reserve a "
+#~ "place in the event conversation."
+#~ msgstr "ความพร้อมตรงกับ {eventTitle} เชิญพวกเขาเลยเพื่อจองที่ในการสนทนากิจกรรม"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:93
+#~ msgid "Card on file (platform account)"
+#~ msgstr "บัตรที่บันทึกไว้ (บัญชีแพลตฟอร์ม)"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "เรตติ้งที่แจ้งเอง"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "เชิญเข้าร่วม {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
+#~ msgid "Invited players have moved into the event’s invited list."
+#~ msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายการผู้รับเชิญของกิจกรรมแล้ว"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:73
+#~ msgid "Payment captured"
+#~ msgstr "ชำระเงินสำเร็จแล้ว"
+
+#: src/components/organisms/MiniEventRsvp.re.mjs:57
+#~ msgid "Player"
+#~ msgstr "ผู้เล่น"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:153
+#~ msgid ""
+#~ "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is "
+#~ "{topSkill}."
+#~ msgstr "การกระจายระดับผู้เล่นจาก DUPR 2.0 ถึง 8.0 คอร์ทระดับสูงสุดมี DUPR {topSkill}"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1095
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "เรียกใช้ Smart RSVP (จับคู่ดีที่สุด, ทดสอบ)"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "ให้คะแนนตัวเอง"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:570
+#~ msgid ""
+#~ "This event admits players automatically. Your request will be reviewed "
+#~ "and you will be notified once a spot is confirmed."
+#~ msgstr ""
+#~ "กิจกรรมนี้รับผู้เล่นโดยอัตโนมัติ คำขอของคุณจะได้รับการตรวจสอบ "
+#~ "และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:315
-#~ msgid "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-#~ msgstr "คะแนนของคุณ {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) ต่ำกว่าเกณฑ์ขั้นต่ำสุด คุณจะถูกเพิ่มในรายชื่อรอดำเนินการ"
+#~ msgid ""
+#~ "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) is below the minimum. You will be placed in the pending "
+#~ "list."
+#~ msgstr ""
+#~ "คะแนนของคุณ {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) ต่ำกว่าเกณฑ์ขั้นต่ำสุด คุณจะถูกเพิ่มในรายชื่อรอดำเนินการ"

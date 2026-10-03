@@ -23,7 +23,7 @@ msgstr "· +{0} chờ đợi"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
-msgstr ""
+msgstr "Còn {0} ký tự"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid "{0} joined"
@@ -31,19 +31,15 @@ msgstr "{0} đã tham gia"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
-msgstr ""
+msgstr "Cần thêm {0} ký tự"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:862
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ KỸ NĂNG"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
-#~ msgid "A good availability match for {eventTitle}. Invite them now to reserve a place in the event conversation."
-#~ msgstr "Lịch trống phù hợp với {eventTitle}. Mời họ ngay để giữ chỗ trong cuộc trò chuyện sự kiện."
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
-msgstr ""
+msgstr "Bắt buộc phải có lời nhắn"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:400
 msgid "About"
@@ -51,7 +47,7 @@ msgstr "Giới thiệu"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
-msgstr ""
+msgstr "Thêm lời nhắn riêng — họ sẽ thấy nó trong lời mời."
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 #: src/components/molecules/SkillDistributionChart.re.mjs:41
@@ -84,11 +80,11 @@ msgstr "Bạn có chắc muốn xóa người này khỏi sự kiện không?"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:220
 msgid "Availability not shared for this day"
-msgstr ""
+msgstr "Chưa chia sẻ lịch rảnh cho ngày này"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:228
 msgid "Available at other hours that day"
-msgstr ""
+msgstr "Rảnh vào khung giờ khác trong ngày đó"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:212
 msgid "Available for the full event"
@@ -118,7 +114,7 @@ msgstr "Hủy"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:115
 msgid "Cancel invite"
-msgstr ""
+msgstr "Hủy lời mời"
 
 #: src/components/organisms/RsvpOptions.re.mjs:220
 msgid "Capture payment"
@@ -127,10 +123,6 @@ msgstr "Thu tiền thanh toán"
 #: src/components/atoms/PaymentIndicator.re.mjs:91
 msgid "Card on file"
 msgstr "Thẻ đã lưu"
-
-#: src/components/atoms/PaymentIndicator.re.mjs:93
-#~ msgid "Card on file (platform account)"
-#~ msgstr "Thẻ đã lưu (tài khoản nền tảng)"
 
 #: src/components/atoms/PaymentIndicator.re.mjs:80
 msgid "Charge failed"
@@ -154,7 +146,7 @@ msgstr "Đóng lời mời vuốt"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
-msgstr ""
+msgstr "Đến chơi với bọn mình nhé!"
 
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
@@ -175,10 +167,6 @@ msgstr "Đã xác nhận · {0}"
 #: src/components/organisms/PkRSVPSection.re.mjs:1230
 msgid "Court"
 msgstr "Sân"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "Trình độ tự khai"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:836
 #: src/components/organisms/PkRSVPSection.re.mjs:853
@@ -236,10 +224,6 @@ msgstr "Mời {0}"
 msgid "Invite players"
 msgstr "Mời người chơi"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "Mời vào {0}"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:268
 msgid "Invite to {eventTitle}"
 msgstr "Mời vào {eventTitle}"
@@ -251,10 +235,6 @@ msgstr "Người chơi đã mời và tiềm năng"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:592
 msgid "Invited players have moved into the event's invited list."
 msgstr "Người chơi được mời đã được chuyển vào danh sách mời của sự kiện."
-
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
-#~ msgid "Invited players have moved into the event’s invited list."
-#~ msgstr "Người chơi được mời đã chuyển vào danh sách mời của sự kiện."
 
 #: src/components/organisms/EventInvites.re.mjs:486
 msgid "Invites · {0}"
@@ -318,10 +298,6 @@ msgstr "Người tham gia"
 msgid "Payment authorized"
 msgstr "Thanh toán đã được ủy quyền"
 
-#: src/components/atoms/PaymentIndicator.re.mjs:73
-#~ msgid "Payment captured"
-#~ msgstr "Thanh toán đã được thu"
-
 #: src/components/atoms/PaymentIndicator.re.mjs:74
 msgid "Payment charged"
 msgstr "Đã thu tiền"
@@ -340,11 +316,9 @@ msgstr "Đang thêm vào danh sách chờ…"
 
 #: src/components/molecules/SkillDistributionChart.re.mjs:166
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
-msgstr "Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. DUPR cao nhất của sân là {0}."
-
-#: src/components/molecules/SkillDistributionChart.re.mjs:153
-#~ msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {topSkill}."
-#~ msgstr "Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. Sân có DUPR cao nhất là {topSkill}."
+msgstr ""
+"Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. DUPR cao nhất của sân là "
+"{0}."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1123
 msgid "Preview Smart RSVP"
@@ -403,25 +377,17 @@ msgstr "Xem {0} người chơi tiềm năng bằng thẻ vuốt"
 msgid "Review requests"
 msgstr "Xem xét yêu cầu"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1095
-#~ msgid "Run Smart RSVP (best-fit, test)"
-#~ msgstr "Chạy Smart RSVP (phù hợp nhất, thử nghiệm)"
-
 #: src/components/organisms/PkRSVPSection.re.mjs:1115
 msgid "Run Smart RSVP now"
 msgstr "Chạy Smart RSVP ngay"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
-msgstr ""
+msgstr "Giống lời mời trước của bạn. Hãy viết riêng cho họ."
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "Tự đánh giá"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "Tự xếp hạng"
 
 #: src/components/molecules/SkillDistributionChart.re.mjs:47
 msgid "Semi-Pro"
@@ -434,7 +400,7 @@ msgstr "Gửi lời mời"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
-msgstr ""
+msgstr "Đang gửi…"
 
 #: src/components/organisms/PkEventRsvp.re.mjs:164
 msgid "sent"
@@ -453,8 +419,11 @@ msgid "SMART RSVP"
 msgstr "RSVP THÔNG MINH"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1145
-msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
-msgstr "Smart RSVP sẽ chấp nhận {0} trong {1} yêu cầu đang chờ: các yêu cầu đó được đánh dấu bên dưới."
+msgid ""
+"Smart RSVP would admit {0} of {1} pending requests: they are marked below."
+msgstr ""
+"Smart RSVP sẽ chấp nhận {0} trong {1} yêu cầu đang chờ: các yêu cầu đó được "
+"đánh dấu bên dưới."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1132
 msgid "Smart Waitlist"
@@ -480,21 +449,26 @@ msgstr "Vuốt trái để bỏ qua · phải để mời"
 msgid "Swipe review"
 msgstr "Xem xét bằng vuốt"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:570
-#~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
-#~ msgstr "Sự kiện này tự động duyệt người chơi. Yêu cầu của bạn sẽ được xem xét và bạn sẽ nhận được thông báo khi có chỗ được xác nhận."
-
 #: src/components/organisms/PkRSVPSection.re.mjs:617
-msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
-msgstr "Sự kiện này nhận người chơi theo trình độ thay vì theo thời gian xác nhận tham gia. Yêu cầu của bạn sẽ được xem xét và bạn sẽ được thông báo khi có suất được xác nhận."
+msgid ""
+"This event admits players by level rather than by the time of RSVP. Your "
+"request will be reviewed and you will be notified once a spot is confirmed."
+msgstr ""
+"Sự kiện này nhận người chơi theo trình độ thay vì theo thời gian xác nhận "
+"tham gia. Yêu cầu của bạn sẽ được xem xét và bạn sẽ được thông báo khi có "
+"suất được xác nhận."
 
 #: src/components/organisms/RsvpOptions.re.mjs:354
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "Người dùng này sẽ bị xóa khỏi danh sách Tham dự/Chờ. Vị trí của họ sẽ mất nếu thêm lại. Bạn có chắc muốn hạn chế RSVP của họ không?"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"Người dùng này sẽ bị xóa khỏi danh sách Tham dự/Chờ. Vị trí của họ sẽ mất "
+"nếu thêm lại. Bạn có chắc muốn hạn chế RSVP của họ không?"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
-msgstr ""
+msgstr "Thấy bạn rất hợp với trận này."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:828
 msgid "TOP 6 AVG"
@@ -535,16 +509,79 @@ msgstr "Danh sách chờ · {0}"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
-msgstr ""
+msgstr "Bọn mình thiếu một người — bạn tham gia được không?"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1188
 msgid "Would be admitted"
 msgstr "Sẽ được chấp nhận"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:646
-msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-msgstr "Xếp hạng của bạn {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách chờ duyệt."
+msgid ""
+"Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
+msgstr ""
+"Xếp hạng của bạn {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách chờ "
+"duyệt."
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
+#~ msgid ""
+#~ "A good availability match for {eventTitle}. Invite them now to reserve a "
+#~ "place in the event conversation."
+#~ msgstr ""
+#~ "Lịch trống phù hợp với {eventTitle}. Mời họ ngay để giữ chỗ trong cuộc "
+#~ "trò chuyện sự kiện."
+
+#: src/components/atoms/PaymentIndicator.re.mjs:93
+#~ msgid "Card on file (platform account)"
+#~ msgstr "Thẻ đã lưu (tài khoản nền tảng)"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "Trình độ tự khai"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "Mời vào {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
+#~ msgid "Invited players have moved into the event’s invited list."
+#~ msgstr "Người chơi được mời đã chuyển vào danh sách mời của sự kiện."
+
+#: src/components/atoms/PaymentIndicator.re.mjs:73
+#~ msgid "Payment captured"
+#~ msgstr "Thanh toán đã được thu"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:153
+#~ msgid ""
+#~ "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is "
+#~ "{topSkill}."
+#~ msgstr ""
+#~ "Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. Sân có DUPR cao nhất là "
+#~ "{topSkill}."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1095
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "Chạy Smart RSVP (phù hợp nhất, thử nghiệm)"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "Tự xếp hạng"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:570
+#~ msgid ""
+#~ "This event admits players automatically. Your request will be reviewed "
+#~ "and you will be notified once a spot is confirmed."
+#~ msgstr ""
+#~ "Sự kiện này tự động duyệt người chơi. Yêu cầu của bạn sẽ được xem xét và "
+#~ "bạn sẽ nhận được thông báo khi có chỗ được xác nhận."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:315
-#~ msgid "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-#~ msgstr "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách chờ."
+#~ msgid ""
+#~ "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) is below the minimum. You will be placed in the pending "
+#~ "list."
+#~ msgstr ""
+#~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
+#~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
+#~ "chờ."

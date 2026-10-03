@@ -15,15 +15,15 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
-msgstr ""
+msgstr "還可輸入 {0} 個字"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
-msgstr ""
+msgstr "還需要 {0} 個字"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
-msgstr ""
+msgstr "必須填寫訊息"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:400
 msgid "About"
@@ -31,7 +31,7 @@ msgstr "關於"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
-msgstr ""
+msgstr "加上個人留言——對方會在邀請中看到。"
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
@@ -55,11 +55,11 @@ msgstr "已批准的球員已移至確認名單。"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:220
 msgid "Availability not shared for this day"
-msgstr ""
+msgstr "當天未分享空檔時間"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:228
 msgid "Available at other hours that day"
-msgstr ""
+msgstr "當天其他時段有空"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:212
 msgid "Available for the full event"
@@ -79,11 +79,11 @@ msgstr "初學者"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:115
 msgid "Cancel invite"
-msgstr ""
+msgstr "取消邀請"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:563
 msgid "Close request review"
@@ -95,7 +95,7 @@ msgstr "關閉滑動邀請"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
-msgstr ""
+msgstr "一起來打球吧！"
 
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
@@ -104,10 +104,6 @@ msgstr "完全初學者"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:373
 msgid "Computed rating"
 msgstr "計算評級"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "自我申報評分"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
@@ -142,10 +138,6 @@ msgstr "邀請 {0}"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:565
 msgid "Invite players"
 msgstr "邀請球員"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "邀請至 {0}"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:268
 msgid "Invite to {eventTitle}"
@@ -201,23 +193,19 @@ msgstr "審核請求"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
-msgstr ""
+msgstr "和你上次的邀請一樣。為他們寫一則專屬的吧。"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "自評"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "自我評級"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Send invite"
-msgstr ""
+msgstr "發送邀請"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
-msgstr ""
+msgstr "傳送中…"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:151
 msgid "SKIP"
@@ -237,7 +225,7 @@ msgstr "左滑跳過 · 右滑邀請"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
-msgstr ""
+msgstr "覺得這場很適合你。"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:253
 msgid "Waiting for approval to join"
@@ -245,4 +233,16 @@ msgstr "等待批准加入"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
-msgstr ""
+msgstr "我們還缺一位球友——你能來嗎？"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "自我申報評分"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "邀請至 {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "自我評級"

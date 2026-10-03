@@ -15,15 +15,15 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
-msgstr ""
+msgstr "เหลืออีก {0} อักขระ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
-msgstr ""
+msgstr "ต้องพิมพ์อีก {0} อักขระ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
-msgstr ""
+msgstr "ต้องระบุข้อความ"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:400
 msgid "About"
@@ -31,7 +31,7 @@ msgstr "เกี่ยวกับ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
-msgstr ""
+msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
@@ -55,11 +55,11 @@ msgstr "ผู้เล่นที่ได้รับการอนุมั
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:220
 msgid "Availability not shared for this day"
-msgstr ""
+msgstr "ไม่ได้แชร์เวลาว่างสำหรับวันนี้"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:228
 msgid "Available at other hours that day"
-msgstr ""
+msgstr "ว่างในช่วงเวลาอื่นของวันนั้น"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:212
 msgid "Available for the full event"
@@ -79,11 +79,11 @@ msgstr "ผู้เริ่มต้น"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 msgid "Cancel"
-msgstr ""
+msgstr "ยกเลิก"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:115
 msgid "Cancel invite"
-msgstr ""
+msgstr "ยกเลิกคำเชิญ"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:563
 msgid "Close request review"
@@ -95,7 +95,7 @@ msgstr "ปิดการเชิญแบบสไลด์"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
-msgstr ""
+msgstr "มาเล่นกับเราสิ!"
 
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
@@ -104,10 +104,6 @@ msgstr "ผู้เริ่มต้นสมบูรณ์"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:373
 msgid "Computed rating"
 msgstr "เรตติ้งที่คำนวณแล้ว"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "เรตติ้งที่แจ้งเอง"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
@@ -142,10 +138,6 @@ msgstr "เชิญ {0}"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:565
 msgid "Invite players"
 msgstr "เชิญผู้เล่น"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "เชิญเข้าร่วม {0}"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:268
 msgid "Invite to {eventTitle}"
@@ -201,23 +193,19 @@ msgstr "ตรวจสอบคำขอ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
-msgstr ""
+msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "ประเมินตนเอง"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "ให้คะแนนตัวเอง"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Send invite"
-msgstr ""
+msgstr "ส่งคำเชิญ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
-msgstr ""
+msgstr "กำลังส่ง…"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:151
 msgid "SKIP"
@@ -237,7 +225,7 @@ msgstr "สไลด์ซ้ายเพื่อข้าม · ขวาเ�
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
-msgstr ""
+msgstr "คิดว่าคุณน่าจะเหมาะกับเกมนี้"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:253
 msgid "Waiting for approval to join"
@@ -245,4 +233,16 @@ msgstr "รอการอนุมัติเพื่อเข้าร่ว
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
-msgstr ""
+msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง — มาร่วมได้ไหม?"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "เรตติ้งที่แจ้งเอง"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "เชิญเข้าร่วม {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "ให้คะแนนตัวเอง"

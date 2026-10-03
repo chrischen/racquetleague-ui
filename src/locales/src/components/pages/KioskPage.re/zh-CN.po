@@ -25,10 +25,6 @@ msgstr "{0} 秒缓冲 · {1}"
 msgid "{0}-second clip · {1}"
 msgstr "{0} 秒片段 · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "{0}-second clip from the rolling buffer"
-#~ msgstr "来自滚动缓冲区的 {0} 秒片段"
-
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER {0}s / {1}s"
 msgstr "● 缓冲 {0}秒 / {1}秒"
@@ -36,10 +32,6 @@ msgstr "● 缓冲 {0}秒 / {1}秒"
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER READY"
 msgstr "● 缓冲就绪"
-
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "18-second clip · Rally 07"
-#~ msgstr "18秒片段 · 第07回合"
 
 #: src/components/organisms/Kiosk.re.mjs:2126
 msgid "24 shots analyzed · Game session"
@@ -73,25 +65,17 @@ msgstr "分析设置"
 msgid "Analyzing the play"
 msgstr "正在分析比赛"
 
-#: src/components/organisms/Kiosk.re.mjs:1213
-#~ msgid "Angle {0} of {1}"
-#~ msgstr "角度 {0} / {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:1194
-#~ msgid "Approach"
-#~ msgstr "上网进攻"
-
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr ""
+msgstr "自动剪辑"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr ""
+msgstr "自动剪辑已关闭"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr ""
+msgstr "自动剪辑已开启"
 
 #: src/components/organisms/Kiosk.re.mjs:4069
 msgid "Available while playing"
@@ -108,10 +92,6 @@ msgstr "反手"
 #: src/components/organisms/Kiosk.re.mjs:2176
 msgid "Best target"
 msgstr "最佳落点"
-
-#: src/components/organisms/Kiosk.re.mjs:1212
-#~ msgid "Bounce review"
-#~ msgstr "落点回顾"
 
 #: src/components/organisms/Kiosk.re.mjs:1755
 msgid "Camera {0}"
@@ -144,21 +124,15 @@ msgstr "拍摄几次发球，然后结束以查看结果。"
 msgid "Challenge"
 msgstr "挑战"
 
-#: src/components/organisms/Kiosk.re.mjs:57
-#~ msgid "Check in or out"
-#~ msgstr "签入或签出"
-
 #: src/components/organisms/Kiosk.re.mjs:2022
 msgid "Choose an action"
 msgstr "选择操作"
 
 #: src/components/organisms/Kiosk.re.mjs:1702
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
 msgstr "选择终端使用的已连接摄像头。更改立即生效，包括正在进行的会话。"
-
-#: src/components/organisms/Kiosk.re.mjs:1218
-#~ msgid "Clip and line-check actions are ready at any time."
-#~ msgstr "剪辑和线判操作随时可用。"
 
 #: src/components/organisms/Kiosk.re.mjs:3771
 msgid "Clip downloaded"
@@ -182,7 +156,7 @@ msgstr "正在剪辑…"
 
 #: src/components/organisms/Kiosk.re.mjs:1571
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: src/components/organisms/Kiosk.re.mjs:1691
 msgid "Close settings"
@@ -194,15 +168,11 @@ msgstr "即将推出"
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr ""
+msgstr "连接读卡器"
 
 #: src/components/organisms/Kiosk.re.mjs:1633
 msgid "Connecting…"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:1199
-#~ msgid "Contact"
-#~ msgstr "联系"
+msgstr "连接中…"
 
 #: src/components/organisms/Kiosk.re.mjs:1489
 msgid "Copied"
@@ -228,21 +198,13 @@ msgstr "从滚动视频缓冲区创建简洁、可分享的剪辑。"
 msgid "Delete clip"
 msgstr "删除片段"
 
-#: src/components/organisms/Kiosk.re.mjs:943
-#~ msgid "Discard"
-#~ msgstr "丢弃"
-
 #: src/components/organisms/Kiosk.re.mjs:2328
 msgid "Done"
 msgstr "完成"
 
-#: src/components/organisms/Kiosk.re.mjs:1300
-#~ msgid "Done reviewing"
-#~ msgstr "完成回顾"
-
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr ""
+msgstr "下载调试 JSON"
 
 #: src/components/organisms/Kiosk.re.mjs:140
 msgid "Drop shot analysis"
@@ -268,17 +230,13 @@ msgstr "结束会话并退出"
 msgid "End the session when you have collected enough shots."
 msgstr "收集足够的击球后结束会话。"
 
-#: src/components/organisms/Kiosk.re.mjs:1204
-#~ msgid "Exit"
-#~ msgstr "退出"
-
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr ""
+msgstr "FELICA 卡 · 测试"
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr ""
+msgstr "FELICA 读卡器（测试）"
 
 #: src/components/organisms/Kiosk.re.mjs:2517
 msgid "Finding the clearest camera moments and preparing your result."
@@ -286,11 +244,11 @@ msgstr "正在寻找最清晰的画面并准备结果。"
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr ""
+msgstr "激烈度调试"
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr ""
+msgstr "精彩回合已自动剪辑"
 
 #: src/components/organisms/Kiosk.re.mjs:1677
 msgid "KIOSK SETTINGS"
@@ -344,14 +302,6 @@ msgstr "本地"
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "测量发球速度并查看检测到的发球片段。"
 
-#: src/components/organisms/Kiosk.re.mjs:1274
-#~ msgid "Next"
-#~ msgstr "下一步"
-
-#: src/components/organisms/Kiosk.re.mjs:1282
-#~ msgid "Next bounce clip"
-#~ msgstr "下一个弹跳片段"
-
 #: src/components/organisms/Kiosk.re.mjs:4073
 msgid "No action selection is needed before starting."
 msgstr "开始前无需选择动作。"
@@ -365,7 +315,9 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "无摄像头：挑战将使用服务器上的固定测试片段运行。"
 
 #: src/components/organisms/Kiosk.re.mjs:1778
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
 msgstr "未检测到摄像头。请连接摄像头或允许摄像头访问权限，然后重新打开设置。"
 
 #: src/components/organisms/Kiosk.re.mjs:2266
@@ -400,16 +352,13 @@ msgstr "打开"
 msgid "Open kiosk settings"
 msgstr "打开信息亭设置"
 
-#: src/components/organisms/Kiosk.re.mjs:1235
-#~ msgid "OUT"
-#~ msgstr "出界"
-
 #: src/components/organisms/Kiosk.re.mjs:1298
 msgid "Overlay"
 msgstr "叠加层"
 
 #: src/components/organisms/Kiosk.re.mjs:126
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "在缓冲影像上叠加显示检测到的落点，并可回放任意一次。"
 
 #: src/components/organisms/Kiosk.re.mjs:2208
@@ -436,14 +385,6 @@ msgstr "播放发球回放"
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "用手机摄像头扫描二维码，观看本场地直播。"
 
-#: src/components/organisms/Kiosk.re.mjs:1250
-#~ msgid "Previous"
-#~ msgstr "上一步"
-
-#: src/components/organisms/Kiosk.re.mjs:1254
-#~ msgid "Previous bounce clip"
-#~ msgstr "上一个弹跳片段"
-
 #: src/components/organisms/Kiosk.re.mjs:1784
 msgid "PROCESSING MODE"
 msgstr "处理模式"
@@ -453,21 +394,13 @@ msgstr "处理模式"
 msgid "Rally clip"
 msgstr "回合片段"
 
-#: src/components/organisms/Kiosk.re.mjs:925
-#~ msgid "Rally clip ready"
-#~ msgstr "对打片段已就绪"
-
 #: src/components/organisms/Kiosk.re.mjs:2105
 msgid "RECENT CLIPS"
 msgstr "最近的片段"
 
 #: src/components/organisms/Kiosk.re.mjs:1654
 msgid "Retry"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:69
-#~ msgid "Review the latest bounce from multiple close-up moments."
-#~ msgstr "从多个近景时刻回顾最新弹跳。"
+msgstr "重试"
 
 #: src/components/organisms/Kiosk.re.mjs:2361
 msgid "Rolling buffer"
@@ -530,8 +463,12 @@ msgid "Show a viewer QR code during the session"
 msgstr "在会话期间显示观看者二维码"
 
 #: src/components/organisms/Kiosk.re.mjs:1900
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
 msgstr ""
+"通过 USB 连接索尼 RC-S300。刷交通 IC 卡（Suica、PASMO、ICOCA 等）或已设置为快"
+"捷交通卡的手机，即可显示卡片 ID。"
 
 #: src/components/organisms/Kiosk.re.mjs:4009
 msgid "Start analysis"
@@ -547,7 +484,7 @@ msgstr "开始直播会话"
 
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr ""
+msgstr "启动中…"
 
 #: src/components/organisms/Kiosk.re.mjs:3975
 msgid "Stream on YouTube"
@@ -562,8 +499,12 @@ msgid "System default camera"
 msgstr "系统默认摄像头"
 
 #: src/components/organisms/Kiosk.re.mjs:3774
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
-msgstr "未找到测试片段——请将 test_challenge.mov 放入 dinkhunt 文件夹（无需重启，会实时读取）"
+msgid ""
+"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"未找到测试片段——请将 test_challenge.mov 放入 dinkhunt 文件夹（无需重启，会实"
+"时读取）"
 
 #: src/components/organisms/Kiosk.re.mjs:1869
 msgid "Test mode"
@@ -573,17 +514,13 @@ msgstr "测试模式"
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "摄像头持续缓存最近的比赛画面，随时可用。"
 
-#: src/components/organisms/Kiosk.re.mjs:750
-#~ msgid "The rolling buffer continues while you review."
-#~ msgstr "回放期间滚动缓冲继续运行。"
-
 #: src/components/organisms/Kiosk.re.mjs:1837
 msgid "Thin client"
 msgstr "瘦客户端"
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr ""
+msgstr "此浏览器不支持 WebUSB——请在本机使用 Chrome 或 Edge。"
 
 #: src/components/organisms/Kiosk.re.mjs:148
 msgid "Track drop-shot placement and reveal landing patterns."
@@ -592,7 +529,7 @@ msgstr "追踪放短球落点并揭示落地规律。"
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr ""
+msgstr "关闭"
 
 #: src/components/organisms/Kiosk.re.mjs:2065
 msgid "Use latest buffered footage"
@@ -604,8 +541,84 @@ msgstr "观看链接"
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr ""
+msgstr "等待刷卡"
 
 #: src/components/organisms/Kiosk.re.mjs:1289
 msgid "Zoom"
 msgstr "缩放"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "{0}-second clip from the rolling buffer"
+#~ msgstr "来自滚动缓冲区的 {0} 秒片段"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "18-second clip · Rally 07"
+#~ msgstr "18秒片段 · 第07回合"
+
+#: src/components/organisms/Kiosk.re.mjs:1213
+#~ msgid "Angle {0} of {1}"
+#~ msgstr "角度 {0} / {1}"
+
+#: src/components/organisms/Kiosk.re.mjs:1194
+#~ msgid "Approach"
+#~ msgstr "上网进攻"
+
+#: src/components/organisms/Kiosk.re.mjs:1212
+#~ msgid "Bounce review"
+#~ msgstr "落点回顾"
+
+#: src/components/organisms/Kiosk.re.mjs:57
+#~ msgid "Check in or out"
+#~ msgstr "签入或签出"
+
+#: src/components/organisms/Kiosk.re.mjs:1218
+#~ msgid "Clip and line-check actions are ready at any time."
+#~ msgstr "剪辑和线判操作随时可用。"
+
+#: src/components/organisms/Kiosk.re.mjs:1199
+#~ msgid "Contact"
+#~ msgstr "联系"
+
+#: src/components/organisms/Kiosk.re.mjs:943
+#~ msgid "Discard"
+#~ msgstr "丢弃"
+
+#: src/components/organisms/Kiosk.re.mjs:1300
+#~ msgid "Done reviewing"
+#~ msgstr "完成回顾"
+
+#: src/components/organisms/Kiosk.re.mjs:1204
+#~ msgid "Exit"
+#~ msgstr "退出"
+
+#: src/components/organisms/Kiosk.re.mjs:1274
+#~ msgid "Next"
+#~ msgstr "下一步"
+
+#: src/components/organisms/Kiosk.re.mjs:1282
+#~ msgid "Next bounce clip"
+#~ msgstr "下一个弹跳片段"
+
+#: src/components/organisms/Kiosk.re.mjs:1235
+#~ msgid "OUT"
+#~ msgstr "出界"
+
+#: src/components/organisms/Kiosk.re.mjs:1250
+#~ msgid "Previous"
+#~ msgstr "上一步"
+
+#: src/components/organisms/Kiosk.re.mjs:1254
+#~ msgid "Previous bounce clip"
+#~ msgstr "上一个弹跳片段"
+
+#: src/components/organisms/Kiosk.re.mjs:925
+#~ msgid "Rally clip ready"
+#~ msgstr "对打片段已就绪"
+
+#: src/components/organisms/Kiosk.re.mjs:69
+#~ msgid "Review the latest bounce from multiple close-up moments."
+#~ msgstr "从多个近景时刻回顾最新弹跳。"
+
+#: src/components/organisms/Kiosk.re.mjs:750
+#~ msgid "The rolling buffer continues while you review."
+#~ msgstr "回放期间滚动缓冲继续运行。"

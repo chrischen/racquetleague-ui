@@ -15,19 +15,15 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
-msgstr ""
+msgstr "残り{0}文字"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
-msgstr ""
-
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
-#~ msgid "A good availability match for {eventTitle}. Invite them now to reserve a place in the event conversation."
-#~ msgstr "{eventTitle}の参加可能時間が合うプレイヤーです。今すぐ招待してイベントの会話に参加させましょう。"
+msgstr "あと{0}文字必要です"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
-msgstr ""
+msgstr "メッセージを入力してください"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:400
 msgid "About"
@@ -35,7 +31,7 @@ msgstr "について"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
-msgstr ""
+msgstr "ひとことメッセージを追加 — 招待に表示されます。"
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
@@ -59,11 +55,11 @@ msgstr "承認済みのプレイヤーが確定リストに移動しました。
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:220
 msgid "Availability not shared for this day"
-msgstr ""
+msgstr "この日の空き状況は共有されていません"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:228
 msgid "Available at other hours that day"
-msgstr ""
+msgstr "その日の別の時間帯なら参加可能"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:212
 msgid "Available for the full event"
@@ -83,11 +79,11 @@ msgstr "初心者"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:115
 msgid "Cancel invite"
-msgstr ""
+msgstr "招待をキャンセル"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:563
 msgid "Close request review"
@@ -99,7 +95,7 @@ msgstr "スワイプ招待を閉じる"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
-msgstr ""
+msgstr "一緒にプレーしよう！"
 
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
@@ -108,10 +104,6 @@ msgstr "完全な初心者"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:373
 msgid "Computed rating"
 msgstr "算出されたレーティング"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "申告レーティング"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
@@ -151,10 +143,6 @@ msgstr "{0}を招待"
 msgid "Invite players"
 msgstr "プレイヤーを招待"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "{0}に招待"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:268
 msgid "Invite to {eventTitle}"
 msgstr "{eventTitle}に招待"
@@ -166,10 +154,6 @@ msgstr "招待済みおよび候補プレイヤー"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:592
 msgid "Invited players have moved into the event's invited list."
 msgstr "招待されたプレイヤーがイベントの招待リストに移動しました。"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
-#~ msgid "Invited players have moved into the event’s invited list."
-#~ msgstr "招待したプレイヤーがイベントの招待リストに移動しました。"
 
 #: src/components/organisms/EventInvites.re.mjs:486
 msgid "Invites · {0}"
@@ -229,15 +213,11 @@ msgstr "リクエストを審査"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
-msgstr ""
+msgstr "前回の招待と同じ内容です。今回は相手に合わせて書きましょう。"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "自己評価"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "自己評価"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 #: src/components/organisms/EventInvites.re.mjs:600
@@ -246,7 +226,7 @@ msgstr "招待を送る"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
-msgstr ""
+msgstr "送信中…"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:151
 msgid "SKIP"
@@ -270,15 +250,7 @@ msgstr "左にスワイプでスキップ・右にスワイプで招待"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
-msgstr ""
-
-#: src/components/organisms/RsvpOptions.re.mjs:
-#~ msgid "View message thread"
-#~ msgstr "メッセージのスレッドを見る"
-
-#: src/components/organisms/PkEventRsvp.re.mjs:
-#~ msgid "View message thread with {name}"
-#~ msgstr "{name}さんとのメッセージのスレッドを見る"
+msgstr "あなたにぴったりだと思って誘いました。"
 
 #: src/components/organisms/EventInvites.re.mjs:583
 msgid "View Profile"
@@ -290,4 +262,36 @@ msgstr "参加承認待ち"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
-msgstr ""
+msgstr "人数が足りません — 参加できますか？"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
+#~ msgid ""
+#~ "A good availability match for {eventTitle}. Invite them now to reserve a "
+#~ "place in the event conversation."
+#~ msgstr ""
+#~ "{eventTitle}の参加可能時間が合うプレイヤーです。今すぐ招待してイベントの会"
+#~ "話に参加させましょう。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "申告レーティング"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "{0}に招待"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
+#~ msgid "Invited players have moved into the event’s invited list."
+#~ msgstr "招待したプレイヤーがイベントの招待リストに移動しました。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "自己評価"
+
+#: src/components/organisms/RsvpOptions.re.mjs:
+#~ msgid "View message thread"
+#~ msgstr "メッセージのスレッドを見る"
+
+#: src/components/organisms/PkEventRsvp.re.mjs:
+#~ msgid "View message thread with {name}"
+#~ msgstr "{name}さんとのメッセージのスレッドを見る"

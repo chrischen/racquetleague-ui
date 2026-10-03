@@ -25,10 +25,6 @@ msgstr "{0}秒のバッファ · {1}"
 msgid "{0}-second clip · {1}"
 msgstr "{0}秒のクリップ · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "{0}-second clip from the rolling buffer"
-#~ msgstr "ローリングバッファからの{0}秒クリップ"
-
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER {0}s / {1}s"
 msgstr "● バッファ {0}s / {1}s"
@@ -36,10 +32,6 @@ msgstr "● バッファ {0}s / {1}s"
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER READY"
 msgstr "● バッファ準備完了"
-
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "18-second clip · Rally 07"
-#~ msgstr "18秒クリップ · ラリー07"
 
 #: src/components/organisms/Kiosk.re.mjs:2126
 msgid "24 shots analyzed · Game session"
@@ -73,25 +65,17 @@ msgstr "分析設定"
 msgid "Analyzing the play"
 msgstr "プレーを分析中"
 
-#: src/components/organisms/Kiosk.re.mjs:1213
-#~ msgid "Angle {0} of {1}"
-#~ msgstr "アングル {0} / {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:1194
-#~ msgid "Approach"
-#~ msgstr "アプローチ"
-
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr ""
+msgstr "自動クリップ"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr ""
+msgstr "自動クリップ オフ"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr ""
+msgstr "自動クリップ オン"
 
 #: src/components/organisms/Kiosk.re.mjs:4069
 msgid "Available while playing"
@@ -108,10 +92,6 @@ msgstr "バックハンド"
 #: src/components/organisms/Kiosk.re.mjs:2176
 msgid "Best target"
 msgstr "ベストターゲット"
-
-#: src/components/organisms/Kiosk.re.mjs:1212
-#~ msgid "Bounce review"
-#~ msgstr "バウンスレビュー"
 
 #: src/components/organisms/Kiosk.re.mjs:1755
 msgid "Camera {0}"
@@ -144,21 +124,17 @@ msgstr "サーブを数回キャプチャしてから、終了して結果を確
 msgid "Challenge"
 msgstr "チャレンジ"
 
-#: src/components/organisms/Kiosk.re.mjs:57
-#~ msgid "Check in or out"
-#~ msgstr "チェックイン／アウト"
-
 #: src/components/organisms/Kiosk.re.mjs:2022
 msgid "Choose an action"
 msgstr "アクションを選択"
 
 #: src/components/organisms/Kiosk.re.mjs:1702
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "キオスクが使用する接続済みカメラを選択します。変更は即時に適用され、実行中のセッションにも反映されます。"
-
-#: src/components/organisms/Kiosk.re.mjs:1218
-#~ msgid "Clip and line-check actions are ready at any time."
-#~ msgstr "クリップとラインチェックはいつでも実行できます。"
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"キオスクが使用する接続済みカメラを選択します。変更は即時に適用され、実行中の"
+"セッションにも反映されます。"
 
 #: src/components/organisms/Kiosk.re.mjs:3771
 msgid "Clip downloaded"
@@ -182,7 +158,7 @@ msgstr "クリップを作成中…"
 
 #: src/components/organisms/Kiosk.re.mjs:1571
 msgid "Close"
-msgstr ""
+msgstr "閉じる"
 
 #: src/components/organisms/Kiosk.re.mjs:1691
 msgid "Close settings"
@@ -194,15 +170,11 @@ msgstr "近日公開"
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr ""
+msgstr "リーダーを接続"
 
 #: src/components/organisms/Kiosk.re.mjs:1633
 msgid "Connecting…"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:1199
-#~ msgid "Contact"
-#~ msgstr "お問い合わせ"
+msgstr "接続中…"
 
 #: src/components/organisms/Kiosk.re.mjs:1489
 msgid "Copied"
@@ -228,21 +200,13 @@ msgstr "ローリング映像バッファからクリーンで共有可能なク
 msgid "Delete clip"
 msgstr "クリップを削除"
 
-#: src/components/organisms/Kiosk.re.mjs:943
-#~ msgid "Discard"
-#~ msgstr "破棄"
-
 #: src/components/organisms/Kiosk.re.mjs:2328
 msgid "Done"
 msgstr "完了"
 
-#: src/components/organisms/Kiosk.re.mjs:1300
-#~ msgid "Done reviewing"
-#~ msgstr "レビュー完了"
-
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr ""
+msgstr "デバッグJSONをダウンロード"
 
 #: src/components/organisms/Kiosk.re.mjs:140
 msgid "Drop shot analysis"
@@ -268,17 +232,13 @@ msgstr "セッションを終了して退出"
 msgid "End the session when you have collected enough shots."
 msgstr "十分なショットを収集したらセッションを終了してください。"
 
-#: src/components/organisms/Kiosk.re.mjs:1204
-#~ msgid "Exit"
-#~ msgstr "退出"
-
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr ""
+msgstr "FeliCaカード · テスト"
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr ""
+msgstr "FeliCaリーダー（テスト）"
 
 #: src/components/organisms/Kiosk.re.mjs:2517
 msgid "Finding the clearest camera moments and preparing your result."
@@ -286,11 +246,11 @@ msgstr "最も鮮明なカメラの瞬間を検索し、結果を準備してい
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr ""
+msgstr "ヒートデバッグ"
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr ""
+msgstr "白熱したラリーを自動クリップしました"
 
 #: src/components/organisms/Kiosk.re.mjs:1677
 msgid "KIOSK SETTINGS"
@@ -344,14 +304,6 @@ msgstr "ローカル"
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "サーブ速度を計測し、検出されたサーブクリップを確認します。"
 
-#: src/components/organisms/Kiosk.re.mjs:1274
-#~ msgid "Next"
-#~ msgstr "次へ"
-
-#: src/components/organisms/Kiosk.re.mjs:1282
-#~ msgid "Next bounce clip"
-#~ msgstr "次のバウンスクリップ"
-
 #: src/components/organisms/Kiosk.re.mjs:4073
 msgid "No action selection is needed before starting."
 msgstr "開始前にアクションを選択する必要はありません。"
@@ -365,8 +317,12 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "カメラなし：チャレンジはサーバー上の固定テストクリップで実行されます。"
 
 #: src/components/organisms/Kiosk.re.mjs:1778
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
-msgstr "カメラが検出されませんでした。カメラを接続するかカメラへのアクセスを許可してから、設定を再度開いてください。"
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
+msgstr ""
+"カメラが検出されませんでした。カメラを接続するかカメラへのアクセスを許可して"
+"から、設定を再度開いてください。"
 
 #: src/components/organisms/Kiosk.re.mjs:2266
 msgid "No clip selected"
@@ -400,17 +356,15 @@ msgstr "開く"
 msgid "Open kiosk settings"
 msgstr "キオスク設定を開く"
 
-#: src/components/organisms/Kiosk.re.mjs:1235
-#~ msgid "OUT"
-#~ msgstr "アウト"
-
 #: src/components/organisms/Kiosk.re.mjs:1298
 msgid "Overlay"
 msgstr "オーバーレイ"
 
 #: src/components/organisms/Kiosk.re.mjs:126
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
-msgstr "検出されたバウンスをバッファ映像に重ねて表示し、任意のものを再生できます。"
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
+msgstr ""
+"検出されたバウンスをバッファ映像に重ねて表示し、任意のものを再生できます。"
 
 #: src/components/organisms/Kiosk.re.mjs:2208
 msgid "Peak ball speed"
@@ -434,15 +388,9 @@ msgstr "サーブリプレイを再生"
 
 #: src/components/organisms/Kiosk.re.mjs:1456
 msgid "Point a phone camera at the code to open this court's live stream."
-msgstr "このコートのライブ配信を開くには、スマートフォンのカメラをコードに向けてください。"
-
-#: src/components/organisms/Kiosk.re.mjs:1250
-#~ msgid "Previous"
-#~ msgstr "前へ"
-
-#: src/components/organisms/Kiosk.re.mjs:1254
-#~ msgid "Previous bounce clip"
-#~ msgstr "前のバウンスクリップ"
+msgstr ""
+"このコートのライブ配信を開くには、スマートフォンのカメラをコードに向けてくだ"
+"さい。"
 
 #: src/components/organisms/Kiosk.re.mjs:1784
 msgid "PROCESSING MODE"
@@ -453,21 +401,13 @@ msgstr "処理モード"
 msgid "Rally clip"
 msgstr "ラリークリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:925
-#~ msgid "Rally clip ready"
-#~ msgstr "ラリークリップ準備完了"
-
 #: src/components/organisms/Kiosk.re.mjs:2105
 msgid "RECENT CLIPS"
 msgstr "最近のクリップ"
 
 #: src/components/organisms/Kiosk.re.mjs:1654
 msgid "Retry"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:69
-#~ msgid "Review the latest bounce from multiple close-up moments."
-#~ msgstr "複数のクローズアップシーンから最新のバウンスを確認します。"
+msgstr "再試行"
 
 #: src/components/organisms/Kiosk.re.mjs:2361
 msgid "Rolling buffer"
@@ -530,8 +470,12 @@ msgid "Show a viewer QR code during the session"
 msgstr "セッション中に視聴者用QRコードを表示する"
 
 #: src/components/organisms/Kiosk.re.mjs:1900
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
 msgstr ""
+"USB接続のSony RC-S300。交通系ICカード（Suica、PASMO、ICOCAなど）や、エクスプ"
+"レスカードに設定したスマートフォンをかざすと、カードIDが表示されます。"
 
 #: src/components/organisms/Kiosk.re.mjs:4009
 msgid "Start analysis"
@@ -547,7 +491,7 @@ msgstr "ライブセッションを開始"
 
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr ""
+msgstr "開始中…"
 
 #: src/components/organisms/Kiosk.re.mjs:3975
 msgid "Stream on YouTube"
@@ -562,8 +506,12 @@ msgid "System default camera"
 msgstr "システムデフォルトカメラ"
 
 #: src/components/organisms/Kiosk.re.mjs:3774
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
-msgstr "テストクリップが見つかりません — test_challenge.mov を dinkhunt フォルダに配置してください（再起動は不要で、即座に読み込まれます）"
+msgid ""
+"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"テストクリップが見つかりません — test_challenge.mov を dinkhunt フォルダに配"
+"置してください（再起動は不要で、即座に読み込まれます）"
 
 #: src/components/organisms/Kiosk.re.mjs:1869
 msgid "Test mode"
@@ -573,10 +521,6 @@ msgstr "テストモード"
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "カメラは直近のプレーを常時バッファリングし、いつでも確認できます。"
 
-#: src/components/organisms/Kiosk.re.mjs:750
-#~ msgid "The rolling buffer continues while you review."
-#~ msgstr "レビュー中もローリングバッファは継続されます。"
-
 #: src/components/organisms/Kiosk.re.mjs:1837
 msgid "Thin client"
 msgstr "シンクライアント"
@@ -584,6 +528,8 @@ msgstr "シンクライアント"
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
 msgstr ""
+"このブラウザはWebUSBに対応していません — このパソコンでChromeまたはEdgeをご利"
+"用ください。"
 
 #: src/components/organisms/Kiosk.re.mjs:148
 msgid "Track drop-shot placement and reveal landing patterns."
@@ -592,7 +538,7 @@ msgstr "ドロップショットの配置を追跡し、着地パターンを明
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr ""
+msgstr "オフにする"
 
 #: src/components/organisms/Kiosk.re.mjs:2065
 msgid "Use latest buffered footage"
@@ -604,8 +550,84 @@ msgstr "視聴URL"
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr ""
+msgstr "カードを待機中"
 
 #: src/components/organisms/Kiosk.re.mjs:1289
 msgid "Zoom"
 msgstr "ズーム"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "{0}-second clip from the rolling buffer"
+#~ msgstr "ローリングバッファからの{0}秒クリップ"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "18-second clip · Rally 07"
+#~ msgstr "18秒クリップ · ラリー07"
+
+#: src/components/organisms/Kiosk.re.mjs:1213
+#~ msgid "Angle {0} of {1}"
+#~ msgstr "アングル {0} / {1}"
+
+#: src/components/organisms/Kiosk.re.mjs:1194
+#~ msgid "Approach"
+#~ msgstr "アプローチ"
+
+#: src/components/organisms/Kiosk.re.mjs:1212
+#~ msgid "Bounce review"
+#~ msgstr "バウンスレビュー"
+
+#: src/components/organisms/Kiosk.re.mjs:57
+#~ msgid "Check in or out"
+#~ msgstr "チェックイン／アウト"
+
+#: src/components/organisms/Kiosk.re.mjs:1218
+#~ msgid "Clip and line-check actions are ready at any time."
+#~ msgstr "クリップとラインチェックはいつでも実行できます。"
+
+#: src/components/organisms/Kiosk.re.mjs:1199
+#~ msgid "Contact"
+#~ msgstr "お問い合わせ"
+
+#: src/components/organisms/Kiosk.re.mjs:943
+#~ msgid "Discard"
+#~ msgstr "破棄"
+
+#: src/components/organisms/Kiosk.re.mjs:1300
+#~ msgid "Done reviewing"
+#~ msgstr "レビュー完了"
+
+#: src/components/organisms/Kiosk.re.mjs:1204
+#~ msgid "Exit"
+#~ msgstr "退出"
+
+#: src/components/organisms/Kiosk.re.mjs:1274
+#~ msgid "Next"
+#~ msgstr "次へ"
+
+#: src/components/organisms/Kiosk.re.mjs:1282
+#~ msgid "Next bounce clip"
+#~ msgstr "次のバウンスクリップ"
+
+#: src/components/organisms/Kiosk.re.mjs:1235
+#~ msgid "OUT"
+#~ msgstr "アウト"
+
+#: src/components/organisms/Kiosk.re.mjs:1250
+#~ msgid "Previous"
+#~ msgstr "前へ"
+
+#: src/components/organisms/Kiosk.re.mjs:1254
+#~ msgid "Previous bounce clip"
+#~ msgstr "前のバウンスクリップ"
+
+#: src/components/organisms/Kiosk.re.mjs:925
+#~ msgid "Rally clip ready"
+#~ msgstr "ラリークリップ準備完了"
+
+#: src/components/organisms/Kiosk.re.mjs:69
+#~ msgid "Review the latest bounce from multiple close-up moments."
+#~ msgstr "複数のクローズアップシーンから最新のバウンスを確認します。"
+
+#: src/components/organisms/Kiosk.re.mjs:750
+#~ msgid "The rolling buffer continues while you review."
+#~ msgstr "レビュー中もローリングバッファは継続されます。"

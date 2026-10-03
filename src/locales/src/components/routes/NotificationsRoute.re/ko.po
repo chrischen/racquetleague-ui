@@ -26,10 +26,6 @@ msgstr "이벤트 취소됨"
 msgid "Event Uncanceled"
 msgstr "이벤트 취소 해제됨"
 
-#: src/components/pages/NotificationsPage.re.mjs:264
-#~ msgid "Event Update"
-#~ msgstr "이벤트 업데이트"
-
 #: src/components/molecules/NotificationRow.re.mjs:143
 msgid "Host Message"
 msgstr "호스트 메시지"
@@ -40,7 +36,7 @@ msgstr "받은 편지함"
 
 #: src/components/molecules/NotificationRow.re.mjs:131
 msgid "Invitation"
-msgstr ""
+msgstr "초대"
 
 #: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Invited to Event"
@@ -64,7 +60,7 @@ msgstr "새 댓글"
 
 #: src/components/molecules/NotificationRow.re.mjs:129
 msgid "New message"
-msgstr ""
+msgstr "새 메시지"
 
 #: src/components/pages/NotificationsPage.re.mjs:120
 msgid "Nothing here yet"
@@ -86,10 +82,14 @@ msgstr "대기열 해제"
 msgid "Removed from Event"
 msgstr "이벤트에서 제거됨"
 
-#: src/components/pages/NotificationsPage.re.mjs:267
-#~ msgid "Status Update"
-#~ msgstr "상태 업데이트"
-
 #: src/components/pages/NotificationsPage.re.mjs:124
 msgid "You're all caught up"
 msgstr "모두 확인했습니다"
+
+#: src/components/pages/NotificationsPage.re.mjs:264
+#~ msgid "Event Update"
+#~ msgstr "이벤트 업데이트"
+
+#: src/components/pages/NotificationsPage.re.mjs:267
+#~ msgid "Status Update"
+#~ msgstr "상태 업데이트"

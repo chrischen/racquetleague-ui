@@ -25,10 +25,6 @@ msgstr "บัฟเฟอร์ {0} วินาที · {1}"
 msgid "{0}-second clip · {1}"
 msgstr "คลิป {0} วินาที · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "{0}-second clip from the rolling buffer"
-#~ msgstr "คลิปความยาว {0} วินาทีจากบัฟเฟอร์ต่อเนื่อง"
-
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER {0}s / {1}s"
 msgstr "● บัฟเฟอร์ {0}s / {1}s"
@@ -36,10 +32,6 @@ msgstr "● บัฟเฟอร์ {0}s / {1}s"
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER READY"
 msgstr "● บัฟเฟอร์พร้อมแล้ว"
-
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "18-second clip · Rally 07"
-#~ msgstr "คลิป 18 วินาที · แรลลี 07"
 
 #: src/components/organisms/Kiosk.re.mjs:2126
 msgid "24 shots analyzed · Game session"
@@ -73,25 +65,17 @@ msgstr "ตั้งค่าการวิเคราะห์"
 msgid "Analyzing the play"
 msgstr "กำลังวิเคราะห์การเล่น"
 
-#: src/components/organisms/Kiosk.re.mjs:1213
-#~ msgid "Angle {0} of {1}"
-#~ msgstr "มุม {0} จาก {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:1194
-#~ msgid "Approach"
-#~ msgstr "การเข้าหาลูก"
-
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr ""
+msgstr "คลิปอัตโนมัติ"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr ""
+msgstr "ปิดคลิปอัตโนมัติ"
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr ""
+msgstr "เปิดคลิปอัตโนมัติ"
 
 #: src/components/organisms/Kiosk.re.mjs:4069
 msgid "Available while playing"
@@ -108,10 +92,6 @@ msgstr "แบ็คแฮนด์"
 #: src/components/organisms/Kiosk.re.mjs:2176
 msgid "Best target"
 msgstr "เป้าหมายที่ดีที่สุด"
-
-#: src/components/organisms/Kiosk.re.mjs:1212
-#~ msgid "Bounce review"
-#~ msgstr "ตรวจสอบการเด้ง"
 
 #: src/components/organisms/Kiosk.re.mjs:1755
 msgid "Camera {0}"
@@ -144,21 +124,16 @@ msgstr "บันทึกเสิร์ฟหลายครั้ง จา�
 msgid "Challenge"
 msgstr "ท้าชิง"
 
-#: src/components/organisms/Kiosk.re.mjs:57
-#~ msgid "Check in or out"
-#~ msgstr "เช็คอินหรือเช็คเอาท์"
-
 #: src/components/organisms/Kiosk.re.mjs:2022
 msgid "Choose an action"
 msgstr "เลือกการดำเนินการ"
 
 #: src/components/organisms/Kiosk.re.mjs:1702
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "เลือกกล้องที่เชื่อมต่อที่คีออสก์จะใช้ การเปลี่ยนแปลงมีผลทันที รวมถึงในระหว่างเซสชันที่กำลังดำเนินอยู่"
-
-#: src/components/organisms/Kiosk.re.mjs:1218
-#~ msgid "Clip and line-check actions are ready at any time."
-#~ msgstr "การคลิปและตรวจสอบเส้นพร้อมใช้งานได้ตลอดเวลา"
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"เลือกกล้องที่เชื่อมต่อที่คีออสก์จะใช้ การเปลี่ยนแปลงมีผลทันที รวมถึงในระหว่างเซสชันที่กำลังดำเนินอยู่"
 
 #: src/components/organisms/Kiosk.re.mjs:3771
 msgid "Clip downloaded"
@@ -182,7 +157,7 @@ msgstr "กำลังตัดคลิป…"
 
 #: src/components/organisms/Kiosk.re.mjs:1571
 msgid "Close"
-msgstr ""
+msgstr "ปิด"
 
 #: src/components/organisms/Kiosk.re.mjs:1691
 msgid "Close settings"
@@ -194,15 +169,11 @@ msgstr "เร็วๆ นี้"
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr ""
+msgstr "เชื่อมต่อเครื่องอ่าน"
 
 #: src/components/organisms/Kiosk.re.mjs:1633
 msgid "Connecting…"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:1199
-#~ msgid "Contact"
-#~ msgstr "ติดต่อ"
+msgstr "กำลังเชื่อมต่อ…"
 
 #: src/components/organisms/Kiosk.re.mjs:1489
 msgid "Copied"
@@ -228,21 +199,13 @@ msgstr "สร้างคลิปที่สะอาดและแชร์
 msgid "Delete clip"
 msgstr "ลบคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:943
-#~ msgid "Discard"
-#~ msgstr "ยกเลิก"
-
 #: src/components/organisms/Kiosk.re.mjs:2328
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/organisms/Kiosk.re.mjs:1300
-#~ msgid "Done reviewing"
-#~ msgstr "ดูเสร็จแล้ว"
-
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr ""
+msgstr "ดาวน์โหลด JSON สำหรับดีบัก"
 
 #: src/components/organisms/Kiosk.re.mjs:140
 msgid "Drop shot analysis"
@@ -268,17 +231,13 @@ msgstr "สิ้นสุดเซสชันและออก"
 msgid "End the session when you have collected enough shots."
 msgstr "สิ้นสุดเซสชันเมื่อเก็บข้อมูลช็อตเพียงพอแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:1204
-#~ msgid "Exit"
-#~ msgstr "ออก"
-
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr ""
+msgstr "บัตร FELICA · ทดสอบ"
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr ""
+msgstr "เครื่องอ่าน FELICA (ทดสอบ)"
 
 #: src/components/organisms/Kiosk.re.mjs:2517
 msgid "Finding the clearest camera moments and preparing your result."
@@ -286,11 +245,11 @@ msgstr "กำลังค้นหาช่วงกล้องที่ชั
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr ""
+msgstr "ดีบักความเข้มข้น"
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr ""
+msgstr "ตัดคลิปแรลลีเดือดอัตโนมัติแล้ว"
 
 #: src/components/organisms/Kiosk.re.mjs:1677
 msgid "KIOSK SETTINGS"
@@ -344,14 +303,6 @@ msgstr "ภายในเครื่อง"
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "วัดความเร็วเสิร์ฟและดูคลิปเสิร์ฟที่ตรวจจับได้"
 
-#: src/components/organisms/Kiosk.re.mjs:1274
-#~ msgid "Next"
-#~ msgstr "ถัดไป"
-
-#: src/components/organisms/Kiosk.re.mjs:1282
-#~ msgid "Next bounce clip"
-#~ msgstr "คลิปลูกเด้งถัดไป"
-
 #: src/components/organisms/Kiosk.re.mjs:4073
 msgid "No action selection is needed before starting."
 msgstr "ไม่จำเป็นต้องเลือกการกระทำก่อนเริ่ม"
@@ -365,7 +316,9 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "ไม่มีกล้อง: Challenge จะใช้คลิปทดสอบที่กำหนดไว้บนเซิร์ฟเวอร์"
 
 #: src/components/organisms/Kiosk.re.mjs:1778
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
 msgstr "ไม่พบกล้อง กรุณาเชื่อมต่อกล้องหรืออนุญาตการเข้าถึงกล้อง แล้วเปิดการตั้งค่าใหม่อีกครั้ง"
 
 #: src/components/organisms/Kiosk.re.mjs:2266
@@ -400,16 +353,13 @@ msgstr "เปิด"
 msgid "Open kiosk settings"
 msgstr "เปิดการตั้งค่าคีออสก์"
 
-#: src/components/organisms/Kiosk.re.mjs:1235
-#~ msgid "OUT"
-#~ msgstr "ออก"
-
 #: src/components/organisms/Kiosk.re.mjs:1298
 msgid "Overlay"
 msgstr "โอเวอร์เลย์"
 
 #: src/components/organisms/Kiosk.re.mjs:126
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "ซ้อนทับจุดที่ตรวจพบการเด้งบนภาพที่บัฟเฟอร์ไว้ และเล่นซ้ำได้ทุกจุด"
 
 #: src/components/organisms/Kiosk.re.mjs:2208
@@ -436,14 +386,6 @@ msgstr "เล่นการเสิร์ฟซ้ำ"
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "ชี้กล้องโทรศัพท์ไปที่โค้ดเพื่อเปิดสตรีมสดของคอร์ตนี้"
 
-#: src/components/organisms/Kiosk.re.mjs:1250
-#~ msgid "Previous"
-#~ msgstr "ก่อนหน้า"
-
-#: src/components/organisms/Kiosk.re.mjs:1254
-#~ msgid "Previous bounce clip"
-#~ msgstr "คลิปลูกเด้งก่อนหน้า"
-
 #: src/components/organisms/Kiosk.re.mjs:1784
 msgid "PROCESSING MODE"
 msgstr "โหมดการประมวลผล"
@@ -453,21 +395,13 @@ msgstr "โหมดการประมวลผล"
 msgid "Rally clip"
 msgstr "คลิปแรลลี่"
 
-#: src/components/organisms/Kiosk.re.mjs:925
-#~ msgid "Rally clip ready"
-#~ msgstr "คลิปแรลลี่พร้อมแล้ว"
-
 #: src/components/organisms/Kiosk.re.mjs:2105
 msgid "RECENT CLIPS"
 msgstr "คลิปล่าสุด"
 
 #: src/components/organisms/Kiosk.re.mjs:1654
 msgid "Retry"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:69
-#~ msgid "Review the latest bounce from multiple close-up moments."
-#~ msgstr "ดูลูกเด้งล่าสุดจากหลายมุมใกล้ชิด"
+msgstr "ลองอีกครั้ง"
 
 #: src/components/organisms/Kiosk.re.mjs:2361
 msgid "Rolling buffer"
@@ -530,8 +464,12 @@ msgid "Show a viewer QR code during the session"
 msgstr "แสดง QR code สำหรับผู้ชมระหว่างเซสชัน"
 
 #: src/components/organisms/Kiosk.re.mjs:1900
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
 msgstr ""
+"Sony RC-S300 ผ่าน USB แตะบัตร IC สำหรับระบบขนส่ง (Suica, PASMO, ICOCA, …) "
+"หรือโทรศัพท์ที่ตั้งเป็นบัตร Express Transit แล้ว ระบบจะแสดงรหัสบัตรขึ้นมา"
 
 #: src/components/organisms/Kiosk.re.mjs:4009
 msgid "Start analysis"
@@ -547,7 +485,7 @@ msgstr "เริ่มเซสชันสด"
 
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr ""
+msgstr "กำลังเริ่ม…"
 
 #: src/components/organisms/Kiosk.re.mjs:3975
 msgid "Stream on YouTube"
@@ -562,8 +500,12 @@ msgid "System default camera"
 msgstr "กล้องเริ่มต้นของระบบ"
 
 #: src/components/organisms/Kiosk.re.mjs:3774
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
-msgstr "ไม่พบคลิปทดสอบ — วางไฟล์ test_challenge.mov ในโฟลเดอร์ dinkhunt (ไม่ต้องรีสตาร์ทอะไร ระบบจะตรวจพบทันที)"
+msgid ""
+"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"ไม่พบคลิปทดสอบ — วางไฟล์ test_challenge.mov ในโฟลเดอร์ dinkhunt (ไม่ต้องรีสตาร์ทอะไร "
+"ระบบจะตรวจพบทันที)"
 
 #: src/components/organisms/Kiosk.re.mjs:1869
 msgid "Test mode"
@@ -573,17 +515,13 @@ msgstr "โหมดทดสอบ"
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "กล้องจะบันทึกการเล่นล่าสุดไว้พร้อมใช้งานตลอดเวลา"
 
-#: src/components/organisms/Kiosk.re.mjs:750
-#~ msgid "The rolling buffer continues while you review."
-#~ msgstr "บัฟเฟอร์แบบต่อเนื่องทำงานขณะที่คุณรีวิว"
-
 #: src/components/organisms/Kiosk.re.mjs:1837
 msgid "Thin client"
 msgstr "ไคลเอนต์แบบบาง"
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr ""
+msgstr "เบราว์เซอร์นี้ไม่รองรับ WebUSB — ใช้ Chrome หรือ Edge บนคอมพิวเตอร์เครื่องนี้"
 
 #: src/components/organisms/Kiosk.re.mjs:148
 msgid "Track drop-shot placement and reveal landing patterns."
@@ -592,7 +530,7 @@ msgstr "ติดตามตำแหน่ง drop-shot และเผยร�
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr ""
+msgstr "ปิด"
 
 #: src/components/organisms/Kiosk.re.mjs:2065
 msgid "Use latest buffered footage"
@@ -604,8 +542,84 @@ msgstr "URL สำหรับรับชม"
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr ""
+msgstr "กำลังรอบัตร"
 
 #: src/components/organisms/Kiosk.re.mjs:1289
 msgid "Zoom"
 msgstr "ซูม"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "{0}-second clip from the rolling buffer"
+#~ msgstr "คลิปความยาว {0} วินาทีจากบัฟเฟอร์ต่อเนื่อง"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "18-second clip · Rally 07"
+#~ msgstr "คลิป 18 วินาที · แรลลี 07"
+
+#: src/components/organisms/Kiosk.re.mjs:1213
+#~ msgid "Angle {0} of {1}"
+#~ msgstr "มุม {0} จาก {1}"
+
+#: src/components/organisms/Kiosk.re.mjs:1194
+#~ msgid "Approach"
+#~ msgstr "การเข้าหาลูก"
+
+#: src/components/organisms/Kiosk.re.mjs:1212
+#~ msgid "Bounce review"
+#~ msgstr "ตรวจสอบการเด้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:57
+#~ msgid "Check in or out"
+#~ msgstr "เช็คอินหรือเช็คเอาท์"
+
+#: src/components/organisms/Kiosk.re.mjs:1218
+#~ msgid "Clip and line-check actions are ready at any time."
+#~ msgstr "การคลิปและตรวจสอบเส้นพร้อมใช้งานได้ตลอดเวลา"
+
+#: src/components/organisms/Kiosk.re.mjs:1199
+#~ msgid "Contact"
+#~ msgstr "ติดต่อ"
+
+#: src/components/organisms/Kiosk.re.mjs:943
+#~ msgid "Discard"
+#~ msgstr "ยกเลิก"
+
+#: src/components/organisms/Kiosk.re.mjs:1300
+#~ msgid "Done reviewing"
+#~ msgstr "ดูเสร็จแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:1204
+#~ msgid "Exit"
+#~ msgstr "ออก"
+
+#: src/components/organisms/Kiosk.re.mjs:1274
+#~ msgid "Next"
+#~ msgstr "ถัดไป"
+
+#: src/components/organisms/Kiosk.re.mjs:1282
+#~ msgid "Next bounce clip"
+#~ msgstr "คลิปลูกเด้งถัดไป"
+
+#: src/components/organisms/Kiosk.re.mjs:1235
+#~ msgid "OUT"
+#~ msgstr "ออก"
+
+#: src/components/organisms/Kiosk.re.mjs:1250
+#~ msgid "Previous"
+#~ msgstr "ก่อนหน้า"
+
+#: src/components/organisms/Kiosk.re.mjs:1254
+#~ msgid "Previous bounce clip"
+#~ msgstr "คลิปลูกเด้งก่อนหน้า"
+
+#: src/components/organisms/Kiosk.re.mjs:925
+#~ msgid "Rally clip ready"
+#~ msgstr "คลิปแรลลี่พร้อมแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:69
+#~ msgid "Review the latest bounce from multiple close-up moments."
+#~ msgstr "ดูลูกเด้งล่าสุดจากหลายมุมใกล้ชิด"
+
+#: src/components/organisms/Kiosk.re.mjs:750
+#~ msgid "The rolling buffer continues while you review."
+#~ msgstr "บัฟเฟอร์แบบต่อเนื่องทำงานขณะที่คุณรีวิว"
