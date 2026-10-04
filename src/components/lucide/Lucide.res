@@ -809,3 +809,13 @@ module CalendarCheck = {
     ~\"aria-hidden": string=?,
   ) => React.element = "CalendarCheck"
 }
+
+module ListChecks = {
+  @module("lucide-react") @react.component
+  external make: (
+    ~size: int=?,
+    ~strokeWidth: float=?,
+    ~className: string=?,
+    ~\"aria-hidden": string=?,
+  ) => React.element = "ListChecks"
+}

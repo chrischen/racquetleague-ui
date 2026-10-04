@@ -2228,3 +2228,71 @@ msgstr "您的報名正在等待管理員審核"
 #~ msgstr ""
 #~ "您的評分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低於最低要求。您將被加入待處理列表。"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "預訂人"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "在 {0} 上開啟"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "此活動已合併到"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "另一個活動"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "聊天記錄保留在這裡。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "已合併到此活動。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "已併入："
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "它們的聊天記錄保留在各自頁面"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "{0} 個場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "1 個場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "已確認"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0} 個已確認"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "合併的活動"

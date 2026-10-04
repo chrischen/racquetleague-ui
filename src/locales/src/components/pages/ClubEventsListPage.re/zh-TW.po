@@ -1994,3 +1994,159 @@ msgstr "您的報名正在等待管理員審核"
 #~ msgstr ""
 #~ "您的評分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低於最低要求。您將被加入待處理列表。"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "預訂人"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "在 {0} 上開啟"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "此活動已合併到"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "另一個活動"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "聊天記錄保留在這裡。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "已合併到此活動。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "已併入："
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "它們的聊天記錄保留在各自頁面"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Select at least two events to merge."
+msgstr "請至少選擇兩個要合併的活動。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are at different venues."
+msgstr "這些活動的場館不同。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are for different sports."
+msgstr "這些活動的運動項目不同。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr "這些活動之間有空檔。只有時間重疊或緊接著的活動才能合併。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events don't all belong to this club."
+msgstr "其中有活動不屬於此俱樂部。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Only the club's owner and full members can merge its events."
+msgstr "只有俱樂部擁有者和正式會員可以合併其活動。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr "有人為其中多個活動付了款，因此無法合併。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr "其中有活動已取消或已合併。請重新整理後再試一次。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "發生錯誤，請再試一次。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Selected: {0}"
+msgstr "已選：{0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge"
+msgstr "合併"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge these events?"
+msgstr "合併這些活動？"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr "所有人都會移到合併後的活動，活動詳情也會合併。其他活動的頁面會導向合併後的活動，聊天記錄保留在原頁面。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Keep the title and settings from"
+msgstr "保留哪個活動的標題和設定"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Time"
+msgstr "時間"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Capacity"
+msgstr "名額"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "No limit"
+msgstr "不限"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select {0}"
+msgstr "選擇 {0}"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Done"
+msgstr "完成"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select to merge"
+msgstr "選擇以合併"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "{0} 個場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "1 個場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "場地預訂"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "已確認"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0} 個已確認"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "合併的活動"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr "所保留活動的主辦者在所選活動中還有一個相同的活動。請改為保留較早的那個。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr "所保留活動不會作為新報名接納的玩家（級別、智慧報名、費用）會進入該活動的待定名單。"

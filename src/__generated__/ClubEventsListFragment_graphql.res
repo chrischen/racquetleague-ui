@@ -7,6 +7,9 @@ module Types = {
   type rec fragment_defaultActivity = {
     @live id: string,
   }
+  and fragment_events_edges_node_activity = {
+    @live id: string,
+  }
   and fragment_events_edges_node_club = {
     @live id: string,
   }
@@ -24,8 +27,10 @@ module Types = {
     edges: option<array<option<fragment_events_edges_node_rsvps_edges>>>,
   }
   and fragment_events_edges_node = {
+    activity: option<fragment_events_edges_node_activity>,
     club: option<fragment_events_edges_node_club>,
     deleted: option<Util.Datetime.t>,
+    endDate: option<Util.Datetime.t>,
     @live id: string,
     listed: option<bool>,
     location: option<fragment_events_edges_node_location>,
@@ -34,6 +39,7 @@ module Types = {
     shadow: option<bool>,
     startDate: option<Util.Datetime.t>,
     timezone: option<string>,
+    title: option<string>,
     fragmentRefs: RescriptRelay.fragmentRefs<[ | #PkEventRow_event]>,
   }
   and fragment_events_edges = {
@@ -49,11 +55,17 @@ module Types = {
     edges: option<array<option<fragment_events_edges>>>,
     pageInfo: fragment_events_pageInfo,
   }
+  and fragment_viewerMembership = {
+    isAdmin: option<bool>,
+    isOwner: option<bool>,
+    status: option<RelaySchemaAssets_graphql.enum_T>,
+  }
   type fragment = {
     defaultActivity: option<fragment_defaultActivity>,
     events: fragment_events,
     @live id: string,
     slug: option<string>,
+    viewerMembership: option<fragment_viewerMembership>,
   }
 }
 
@@ -62,7 +74,7 @@ module Internal = {
   type fragmentRaw
   @live
   let fragmentConverter: Js.Dict.t<Js.Dict.t<Js.Dict.t<string>>> = %raw(
-    json`{"__root":{"events_edges_node_startDate":{"c":"Util.Datetime"},"events_edges_node_deleted":{"c":"Util.Datetime"},"events_edges_node":{"f":""}}}`
+    json`{"__root":{"events_edges_node_startDate":{"c":"Util.Datetime"},"events_edges_node_endDate":{"c":"Util.Datetime"},"events_edges_node_deleted":{"c":"Util.Datetime"},"events_edges_node":{"f":""}}}`
   )
   @live
   let fragmentConverterMap = {
@@ -112,6 +124,21 @@ module Utils = {
     }
 
 
+  @live
+  external t_toString: RelaySchemaAssets_graphql.enum_T => string = "%identity"
+  @live
+  external t_input_toString: RelaySchemaAssets_graphql.enum_T_input => string = "%identity"
+  @live
+  let t_decode = (enum: RelaySchemaAssets_graphql.enum_T): option<RelaySchemaAssets_graphql.enum_T_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let t_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_T_input> => {
+    t_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -217,6 +244,38 @@ return {
       "storageKey": null
     },
     {
+      "alias": null,
+      "args": null,
+      "concreteType": "Membership",
+      "kind": "LinkedField",
+      "name": "viewerMembership",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isAdmin",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isOwner",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "status",
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
+    },
+    {
       "alias": "events",
       "args": [
         {
@@ -267,7 +326,21 @@ return {
                   "alias": null,
                   "args": null,
                   "kind": "ScalarField",
+                  "name": "title",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
                   "name": "startDate",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "endDate",
                   "storageKey": null
                 },
                 {
@@ -282,6 +355,16 @@ return {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "maxRsvps",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "concreteType": "Activity",
+                  "kind": "LinkedField",
+                  "name": "activity",
+                  "plural": false,
+                  "selections": (v2/*: any*/),
                   "storageKey": null
                 },
                 {

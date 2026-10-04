@@ -2010,3 +2010,159 @@ msgstr "참가 신청이 관리자 승인을 기다리고 있습니다"
 #~ msgstr ""
 #~ "레이팅 {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi})이 최소값보다 낮습니다. 대기 목록에 배치됩니다."
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "예약"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "예약"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "예약자"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "{0}에서 열기"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "이 이벤트가 통합된 곳:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "다른 이벤트"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "채팅은 여기에 남아 있습니다."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "이(가) 이 이벤트에 통합되었습니다."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "통합된 이벤트:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "각 채팅은 원래 페이지에 남아 있습니다"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Select at least two events to merge."
+msgstr "통합할 이벤트를 두 개 이상 선택하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are at different venues."
+msgstr "장소가 다른 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are for different sports."
+msgstr "종목이 다른 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr "이벤트 사이에 빈 시간이 있습니다. 시간이 겹치거나 바로 이어지는 이벤트만 통합할 수 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events don't all belong to this club."
+msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Only the club's owner and full members can merge its events."
+msgstr "클럽 소유자와 정회원만 이벤트를 통합할 수 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr "여러 이벤트에 결제한 참가자가 있어 통합할 수 없습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr "취소되었거나 이미 통합된 이벤트가 있습니다. 새로고침 후 다시 시도하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "문제가 발생했습니다. 다시 시도하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Selected: {0}"
+msgstr "선택됨: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge"
+msgstr "통합"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge these events?"
+msgstr "이 이벤트들을 통합할까요?"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr "모든 참가자가 통합된 이벤트로 이동하고 세부 정보가 합쳐집니다. 다른 이벤트의 페이지는 통합된 이벤트로 연결되며, 채팅은 원래 페이지에 남습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Keep the title and settings from"
+msgstr "제목과 설정을 유지할 이벤트"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Time"
+msgstr "시간"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Capacity"
+msgstr "정원"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "No limit"
+msgstr "제한 없음"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select {0}"
+msgstr "{0} 선택"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Done"
+msgstr "완료"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select to merge"
+msgstr "선택해서 통합"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "코트 예약 {0}건"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "코트 예약 1건"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "코트 예약"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "코트 예약"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "확정"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0}건 확정"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "통합된 이벤트"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr "유지하려는 이벤트의 주최자가 선택한 이벤트 중에 같은 이벤트를 하나 더 갖고 있습니다. 대신 더 이른 이벤트를 유지하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr "유지하는 이벤트가 새 참가 신청으로 받아들이지 않을 사람(레벨, 스마트 RSVP, 요금)은 그 이벤트의 보류 목록에 들어갑니다."

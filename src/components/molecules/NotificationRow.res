@@ -118,6 +118,9 @@ let synthesizeTitle = (activityType: string, ~details: option<string>): string =
   | "rsvp_promoted" => ts`Off Waitlist`
   | "rsvp_deleted" => ts`Left Event`
   | "rsvp_removed" => ts`Removed from Event`
+  // The event's times, capacity or details changed: sent when events are
+  // merged into it, or court bookings added to or cancelled from it.
+  | "details_updated" => ts`Event Updated`
   | "user_joined_club" => ts`Joined Club`
   | "direct" => ts`New message`
   | "direct_invite" => ts`Invitation`
@@ -192,6 +195,11 @@ module Icon = {
         "bg-violet-100 dark:bg-violet-900/30",
         "text-violet-600 dark:text-violet-400",
         <Lucide.Mail className=iconSize />,
+      )
+    | "details_updated" => (
+        "bg-sky-100 dark:bg-sky-900/30",
+        "text-sky-600 dark:text-sky-400",
+        <Lucide.Calendar className=iconSize />,
       )
     | "event_status" =>
       switch details {

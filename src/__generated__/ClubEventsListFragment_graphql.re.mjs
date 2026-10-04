@@ -10,7 +10,7 @@ import * as ClubEventsListRefetchQuery_graphql from "./ClubEventsListRefetchQuer
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"events_edges_node_startDate":{"c":"Util.Datetime"},"events_edges_node_deleted":{"c":"Util.Datetime"},"events_edges_node":{"f":""}}};
+var fragmentConverter = {"__root":{"events_edges_node_startDate":{"c":"Util.Datetime"},"events_edges_node_endDate":{"c":"Util.Datetime"},"events_edges_node_deleted":{"c":"Util.Datetime"},"events_edges_node":{"f":""}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -52,8 +52,21 @@ function getConnectionNodes(connection) {
   }
 }
 
+function t_decode($$enum) {
+  if ($$enum === "Pending" || $$enum === "Active" || $$enum === "Rejected") {
+    return $$enum;
+  }
+  
+}
+
+function t_fromString(str) {
+  return t_decode(str);
+}
+
 var Utils = {
-  getConnectionNodes: getConnectionNodes
+  getConnectionNodes: getConnectionNodes,
+  t_decode: t_decode,
+  t_fromString: t_fromString
 };
 
 function makeNode(rescript_graphql_node_ClubEventsListRefetchQuery) {
@@ -154,6 +167,38 @@ return {
       "storageKey": null
     },
     {
+      "alias": null,
+      "args": null,
+      "concreteType": "Membership",
+      "kind": "LinkedField",
+      "name": "viewerMembership",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isAdmin",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isOwner",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "status",
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
+    },
+    {
       "alias": "events",
       "args": [
         {
@@ -204,7 +249,21 @@ return {
                   "alias": null,
                   "args": null,
                   "kind": "ScalarField",
+                  "name": "title",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
                   "name": "startDate",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "endDate",
                   "storageKey": null
                 },
                 {
@@ -219,6 +278,16 @@ return {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "maxRsvps",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "concreteType": "Activity",
+                  "kind": "LinkedField",
+                  "name": "activity",
+                  "plural": false,
+                  "selections": (v2/*: any*/),
                   "storageKey": null
                 },
                 {

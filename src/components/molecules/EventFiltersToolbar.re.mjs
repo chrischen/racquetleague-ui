@@ -91,10 +91,18 @@ var Controls = {
 
 function EventFiltersToolbar(props) {
   return JsxRuntime.jsx("section", {
-              children: JsxRuntime.jsx("div", {
-                    children: JsxRuntime.jsx(EventFiltersToolbar$Controls, {
-                          filters: props.filters
-                        }),
+              children: JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsx(EventFiltersToolbar$Controls, {
+                            filters: props.filters
+                          }),
+                      Core__Option.getOr(Core__Option.map(props.trailing, (function (el) {
+                                  return JsxRuntime.jsx("div", {
+                                              children: el,
+                                              className: "ml-auto flex items-center"
+                                            });
+                                })), null)
+                    ],
                     className: "flex flex-wrap items-center gap-1.5"
                   }),
               "aria-label": t`Event filters`,

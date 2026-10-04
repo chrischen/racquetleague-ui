@@ -1662,3 +1662,71 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 #~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
 #~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
 #~ "chờ."
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "Lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "Lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "người đặt"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "Mở trên {0}"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "Sự kiện này đã được gộp vào"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "một sự kiện khác"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "Trò chuyện của sự kiện vẫn ở đây."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "đã được gộp vào sự kiện này."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "Đã gộp:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "trò chuyện vẫn ở trang riêng của từng sự kiện"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "{0} lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "1 lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "Đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "Đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "Đã xác nhận"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0} đã xác nhận"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "Gộp cùng"

@@ -3,21 +3,24 @@
 import * as Util from "../shared/Util.re.mjs";
 import * as React from "react";
 import * as Button from "../catalyst/Button.re.mjs";
+import * as Router from "../shared/Router.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as EventTag from "../atoms/EventTag.re.mjs";
-import * as InstallPwa from "../shared/InstallPwa.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as UseEditable from "../../helpers/UseEditable.re.mjs";
 import * as Core from "@lingui/core";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as Core$1 from "@linaria/core";
+import * as EventBookings from "../molecules/EventBookings.re.mjs";
 import * as PkRSVPSection from "../organisms/PkRSVPSection.re.mjs";
 import * as PullToRefresh from "../shared/PullToRefresh.re.mjs";
 import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 import * as EditableSection from "../molecules/EditableSection.re.mjs";
+import * as EventMergeNotes from "../molecules/EventMergeNotes.re.mjs";
 import * as PkEventMessages from "../organisms/PkEventMessages.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
@@ -258,37 +261,6 @@ function PkEventPage$EventTitleSection(props) {
         return false;
       });
   var setUrlCopied = match[1];
-  var match$1 = $$event.shadow;
-  var match$2 = $$event.externalUrl;
-  var tmp;
-  var exit = 0;
-  if (match$1 !== undefined && match$1) {
-    tmp = null;
-  } else {
-    exit = 1;
-  }
-  if (exit === 1) {
-    tmp = match$2 !== undefined ? JsxRuntime.jsxs("a", {
-            children: [
-              t`Booked on ${Util.externalSource(match$2)}`,
-              JsxRuntime.jsx(LucideReact.ExternalLink, {
-                    size: 12,
-                    "aria-hidden": "true"
-                  })
-            ],
-            className: "mt-1 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#5f8618] underline-offset-2 hover:underline dark:text-[#bdf25d]",
-            href: match$2,
-            rel: "noopener noreferrer",
-            target: "_blank",
-            onClick: (function (e) {
-                if (InstallPwa.openInSystemSafari(match$2)) {
-                  e.preventDefault();
-                  return ;
-                }
-                
-              })
-          }) : null;
-  }
   return JsxRuntime.jsxs("div", {
               children: [
                 JsxRuntime.jsxs("div", {
@@ -390,7 +362,6 @@ function PkEventPage$EventTitleSection(props) {
                                         })), "???円"),
                               className: "mt-1 font-mono text-xs text-gray-600 dark:text-gray-300"
                             }),
-                        tmp,
                         JsxRuntime.jsx(ResponsiveTooltip.Provider.make, {
                               children: JsxRuntime.jsxs("div", {
                                     children: [
@@ -412,6 +383,9 @@ function PkEventPage$EventTitleSection(props) {
                                     ],
                                     className: "mt-2 flex flex-wrap items-center gap-1.5"
                                   })
+                            }),
+                        JsxRuntime.jsx(EventMergeNotes.make, {
+                              event: $$event.fragmentRefs
                             })
                       ],
                       className: "px-4 py-4"
@@ -427,10 +401,14 @@ var EventTitleSection = {
 };
 
 function PkEventPage$EventLocationSection(props) {
+  var __bookings = props.bookings;
+  var __bookingsSummary = props.bookingsSummary;
   var __availability = props.availability;
   var courtStatus = props.courtStatus;
   var loc = props.loc;
   var availability = __availability !== undefined ? Caml_option.valFromOption(__availability) : null;
+  var bookingsSummary = __bookingsSummary !== undefined ? Caml_option.valFromOption(__bookingsSummary) : null;
+  var bookings = __bookings !== undefined ? Caml_option.valFromOption(__bookings) : null;
   var match = React.useState(function () {
         return false;
       });
@@ -481,7 +459,8 @@ function PkEventPage$EventLocationSection(props) {
                                 JsxRuntime.jsx("span", {
                                       children: name,
                                       className: "block truncate text-sm font-semibold text-gray-900 dark:text-gray-100"
-                                    })
+                                    }),
+                                bookingsSummary
                               ],
                               className: "min-w-0"
                             }),
@@ -511,6 +490,7 @@ function PkEventPage$EventLocationSection(props) {
                     }),
                 expanded ? JsxRuntime.jsxs("div", {
                         children: [
+                          bookings,
                           Core__Option.getOr(Core__Option.map(loc.details, (function (d) {
                                       var isTruncatable = d.length > 100;
                                       var displayText = !showFullDetails && isTruncatable ? d.slice(0, 100) : d;
@@ -1117,7 +1097,13 @@ function PkEventPage$Inner(props) {
                                 availability: Caml_option.some($$event.viewerIsAdmin ? JsxRuntime.jsx(EventLocationAvailability.make, {
                                             event: $$event.fragmentRefs,
                                             genericCourtName: genericCourtName
-                                          }) : null)
+                                          }) : null),
+                                bookingsSummary: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsx(EventBookings.Summary.make, {
+                                            event: $$event.fragmentRefs
+                                          })),
+                                bookings: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsx(EventBookings.make, {
+                                            event: $$event.fragmentRefs
+                                          }))
                               }) : null,
                         JsxRuntime.jsx(PkRSVPSection.make, {
                               event: $$event.fragmentRefs,
@@ -1280,6 +1266,25 @@ function PkEventPage(props) {
   var queryFragmentRefs = match$1.fragmentRefs;
   var viewer = match$1.viewer;
   var $$event = match$1.event;
+  var match$2 = ReactRouterDom.useSearchParams();
+  var navigate = LangProvider.Router.useNavigate();
+  var stay = Core__Option.isSome(Router.SearchParams.get(match$2[0], "stay"));
+  var mergedInto = Core__Option.map(Core__Option.flatMap($$event, (function (e) {
+              return e.mergedInto;
+            })), (function (e) {
+          return e.id;
+        }));
+  React.useEffect((function () {
+          if (mergedInto !== undefined && !stay) {
+            navigate("/events/" + mergedInto, {
+                  replace: true
+                });
+          }
+          
+        }), [
+        mergedInto,
+        stay
+      ]);
   var onRefresh = function () {
     return new Promise((function (resolve, param) {
                   $$fetch(environment, {

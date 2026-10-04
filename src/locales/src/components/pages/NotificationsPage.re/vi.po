@@ -93,3 +93,7 @@ msgstr "Bạn đã xem hết rồi"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "Cập nhật Trạng thái"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr "Sự kiện đã cập nhật"

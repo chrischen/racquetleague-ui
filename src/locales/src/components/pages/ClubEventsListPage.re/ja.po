@@ -2034,3 +2034,159 @@ msgstr "あなたの参加登録は管理者の承認待ちです"
 #~ "あなたのレーティング {viewerOrdinalStr} ～ {viewerMuStr}（DUPR "
 #~ "{viewerDuprLo} ～ {viewerDuprHi}）は最低基準を下回っています。保留リストに"
 #~ "追加されます。"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "予約"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "予約"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "予約者"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "{0}で開く"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "このイベントの統合先:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "別のイベント"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "チャットはこちらに残ります。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "は、このイベントに統合されました。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "統合されたイベント:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "各チャットは元のページに残ります"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Select at least two events to merge."
+msgstr "統合するイベントを2つ以上選んでください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are at different venues."
+msgstr "会場が異なるイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are for different sports."
+msgstr "競技が異なるイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr "イベントの間に空き時間があります。時間が重なるか、続いているイベントだけを統合できます。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events don't all belong to this club."
+msgstr "このクラブ以外のイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Only the club's owner and full members can merge its events."
+msgstr "イベントを統合できるのは、クラブのオーナーと正会員だけです。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr "複数のイベントに支払い済みの参加者がいるため、統合できません。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr "キャンセル済みまたは統合済みのイベントがあります。更新してもう一度お試しください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Selected: {0}"
+msgstr "選択中: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge"
+msgstr "統合"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge these events?"
+msgstr "これらのイベントを統合しますか？"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr "参加者全員が統合後のイベントに移り、詳細はまとめられます。他のイベントのページは統合後のイベントに移動し、チャットは元のページに残ります。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Keep the title and settings from"
+msgstr "タイトルと設定を残すイベント"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Time"
+msgstr "時間"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Capacity"
+msgstr "定員"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "No limit"
+msgstr "制限なし"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select {0}"
+msgstr "{0}を選択"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Done"
+msgstr "完了"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select to merge"
+msgstr "選択して統合"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "コート予約 {0}件"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "コート予約 1件"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "コート予約"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "コート予約"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "確定"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0}件確定"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "統合イベント"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr "残すイベントの主催者は、選択の中に同じ内容のイベントをもう1つ持っています。代わりに早い方を残してください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr "残すイベントが新規の参加申込として受け入れない人（レベル、スマートRSVP、料金）は、そのイベントの保留リストに入ります。"

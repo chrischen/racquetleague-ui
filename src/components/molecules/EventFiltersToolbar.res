@@ -73,12 +73,18 @@ module Controls = {
   }
 }
 
+// `trailing` sits at the toolbar's far end (the club schedule's Select).
 @react.component
-let make = (~filters: eventFilters) => {
+let make = (~filters: eventFilters, ~trailing: option<React.element>=?) => {
   let ts = Lingui.UtilString.t
   <section
     ariaLabel={ts`Event filters`}
     className="border-b border-gray-200 bg-gray-50/70 px-4 py-2 dark:border-[#2a2b30] dark:bg-[#1e1f23]/70 md:px-6">
-    <div className="flex flex-wrap items-center gap-1.5"> <Controls filters /> </div>
+    <div className="flex flex-wrap items-center gap-1.5">
+      <Controls filters />
+      {trailing
+      ->Option.map(el => <div className="ml-auto flex items-center"> el </div>)
+      ->Option.getOr(React.null)}
+    </div>
   </section>
 }

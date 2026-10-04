@@ -238,6 +238,13 @@ type Club implements Node {
 
   """Community stats for this club, for its default activity."""
   stats: LeagueClubStat
+
+  """
+  * The viewer's membership row, whatever its status (the UI shows a pending
+     * request as such). `isOwner` and `isAdmin` say what the viewer may do, so
+     * they are true only while the membership is active, as every server-side
+     * check requires; a pending or rejected row reports both false.
+  """
   viewerMembership: Membership
 }
 
@@ -487,6 +494,15 @@ type EvaluateSmartRsvpsResult implements HasErrors {
 
 type Event implements Node {
   activity: Activity
+
+  """
+  The court bookings this event was made from, earliest first: several when
+   courts or back-to-back slots were grouped into it. Only the event's
+   participants (its host, anyone with an RSVP, its club's full members) see
+   them, since they carry confirmation numbers; for anyone else, and for a
+   venue's session, this is empty.
+  """
+  bookings: [EventBooking!]!
   cancelDeadline: Int
 
   """
@@ -518,15 +534,26 @@ type Event implements Node {
    email. For a session the venue runs (a shadow event) it is the session's
    public page, where it is joined, and anyone who can see the event gets it.
    For a court it is the booking's own page, whose address carries the
-   confirmation number, so only the event's admins (the booker, club admins)
-   get it; everyone else gets null. Resolved per event, so ask for it on a
-   single event rather than a list.
+   confirmation number, so only the event's participants (its host, anyone with
+   an RSVP, its club's full members) get it; everyone else gets null. Resolved
+   per event, so ask for it on a single event rather than a list.
   """
   externalUrl: String
   id: ID!
   listed: Boolean
   location: Location
   maxRsvps: Int
+
+  """
+  The events merged into this one, earliest first. Each keeps its own chat.
+  """
+  mergedFrom: [Event!]!
+
+  """
+  For an event merged into another: that event. Its page should open that
+   one instead.
+  """
+  mergedInto: Event
   minRating: Float
   owner: User
   price: Int
@@ -546,6 +573,29 @@ type Event implements Node {
   viewerHasRsvp: Boolean
   viewerIsAdmin: Boolean!
   viewerIsBanned: Boolean
+}
+
+"""A court booking an event was made from (an imported booking email)."""
+type EventBooking {
+  """Who booked it, when known."""
+  bookedBy: User
+
+  """Cancelled, while the event goes on with its other bookings."""
+  cancelled: Boolean!
+
+  """The court, as the booking names it."""
+  court: String
+  endDate: Datetime!
+
+  """The booking site, e.g. "picklr"."""
+  provider: String
+
+  """Its confirmation number."""
+  reference: String
+  startDate: Datetime!
+
+  """Its own page on the booking site."""
+  url: String
 }
 
 """A connection to users."""
@@ -690,6 +740,12 @@ type ImportedReservation {
 
   """The event the booking became."""
   event: Event
+
+  """
+  True when the court booking went into an event other bookings made (a
+     second court at the same time, the next slot), which now covers them all.
+  """
+  grouped: Boolean!
 
   """
   True when someone else had already imported this session or court and
@@ -1105,6 +1161,21 @@ type MembershipEdge {
   node: Membership
 }
 
+input MergeEventsInput {
+  """The events to merge: at least two, all one club's."""
+  eventIds: [ID!]!
+
+  """The one whose title and settings the merged event keeps."""
+  keepEventId: ID!
+}
+
+type MergeEventsResult implements HasErrors {
+  errors: [Error!]
+
+  """The merged event."""
+  event: Event
+}
+
 type Message {
   createdAt: String!
   id: ID!
@@ -1232,6 +1303,21 @@ type Mutation {
   markAllInboxRead: MarkInboxReadResult!
   markInboxRead(lastReadMessageId: ID!): MarkInboxReadResult!
   markRsvpPaid(eventId: ID!, userId: ID!): MarkRsvpPaidResult!
+
+  """
+  Merge a club's events into one: the kept event takes the others'
+   attendees (each person keeps one place, payments and all) and match results,
+   covers all their times, gets the most capacity in use at once, and adds their
+   details to its own. The others are cancelled and their links lead to it;
+   their chat stays with them. The viewer, a full member of the club, becomes
+   its owner, and everyone on it is told. Only events of one club, at one venue
+   and for one sport, whose times overlap or meet with no gap. Error codes:
+   NOT_LOGGED_IN, NOT_ALLOWED, TOO_FEW, DIFFERENT_CLUB, DIFFERENT_VENUE,
+   DIFFERENT_SPORT, NOT_CONTIGUOUS, UNAVAILABLE (missing, cancelled, already
+   merged, or a venue's session), PAYMENT_CONFLICT (someone has payments on two
+   of them), OWNER_CONFLICT (the viewer already hosts an identical event).
+  """
+  mergeEvents(input: MergeEventsInput!): MergeEventsResult!
   processEventPayment(eventId: ID!): ProcessEventPaymentResult!
 
   """

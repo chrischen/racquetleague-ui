@@ -93,3 +93,7 @@ msgstr "すべて確認済みです"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "ステータス更新"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr "イベント更新"

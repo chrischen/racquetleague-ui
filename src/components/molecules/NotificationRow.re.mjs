@@ -125,6 +125,8 @@ function synthesizeTitle(activityType, details) {
   switch (activityType) {
     case "comment_added" :
         return t`New Comment`;
+    case "details_updated" :
+        return t`Event Updated`;
     case "direct" :
         return t`New message`;
     case "direct_invite" :
@@ -173,6 +175,15 @@ function NotificationRow$Icon(props) {
           "bg-sky-100 dark:bg-sky-900/30",
           "text-sky-600 dark:text-sky-400",
           JsxRuntime.jsx(LucideReact.MessageCircle, {
+                className: iconSize
+              })
+        ];
+        break;
+    case "details_updated" :
+        match = [
+          "bg-sky-100 dark:bg-sky-900/30",
+          "text-sky-600 dark:text-sky-400",
+          JsxRuntime.jsx(LucideReact.Calendar, {
                 className: iconSize
               })
         ];

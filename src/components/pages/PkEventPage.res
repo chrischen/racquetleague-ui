@@ -40,9 +40,15 @@ module EventQuery = %relay(`
       deleted
       shadow
       # The venue's page for an imported session (the footer links there
-      # instead of offering to join), or, for the event's admins, a court
-      # booking's own page (linked under the title).
+      # instead of offering to join), or, for the event's participants, a
+      # court booking's own page (EventBookings lists it under the title).
       externalUrl
+      # Merged into another event: the page redirects there.
+      mergedInto {
+        id
+      }
+      ...EventBookings_event
+      ...EventMergeNotes_event
       details
       maxRsvps
       minRating
@@ -345,25 +351,6 @@ module EventTitleSection = {
           ->Option.getOr("???円")
           ->React.string}
         </p>
-        /* Where a court was booked. The API returns a court booking's own
-           page only to the event's admins; a shadow event's page is in the
-           footer instead. */
-        {switch (event.shadow, event.externalUrl) {
-        | (Some(true), _) | (_, None) => React.null
-        | (_, Some(url)) =>
-          <a
-            href=url
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e =>
-              if InstallPwa.openInSystemSafari(url) {
-                ReactEvent.Mouse.preventDefault(e)
-              }}
-            className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#5f8618] underline-offset-2 hover:underline dark:text-[#bdf25d]">
-            {ts`Booked on ${Util.externalSource(url)}`->React.string}
-            <Lucide.ExternalLink size=12 \"aria-hidden"="true" />
-          </a>
-        }}
         <ResponsiveTooltip.Provider>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {event.listed == Some(false) ? <EventTag tag="unlisted" /> : React.null}
@@ -377,6 +364,8 @@ module EventTitleSection = {
             ->React.array}
           </div>
         </ResponsiveTooltip.Provider>
+        /* Events merged into this one, or the one this was merged into. */
+        <EventMergeNotes event=event.fragmentRefs />
       </div>
       sponsor
     </div>
@@ -393,6 +382,10 @@ module EventLocationSection = {
     ~courtStatus: option<bool>,
     // Court availability for this venue, already gated by the caller.
     ~availability: React.element=React.null,
+    // The court bookings the event was made from (EventBookings): a line for
+    // the header, and the block the open section starts with.
+    ~bookingsSummary: React.element=React.null,
+    ~bookings: React.element=React.null,
   ) => {
     let ts = Lingui.UtilString.t
     let (expanded, setExpanded) = React.useState(() => false)
@@ -418,6 +411,7 @@ module EventLocationSection = {
           <span className="block truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
             {name->React.string}
           </span>
+          bookingsSummary
         </span>
         <span className="flex flex-shrink-0 items-center gap-2">
           {switch courtStatus {
@@ -444,6 +438,7 @@ module EventLocationSection = {
       </button>
       {expanded
         ? <div className="border-t border-gray-200 px-4 pb-4 pt-3 dark:border-[#2a2b30]">
+            bookings
             {loc.details
             ->Option.map(d => {
               let limit = 100
@@ -913,6 +908,15 @@ module Inner = {
             <EventLocationSection
               loc
               courtStatus
+              // The court bookings it was made from. The API lists them only
+              // for the event's participants; a shadow event's page is in the
+              // footer instead.
+              bookingsSummary={event.shadow == Some(true)
+                ? React.null
+                : <EventBookings.Summary event=event.fragmentRefs />}
+              bookings={event.shadow == Some(true)
+                ? React.null
+                : <EventBookings event=event.fragmentRefs />}
               availability={event.viewerIsAdmin
                 ? <EventLocationAvailability event={event.fragmentRefs} genericCourtName />
                 : React.null}
@@ -1074,6 +1078,19 @@ let make = () => {
   let {event, viewer, fragmentRefs: queryFragmentRefs} = EventQuery.usePreloaded(
     ~queryRef=query.data,
   )
+  let (params, _) = Router.useSearchParams()
+  let navigate = LangProvider.Router.useNavigate()
+  // An event merged into another opens that one; `?stay` keeps the old page
+  // (its chat lives there, and the merged event's "Combined with" links here).
+  let stay = params->Router.SearchParams.get("stay")->Option.isSome
+  let mergedInto = event->Option.flatMap(e => e.mergedInto)->Option.map(e => e.id)
+  React.useEffect2(() => {
+    switch (mergedInto, stay) {
+    | (Some(target), false) => navigate("/events/" ++ target, Some({replace: true}))
+    | _ => ()
+    }
+    None
+  }, (mergedInto, stay))
   let onRefresh = () => {
     Js.Promise.make((~resolve, ~reject as _) => {
       let _ = EventQuery.fetch(
@@ -1087,7 +1104,9 @@ let make = () => {
   <WaitForMessages>
     {() =>
       event
-      ->Option.map(event => <Inner event viewer queryFragmentRefs onRefresh asPage=true />)
+      ->Option.map(event =>
+        <Inner event viewer queryFragmentRefs onRefresh asPage=true />
+      )
       ->Option.getOr(<div className="p-6 text-center text-gray-500"> {t`Event not found`} </div>)}
   </WaitForMessages>
 }

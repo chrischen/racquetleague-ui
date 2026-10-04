@@ -544,6 +544,18 @@ and input_LocationInput_nullable = {
 }
 
 @live
+and input_MergeEventsInput = {
+  eventIds: array<string>,
+  keepEventId: string,
+}
+
+@live
+and input_MergeEventsInput_nullable = {
+  eventIds: array<string>,
+  keepEventId: string,
+}
+
+@live
 and input_OverlapScopeInput = {
   activityId: string,
   clubId?: string,

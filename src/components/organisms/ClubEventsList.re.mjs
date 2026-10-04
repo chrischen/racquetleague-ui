@@ -17,12 +17,14 @@ import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LocationClub from "../shared/LocationClub.re.mjs";
 import * as LucideReact from "lucide-react";
+import * as Core from "@linaria/core";
 import * as DrawerContext from "../shared/DrawerContext.re.mjs";
 import * as LevelTagPills from "../atoms/LevelTagPills.re.mjs";
 import * as PkEventDrawer from "./PkEventDrawer.re.mjs";
 import * as PlayIntentRow from "../molecules/PlayIntentRow.re.mjs";
 import * as EventsListView from "../shared/EventsListView.re.mjs";
 import * as UseProfileGate from "../../helpers/UseProfileGate.re.mjs";
+import * as ClubEventsMerge from "./ClubEventsMerge.re.mjs";
 import * as CreateEventLink from "../shared/CreateEventLink.re.mjs";
 import * as EventsListUtils from "../shared/EventsListUtils.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
@@ -69,8 +71,14 @@ function useBlockingPagination(fRef) {
   return RescriptRelay_Fragment.useBlockingPaginationFragment(ClubEventsListFragment_graphql.node, fRef, convertFragment, convertRefetchVariables);
 }
 
+var Fragment_t_decode = ClubEventsListFragment_graphql.Utils.t_decode;
+
+var Fragment_t_fromString = ClubEventsListFragment_graphql.Utils.t_fromString;
+
 var Fragment = {
   getConnectionNodes: getConnectionNodes,
+  t_decode: Fragment_t_decode,
+  t_fromString: Fragment_t_fromString,
   Types: undefined,
   Operation: undefined,
   convertFragment: convertFragment,
@@ -136,6 +144,7 @@ function hasOpenSpots(edge) {
 }
 
 function ClubEventsList$Day(props) {
+  var selection = props.selection;
   var selectedLocationId = props.selectedLocationId;
   var onHoverLocation = props.onHoverLocation;
   var onEventClick = props.onEventClick;
@@ -216,21 +225,55 @@ function ClubEventsList$Day(props) {
                 events.map(function (edge, idx) {
                       var max = edge.maxRsvps;
                       var waitlistCount = max !== undefined ? Math.max(0, mainRsvpCount(edge) - max | 0) : 0;
-                      return JsxRuntime.jsx(PkEventRow.make, {
-                                  event: edge.fragmentRefs,
-                                  user: viewerUser,
-                                  isLastInGroup: idx === (events.length - 1 | 0),
-                                  onEventClick: onEventClick,
-                                  onHoverLocation: onHoverLocation,
-                                  dimmed: Core__Option.getOr(Core__Option.map(selectedLocationId, (function (selId) {
-                                              return Core__Option.getOr(Core__Option.map(Core__Option.flatMap(edge.location, (function (l) {
-                                                                    return l.id;
-                                                                  })), (function (lid) {
-                                                                return lid !== selId;
-                                                              })), false);
-                                            })), false),
-                                  waitlistCount: waitlistCount,
-                                  query: query
+                      var row = JsxRuntime.jsx(PkEventRow.make, {
+                            event: edge.fragmentRefs,
+                            user: viewerUser,
+                            isLastInGroup: idx === (events.length - 1 | 0),
+                            onEventClick: onEventClick,
+                            onHoverLocation: onHoverLocation,
+                            dimmed: Core__Option.getOr(Core__Option.map(selectedLocationId, (function (selId) {
+                                        return Core__Option.getOr(Core__Option.map(Core__Option.flatMap(edge.location, (function (l) {
+                                                              return l.id;
+                                                            })), (function (lid) {
+                                                          return lid !== selId;
+                                                        })), false);
+                                      })), false),
+                            waitlistCount: waitlistCount,
+                            query: query
+                          });
+                      var tmp;
+                      if (selection !== undefined) {
+                        if (Core__Option.isSome(edge.deleted) || Caml_obj.equal(edge.shadow, true)) {
+                          tmp = JsxRuntime.jsx("div", {
+                                className: "absolute inset-0 z-30 cursor-not-allowed bg-white/60 dark:bg-[#18191c]/60"
+                              });
+                        } else {
+                          var checked = selection.isSelected(edge.id);
+                          tmp = JsxRuntime.jsx("button", {
+                                children: JsxRuntime.jsx("span", {
+                                      children: checked ? JsxRuntime.jsx(LucideReact.Check, {
+                                              size: 16
+                                            }) : null,
+                                      className: Core.cx("flex h-6 w-6 items-center justify-center rounded-md border shadow-sm", checked ? "border-[#94c93a] bg-[#bdf25d] text-black" : "border-gray-300 bg-white dark:border-gray-600 dark:bg-[#18191c]")
+                                    }),
+                                "aria-label": t`Select ${Core__Option.getOr(edge.title, "")}`,
+                                "aria-pressed": checked ? "true" : "false",
+                                className: Core.cx("absolute inset-0 z-30 flex items-center justify-end pr-4 transition-colors md:pr-6", checked ? "bg-[#bdf25d]/15 ring-2 ring-inset ring-[#94c93a]" : "hover:bg-[#bdf25d]/10"),
+                                type: "button",
+                                onClick: (function (param) {
+                                    selection.toggle(edge.id);
+                                  })
+                              });
+                        }
+                      } else {
+                        tmp = null;
+                      }
+                      return JsxRuntime.jsxs("div", {
+                                  children: [
+                                    row,
+                                    tmp
+                                  ],
+                                  className: Core__Option.isSome(selection) ? "relative isolate" : "relative"
                                 }, edge.id);
                     })
               ]
@@ -363,13 +406,114 @@ function ClubEventsList(props) {
           return prevParams;
         });
   };
+  var match$4 = data.viewerMembership;
+  var canMerge;
+  if (match$4 !== undefined) {
+    var match$5 = match$4.isAdmin;
+    var exit = 0;
+    var match$6 = match$4.isOwner;
+    if (match$6 !== undefined && match$6) {
+      canMerge = true;
+    } else {
+      exit = 1;
+    }
+    if (exit === 1) {
+      if (match$5 !== undefined && match$5) {
+        var match$7 = match$4.status;
+        canMerge = match$7 !== undefined && !((match$7 === "Pending" || match$7 === "Active" || match$7 === "Rejected") && match$7 === "Active") ? false : true;
+      } else {
+        canMerge = false;
+      }
+    }
+    
+  } else {
+    canMerge = false;
+  }
+  var match$8 = React.useState(function () {
+        return false;
+      });
+  var setSelecting = match$8[1];
+  var selecting = match$8[0];
+  var match$9 = React.useState(function () {
+        return [];
+      });
+  var setSelectedIds = match$9[1];
+  var selectedIds = match$9[0];
+  var stopSelecting = function () {
+    setSelecting(function (param) {
+          return false;
+        });
+    setSelectedIds(function (param) {
+          return [];
+        });
+  };
+  var selection = selecting ? ({
+        isSelected: (function (id) {
+            return selectedIds.includes(id);
+          }),
+        toggle: (function (id) {
+            setSelectedIds(function (ids) {
+                  if (ids.includes(id)) {
+                    return ids.filter(function (x) {
+                                return x !== id;
+                              });
+                  } else {
+                    return ids.concat([id]);
+                  }
+                });
+          })
+      }) : undefined;
+  var selectedEvents = Core__Array.filterMap(allEvents.filter(function (e) {
+            return selectedIds.includes(e.id);
+          }), (function (e) {
+          var match = e.startDate;
+          var match$1 = e.endDate;
+          if (match !== undefined && match$1 !== undefined) {
+            return {
+                    id: e.id,
+                    title: Core__Option.getOr(e.title, ""),
+                    startDate: Util.Datetime.toDate(Caml_option.valFromOption(match)),
+                    endDate: Util.Datetime.toDate(Caml_option.valFromOption(match$1)),
+                    timezone: e.timezone,
+                    maxRsvps: e.maxRsvps,
+                    locationId: Core__Option.map(e.location, (function (l) {
+                            return l.id;
+                          })),
+                    activityId: Core__Option.map(e.activity, (function (a) {
+                            return a.id;
+                          }))
+                  };
+          }
+          
+        }));
+  var selectToggle = canMerge ? Caml_option.some(JsxRuntime.jsxs("button", {
+              children: [
+                JsxRuntime.jsx(LucideReact.ListChecks, {
+                      size: 13
+                    }),
+                selecting ? t`Done` : t`Select to merge`
+              ],
+              "aria-pressed": selecting ? "true" : "false",
+              className: Core.cx("inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] focus-visible:ring-offset-1", selecting ? "border-[#94c93a] bg-[#bdf25d] text-black hover:bg-[#aee050]" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-100 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-200 dark:hover:bg-[#2a2b30]"),
+              type: "button",
+              onClick: (function (param) {
+                  if (selecting) {
+                    return stopSelecting();
+                  } else {
+                    return setSelecting(function (param) {
+                                return true;
+                              });
+                  }
+                })
+            })) : undefined;
   var locationFilter = JsxRuntime.jsx(EventFiltersToolbar.make, {
         filters: {
           showOpenOnly: showOpenOnly,
           onShowOpenOnlyChange: onShowOpenOnlyChange,
           minimumLevel: minimumLevel,
           onMinimumLevelChange: onMinimumLevelChange
-        }
+        },
+        trailing: selectToggle
       });
   var selectedDate = EventsListUtils.Filter.selectedDate(Router.ImmSearchParams.fromSearchParams(searchParams));
   var onSelectDate = function (date) {
@@ -495,7 +639,8 @@ function ClubEventsList(props) {
                                                   }), "/events/" + id);
                                         }),
                                       onHoverLocation: onHoverLocation,
-                                      selectedLocationId: selectedLocationId
+                                      selectedLocationId: selectedLocationId,
+                                      selection: selection
                                     })
                               ];
                       }));
@@ -541,7 +686,15 @@ function ClubEventsList(props) {
                                       onRefresh: onRefresh,
                                       locationFilter: Caml_option.some(locationFilter)
                                     }),
-                                availabilityGate.modal
+                                availabilityGate.modal,
+                                selecting ? JsxRuntime.jsx(ClubEventsMerge.make, {
+                                        selected: selectedEvents,
+                                        onCancel: stopSelecting,
+                                        onMerged: (function () {
+                                            stopSelecting();
+                                            onRefresh();
+                                          })
+                                      }) : null
                               ]
                             });
                 })

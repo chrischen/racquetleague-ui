@@ -1621,3 +1621,7 @@ msgstr "你可以在转发的邮件中附上其他活动详情，例如级别、
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "不使用 Stripe"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr "活动已更新"

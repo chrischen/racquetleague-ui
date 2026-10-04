@@ -16,6 +16,11 @@ module Fragment = %relay(`
     defaultActivity {
       id
     }
+    viewerMembership {
+      isAdmin
+      isOwner
+      status
+    }
     events(
       after: $after
       first: $first
@@ -28,9 +33,12 @@ module Fragment = %relay(`
       edges {
         node {
           id
+          title
           startDate
+          endDate
           timezone
           maxRsvps
+          activity { id }
           listed
           shadow
           deleted
@@ -86,6 +94,13 @@ let hasOpenSpots = (edge: ClubEventsListFragment_graphql.Types.fragment_events_e
   | Some(max) => mainRsvpCount(edge) < max
   }
 
+// Select mode (the club's owner and full members, to merge events): whether
+// an event is ticked, and ticking it.
+type selection = {
+  isSelected: string => bool,
+  toggle: string => unit,
+}
+
 module Day = {
   @react.component
   let make = (
@@ -110,6 +125,7 @@ module Day = {
     ~onEventClick: option<string => unit>=?,
     ~onHoverLocation: option<option<string> => unit>=?,
     ~selectedLocationId: option<string>=?,
+    ~selection: option<selection>=?,
   ) => {
     let isoDate = {
       let y = date->Js.Date.getFullYear->Float.toInt->Int.toString
@@ -170,8 +186,8 @@ module Day = {
         | None => 0
         | Some(max) => Js.Math.max_int(0, mainRsvpCount(edge) - max)
         }
-        <PkEventRow
-          key=edge.id
+        let row =
+          <PkEventRow
           event=edge.fragmentRefs
           user=viewerUser
           isLastInGroup={idx == Array.length(events) - 1}
@@ -188,6 +204,45 @@ module Day = {
           )
           ->Option.getOr(false)}
         />
+        // In select mode a layer over the row ticks it instead of opening it
+        // (the row, under it, never sees the hover that slides in its Join
+        // button). It sits above the row's own layers (z-20: the swipe
+        // content, the Join panel), isolated so it stays inside the row.
+        // Cancelled events and a venue's sessions can't be merged, so
+        // they're veiled instead.
+        <div key=edge.id className={selection->Option.isSome ? "relative isolate" : "relative"}>
+          row
+          {switch selection {
+          | None => React.null
+          | Some(_) if edge.deleted->Option.isSome || edge.shadow == Some(true) =>
+            <div
+              className="absolute inset-0 z-30 cursor-not-allowed bg-white/60 dark:bg-[#18191c]/60"
+            />
+          | Some(sel) =>
+            let checked = sel.isSelected(edge.id)
+            <button
+              type_="button"
+              onClick={_ => sel.toggle(edge.id)}
+              ariaPressed={checked ? #"true" : #"false"}
+              ariaLabel={ts`Select ${edge.title->Option.getOr("")}`}
+              className={Util.cx([
+                "absolute inset-0 z-30 flex items-center justify-end pr-4 transition-colors md:pr-6",
+                checked
+                  ? "bg-[#bdf25d]/15 ring-2 ring-inset ring-[#94c93a]"
+                  : "hover:bg-[#bdf25d]/10",
+              ])}>
+              <span
+                className={Util.cx([
+                  "flex h-6 w-6 items-center justify-center rounded-md border shadow-sm",
+                  checked
+                    ? "border-[#94c93a] bg-[#bdf25d] text-black"
+                    : "border-gray-300 bg-white dark:border-gray-600 dark:bg-[#18191c]",
+                ])}>
+                {checked ? <Lucide.Check size=16 /> : React.null}
+              </span>
+            </button>
+          }}
+        </div>
       })
       ->React.array}
     </>
@@ -343,6 +398,64 @@ let make = (
       }
       prevParams
     })
+  // Merging (ClubEventsMerge) is for the club's owner and full members; the
+  // API checks again. Select mode ticks events instead of opening them.
+  let canMerge = switch data.viewerMembership {
+  | Some({isOwner: Some(true)}) => true
+  | Some({isAdmin: Some(true), status: Some(Active) | None}) => true
+  | _ => false
+  }
+  let (selecting, setSelecting) = React.useState(() => false)
+  let (selectedIds, setSelectedIds) = React.useState((): array<string> => [])
+  let stopSelecting = () => {
+    setSelecting(_ => false)
+    setSelectedIds(_ => [])
+  }
+  let selection = selecting
+    ? Some({
+        isSelected: id => selectedIds->Array.includes(id),
+        toggle: id =>
+          setSelectedIds(ids =>
+            ids->Array.includes(id) ? ids->Array.filter(x => x != id) : ids->Array.concat([id])
+          ),
+      })
+    : None
+  let selectedEvents =
+    allEvents
+    ->Array.filter(e => selectedIds->Array.includes(e.id))
+    ->Array.filterMap(e =>
+      switch (e.startDate, e.endDate) {
+      | (Some(start), Some(end_)) =>
+        Some({
+          ClubEventsMerge.id: e.id,
+          title: e.title->Option.getOr(""),
+          startDate: start->Util.Datetime.toDate,
+          endDate: end_->Util.Datetime.toDate,
+          timezone: e.timezone,
+          maxRsvps: e.maxRsvps,
+          locationId: e.location->Option.map(l => l.id),
+          activityId: e.activity->Option.map(a => a.id),
+        })
+      | _ => None
+      }
+    )
+  let selectToggle = canMerge
+    ? Some(
+        <button
+          type_="button"
+          onClick={_ => selecting ? stopSelecting() : setSelecting(_ => true)}
+          ariaPressed={selecting ? #"true" : #"false"}
+          className={Util.cx([
+            "inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] focus-visible:ring-offset-1",
+            selecting
+              ? "border-[#94c93a] bg-[#bdf25d] text-black hover:bg-[#aee050]"
+              : "border-gray-200 bg-white text-gray-700 hover:bg-gray-100 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-200 dark:hover:bg-[#2a2b30]",
+          ])}>
+          <Lucide.ListChecks size=13 />
+          {(selecting ? ts`Done` : ts`Select to merge`)->React.string}
+        </button>,
+      )
+    : None
   let locationFilter =
     <EventFiltersToolbar
       filters={
@@ -351,6 +464,7 @@ let make = (
         minimumLevel,
         onMinimumLevelChange,
       }
+      trailing=?selectToggle
     />
 
   let selectedDate =
@@ -463,6 +577,7 @@ let make = (
           onEventClick={id => ctx.openDrawer(<PkEventDrawer eventId=id />, "/events/" ++ id)}
           ?onHoverLocation
           ?selectedLocationId
+          ?selection
         />,
       )
     })
@@ -503,6 +618,16 @@ let make = (
         onRefresh
       />
       {availabilityGate.modal}
+      {selecting
+        ? <ClubEventsMerge
+            selected=selectedEvents
+            onCancel=stopSelecting
+            onMerged={() => {
+              stopSelecting()
+              onRefresh()->ignore
+            }}
+          />
+        : React.null}
     </>}
   </WaitForMessages>
 }

@@ -196,6 +196,8 @@ ${rows}
     try {
       const scenario = await registry.load(req.params.name);
       if (!scenario) return res.status(404).type("text").send(`No scenario "${req.params.name}" in dev/scenarios/.`);
+      // A scenario that keeps state between requests (merge-events) starts over.
+      scenario.reset?.();
       // Not HttpOnly: the badge server.js injects reads it from document.cookie.
       res.setHeader("Set-Cookie", `${COOKIE}=${encodeURIComponent(scenario.name)}; Path=/; SameSite=Lax`);
       res.redirect(302, safeRedirect(req.query.to));

@@ -2452,3 +2452,71 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:402
 msgid "Your RSVP is awaiting admin approval"
 msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr ""

@@ -1922,3 +1922,159 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:402
 msgid "Your RSVP is awaiting admin approval"
 msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Select at least two events to merge."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are at different venues."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are for different sports."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events don't all belong to this club."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Only the club's owner and full members can merge its events."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Selected: {0}"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge these events?"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Keep the title and settings from"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Time"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Capacity"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "No limit"
+msgstr ""
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select {0}"
+msgstr ""
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Done"
+msgstr ""
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select to merge"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr ""

@@ -1621,3 +1621,7 @@ msgstr "你可以在轉寄的郵件中附上其他活動細節，例如等級、
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "不使用 Stripe"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr "活動已更新"

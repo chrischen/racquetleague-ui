@@ -1650,3 +1650,7 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripeなし"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr "イベント更新"

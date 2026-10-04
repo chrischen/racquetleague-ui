@@ -2027,3 +2027,159 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 #~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
 #~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
 #~ "chờ."
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Bookings"
+msgstr "Lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Booking"
+msgstr "Lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "booked by"
+msgstr "người đặt"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Open on {0}"
+msgstr "Mở trên {0}"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "This event was merged into"
+msgstr "Sự kiện này đã được gộp vào"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "another event"
+msgstr "một sự kiện khác"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Its chat stays here."
+msgstr "Trò chuyện của sự kiện vẫn ở đây."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "was merged into this event."
+msgstr "đã được gộp vào sự kiện này."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged in:"
+msgstr "Đã gộp:"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "their chats stay on their pages"
+msgstr "trò chuyện vẫn ở trang riêng của từng sự kiện"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Select at least two events to merge."
+msgstr "Chọn ít nhất hai sự kiện để gộp."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are at different venues."
+msgstr "Các sự kiện này ở địa điểm khác nhau."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events are for different sports."
+msgstr "Các sự kiện này thuộc các môn thể thao khác nhau."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr "Giữa các sự kiện này có khoảng trống. Chỉ có thể gộp các sự kiện trùng giờ hoặc nối tiếp nhau."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "These events don't all belong to this club."
+msgstr "Không phải tất cả sự kiện đều thuộc câu lạc bộ này."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Only the club's owner and full members can merge its events."
+msgstr "Chỉ chủ câu lạc bộ và thành viên chính thức mới có thể gộp sự kiện."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr "Có người đã thanh toán cho nhiều sự kiện trong số này nên không thể gộp."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr "Một trong các sự kiện đã bị hủy hoặc đã được gộp. Hãy làm mới và thử lại."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Selected: {0}"
+msgstr "Đã chọn: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge"
+msgstr "Gộp"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merge these events?"
+msgstr "Gộp các sự kiện này?"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr "Mọi người sẽ chuyển sang sự kiện đã gộp và phần chi tiết sẽ được ghép lại. Trang của các sự kiện kia sẽ dẫn đến sự kiện này; trò chuyện vẫn ở trang cũ."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Keep the title and settings from"
+msgstr "Giữ tiêu đề và cài đặt của"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Time"
+msgstr "Thời gian"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Capacity"
+msgstr "Số chỗ"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "No limit"
+msgstr "Không giới hạn"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select {0}"
+msgstr "Chọn {0}"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Done"
+msgstr "Xong"
+
+#: src/components/organisms/ClubEventsList.re.mjs
+msgid "Select to merge"
+msgstr "Chọn để gộp"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} court reservations"
+msgstr "{0} lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "1 court reservation"
+msgstr "1 lượt đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservations"
+msgstr "Đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Court reservation"
+msgstr "Đặt sân"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "Confirmed"
+msgstr "Đã xác nhận"
+
+#: src/components/molecules/EventBookings.re.mjs
+msgid "{0} confirmed"
+msgstr "{0} đã xác nhận"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Combined with"
+msgstr "Gộp cùng"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr "Người tổ chức sự kiện được giữ lại còn một sự kiện giống hệt trong lựa chọn này. Hãy giữ sự kiện sớm hơn."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr "Những người chơi mà sự kiện được giữ lại sẽ không nhận như lượt đăng ký mới (trình độ, Smart RSVP, phí) sẽ vào danh sách chờ của sự kiện đó."

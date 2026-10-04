@@ -65,6 +65,7 @@ until it has an effect.
 | `invited` | mock | Aki has invited you to Thursday Night Doubles. His note is unread in the bell and on `/notifications`; clicking it opens your conversation at `/messages/User_aki`, with a reply box. On `/events/Event_thursday-doubles` you're listed under Invites, and Claim spot accepts. |
 | `invite-host` | mock | You host Saturday Morning Drills with three seats open and Ken and Yui invited. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
 | `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one waiting for the other person to write back, one too old to answer. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
+| `merge-events` | mock | You're a full member of Shibaura Pickleball Club. Its schedule, `/clubs/shibaura-pc/events`, has events to merge in every combination the merge bar and dialog handle; `/events/Event_doubles-night` shows an earlier merge. Merges are kept until you activate the scenario again. |
 
 #### Invites and private messages
 
@@ -91,6 +92,44 @@ Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
 so a reply is gone once you leave the conversation, and a reload starts over. Editing
 `_invites-world.mjs` needs a dev server restart, like `_shared.mjs`.
 
+#### Merging events
+
+`merge-events` borrows the invites world's people: you are Mika Sato again, a
+full member of Shibaura Pickleball Club, so its schedule offers **Select to
+merge**. Tomorrow's events cover each state of the merge bar and dialog:
+
+| Event (tomorrow) | Time | Merges with |
+| --- | --- | --- |
+| Advanced Drills · Court 1 (Jun) | 17:00–18:00 | Court 3, back to back. Tagged 4.0+, above your level — its page shows the level restriction, and the **All levels** filter at 4.0 lists it alone — but a full member merges it all the same. Kept, it puts Court 3's players on its pending list; keep Court 3 and Jun's players come straight on |
+| Open Play · Court 3 (yours) | 18:00–19:00 | Court 4, back to back: 18:00–20:00, still 6 players |
+| Open Play · Court 4 (Aki) | 19:00–20:00 | Court 5, at the same time: 12 players |
+| Open Play · Court 5 (Ken) | 19:00–20:00 | Court 4; its note repeats Court 3's, so a merge keeps it once |
+| Open Play · Court 6 (Aki) | 20:00–21:00 | Not with Court 4: Takeshi paid for both, so the dialog shows `PAYMENT_CONFLICT` |
+| Late Session | 21:30–22:30 | Nothing: there's a gap before it, so the bar says why |
+| Beginner Clinic | 18:00–20:00 | Nothing: another venue (Toyosu) |
+| Badminton Night | 19:00–21:00 | Nothing: another sport |
+| Open Play · Court 2 | 18:00–19:00 | Nothing: cancelled, so it can't be selected |
+
+| To check | Open |
+| --- | --- |
+| Selecting and merging | `/__dev/scenario/merge-events?to=/clubs/shibaura-pc/events` |
+| An event above your level | `/__dev/scenario/merge-events?to=/events/Event_advanced-drills` |
+| A merged event: bookings (one cancelled) and the event merged in | `/__dev/scenario/merge-events?to=/events/Event_doubles-night` |
+| An old link leading to the merged event | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2` |
+| The old page itself, where its chat stays | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2%3Fstay%3D1` |
+
+A merge answers the way the server does (`src/rl/event/Merge.re` in the
+backend). The kept event spans all the merged events' times. Its capacity is
+the most in use at once, and its details come first, followed by the others'.
+Players and bookings move to it, and you become its host. The other events
+drop out of the schedule and their pages lead to it.
+
+Unlike the other mock scenarios, merges are kept between requests, so the
+list refreshes without them and the merged event's page shows what it took
+in. They live in the dev server's memory, shared by every browser using the
+scenario, until it is activated again, the server restarts, or the file
+changes.
+
 ### Writing one
 
 A scenario is a file `dev/scenarios/<name>.mjs` (lowercase letters, digits,
@@ -111,6 +150,9 @@ export default {
   // context: { operation: "query" | "mutation", viewerId } where viewerId is
   // the signed-in user's id (from the response, or looked up once per session).
   patch: (operationName, data, variables, context) => data,
+  // Optional. Called when the scenario is activated (/__dev/scenario/<name>),
+  // for a scenario that keeps state between requests (merge-events).
+  reset: () => {},
 };
 ```
 

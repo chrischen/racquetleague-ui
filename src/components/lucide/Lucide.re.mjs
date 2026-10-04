@@ -233,6 +233,8 @@ var AtSign = {};
 
 var CalendarCheck = {};
 
+var ListChecks = {};
+
 export {
   CalendarClock ,
   CalendarPlus ,
@@ -350,5 +352,6 @@ export {
   Forward ,
   AtSign ,
   CalendarCheck ,
+  ListChecks ,
 }
 /* No side effect */

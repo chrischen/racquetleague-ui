@@ -93,3 +93,7 @@ msgstr ""
 #: src/components/pages/NotificationsPage.re.mjs:124
 msgid "You're all caught up"
 msgstr ""
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Event Updated"
+msgstr ""
