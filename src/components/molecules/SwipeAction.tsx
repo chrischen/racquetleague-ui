@@ -180,7 +180,9 @@ export const SwipeAction: React.FC<SwipeActionProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative select-none ${className}`}
+      // isolate: the actions (z-10) and content (z-20) layer only against
+      // each other, not against menus and popovers elsewhere on the page.
+      className={`relative isolate select-none ${className}`}
       onMouseEnter={() => {
         if (!hoverPartialSide) return
         if (isCoarsePointer) return // disable on mobile/touch

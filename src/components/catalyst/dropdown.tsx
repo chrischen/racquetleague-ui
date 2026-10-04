@@ -32,8 +32,10 @@ export function DropdownMenu({
         className,
         // Anchor positioning
         '[--anchor-gap:theme(spacing.2)] [--anchor-padding:theme(spacing.1)] data-[anchor~=start]:[--anchor-offset:-6px] data-[anchor~=end]:[--anchor-offset:6px] sm:data-[anchor~=start]:[--anchor-offset:-4px] sm:data-[anchor~=end]:[--anchor-offset:4px]',
-        // Base styles
-        'isolate w-max rounded-xl p-1',
+        // Base styles. The menu is portalled to <body> (anchor turns the
+        // portal on), so it needs its own z-index to clear the page's layers
+        // (event rows are z-20, the phone's tab bar z-30); z-50 as in Dialog.
+        'isolate z-50 w-max rounded-xl p-1',
         // Invisible border that is only visible in `forced-colors` mode for accessibility purposes
         'outline outline-1 outline-transparent focus:outline-none',
         // Handle scrolling when menu won't fit in viewport

@@ -1015,7 +1015,7 @@ function PkEventRow(props) {
                     }),
                 profileGate.modal
               ],
-              className: Core.cx(isLastInGroup ? "relative overflow-hidden" : "relative overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]", dimmed ? "opacity-30" : ""),
+              className: Core.cx(isLastInGroup ? "relative isolate overflow-hidden" : "relative isolate overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]", dimmed ? "opacity-30" : ""),
               onMouseEnter: (function (param) {
                   if (!isTouchDevice) {
                     setHovered(function (param) {

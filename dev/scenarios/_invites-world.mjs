@@ -2,8 +2,8 @@
 // invite-host.mjs, messages.mjs). Not a scenario itself (leading underscore).
 //
 // You are Mika Sato. Aki Tanaka hosts Thursday Night Doubles and has invited
-// you; you host Saturday Morning Drills and have invited Ken and Yui. Dates are
-// relative to today in Tokyo, so the events always lie ahead.
+// you; you host Saturday Morning Drills and have invited Ken and Yui. The games
+// fall on the next Thursday and Saturday in Tokyo, so they always lie ahead.
 //
 // Private messages are stored as inbox items: topic "User_<owner>.inbox.direct"
 // for one you received, "User_<owner>.sent.direct" for your own copy of one
@@ -32,6 +32,11 @@ export function tokyoAt(days, hour, minute = 0) {
 const ago = (ms) => new Date(Date.now() - ms).toISOString();
 // Today's date in Tokyo plus `days`, as YYYY-MM-DD.
 const tokyoDate = (days) => new Date(Date.now() + 9 * HOUR + days * DAY).toISOString().slice(0, 10);
+// Days from today to the next `weekday` in Tokyo (0 Sunday to 6 Saturday):
+// 1 to 7, never today. Called per request, so a long-running server keeps up.
+const daysUntil = (weekday) => ((weekday - new Date(Date.now() + 9 * HOUR).getUTCDay() + 6) % 7) + 1;
+const THURSDAY = 4;
+const SATURDAY = 6;
 
 // --- People ------------------------------------------------------------------
 
@@ -142,8 +147,8 @@ export function thursdayEvent({ viewerListType = 2 } = {}) {
     {
       title: thursday.title,
       details: "Rotating partners, games to 11. Intermediate (3.0–4.0). Balls provided.",
-      startDate: () => tokyoAt(2, 19),
-      endDate: () => tokyoAt(2, 21),
+      startDate: () => tokyoAt(daysUntil(THURSDAY), 19),
+      endDate: () => tokyoAt(daysUntil(THURSDAY), 21),
       maxRsvps: 12,
       tags: ["rec"],
       viewerIsAdmin: false,
@@ -171,8 +176,8 @@ export function saturdayEvent() {
     {
       title: saturday.title,
       details: "Drills for the first hour (dinks, drops, resets), then match play. 3.0–3.8.",
-      startDate: () => tokyoAt(4, 9),
-      endDate: () => tokyoAt(4, 11),
+      startDate: () => tokyoAt(daysUntil(SATURDAY), 9),
+      endDate: () => tokyoAt(daysUntil(SATURDAY), 11),
       maxRsvps: 8,
       viewerIsAdmin: true,
       owner: { id: me.id },
@@ -245,7 +250,7 @@ export function eventNotice({ id, about, activityType, actor, minutes, read = tr
 const availability = (user, intervals) => ({
   id: `AvailabilityDay_${user.id}`,
   activityId: pickleball.id,
-  localDate: tokyoDate(4),
+  localDate: tokyoDate(daysUntil(SATURDAY)),
   updatedAt: ago(DAY),
   userId: user.id,
   user: { id: user.id },

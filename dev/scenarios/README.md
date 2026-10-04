@@ -70,9 +70,9 @@ until it has an effect.
 #### Invites and private messages
 
 `invited`, `invite-host` and `messages` share one world, defined in
-`_invites-world.mjs`. You are Mika Sato. Aki hosts Thursday Night Doubles in
-two days; you host Saturday Morning Drills in four. Dates are relative to
-today in Tokyo, so both events stay in the future. Both event pages load in
+`_invites-world.mjs`. You are Mika Sato. Aki hosts Thursday Night Doubles
+next Thursday; you host Saturday Morning Drills next Saturday (Tokyo dates,
+never today), so both events stay in the future. Both event pages load in
 all three scenarios; only your RSVP on Thursday's game and the inbox differ.
 
 | To check | Scenario | Open |

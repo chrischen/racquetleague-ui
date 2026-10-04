@@ -582,11 +582,13 @@ let make = (
     | None => navigate(eventPath, None)
     }
 
+  // isolate keeps the row's layers (the swipe content and the hover Join
+  // panel are z-20) inside the row, so menus and popovers open over it.
   <div
     className={Util.cx([
       isLastInGroup
-        ? "relative overflow-hidden"
-        : "relative overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]",
+        ? "relative isolate overflow-hidden"
+        : "relative isolate overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]",
       dimmed ? "opacity-30" : "",
     ])}
     onMouseEnter={_ => {
