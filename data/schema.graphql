@@ -497,7 +497,8 @@ type Event implements Node {
 
   """
   The court bookings this event was made from, earliest first: several when
-   courts or back-to-back slots were grouped into it. Only the event's
+   courts or back-to-back slots were grouped into it, its own and those of the
+   events merged into it. Only the event's
    participants (its host, anyone with an RSVP, its club's full members) see
    them, since they carry confirmation numbers; for anyone else, and for a
    venue's session, this is empty.
@@ -545,7 +546,15 @@ type Event implements Node {
   maxRsvps: Int
 
   """
-  The events merged into this one, earliest first. Each keeps its own chat.
+  When a merge made this event from others, which `unmergeEvents` can then
+   undo. Empty for any other event, including one merged in place before merges
+   could be undone.
+  """
+  mergedAt: Datetime
+
+  """
+  The events this one was made from, earliest first. Each keeps its own chat,
+   match results and court bookings.
   """
   mergedFrom: [Event!]!
 
@@ -1082,6 +1091,11 @@ input LocationInput {
   region: Region
 }
 
+type MarkDirectMessagesReadResult implements HasErrors {
+  errors: [Error!]
+  success: Boolean
+}
+
 type MarkInboxReadResult implements HasErrors {
   errors: [Error!]
   viewerMetadata: ViewerMetadata
@@ -1162,11 +1176,14 @@ type MembershipEdge {
 }
 
 input MergeEventsInput {
+  """
+  The one whose title and settings (host, level, price, capacity rule,
+     visibility) the merged event takes.
+  """
+  basisEventId: ID!
+
   """The events to merge: at least two, all one club's."""
   eventIds: [ID!]!
-
-  """The one whose title and settings the merged event keeps."""
-  keepEventId: ID!
 }
 
 type MergeEventsResult implements HasErrors {
@@ -1182,9 +1199,10 @@ type Message {
   isRead: Boolean!
 
   """
-  Whether the person a private message went to has read it: their inbox read
-   cursor has reached it. Only ever true on the viewer's own copy of a message
-   they sent ("<viewer>.sent.direct"); false on every other row.
+  Whether the person a private message went to has read it: they have opened
+   their conversation with the viewer since (`markDirectMessagesRead`). Reading
+   the notification does not count. Only ever true on the viewer's own copy of a
+   message they sent ("<viewer>.sent.direct"); false on every other row.
   """
   isReadByRecipient: Boolean!
   payload: String
@@ -1308,25 +1326,41 @@ type Mutation {
   joinEvent(eventId: ID!): JoinEventResult!
   leaveEvent(eventId: ID!): LeaveEventResult!
   markAllInboxRead: MarkInboxReadResult!
+
+  """
+  Marks the viewer's conversation with a person as read up to a message (its
+   id), which is what that person's read receipts (`Message.isReadByRecipient`)
+   go by. Separate from the inbox: `markInboxRead` sends no receipt, and this
+   leaves the unread count alone. Only ever moves forward. Errors are codes:
+   NOT_LOGGED_IN, USER_NOT_FOUND, MESSAGE_NOT_FOUND, MARK_READ_FAILED.
+  """
+  markDirectMessagesRead(lastReadMessageId: ID!, withUserId: ID!): MarkDirectMessagesReadResult!
   markInboxRead(lastReadMessageId: ID!): MarkInboxReadResult!
   markRsvpPaid(eventId: ID!, userId: ID!): MarkRsvpPaidResult!
 
   """
-  Merge a club's events into one: the kept event takes the others'
-   attendees (each person keeps one place, payments and all) and match results,
-   covers all their times, gets the most capacity in use at once, and adds their
-   details to its own. It keeps its host and settings. The others are cancelled
-   and their links lead to it; their chat stays with them. The viewer must be a
-   full member of the club, and everyone on the merged event is told. Only
-   events of one club, at one venue and for one sport, whose times overlap or
-   meet with no gap. Everyone moving onto the kept event is placed by its join
-   gate as a new RSVP would be: those it wouldn't admit (its level, Smart RSVP,
-   its price) go on its pending list. Error codes: NOT_LOGGED_IN, NOT_ALLOWED,
-   TOO_FEW, DIFFERENT_CLUB, DIFFERENT_VENUE, DIFFERENT_SPORT, NOT_CONTIGUOUS,
-   UNAVAILABLE (missing, cancelled, already merged, or a venue's session),
-   PAYMENT_CONFLICT (someone has payments on two of them), OWNER_CONFLICT (the
-   kept event's host also hosts an absorbed event with its title at the merged
-   start).
+  Merge a club's events into a new one, which `unmergeEvents` can undo: it
+   takes the basis's title, host and settings, covers all their times, gets the
+   most capacity in use at once, and the basis's details followed by the
+   others'. Each attendee gets one place on it, a copy of their best one (join
+   time and all); the originals stay on the events, which are hidden and lead
+   to it. Their chat, match results and court bookings stay with them too, and
+   its page links back to each. A card a player attached to a priced event
+   comes with their copy, for the organizer's charge on the merged event; a
+   collected payment can't be copied, so events where the organizer has charged
+   someone can't be merged until it's refunded. The viewer
+   must be a full member of the club. Nobody is notified (the organizer can
+   message people); the merged event's activity feed records the merge.
+   Only events of one club, at one venue and for one sport, whose times overlap
+   or meet with no gap. Anyone confirmed on an event other than the basis is
+   placed by the merged event's join gate as a new RSVP would be: those it
+   wouldn't admit (its level, Smart RSVP, its price) are copied onto its
+   pending list.
+   Error codes: NOT_LOGGED_IN, NOT_ALLOWED, TOO_FEW, DIFFERENT_CLUB,
+   DIFFERENT_VENUE, DIFFERENT_SPORT, NOT_CONTIGUOUS, UNAVAILABLE (missing,
+   cancelled, already merged, or a venue's session), COLLECTED_PAYMENTS
+   (the organizer has charged someone on one of them, not refunded), TWIN_EXISTS
+   (the basis's host already has a live event just like the merged one).
   """
   mergeEvents(input: MergeEventsInput!): MergeEventsResult!
   processEventPayment(eventId: ID!): ProcessEventPaymentResult!
@@ -1393,6 +1427,20 @@ type Mutation {
   smartWaitlist(algorithm: SmartRsvpAlgorithm, eventId: ID!): SmartWaitlistResult!
   unbanUserFromClub(input: UnbanUserFromClubInput!): UnbanUserFromClubResult!
   uncancelEvent(eventId: ID!): MutationResult2!
+
+  """
+  Undo a merge: the merged event is deleted, its places with it, and the
+   events it was made from return as they were, everyone in their original
+   places. Nobody is notified, as with merging. Only while nothing has happened
+   on the merged event since: no one joined, left or was invited, nobody was
+   charged on it, no results were entered, its court bookings are as they were, and it wasn't
+   cancelled or merged again. The viewer must be its
+   host or a full member of its club. Error codes: NOT_LOGGED_IN, NOT_ALLOWED,
+   UNAVAILABLE (no such event), NOT_UNDOABLE (not an event a merge made; events
+   merged before merges could be undone stay merged), MERGE_IN_USE, TWIN_EXISTS
+   (a live event just like one of them has been made since).
+  """
+  unmergeEvents(eventId: ID!): UnmergeEventsResult!
 
   """
   Remove a Web Push subscription (e.g. on logout or explicit unsubscribe).
@@ -1870,6 +1918,13 @@ input UnbanUserFromClubInput {
 type UnbanUserFromClubResult implements HasErrors {
   errors: [Error!]
   success: Boolean
+}
+
+type UnmergeEventsResult implements HasErrors {
+  errors: [Error!]
+
+  """The events brought back, earliest first."""
+  events: [Event!]!
 }
 
 """Omitted fields are left unchanged."""

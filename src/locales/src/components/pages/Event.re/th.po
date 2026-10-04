@@ -525,3 +525,7 @@ msgstr ""
 #: src/components/organisms/RSVPSection.re.mjs:516
 #~ msgid "Show all"
 #~ msgstr "แสดงทั้งหมด"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "อัปเดตรายละเอียดกิจกรรมแล้ว"

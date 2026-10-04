@@ -6,7 +6,7 @@ import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"mergedInto_startDate":{"c":"Util.Datetime"},"mergedInto_endDate":{"c":"Util.Datetime"},"mergedFrom_startDate":{"c":"Util.Datetime"},"mergedFrom_endDate":{"c":"Util.Datetime"}}};
+var fragmentConverter = {"__root":{"mergedInto_startDate":{"c":"Util.Datetime"},"mergedInto_endDate":{"c":"Util.Datetime"},"mergedFrom_startDate":{"c":"Util.Datetime"},"mergedFrom_endDate":{"c":"Util.Datetime"},"mergedAt":{"c":"Util.Datetime"}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -68,6 +68,20 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "timezone",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerIsAdmin",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "mergedAt",
       "storageKey": null
     },
     {

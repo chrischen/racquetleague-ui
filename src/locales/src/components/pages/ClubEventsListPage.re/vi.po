@@ -780,14 +780,6 @@ msgstr "Sự kiện đã được cập nhật"
 msgid "events"
 msgstr "sự kiện"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:352
-msgid ""
-"Everyone moves to the merged event, and their details are combined. The "
-"other events' pages will lead to it; their chat stays on them."
-msgstr ""
-"Mọi người sẽ chuyển sang sự kiện đã gộp và phần chi tiết sẽ được ghép lại. "
-"Trang của các sự kiện kia sẽ dẫn đến sự kiện này; trò chuyện vẫn ở trang cũ."
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
 msgstr "Đã xem tất cả"
@@ -948,10 +940,6 @@ msgstr "GIỮ"
 msgid "Keep {0} pending"
 msgstr "Giữ {0} đang chờ"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:362
-msgid "Keep the title and settings from"
-msgstr "Giữ tiêu đề và cài đặt của"
-
 #: src/components/organisms/ProfileModal.re.mjs:332
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "Giữ hồ sơ cầu thủ của bạn chính xác và hữu ích cho cộng đồng."
@@ -1033,10 +1021,6 @@ msgstr "TRUNG VỊ"
 #: src/components/organisms/ClubEventsMerge.re.mjs:444
 msgid "Merge"
 msgstr "Gộp"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:348
-msgid "Merge these events?"
-msgstr "Gộp các sự kiện này?"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:86
 msgid "Merged into another event"
@@ -1278,14 +1262,6 @@ msgstr ""
 #: src/components/organisms/PkEventRow.re.mjs:220
 msgid "players"
 msgstr "người chơi"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:354
-msgid ""
-"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
-"Smart RSVP, its price) go on its pending list."
-msgstr ""
-"Những người chơi mà sự kiện được giữ lại sẽ không nhận như lượt đăng ký mới "
-"(trình độ, Smart RSVP, phí) sẽ vào danh sách chờ của sự kiện đó."
 
 #: src/components/pages/PkEventPage.re.mjs:585
 msgid "Playoff Draft"
@@ -1578,12 +1554,6 @@ msgstr ""
 msgid "Smart Waitlist"
 msgstr "Danh sách chờ thông minh"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:229
-msgid ""
-"Someone has paid for more than one of these events, so they can't be merged."
-msgstr ""
-"Có người đã thanh toán cho nhiều sự kiện trong số này nên không thể gộp."
-
 #: src/components/organisms/ClubEventsMerge.re.mjs:235
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
@@ -1651,14 +1621,6 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "Không thể tải biểu mẫu thẻ. Hãy đóng cửa sổ này và thử lại."
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:227
-msgid ""
-"The host of the event you're keeping has another just like it in this "
-"selection. Keep the earlier one instead."
-msgstr ""
-"Người tổ chức sự kiện được giữ lại còn một sự kiện giống hệt trong lựa chọn "
-"này. Hãy giữ sự kiện sớm hơn."
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:445
@@ -2200,3 +2162,63 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 #~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
 #~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
 #~ "chờ."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "Chỉ người tổ chức và thành viên chính thức của câu lạc bộ mới có thể hoàn tác việc gộp này."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "Sự kiện này được gộp từ trước khi có thể hoàn tác việc gộp."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "Đã có một sự kiện giống hệt một trong các sự kiện gốc được tạo sau đó. Hãy hủy nó trước rồi hoàn tác việc gộp."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "Gộp từ {count} sự kiện"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "Hoàn tác gộp"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
+msgstr "Người tổ chức đã có một sự kiện giống hệt sự kiện sau khi gộp. Hãy lấy tiêu đề của sự kiện khác, hoặc hủy sự kiện đó trước."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Which title and settings?"
+msgstr "Dùng tiêu đề và cài đặt nào?"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
+msgstr "Sự kiện sau khi gộp lấy tiêu đề, người tổ chức và cài đặt của một sự kiện; mọi người chuyển sang đó. Bạn có thể hoàn tác sau."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Take the title and settings from"
+msgstr "Lấy tiêu đề và cài đặt từ"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merged {0} events"
+msgstr "Đã gộp {0} sự kiện"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Dismiss"
+msgstr "Đóng"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "đã cập nhật chi tiết sự kiện"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
+msgstr "Đã có người bị thu tiền ở một trong các sự kiện này. Hãy hoàn tiền trước rồi gộp."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "Sự kiện đã gộp này đã được dùng sau đó — có người tham gia hoặc rời đi, có người bị thu tiền, đã nhập kết quả hoặc sân thay đổi — nên không thể tách lại. Hãy chỉnh sửa hoặc hủy nó."

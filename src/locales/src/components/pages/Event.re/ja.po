@@ -694,3 +694,7 @@ msgstr ""
 #~ "あなたのレーティング{0}は低すぎます。レーティングの上限が下がるまでウェイ"
 #~ "ティングリストに登録されます。レーティングを上げるためにJPLのオープンイベ"
 #~ "ントに参加してください。"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "がイベントの詳細を更新しました"

@@ -2510,3 +2510,35 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:402
 msgid "Your RSVP is awaiting admin approval"
 msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr ""
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr ""

@@ -4,16 +4,21 @@
    emails) left on an event, as a quiet disclosure under the event's tags —
    collapsed by default, since it is background information. Opened, it
    lists the events:
-   - on the merged event, each event merged into it, with a link to that
+   - on the merged event, each event it was made from, with a link to that
      event's own page (`?stay`, since it normally redirects here), where its
-     chat history is;
+     chat history is; and, for those who manage it, Undo merge, which brings
+     them back (EventUnmerge) and opens the first;
    - on an event merged into another, the merged event.
-   It closes again when the page moves to another event. */
+   An event merged in place, before merges made new events, lists what was
+   merged into it and can't be undone. The disclosure closes again when the
+   page moves to another event. */
 
 module Fragment = %relay(`
   fragment EventMergeNotes_event on Event {
     id
     timezone
+    viewerIsAdmin
+    mergedAt
     mergedInto {
       id
       title
@@ -42,9 +47,13 @@ let make = (~event) => {
   let ts = Lingui.UtilString.t
   let data = Fragment.use(event)
   let intl = ReactIntl.useIntl()
+  let navigate = LangProvider.Router.useNavigate()
+  let (undo, undoing) = EventUnmerge.use()
   let (expanded, setExpanded) = React.useState(() => false)
+  let (undoError, setUndoError) = React.useState(() => None)
   React.useEffect1(() => {
     setExpanded(_ => false)
+    setUndoError(_ => None)
     None
   }, [data.id])
   let day = (d: Util.Datetime.t) =>
@@ -84,8 +93,16 @@ let make = (~event) => {
         to: "/events/" ++ e.id ++ "?stay=1",
       })
       let count = rows->Array.length->Int.toString
-      (rows->Array.length == 1 ? ts`Combined with another event` : ts`Combined with ${count} other events`, rows)
+      let label = switch (data.mergedAt, rows->Array.length) {
+      // Made by a merge: its parts are all of them.
+      | (Some(_), _) => ts`Merged from ${count} events`
+      // Merged in place: what was merged into it.
+      | (None, 1) => ts`Combined with another event`
+      | (None, _) => ts`Combined with ${count} other events`
+      }
+      (label, rows)
     }
+  let canUndo = data.mergedAt->Option.isSome && data.viewerIsAdmin
   switch linked {
   | [] => React.null
   | rows =>
@@ -129,6 +146,35 @@ let make = (~event) => {
               </div>
             )
             ->React.array}
+            {canUndo
+              ? <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type_="button"
+                    disabled=undoing
+                    onClick={_ => {
+                      setUndoError(_ => None)
+                      undo(
+                        ~eventId=data.id,
+                        ~onDone=ids =>
+                          ids[0]->Option.forEach(first =>
+                            navigate("/events/" ++ first, Some({replace: true}))
+                          ),
+                        ~onFailed=message => setUndoError(_ => Some(message)),
+                      )
+                    }}
+                    className="inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:opacity-50 dark:border-[#3a3b40] dark:text-gray-200 dark:hover:bg-[#2a2b30]">
+                    <Lucide.RotateCcw size=12 \"aria-hidden"="true" />
+                    {ts`Undo merge`->React.string}
+                  </button>
+                  {undoError
+                  ->Option.map(message =>
+                    <p className="w-full text-xs text-red-600 dark:text-red-400">
+                      {message->React.string}
+                    </p>
+                  )
+                  ->Option.getOr(React.null)}
+                </div>
+              : React.null}
           </div>
         : React.null}
     </div>

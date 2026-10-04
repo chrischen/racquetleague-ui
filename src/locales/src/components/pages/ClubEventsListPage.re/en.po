@@ -847,10 +847,6 @@ msgstr ""
 msgid "events"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:352
-msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
-msgstr ""
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
 msgstr ""
@@ -1033,10 +1029,6 @@ msgstr ""
 msgid "Keep {0} pending"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:362
-msgid "Keep the title and settings from"
-msgstr ""
-
 #: src/components/organisms/ProfileModal.re.mjs:332
 msgid "Keep your player profile accurate and useful to the community."
 msgstr ""
@@ -1117,10 +1109,6 @@ msgstr ""
 #: src/components/organisms/ClubEventsMerge.re.mjs:321
 #: src/components/organisms/ClubEventsMerge.re.mjs:444
 msgid "Merge"
-msgstr ""
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:348
-msgid "Merge these events?"
 msgstr ""
 
 #: src/components/molecules/EventMergeNotes.re.mjs:86
@@ -1384,10 +1372,6 @@ msgstr ""
 #: src/components/organisms/PkEventRow.re.mjs:149
 #: src/components/organisms/PkEventRow.re.mjs:220
 msgid "players"
-msgstr ""
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:354
-msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
 msgstr ""
 
 #: src/components/pages/PkEventPage.re.mjs:585
@@ -1710,10 +1694,6 @@ msgstr ""
 msgid "Smart Waitlist"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:229
-msgid "Someone has paid for more than one of these events, so they can't be merged."
-msgstr ""
-
 #: src/components/organisms/ClubEventsMerge.re.mjs:235
 msgid "Something went wrong. Please try again."
 msgstr ""
@@ -1784,10 +1764,6 @@ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
-msgstr ""
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:227
-msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
@@ -2074,4 +2050,64 @@ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:402
 msgid "Your RSVP is awaiting admin approval"
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Which title and settings?"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Take the title and settings from"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merged {0} events"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Undo"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Dismiss"
+msgstr ""
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
 msgstr ""

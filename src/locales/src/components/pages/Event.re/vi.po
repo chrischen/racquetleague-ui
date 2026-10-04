@@ -523,3 +523,7 @@ msgstr ""
 #: src/components/organisms/GoingRsvps.re.mjs:123
 #~ msgid "See all"
 #~ msgstr "Xem tất cả"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "đã cập nhật chi tiết sự kiện"

@@ -354,17 +354,9 @@ export function worldMocks({ inbox, thursdayInvite = 2 }) {
         const { meta, ...message } = sent;
         return { errors: null, message: { ...message, createdAt: new Date().toISOString() } };
       },
-      // Opening a conversation reads the inbox up to its latest message: only
-      // newer notifications stay unread.
-      markInboxRead: (_source, args) => {
-        const all = notifications();
-        const at = all.findIndex((row) => row.id === args.lastReadMessageId);
-        const newer = at < 0 ? all : all.slice(0, at);
-        return {
-          errors: null,
-          viewerMetadata: { id: `ViewerMetadata_${me.id}`, unreadInboxCount: newer.filter((m) => !m.isRead).length },
-        };
-      },
+      // Opening a conversation marks it read for the other person's receipt.
+      // The inbox is separate, so the bell keeps its count.
+      markDirectMessagesRead: () => ({ success: true, errors: null }),
       // Joining converts your invite into a going RSVP, under the same id.
       joinEvent: (_source, args) => ({
         errors: null,

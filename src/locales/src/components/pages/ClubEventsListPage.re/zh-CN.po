@@ -775,14 +775,6 @@ msgstr "活动已更新"
 msgid "events"
 msgstr "活动"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:352
-msgid ""
-"Everyone moves to the merged event, and their details are combined. The "
-"other events' pages will lead to it; their chat stays on them."
-msgstr ""
-"所有人都会移到合并后的活动，活动详情也会合并。其他活动的页面会跳转到合并后的"
-"活动，聊天记录保留在原页面。"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
 msgstr "已全部查看"
@@ -941,10 +933,6 @@ msgstr "保留"
 msgid "Keep {0} pending"
 msgstr "将 {0} 保留为待定"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:362
-msgid "Keep the title and settings from"
-msgstr "保留哪个活动的标题和设置"
-
 #: src/components/organisms/ProfileModal.re.mjs:332
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "保持您的球员档案准确，为社区提供有用信息。"
@@ -1026,10 +1014,6 @@ msgstr "中位数"
 #: src/components/organisms/ClubEventsMerge.re.mjs:444
 msgid "Merge"
 msgstr "合并"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:348
-msgid "Merge these events?"
-msgstr "合并这些活动？"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:86
 msgid "Merged into another event"
@@ -1265,14 +1249,6 @@ msgstr "球员水平分布：DUPR 2.0 至 8.0。本场最高 DUPR 为 {0}。"
 #: src/components/organisms/PkEventRow.re.mjs:220
 msgid "players"
 msgstr "球员"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:354
-msgid ""
-"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
-"Smart RSVP, its price) go on its pending list."
-msgstr ""
-"所保留活动不会作为新报名接纳的玩家（级别、智能报名、费用）会进入该活动的待定"
-"名单。"
 
 #: src/components/pages/PkEventPage.re.mjs:585
 msgid "Playoff Draft"
@@ -1561,11 +1537,6 @@ msgstr "智能报名将从 {1} 个待处理请求中通过 {0} 个：已在下�
 msgid "Smart Waitlist"
 msgstr "智能候补名单"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:229
-msgid ""
-"Someone has paid for more than one of these events, so they can't be merged."
-msgstr "有人为其中多个活动付了款，因此无法合并。"
-
 #: src/components/organisms/ClubEventsMerge.re.mjs:235
 msgid "Something went wrong. Please try again."
 msgstr "出现错误，请重试。"
@@ -1631,13 +1602,6 @@ msgstr "无法加载银行卡表单。请检查网络连接或关闭内容拦截
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "无法加载银行卡表单。请关闭后重试。"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:227
-msgid ""
-"The host of the event you're keeping has another just like it in this "
-"selection. Keep the earlier one instead."
-msgstr ""
-"所保留活动的主办者在所选活动中还有一个相同的活动。请改为保留较早的那个。"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:445
@@ -2163,3 +2127,63 @@ msgstr "您的报名正在等待管理员审批"
 #~ msgstr ""
 #~ "您的评分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低于最低要求。您将被添加到待处理列表。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "只有主办者和俱乐部正式会员可以撤销此合并。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "此活动是在合并可以撤销之前合并的。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "之后已创建了一个与原活动相同的活动。请先取消它，再撤销合并。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "由 {count} 个活动合并而成"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "撤销合并"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
+msgstr "其主办者已有一个与合并后活动相同的活动。请改用另一个活动的标题，或先取消那个活动。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Which title and settings?"
+msgstr "使用哪个标题和设置？"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
+msgstr "合并后的活动沿用其中一个活动的标题、主办者和设置，所有人都会移到它上面。之后可以撤销。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Take the title and settings from"
+msgstr "沿用哪个活动的标题和设置"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merged {0} events"
+msgstr "已合并 {0} 个活动"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Undo"
+msgstr "撤销"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Dismiss"
+msgstr "关闭"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "更新了活动详情"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
+msgstr "其中一个活动已有人被扣款。请先退款，再合并。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "此合并活动之后已被使用（有人加入或离开、有人被扣款、录入了结果或场地有变），无法拆回。请改为编辑或取消它。"

@@ -5,6 +5,7 @@ import * as React from "react";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as EventUnmerge from "./EventUnmerge.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -35,14 +36,24 @@ var Fragment = {
 function EventMergeNotes(props) {
   var data = use(props.event);
   var intl = ReactIntl.useIntl();
-  var match = React.useState(function () {
+  var navigate = LangProvider.Router.useNavigate();
+  var match = EventUnmerge.use();
+  var undo = match[0];
+  var match$1 = React.useState(function () {
         return false;
       });
-  var setExpanded = match[1];
-  var expanded = match[0];
+  var setExpanded = match$1[1];
+  var expanded = match$1[0];
+  var match$2 = React.useState(function () {
+        
+      });
+  var setUndoError = match$2[1];
   React.useEffect((function () {
           setExpanded(function (param) {
                 return false;
+              });
+          setUndoError(function (param) {
+                
               });
         }), [data.id]);
   var day = function (d) {
@@ -80,9 +91,9 @@ function EventMergeNotes(props) {
     }
   };
   var into = data.mergedInto;
-  var match$1;
+  var match$3;
   if (into !== undefined) {
-    match$1 = [
+    match$3 = [
       t`Merged into another event`,
       [{
           id: into.id,
@@ -103,12 +114,18 @@ function EventMergeNotes(props) {
                 };
         });
     var count = rows.length.toString();
-    match$1 = [
-      rows.length === 1 ? t`Combined with another event` : t`Combined with ${count} other events`,
+    var match$4 = data.mergedAt;
+    var match$5 = rows.length;
+    var label = match$4 !== undefined ? t`Merged from ${count} events` : (
+        match$5 !== 1 ? t`Combined with ${count} other events` : t`Combined with another event`
+      );
+    match$3 = [
+      label,
       rows
     ];
   }
-  var linked = match$1[1];
+  var linked = match$3[1];
+  var canUndo = Core__Option.isSome(data.mergedAt) && data.viewerIsAdmin;
   if (linked.length !== 0) {
     return JsxRuntime.jsxs("div", {
                 children: [
@@ -119,7 +136,7 @@ function EventMergeNotes(props) {
                                 "aria-hidden": "true"
                               }),
                           JsxRuntime.jsx("span", {
-                                children: match$1[0],
+                                children: match$3[0],
                                 className: "min-w-0 flex-1 text-xs font-medium"
                               }),
                           JsxRuntime.jsx(LucideReact.ChevronRight, {
@@ -139,38 +156,79 @@ function EventMergeNotes(props) {
                                 });
                           })
                       }),
-                  expanded ? JsxRuntime.jsx("div", {
-                          children: linked.map(function (e) {
-                                return JsxRuntime.jsxs("div", {
+                  expanded ? JsxRuntime.jsxs("div", {
+                          children: [
+                            linked.map(function (e) {
+                                  return JsxRuntime.jsxs("div", {
+                                              children: [
+                                                JsxRuntime.jsxs("div", {
+                                                      children: [
+                                                        JsxRuntime.jsx("p", {
+                                                              children: Core__Option.getOr(e.title, ""),
+                                                              className: "truncate text-xs font-semibold text-gray-800 dark:text-gray-100"
+                                                            }),
+                                                        JsxRuntime.jsx("p", {
+                                                              children: when_(e),
+                                                              className: "mt-0.5 font-mono text-[10px] text-gray-400 dark:text-gray-500"
+                                                            })
+                                                      ],
+                                                      className: "min-w-0 flex-1"
+                                                    }),
+                                                JsxRuntime.jsxs(LangProvider.Router.Link.make, {
+                                                      to: e.to,
+                                                      children: [
+                                                        t`View event`,
+                                                        JsxRuntime.jsx(LucideReact.ChevronRight, {
+                                                              size: 12,
+                                                              "aria-hidden": "true"
+                                                            })
+                                                      ],
+                                                      className: "inline-flex flex-shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-[#5b8218] transition-colors hover:bg-[#bdf25d]/20 hover:text-[#3f5d0f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] dark:text-[#bdf25d]"
+                                                    })
+                                              ],
+                                              className: "flex items-center gap-2.5 rounded-lg bg-gray-50 px-3 py-2.5 dark:bg-[#242529]"
+                                            }, e.id);
+                                }),
+                            canUndo ? JsxRuntime.jsxs("div", {
+                                    children: [
+                                      JsxRuntime.jsxs("button", {
                                             children: [
-                                              JsxRuntime.jsxs("div", {
-                                                    children: [
-                                                      JsxRuntime.jsx("p", {
-                                                            children: Core__Option.getOr(e.title, ""),
-                                                            className: "truncate text-xs font-semibold text-gray-800 dark:text-gray-100"
-                                                          }),
-                                                      JsxRuntime.jsx("p", {
-                                                            children: when_(e),
-                                                            className: "mt-0.5 font-mono text-[10px] text-gray-400 dark:text-gray-500"
-                                                          })
-                                                    ],
-                                                    className: "min-w-0 flex-1"
+                                              JsxRuntime.jsx(LucideReact.RotateCcw, {
+                                                    size: 12,
+                                                    "aria-hidden": "true"
                                                   }),
-                                              JsxRuntime.jsxs(LangProvider.Router.Link.make, {
-                                                    to: e.to,
-                                                    children: [
-                                                      t`View event`,
-                                                      JsxRuntime.jsx(LucideReact.ChevronRight, {
-                                                            size: 12,
-                                                            "aria-hidden": "true"
-                                                          })
-                                                    ],
-                                                    className: "inline-flex flex-shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-[#5b8218] transition-colors hover:bg-[#bdf25d]/20 hover:text-[#3f5d0f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] dark:text-[#bdf25d]"
-                                                  })
+                                              t`Undo merge`
                                             ],
-                                            className: "flex items-center gap-2.5 rounded-lg bg-gray-50 px-3 py-2.5 dark:bg-[#242529]"
-                                          }, e.id);
-                              }),
+                                            className: "inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:opacity-50 dark:border-[#3a3b40] dark:text-gray-200 dark:hover:bg-[#2a2b30]",
+                                            disabled: match[1],
+                                            type: "button",
+                                            onClick: (function (param) {
+                                                setUndoError(function (param) {
+                                                      
+                                                    });
+                                                undo(data.id, (function (ids) {
+                                                        Core__Option.forEach(ids[0], (function (first) {
+                                                                navigate("/events/" + first, {
+                                                                      replace: true
+                                                                    });
+                                                              }));
+                                                      }), (function (message) {
+                                                        setUndoError(function (param) {
+                                                              return message;
+                                                            });
+                                                      }));
+                                              })
+                                          }),
+                                      Core__Option.getOr(Core__Option.map(match$2[0], (function (message) {
+                                                  return JsxRuntime.jsx("p", {
+                                                              children: message,
+                                                              className: "w-full text-xs text-red-600 dark:text-red-400"
+                                                            });
+                                                })), null)
+                                    ],
+                                    className: "flex flex-wrap items-center gap-2 pt-1"
+                                  }) : null
+                          ],
                           className: "ml-5 mt-2 space-y-1.5"
                         }) : null
                 ],

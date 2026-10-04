@@ -87,9 +87,8 @@ all three scenarios; only your RSVP on Thursday's game and the inbox differ.
 The mocks answer the way the server does: `viewer.inbox` lists notifications
 but not your own sent messages, `viewer.directMessages` returns one
 conversation, inviting adds an invited RSVP, Claim spot turns your invite
-into a going RSVP, a reply appears in its conversation, opening a
-conversation reads the inbox up to its latest message (the bell count drops),
-and replying to Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
+into a going RSVP, a reply appears in its conversation, and replying to
+Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
 so a reply is gone once you leave the conversation, and a reload starts over. Editing
 `_invites-world.mjs` needs a dev server restart, like `_shared.mjs`.
 
@@ -97,15 +96,16 @@ so a reply is gone once you leave the conversation, and a reload starts over. Ed
 
 `merge-events` borrows the invites world's people: you are Mika Sato again, a
 full member of Shibaura Pickleball Club, so its schedule offers **Select to
-merge**. Tomorrow's events cover each state of the merge bar and dialog:
+merge**. Tomorrow's events cover each state of the merge bar, its title
+chooser (shown only when the selected events' titles differ) and its Undo:
 
 | Event (tomorrow) | Time | Merges with |
 | --- | --- | --- |
-| Advanced Drills · Court 1 (Jun) | 17:00–18:00 | Court 3, back to back. Tagged 4.0+, above your level — its page shows the level restriction, and the **All levels** filter at 4.0 lists it alone — but a full member merges it all the same. Kept, it puts Court 3's players on its pending list; keep Court 3 and Jun's players come straight on |
+| Advanced Drills · Court 1 (Jun) | 17:00–18:00 | Court 3, back to back. Tagged 4.0+, above your level — its page shows the level restriction, and the **All levels** filter at 4.0 lists it alone — but a full member merges it all the same. As the basis, it puts Court 3's players on its pending list; with Court 3 as the basis Jun's players come straight on |
 | Open Play · Court 3 (yours) | 18:00–19:00 | Court 4, back to back: 18:00–20:00, still 6 players |
 | Open Play · Court 4 (Aki) | 19:00–20:00 | Court 5, at the same time: 12 players |
 | Open Play · Court 5 (Ken) | 19:00–20:00 | Court 4; its note repeats Court 3's, so a merge keeps it once |
-| Open Play · Court 6 (Aki) | 20:00–21:00 | Not with Court 4: Takeshi paid for both, so the dialog shows `PAYMENT_CONFLICT` |
+| Open Play · Court 6 (Aki) | 20:00–21:00 | Nothing: Takeshi was charged for it, so merging answers `COLLECTED_PAYMENTS` until it's refunded (Court 4 is priced too, but cards saved aren't charges) |
 | Late Session | 21:30–22:30 | Nothing: there's a gap before it, so the bar says why |
 | Beginner Clinic | 18:00–20:00 | Nothing: another venue (Toyosu) |
 | Badminton Night | 19:00–21:00 | Nothing: another sport |
@@ -113,17 +113,21 @@ merge**. Tomorrow's events cover each state of the merge bar and dialog:
 
 | To check | Open |
 | --- | --- |
-| Selecting and merging | `/__dev/scenario/merge-events?to=/clubs/shibaura-pc/events` |
+| Selecting and merging, then **Undo** in the bar that follows | `/__dev/scenario/merge-events?to=/clubs/shibaura-pc/events` |
 | An event above your level | `/__dev/scenario/merge-events?to=/events/Event_advanced-drills` |
-| A merged event: bookings (one cancelled) and the event merged in | `/__dev/scenario/merge-events?to=/events/Event_doubles-night` |
+| A merge from before undo existed: bookings (one cancelled), the event merged in, no **Undo merge** | `/__dev/scenario/merge-events?to=/events/Event_doubles-night` |
+| A new merge's page: **Merged from N events**, **Undo merge** (refused once you join it) | merge, then open the new event from the schedule |
 | An old link leading to the merged event | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2` |
 | The old page itself, where its chat stays | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2%3Fstay%3D1` |
 
 A merge answers the way the server does (`src/rl/event/Merge.re` in the
-backend). The kept event spans all the merged events' times. Its capacity is
-the most in use at once, and its details come first, followed by the others'.
-Players and bookings move to it, and you become its host. The other events
-drop out of the schedule and their pages lead to it.
+backend). It makes a new event with the basis's title, host and settings,
+spanning all the merged events' times. Its capacity is the most in use at
+once, and the basis's details come first, followed by the others'. Each
+person's best place is copied onto it; the merged events drop out of the
+schedule, keep their places and bookings (which the new event lists) and lead
+to it. Undo deletes the new event and its copies and brings the others back as
+they were, unless someone joined or left it since (`MERGE_IN_USE`).
 
 Unlike the other mock scenarios, merges are kept between requests, so the
 list refreshes without them and the merged event's page shows what it took

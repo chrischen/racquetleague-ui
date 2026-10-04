@@ -2344,3 +2344,35 @@ msgstr "あなたの参加登録は管理者の承認待ちです"
 #~ "あなたのレーティング {viewerOrdinalStr} ～ {viewerMuStr}（DUPR "
 #~ "{viewerDuprLo} ～ {viewerDuprHi}）は最低基準を下回っています。保留リストに"
 #~ "追加されます。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "この統合を元に戻せるのは、主催者とクラブの正会員だけです。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "このイベントは、統合を元に戻せるようになる前に統合されました。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "元のイベントと同じ内容のイベントがその後作成されています。先にそれをキャンセルしてから、統合を元に戻してください。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "{count}件のイベントを統合"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "統合を元に戻す"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "がイベントの詳細を更新しました"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "この統合イベントはその後使われています（参加・離脱、支払いの徴収、結果の入力、コートの変更など）。元に戻せないため、編集するかキャンセルしてください。"

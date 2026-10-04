@@ -6,6 +6,8 @@ import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as ReactIntl from "react-intl";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as EventUnmerge from "../molecules/EventUnmerge.re.mjs";
+import * as LucideReact from "lucide-react";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as ClubEventsMergeMutation_graphql from "../../__generated__/ClubEventsMergeMutation_graphql.re.mjs";
@@ -142,6 +144,7 @@ function ClubEventsMerge(props) {
   var selected = props.selected;
   var intl = ReactIntl.useIntl();
   var match = use();
+  var merging = match[1];
   var commit = match[0];
   var match$1 = React.useState(function () {
         return false;
@@ -151,28 +154,26 @@ function ClubEventsMerge(props) {
   var match$2 = React.useState(function () {
         
       });
-  var setKeepId = match$2[1];
+  var setBasisId = match$2[1];
   var match$3 = React.useState(function () {
         
       });
   var setError = match$3[1];
+  var error = match$3[0];
   var ordered = selected.toSorted(byStart);
   var problem = problemOf(selected);
-  var defaultKeep = Core__Option.map(ordered[0], (function (e) {
+  var defaultBasis = Core__Option.map(ordered[0], (function (e) {
           return e.id;
         }));
-  var openDialog = function () {
-    setError(function (param) {
-          
-        });
-    setKeepId(function (param) {
-          
-        });
-    setDialogOpen(function (param) {
-          return true;
-        });
-  };
-  var keep = Core__Option.orElse(match$2[0], defaultKeep);
+  var basis = Core__Option.orElse(match$2[0], defaultBasis);
+  var titles = Core__Array.reduce(ordered, [], (function (acc, e) {
+          if (acc.includes(e.title)) {
+            return acc;
+          } else {
+            return acc.concat([e.title]);
+          }
+        }));
+  var needsChoice = titles.length > 1;
   var timeZone = Core__Option.flatMap(ordered[0], (function (e) {
           return e.timezone;
         }));
@@ -213,6 +214,8 @@ function ClubEventsMerge(props) {
   };
   var errorCopy = function (code) {
     switch (code) {
+      case "COLLECTED_PAYMENTS" :
+          return t`Someone has been charged for one of these events. Refund the charge first, then merge.`;
       case "DIFFERENT_CLUB" :
           return t`These events don't all belong to this club.`;
       case "DIFFERENT_SPORT" :
@@ -223,55 +226,71 @@ function ClubEventsMerge(props) {
           return t`Only the club's owner and full members can merge its events.`;
       case "NOT_CONTIGUOUS" :
           return t`There's a gap between these events. Only events that overlap or follow on directly can be merged.`;
-      case "OWNER_CONFLICT" :
-          return t`The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead.`;
-      case "PAYMENT_CONFLICT" :
-          return t`Someone has paid for more than one of these events, so they can't be merged.`;
       case "TOO_FEW" :
           return t`Select at least two events to merge.`;
+      case "TWIN_EXISTS" :
+          return t`Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first.`;
       case "UNAVAILABLE" :
           return t`One of these events was cancelled or already merged. Refresh and try again.`;
       default:
         return t`Something went wrong. Please try again.`;
     }
   };
-  var merge = function () {
-    if (keep !== undefined) {
+  var merge = function (basisEventId) {
+    setError(function (param) {
+          
+        });
+    commit({
+          input: {
+            basisEventId: basisEventId,
+            eventIds: selected.map(function (e) {
+                  return e.id;
+                })
+          }
+        }, undefined, undefined, undefined, (function (res, param) {
+            var match = Core__Option.flatMap(res.mergeEvents.errors, (function (errs) {
+                    return errs[0];
+                  }));
+            var match$1 = res.mergeEvents.event;
+            if (match !== undefined) {
+              return setError(function (param) {
+                          return errorCopy(match.message);
+                        });
+            } else if (match$1 !== undefined) {
+              setDialogOpen(function (param) {
+                    return false;
+                  });
+              setBasisId(function (param) {
+                    
+                  });
+              return onMerged(match$1.id, selected.length);
+            } else {
+              return setError(function (param) {
+                          return errorCopy("");
+                        });
+            }
+          }), (function (param) {
+            setError(function (param) {
+                  return errorCopy("");
+                });
+          }), undefined);
+  };
+  var onMerge = function () {
+    if (needsChoice) {
       setError(function (param) {
             
           });
-      commit({
-            input: {
-              eventIds: selected.map(function (e) {
-                    return e.id;
-                  }),
-              keepEventId: keep
-            }
-          }, undefined, undefined, undefined, (function (res, param) {
-              var e = Core__Option.flatMap(res.mergeEvents.errors, (function (errs) {
-                      return errs[0];
-                    }));
-              if (e !== undefined) {
-                return setError(function (param) {
-                            return errorCopy(e.message);
-                          });
-              } else {
-                setDialogOpen(function (param) {
-                      return false;
-                    });
-                setKeepId(function (param) {
-                      
-                    });
-                return onMerged();
-              }
-            }), (function (param) {
-              setError(function (param) {
-                    return errorCopy("");
-                  });
-            }), undefined);
+      setBasisId(function (param) {
+            
+          });
+      return setDialogOpen(function (param) {
+                  return true;
+                });
+    } else if (defaultBasis !== undefined) {
+      return merge(defaultBasis);
+    } else {
       return ;
     }
-    
   };
   var span = Core__Option.map(ordered[0], (function (first) {
           return [
@@ -303,7 +322,11 @@ function ClubEventsMerge(props) {
                                                               children: problemCopy(p),
                                                               className: "block text-xs text-amber-700 dark:text-amber-300"
                                                             });
-                                                })), null)
+                                                })), null),
+                                      dialogOpen || error === undefined ? null : JsxRuntime.jsx("span", {
+                                              children: error,
+                                              className: "block text-xs text-red-600 dark:text-red-400"
+                                            })
                                     ],
                                     className: "min-w-0 text-sm text-gray-700 dark:text-gray-300"
                                   }),
@@ -320,10 +343,10 @@ function ClubEventsMerge(props) {
                                       JsxRuntime.jsx("button", {
                                             children: t`Merge`,
                                             className: "rounded-lg bg-[#a3e635] px-3 py-2 text-sm font-bold text-gray-900 hover:bg-[#84cc16] disabled:opacity-50",
-                                            disabled: Core__Option.isSome(problem),
+                                            disabled: Core__Option.isSome(problem) || merging,
                                             type: "button",
                                             onClick: (function (param) {
-                                                openDialog();
+                                                onMerge();
                                               })
                                           })
                                     ],
@@ -345,33 +368,29 @@ function ClubEventsMerge(props) {
                       size: "lg",
                       children: [
                         JsxRuntime.jsx(Dialog.DialogTitle.make, {
-                              children: t`Merge these events?`
+                              children: t`Which title and settings?`
                             }),
-                        JsxRuntime.jsxs(Dialog.DialogDescription.make, {
-                              children: [
-                                t`Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them.`,
-                                " ",
-                                t`Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list.`
-                              ]
+                        JsxRuntime.jsx(Dialog.DialogDescription.make, {
+                              children: t`The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards.`
                             }),
                         JsxRuntime.jsxs(Dialog.DialogBody.make, {
                               children: [
                                 JsxRuntime.jsxs("fieldset", {
                                       children: [
                                         JsxRuntime.jsx("legend", {
-                                              children: t`Keep the title and settings from`,
-                                              className: "mb-1 text-sm font-semibold text-gray-900 dark:text-gray-100"
+                                              children: t`Take the title and settings from`,
+                                              className: "sr-only"
                                             }),
                                         ordered.map(function (e) {
                                               return JsxRuntime.jsxs("label", {
                                                           children: [
                                                             JsxRuntime.jsx("input", {
                                                                   className: "mt-1",
-                                                                  checked: Caml_obj.equal(keep, e.id),
-                                                                  name: "keepEvent",
+                                                                  checked: Caml_obj.equal(basis, e.id),
+                                                                  name: "basisEvent",
                                                                   type: "radio",
                                                                   onChange: (function (param) {
-                                                                      setKeepId(function (param) {
+                                                                      setBasisId(function (param) {
                                                                             return e.id;
                                                                           });
                                                                     })
@@ -420,7 +439,7 @@ function ClubEventsMerge(props) {
                                                         className: "mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg bg-gray-50 px-3 py-2 text-sm dark:bg-[#2a2b30]"
                                                       });
                                           })), null),
-                                Core__Option.getOr(Core__Option.map(match$3[0], (function (message) {
+                                Core__Option.getOr(Core__Option.map(error, (function (message) {
                                             return JsxRuntime.jsx("p", {
                                                         children: message,
                                                         className: "mt-3 text-sm text-red-600 dark:text-red-400"
@@ -443,10 +462,10 @@ function ClubEventsMerge(props) {
                                 JsxRuntime.jsx("button", {
                                       children: t`Merge`,
                                       className: "rounded-lg bg-[#a3e635] px-3 py-2 text-sm font-bold text-gray-900 hover:bg-[#84cc16] disabled:opacity-50",
-                                      disabled: match[1] || Core__Option.isNone(keep),
+                                      disabled: merging || Core__Option.isNone(basis),
                                       type: "button",
                                       onClick: (function (param) {
-                                          merge();
+                                          Core__Option.forEach(basis, merge);
                                         })
                                     })
                               ]
@@ -456,6 +475,94 @@ function ClubEventsMerge(props) {
               ]
             });
 }
+
+function ClubEventsMerge$Undo(props) {
+  var onUndone = props.onUndone;
+  var onClose = props.onClose;
+  var eventId = props.eventId;
+  var match = EventUnmerge.use();
+  var undo = match[0];
+  var match$1 = React.useState(function () {
+        
+      });
+  var setError = match$1[1];
+  var error = match$1[0];
+  React.useEffect((function () {
+          if (error !== undefined) {
+            return ;
+          }
+          var timer = setTimeout((function () {
+                  onClose();
+                }), 12000);
+          return (function () {
+                    clearTimeout(timer);
+                  });
+        }), [
+        eventId,
+        error
+      ]);
+  return JsxRuntime.jsx("div", {
+              children: JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("span", {
+                                    children: t`Merged ${props.count.toString()} events`,
+                                    className: "font-semibold"
+                                  }),
+                              Core__Option.getOr(Core__Option.map(error, (function (message) {
+                                          return JsxRuntime.jsx("span", {
+                                                      children: message,
+                                                      className: "block text-xs text-red-300"
+                                                    });
+                                        })), null)
+                            ],
+                            className: "min-w-0 text-sm"
+                          }),
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              Core__Option.isNone(error) ? JsxRuntime.jsx("button", {
+                                      children: t`Undo`,
+                                      className: "rounded-lg bg-[#a3e635] px-3 py-1.5 text-sm font-bold text-gray-900 hover:bg-[#84cc16] disabled:opacity-50",
+                                      disabled: match[1],
+                                      type: "button",
+                                      onClick: (function (param) {
+                                          undo(eventId, (function (param) {
+                                                  onUndone();
+                                                  onClose();
+                                                }), (function (message) {
+                                                  setError(function (param) {
+                                                        return message;
+                                                      });
+                                                }));
+                                        })
+                                    }) : null,
+                              JsxRuntime.jsx("button", {
+                                    children: JsxRuntime.jsx(LucideReact.X, {
+                                          size: 16,
+                                          "aria-hidden": "true"
+                                        }),
+                                    "aria-label": t`Dismiss`,
+                                    className: "rounded-lg p-1.5 text-gray-300 hover:bg-white/10 hover:text-white",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        onClose();
+                                      })
+                                  })
+                            ],
+                            className: "flex items-center gap-2"
+                          })
+                    ],
+                    className: "mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2"
+                  }),
+              className: "sticky bottom-0 z-40 border-t border-gray-200 bg-gray-900 px-4 py-3 text-white dark:border-[#2a2b30] dark:bg-[#2a2b30]",
+              role: "status"
+            });
+}
+
+var Undo = {
+  make: ClubEventsMerge$Undo
+};
 
 var make = ClubEventsMerge;
 
@@ -467,5 +574,6 @@ export {
   problemOf ,
   peakCapacity ,
   make ,
+  Undo ,
 }
 /*  Not a pure module */

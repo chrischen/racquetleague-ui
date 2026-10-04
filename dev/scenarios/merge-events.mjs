@@ -6,21 +6,25 @@ import { cast, me, tokyoAt } from "./_invites-world.mjs";
 //
 // You are Mika Sato, a full member of Shibaura Pickleball Club, so its schedule
 // at /clubs/shibaura-pc/events offers "Select to merge". Tomorrow is set up so
-// every state of the merge bar and dialog can be reached:
+// every state of the merge bar, its title chooser and its Undo can be reached:
 //
 //   17:00–18:00  Advanced Drills · Court 1   Jun's, 4.0+; above your level
 //   18:00–19:00  Open Play · Court 3   yours
 //   19:00–20:00  Open Play · Court 4   Aki's; back to back with Court 3
 //   19:00–20:00  Open Play · Court 5   Ken's; at the same time as Court 4
-//   20:00–21:00  Open Play · Court 6   Aki's; Takeshi paid for it and Court 4
+//   20:00–21:00  Open Play · Court 6   Aki's; Takeshi was charged for it
 //   21:30–22:30  Late Session          a gap after Court 6
 //   18:00–20:00  Beginner Clinic       at Toyosu, another venue
 //   19:00–21:00  Badminton Night       another sport
 //   18:00–19:00  Open Play · Court 2   cancelled, so not selectable
 //
-// Courts 3 and 4 merge into 18:00–20:00 for 6 players; adding Court 5 makes it
-// 12 (they overlap). Court 4 with Court 6 answers PAYMENT_CONFLICT, as the
-// server does when someone has paid for two of the events.
+// Courts 3 and 4 merge into a new 18:00–20:00 event for 6 players; adding
+// Court 5 makes it 12 (they overlap). Their titles differ, so Merge first asks
+// whose title and settings it takes. Court 4 is priced, with cards saved but
+// nobody charged, so it merges; Court 6 answers COLLECTED_PAYMENTS, as the
+// server does once the organizer has charged someone, until it's refunded
+// events. After a merge the schedule offers Undo for a while, and the merged
+// event's page offers Undo merge (refused with MERGE_IN_USE once you join it).
 //
 // Advanced Drills requires a 4.0 rating, which you don't have: its page shows
 // the level restriction (joining would put you on the pending list), and the
@@ -28,22 +32,26 @@ import { cast, me, tokyoAt } from "./_invites-world.mjs";
 // time wouldn't join it automatically (the import never groups a booking
 // into an event that would hold its booker), but as a full member you merge
 // it by hand all the same — you could edit the restriction away anyway.
-// Kept, it places Court 3's players as new RSVPs: below its level, they go
-// on its pending list. Keep Court 3 instead and Jun's players come straight
-// on; the 4.0+ goes with the absorbed event.
+// As the basis, it places Court 3's players as new RSVPs: below its level,
+// they go on its pending list (and back on Court 3, confirmed, if the merge
+// is undone). With Court 3 as the basis Jun's players come straight on; the
+// 4.0+ stays with its hidden event.
 //
-// The day after, Doubles Night is an earlier merge: Doubles Night · Court 2
-// was merged into it. /events/Event_doubles-night lists both courts' bookings
-// (a cancelled one struck through) and the event merged in;
-// /events/Event_doubles-night-court-2 leads there, and ?stay=1 keeps the old
-// page, with its note.
+// The day after, Doubles Night is a merge from before merges could be undone:
+// Doubles Night · Court 2 was merged into it in place. /events/Event_doubles-night
+// lists both courts' bookings (a cancelled one struck through) and the event
+// merged in, without Undo merge; /events/Event_doubles-night-court-2 leads
+// there, and ?stay=1 keeps the old page, with its note.
 //
-// A merge works as on the server (src/rl/event/Merge.re): the kept event spans
-// all their times, its capacity is the most in use at once, its details come
-// first and the others' follow, players and bookings move to it, and the
-// others drop out of the schedule and lead to it. It keeps its host and its
-// settings, and places whoever moves onto it as a new RSVP: players below
-// its level go on its pending list.
+// A merge works as on the server (src/rl/event/Merge.re): it makes a new event
+// with the basis's title, host and settings, spanning all their times, with
+// the most capacity in use at once and the basis's details followed by the
+// others'. Each person's best place is copied onto it; the events are hidden
+// (out of the schedule, leading to it) and keep their places and bookings,
+// which the new event's page lists. A copy from an event other than the basis
+// is placed as a new RSVP: below its level, pending. Undoing deletes the new
+// event and its copies and brings the events back as they were, unless
+// someone joined or left the new event since.
 //
 // Unlike the other mock scenarios, merges are kept: in the dev server's memory,
 // shared by every browser using this scenario, until it is activated again
@@ -116,10 +124,11 @@ function booking(court, day, from, to, { by, ref, cancelled = false }) {
   };
 }
 
-// One event as the world holds it. `paid` (who has paid for it) isn't in the
-// schema; it's what the merge's payment check reads. A level tag ("4.0+")
-// sets the minimum rating, as the create form does.
-function event(key, { title, day = 1, from, to, host, location = shibaura, activity = pickleball, going = [], cap = 6, details = "", price = 0, tags = [], cancelled = false, paid = [], bookings = [], mergedInto = null, mergedFrom = [] }) {
+// One event as the world holds it. `charged` (whom the organizer has
+// charged for it) isn't in the schema; it's what the merge's payment check
+// reads. A level tag ("4.0+") sets the minimum rating, as the create form
+// does.
+function event(key, { title, day = 1, from, to, host, location = shibaura, activity = pickleball, going = [], cap = 6, details = "", price = 0, tags = [], cancelled = false, charged = [], bookings = [], mergedInto = null, mergedFrom = [], mergedAt = null }) {
   const level = tags.find((tag) => levelTags.includes(tag));
   return {
     id: `Event_${key}`,
@@ -138,10 +147,11 @@ function event(key, { title, day = 1, from, to, host, location = shibaura, activ
     minRating: level ? duprToMu(levelOf(level)) : null,
     smartRsvpThreshold: null,
     deleted: cancelled ? new Date(Date.now() - 3 * HOUR).toISOString() : null,
-    paid: paid.map((user) => user.id),
+    charged: charged.map((user) => user.id),
     bookings,
     mergedInto,
     mergedFrom,
+    mergedAt,
   };
 }
 
@@ -176,7 +186,7 @@ function startingEvents() {
       going: [cast.aki, cast.saki, cast.takeshi, cast.rina],
       details: "Intermediate, 3.0–3.8. Court fee split four ways.",
       price: 1000,
-      paid: [cast.saki, cast.takeshi],
+
       bookings: [booking("Court 4", 1, 19, 20, { by: cast.aki, ref: "RESC4B9E02" })],
     }),
     event("court-5", {
@@ -197,7 +207,7 @@ function startingEvents() {
       going: [cast.aki, cast.takeshi, cast.haruto],
       details: "Intermediate, 3.0–3.8. Court fee split four ways.",
       price: 1000,
-      paid: [cast.takeshi],
+      charged: [cast.takeshi],
     }),
     event("late-session", { title: "Late Session", from: 21.5, to: 22.5, host: cast.jun, going: [cast.jun, cast.noah] }),
     event("beginner-clinic", {
@@ -291,8 +301,8 @@ function contiguous(selected) {
   return true;
 }
 
-// The kept event's details first, then the others' in start order; empty
-// ones and text already there are skipped.
+// The basis's details first, then the others' in start order; empty ones and
+// text already there are skipped.
 function combineDetails(ordered) {
   const parts = [];
   for (const e of ordered) {
@@ -302,65 +312,123 @@ function combineDetails(ordered) {
   return parts.join("\n\n");
 }
 
-// The join gate (src/rl/event/Admission.re) for one person at one event, as
-// the kept event places those who move onto it: the host and anyone already
-// on it are admitted; otherwise its level is compared with their rating at
-// one sigma (League.EffectiveRating), and Smart RSVP holds everyone. Club
-// members are exempt from a price here (the club takes no card payments).
-function hold(e, userId) {
-  if (e.host.id === userId || e.rsvps.some((r) => r.user.id === userId)) return null;
-  if (e.minRating != null) {
+// The join gate (src/rl/event/Admission.re) for one person at an event with
+// these settings, as the merged event places those who move onto it: its
+// host is admitted; otherwise its level is compared with their rating at one
+// sigma (League.EffectiveRating), and Smart RSVP holds everyone. Club members
+// are exempt from a price here (the club takes no card payments).
+function holds(settings, userId) {
+  if (settings.host.id === userId) return false;
+  if (settings.minRating != null) {
     const { mu, sigma } = directory[userId].rating();
-    if (mu - sigma < e.minRating) return "HELD_LEVEL";
+    if (mu - sigma < settings.minRating) return true;
   }
-  if (e.smartRsvpThreshold != null) return "HELD_SMART";
-  return null;
+  return settings.smartRsvpThreshold != null;
 }
 
+// Which of a person's places is copied (Merge.Rsvp.precedence): going over
+// pending over invited, then the earlier join, then the basis's.
+const rank = ({ r, from }, basis) => [r.listType, r.joinTime, from === basis ? 0 : 1];
+const byRank = (basis) => (a, b) => {
+  const [x, y] = [rank(a, basis), rank(b, basis)];
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+};
+
+let mergeSeq = 0;
+
 // mergeEvents, with the server's checks in its order.
-function merge({ eventIds, keepEventId }) {
+function merge({ eventIds, basisEventId }) {
   const fail = (message) => ({ event: null, errors: [{ message }] });
-  const ids = [...new Set([...eventIds, keepEventId])];
+  const ids = [...new Set([...eventIds, basisEventId])];
   if (ids.length < 2) return fail("TOO_FEW");
   const selected = ids.map((id) => events.get(id));
   if (selected.some((e) => e == null || e.deleted != null || e.mergedInto != null)) return fail("UNAVAILABLE");
   if (new Set(selected.map((e) => e.location.id)).size > 1) return fail("DIFFERENT_VENUE");
   if (new Set(selected.map((e) => e.activity.id)).size > 1) return fail("DIFFERENT_SPORT");
   if (!contiguous(selected)) return fail("NOT_CONTIGUOUS");
-  const payers = selected.flatMap((e) => e.paid);
-  if (new Set(payers).size < payers.length) return fail("PAYMENT_CONFLICT");
+  // A collected payment can't be copied: refund it first.
+  if (selected.some((e) => e.charged.length > 0)) return fail("COLLECTED_PAYMENTS");
 
-  const keep = events.get(keepEventId);
-  const absorbed = selected.filter((e) => e !== keep).sort(byStart);
+  const basis = events.get(basisEventId);
+  const others = selected.filter((e) => e !== basis).sort(byStart);
   const start = selected.map((e) => e.startDate).sort((a, b) => ms(a) - ms(b))[0];
-  // The kept event keeps its host, so it must not come to duplicate an
-  // absorbed event of theirs.
-  if (absorbed.some((e) => e.host.id === keep.host.id && e.title === keep.title && e.startDate === start)) {
-    return fail("OWNER_CONFLICT");
-  }
-  // Someone on two of them keeps the place they already have on the kept one.
-  // Each confirmed mover is placed by the kept event's gate: held ones go
-  // on its pending list.
-  const onKeep = new Set(keep.rsvps.map((r) => r.user.id));
-  const moved = absorbed
-    .flatMap((e) => e.rsvps)
-    .filter((r) => !onKeep.has(r.user.id) && onKeep.add(r.user.id))
-    .map((r) => (r.listType === 0 && r.user.id !== keep.host.id && hold(keep, r.user.id) ? { ...r, listType: 1 } : r));
-  Object.assign(keep, {
+  // The new event takes the basis's title and host at the earliest start; the
+  // parts are hidden, so only a live event elsewhere can be its twin.
+  const twin = [...events.values()].some(
+    (e) =>
+      !selected.includes(e) && e.deleted == null && e.host.id === basis.host.id && e.title === basis.title &&
+      e.startDate === start && e.location.id === basis.location.id,
+  );
+  if (twin) return fail("TWIN_EXISTS");
+
+  const now = new Date().toISOString();
+  const key = `merged-${++mergeSeq}`;
+  // Each person's best place is copied (the originals stay on the hidden
+  // events); a copy from another event is placed by the basis's gate.
+  const byPerson = new Map();
+  for (const from of selected)
+    for (const r of from.rsvps) byPerson.set(r.user.id, [...(byPerson.get(r.user.id) ?? []), { r, from }]);
+  const copies = [...byPerson.values()].map((own) => {
+    const { r, from } = [...own].sort(byRank(basis))[0];
+    const held = r.listType === 0 && from !== basis && holds(basis, r.user.id);
+    return { ...r, id: `${r.id}_copy_${key}`, listType: held ? 1 : r.listType };
+  });
+  const made = {
+    ...event(key, { title: basis.title, from: 0, to: 0, host: basis.host }),
     startDate: start,
     endDate: selected.map((e) => e.endDate).sort((a, b) => ms(b) - ms(a))[0],
+    location: basis.location,
+    activity: basis.activity,
+    rsvps: copies,
     maxRsvps: peakCapacity(selected),
-    details: combineDetails([keep, ...absorbed]),
-    rsvps: [...keep.rsvps, ...moved],
-    paid: [...new Set(payers)],
-    bookings: [...keep.bookings, ...absorbed.flatMap((e) => e.bookings)].sort(
-      (a, b) => ms(a.startDate) - ms(b.startDate),
+    details: combineDetails([basis, ...others]),
+    price: basis.price,
+    tags: basis.tags,
+    minRating: basis.minRating,
+    smartRsvpThreshold: basis.smartRsvpThreshold,
+    charged: [],
+    mergedFrom: [...selected].sort(byStart).map((e) => e.id),
+    mergedAt: now,
+  };
+  events.set(made.id, made);
+  for (const e of selected) Object.assign(e, { deleted: now, mergedInto: made.id });
+  return { event: { id: made.id }, errors: null };
+}
+
+// unmergeEvents, with the server's checks.
+function unmerge({ eventId }) {
+  const fail = (message) => ({ events: [], errors: [{ message }] });
+  const made = events.get(eventId);
+  if (made == null) return fail("UNAVAILABLE");
+  if (made.mergedAt == null) return fail("NOT_UNDOABLE");
+  const parts = made.mergedFrom.map((id) => events.get(id));
+  // Everyone the merge copied, and nobody else: anyone who joined or left
+  // since makes it a different event now, as does a charge on it.
+  const copied = new Set(parts.flatMap((p) => p.rsvps.map((r) => r.user.id)));
+  const onIt = new Set(made.rsvps.map((r) => r.user.id));
+  const changed = onIt.size !== copied.size || [...onIt].some((id) => !copied.has(id));
+  if (made.deleted != null || made.mergedInto != null || changed || made.charged.length > 0) {
+    return fail("MERGE_IN_USE");
+  }
+  const twin = parts.some((p) =>
+    [...events.values()].some(
+      (e) =>
+        e !== made && !parts.includes(e) && e.deleted == null && e.host.id === p.host.id && e.title === p.title &&
+        e.startDate === p.startDate && e.location.id === p.location.id,
     ),
-    mergedFrom: [...keep.mergedFrom, ...absorbed.map((e) => e.id)],
-  });
-  const now = new Date().toISOString();
-  for (const e of absorbed) Object.assign(e, { deleted: now, mergedInto: keep.id, rsvps: [], bookings: [] });
-  return { event: { id: keep.id }, errors: null };
+  );
+  if (twin) return fail("TWIN_EXISTS");
+  for (const p of parts) Object.assign(p, { deleted: p.deleted === made.mergedAt ? null : p.deleted, mergedInto: null });
+  events.delete(made.id);
+  return { events: [...parts].sort(byStart).map((p) => ({ id: p.id })), errors: null };
+}
+
+// An event's bookings: its own and those of every event merged into it.
+function bookingsOf(e) {
+  return [e, ...e.mergedFrom.map((id) => events.get(id)).filter(Boolean)]
+    .flatMap((x) => (x === e ? x.bookings : bookingsOf(x)))
+    .sort((a, b) => ms(a.startDate) - ms(b.startDate));
 }
 
 // An event as the API answers it. You're a full member, so you manage every
@@ -378,7 +446,7 @@ function view(e) {
     listed: true,
     shadow: false,
     deleted: e.deleted,
-    externalUrl: e.bookings[0]?.url ?? null,
+    externalUrl: bookingsOf(e)[0]?.url ?? null,
     minRating: e.minRating,
     cancelDeadline: null,
     chargesEnabled: false,
@@ -392,9 +460,10 @@ function view(e) {
     viewerIsAdmin: true,
     viewerHasRsvp: e.rsvps.some((r) => r.user.id === me.id),
     rsvps: connection(e.rsvps),
-    bookings: e.bookings,
+    bookings: bookingsOf(e),
     mergedInto: e.mergedInto && { id: e.mergedInto },
     mergedFrom: e.mergedFrom.map((id) => ({ id })),
+    mergedAt: e.mergedAt,
   };
 }
 
@@ -418,7 +487,7 @@ const club = {
 
 export default {
   description:
-    "You're a full member of Shibaura Pickleball Club: merge its events at /clubs/shibaura-pc/events (back to back, overlapping, a gap, another venue or sport, a payment conflict, a 4.0+ event that puts movers on its pending list), and see an earlier merge at /events/Event_doubles-night. Merges are kept until you activate the scenario again.",
+    "You're a full member of Shibaura Pickleball Club: merge its events at /clubs/shibaura-pc/events (back to back, overlapping, a gap, another venue or sport, a payment conflict, a 4.0+ event that puts movers on its pending list) and undo the merge, and see a merge from before undo existed at /events/Event_doubles-night. Merges are kept until you activate the scenario again.",
   reset,
   mocks: {
     Query: {
@@ -442,6 +511,7 @@ export default {
     User: (source) => directory[source.id] ?? {},
     Mutation: {
       mergeEvents: (_source, args) => merge(args.input),
+      unmergeEvents: (_source, args) => unmerge(args),
     },
   },
 };

@@ -520,3 +520,7 @@ msgstr ""
 #: src/components/organisms/GoingRsvps.re.mjs:123
 #~ msgid "See all"
 #~ msgstr "전체 보기"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "님이 이벤트 세부 정보를 업데이트했습니다"

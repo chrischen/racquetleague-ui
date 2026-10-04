@@ -226,6 +226,14 @@ module ActivityRow = {
         ~tone=red,
         ~text=ts`left the event`,
       )
+    // A merge made the event, or a court booking joined or left it: recorded
+    // here only, nobody is notified.
+    | "details_updated" =>
+      actorRow(
+        ~icon=<Lucide.Pencil size=13 \"aria-hidden"="true" />,
+        ~tone=amber,
+        ~text=ts`updated the event's details`,
+      )
     | _ =>
       actorRow(
         ~icon=<Lucide.AlertCircle size=13 \"aria-hidden"="true" />,

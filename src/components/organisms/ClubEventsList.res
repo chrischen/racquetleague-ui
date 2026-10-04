@@ -407,6 +407,8 @@ let make = (
   }
   let (selecting, setSelecting) = React.useState(() => false)
   let (selectedIds, setSelectedIds) = React.useState((): array<string> => [])
+  // The last merge, while its Undo is offered.
+  let (lastMerge, setLastMerge) = React.useState((): option<(string, int)> => None)
   let stopSelecting = () => {
     setSelecting(_ => false)
     setSelectedIds(_ => [])
@@ -622,12 +624,24 @@ let make = (
         ? <ClubEventsMerge
             selected=selectedEvents
             onCancel=stopSelecting
-            onMerged={() => {
+            onMerged={(~eventId, ~count) => {
               stopSelecting()
+              setLastMerge(_ => Some((eventId, count)))
               onRefresh()->ignore
             }}
           />
         : React.null}
+      {switch (selecting, lastMerge) {
+      | (false, Some((eventId, count))) =>
+        <ClubEventsMerge.Undo
+          key=eventId
+          eventId
+          count
+          onClose={() => setLastMerge(_ => None)}
+          onUndone={() => onRefresh()->ignore}
+        />
+      | _ => React.null
+      }}
     </>}
   </WaitForMessages>
 }

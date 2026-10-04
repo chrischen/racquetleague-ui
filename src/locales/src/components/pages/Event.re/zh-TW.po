@@ -515,3 +515,7 @@ msgstr ""
 #: src/components/organisms/GoingRsvps.re.mjs:123
 #~ msgid "See all"
 #~ msgstr "查看全部"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "更新了活動詳情"

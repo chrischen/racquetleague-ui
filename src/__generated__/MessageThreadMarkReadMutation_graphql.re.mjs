@@ -40,14 +40,17 @@ var Internal = {
 var Utils = {};
 
 var node = ((function(){
-var v0 = [
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "lastReadMessageId"
-  }
-],
-v1 = [
+var v0 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "lastReadMessageId"
+},
+v1 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "withUserId"
+},
+v2 = [
   {
     "alias": null,
     "args": [
@@ -55,33 +58,31 @@ v1 = [
         "kind": "Variable",
         "name": "lastReadMessageId",
         "variableName": "lastReadMessageId"
+      },
+      {
+        "kind": "Variable",
+        "name": "withUserId",
+        "variableName": "withUserId"
       }
     ],
-    "concreteType": "MarkInboxReadResult",
+    "concreteType": "MarkDirectMessagesReadResult",
     "kind": "LinkedField",
-    "name": "markInboxRead",
+    "name": "markDirectMessagesRead",
     "plural": false,
     "selections": [
       {
         "alias": null,
         "args": null,
-        "concreteType": "ViewerMetadata",
+        "concreteType": "Error",
         "kind": "LinkedField",
-        "name": "viewerMetadata",
-        "plural": false,
+        "name": "errors",
+        "plural": true,
         "selections": [
           {
             "alias": null,
             "args": null,
             "kind": "ScalarField",
-            "name": "id",
-            "storageKey": null
-          },
-          {
-            "alias": null,
-            "args": null,
-            "kind": "ScalarField",
-            "name": "unreadInboxCount",
+            "name": "message",
             "storageKey": null
           }
         ],
@@ -93,28 +94,34 @@ v1 = [
 ];
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": [
+      (v0/*: any*/),
+      (v1/*: any*/)
+    ],
     "kind": "Fragment",
     "metadata": null,
     "name": "MessageThreadMarkReadMutation",
-    "selections": (v1/*: any*/),
+    "selections": (v2/*: any*/),
     "type": "Mutation",
     "abstractKey": null
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": [
+      (v1/*: any*/),
+      (v0/*: any*/)
+    ],
     "kind": "Operation",
     "name": "MessageThreadMarkReadMutation",
-    "selections": (v1/*: any*/)
+    "selections": (v2/*: any*/)
   },
   "params": {
-    "cacheID": "a4e0b7127b7067890b3c82a0e30d5917",
+    "cacheID": "6594e09cb1eaeae3ff449cb6bb5a7ddb",
     "id": null,
     "metadata": {},
     "name": "MessageThreadMarkReadMutation",
     "operationKind": "mutation",
-    "text": "mutation MessageThreadMarkReadMutation(\n  $lastReadMessageId: ID!\n) {\n  markInboxRead(lastReadMessageId: $lastReadMessageId) {\n    viewerMetadata {\n      id\n      unreadInboxCount\n    }\n  }\n}\n"
+    "text": "mutation MessageThreadMarkReadMutation(\n  $withUserId: ID!\n  $lastReadMessageId: ID!\n) {\n  markDirectMessagesRead(withUserId: $withUserId, lastReadMessageId: $lastReadMessageId) {\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

@@ -2295,3 +2295,35 @@ msgstr "您的报名正在等待管理员审批"
 #~ msgstr ""
 #~ "您的评分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低于最低要求。您将被添加到待处理列表。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "只有主办者和俱乐部正式会员可以撤销此合并。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "此活动是在合并可以撤销之前合并的。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "之后已创建了一个与原活动相同的活动。请先取消它，再撤销合并。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "出了点问题，请重试。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "由 {count} 个活动合并而成"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "撤销合并"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "更新了活动详情"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "此合并活动之后已被使用（有人加入或离开、有人被扣款、录入了结果或场地有变），无法拆回。请改为编辑或取消它。"

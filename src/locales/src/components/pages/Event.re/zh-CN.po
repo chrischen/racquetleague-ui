@@ -523,3 +523,7 @@ msgstr ""
 #: src/components/organisms/RSVPSection.re.mjs:516
 #~ msgid "Show all"
 #~ msgstr "查看全部"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "更新了活动详情"

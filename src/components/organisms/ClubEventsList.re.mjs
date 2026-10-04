@@ -439,6 +439,11 @@ function ClubEventsList(props) {
       });
   var setSelectedIds = match$9[1];
   var selectedIds = match$9[0];
+  var match$10 = React.useState(function () {
+        
+      });
+  var setLastMerge = match$10[1];
+  var lastMerge = match$10[0];
   var stopSelecting = function () {
     setSelecting(function (param) {
           return false;
@@ -668,6 +673,24 @@ function ClubEventsList(props) {
         }));
   return JsxRuntime.jsx(WaitForMessages.make, {
               children: (function () {
+                  var tmp;
+                  if (selecting || lastMerge === undefined) {
+                    tmp = null;
+                  } else {
+                    var eventId = lastMerge[0];
+                    tmp = JsxRuntime.jsx(ClubEventsMerge.Undo.make, {
+                          eventId: eventId,
+                          count: lastMerge[1],
+                          onClose: (function () {
+                              setLastMerge(function (param) {
+                                    
+                                  });
+                            }),
+                          onUndone: (function () {
+                              onRefresh();
+                            })
+                        }, eventId);
+                  }
                   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
                               children: [
                                 JsxRuntime.jsx(EventsListView.make, {
@@ -690,11 +713,18 @@ function ClubEventsList(props) {
                                 selecting ? JsxRuntime.jsx(ClubEventsMerge.make, {
                                         selected: selectedEvents,
                                         onCancel: stopSelecting,
-                                        onMerged: (function () {
+                                        onMerged: (function (eventId, count) {
                                             stopSelecting();
+                                            setLastMerge(function (param) {
+                                                  return [
+                                                          eventId,
+                                                          count
+                                                        ];
+                                                });
                                             onRefresh();
                                           })
-                                      }) : null
+                                      }) : null,
+                                tmp
                               ]
                             });
                 })

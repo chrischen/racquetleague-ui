@@ -2343,3 +2343,35 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 #~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
 #~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
 #~ "chờ."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "Chỉ người tổ chức và thành viên chính thức của câu lạc bộ mới có thể hoàn tác việc gộp này."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "Sự kiện này được gộp từ trước khi có thể hoàn tác việc gộp."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "Đã có một sự kiện giống hệt một trong các sự kiện gốc được tạo sau đó. Hãy hủy nó trước rồi hoàn tác việc gộp."
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Something went wrong. Please try again."
+msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "Gộp từ {count} sự kiện"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "Hoàn tác gộp"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "đã cập nhật chi tiết sự kiện"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "Sự kiện đã gộp này đã được dùng sau đó — có người tham gia hoặc rời đi, có người bị thu tiền, đã nhập kết quả hoặc sân thay đổi — nên không thể tách lại. Hãy chỉnh sửa hoặc hủy nó."

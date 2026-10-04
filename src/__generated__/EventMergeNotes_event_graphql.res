@@ -18,9 +18,11 @@ module Types = {
   }
   type fragment = {
     @live id: string,
+    mergedAt: option<Util.Datetime.t>,
     mergedFrom: array<fragment_mergedFrom>,
     mergedInto: option<fragment_mergedInto>,
     timezone: option<string>,
+    viewerIsAdmin: bool,
   }
 }
 
@@ -29,7 +31,7 @@ module Internal = {
   type fragmentRaw
   @live
   let fragmentConverter: Js.Dict.t<Js.Dict.t<Js.Dict.t<string>>> = %raw(
-    json`{"__root":{"mergedInto_startDate":{"c":"Util.Datetime"},"mergedInto_endDate":{"c":"Util.Datetime"},"mergedFrom_startDate":{"c":"Util.Datetime"},"mergedFrom_endDate":{"c":"Util.Datetime"}}}`
+    json`{"__root":{"mergedInto_startDate":{"c":"Util.Datetime"},"mergedInto_endDate":{"c":"Util.Datetime"},"mergedFrom_startDate":{"c":"Util.Datetime"},"mergedFrom_endDate":{"c":"Util.Datetime"},"mergedAt":{"c":"Util.Datetime"}}}`
   )
   @live
   let fragmentConverterMap = {
@@ -101,6 +103,20 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "timezone",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerIsAdmin",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "mergedAt",
       "storageKey": null
     },
     {

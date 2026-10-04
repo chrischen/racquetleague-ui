@@ -545,14 +545,14 @@ and input_LocationInput_nullable = {
 
 @live
 and input_MergeEventsInput = {
+  basisEventId: string,
   eventIds: array<string>,
-  keepEventId: string,
 }
 
 @live
 and input_MergeEventsInput_nullable = {
+  basisEventId: string,
   eventIds: array<string>,
-  keepEventId: string,
 }
 
 @live

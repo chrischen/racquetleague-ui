@@ -680,7 +680,8 @@ function MessageThread(props) {
   React.useEffect((function () {
           if (latestReceivedId !== undefined) {
             markRead({
-                  lastReadMessageId: latestReceivedId
+                  lastReadMessageId: latestReceivedId,
+                  withUserId: withUserId
                 }, undefined, undefined, undefined, undefined, undefined, undefined);
           }
           

@@ -782,14 +782,6 @@ msgstr "イベントを更新しました"
 msgid "events"
 msgstr "イベント"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:352
-msgid ""
-"Everyone moves to the merged event, and their details are combined. The "
-"other events' pages will lead to it; their chat stays on them."
-msgstr ""
-"参加者全員が統合後のイベントに移り、詳細はまとめられます。他のイベントのペー"
-"ジは統合後のイベントに移動し、チャットは元のページに残ります。"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:612
 msgid "Everyone reviewed"
 msgstr "全員確認済み"
@@ -948,10 +940,6 @@ msgstr "保留"
 msgid "Keep {0} pending"
 msgstr "{0}を保留のままにする"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:362
-msgid "Keep the title and settings from"
-msgstr "タイトルと設定を残すイベント"
-
 #: src/components/organisms/ProfileModal.re.mjs:332
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "プレイヤープロフィールをコミュニティに役立つ正確な情報に保ちましょう。"
@@ -1033,10 +1021,6 @@ msgstr "中央値"
 #: src/components/organisms/ClubEventsMerge.re.mjs:444
 msgid "Merge"
 msgstr "統合"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:348
-msgid "Merge these events?"
-msgstr "これらのイベントを統合しますか？"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:86
 msgid "Merged into another event"
@@ -1275,14 +1259,6 @@ msgstr "DUPR 2.0〜8.0のプレーヤーレベル分布。最上位コートのD
 #: src/components/organisms/PkEventRow.re.mjs:220
 msgid "players"
 msgstr "プレイヤー"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:354
-msgid ""
-"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
-"Smart RSVP, its price) go on its pending list."
-msgstr ""
-"残すイベントが新規の参加申込として受け入れない人（レベル、スマートRSVP、料"
-"金）は、そのイベントの保留リストに入ります。"
 
 #: src/components/pages/PkEventPage.re.mjs:585
 msgid "Playoff Draft"
@@ -1575,11 +1551,6 @@ msgstr ""
 msgid "Smart Waitlist"
 msgstr "スマートキャンセル待ち"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:229
-msgid ""
-"Someone has paid for more than one of these events, so they can't be merged."
-msgstr "複数のイベントに支払い済みの参加者がいるため、統合できません。"
-
 #: src/components/organisms/ClubEventsMerge.re.mjs:235
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
@@ -1648,14 +1619,6 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 "カードフォームを読み込めませんでした。これを閉じて、もう一度お試しください。"
-
-#: src/components/organisms/ClubEventsMerge.re.mjs:227
-msgid ""
-"The host of the event you're keeping has another just like it in this "
-"selection. Keep the earlier one instead."
-msgstr ""
-"残すイベントの主催者は、選択の中に同じ内容のイベントをもう1つ持っています。代"
-"わりに早い方を残してください。"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:445
@@ -2207,3 +2170,63 @@ msgstr "あなたの参加登録は管理者の承認待ちです"
 #~ "あなたのレーティング {viewerOrdinalStr} ～ {viewerMuStr}（DUPR "
 #~ "{viewerDuprLo} ～ {viewerDuprHi}）は最低基準を下回っています。保留リストに"
 #~ "追加されます。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "この統合を元に戻せるのは、主催者とクラブの正会員だけです。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This event was merged before merges could be undone."
+msgstr "このイベントは、統合を元に戻せるようになる前に統合されました。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr "元のイベントと同じ内容のイベントがその後作成されています。先にそれをキャンセルしてから、統合を元に戻してください。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Merged from {count} events"
+msgstr "{count}件のイベントを統合"
+
+#: src/components/molecules/EventMergeNotes.re.mjs
+msgid "Undo merge"
+msgstr "統合を元に戻す"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
+msgstr "主催者は、統合後のイベントと同じ内容のイベントをすでに持っています。別のイベントのタイトルを使うか、先にそのイベントをキャンセルしてください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Which title and settings?"
+msgstr "どのタイトルと設定にしますか？"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
+msgstr "統合後のイベントは、いずれか1つのイベントのタイトル・主催者・設定を引き継ぎ、全員がそこへ移ります。あとから元に戻せます。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Take the title and settings from"
+msgstr "タイトルと設定を引き継ぐイベント"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Merged {0} events"
+msgstr "{0}件のイベントを統合しました"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Undo"
+msgstr "元に戻す"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: src/components/organisms/PkEventMessages.re.mjs
+msgid "updated the event's details"
+msgstr "がイベントの詳細を更新しました"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs
+msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
+msgstr "これらのイベントのいずれかで支払いが徴収されています。先に返金してから統合してください。"
+
+#: src/components/molecules/EventUnmerge.re.mjs
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr "この統合イベントはその後使われています（参加・離脱、支払いの徴収、結果の入力、コートの変更など）。元に戻せないため、編集するかキャンセルしてください。"

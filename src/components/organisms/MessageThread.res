@@ -28,14 +28,14 @@ module SendMutation = %relay(`
   }
 `)
 
-// Moves the viewer's inbox read cursor up to a message. The cursor is what
-// the other person's read receipt goes by.
+// Marks the viewer's conversation with a person as read up to a message. The
+// other person's read receipt goes by this alone: reading the notification
+// does not send one.
 module MarkReadMutation = %relay(`
-  mutation MessageThreadMarkReadMutation($lastReadMessageId: ID!) {
-    markInboxRead(lastReadMessageId: $lastReadMessageId) {
-      viewerMetadata {
-        id
-        unreadInboxCount
+  mutation MessageThreadMarkReadMutation($withUserId: ID!, $lastReadMessageId: ID!) {
+    markDirectMessagesRead(withUserId: $withUserId, lastReadMessageId: $lastReadMessageId) {
+      errors {
+        message
       }
     }
   }
@@ -514,15 +514,15 @@ let make = (
       ->Array.find(m => m.copy == Sent && readIds->Array.includes(m.id))
       ->Option.map(m => m.id)
     )
-  // Seeing the conversation is reading it: move the viewer's own cursor up to
-  // the latest message they received here, so the other person gets their
-  // receipt even when the viewer came straight to this page.
+  // Opening the conversation is reading it: mark it read up to the latest
+  // message received here, which sends the other person their receipt. The
+  // inbox is left alone; its unread count clears with the notifications.
   let (markRead, _) = MarkReadMutation.use()
   let latestReceivedId = conversation->Option.flatMap(c => c.replyTarget)->Option.map(m => m.id)
   React.useEffect1(() => {
     switch latestReceivedId {
     | Some(id) =>
-      markRead(~variables={lastReadMessageId: id})->RescriptRelay.Disposable.ignore
+      markRead(~variables={withUserId, lastReadMessageId: id})->RescriptRelay.Disposable.ignore
     | None => ()
     }
     None

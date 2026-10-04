@@ -178,6 +178,11 @@ function PkEventMessages$ActivityRow(props) {
   var amber = "bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400";
   var exit = 0;
   switch (message.activityType) {
+    case "details_updated" :
+        return actorRow(JsxRuntime.jsx(LucideReact.Pencil, {
+                        size: 13,
+                        "aria-hidden": "true"
+                      }), amber, t`updated the event's details`);
     case "comment_added" :
     case "host_message" :
         exit = 1;
