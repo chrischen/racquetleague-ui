@@ -13,7 +13,7 @@ module Types = {
     name: option<string>,
     shareLink: option<string>,
     viewerMembership: option<response_club_viewerMembership>,
-    fragmentRefs: RescriptRelay.fragmentRefs<[ | #ClubDetails_club | #ClubEventsListFragment]>,
+    fragmentRefs: RescriptRelay.fragmentRefs<[ | #ClubEventsListFragment]>,
   }
   type response = {
     club: option<response_club>,
@@ -256,11 +256,6 @@ return {
               (v7/*: any*/)
             ],
             "storageKey": null
-          },
-          {
-            "args": null,
-            "kind": "FragmentSpread",
-            "name": "ClubDetails_club"
           },
           {
             "args": [
@@ -629,12 +624,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "ef819920eb12a022c32fac5801fed107",
+    "cacheID": "0c8f09e37a95cb72897d949b9c0226bb",
     "id": null,
     "metadata": {},
     "name": "ClubEventsPageQuery",
     "operationKind": "query",
-    "text": "query ClubEventsPageQuery(\n  $slug: String!\n  $afterDate: Datetime\n) {\n  club(slug: $slug) {\n    id\n    name\n    description\n    shareLink\n    viewerMembership {\n      isAdmin\n      id\n    }\n    ...ClubDetails_club\n    ...ClubEventsListFragment_3I6gVe\n  }\n}\n\nfragment ClubDetails_club on Club {\n  name\n  description\n}\n\nfragment ClubEventsListFragment_3I6gVe on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(first: 20, afterDate: $afterDate, filters: {}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n}\n"
+    "text": "query ClubEventsPageQuery(\n  $slug: String!\n  $afterDate: Datetime\n) {\n  club(slug: $slug) {\n    id\n    name\n    description\n    shareLink\n    viewerMembership {\n      isAdmin\n      id\n    }\n    ...ClubEventsListFragment_3I6gVe\n  }\n}\n\nfragment ClubEventsListFragment_3I6gVe on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(first: 20, afterDate: $afterDate, filters: {}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n}\n"
   }
 };
 })() `)

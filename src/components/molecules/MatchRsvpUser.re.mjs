@@ -47,11 +47,11 @@ function MatchRsvpUser(props) {
             Core__Option.getOr(Core__Option.map(props.playCount, (function (count) {
                         return JsxRuntime.jsx("span", {
                                     children: count.toString(),
-                                    className: "ml-2 text-sm text-gray-600"
+                                    className: "ml-2 text-sm text-gray-600 dark:text-gray-400"
                                   });
                       })), null),
             highlight === "Break" ? JsxRuntime.jsx(LucideReact.Clock, {
-                    className: "mr-1.5 h-7 w-7 flex-shrink-0 text-gray-500",
+                    className: "mr-1.5 h-7 w-7 flex-shrink-0 text-gray-500 dark:text-gray-400",
                     "aria-hidden": "true"
                   }) : null
           ]
@@ -59,20 +59,20 @@ function MatchRsvpUser(props) {
   }
   var match = player.gender;
   var tmp$2;
-  tmp$2 = match === "Male" ? "text-gray-900" : "text-pink-500";
+  tmp$2 = match === "Male" ? "text-gray-900 dark:text-gray-100" : "text-pink-500 dark:text-pink-400";
   var tmp$3;
   switch (highlight) {
     case "Break" :
-        tmp$3 = "bg-yellow-300";
+        tmp$3 = "bg-yellow-300 dark:bg-yellow-900/50";
         break;
     case "Available" :
-        tmp$3 = "bg-white";
+        tmp$3 = "bg-white dark:bg-[#2a2b30]";
         break;
     case "Queued" :
-        tmp$3 = "bg-green-300";
+        tmp$3 = "bg-green-300 dark:bg-green-900/50";
         break;
     case "Playing" :
-        tmp$3 = "bg-white opacity-20";
+        tmp$3 = "bg-white dark:bg-[#2a2b30] opacity-20";
         break;
     
   }
@@ -93,7 +93,7 @@ function MatchRsvpUser(props) {
                                 })),
                         JsxRuntime.jsx("div", {
                               children: player.intId.toString(),
-                              className: "absolute -bottom-1 -right-1 flex items-center justify-center w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold border-2 border-white"
+                              className: "absolute -bottom-1 -right-1 flex items-center justify-center w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold border-2 border-white dark:border-[#2a2b30]"
                             })
                       ],
                       className: "relative flex-none"
@@ -108,7 +108,7 @@ function MatchRsvpUser(props) {
                               children: JsxRuntime.jsx("span", {
                                     className: "relative truncate hover:underline"
                                   }),
-                              className: "mt-1 flex text-xs leading-5 text-gray-500"
+                              className: "mt-1 flex text-xs leading-5 text-gray-500 dark:text-gray-400"
                             })
                       ],
                       className: "min-w-0 flex-auto"

@@ -42,7 +42,7 @@ let make = (
           ->Array.find(d => d.localDate == isoDate)
           ->Option.map(d =>
             d.intervals->Array.map(
-              (iv): AvailabilityGrid.interval => {
+              (iv): VerticalAvailabilityGrid.interval => {
                 startHour: iv.startHour,
                 endHour: iv.endHour,
               },

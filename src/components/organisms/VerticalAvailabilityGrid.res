@@ -8,8 +8,23 @@ let ts = Lingui.UtilString.t
 type existingEvent = TimeWindowPicker.existingEvent
 type playerDemand = TimeWindowPicker.playerDemand
 type courtAvailability = TimeWindow.courtAvailability
-type dayData = AvailabilityGrid.dayData
-type intervalUpdate = AvailabilityGrid.intervalUpdate
+
+type interval = {startHour: int, endHour: int}
+
+type dayData = {
+  dayIdx: int,
+  label: string,
+  dateLabel: string,
+  isoDate: string,
+  isWeekend: bool,
+  isToday: bool,
+  initialIntervals: array<interval>,
+}
+
+type intervalUpdate = {
+  isoDate: string,
+  intervals: array<interval>,
+}
 
 // ─── DOM bindings ─────────────────────────────────────────────────────────────
 
@@ -586,7 +601,7 @@ let make = (
         intervals: windows
         ->Array.getUnsafe(i)
         ->Array.map(w => {
-          let iv: AvailabilityGrid.interval = {
+          let iv: interval = {
             startHour: w.start->Js.Math.round->Float.toInt,
             endHour: w.end->Js.Math.round->Float.toInt,
           }

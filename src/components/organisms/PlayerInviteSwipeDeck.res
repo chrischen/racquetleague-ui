@@ -621,7 +621,11 @@ let make = (
       </header>
       <main className="flex flex-1 flex-col items-center justify-center overflow-hidden p-5">
         <div className="flex w-full max-w-[380px] flex-col items-center">
-          <div className="relative aspect-[3/4] min-h-[380px] max-h-[520px] w-full">
+          // The card takes the height the window leaves after the header,
+          // buttons and hint (380-620px). A fixed 3:4 card was about 506px
+          // tall and hid the availability box under its footer, even in a
+          // 900px window.
+          <div className="relative h-[clamp(380px,calc(100dvh_-_16rem),620px)] w-full">
             <AnimatePresenceCustom custom={exitDirection->directionToString} mode="wait">
               {switch currentPlayer {
               | Some({id, name, source: FromFragment(userRef), availability}) =>

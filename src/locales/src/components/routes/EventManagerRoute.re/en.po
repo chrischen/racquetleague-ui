@@ -34,12 +34,12 @@ msgstr ""
 msgid "{0} of {1} checked in"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr ""
@@ -60,7 +60,7 @@ msgstr ""
 msgid "{0} was marked as required but there was no seat"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
@@ -127,7 +127,7 @@ msgstr ""
 msgid "Advance to Next Round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2652
+#: src/components/organisms/EventManager.re.mjs:2661
 msgid "Advance to Round {0}"
 msgstr ""
 
@@ -143,7 +143,7 @@ msgstr ""
 msgid "All checked-in players are already in this round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2492
 msgid "all up to date"
 msgstr ""
 
@@ -156,10 +156,10 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/EventManager.re.mjs:2761
-msgid "Anti-Team {0}"
-msgstr ""
+#~ msgid "Anti-Team {0}"
+#~ msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr ""
 
@@ -223,14 +223,14 @@ msgstr ""
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:460
+#: src/components/organisms/EventManager.re.mjs:461
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:514
+#: src/components/organisms/EventManager.re.mjs:515
 msgid "Changes aren't being saved"
 msgstr ""
 
@@ -243,8 +243,8 @@ msgid "Classic round-robin draws"
 msgstr ""
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 #: src/components/organisms/EventStateExportModal.re.mjs:74
 #: src/components/organisms/EventStateExportModal.re.mjs:105
@@ -274,7 +274,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:340
+#: src/components/organisms/EventManager.re.mjs:341
 msgid "Connecting…"
 msgstr ""
 
@@ -303,23 +303,23 @@ msgstr ""
 msgid "Courts:"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr ""
 
@@ -339,15 +339,15 @@ msgstr ""
 msgid "Customize from here"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: OFF"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: ON"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:467
+#: src/components/organisms/EventManager.re.mjs:468
 msgid "Delete all data"
 msgstr ""
 
@@ -355,7 +355,7 @@ msgstr ""
 #~ msgid "delete all rounds below"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:396
+#: src/components/organisms/EventManager.re.mjs:397
 msgid "Delete all saved event data?"
 msgstr ""
 
@@ -372,7 +372,7 @@ msgstr ""
 msgid "Delete seed adjustment"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr ""
 
@@ -385,9 +385,9 @@ msgstr ""
 msgid "Deterministic"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:279
-#: src/components/organisms/EventManager.re.mjs:552
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:280
+#: src/components/organisms/EventManager.re.mjs:553
+#: src/components/organisms/EventManager.re.mjs:2564
 msgid "Dismiss"
 msgstr ""
 
@@ -411,11 +411,11 @@ msgstr ""
 msgid "Edit match"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr ""
 
@@ -423,15 +423,15 @@ msgstr ""
 msgid "Enter each guest player's name on a new line"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
@@ -455,12 +455,12 @@ msgstr ""
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:454
+#: src/components/organisms/EventManager.re.mjs:455
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3000
+#: src/components/organisms/EventManager.re.mjs:2996
 msgid "Export History"
 msgstr ""
 
@@ -484,11 +484,11 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:532
+#: src/components/organisms/EventManager.re.mjs:533
 msgid "Free up space"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:288
+#: src/components/organisms/EventManager.re.mjs:289
 msgid "Free Up Space"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Generating…"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3036
+#: src/components/organisms/EventManager.re.mjs:3032
 msgid "Help"
 msgstr ""
 
@@ -558,7 +558,7 @@ msgid "Import"
 msgstr ""
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3010
+#: src/components/organisms/EventManager.re.mjs:3006
 msgid "Import History"
 msgstr ""
 
@@ -586,7 +586,11 @@ msgstr ""
 msgid "Last Round"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr ""
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr ""
 
@@ -644,7 +648,7 @@ msgstr ""
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr ""
 
@@ -652,11 +656,11 @@ msgstr ""
 msgid "New seed — deals different matches"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr ""
 
@@ -672,11 +676,11 @@ msgstr ""
 msgid "No preference"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr ""
 
@@ -688,7 +692,7 @@ msgstr ""
 #~ msgid "Not Playing This Round"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:319
+#: src/components/organisms/EventManager.re.mjs:320
 msgid "Not saved"
 msgstr ""
 
@@ -708,11 +712,11 @@ msgstr ""
 #~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2551
+#: src/components/organisms/EventManager.re.mjs:2560
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:424
+#: src/components/organisms/EventManager.re.mjs:425
 msgid "Other events on this device"
 msgstr ""
 
@@ -772,7 +776,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Preparing optimizer…"
 msgstr ""
 
@@ -796,7 +800,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2450
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Print Draws"
 msgstr ""
 
@@ -856,7 +860,7 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3019
+#: src/components/organisms/EventManager.re.mjs:3015
 msgid "Reset Storage"
 msgstr ""
 
@@ -876,7 +880,7 @@ msgstr ""
 #~ msgid "Reset to slider"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:544
+#: src/components/organisms/EventManager.re.mjs:545
 msgid "Retry"
 msgstr ""
 
@@ -915,7 +919,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr ""
 
@@ -923,7 +927,7 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr ""
 
@@ -931,15 +935,15 @@ msgstr ""
 msgid "Save Seed Adjustments"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:333
+#: src/components/organisms/EventManager.re.mjs:334
 msgid "Saved"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:327
+#: src/components/organisms/EventManager.re.mjs:328
 msgid "Saving…"
 msgstr ""
 
@@ -956,7 +960,7 @@ msgstr ""
 msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2405
+#: src/components/organisms/EventManager.re.mjs:2414
 msgid "Scores Synced!"
 msgstr ""
 
@@ -1020,7 +1024,7 @@ msgstr ""
 #~ msgid "Split each match into its most even teams"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2983
+#: src/components/organisms/EventManager.re.mjs:2979
 msgid "Sports Event Draws"
 msgstr ""
 
@@ -1032,7 +1036,7 @@ msgstr ""
 #~ msgid "Starts with varied, balanced matchups to calibrate ratings, then shifts to competitive skill-banded play as rankings settle."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:257
+#: src/components/organisms/EventManager.re.mjs:258
 msgid "Storage Almost Full"
 msgstr ""
 
@@ -1044,24 +1048,23 @@ msgstr ""
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2417
+#: src/components/organisms/EventManager.re.mjs:2426
 msgid "Sync Failed"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2381
+#: src/components/organisms/EventManager.re.mjs:2390
 msgid "Sync Scores"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2477
+#: src/components/organisms/EventManager.re.mjs:2486
 msgid "synced"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2393
+#: src/components/organisms/EventManager.re.mjs:2402
 msgid "Syncing... {0}%"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/EventManager.re.mjs:2312
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr ""
 
@@ -1073,15 +1076,15 @@ msgstr ""
 msgid "TEAM 2"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr ""
 
@@ -1089,7 +1092,7 @@ msgstr ""
 msgid "Team split"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr ""
 
@@ -1110,11 +1113,11 @@ msgstr ""
 msgid "These values are following the ratings automatically. Freeze the current mix to adjust them by hand — it will stop adapting for this event."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:750
+#: src/components/organisms/EventManager.re.mjs:751
 msgid "this club"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:403
+#: src/components/organisms/EventManager.re.mjs:404
 msgid "This deletes the saved data for every event on this device, including this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
 msgstr ""
 
@@ -1134,11 +1137,11 @@ msgstr ""
 #~ msgid "Those scores have not reached the server. Open each event and sync it before deleting, or they will be lost."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Those scores have not reached the server. Sync this event before deleting, or they will be lost."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Those scores have not reached the server. Sync this event, and open each other event and sync it, before deleting — otherwise they are lost."
 msgstr ""
 
@@ -1146,7 +1149,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2479
+#: src/components/organisms/EventManager.re.mjs:2488
 msgid "to sync"
 msgstr ""
 
@@ -1154,11 +1157,11 @@ msgstr ""
 msgid "Tournament Draws"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:411
+#: src/components/organisms/EventManager.re.mjs:412
 msgid "Unsynced scores in this event"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:438
 msgid "Unsynced scores in those events"
 msgstr ""
 
@@ -1186,22 +1189,22 @@ msgstr ""
 msgid "Wait for the draw currently being generated to finish."
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:496
+#: src/components/organisms/EventManager.re.mjs:497
 msgid "Your browser is blocking storage for this site. If you're in a private window, switch to a normal one; otherwise allow site data and reload."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:499
+#: src/components/organisms/EventManager.re.mjs:500
 msgid "Your browser is out of storage space. Clear old event data to free up space, then retry."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:502
+#: src/components/organisms/EventManager.re.mjs:503
 msgid "Your browser refused to save this event. Reload the page or retry — if it keeps failing, avoid refreshing until scores are synced."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:264
+#: src/components/organisms/EventManager.re.mjs:265
 msgid "Your browser storage is {0}% full. The app may lose data if storage runs out. Freeing space clears saved data for every event on this device — you'll get a chance to review what that removes."
 msgstr ""

@@ -13,30 +13,30 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr ""

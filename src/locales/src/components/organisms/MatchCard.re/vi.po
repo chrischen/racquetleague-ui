@@ -43,11 +43,11 @@ msgstr "Xóa trận đấu này?"
 msgid "Edit match"
 msgstr "Chỉnh sửa trận đấu"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "Nhập điểm số trận đấu"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
@@ -55,11 +55,11 @@ msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là h�
 msgid "Last Round"
 msgstr "Vòng cuối"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "Đội thua (Đội {0})"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "Không có điểm"
 
@@ -75,7 +75,7 @@ msgstr "Lặp lại"
 msgid "Save"
 msgstr "Lưu"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "Lưu điểm số"
 
@@ -83,7 +83,7 @@ msgstr "Lưu điểm số"
 msgid "Score"
 msgstr "Điểm số"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "Đội {0}"
 
@@ -114,6 +114,6 @@ msgstr ""
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"

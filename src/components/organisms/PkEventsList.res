@@ -122,6 +122,9 @@ module Day = {
     // The availability row's collapsed trigger copy; None keeps its default
     // ("Play today"), so days other than today must name themselves.
     ~triggerLabel: option<string>=?,
+    // A day that has passed ("Yesterday") shows its events under a plain
+    // heading: no availability row to fill in.
+    ~isPast: bool=false,
   ) => {
     let isoDate = {
       let y = date->Js.Date.getFullYear->Float.toInt->Int.toString
@@ -241,7 +244,9 @@ module Day = {
             {trigger}
           </div>
         <>
-          <PkEventsAvailabilityDay
+          {isPast
+            ? renderHeader(React.null)
+            : <PkEventsAvailabilityDay
             data=availabilityData
             localDate=isoDate
             dateGroup=label
@@ -260,7 +265,7 @@ module Day = {
             renderHeader
             requireProfile
             ?triggerLabel
-          />
+          />}
           {if !showInlineCourts {
             // Inline court availabilities are experimental (testing only) and
             // hidden for now — see `showInlineCourts`.
@@ -532,6 +537,7 @@ let make = (
             showInlineCourts
             requireProfile={availabilityGate.require}
             ?triggerLabel
+            isPast={key->Int.fromString->Option.mapOr(false, n => n < 0)}
           />,
         ))
       }

@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-04 22:41+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:313
+#: src/components/organisms/ClubEventsMerge.re.mjs:434
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:412
+msgid "Capacity"
+msgstr "จำนวนที่รับ"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:352
+msgid ""
+"Everyone moves to the merged event, and their details are combined. The "
+"other events' pages will lead to it; their chat stays on them."
+msgstr ""
+"ทุกคนจะย้ายไปยังกิจกรรมที่รวมแล้ว และรายละเอียดจะถูกรวมกัน "
+"หน้าของกิจกรรมอื่นจะพาไปยังกิจกรรมนี้ ส่วนแชทยังอยู่ในหน้าเดิม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:362
+msgid "Keep the title and settings from"
+msgstr "ใช้ชื่อและการตั้งค่าจาก"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:321
+#: src/components/organisms/ClubEventsMerge.re.mjs:444
+msgid "Merge"
+msgstr "รวม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:348
+msgid "Merge these events?"
+msgstr "รวมกิจกรรมเหล่านี้หรือไม่?"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
+msgid "No limit"
+msgstr "ไม่จำกัด"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:233
+msgid ""
+"One of these events was cancelled or already merged. Refresh and try again."
+msgstr "มีกิจกรรมที่ถูกยกเลิกหรือรวมไปแล้ว กรุณารีเฟรชแล้วลองอีกครั้ง"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:223
+msgid "Only the club's owner and full members can merge its events."
+msgstr "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่รวมกิจกรรมได้"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:354
+msgid ""
+"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
+"Smart RSVP, its price) go on its pending list."
+msgstr ""
+"ผู้เล่นที่กิจกรรมที่จะเก็บไว้จะไม่รับเป็นการตอบรับใหม่ (ระดับ, Smart RSVP, ค่าใช้จ่าย) "
+"จะเข้าไปอยู่ในรายการรอของกิจกรรมนั้น"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:204
+#: src/components/organisms/ClubEventsMerge.re.mjs:231
+msgid "Select at least two events to merge."
+msgstr "เลือกกิจกรรมอย่างน้อยสองรายการเพื่อรวม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:296
+msgid "Selected: {0}"
+msgstr "เลือกแล้ว: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:229
+msgid ""
+"Someone has paid for more than one of these events, so they can't be merged."
+msgstr "มีผู้ที่ชำระเงินมากกว่าหนึ่งกิจกรรม จึงรวมไม่ได้"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:235
+msgid "Something went wrong. Please try again."
+msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:227
+msgid ""
+"The host of the event you're keeping has another just like it in this "
+"selection. Keep the earlier one instead."
+msgstr ""
+"ผู้จัดกิจกรรมที่จะเก็บไว้มีอีกกิจกรรมที่เหมือนกันอยู่ในรายการที่เลือก ให้เก็บกิจกรรมที่เริ่มก่อนแทน"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:210
+#: src/components/organisms/ClubEventsMerge.re.mjs:225
+msgid ""
+"There's a gap between these events. Only events that overlap or follow on "
+"directly can be merged."
+msgstr "มีช่วงว่างระหว่างกิจกรรมเหล่านี้ รวมได้เฉพาะกิจกรรมที่เวลาซ้อนกันหรือต่อเนื่องกันเท่านั้น"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:206
+#: src/components/organisms/ClubEventsMerge.re.mjs:221
+msgid "These events are at different venues."
+msgstr "กิจกรรมเหล่านี้อยู่คนละสถานที่"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:208
+#: src/components/organisms/ClubEventsMerge.re.mjs:219
+msgid "These events are for different sports."
+msgstr "กิจกรรมเหล่านี้เป็นกีฬาต่างประเภทกัน"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:217
+msgid "These events don't all belong to this club."
+msgstr "มีบางกิจกรรมที่ไม่ใช่ของคลับนี้"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:404
+msgid "Time"
+msgstr "เวลา"

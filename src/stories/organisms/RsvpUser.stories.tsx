@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { make as RsvpUserStory } from "./RsvpUserStory.gen";
 
-// A player row on the check-in list (SelectPlayersList): picture, name and a
+// A player row in the match picker (SelectMatch): picture, name and a
 // bar for the player's conservative rating as a share of the strongest
 // player's, with a softer segment for its uncertainty when that is known.
 // Guests added by name have no picture; registered players come through

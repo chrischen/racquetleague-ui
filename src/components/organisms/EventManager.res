@@ -1062,11 +1062,11 @@ let make = (
   let (antiTeams: NonEmptyArray.t<array<Player.t<rsvpNode>>>, setAntiTeams) = React.useState(() =>
     NonEmptyArray.empty
   )
-  // Names given in the team editor, by team position. Teams are stored as
-  // player lists only, so the names last for the session; a team without one
-  // shows as "Team N".
-  let (teamNames: array<string>, setTeamNames) = React.useState(() => [])
-  let (antiTeamNames: array<string>, setAntiTeamNames) = React.useState(() => [])
+  // Names given in the team editor, by team position, saved with the teams.
+  // None (or no entry) is a team named after its players
+  // (TeamManagementModal.autoName).
+  let (teamNames: array<option<string>>, setTeamNames) = React.useState(() => [])
+  let (antiTeamNames: array<option<string>>, setAntiTeamNames) = React.useState(() => [])
 
   // Team management modal state
   let (teamManagementOpen, setTeamManagementOpen) = React.useState(() => false)
@@ -1172,16 +1172,18 @@ let make = (
     let storedHistory = EventManagerPersistence.loadRatingAdjustmentHistory(data.id)
     setRatingAdjustmentHistory(_ => storedHistory)
 
-    // Load teams from TinyBase
+    // Load teams and their names from TinyBase
     let storedTeams = EventManagerPersistence.loadTeams(data.id)
     if storedTeams->Array.length > 0 {
       setTeams(_ => storedTeams->NonEmptyArray.fromArray)
+      setTeamNames(_ => EventManagerPersistence.loadTeamNames(data.id))
     }
 
-    // Load anti-teams from TinyBase
+    // Load anti-teams and their names from TinyBase
     let storedAntiTeams = EventManagerPersistence.loadAntiTeams(data.id)
     if storedAntiTeams->Array.length > 0 {
       setAntiTeams(_ => storedAntiTeams->NonEmptyArray.fromArray)
+      setAntiTeamNames(_ => EventManagerPersistence.loadAntiTeamNames(data.id))
     }
 
     // Load player overrides from TinyBase
@@ -2383,44 +2385,26 @@ let make = (
       newSet
     })
 
-    // Names stay with the teams that still have someone in them.
-    let keepNames = (names, teams: NonEmptyArray.t<array<Player.t<rsvpNode>>>) =>
-      names->Array.filterWithIndex((_, i) =>
-        teams
-        ->NonEmptyArray.toArray
-        ->Array.get(i)
-        ->Option.mapOr(true, team => team->Array.some(p => p.id != playerId))
-      )
-    setTeamNames(names => names->keepNames(teams))
-    setAntiTeamNames(names => names->keepNames(antiTeams))
-
-    // Remove from teams if present
-    let updatedTeams =
+    // Remove the player from each team, dropping teams left empty; a name
+    // stays with its team.
+    let withoutPlayer = (teams: NonEmptyArray.t<array<Player.t<rsvpNode>>>, names) =>
       teams
       ->NonEmptyArray.toArray
-      ->Array.map(team => team->Array.filter(p => p.id != playerId))
-      ->Array.filter(team => team->Array.length > 0)
-    if updatedTeams->Array.length > 0 {
-      setTeams(_ => updatedTeams->NonEmptyArray.fromArray)
-      EventManagerPersistence.saveTeams(data.id, updatedTeams)
-    } else {
-      setTeams(_ => None)
-      EventManagerPersistence.saveTeams(data.id, [])
-    }
+      ->Array.mapWithIndex((team, i) => (
+        team->Array.filter(p => p.id != playerId),
+        names->Array.get(i)->Option.flatMap(name => name),
+      ))
+      ->Array.filter(((team, _)) => team->Array.length > 0)
 
-    // Remove from anti-teams if present
-    let updatedAntiTeams =
-      antiTeams
-      ->NonEmptyArray.toArray
-      ->Array.map(team => team->Array.filter(p => p.id != playerId))
-      ->Array.filter(team => team->Array.length > 0)
-    if updatedAntiTeams->Array.length > 0 {
-      setAntiTeams(_ => updatedAntiTeams->NonEmptyArray.fromArray)
-      EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams)
-    } else {
-      setAntiTeams(_ => None)
-      EventManagerPersistence.saveAntiTeams(data.id, [])
-    }
+    let (updatedTeams, updatedTeamNames) = withoutPlayer(teams, teamNames)->Belt.Array.unzip
+    setTeams(_ => updatedTeams->NonEmptyArray.fromArray)
+    setTeamNames(_ => updatedTeamNames)
+    EventManagerPersistence.saveTeams(data.id, updatedTeams, ~names=updatedTeamNames)
+
+    let (updatedAntiTeams, updatedAntiTeamNames) = withoutPlayer(antiTeams, antiTeamNames)->Belt.Array.unzip
+    setAntiTeams(_ => updatedAntiTeams->NonEmptyArray.fromArray)
+    setAntiTeamNames(_ => updatedAntiTeamNames)
+    EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams, ~names=updatedAntiTeamNames)
 
     // Save to TinyBase
     EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers)
@@ -2440,7 +2424,7 @@ let make = (
     ->Array.mapWithIndex((team, index) => {
       {
         TeamManagementModal.id: index,
-        name: teamNames->Array.get(index)->Option.getOr(ts`Team ${(index + 1)->Int.toString}`),
+        name: teamNames->Array.get(index)->Option.flatMap(name => name),
         playerIds: team->Array.map(p => p.id),
       }
     })
@@ -2456,9 +2440,7 @@ let make = (
           ->Array.mapWithIndex((team, index) => {
             {
               TeamManagementModal.id: index,
-              name: antiTeamNames
-              ->Array.get(index)
-              ->Option.getOr(ts`Anti-Team ${(index + 1)->Int.toString}`),
+              name: antiTeamNames->Array.get(index)->Option.flatMap(name => name),
               playerIds: team->Array.map(p => p.id),
             }
           })}
@@ -2479,9 +2461,10 @@ let make = (
             })
             let newTeams = namedTeams->Array.map(fst)
 
+            let newTeamNames = namedTeams->Array.map(snd)
             setTeams(_ => newTeams->NonEmptyArray.fromArray)
-            setTeamNames(_ => namedTeams->Array.map(snd))
-            EventManagerPersistence.saveTeams(data.id, newTeams)
+            setTeamNames(_ => newTeamNames)
+            EventManagerPersistence.saveTeams(data.id, newTeams, ~names=newTeamNames)
 
             // Handle Anti-Teams
             let namedAntiTeams = updatedAntiTeams->Array.filterMap(teamData => {
@@ -2498,9 +2481,10 @@ let make = (
             })
             let newAntiTeams = namedAntiTeams->Array.map(fst)
 
+            let newAntiTeamNames = namedAntiTeams->Array.map(snd)
             setAntiTeams(_ => newAntiTeams->NonEmptyArray.fromArray)
-            setAntiTeamNames(_ => namedAntiTeams->Array.map(snd))
-            EventManagerPersistence.saveAntiTeams(data.id, newAntiTeams)
+            setAntiTeamNames(_ => newAntiTeamNames)
+            EventManagerPersistence.saveAntiTeams(data.id, newAntiTeams, ~names=newAntiTeamNames)
 
             setTeamManagementOpen(_ => false)
             setIsDirty(_ => true)

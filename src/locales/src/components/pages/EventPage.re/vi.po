@@ -250,11 +250,11 @@ msgstr ""
 msgid "Email is required"
 msgstr "Cần có email"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "Nhập điểm số trận đấu"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
@@ -361,7 +361,7 @@ msgstr "Chi Tiết Địa Điểm"
 msgid "Login to Join"
 msgstr "Đăng nhập để tham gia"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "Đội thua (Đội {0})"
 
@@ -394,7 +394,7 @@ msgstr "Không tìm thấy người chơi"
 msgid "No restriction on skill level. Open to all players."
 msgstr "Không giới hạn trình độ. Mở cửa cho tất cả mọi người."
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "Không có điểm"
 
@@ -539,7 +539,7 @@ msgstr "Lưu"
 msgid "Save profile"
 msgstr "Lưu hồ sơ"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "Lưu điểm số"
 
@@ -590,7 +590,7 @@ msgstr "Tin nhắn trạng thái"
 msgid "sync calendar"
 msgstr "đồng bộ lịch"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "Đội {0}"
 
@@ -724,7 +724,7 @@ msgid "We need a few details before you can join this event"
 msgstr ""
 "Chúng tôi cần một vài thông tin trước khi bạn có thể tham gia sự kiện này"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"
 

@@ -20,6 +20,7 @@ module Query = %relay(`
             topic
             payload
             createdAt
+            isReadByRecipient
           }
         }
       }
@@ -40,17 +41,19 @@ module Thread = {
     let person = user->Option.flatMap(u =>
       u.lineUsername->Option.map(name => {MessageThread.name, picture: u.picture})
     )
-    let messages =
+    let nodes =
       viewer
       ->Option.flatMap(v => v.directMessages)
       ->Option.flatMap(c => c.edges)
       ->Option.getOr([])
       ->Array.filterMap(edge => edge->Option.flatMap(e => e.node))
-      ->Array.filterMap(n =>
-        DirectMessage.decode(~id=n.id, ~topic=n.topic, ~payload=n.payload, ~createdAt=n.createdAt)
-      )
+    let messages = nodes->Array.filterMap(n =>
+      DirectMessage.decode(~id=n.id, ~topic=n.topic, ~payload=n.payload, ~createdAt=n.createdAt)
+    )
+    // The viewer's messages the other person has read.
+    let readIds = nodes->Array.filterMap(n => n.isReadByRecipient ? Some(n.id) : None)
     // Keyed by person so moving between conversations starts afresh.
-    <MessageThread key=withUserId withUserId person messages />
+    <MessageThread key=withUserId withUserId person messages readIds />
   }
 }
 

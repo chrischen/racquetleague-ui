@@ -3,7 +3,7 @@ import { expect, within } from "storybook/test";
 import { avatar } from "./StoryFixturesEvent.gen";
 import { make as EventRsvpUserBarStory, query } from "./EventRsvpUserBarStory.gen";
 
-// A registered player's row on the check-in list (SelectPlayersList): reads the
+// A registered player's row in the match picker (SelectMatch): reads the
 // LINE name and picture and draws them with RsvpUser, a row with a rating bar.
 const meta = {
   title: "Organisms/EventRsvpUserBar",
@@ -29,7 +29,7 @@ export const Rated: Story = {
   },
 };
 
-/** As SelectPlayersList renders it: name and picture only. */
+/** Name and picture only, with no rating bar. */
 export const NameOnly: Story = {
   args: { ratingPercent: undefined, sigmaPercent: undefined },
 };

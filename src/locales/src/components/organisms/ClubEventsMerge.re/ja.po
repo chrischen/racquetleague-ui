@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-04 22:41+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:313
+#: src/components/organisms/ClubEventsMerge.re.mjs:434
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:412
+msgid "Capacity"
+msgstr "定員"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:352
+msgid ""
+"Everyone moves to the merged event, and their details are combined. The "
+"other events' pages will lead to it; their chat stays on them."
+msgstr ""
+"参加者全員が統合後のイベントに移り、詳細はまとめられます。他のイベントのペー"
+"ジは統合後のイベントに移動し、チャットは元のページに残ります。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:362
+msgid "Keep the title and settings from"
+msgstr "タイトルと設定を残すイベント"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:321
+#: src/components/organisms/ClubEventsMerge.re.mjs:444
+msgid "Merge"
+msgstr "統合"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:348
+msgid "Merge these events?"
+msgstr "これらのイベントを統合しますか？"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
+msgid "No limit"
+msgstr "制限なし"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:233
+msgid ""
+"One of these events was cancelled or already merged. Refresh and try again."
+msgstr ""
+"キャンセル済みまたは統合済みのイベントがあります。更新してもう一度お試しくだ"
+"さい。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:223
+msgid "Only the club's owner and full members can merge its events."
+msgstr "イベントを統合できるのは、クラブのオーナーと正会員だけです。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:354
+msgid ""
+"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
+"Smart RSVP, its price) go on its pending list."
+msgstr ""
+"残すイベントが新規の参加申込として受け入れない人（レベル、スマートRSVP、料"
+"金）は、そのイベントの保留リストに入ります。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:204
+#: src/components/organisms/ClubEventsMerge.re.mjs:231
+msgid "Select at least two events to merge."
+msgstr "統合するイベントを2つ以上選んでください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:296
+msgid "Selected: {0}"
+msgstr "選択中: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:229
+msgid ""
+"Someone has paid for more than one of these events, so they can't be merged."
+msgstr "複数のイベントに支払い済みの参加者がいるため、統合できません。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:235
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:227
+msgid ""
+"The host of the event you're keeping has another just like it in this "
+"selection. Keep the earlier one instead."
+msgstr ""
+"残すイベントの主催者は、選択の中に同じ内容のイベントをもう1つ持っています。代"
+"わりに早い方を残してください。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:210
+#: src/components/organisms/ClubEventsMerge.re.mjs:225
+msgid ""
+"There's a gap between these events. Only events that overlap or follow on "
+"directly can be merged."
+msgstr ""
+"イベントの間に空き時間があります。時間が重なるか、続いているイベントだけを統"
+"合できます。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:206
+#: src/components/organisms/ClubEventsMerge.re.mjs:221
+msgid "These events are at different venues."
+msgstr "会場が異なるイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:208
+#: src/components/organisms/ClubEventsMerge.re.mjs:219
+msgid "These events are for different sports."
+msgstr "競技が異なるイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:217
+msgid "These events don't all belong to this club."
+msgstr "このクラブ以外のイベントが含まれています。"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:404
+msgid "Time"
+msgstr "時間"

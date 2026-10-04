@@ -47,11 +47,11 @@ msgstr "刪除這場比賽？"
 msgid "Edit match"
 msgstr "編輯比賽"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "輸入比賽比分"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
@@ -59,11 +59,11 @@ msgstr "分數相同 — 此場將記錄為平局"
 msgid "Last Round"
 msgstr "上一輪"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "輸球隊（隊伍 {0}）"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "無比分"
 
@@ -87,11 +87,11 @@ msgstr "循環賽抽籤"
 msgid "Save"
 msgstr "儲存"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "保存比分"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "第 {0} 隊"
 
@@ -120,7 +120,7 @@ msgstr "查看完整抽籤"
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
 

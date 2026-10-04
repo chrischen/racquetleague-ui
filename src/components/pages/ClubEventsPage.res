@@ -13,7 +13,6 @@ module Query = %relay(`
       description
       shareLink
       viewerMembership { isAdmin }
-      ...ClubDetails_club
       ...ClubEventsListFragment @arguments(afterDate: $afterDate)
     }
   }

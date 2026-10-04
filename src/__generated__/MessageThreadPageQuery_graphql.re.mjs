@@ -156,6 +156,13 @@ v2 = [
                     "kind": "ScalarField",
                     "name": "createdAt",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "isReadByRecipient",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -188,12 +195,12 @@ return {
     "selections": (v2/*: any*/)
   },
   "params": {
-    "cacheID": "e729aa3bc8bf040997a5a5601615593c",
+    "cacheID": "ada689eb49de3a09839467eed04a78cd",
     "id": null,
     "metadata": {},
     "name": "MessageThreadPageQuery",
     "operationKind": "query",
-    "text": "query MessageThreadPageQuery(\n  $withUserId: ID!\n) {\n  user(id: $withUserId) {\n    id\n    lineUsername\n    picture\n  }\n  viewer {\n    directMessages(withUserId: $withUserId) {\n      edges {\n        node {\n          id\n          topic\n          payload\n          createdAt\n        }\n      }\n    }\n  }\n}\n"
+    "text": "query MessageThreadPageQuery(\n  $withUserId: ID!\n) {\n  user(id: $withUserId) {\n    id\n    lineUsername\n    picture\n  }\n  viewer {\n    directMessages(withUserId: $withUserId) {\n      edges {\n        node {\n          id\n          topic\n          payload\n          createdAt\n          isReadByRecipient\n        }\n      }\n    }\n  }\n}\n"
   }
 };
 })());

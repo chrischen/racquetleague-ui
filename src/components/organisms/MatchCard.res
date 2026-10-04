@@ -518,7 +518,7 @@ let make = (
                       </div>
                     : React.null}
                 </div>
-                <div className={`${playersClass} ${ScoreModal.playerRowDark}`}>
+                <div className=playersClass>
                   {team1
                   ->Array.map(player => {
                     let winner =
@@ -598,7 +598,7 @@ let make = (
                       </div>
                     : React.null}
                 </div>
-                <div className={`${playersClass} ${ScoreModal.playerRowDark} lg:order-1`}>
+                <div className={`${playersClass} lg:order-1`}>
                   {team2
                   ->Array.map(player => {
                     let winner =

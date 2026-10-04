@@ -13,20 +13,24 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr "Đã thêm vào Sự kiện"
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr "Sự Kiện Đã Bị Hủy"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr "Sự Kiện Đã Được Khôi Phục"
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "Sự kiện đã cập nhật"
+
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr "Tin nhắn từ Chủ nhà"
 
@@ -34,23 +38,23 @@ msgstr "Tin nhắn từ Chủ nhà"
 msgid "Inbox"
 msgstr "Hộp thư"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr "Lời mời"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr "Được mời tham gia sự kiện"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr "Đã tham gia"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr "Đã Tham Gia Câu Lạc Bộ"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr "Đã rời Sự kiện"
 
@@ -58,7 +62,7 @@ msgstr "Đã rời Sự kiện"
 msgid "New Comment"
 msgstr "Bình luận mới"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr "Tin nhắn mới"
 
@@ -66,7 +70,7 @@ msgstr "Tin nhắn mới"
 msgid "Nothing here yet"
 msgstr "Chưa có gì ở đây"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr "Thông báo"
 
@@ -74,11 +78,11 @@ msgstr "Thông báo"
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr "Ra khỏi Danh sách chờ"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr "Đã xóa khỏi Sự kiện"
 

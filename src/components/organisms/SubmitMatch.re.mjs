@@ -80,7 +80,7 @@ function SubmitMatch$PredictionBar(props) {
                               width: "0%"
                             }
                           }),
-                      className: "overflow-hidden rounded-l-full bg-gray-200 mt-1 place-content-end border-r-4 border-black"
+                      className: "overflow-hidden rounded-l-full bg-gray-200 dark:bg-[#2a2b30] mt-1 place-content-end border-r-4 border-black dark:border-gray-300"
                     }),
                 JsxRuntime.jsx("div", {
                       children: JsxRuntime.jsx(FramerMotion.motion.div, {
@@ -92,7 +92,7 @@ function SubmitMatch$PredictionBar(props) {
                               width: "0%"
                             }
                           }),
-                      className: "overflow-hidden rounded-r-full bg-gray-200 mt-1 border-l-4 border-black border-l-radius"
+                      className: "overflow-hidden rounded-r-full bg-gray-200 dark:bg-[#2a2b30] mt-1 border-l-4 border-black dark:border-gray-300 border-l-radius"
                     })
               ],
               className: "grid grid-cols-2 gap-0"
@@ -226,7 +226,7 @@ function SubmitMatch(props) {
                                   maxRating: maxRating
                                 }, player.id);
                     }),
-                className: "grid grid-cols-1 gap-0 p-0 bg-white rounded-tl-lg rounded-tr-lg shadow truncate"
+                className: "grid grid-cols-1 gap-0 p-0 bg-white dark:bg-[#1e1f23] rounded-tl-lg rounded-tr-lg shadow truncate"
               }),
           JsxRuntime.jsx("div", {
                 children: team2.map(function (player) {
@@ -236,7 +236,7 @@ function SubmitMatch(props) {
                                   maxRating: maxRating
                                 }, player.id);
                     }),
-                className: "grid grid-cols-1 gap-0 p-0 bg-white shadow truncate"
+                className: "grid grid-cols-1 gap-0 p-0 bg-white dark:bg-[#1e1f23] shadow truncate"
               }),
           JsxRuntime.jsx("div", {
                 children: Core__Option.getOr(Core__Option.map(props.onDelete, (function (onDelete) {
@@ -252,7 +252,7 @@ function SubmitMatch(props) {
                 className: "flex md:top-3 md:mt-0 justify-center"
               })
         ],
-        className: "grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm",
+        className: "grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm",
         onClick: (function (param) {
             setView(function (param) {
                   return "SubmitMatch";
@@ -301,7 +301,7 @@ function SubmitMatch(props) {
                                                                     e.stopPropagation();
                                                                     e.preventDefault();
                                                                   }),
-                                                                className: "w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6",
+                                                                className: "w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6",
                                                                 id: "scoreLeft",
                                                                 type_: "number",
                                                                 placeholder: t`Points`,
@@ -318,10 +318,10 @@ function SubmitMatch(props) {
                                                   className: "ml-3 inline-flex items-center text-3xl bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded",
                                                   children: t`Winner`
                                                 })),
-                                        className: "flex bg-white z-10"
+                                        className: "flex bg-white dark:bg-[#1e1f23] z-10"
                                       })
                                 ],
-                                className: "flex relative p-0 justify-between rounded-tl-lg rounded-tr-lg bg-white shadow truncate",
+                                className: "flex relative p-0 justify-between rounded-tl-lg rounded-tr-lg bg-white dark:bg-[#1e1f23] shadow truncate",
                                 onClick: (function (param) {
                                     setView(function (param) {
                                           return "Default";
@@ -347,7 +347,7 @@ function SubmitMatch(props) {
                                                                     e.stopPropagation();
                                                                     e.preventDefault();
                                                                   }),
-                                                                className: "w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6",
+                                                                className: "w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6",
                                                                 id: "scoreRight",
                                                                 type_: "number",
                                                                 placeholder: t`Points`,
@@ -364,10 +364,10 @@ function SubmitMatch(props) {
                                                   className: "ml-3 inline-flex items-center text-3xl bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded",
                                                   children: t`Winner`
                                                 })),
-                                        className: "flex bg-white z-10"
+                                        className: "flex bg-white dark:bg-[#1e1f23] z-10"
                                       })
                                 ],
-                                className: "flex relative p-0 justify-between bg-white shadow truncate",
+                                className: "flex relative p-0 justify-between bg-white dark:bg-[#1e1f23] shadow truncate",
                                 onClick: (function (param) {
                                     setView(function (param) {
                                           return "Default";
@@ -408,7 +408,7 @@ function SubmitMatch(props) {
                                 className: "grid gap-0 col-span-1"
                               })
                         ],
-                        className: "grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm"
+                        className: "grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm"
                       }))
             }),
         className: "grid col-span-1 items-start gap-2 md:gap-4"

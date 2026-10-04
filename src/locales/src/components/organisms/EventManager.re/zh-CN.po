@@ -30,12 +30,12 @@ msgstr "{0} 无法分配场地"
 msgid "{0} of {1} checked in"
 msgstr "{1} 人中有 {0} 人已报到"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0} 位球员"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0} 位球员"
@@ -56,7 +56,7 @@ msgstr "{0} 连续两轮轮空——球员人数超过座位数"
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} 被标记为必须参与，但没有空位"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,7 +119,7 @@ msgstr "调整球员种子"
 msgid "Advance to Next Round"
 msgstr "前进至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2652
+#: src/components/organisms/EventManager.re.mjs:2661
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 轮"
 
@@ -135,7 +135,7 @@ msgstr "亚历克斯·约翰逊"
 msgid "All checked-in players are already in this round"
 msgstr "所有已报到的球员都已在这个回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2492
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -143,11 +143,7 @@ msgstr "全部已更新"
 msgid "Alternate favourite/underdog roles"
 msgstr "交替强弱角色"
 
-#: src/components/organisms/EventManager.re.mjs:2761
-msgid "Anti-Team {0}"
-msgstr "反对队 {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "反对队"
 
@@ -186,14 +182,14 @@ msgstr "校准中"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:460
+#: src/components/organisms/EventManager.re.mjs:461
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/EventManager.re.mjs:514
+#: src/components/organisms/EventManager.re.mjs:515
 msgid "Changes aren't being saved"
 msgstr "更改未保存"
 
@@ -202,8 +198,8 @@ msgid "Classic round-robin draws"
 msgstr "经典循环赛抽签"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 #: src/components/organisms/EventStateExportModal.re.mjs:74
 #: src/components/organisms/EventStateExportModal.re.mjs:105
@@ -233,7 +229,7 @@ msgstr "竞技+"
 msgid "Confirm"
 msgstr "确认"
 
-#: src/components/organisms/EventManager.re.mjs:340
+#: src/components/organisms/EventManager.re.mjs:341
 msgid "Connecting…"
 msgstr "连接中…"
 
@@ -262,23 +258,23 @@ msgstr "场地 {0} - 编辑中"
 msgid "Courts:"
 msgstr "场地数："
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "创建和管理球员队伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "创建反对队"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "创建队伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "创建您的第一个反对队以防止球员配对"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "创建您的第一支队伍开始"
 
@@ -294,19 +290,19 @@ msgstr "自定义"
 msgid "Customize from here"
 msgstr "从此处自定义"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: OFF"
 msgstr "调试：关闭"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: ON"
 msgstr "调试：开启"
 
-#: src/components/organisms/EventManager.re.mjs:467
+#: src/components/organisms/EventManager.re.mjs:468
 msgid "Delete all data"
 msgstr "删除所有数据"
 
-#: src/components/organisms/EventManager.re.mjs:396
+#: src/components/organisms/EventManager.re.mjs:397
 msgid "Delete all saved event data?"
 msgstr "删除所有已保存的赛事数据？"
 
@@ -323,7 +319,7 @@ msgstr "删除比赛"
 msgid "Delete seed adjustment"
 msgstr "删除种子调整"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "删除队伍"
 
@@ -336,9 +332,9 @@ msgstr "删除这场比赛？"
 msgid "Deterministic"
 msgstr "确定性"
 
-#: src/components/organisms/EventManager.re.mjs:279
-#: src/components/organisms/EventManager.re.mjs:552
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:280
+#: src/components/organisms/EventManager.re.mjs:553
+#: src/components/organisms/EventManager.re.mjs:2564
 msgid "Dismiss"
 msgstr "关闭"
 
@@ -359,11 +355,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "编辑比赛"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "编辑队伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "编辑队伍"
 
@@ -371,15 +367,15 @@ msgstr "编辑队伍"
 msgid "Enter each guest player's name on a new line"
 msgstr "每行输入一个访客球员的姓名"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "输入比赛比分"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "输入队伍名称"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "比分相同 — 将记录为平局"
 
@@ -403,12 +399,12 @@ msgstr ""
 "全员轮换：每轮更换新搭档和对手，优先安排最具竞争性的对阵，直至多样性需求促使"
 "混搭。"
 
-#: src/components/organisms/EventManager.re.mjs:454
+#: src/components/organisms/EventManager.re.mjs:455
 msgid "Everything stored on this device is already synced to the server."
 msgstr "此设备上存储的所有内容已同步到服务器。"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3000
+#: src/components/organisms/EventManager.re.mjs:2996
 msgid "Export History"
 msgstr "导出历史记录"
 
@@ -432,11 +428,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "免费"
 
-#: src/components/organisms/EventManager.re.mjs:532
+#: src/components/organisms/EventManager.re.mjs:533
 msgid "Free up space"
 msgstr "释放空间"
 
-#: src/components/organisms/EventManager.re.mjs:288
+#: src/components/organisms/EventManager.re.mjs:289
 msgid "Free Up Space"
 msgstr "释放空间"
 
@@ -473,7 +469,7 @@ msgid "Generate Draws"
 msgstr "生成对战表"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Generating…"
 msgstr "生成中……"
 
@@ -493,7 +489,7 @@ msgstr "访客姓名（每行一个）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "扫描遇到问题？请尝试从俱乐部页面查找活动。"
 
-#: src/components/organisms/EventManager.re.mjs:3036
+#: src/components/organisms/EventManager.re.mjs:3032
 msgid "Help"
 msgstr "帮助"
 
@@ -502,7 +498,7 @@ msgid "Import"
 msgstr "导入"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3010
+#: src/components/organisms/EventManager.re.mjs:3006
 msgid "Import History"
 msgstr "导入历史记录"
 
@@ -533,7 +529,11 @@ msgstr "约翰·史密斯"
 msgid "Last Round"
 msgstr "上一轮"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "留空则以队员姓名作为队伍名称。"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "输球队（队伍 {0}）"
 
@@ -587,7 +587,7 @@ msgstr "名字"
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} 个{courtText}需要 {0} 名球员。目前已报到 {2} 人。"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "新反对队"
 
@@ -595,11 +595,11 @@ msgstr "新反对队"
 msgid "New seed — deals different matches"
 msgstr "新随机种子——生成不同对阵"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "新队伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "尚无反对队"
 
@@ -615,11 +615,11 @@ msgstr "尚未生成对阵表。"
 msgid "No preference"
 msgstr "无偏好"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "无比分"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "还没有队伍"
 
@@ -627,7 +627,7 @@ msgstr "还没有队伍"
 msgid "Not paid"
 msgstr "未支付"
 
-#: src/components/organisms/EventManager.re.mjs:319
+#: src/components/organisms/EventManager.re.mjs:320
 msgid "Not saved"
 msgstr "未保存"
 
@@ -643,11 +643,11 @@ msgstr "打开手机摄像头，扫描此二维码，加入活动。"
 msgid "Opponent variety"
 msgstr "对手多样性"
 
-#: src/components/organisms/EventManager.re.mjs:2551
+#: src/components/organisms/EventManager.re.mjs:2560
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "优化器不可用——本次排列已使用标准配对方式。"
 
-#: src/components/organisms/EventManager.re.mjs:424
+#: src/components/organisms/EventManager.re.mjs:425
 msgid "Other events on this device"
 msgstr "此设备上的其他赛事"
 
@@ -702,7 +702,7 @@ msgid ""
 "with teams balanced by skill."
 msgstr "球员将被分为技能水平相似的组别，以技能平衡的队伍进行循环赛。"
 
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Preparing optimizer…"
 msgstr "正在准备优化器……"
 
@@ -722,7 +722,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "打印"
 
-#: src/components/organisms/EventManager.re.mjs:2450
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Print Draws"
 msgstr "打印对阵表"
 
@@ -772,7 +772,7 @@ msgstr "替换球员"
 msgid "Replacing:"
 msgstr "替换："
 
-#: src/components/organisms/EventManager.re.mjs:3019
+#: src/components/organisms/EventManager.re.mjs:3015
 msgid "Reset Storage"
 msgstr "重置存储"
 
@@ -788,7 +788,7 @@ msgstr "使用混合性别配对重置此轮"
 msgid "Reset to preset"
 msgstr "重置为预设"
 
-#: src/components/organisms/EventManager.re.mjs:544
+#: src/components/organisms/EventManager.re.mjs:545
 msgid "Retry"
 msgstr "重试"
 
@@ -829,7 +829,7 @@ msgstr "待导入的轮次"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "保存并关闭"
 
@@ -837,7 +837,7 @@ msgstr "保存并关闭"
 msgid "Save Changes"
 msgstr "保存更改"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "保存比分"
 
@@ -845,15 +845,15 @@ msgstr "保存比分"
 msgid "Save Seed Adjustments"
 msgstr "保存种子调整"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "保存队伍"
 
-#: src/components/organisms/EventManager.re.mjs:333
+#: src/components/organisms/EventManager.re.mjs:334
 msgid "Saved"
 msgstr "已保存"
 
-#: src/components/organisms/EventManager.re.mjs:327
+#: src/components/organisms/EventManager.re.mjs:328
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -867,7 +867,7 @@ msgid ""
 "on another device."
 msgstr "仅含已计分的比赛和评分调整。将其粘贴到其他设备的“导入历史记录”中。"
 
-#: src/components/organisms/EventManager.re.mjs:2405
+#: src/components/organisms/EventManager.re.mjs:2414
 msgid "Scores Synced!"
 msgstr "比分已同步！"
 
@@ -915,11 +915,11 @@ msgstr "已跳过，球员不在本赛事中"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "为填满场地，部分规则已作灵活处理"
 
-#: src/components/organisms/EventManager.re.mjs:2983
+#: src/components/organisms/EventManager.re.mjs:2979
 msgid "Sports Event Draws"
 msgstr "体育赛事签表"
 
-#: src/components/organisms/EventManager.re.mjs:257
+#: src/components/organisms/EventManager.re.mjs:258
 msgid "Storage Almost Full"
 msgstr "存储空间即将满"
 
@@ -931,24 +931,23 @@ msgstr "策略"
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2417
+#: src/components/organisms/EventManager.re.mjs:2426
 msgid "Sync Failed"
 msgstr "同步失败"
 
-#: src/components/organisms/EventManager.re.mjs:2381
+#: src/components/organisms/EventManager.re.mjs:2390
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2477
+#: src/components/organisms/EventManager.re.mjs:2486
 msgid "synced"
 msgstr "已同步"
 
-#: src/components/organisms/EventManager.re.mjs:2393
+#: src/components/organisms/EventManager.re.mjs:2402
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/EventManager.re.mjs:2312
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "第 {0} 队"
 
@@ -960,15 +959,15 @@ msgstr "队伍 1"
 msgid "TEAM 2"
 msgstr "队伍 2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "队伍管理"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "队伍成员（{0}人）"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "队伍名称"
 
@@ -976,7 +975,7 @@ msgstr "队伍名称"
 msgid "Team split"
 msgstr "分队方式"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "队伍"
 
@@ -1003,11 +1002,11 @@ msgstr ""
 "这些数值正在自动跟随评分调整。冻结当前配置以手动调整——冻结后将停止对本赛事的"
 "自适应。"
 
-#: src/components/organisms/EventManager.re.mjs:750
+#: src/components/organisms/EventManager.re.mjs:751
 msgid "this club"
 msgstr "本俱乐部"
 
-#: src/components/organisms/EventManager.re.mjs:403
+#: src/components/organisms/EventManager.re.mjs:404
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1020,13 +1019,13 @@ msgstr ""
 msgid "This will delete all future rounds and generate new matches"
 msgstr "这将删除所有未来回合并生成新比赛"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
 msgstr "这些比分尚未上传到服务器。请在删除前同步此赛事，否则数据将丢失。"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1038,7 +1037,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "紧密分组"
 
-#: src/components/organisms/EventManager.re.mjs:2479
+#: src/components/organisms/EventManager.re.mjs:2488
 msgid "to sync"
 msgstr "待同步"
 
@@ -1046,11 +1045,11 @@ msgstr "待同步"
 msgid "Tournament Draws"
 msgstr "赛事对阵表"
 
-#: src/components/organisms/EventManager.re.mjs:411
+#: src/components/organisms/EventManager.re.mjs:412
 msgid "Unsynced scores in this event"
 msgstr "此赛事中未同步的比分"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:438
 msgid "Unsynced scores in those events"
 msgstr "这些赛事中未同步的比分"
 
@@ -1080,11 +1079,11 @@ msgstr "VS"
 msgid "Wait for the draw currently being generated to finish."
 msgstr "请等待正在生成的对阵表完成。"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "获胜队（队伍 {0}）"
 
-#: src/components/organisms/EventManager.re.mjs:496
+#: src/components/organisms/EventManager.re.mjs:497
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1092,13 +1091,13 @@ msgstr ""
 "您的浏览器阻止了此网站的存储访问。如果您处于隐私窗口，请切换到普通窗口；否则"
 "请允许网站数据并重新加载。"
 
-#: src/components/organisms/EventManager.re.mjs:499
+#: src/components/organisms/EventManager.re.mjs:500
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
 msgstr "您的浏览器存储空间不足。请清除旧赛事数据以释放空间，然后重试。"
 
-#: src/components/organisms/EventManager.re.mjs:502
+#: src/components/organisms/EventManager.re.mjs:503
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1106,7 +1105,7 @@ msgstr ""
 "您的浏览器拒绝保存此赛事。请重新加载页面或重试——如果持续失败，请避免刷新页"
 "面，直到比分同步完成。"
 
-#: src/components/organisms/EventManager.re.mjs:264
+#: src/components/organisms/EventManager.re.mjs:265
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1126,6 +1125,10 @@ msgstr ""
 #: src/components/molecules/DrawGenerator.re.mjs:109
 #~ msgid "and generate new matches for {0} players"
 #~ msgstr "并为 {0} 名球员生成新比赛"
+
+#: src/components/organisms/EventManager.re.mjs:2761
+#~ msgid "Anti-Team {0}"
+#~ msgstr "反对队 {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

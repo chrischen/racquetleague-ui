@@ -1476,7 +1476,7 @@ function KioskCourtCalib(props) {
                 "Lens corrected (k1 " + camera.k1.toFixed(3) + ", fit " + fitPx(camera) + "). Solid lines are the corrected court; dashed white is the uncorrected fit."
               ] : [
                 "text-kiosk-muted",
-                "Lens: no correction applied — the straight-line fit is within drag noise, or correcting didn't improve it enough (fit " + fitPx(camera) + ")."
+                "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit " + fitPx(camera) + "). Wide lens? Anchor 7+ points so its centre can be fitted too."
               ];
             break;
         case "Rejected" :

@@ -17,26 +17,26 @@ function team(id, name, members) {
 }
 
 var teams = [
-  team(0, "Team 1", [
+  team(0, undefined, [
         StoryFixturesMatch.kenji,
         StoryFixturesMatch.yuki
       ]),
-  team(1, "Team 2", [
+  team(1, "Night Owls", [
         StoryFixturesMatch.chris,
         StoryFixturesMatch.emily
       ]),
-  team(2, "Team 3", [
+  team(2, undefined, [
         StoryFixturesMatch.takumi,
         StoryFixturesMatch.alexandra
       ])
 ];
 
 var antiTeams = [
-  team(0, "Anti-Team 1", [
+  team(0, undefined, [
         StoryFixturesMatch.aiko,
         StoryFixturesMatch.hiroshi
       ]),
-  team(1, "Anti-Team 2", [
+  team(1, undefined, [
         StoryFixturesMatch.daniel,
         StoryFixturesMatch.sarah,
         StoryFixturesMatch.tom
@@ -45,7 +45,7 @@ var antiTeams = [
 
 function describe(players, teams) {
   return teams.map(function (team) {
-              return team.name + ": " + Core__Array.filterMap(team.playerIds, (function (id) {
+              return Core__Option.getOr(team.name, "auto") + ": " + Core__Array.filterMap(team.playerIds, (function (id) {
                               return Core__Option.map(players.find(function (p) {
                                               return p.id === id;
                                             }), (function (p) {

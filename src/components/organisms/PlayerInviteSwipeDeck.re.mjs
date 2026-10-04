@@ -752,7 +752,7 @@ function PlayerInviteSwipeDeck(props) {
                                               mode: "wait",
                                               children: tmp$2
                                             }),
-                                        className: "relative aspect-[3/4] min-h-[380px] max-h-[520px] w-full"
+                                        className: "relative h-[clamp(380px,calc(100dvh_-_16rem),620px)] w-full"
                                       }),
                                   tmp$4
                                 ],

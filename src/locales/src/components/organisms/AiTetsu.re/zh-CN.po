@@ -62,7 +62,7 @@ msgstr "添加/移除球员"
 msgid "Advanced Options"
 msgstr "高级选项"
 
-#: src/components/organisms/CompMatch.re.mjs:365
+#: src/components/organisms/CompMatch.re.mjs:363
 msgid "Analyzed {0} matches."
 msgstr "已分析 {0} 场比赛。"
 
@@ -100,7 +100,7 @@ msgstr "清除会话（评分、比赛数量和客人球员）"
 msgid "Close panel"
 msgstr "关闭面板"
 
-#: src/components/organisms/CompMatch.re.mjs:230
+#: src/components/organisms/CompMatch.re.mjs:228
 msgid "Competitive"
 msgstr "竞技模式"
 
@@ -129,7 +129,7 @@ msgstr "输入分数"
 msgid "Fixed Pair"
 msgstr "固定搭档"
 
-#: src/components/organisms/CompMatch.re.mjs:359
+#: src/components/organisms/CompMatch.re.mjs:357
 msgid "Gender Mixed Doubles"
 msgstr "性别混合双打"
 
@@ -179,15 +179,15 @@ msgstr "比赛历史"
 msgid "Matches"
 msgstr "比赛"
 
-#: src/components/organisms/CompMatch.re.mjs:232
+#: src/components/organisms/CompMatch.re.mjs:230
 msgid "Matches are arranged by a maximum skill-spread of +- 1 players."
 msgstr "比赛按最大技能差距 +- 1 名球员进行安排。"
 
-#: src/components/organisms/CompMatch.re.mjs:237
+#: src/components/organisms/CompMatch.re.mjs:235
 msgid "Matches are arranged by skill while mixing strong and weak players."
 msgstr "比赛按技能安排，同时将强弱球员混合搭配。"
 
-#: src/components/organisms/CompMatch.re.mjs:235
+#: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
 msgstr "混合"
 
@@ -195,7 +195,7 @@ msgstr "混合"
 msgid "no players yet"
 msgstr "还没有球员"
 
-#: src/components/organisms/CompMatch.re.mjs:410
+#: src/components/organisms/CompMatch.re.mjs:408
 msgid ""
 "Not enough players in the queue. Select the players who want to play from "
 "the Queue tab."
@@ -206,7 +206,7 @@ msgstr "队列中球员不足。请从“队列”选项卡中选择想要参赛
 msgid "Offline Mode"
 msgstr "离线模式"
 
-#: src/components/organisms/CompMatch.re.mjs:386
+#: src/components/organisms/CompMatch.re.mjs:384
 msgid "Played last round"
 msgstr "上一轮已比赛"
 
@@ -266,11 +266,11 @@ msgstr "所有球员入队"
 msgid "Queue Match"
 msgstr "比赛入队"
 
-#: src/components/organisms/CompMatch.re.mjs:240
+#: src/components/organisms/CompMatch.re.mjs:238
 msgid "Random"
 msgstr "随机"
 
-#: src/components/organisms/CompMatch.re.mjs:498
+#: src/components/organisms/CompMatch.re.mjs:496
 msgid "Recommended Match"
 msgstr "推荐比赛"
 
@@ -286,11 +286,11 @@ msgstr "保存"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/organisms/CompMatch.re.mjs:130
+#: src/components/organisms/CompMatch.re.mjs:128
 msgid "Select"
 msgstr "选择"
 
-#: src/components/organisms/CompMatch.re.mjs:298
+#: src/components/organisms/CompMatch.re.mjs:296
 msgid "Select a tab"
 msgstr "选择一个标签页"
 
@@ -335,11 +335,11 @@ msgstr "已提交比赛"
 msgid "Team {0}"
 msgstr "第 {0} 队"
 
-#: src/components/organisms/CompMatch.re.mjs:380
+#: src/components/organisms/CompMatch.re.mjs:378
 msgid "This team has played before"
 msgstr "这个队伍之前比赛过"
 
-#: src/components/organisms/CompMatch.re.mjs:242
+#: src/components/organisms/CompMatch.re.mjs:240
 msgid "Totally random teams."
 msgstr "完全随机的队伍。"
 

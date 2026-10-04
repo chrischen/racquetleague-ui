@@ -43,11 +43,11 @@ msgstr "ลบการแข่งขันนี้หรือไม่?"
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "ป้อนคะแนนแมตช์"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "คะแนนเท่ากัน — จะถูกบันทึกเป็นเสมอ"
 
@@ -55,11 +55,11 @@ msgstr "คะแนนเท่ากัน — จะถูกบันทึ�
 msgid "Last Round"
 msgstr "รอบที่แล้ว"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "ทีมแพ้ (ทีม {0})"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "ไม่มีคะแนน"
 
@@ -75,7 +75,7 @@ msgstr "ซ้ำ"
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "บันทึกคะแนน"
 
@@ -83,7 +83,7 @@ msgstr "บันทึกคะแนน"
 msgid "Score"
 msgstr "คะแนน"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "ทีม {0}"
 
@@ -113,6 +113,6 @@ msgstr ""
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "ทีมชนะ (ทีม {0})"

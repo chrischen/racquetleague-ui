@@ -30,12 +30,12 @@ msgstr "{0} 無法被分配到場地"
 msgid "{0} of {1} checked in"
 msgstr "{1} 人中有 {0} 人已報到"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0} 位球員"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0} 位球員"
@@ -56,7 +56,7 @@ msgstr "{0} 連續兩輪輪空——球員人數多於座位數"
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} 被標記為必要但沒有空位"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,7 +119,7 @@ msgstr "調整球員種子"
 msgid "Advance to Next Round"
 msgstr "前進至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2652
+#: src/components/organisms/EventManager.re.mjs:2661
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 輪"
 
@@ -135,7 +135,7 @@ msgstr "亞歷克斯·約翰遜"
 msgid "All checked-in players are already in this round"
 msgstr "所有已報到的球員都已在這個回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2492
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -143,11 +143,7 @@ msgstr "全部已更新"
 msgid "Alternate favourite/underdog roles"
 msgstr "交替強弱隊角色"
 
-#: src/components/organisms/EventManager.re.mjs:2761
-msgid "Anti-Team {0}"
-msgstr "反對隊 {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "反對隊"
 
@@ -186,14 +182,14 @@ msgstr "校準中"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:460
+#: src/components/organisms/EventManager.re.mjs:461
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/EventManager.re.mjs:514
+#: src/components/organisms/EventManager.re.mjs:515
 msgid "Changes aren't being saved"
 msgstr "變更未儲存"
 
@@ -202,8 +198,8 @@ msgid "Classic round-robin draws"
 msgstr "經典循環賽抽籤"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 #: src/components/organisms/EventStateExportModal.re.mjs:74
 #: src/components/organisms/EventStateExportModal.re.mjs:105
@@ -233,7 +229,7 @@ msgstr "競技+"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/EventManager.re.mjs:340
+#: src/components/organisms/EventManager.re.mjs:341
 msgid "Connecting…"
 msgstr "連線中…"
 
@@ -262,23 +258,23 @@ msgstr "場地 {0} - 編輯中"
 msgid "Courts:"
 msgstr "場地數："
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "建立和管理球員隊伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "建立反對隊"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "建立隊伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "建立您的第一個反對隊以防止球員配對"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "建立您的第一支隊伍開始"
 
@@ -294,19 +290,19 @@ msgstr "自訂"
 msgid "Customize from here"
 msgstr "從此處自訂"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: OFF"
 msgstr "調試：關閉"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: ON"
 msgstr "調試：開啟"
 
-#: src/components/organisms/EventManager.re.mjs:467
+#: src/components/organisms/EventManager.re.mjs:468
 msgid "Delete all data"
 msgstr "刪除所有資料"
 
-#: src/components/organisms/EventManager.re.mjs:396
+#: src/components/organisms/EventManager.re.mjs:397
 msgid "Delete all saved event data?"
 msgstr "刪除所有已儲存的賽事資料？"
 
@@ -323,7 +319,7 @@ msgstr "刪除比賽"
 msgid "Delete seed adjustment"
 msgstr "刪除種子序調整"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "刪除隊伍"
 
@@ -336,9 +332,9 @@ msgstr "刪除這場比賽？"
 msgid "Deterministic"
 msgstr "確定性"
 
-#: src/components/organisms/EventManager.re.mjs:279
-#: src/components/organisms/EventManager.re.mjs:552
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:280
+#: src/components/organisms/EventManager.re.mjs:553
+#: src/components/organisms/EventManager.re.mjs:2564
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -359,11 +355,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "編輯比賽"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "編輯隊伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "編輯隊伍"
 
@@ -371,15 +367,15 @@ msgstr "編輯隊伍"
 msgid "Enter each guest player's name on a new line"
 msgstr "每行輸入一個訪客球員的姓名"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "輸入比賽比分"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "輸入隊伍名稱"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
@@ -403,12 +399,12 @@ msgstr ""
 "全員輪換：每輪皆有全新搭檔與對手，優先安排最具競爭性的對陣，直到多樣性需求促"
 "使混合分配。"
 
-#: src/components/organisms/EventManager.re.mjs:454
+#: src/components/organisms/EventManager.re.mjs:455
 msgid "Everything stored on this device is already synced to the server."
 msgstr "此裝置上儲存的所有內容已同步至伺服器。"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3000
+#: src/components/organisms/EventManager.re.mjs:2996
 msgid "Export History"
 msgstr "匯出紀錄"
 
@@ -432,11 +428,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "免費"
 
-#: src/components/organisms/EventManager.re.mjs:532
+#: src/components/organisms/EventManager.re.mjs:533
 msgid "Free up space"
 msgstr "釋放空間"
 
-#: src/components/organisms/EventManager.re.mjs:288
+#: src/components/organisms/EventManager.re.mjs:289
 msgid "Free Up Space"
 msgstr "釋放空間"
 
@@ -473,7 +469,7 @@ msgid "Generate Draws"
 msgstr "生成對戰表"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -493,7 +489,7 @@ msgstr "訪客姓名（每行一個）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "掃描有問題嗎？請嘗試從俱樂部頁面尋找活動。"
 
-#: src/components/organisms/EventManager.re.mjs:3036
+#: src/components/organisms/EventManager.re.mjs:3032
 msgid "Help"
 msgstr "說明"
 
@@ -502,7 +498,7 @@ msgid "Import"
 msgstr "匯入"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3010
+#: src/components/organisms/EventManager.re.mjs:3006
 msgid "Import History"
 msgstr "匯入紀錄"
 
@@ -534,7 +530,11 @@ msgstr "約翰·史密斯"
 msgid "Last Round"
 msgstr "上一輪"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "留空則以隊員姓名作為隊伍名稱。"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "輸球隊（隊伍 {0}）"
 
@@ -588,7 +588,7 @@ msgstr "名稱"
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} 個{courtText}需要 {0} 名球員。目前已報到 {2} 人。"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "新反對隊"
 
@@ -596,11 +596,11 @@ msgstr "新反對隊"
 msgid "New seed — deals different matches"
 msgstr "新種子——產生不同對陣組合"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "新隊伍"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "尚無反對隊"
 
@@ -616,11 +616,11 @@ msgstr "尚未生成賽程。"
 msgid "No preference"
 msgstr "無偏好"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "無比分"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "還沒有隊伍"
 
@@ -628,7 +628,7 @@ msgstr "還沒有隊伍"
 msgid "Not paid"
 msgstr "未付款"
 
-#: src/components/organisms/EventManager.re.mjs:319
+#: src/components/organisms/EventManager.re.mjs:320
 msgid "Not saved"
 msgstr "未儲存"
 
@@ -644,11 +644,11 @@ msgstr "開啟手機相機，掃描此碼並加入活動。"
 msgid "Opponent variety"
 msgstr "對手多樣性"
 
-#: src/components/organisms/EventManager.re.mjs:2551
+#: src/components/organisms/EventManager.re.mjs:2560
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "最佳化工具無法使用——此籤表改用標準配對機制。"
 
-#: src/components/organisms/EventManager.re.mjs:424
+#: src/components/organisms/EventManager.re.mjs:425
 msgid "Other events on this device"
 msgstr "此裝置上的其他賽事"
 
@@ -703,7 +703,7 @@ msgid ""
 "with teams balanced by skill."
 msgstr "球員將被分為技能水平相似的組別，以技能平衡的隊伍進行循環賽。"
 
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Preparing optimizer…"
 msgstr "正在準備最佳化工具…"
 
@@ -723,7 +723,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "列印"
 
-#: src/components/organisms/EventManager.re.mjs:2450
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Print Draws"
 msgstr "列印賽程"
 
@@ -773,7 +773,7 @@ msgstr "替換球員"
 msgid "Replacing:"
 msgstr "替換："
 
-#: src/components/organisms/EventManager.re.mjs:3019
+#: src/components/organisms/EventManager.re.mjs:3015
 msgid "Reset Storage"
 msgstr "重置儲存空間"
 
@@ -789,7 +789,7 @@ msgstr "使用混合性別配對重置此輪"
 msgid "Reset to preset"
 msgstr "重設為預設"
 
-#: src/components/organisms/EventManager.re.mjs:544
+#: src/components/organisms/EventManager.re.mjs:545
 msgid "Retry"
 msgstr "重試"
 
@@ -831,7 +831,7 @@ msgstr "要匯入的輪次"
 msgid "Save"
 msgstr "儲存"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "儲存並關閉"
 
@@ -839,7 +839,7 @@ msgstr "儲存並關閉"
 msgid "Save Changes"
 msgstr "儲存變更"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "保存比分"
 
@@ -847,15 +847,15 @@ msgstr "保存比分"
 msgid "Save Seed Adjustments"
 msgstr "儲存種子調整"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "儲存隊伍"
 
-#: src/components/organisms/EventManager.re.mjs:333
+#: src/components/organisms/EventManager.re.mjs:334
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/components/organisms/EventManager.re.mjs:327
+#: src/components/organisms/EventManager.re.mjs:328
 msgid "Saving…"
 msgstr "儲存中…"
 
@@ -869,7 +869,7 @@ msgid ""
 "on another device."
 msgstr "僅包含已計分的比賽與評分調整。請將此內容貼到另一部裝置的「匯入紀錄」。"
 
-#: src/components/organisms/EventManager.re.mjs:2405
+#: src/components/organisms/EventManager.re.mjs:2414
 msgid "Scores Synced!"
 msgstr "比分已同步！"
 
@@ -917,11 +917,11 @@ msgstr "已略過，球員不在此活動中"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "為填滿球場，部分規則須彈性調整"
 
-#: src/components/organisms/EventManager.re.mjs:2983
+#: src/components/organisms/EventManager.re.mjs:2979
 msgid "Sports Event Draws"
 msgstr "運動賽事籤表"
 
-#: src/components/organisms/EventManager.re.mjs:257
+#: src/components/organisms/EventManager.re.mjs:258
 msgid "Storage Almost Full"
 msgstr "儲存空間即將滿"
 
@@ -933,24 +933,23 @@ msgstr "策略"
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2417
+#: src/components/organisms/EventManager.re.mjs:2426
 msgid "Sync Failed"
 msgstr "同步失敗"
 
-#: src/components/organisms/EventManager.re.mjs:2381
+#: src/components/organisms/EventManager.re.mjs:2390
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2477
+#: src/components/organisms/EventManager.re.mjs:2486
 msgid "synced"
 msgstr "已同步"
 
-#: src/components/organisms/EventManager.re.mjs:2393
+#: src/components/organisms/EventManager.re.mjs:2402
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/EventManager.re.mjs:2312
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "第 {0} 隊"
 
@@ -962,15 +961,15 @@ msgstr "隊伍 1"
 msgid "TEAM 2"
 msgstr "隊伍 2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "隊伍管理"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "隊伍成員（{0}人）"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "隊伍名稱"
 
@@ -978,7 +977,7 @@ msgstr "隊伍名稱"
 msgid "Team split"
 msgstr "隊伍分配"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "隊伍"
 
@@ -1005,11 +1004,11 @@ msgstr ""
 "這些數值正在自動跟隨評分調整。凍結目前的配置以手動調整——凍結後將停止為此賽事"
 "自動適應。"
 
-#: src/components/organisms/EventManager.re.mjs:750
+#: src/components/organisms/EventManager.re.mjs:751
 msgid "this club"
 msgstr "本俱樂部"
 
-#: src/components/organisms/EventManager.re.mjs:403
+#: src/components/organisms/EventManager.re.mjs:404
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1022,13 +1021,13 @@ msgstr ""
 msgid "This will delete all future rounds and generate new matches"
 msgstr "這將刪除所有未來回合並生成新比賽"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
 msgstr "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1040,7 +1039,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "緊密分組"
 
-#: src/components/organisms/EventManager.re.mjs:2479
+#: src/components/organisms/EventManager.re.mjs:2488
 msgid "to sync"
 msgstr "待同步"
 
@@ -1048,11 +1047,11 @@ msgstr "待同步"
 msgid "Tournament Draws"
 msgstr "錦標賽賽程"
 
-#: src/components/organisms/EventManager.re.mjs:411
+#: src/components/organisms/EventManager.re.mjs:412
 msgid "Unsynced scores in this event"
 msgstr "本賽事中未同步的比分"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:438
 msgid "Unsynced scores in those events"
 msgstr "那些賽事中未同步的比分"
 
@@ -1082,11 +1081,11 @@ msgstr "VS"
 msgid "Wait for the draw currently being generated to finish."
 msgstr "請等待目前正在產生的賽程表完成。"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
 
-#: src/components/organisms/EventManager.re.mjs:496
+#: src/components/organisms/EventManager.re.mjs:497
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1094,13 +1093,13 @@ msgstr ""
 "您的瀏覽器封鎖了此網站的儲存空間。若您使用的是無痕視窗，請切換至一般視窗；否"
 "則請允許網站資料存取並重新載入。"
 
-#: src/components/organisms/EventManager.re.mjs:499
+#: src/components/organisms/EventManager.re.mjs:500
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
 msgstr "您的瀏覽器儲存空間不足。請清除舊的賽事資料以釋放空間，然後重試。"
 
-#: src/components/organisms/EventManager.re.mjs:502
+#: src/components/organisms/EventManager.re.mjs:503
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1108,7 +1107,7 @@ msgstr ""
 "您的瀏覽器拒絕儲存本賽事。請重新載入頁面或重試——若持續失敗，請避免重新整理，"
 "直到比分同步完成。"
 
-#: src/components/organisms/EventManager.re.mjs:264
+#: src/components/organisms/EventManager.re.mjs:265
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1128,6 +1127,10 @@ msgstr ""
 #: src/components/molecules/DrawGenerator.re.mjs:109
 #~ msgid "and generate new matches for {0} players"
 #~ msgstr "並為 {0} 名球員生成新比賽"
+
+#: src/components/organisms/EventManager.re.mjs:2761
+#~ msgid "Anti-Team {0}"
+#~ msgstr "反對隊 {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

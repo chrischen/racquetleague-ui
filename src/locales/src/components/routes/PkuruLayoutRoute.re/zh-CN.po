@@ -190,7 +190,7 @@ msgstr "活动"
 msgid "activity is required"
 msgstr "必须填写活动"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr "已加入活动"
 
@@ -561,7 +561,7 @@ msgstr "输入价格"
 msgid "Enter the event details yourself or ask the assistant to fill them in."
 msgstr "自行填写活动详情，或让助手帮你填写。"
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr "活动已取消"
 
@@ -589,10 +589,14 @@ msgstr "活动标题"
 msgid "Event type"
 msgstr "活动类型"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr "活动已恢复"
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "活动已更新"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:872
 msgid "Events"
@@ -692,7 +696,7 @@ msgstr ""
 msgid "Hold RSVPs"
 msgstr "暂留报名"
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr "主办方消息"
 
@@ -717,11 +721,11 @@ msgstr "安装"
 msgid "Install Pkuru.com App"
 msgstr "安装 Pkuru.com 应用"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr "邀请"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr "已邀请至活动"
 
@@ -729,11 +733,11 @@ msgstr "已邀请至活动"
 msgid "Japan Time"
 msgstr "日本时间"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr "已加入"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr "已加入俱乐部"
 
@@ -749,7 +753,7 @@ msgstr "韩国时间"
 msgid "Leaderboard"
 msgstr "排行榜"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr "已退出活动"
 
@@ -848,7 +852,7 @@ msgstr "新评论"
 msgid "New event"
 msgstr "新建活动"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr "新消息"
 
@@ -889,7 +893,7 @@ msgstr "无最低限制"
 msgid "No notifications"
 msgstr "暂无通知"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr "通知"
 
@@ -899,7 +903,7 @@ msgstr "通知"
 msgid "Notifications"
 msgstr "通知"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr "已离开候补名单"
 
@@ -972,7 +976,7 @@ msgstr "休闲"
 msgid "Remove"
 msgstr "移除"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr "已从活动中移除"
 

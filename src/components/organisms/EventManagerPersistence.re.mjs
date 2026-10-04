@@ -838,7 +838,38 @@ function loadTeams(eventId) {
                   })), []);
 }
 
-function saveTeams(eventId, teams) {
+function namesToJsonString(names) {
+  return JSON.stringify(names.map(function (name) {
+                  return Core__Option.mapOr(name, null, (function (s) {
+                                return s;
+                              }));
+                }));
+}
+
+function loadNamesCell(eventId, cell) {
+  return Core__Option.getOr(Core__Option.flatMap(Core__Option.flatMap(Core__Option.flatMap(Js_dict.get(eventStore.getTable("eventState"), eventId), (function (row) {
+                            return Js_dict.get(row, cell);
+                          })), Js_json.decodeString), (function (str) {
+                    try {
+                      return Core__Option.map(Js_json.decodeArray(JSON.parse(str)), (function (names) {
+                                    return names.map(Js_json.decodeString);
+                                  }));
+                    }
+                    catch (exn){
+                      return ;
+                    }
+                  })), []);
+}
+
+function loadTeamNames(eventId) {
+  return loadNamesCell(eventId, "teamNames");
+}
+
+function loadAntiTeamNames(eventId) {
+  return loadNamesCell(eventId, "antiTeamNames");
+}
+
+function saveTeams(eventId, teams, names) {
   var eventsTable = eventStore.getTable("eventState");
   var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
   var teamsJson = teams.map(function (team) {
@@ -846,6 +877,7 @@ function saveTeams(eventId, teams) {
       });
   var teamsStr = Core__Option.getOr(JSON.stringify(teamsJson), "[]");
   existingRow["teams"] = teamsStr;
+  existingRow["teamNames"] = namesToJsonString(names);
   eventStore.setRow("eventState", eventId, existingRow);
 }
 
@@ -869,7 +901,7 @@ function loadAntiTeams(eventId) {
                   })), []);
 }
 
-function saveAntiTeams(eventId, antiTeams) {
+function saveAntiTeams(eventId, antiTeams, names) {
   var eventsTable = eventStore.getTable("eventState");
   var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
   var antiTeamsJson = antiTeams.map(function (team) {
@@ -877,6 +909,7 @@ function saveAntiTeams(eventId, antiTeams) {
       });
   var antiTeamsStr = Core__Option.getOr(JSON.stringify(antiTeamsJson), "[]");
   existingRow["antiTeams"] = antiTeamsStr;
+  existingRow["antiTeamNames"] = namesToJsonString(names);
   eventStore.setRow("eventState", eventId, existingRow);
 }
 
@@ -1106,6 +1139,10 @@ export {
   loadRatingBaseline ,
   saveRatingBaseline ,
   loadTeams ,
+  namesToJsonString ,
+  loadNamesCell ,
+  loadTeamNames ,
+  loadAntiTeamNames ,
   saveTeams ,
   loadAntiTeams ,
   saveAntiTeams ,

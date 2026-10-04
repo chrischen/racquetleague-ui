@@ -9195,6 +9195,139 @@ msgstr "คำเชิญ"
 msgid "New message"
 msgstr "ข้อความใหม่"
 
+#: src/components/molecules/EventBookings.re.mjs:93
+msgid "{0} confirmed"
+msgstr "ยืนยันแล้ว {0} รายการ"
+
+#: src/components/molecules/EventBookings.re.mjs:48
+msgid "{0} court reservations"
+msgstr "การจองคอร์ท {0} รายการ"
+
+#: src/components/molecules/EventBookings.re.mjs:53
+msgid "1 court reservation"
+msgstr "การจองคอร์ท 1 รายการ"
+
+#: src/components/molecules/EventBookings.re.mjs:130
+msgid "booked by"
+msgstr "จองโดย"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:412
+msgid "Capacity"
+msgstr "จำนวนที่รับ"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with {count} other events"
+msgstr "รวมกับอีก {count} กิจกรรม"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with another event"
+msgstr "รวมกับอีกกิจกรรมหนึ่ง"
+
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservation"
+msgstr "การจองคอร์ท"
+
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservations"
+msgstr "การจองคอร์ท"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:352
+msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
+msgstr "ทุกคนจะย้ายไปยังกิจกรรมที่รวมแล้ว และรายละเอียดจะถูกรวมกัน หน้าของกิจกรรมอื่นจะพาไปยังกิจกรรมนี้ ส่วนแชทยังอยู่ในหน้าเดิม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:362
+msgid "Keep the title and settings from"
+msgstr "ใช้ชื่อและการตั้งค่าจาก"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:321
+#: src/components/organisms/ClubEventsMerge.re.mjs:444
+msgid "Merge"
+msgstr "รวม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:348
+msgid "Merge these events?"
+msgstr "รวมกิจกรรมเหล่านี้หรือไม่?"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:86
+msgid "Merged into another event"
+msgstr "ถูกรวมเข้ากับอีกกิจกรรมหนึ่ง"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:233
+msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgstr "มีกิจกรรมที่ถูกยกเลิกหรือรวมไปแล้ว กรุณารีเฟรชแล้วลองอีกครั้ง"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:223
+msgid "Only the club's owner and full members can merge its events."
+msgstr "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่รวมกิจกรรมได้"
+
+#: src/components/molecules/EventBookings.re.mjs:144
+msgid "Open on {0}"
+msgstr "เปิดใน {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:354
+msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
+msgstr "ผู้เล่นที่กิจกรรมที่จะเก็บไว้จะไม่รับเป็นการตอบรับใหม่ (ระดับ, Smart RSVP, ค่าใช้จ่าย) จะเข้าไปอยู่ในรายการรอของกิจกรรมนั้น"
+
+#: src/components/organisms/ClubEventsList.re.mjs:259
+msgid "Select {0}"
+msgstr "เลือก {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:204
+#: src/components/organisms/ClubEventsMerge.re.mjs:231
+msgid "Select at least two events to merge."
+msgstr "เลือกกิจกรรมอย่างน้อยสองรายการเพื่อรวม"
+
+#: src/components/organisms/ClubEventsList.re.mjs:494
+msgid "Select to merge"
+msgstr "เลือกเพื่อรวม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:296
+msgid "Selected: {0}"
+msgstr "เลือกแล้ว: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:229
+msgid "Someone has paid for more than one of these events, so they can't be merged."
+msgstr "มีผู้ที่ชำระเงินมากกว่าหนึ่งกิจกรรม จึงรวมไม่ได้"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:227
+msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
+msgstr "ผู้จัดกิจกรรมที่จะเก็บไว้มีอีกกิจกรรมที่เหมือนกันอยู่ในรายการที่เลือก ให้เก็บกิจกรรมที่เริ่มก่อนแทน"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:210
+#: src/components/organisms/ClubEventsMerge.re.mjs:225
+msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgstr "มีช่วงว่างระหว่างกิจกรรมเหล่านี้ รวมได้เฉพาะกิจกรรมที่เวลาซ้อนกันหรือต่อเนื่องกันเท่านั้น"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:206
+#: src/components/organisms/ClubEventsMerge.re.mjs:221
+msgid "These events are at different venues."
+msgstr "กิจกรรมเหล่านี้อยู่คนละสถานที่"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:208
+#: src/components/organisms/ClubEventsMerge.re.mjs:219
+msgid "These events are for different sports."
+msgstr "กิจกรรมเหล่านี้เป็นกีฬาต่างประเภทกัน"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:217
+msgid "These events don't all belong to this club."
+msgstr "มีบางกิจกรรมที่ไม่ใช่ของคลับนี้"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:404
+msgid "Time"
+msgstr "เวลา"
+
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "เว้นว่างไว้เพื่อตั้งชื่อทีมตามชื่อผู้เล่น"
+
+#: src/components/organisms/MessageThread.re.mjs:554
+msgid "Read"
+msgstr "อ่านแล้ว"
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "อัปเดตกิจกรรม"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -9403,3 +9536,11 @@ msgstr "ข้อความใหม่"
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "ไม่สามารถส่งอีเมลได้ โปรดลอง \"ส่งอีกครั้ง\" ในอีกสักครู่"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Booking"
+#~ msgstr "การจอง"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Bookings"
+#~ msgstr "การจอง"

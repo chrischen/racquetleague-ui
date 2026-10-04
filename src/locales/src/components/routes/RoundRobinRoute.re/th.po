@@ -22,12 +22,12 @@ msgstr "{0} {matchText}"
 msgid "{0} of {1} checked in"
 msgstr "เช็คอินแล้ว {0} จาก {1} คน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0} คน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0} คน"
@@ -36,7 +36,7 @@ msgstr "{0} คน"
 msgid "{0} ratings"
 msgstr "{0} การให้คะแนน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,11 +119,7 @@ msgstr "ผู้เล่นที่เช็คอินแล้วมีอ
 msgid "Alternate favourite/underdog roles"
 msgstr "สลับบทบาทเต็งและรอง"
 
-#: src/components/organisms/RoundRobin.re.mjs:944
-msgid "Anti-Team {0}"
-msgstr "แอนตี้ทีม {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "แอนตี้ทีม"
 
@@ -162,7 +158,7 @@ msgstr "กำลังปรับเทียบ"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -172,8 +168,8 @@ msgid "Classic round-robin draws"
 msgstr "การจับสลากแบบรอบโรบินคลาสสิก"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 msgid "Close"
 msgstr "ปิด"
@@ -216,23 +212,23 @@ msgstr "สนาม {0} - กำลังแก้ไข"
 msgid "Courts:"
 msgstr "คอร์ท:"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "สร้างและจัดการทีมผู้เล่น"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "สร้างแอนตี้ทีม"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "สร้างทีม"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "สร้างแอนตี้ทีมแรกของคุณเพื่อป้องกันไม่ให้ผู้เล่นจับคู่กัน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "สร้างทีมแรกของคุณเพื่อเริ่มต้น"
 
@@ -269,7 +265,7 @@ msgstr "ลบการแข่งขัน"
 msgid "Delete seed adjustment"
 msgstr "ลบการปรับลำดับวาง"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "ลบทีม"
 
@@ -299,11 +295,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "แก้ไขทีม"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "แก้ไขทีม"
 
@@ -311,15 +307,15 @@ msgstr "แก้ไขทีม"
 msgid "Enter each guest player's name on a new line"
 msgstr "ใส่ชื่อผู้เล่นแขกแต่ละคนในแต่ละบรรทัด"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "ป้อนคะแนนแมตช์"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "ป้อนชื่อทีม"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "คะแนนเท่ากัน — จะถูกบันทึกเป็นเสมอ"
 
@@ -427,7 +423,11 @@ msgstr "จอห์น สมิธ"
 msgid "Last Round"
 msgstr "รอบที่แล้ว"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "เว้นว่างไว้เพื่อตั้งชื่อทีมตามชื่อผู้เล่น"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "ทีมแพ้ (ทีม {0})"
 
@@ -475,7 +475,7 @@ msgstr "ชื่อ"
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "ต้องการผู้เล่น {0} คนสำหรับ {1} {courtText} ปัจจุบันเช็คอินแล้ว {2} คน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "แอนตี้ทีมใหม่"
 
@@ -483,11 +483,11 @@ msgstr "แอนตี้ทีมใหม่"
 msgid "New seed — deals different matches"
 msgstr "สุ่มใหม่ — จัดแมตช์แตกต่างออกไป"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "ทีมใหม่"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "ยังไม่มีแอนตี้ทีม"
 
@@ -499,11 +499,11 @@ msgstr "ไม่มีผู้เล่นว่าง"
 msgid "No preference"
 msgstr "ไม่มีการตั้งค่า"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "ไม่มีคะแนน"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "ยังไม่มีทีม"
 
@@ -670,7 +670,7 @@ msgstr "รอบโรบินกับทีมที่สมดุลตา
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "บันทึกและปิด"
 
@@ -678,7 +678,7 @@ msgstr "บันทึกและปิด"
 msgid "Save Changes"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "บันทึกคะแนน"
 
@@ -686,7 +686,7 @@ msgstr "บันทึกคะแนน"
 msgid "Save Seed Adjustments"
 msgstr "บันทึกการปรับซีด"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "บันทึกทีม"
 
@@ -730,8 +730,7 @@ msgstr "กลยุทธ์"
 msgid "Strategy:"
 msgstr "กลยุทธ์:"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/RoundRobin.re.mjs:683
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "ทีม {0}"
 
@@ -743,15 +742,15 @@ msgstr "ทีม 1"
 msgid "TEAM 2"
 msgstr "ทีม 2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "การจัดการทีม"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "สมาชิกทีม ({0} คน)"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "ชื่อทีม"
 
@@ -759,7 +758,7 @@ msgstr "ชื่อทีม"
 msgid "Team split"
 msgstr "การแบ่งทีม"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "ทีม"
 
@@ -817,7 +816,7 @@ msgstr ""
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "ทีมชนะ (ทีม {0})"
 
@@ -837,6 +836,10 @@ msgstr "เบราว์เซอร์ของคุณเก่าเกิ
 #, fuzzy
 #~ msgid "Add Players"
 #~ msgstr "เพิ่มผู้เล่น"
+
+#: src/components/organisms/RoundRobin.re.mjs:944
+#~ msgid "Anti-Team {0}"
+#~ msgstr "แอนตี้ทีม {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

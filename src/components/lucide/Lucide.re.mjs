@@ -61,6 +61,8 @@ var Users = {};
 
 var Check = {};
 
+var CheckCheck = {};
+
 var ArrowUpCircle = {};
 
 var Share = {};
@@ -266,6 +268,7 @@ export {
   Calendar ,
   Users ,
   Check ,
+  CheckCheck ,
   ArrowUpCircle ,
   Share ,
   Send ,

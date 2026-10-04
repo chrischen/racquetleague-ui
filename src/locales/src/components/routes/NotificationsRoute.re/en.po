@@ -13,16 +13,16 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr ""
 
@@ -30,7 +30,11 @@ msgstr ""
 #~ msgid "Event Update"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr ""
+
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr ""
 
@@ -38,23 +42,23 @@ msgstr ""
 msgid "Inbox"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr ""
 
@@ -62,7 +66,7 @@ msgstr ""
 msgid "New Comment"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr ""
 
@@ -70,7 +74,7 @@ msgstr ""
 msgid "Nothing here yet"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr ""
 
@@ -78,11 +82,11 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr ""
 

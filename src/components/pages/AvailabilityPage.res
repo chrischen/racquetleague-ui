@@ -152,7 +152,7 @@ module AvailabilityContent = {
 
     // Build per-ISO-date map of existing events (viewer's RSVPs). Timezone-aware
     // hour extraction is shared with the inline picker via EventTimeline.
-    let existingEvents: Js.Dict.t<array<AvailabilityGrid.existingEvent>> =
+    let existingEvents: Js.Dict.t<array<VerticalAvailabilityGrid.existingEvent>> =
       viewer
       ->Option.map(v =>
         v.events.edges
@@ -171,7 +171,7 @@ module AvailabilityContent = {
 
     let weekDays = getWeekDays()
 
-    let days: array<AvailabilityGrid.dayData> = weekDays->Array.mapWithIndex((
+    let days: array<VerticalAvailabilityGrid.dayData> = weekDays->Array.mapWithIndex((
       (shortLabel, dateLabel, isoDate, isWeekend, isToday),
       i,
     ) => {
@@ -181,14 +181,14 @@ module AvailabilityContent = {
         ->Option.map(ivs =>
           ivs->Array.map(
             iv => {
-              let r: AvailabilityGrid.interval = {startHour: iv.startHour, endHour: iv.endHour}
+              let r: VerticalAvailabilityGrid.interval = {startHour: iv.startHour, endHour: iv.endHour}
               r
             },
           )
         )
         ->Option.getOr([])
 
-      let r: AvailabilityGrid.dayData = {
+      let r: VerticalAvailabilityGrid.dayData = {
         dayIdx: i,
         label: shortLabel,
         dateLabel,
@@ -254,7 +254,7 @@ module AvailabilityContent = {
       acc
     })
 
-    let performSave = (changes: array<AvailabilityGrid.intervalUpdate>) => {
+    let performSave = (changes: array<VerticalAvailabilityGrid.intervalUpdate>) => {
       setIsSaving(_ => true)
       // One activity, all edited days, one round-trip.
       let days = changes->Array.map((change): RelaySchemaAssets_graphql.input_AvailabilityDayInput => {
@@ -285,7 +285,7 @@ module AvailabilityContent = {
     }
 
     // Clearing every edited day isn't sharing anything, so it stays ungated.
-    let handleSave = (changes: array<AvailabilityGrid.intervalUpdate>) =>
+    let handleSave = (changes: array<VerticalAvailabilityGrid.intervalUpdate>) =>
       if changes->Array.every(c => c.intervals->Array.length == 0) {
         performSave(changes)
       } else {

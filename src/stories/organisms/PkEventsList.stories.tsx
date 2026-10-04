@@ -13,6 +13,7 @@ import {
   viewerUser,
 } from "./StoryFixturesDiscovery.gen";
 import { make as PkEventsListStory, query } from "./PkEventsListStory.gen";
+import { must } from "../support";
 
 // The events list behind Discover (/e/pickleball), a venue's page and a
 // player's own events: the compact calendar, the location and filter bar,
@@ -115,6 +116,39 @@ export const MiddlePage: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("← previous")).toBeVisible();
     await expect(canvas.getByText("more →")).toBeVisible();
+  },
+};
+
+/** A game that already happened, yesterday (Tuesday 13 October): its day
+ * shows a plain heading, without an availability row to fill in. */
+export const PastDay: Story = {
+  parameters: {
+    relay: {
+      mocks: {
+        Query: {
+          events: eventsConnection(
+            [
+              {
+                ...must(discoverEvents[0], "a discover event"),
+                id: "event-yesterday",
+                title: "Tuesday Night Social",
+                startDate: "2026-10-13T10:00:00.000Z",
+                endDate: "2026-10-13T12:00:00.000Z",
+              },
+              ...discoverEvents.slice(0, 2),
+            ],
+            false,
+          ),
+        },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Yesterday")).toBeVisible();
+    await expect(canvas.getByText("Tuesday Night Social")).toBeVisible();
+    await expect(canvas.queryByText("Play Tuesday")).toBeNull();
+    await expect(canvas.getByText("Play today")).toBeVisible();
   },
 };
 

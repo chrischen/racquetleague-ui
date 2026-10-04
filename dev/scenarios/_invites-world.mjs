@@ -203,8 +203,9 @@ export function saturdayEvent() {
 // --- Inbox -------------------------------------------------------------------
 
 // A private message as an inbox row. `copy` is "received" (from them to you)
-// or "sent" (your own copy). `minutes` is how long ago it was written.
-export function directMessage({ id, copy, from, to, body, minutes, read = true, about = null, invite = false, replyTo = null }) {
+// or "sent" (your own copy). `minutes` is how long ago it was written. `seen`
+// is the read receipt on a sent copy: the other person has read it.
+export function directMessage({ id, copy, from, to, body, minutes, read = true, seen = false, about = null, invite = false, replyTo = null }) {
   const owner = copy === "received" ? to : from;
   return {
     id,
@@ -221,6 +222,7 @@ export function directMessage({ id, copy, from, to, body, minutes, read = true, 
     }),
     createdAt: () => ago(minutes * MINUTE),
     isRead: read,
+    isReadByRecipient: copy === "sent" && seen,
     // Not part of the schema: what the mutations below need to answer a reply.
     meta: { from, about, expired: false },
   };
@@ -351,6 +353,17 @@ export function worldMocks({ inbox, thursdayInvite = 2 }) {
         });
         const { meta, ...message } = sent;
         return { errors: null, message: { ...message, createdAt: new Date().toISOString() } };
+      },
+      // Opening a conversation reads the inbox up to its latest message: only
+      // newer notifications stay unread.
+      markInboxRead: (_source, args) => {
+        const all = notifications();
+        const at = all.findIndex((row) => row.id === args.lastReadMessageId);
+        const newer = at < 0 ? all : all.slice(0, at);
+        return {
+          errors: null,
+          viewerMetadata: { id: `ViewerMetadata_${me.id}`, unreadInboxCount: newer.filter((m) => !m.isRead).length },
+        };
       },
       // Joining converts your invite into a going RSVP, under the same id.
       joinEvent: (_source, args) => ({

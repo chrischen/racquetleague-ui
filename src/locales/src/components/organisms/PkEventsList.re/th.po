@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PkEventPage.re.mjs:521
+#: src/components/pages/PkEventPage.re.mjs:501
 msgid "...more"
 msgstr "...เพิ่มเติม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:752
 msgid "· {0} pending"
 msgstr "· {0} รอดำเนินการ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:748
+#: src/components/organisms/PkRSVPSection.re.mjs:750
 msgid "· +{0} waitlist"
 msgstr "· +{0} รายชื่อคอย"
 
@@ -43,13 +43,17 @@ msgstr "[ไม่มีหัวข้อ]"
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:61
 #: src/components/molecules/PlayIntentRow.re.mjs:320
 #: src/components/molecules/PlayIntentRow.re.mjs:493
-#: src/components/organisms/PkEventsList.re.mjs:241
+#: src/components/organisms/PkEventsList.re.mjs:243
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{1}"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
 msgstr "เหลืออีก {0} อักขระ"
+
+#: src/components/molecules/EventBookings.re.mjs:93
+msgid "{0} confirmed"
+msgstr "ยืนยันแล้ว {0} รายการ"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:102
 msgid "{0} continuous opening"
@@ -71,6 +75,10 @@ msgstr "สนาม {0}"
 msgid "{0} court available"
 msgstr "{0} คอร์ดว่าง"
 
+#: src/components/molecules/EventBookings.re.mjs:48
+msgid "{0} court reservations"
+msgstr "การจองคอร์ท {0} รายการ"
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:59
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
@@ -91,7 +99,7 @@ msgstr "{0} กิจกรรม"
 msgid "{0} events"
 msgstr "{0} กิจกรรม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:745
+#: src/components/organisms/PkRSVPSection.re.mjs:747
 msgid "{0} joined"
 msgstr "{0} เข้าร่วมแล้ว"
 
@@ -222,9 +230,13 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← ก่อนหน้า"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:862
+#: src/components/organisms/PkRSVPSection.re.mjs:864
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ ทักษะ"
+
+#: src/components/molecules/EventBookings.re.mjs:53
+msgid "1 court reservation"
+msgstr "การจองคอร์ท 1 รายการ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
@@ -242,7 +254,7 @@ msgstr "กิจกรรม"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
-#: src/components/pages/PkEventPage.re.mjs:630
+#: src/components/pages/PkEventPage.re.mjs:610
 msgid "Add details participants should know before arriving"
 msgstr "เพิ่มรายละเอียดที่ผู้เข้าร่วมควรรู้ก่อนมาถึง"
 
@@ -341,9 +353,9 @@ msgstr "ประวัติส่วนตัว"
 msgid "Biography is required"
 msgstr "กรุณากรอกประวัติย่อ"
 
-#: src/components/pages/PkEventPage.re.mjs:273
-msgid "Booked on {0}"
-msgstr "จองผ่าน {0}"
+#: src/components/molecules/EventBookings.re.mjs:130
+msgid "booked by"
+msgstr "จองโดย"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
@@ -357,7 +369,7 @@ msgstr "ยกเลิก"
 msgid "Cancel editing availability"
 msgstr "ยกเลิกการแก้ไขความพร้อม"
 
-#: src/components/pages/PkEventPage.re.mjs:930
+#: src/components/pages/PkEventPage.re.mjs:910
 msgid "cancel event"
 msgstr "ยกเลิกกิจกรรม"
 
@@ -373,7 +385,7 @@ msgstr "ยกเลิก RSVP"
 msgid "Canceled"
 msgstr "ยกเลิกแล้ว"
 
-#: src/components/pages/PkEventPage.re.mjs:332
+#: src/components/pages/PkEventPage.re.mjs:304
 msgid "CANCELED"
 msgstr "ยกเลิก"
 
@@ -395,7 +407,7 @@ msgstr "เลยกำหนดเวลายกเลิกแล้ว ต�
 msgid "Cancelling..."
 msgstr "กำลังยกเลิก..."
 
-#: src/components/pages/PkEventPage.re.mjs:894
+#: src/components/pages/PkEventPage.re.mjs:874
 msgid "Cannot access variable \\\"title\\\""
 msgstr "ไม่สามารถเข้าถึงตัวแปร \\\"title\\\""
 
@@ -448,7 +460,7 @@ msgstr "จองสปอต · {0}"
 msgid "Clear"
 msgstr "ล้าง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1147
+#: src/components/organisms/PkRSVPSection.re.mjs:1149
 msgid "Clear preview"
 msgstr "ล้างตัวอย่าง"
 
@@ -467,6 +479,14 @@ msgstr "ปิดการตรวจสอบคำขอ"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:563
 msgid "Close swipe invitations"
 msgstr "ปิดการเชิญแบบสไลด์"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with {count} other events"
+msgstr "รวมกับอีก {count} กิจกรรม"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with another event"
+msgstr "รวมกับอีกกิจกรรมหนึ่ง"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
@@ -502,15 +522,19 @@ msgstr "ยืนยัน"
 msgid "Confirm move"
 msgstr "ยืนยันการย้าย"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:949
+#: src/components/molecules/EventBookings.re.mjs:93
+msgid "Confirmed"
+msgstr "ยืนยันแล้ว"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:951
 msgid "Confirmed · {0}"
 msgstr "⊡ยืนยันแล้ว · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:365
+#: src/components/pages/PkEventPage.re.mjs:337
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/PkEventPage.re.mjs:914
+#: src/components/pages/PkEventPage.re.mjs:894
 msgid "copy event"
 msgstr "คัดลอกกิจกรรม"
 
@@ -525,7 +549,8 @@ msgstr "ไม่สามารถบันทึกบัตรของคุ
 msgid "Could not save your profile. Please try again."
 msgstr "ไม่สามารถบันทึกโปรไฟล์ได้ กรุณาลองอีกครั้ง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1230
+#: src/components/molecules/EventBookings.re.mjs:101
+#: src/components/organisms/PkRSVPSection.re.mjs:1232
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
 msgid "Court"
@@ -539,12 +564,20 @@ msgstr "สนาม {0}"
 msgid "Court {0} - Editing"
 msgstr "สนาม {0} - กำลังแก้ไข"
 
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservation"
+msgstr "การจองคอร์ท"
+
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservations"
+msgstr "การจองคอร์ท"
+
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:739
+#: src/components/pages/PkEventPage.re.mjs:719
 msgid "Courts"
 msgstr "สนาม"
 
-#: src/components/pages/PkEventPage.re.mjs:446
+#: src/components/pages/PkEventPage.re.mjs:424
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr "คอร์ตที่ว่าง"
@@ -587,7 +620,7 @@ msgstr "ต้องกรอกชื่อที่แสดง"
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/pages/PkEventPage.re.mjs:948
+#: src/components/pages/PkEventPage.re.mjs:928
 msgid "Done editing"
 msgstr "แก้ไขเสร็จแล้ว"
 
@@ -599,8 +632,8 @@ msgstr "คู่"
 msgid "Drag or resize within"
 msgstr "ลากหรือปรับขนาดภายใน"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:836
-#: src/components/organisms/PkRSVPSection.re.mjs:853
+#: src/components/organisms/PkRSVPSection.re.mjs:838
+#: src/components/organisms/PkRSVPSection.re.mjs:855
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -613,11 +646,11 @@ msgstr "คำอธิบายระดับ DUPR"
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: src/components/pages/PkEventPage.re.mjs:907
+#: src/components/pages/PkEventPage.re.mjs:887
 msgid "edit event"
 msgstr "แก้ไขกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:948
+#: src/components/pages/PkEventPage.re.mjs:928
 msgid "Edit in place"
 msgstr "แก้ไขในหน้านี้"
 
@@ -625,7 +658,7 @@ msgstr "แก้ไขในหน้านี้"
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/pages/PkEventPage.re.mjs:634
+#: src/components/pages/PkEventPage.re.mjs:614
 msgid "Edit notes from the host"
 msgstr "แก้ไขหมายเหตุจากผู้จัด"
 
@@ -633,7 +666,7 @@ msgstr "แก้ไขหมายเหตุจากผู้จัด"
 msgid "Edit time"
 msgstr "แก้ไขเวลา"
 
-#: src/components/pages/PkEventPage.re.mjs:961
+#: src/components/pages/PkEventPage.re.mjs:941
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr "ช่องที่แก้ไขได้จะไฮไลต์ไว้ด้านล่าง คลิกเพื่อแก้ไข"
 
@@ -655,19 +688,20 @@ msgstr "ที่อยู่อีเมลนี้ไม่ว่าง ก�
 msgid "Email is required"
 msgstr "ต้องกรอกอีเมล"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "ป้อนคะแนนแมตช์"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "คะแนนเท่ากัน — จะถูกบันทึกเป็นเสมอ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1115
+#: src/components/organisms/PkRSVPSection.re.mjs:1117
 msgid "Evaluating pending requests…"
 msgstr "กำลังประเมินคำขอที่รอดำเนินการ…"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:460
+#: src/components/organisms/PkRSVPSection.re.mjs:554
 msgid "even"
 msgstr "เท่าเทียม"
 
@@ -676,7 +710,7 @@ msgid "Evening"
 msgstr "เย็น"
 
 #: src/components/shared/EventsListView.re.mjs:139
-#: src/components/organisms/PkEventsList.re.mjs:244
+#: src/components/organisms/PkEventsList.re.mjs:246
 msgid "event"
 msgstr "กิจกรรม"
 
@@ -689,7 +723,7 @@ msgstr "แชทของอีเวนต์"
 msgid "Event filters"
 msgstr "ตัวกรองกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:1265
+#: src/components/pages/PkEventPage.re.mjs:1251
 msgid "Event not found"
 msgstr "ไม่พบกิจกรรม"
 
@@ -702,7 +736,7 @@ msgid "Event updated"
 msgstr "อัปเดตกิจกรรมแล้ว"
 
 #: src/components/shared/EventsListView.re.mjs:140
-#: src/components/organisms/PkEventsList.re.mjs:245
+#: src/components/organisms/PkEventsList.re.mjs:247
 msgid "events"
 msgstr "กิจกรรม"
 
@@ -729,11 +763,11 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "สำหรับการอัปเดตกิจกรรมและการแจ้งเตือน เราจะส่งลิงก์ยืนยันไปทางอีเมล"
 
-#: src/components/pages/PkEventPage.re.mjs:386
+#: src/components/pages/PkEventPage.re.mjs:358
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/organisms/PkEventsList.re.mjs:460
+#: src/components/organisms/PkEventsList.re.mjs:462
 msgid "Friday"
 msgstr "วันศุกร์"
 
@@ -754,7 +788,7 @@ msgstr "ไม่ได้ระบุเพศ"
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/components/pages/PkEventPage.re.mjs:448
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Hide location details"
 msgstr "ซ่อนรายละเอียดสถานที่"
 
@@ -774,7 +808,7 @@ msgstr "จัดกิจกรรมในช่วงเวลานี้"
 msgid "Host event"
 msgstr "จัดกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:310
+#: src/components/pages/PkEventPage.re.mjs:282
 msgid "Hosted by"
 msgstr "จัดโดย"
 
@@ -902,7 +936,7 @@ msgstr "กำลังออก..."
 msgid "left the event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:521
+#: src/components/pages/PkEventPage.re.mjs:501
 msgid "less"
 msgstr "ย่อ"
 
@@ -910,8 +944,8 @@ msgstr "ย่อ"
 msgid "Level"
 msgstr "ระดับ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:638
-#: src/components/organisms/PkRSVPSection.re.mjs:659
+#: src/components/organisms/PkRSVPSection.re.mjs:640
+#: src/components/organisms/PkRSVPSection.re.mjs:661
 msgid "LEVEL RESTRICTION"
 msgstr "ข้อจำกัดระดับ"
 
@@ -924,7 +958,7 @@ msgstr "กำลังโหลด..."
 msgid "Locating…"
 msgstr "กำลังระบุตำแหน่ง…"
 
-#: src/components/pages/PkEventPage.re.mjs:478
+#: src/components/pages/PkEventPage.re.mjs:456
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr "สถานที่"
@@ -937,7 +971,7 @@ msgstr "การเข้าถึงตำแหน่งที่ตั้ง
 msgid "Location:"
 msgstr "สถานที่:"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "ทีมแพ้ (ทีม {0})"
 
@@ -959,9 +993,13 @@ msgstr "ระบุว่าว่าง"
 msgid "Matches will be submitted to DUPR."
 msgstr "การแข่งขันจะถูกส่งไปยัง DUPR"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:845
+#: src/components/organisms/PkRSVPSection.re.mjs:847
 msgid "MEDIAN"
 msgstr "มัธยฐาน"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:86
+msgid "Merged into another event"
+msgstr "ถูกรวมเข้ากับอีกกิจกรรมหนึ่ง"
 
 #: src/components/organisms/PkEventMessages.re.mjs:367
 msgid "Message everyone in this event"
@@ -979,7 +1017,7 @@ msgstr "ระดับกิจกรรมขั้นต่ำ"
 msgid "mixed"
 msgstr "หลากหลาย"
 
-#: src/components/organisms/PkEventsList.re.mjs:448
+#: src/components/organisms/PkEventsList.re.mjs:450
 msgid "Monday"
 msgstr "วันจันทร์"
 
@@ -1004,7 +1042,7 @@ msgstr "ใกล้ฉัน"
 msgid "Near me · {radius} km"
 msgstr "ใกล้ฉัน · {radius} กม."
 
-#: src/components/organisms/PkEventsList.re.mjs:469
+#: src/components/organisms/PkEventsList.re.mjs:471
 msgid "Next {dayName}"
 msgstr "สัปดาห์หน้า{dayName}"
 
@@ -1020,7 +1058,7 @@ msgstr "ไม่มีคอร์ทที่ {venue} ที่ครอบค
 msgid "No court is currently available for an entire selected window."
 msgstr "ขณะนี้ไม่มีคอร์ตว่างตลอดช่วงเวลาที่เลือก"
 
-#: src/components/pages/PkEventPage.re.mjs:446
+#: src/components/pages/PkEventPage.re.mjs:424
 msgid "No courts available"
 msgstr "ไม่มีคอร์ทว่าง"
 
@@ -1049,7 +1087,7 @@ msgstr "ไม่พบผู้เล่น"
 msgid "No restriction on skill level. Open to all players."
 msgstr "ไม่จำกัดระดับทักษะ เปิดให้ผู้เล่นทุกคน"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "ไม่มีคะแนน"
 
@@ -1069,8 +1107,8 @@ msgstr "ไม่ได้ระบุ"
 msgid "Not yet rated"
 msgstr "ยังไม่มีเรตติ้ง"
 
-#: src/components/pages/PkEventPage.re.mjs:633
-#: src/components/pages/PkEventPage.re.mjs:642
+#: src/components/pages/PkEventPage.re.mjs:613
+#: src/components/pages/PkEventPage.re.mjs:622
 msgid "Notes from the host"
 msgstr "หมายเหตุจากผู้จัด"
 
@@ -1090,6 +1128,10 @@ msgstr "เปิด {externalSource2}"
 msgid "Open invite actions for {0}"
 msgstr "เปิดการดำเนินการเชิญสำหรับ {0}"
 
+#: src/components/molecules/EventBookings.re.mjs:144
+msgid "Open on {0}"
+msgstr "เปิดใน {0}"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:24
 msgid "Open spots"
 msgstr "ที่นั่งว่าง"
@@ -1106,7 +1148,7 @@ msgstr "สถานที่อื่นในเวลานี้"
 msgid "Other times at {venue}"
 msgstr "เวลาอื่นที่ {venue}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:717
+#: src/components/organisms/PkRSVPSection.re.mjs:719
 msgid "Participants"
 msgstr "ผู้เข้าร่วม"
 
@@ -1138,7 +1180,7 @@ msgstr "ต้องชำระเงินเพื่อยืนยันท
 msgid "Pending"
 msgstr "รอการอนุมัติ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1082
+#: src/components/organisms/PkRSVPSection.re.mjs:1084
 msgid "Pending · {0}"
 msgstr "รอดำเนินการ · {0}"
 
@@ -1154,15 +1196,15 @@ msgstr "เลือกช่วงเวลาเพื่อจัดกิจ
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
 
-#: src/components/organisms/PkEventsList.re.mjs:471
+#: src/components/organisms/PkEventsList.re.mjs:473
 msgid "Play {dayName}"
 msgstr "เล่น{dayName}"
 
-#: src/components/organisms/PkEventsList.re.mjs:471
+#: src/components/organisms/PkEventsList.re.mjs:473
 msgid "Play next {dayName}"
 msgstr "เล่น{dayName}หน้า"
 
@@ -1170,7 +1212,7 @@ msgstr "เล่น{dayName}หน้า"
 msgid "Play today"
 msgstr "เล่นวันนี้"
 
-#: src/components/organisms/PkEventsList.re.mjs:435
+#: src/components/organisms/PkEventsList.re.mjs:437
 msgid "Play tomorrow"
 msgstr "เล่นพรุ่งนี้"
 
@@ -1192,19 +1234,19 @@ msgstr "การกระจายระดับผู้เล่นตั้
 msgid "players"
 msgstr "ผู้เล่น"
 
-#: src/components/pages/PkEventPage.re.mjs:605
+#: src/components/pages/PkEventPage.re.mjs:585
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:580
+#: src/components/pages/PkEventPage.re.mjs:560
 msgid "Presented by"
 msgstr "นำเสนอโดย"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1123
+#: src/components/organisms/PkRSVPSection.re.mjs:1125
 msgid "Preview Smart RSVP"
 msgstr "ดูตัวอย่าง Smart RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1123
+#: src/components/organisms/PkRSVPSection.re.mjs:1125
 msgid "Previewing…"
 msgstr "กำลังแสดงตัวอย่าง…"
 
@@ -1261,12 +1303,12 @@ msgstr "การเล่นเพื่อความบันเทิงท
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: src/components/pages/PkEventPage.re.mjs:1091
+#: src/components/pages/PkEventPage.re.mjs:1071
 msgid "Refresh event details"
 msgstr "รีเฟรชรายละเอียดกิจกรรม"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1091
+#: src/components/pages/PkEventPage.re.mjs:1071
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
@@ -1304,11 +1346,11 @@ msgstr "ลบการยืนยันนี้"
 msgid "Repeat"
 msgstr "ซ้ำ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:642
+#: src/components/organisms/PkRSVPSection.re.mjs:644
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "ต้องการ: DUPR {minDuprStr} ขึ้นไป"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:663
+#: src/components/organisms/PkRSVPSection.re.mjs:665
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "ต้องมี DUPR {minDuprStr} ขึ้นไปจึงเข้าร่วมได้"
 
@@ -1324,7 +1366,7 @@ msgstr "ผลการแข่งขันจะถูกส่งไปยั
 msgid "Retry charge"
 msgstr "ลองเรียกเก็บเงินอีกครั้ง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1098
+#: src/components/organisms/PkRSVPSection.re.mjs:1100
 msgid "Review {0} pending requests with swipe cards"
 msgstr "ตรวจสอบ {0} คำขอที่รอดำเนินการด้วยการสไวป์การ์ด"
 
@@ -1349,7 +1391,7 @@ msgstr "จับคู่แบบพบกันหมด"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1115
+#: src/components/organisms/PkRSVPSection.re.mjs:1117
 msgid "Run Smart RSVP now"
 msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 
@@ -1357,7 +1399,7 @@ msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 msgid "Same as your last invite. Write this one for them."
 msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
-#: src/components/organisms/PkEventsList.re.mjs:463
+#: src/components/organisms/PkEventsList.re.mjs:465
 msgid "Saturday"
 msgstr "วันเสาร์"
 
@@ -1374,7 +1416,7 @@ msgstr "บันทึกความพร้อม"
 msgid "Save card"
 msgstr "บันทึกบัตร"
 
-#: src/components/pages/PkEventPage.re.mjs:635
+#: src/components/pages/PkEventPage.re.mjs:615
 msgid "Save notes"
 msgstr "บันทึกหมายเหตุ"
 
@@ -1382,7 +1424,7 @@ msgstr "บันทึกหมายเหตุ"
 msgid "Save profile"
 msgstr "บันทึกโปรไฟล์"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "บันทึกคะแนน"
 
@@ -1419,7 +1461,7 @@ msgstr "ส่งแล้ว"
 msgid "Set your time"
 msgstr "ตั้งเวลาของคุณ"
 
-#: src/components/pages/PkEventPage.re.mjs:365
+#: src/components/pages/PkEventPage.re.mjs:337
 msgid "Share"
 msgstr "แชร์"
 
@@ -1429,7 +1471,7 @@ msgid ""
 "they should invite you."
 msgstr "แนะนำตัวเองเล็กน้อยเพื่อให้ผู้จัดหรือผู้เล่นคนอื่นรู้ว่าทำไมควรเชิญคุณ"
 
-#: src/components/organisms/PkEventsList.re.mjs:321
+#: src/components/organisms/PkEventsList.re.mjs:323
 msgid "Show {0} more"
 msgstr "แสดงเพิ่มอีก {0} รายการ"
 
@@ -1437,7 +1479,7 @@ msgstr "แสดงเพิ่มอีก {0} รายการ"
 msgid "Show less"
 msgstr "แสดงน้อยลง"
 
-#: src/components/pages/PkEventPage.re.mjs:448
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Show location details"
 msgstr "แสดงรายละเอียดสถานที่"
 
@@ -1457,16 +1499,16 @@ msgstr "ข้าม"
 msgid "Skip {0}"
 msgstr "ข้าม {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:613
+#: src/components/organisms/PkRSVPSection.re.mjs:615
 msgid "SMART RSVP"
 msgstr "SMART RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1145
+#: src/components/organisms/PkRSVPSection.re.mjs:1147
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "Smart RSVP จะรับ {0} จาก {1} คำขอที่รอดำเนินการ โดยทำเครื่องหมายไว้ด้านล่าง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "Smart Waitlist"
 msgstr "รายชื่อรอแบบสมาร์ท"
 
@@ -1474,11 +1516,11 @@ msgstr "รายชื่อรอแบบสมาร์ท"
 msgid "SORTED BY START TIME"
 msgstr "เรียงตามเวลาเริ่มต้น"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:906
+#: src/components/organisms/PkRSVPSection.re.mjs:908
 msgid "SPREAD"
 msgstr "การกระจาย"
 
-#: src/components/organisms/PkEventsList.re.mjs:445
+#: src/components/organisms/PkEventsList.re.mjs:447
 msgid "Sunday"
 msgstr "วันอาทิตย์"
 
@@ -1494,7 +1536,7 @@ msgstr "สไวป์ซ้ายเพื่อเก็บไว้ · ข�
 msgid "Swipe left to skip · right to invite"
 msgstr "สไลด์ซ้ายเพื่อข้าม · ขวาเพื่อเชิญ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1096
+#: src/components/organisms/PkRSVPSection.re.mjs:1098
 msgid "Swipe review"
 msgstr "ตรวจสอบด้วยการสไวป์"
 
@@ -1510,7 +1552,7 @@ msgstr "แตะเพื่อเพิ่มเวลาในช่วงน
 msgid "Tap to add your time"
 msgstr "แตะเพื่อเพิ่มเวลาของคุณ"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "ทีม {0}"
 
@@ -1552,7 +1594,7 @@ msgid ""
 "the next person. Are you sure?"
 msgstr "มีผู้เล่นในรายชื่อคอย ถ้าคุณออก ที่ของคุณจะถูกให้กับคนถัดไป คุณแน่ใจหรือไม่?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:617
+#: src/components/organisms/PkRSVPSection.re.mjs:619
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -1590,7 +1632,7 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "คิดว่าคุณน่าจะเหมาะกับเกมนี้"
 
-#: src/components/organisms/PkEventsList.re.mjs:457
+#: src/components/organisms/PkEventsList.re.mjs:459
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
 
@@ -1599,7 +1641,7 @@ msgid "to {0}"
 msgstr "ถึง {0}"
 
 #: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/PkEventsList.re.mjs:425
+#: src/components/organisms/PkEventsList.re.mjs:427
 msgid "Today"
 msgstr "วันนี้"
 
@@ -1608,23 +1650,23 @@ msgid "Tokyo"
 msgstr "โตเกียว"
 
 #: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/PkEventsList.re.mjs:432
+#: src/components/organisms/PkEventsList.re.mjs:434
 msgid "Tomorrow"
 msgstr "พรุ่งนี้"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:828
+#: src/components/organisms/PkRSVPSection.re.mjs:830
 msgid "TOP 6 AVG"
 msgstr "ค่าเฉลี่ย 6 อันดับ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:791
+#: src/components/organisms/PkRSVPSection.re.mjs:793
 msgid "Top court DUPR"
 msgstr "DUPR คอร์ทสูงสุด"
 
-#: src/components/organisms/PkEventsList.re.mjs:451
+#: src/components/organisms/PkEventsList.re.mjs:453
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
-#: src/components/pages/PkEventPage.re.mjs:919
+#: src/components/pages/PkEventPage.re.mjs:899
 msgid "uncancel event"
 msgstr "เลิกยกเลิกกิจกรรม"
 
@@ -1656,15 +1698,19 @@ msgstr "ใช้เวลานี้"
 msgid "View all {totalCountStr} updates"
 msgstr "ดูอัปเดตทั้งหมด {totalCountStr} รายการ"
 
-#: src/components/pages/PkEventPage.re.mjs:552
+#: src/components/pages/PkEventPage.re.mjs:532
 msgid "View all events at this location"
 msgstr "ดูอีเวนต์ทั้งหมดที่สถานที่นี้"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:162
+msgid "View event"
+msgstr "ดูกิจกรรม"
 
 #: src/components/organisms/RoundRobinDrawsPreview.re.mjs:307
 msgid "View Full Draws"
 msgstr "ดูการจับคู่ทั้งหมด"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:802
+#: src/components/organisms/PkRSVPSection.re.mjs:804
 msgid "View less"
 msgstr "ดูน้อยลง"
 
@@ -1676,7 +1722,7 @@ msgstr "ดูเธรดข้อความ"
 msgid "View message thread with {name}"
 msgstr "ดูเธรดข้อความกับ {name}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:802
+#: src/components/organisms/PkRSVPSection.re.mjs:804
 msgid "View more"
 msgstr "ดูเพิ่มเติม"
 
@@ -1703,7 +1749,7 @@ msgstr "รอการอนุมัติเพื่อเข้าร่ว
 msgid "Waitlist"
 msgstr "รายชื่อคอย"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1016
+#: src/components/organisms/PkRSVPSection.re.mjs:1018
 msgid "Waitlist · {0}"
 msgstr "รายชื่อคอย · {0}"
 
@@ -1727,7 +1773,7 @@ msgstr "เราต้องการข้อมูลบางอย่าง
 msgid "We're short a player — can you make it?"
 msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง — มาร่วมได้ไหม?"
 
-#: src/components/organisms/PkEventsList.re.mjs:454
+#: src/components/organisms/PkEventsList.re.mjs:456
 msgid "Wednesday"
 msgstr "วันพุธ"
 
@@ -1739,7 +1785,7 @@ msgstr "สุดสัปดาห์"
 msgid "When can you play {dayWord}?"
 msgstr "คุณเล่นได้เมื่อไหร่{dayWord}?"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "ทีมชนะ (ทีม {0})"
 
@@ -1751,11 +1797,11 @@ msgstr "ยกเลิก RSVP"
 msgid "Withdrawing..."
 msgstr "กำลังยกเลิก..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1188
+#: src/components/organisms/PkRSVPSection.re.mjs:1190
 msgid "Would be admitted"
 msgstr "จะได้รับการตอบรับ"
 
-#: src/components/organisms/PkEventsList.re.mjs:468
+#: src/components/organisms/PkEventsList.re.mjs:470
 msgid "Yesterday"
 msgstr "เมื่อวาน"
 
@@ -1795,7 +1841,7 @@ msgid ""
 "participation fee later."
 msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมในภายหลัง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:646
+#: src/components/organisms/PkRSVPSection.re.mjs:648
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
@@ -1907,6 +1953,10 @@ msgstr "RSVP ของคุณกำลังรอการอนุมัต�
 #: src/components/organisms/StripePaymentEmbed.tsx:92
 #~ msgid "Authorize deposit"
 #~ msgstr "อนุมัติเงินมัดจำ"
+
+#: src/components/pages/PkEventPage.re.mjs:273
+#~ msgid "Booked on {0}"
+#~ msgstr "จองผ่าน {0}"
 
 #: src/components/atoms/PaymentIndicator.re.mjs:93
 #~ msgid "Card on file (platform account)"

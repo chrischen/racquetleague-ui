@@ -17,6 +17,7 @@ import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutati
 import * as DifferenceInMinutes from "date-fns/differenceInMinutes";
 import * as MessageThreadEventQuery_graphql from "../../__generated__/MessageThreadEventQuery_graphql.re.mjs";
 import * as MessageThreadSendMutation_graphql from "../../__generated__/MessageThreadSendMutation_graphql.re.mjs";
+import * as MessageThreadMarkReadMutation_graphql from "../../__generated__/MessageThreadMarkReadMutation_graphql.re.mjs";
 
 import { t } from '@lingui/macro'
 ;
@@ -39,6 +40,26 @@ var SendMutation = {
   convertWrapRawResponse: convertWrapRawResponse,
   commitMutation: commitMutation,
   use: use
+};
+
+var convertVariables$1 = MessageThreadMarkReadMutation_graphql.Internal.convertVariables;
+
+var convertResponse$1 = MessageThreadMarkReadMutation_graphql.Internal.convertResponse;
+
+var convertWrapRawResponse$1 = MessageThreadMarkReadMutation_graphql.Internal.convertWrapRawResponse;
+
+var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$1, MessageThreadMarkReadMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
+
+var use$1 = RescriptRelay_Mutation.useMutation(convertVariables$1, MessageThreadMarkReadMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
+
+var MarkReadMutation = {
+  Operation: undefined,
+  Types: undefined,
+  convertVariables: convertVariables$1,
+  convertResponse: convertResponse$1,
+  convertWrapRawResponse: convertWrapRawResponse$1,
+  commitMutation: commitMutation$1,
+  use: use$1
 };
 
 function errorText(code) {
@@ -245,35 +266,35 @@ var Composer = {
   make: MessageThread$Composer
 };
 
-var convertVariables$1 = MessageThreadEventQuery_graphql.Internal.convertVariables;
+var convertVariables$2 = MessageThreadEventQuery_graphql.Internal.convertVariables;
 
-var convertResponse$1 = MessageThreadEventQuery_graphql.Internal.convertResponse;
+var convertResponse$2 = MessageThreadEventQuery_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$1 = MessageThreadEventQuery_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$2 = MessageThreadEventQuery_graphql.Internal.convertWrapRawResponse;
 
-var use$1 = RescriptRelay_Query.useQuery(convertVariables$1, MessageThreadEventQuery_graphql.node, convertResponse$1);
+var use$2 = RescriptRelay_Query.useQuery(convertVariables$2, MessageThreadEventQuery_graphql.node, convertResponse$2);
 
-var useLoader = RescriptRelay_Query.useLoader(convertVariables$1, MessageThreadEventQuery_graphql.node, (function (prim) {
+var useLoader = RescriptRelay_Query.useLoader(convertVariables$2, MessageThreadEventQuery_graphql.node, (function (prim) {
         return prim;
       }));
 
-var usePreloaded = RescriptRelay_Query.usePreloaded(MessageThreadEventQuery_graphql.node, convertResponse$1, (function (prim) {
+var usePreloaded = RescriptRelay_Query.usePreloaded(MessageThreadEventQuery_graphql.node, convertResponse$2, (function (prim) {
         return prim;
       }));
 
-var $$fetch = RescriptRelay_Query.$$fetch(MessageThreadEventQuery_graphql.node, convertResponse$1, convertVariables$1);
+var $$fetch = RescriptRelay_Query.$$fetch(MessageThreadEventQuery_graphql.node, convertResponse$2, convertVariables$2);
 
-var fetchPromised = RescriptRelay_Query.fetchPromised(MessageThreadEventQuery_graphql.node, convertResponse$1, convertVariables$1);
+var fetchPromised = RescriptRelay_Query.fetchPromised(MessageThreadEventQuery_graphql.node, convertResponse$2, convertVariables$2);
 
-var retain = RescriptRelay_Query.retain(MessageThreadEventQuery_graphql.node, convertVariables$1);
+var retain = RescriptRelay_Query.retain(MessageThreadEventQuery_graphql.node, convertVariables$2);
 
 var Query = {
   Operation: undefined,
   Types: undefined,
-  convertVariables: convertVariables$1,
-  convertResponse: convertResponse$1,
-  convertWrapRawResponse: convertWrapRawResponse$1,
-  use: use$1,
+  convertVariables: convertVariables$2,
+  convertResponse: convertResponse$2,
+  convertWrapRawResponse: convertWrapRawResponse$2,
+  use: use$2,
   useLoader: useLoader,
   usePreloaded: usePreloaded,
   $$fetch: $$fetch,
@@ -293,9 +314,9 @@ function durationOf(minutes) {
   }
 }
 
-function use$2(eventId) {
+function use$3(eventId) {
   var intl = ReactIntl.useIntl();
-  var match = use$1({
+  var match = use$2({
         eventId: eventId
       }, "store-or-network", undefined, undefined);
   return Core__Option.map(match.event, (function ($$event) {
@@ -345,7 +366,7 @@ function use$2(eventId) {
 var EventSummary = {
   Query: Query,
   durationOf: durationOf,
-  use: use$2
+  use: use$3
 };
 
 function MessageThread$EventMeta(props) {
@@ -451,7 +472,7 @@ var View = {
 
 function MessageThread$InviteEventStrip$Loaded(props) {
   var eventId = props.eventId;
-  var summary = use$2(eventId);
+  var summary = use$3(eventId);
   var title = Core__Option.getOr(Core__Option.flatMap(summary, (function (s) {
               return s.title;
             })), props.eventName);
@@ -521,8 +542,20 @@ function MessageThread$Bubble(props) {
                               outgoing ? "rounded-br-sm bg-[#bdf25d] text-black" : "rounded-bl-sm bg-white text-gray-800 shadow-sm ring-1 ring-gray-200 dark:bg-[#292a2f] dark:text-gray-100 dark:ring-[#3a3b40]"
                             )
                           }),
-                      JsxRuntime.jsx("span", {
-                            children: NotificationRow.relativeTimeStr(message.createdAt),
+                      JsxRuntime.jsxs("span", {
+                            children: [
+                              NotificationRow.relativeTimeStr(message.createdAt),
+                              props.read ? JsxRuntime.jsxs("span", {
+                                      children: [
+                                        JsxRuntime.jsx(LucideReact.CheckCheck, {
+                                              size: 11,
+                                              "aria-hidden": "true"
+                                            }),
+                                        t`Read`
+                                      ],
+                                      className: "ml-1.5 inline-flex items-center gap-0.5 align-bottom"
+                                    }) : null
+                            ],
                             className: "mt-1 block font-mono text-[10px] text-gray-400 dark:text-gray-500"
                           })
                     ],
@@ -542,7 +575,7 @@ var Bubble = {
 
 function MessageThread$EventLink$Loaded(props) {
   var eventId = props.eventId;
-  var summary = use$2(eventId);
+  var summary = use$3(eventId);
   var title = Core__Option.getOr(Core__Option.flatMap(summary, (function (s) {
               return s.title;
             })), props.eventName);
@@ -605,6 +638,7 @@ var EventLink = {
 };
 
 function MessageThread(props) {
+  var readIds = props.readIds;
   var person = props.person;
   var withUserId = props.withUserId;
   var match = React.useState(function () {
@@ -625,6 +659,32 @@ function MessageThread(props) {
             picture: undefined
           }) : undefined
     );
+  var readUpToId = Core__Option.flatMap(conversation, (function (c) {
+          return Core__Option.map(c.messages.toReversed().find(function (m) {
+                          if (m.copy === "Sent") {
+                            return readIds.includes(m.id);
+                          } else {
+                            return false;
+                          }
+                        }), (function (m) {
+                        return m.id;
+                      }));
+        }));
+  var match$1 = use$1();
+  var markRead = match$1[0];
+  var latestReceivedId = Core__Option.map(Core__Option.flatMap(conversation, (function (c) {
+              return c.replyTarget;
+            })), (function (m) {
+          return m.id;
+        }));
+  React.useEffect((function () {
+          if (latestReceivedId !== undefined) {
+            markRead({
+                  lastReadMessageId: latestReceivedId
+                }, undefined, undefined, undefined, undefined, undefined, undefined);
+          }
+          
+        }), [latestReceivedId]);
   var inviteFrom = Core__Option.flatMap(conversation, (function (c) {
           return Core__Option.map(c.messages.toReversed().find(DirectMessage.isInvite), (function (m) {
                         return m.copy;
@@ -664,10 +724,10 @@ function MessageThread(props) {
             ]
           });
     var replyTo = conversation.replyTarget;
-    var match$1 = conversation.event;
+    var match$2 = conversation.event;
     var tmp$2;
-    if (match$1 !== undefined) {
-      var eventId = match$1[0];
+    if (match$2 !== undefined) {
+      var eventId = match$2[0];
       tmp$2 = conversation.messages.some(function (m) {
             if (DirectMessage.isInvite(m)) {
               return Caml_obj.equal(m.eventId, eventId);
@@ -676,7 +736,7 @@ function MessageThread(props) {
             }
           }) ? null : JsxRuntime.jsx(MessageThread$EventLink, {
               eventId: eventId,
-              eventName: match$1[1]
+              eventName: match$2[1]
             });
     } else {
       tmp$2 = null;
@@ -719,7 +779,8 @@ function MessageThread(props) {
                     JsxRuntime.jsx("div", {
                           children: conversation.messages.map(function (message) {
                                 return JsxRuntime.jsx(MessageThread$Bubble, {
-                                            message: message
+                                            message: message,
+                                            read: Caml_obj.equal(message.id, readUpToId)
                                           }, message.id);
                               }),
                           "aria-label": t`Messages with ${name}`,
@@ -790,6 +851,7 @@ var make = MessageThread;
 
 export {
   SendMutation ,
+  MarkReadMutation ,
   errorText ,
   maxLength ,
   initialsOf ,

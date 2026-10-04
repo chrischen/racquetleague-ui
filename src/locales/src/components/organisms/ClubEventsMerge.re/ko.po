@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-04 22:41+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Plural-Forms: \n"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:313
+#: src/components/organisms/ClubEventsMerge.re.mjs:434
+msgid "Cancel"
+msgstr "취소"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:412
+msgid "Capacity"
+msgstr "정원"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:352
+msgid ""
+"Everyone moves to the merged event, and their details are combined. The "
+"other events' pages will lead to it; their chat stays on them."
+msgstr ""
+"모든 참가자가 통합된 이벤트로 이동하고 세부 정보가 합쳐집니다. 다른 이벤트의 "
+"페이지는 통합된 이벤트로 연결되며, 채팅은 원래 페이지에 남습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:362
+msgid "Keep the title and settings from"
+msgstr "제목과 설정을 유지할 이벤트"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:321
+#: src/components/organisms/ClubEventsMerge.re.mjs:444
+msgid "Merge"
+msgstr "통합"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:348
+msgid "Merge these events?"
+msgstr "이 이벤트들을 통합할까요?"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
+msgid "No limit"
+msgstr "제한 없음"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:233
+msgid ""
+"One of these events was cancelled or already merged. Refresh and try again."
+msgstr ""
+"취소되었거나 이미 통합된 이벤트가 있습니다. 새로고침 후 다시 시도하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:223
+msgid "Only the club's owner and full members can merge its events."
+msgstr "클럽 소유자와 정회원만 이벤트를 통합할 수 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:354
+msgid ""
+"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
+"Smart RSVP, its price) go on its pending list."
+msgstr ""
+"유지하는 이벤트가 새 참가 신청으로 받아들이지 않을 사람(레벨, 스마트 RSVP, 요"
+"금)은 그 이벤트의 보류 목록에 들어갑니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:204
+#: src/components/organisms/ClubEventsMerge.re.mjs:231
+msgid "Select at least two events to merge."
+msgstr "통합할 이벤트를 두 개 이상 선택하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:296
+msgid "Selected: {0}"
+msgstr "선택됨: {0}"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:229
+msgid ""
+"Someone has paid for more than one of these events, so they can't be merged."
+msgstr "여러 이벤트에 결제한 참가자가 있어 통합할 수 없습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:235
+msgid "Something went wrong. Please try again."
+msgstr "문제가 발생했습니다. 다시 시도해 주세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:227
+msgid ""
+"The host of the event you're keeping has another just like it in this "
+"selection. Keep the earlier one instead."
+msgstr ""
+"유지하려는 이벤트의 주최자가 선택한 이벤트 중에 같은 이벤트를 하나 더 갖고 있"
+"습니다. 대신 더 이른 이벤트를 유지하세요."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:210
+#: src/components/organisms/ClubEventsMerge.re.mjs:225
+msgid ""
+"There's a gap between these events. Only events that overlap or follow on "
+"directly can be merged."
+msgstr ""
+"이벤트 사이에 빈 시간이 있습니다. 시간이 겹치거나 바로 이어지는 이벤트만 통합"
+"할 수 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:206
+#: src/components/organisms/ClubEventsMerge.re.mjs:221
+msgid "These events are at different venues."
+msgstr "장소가 다른 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:208
+#: src/components/organisms/ClubEventsMerge.re.mjs:219
+msgid "These events are for different sports."
+msgstr "종목이 다른 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:217
+msgid "These events don't all belong to this club."
+msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:404
+msgid "Time"
+msgstr "시간"

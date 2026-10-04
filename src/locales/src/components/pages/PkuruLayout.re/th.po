@@ -190,7 +190,7 @@ msgstr "กิจกรรม"
 msgid "activity is required"
 msgstr "ต้องระบุกิจกรรม"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr "เพิ่มเข้าสู่อีเวนต์"
 
@@ -563,7 +563,7 @@ msgstr "ใส่ราคา"
 msgid "Enter the event details yourself or ask the assistant to fill them in."
 msgstr "กรอกรายละเอียดกิจกรรมเอง หรือให้ผู้ช่วยกรอกให้"
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr "กิจกรรมถูกยกเลิก"
 
@@ -591,10 +591,14 @@ msgstr "ชื่อกิจกรรม"
 msgid "Event type"
 msgstr "ประเภทกิจกรรม"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr "กิจกรรมได้รับการกู้คืน"
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "อัปเดตกิจกรรม"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:872
 msgid "Events"
@@ -694,7 +698,7 @@ msgstr ""
 msgid "Hold RSVPs"
 msgstr "พักการตอบรับ"
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr "ข้อความจากเจ้าภาพ"
 
@@ -719,11 +723,11 @@ msgstr "ติดตั้ง"
 msgid "Install Pkuru.com App"
 msgstr "ติดตั้งแอป Pkuru.com"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr "คำเชิญ"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr "ได้รับเชิญเข้าร่วมกิจกรรม"
 
@@ -731,11 +735,11 @@ msgstr "ได้รับเชิญเข้าร่วมกิจกรร
 msgid "Japan Time"
 msgstr "เวลาญี่ปุ่น"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr "เข้าร่วมแล้ว"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr "เข้าร่วมสโมสรแล้ว"
 
@@ -751,7 +755,7 @@ msgstr "เวลาเกาหลี"
 msgid "Leaderboard"
 msgstr "กระดานผู้นำ"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr "ออกจากอีเวนต์"
 
@@ -850,7 +854,7 @@ msgstr "ความคิดเห็นใหม่"
 msgid "New event"
 msgstr "กิจกรรมใหม่"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr "ข้อความใหม่"
 
@@ -891,7 +895,7 @@ msgstr "ไม่มีขั้นต่ำ"
 msgid "No notifications"
 msgstr "ไม่มีการแจ้งเตือน"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr "การแจ้งเตือน"
 
@@ -901,7 +905,7 @@ msgstr "การแจ้งเตือน"
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr "ออกจากรายการรอ"
 
@@ -973,7 +977,7 @@ msgstr "นันทนาการ"
 msgid "Remove"
 msgstr "ลบ"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr "ถูกนำออกจากอีเวนต์"
 
@@ -1625,7 +1629,3 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "ไม่ผ่าน Stripe"
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Event Updated"
-msgstr "อัปเดตกิจกรรม"

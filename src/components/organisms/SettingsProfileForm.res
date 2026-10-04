@@ -350,9 +350,9 @@ let make = (~query) => {
                   </div>
                 }}
               </div>
-              <div>
-                <SeekingPartnerInput seekingPartner={None} onChange={_ => ()} />
-              </div>
+              // SeekingPartnerInput ("seeking a doubles partner") goes here once
+              // the schema has a field for it. The backend stores the value but
+              // doesn't expose or update it yet, so the switch couldn't save.
             </div>
           </div>
           <div className="pt-2">

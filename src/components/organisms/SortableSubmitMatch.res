@@ -81,7 +81,7 @@ module PredictionBar = {
         }}
       </div>
       <div
-        className="overflow-hidden rounded-l-full bg-gray-200 mt-1 place-content-end border-r-4 border-black">
+        className="overflow-hidden rounded-l-full bg-gray-200 dark:bg-[#2a2b30] mt-1 place-content-end border-r-4 border-black dark:border-gray-300">
         <FramerMotion.Div
           className="h-2 rounded-l-full bg-red-400 float-right"
           initial={width: "0%"}
@@ -89,7 +89,7 @@ module PredictionBar = {
         />
       </div>
       <div
-        className="overflow-hidden rounded-r-full bg-gray-200 mt-1 border-l-4 border-black border-l-radius">
+        className="overflow-hidden rounded-r-full bg-gray-200 dark:bg-[#2a2b30] mt-1 border-l-4 border-black dark:border-gray-300 border-l-radius">
         <FramerMotion.Div
           className="h-2 rounded-r-full bg-blue-400"
           initial={width: "0%"}
@@ -261,15 +261,18 @@ let make = (
   open Dropdown
   let defaultView =
     <div
-      className="grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm">
+      className="grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm">
       <div
         // onClick={_ => {
         //   setWinner(Left)
         //   setView(_ => SubmitMatch)
         // }}
         className={Util.cx([
-          "grid grid-cols-1 gap-0 p-0 bg-white rounded-tl-lg rounded-tr-lg shadow truncate border-bottom border-solid border-b-4",
-          currentWinner == Some(Left) ? "border-green-400 border-4 bg-green-50" : "",
+          "grid grid-cols-1 gap-0 p-0 rounded-tl-lg rounded-tr-lg shadow truncate border-bottom border-solid border-b-4 dark:border-[#2a2b30]",
+          // One background per state: two bg classes would depend on CSS order.
+          currentWinner == Some(Left)
+            ? "border-green-400 dark:border-green-600 border-4 bg-green-50 dark:bg-green-900/30"
+            : "bg-white dark:bg-[#1e1f23]",
         ])}>
         {team1El}
       </div>
@@ -279,8 +282,10 @@ let make = (
         //   setView(_ => SubmitMatch)
         // }}
         className={Util.cx([
-          "grid grid-cols-1 gap-0 p-0 bg-white shadow truncate",
-          currentWinner == Some(Right) ? "border-green-400 border-4 bg-green-50" : "",
+          "grid grid-cols-1 gap-0 p-0 shadow truncate",
+          currentWinner == Some(Right)
+            ? "border-green-400 dark:border-green-600 border-4 bg-green-50 dark:bg-green-900/30"
+            : "bg-white dark:bg-[#1e1f23]",
         ])}>
         {team2El}
       </div>
@@ -349,7 +354,7 @@ let make = (
     <div className="grid col-span-1 items-start gap-2 md:gap-4">
       {<>
         <div
-          className="grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm">
+          className="grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm">
           <div
             // onClick={_ => setView(_ => Default)}
             onClick={_ => {
@@ -357,20 +362,23 @@ let make = (
               setView(_ => Default)
             }}
             className={Util.cx([
-              "flex relative p-0 justify-between bg-white shadow truncate",
-              // Highlight with green background and border if Team 1 is the winner
-              currentWinner == Some(Left) ? "bg-green-50 border-green-400 border-4 rounded-lg" : "",
+              "flex relative p-0 justify-between shadow truncate",
+              // Highlight with green background and border if Team 1 is the
+              // winner. One background per state: two would depend on CSS order.
+              currentWinner == Some(Left)
+                ? "bg-green-50 dark:bg-green-900/30 border-green-400 dark:border-green-600 border-4 rounded-lg"
+                : "bg-white dark:bg-[#1e1f23]",
             ])}>
             <div className="grid grid-cols-1 gap-0">
               {team1
               ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
               ->React.array}
             </div>
-            <div className="flex bg-white z-10">
+            <div className="flex bg-white dark:bg-[#1e1f23] z-10">
               {ratedMatch
               ->Result.map(_ =>
                 <Input
-                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
+                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
                   placeholder={ts`Points`}
                   onClick={e => {
                     e->JsxEventU.Mouse.stopPropagation
@@ -411,22 +419,22 @@ let make = (
               setView(_ => Default)
             }}
             className={Util.cx([
-              "flex relative p-0 justify-between bg-white shadow truncate",
+              "flex relative p-0 justify-between shadow truncate",
               // Highlight with green background and border if Team 2 is the winner
               currentWinner == Some(Right)
-                ? "bg-green-50 border-green-400 border-4 rounded-lg"
-                : "",
+                ? "bg-green-50 dark:bg-green-900/30 border-green-400 dark:border-green-600 border-4 rounded-lg"
+                : "bg-white dark:bg-[#1e1f23]",
             ])}>
             <div className="grid grid-cols-1 gap-0 truncate">
               {team2
               ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
               ->React.array}
             </div>
-            <div className="flex bg-white z-10">
+            <div className="flex bg-white dark:bg-[#1e1f23] z-10">
               {ratedMatch
               ->Result.map(_ =>
                 <Input
-                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
+                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
                   placeholder={ts`Points`}
                   onClick={e => {
                     e->JsxEventU.Mouse.stopPropagation

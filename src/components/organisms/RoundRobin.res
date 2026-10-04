@@ -840,7 +840,8 @@ let make = (~debug: bool=false) => {
     ->Array.mapWithIndex((team, index) => {
       {
         TeamManagementModal.id: index,
-        name: ts`Team ${(index + 1)->Int.toString}`,
+        // Named after its players: RoundRobin doesn't keep team names.
+        name: None,
         playerIds: team->Array.map(p => p.id),
       }
     })
@@ -866,7 +867,7 @@ let make = (~debug: bool=false) => {
             ->Array.mapWithIndex((team, index) => {
               {
                 TeamManagementModal.id: index,
-                name: ts`Anti-Team ${(index + 1)->Int.toString}`,
+                name: None,
                 playerIds: team->Array.map(p => p.id),
               }
             })}

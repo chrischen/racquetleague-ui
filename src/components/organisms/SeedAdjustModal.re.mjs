@@ -24,13 +24,13 @@ function SeedAdjustModal$SortableItemContent(props) {
                       JsxRuntime.jsx("div", {
                             children: JsxRuntime.jsx("span", {
                                   children: (props.index + 1 | 0).toString(),
-                                  className: "text-lg font-bold text-slate-700"
+                                  className: "text-lg font-bold text-slate-700 dark:text-gray-200"
                                 }),
                             className: "flex-shrink-0 w-8 text-center"
                           }),
                       JsxRuntime.jsx("div", {
                             children: JsxRuntime.jsx(LucideReact.GripVertical, {
-                                  className: "w-5 h-5 text-slate-400"
+                                  className: "w-5 h-5 text-slate-400 dark:text-gray-500"
                                 }),
                             ref: Caml_option.some(Core__Option.getOr(Core__Option.flatMap(dragHandleProps, (function (props) {
                                             return Caml_option.nullable_to_opt(props.ref);
@@ -57,11 +57,11 @@ function SeedAdjustModal$SortableItemContent(props) {
                             children: [
                               JsxRuntime.jsx("div", {
                                     children: player.rating.mu.toFixed(1),
-                                    className: "text-sm font-semibold text-slate-700"
+                                    className: "text-sm font-semibold text-slate-700 dark:text-gray-200"
                                   }),
                               JsxRuntime.jsx("div", {
                                     children: t`mu`,
-                                    className: "text-xs text-slate-500"
+                                    className: "text-xs text-slate-500 dark:text-gray-400"
                                   })
                             ],
                             className: "flex-shrink-0 text-right"
@@ -69,7 +69,7 @@ function SeedAdjustModal$SortableItemContent(props) {
                     ],
                     className: "flex items-center gap-3 p-3"
                   }),
-              className: "bg-white border-2 border-slate-200 rounded-lg hover:border-blue-400 transition-all"
+              className: "bg-white dark:bg-[#2a2b30] border-2 border-slate-200 dark:border-[#3a3b40] rounded-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all"
             });
 }
 
@@ -136,19 +136,19 @@ function SeedAdjustModal(props) {
                                             children: [
                                               JsxRuntime.jsx("h2", {
                                                     children: t`Adjust Player Seeds`,
-                                                    className: "text-2xl font-bold text-slate-800"
+                                                    className: "text-2xl font-bold text-slate-800 dark:text-gray-100"
                                                   }),
                                               JsxRuntime.jsx("p", {
                                                     children: t`Drag players in order of strongest to weakest.`,
-                                                    className: "text-sm text-slate-600 mt-1"
+                                                    className: "text-sm text-slate-600 dark:text-gray-400 mt-1"
                                                   })
                                             ]
                                           }),
                                       JsxRuntime.jsx("button", {
                                             children: JsxRuntime.jsx(LucideReact.X, {
-                                                  className: "w-6 h-6 text-slate-600"
+                                                  className: "w-6 h-6 text-slate-600 dark:text-gray-400"
                                                 }),
-                                            className: "p-2 hover:bg-slate-100 rounded-lg transition-colors",
+                                            className: "p-2 hover:bg-slate-100 dark:hover:bg-[#2a2b30] rounded-lg transition-colors",
                                             onClick: (function (param) {
                                                 onClose();
                                               })
@@ -162,7 +162,7 @@ function SeedAdjustModal(props) {
                                               children: [
                                                 JsxRuntime.jsx("button", {
                                                       children: t`Global ratings`,
-                                                      className: seedSourceOption.usingClubRatings ? "px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800" : "px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm",
+                                                      className: seedSourceOption.usingClubRatings ? "px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-gray-400 dark:hover:text-gray-200" : "px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm dark:bg-[#1e1f23] dark:text-gray-100",
                                                       disabled: seedSourceOption.isLoading,
                                                       onClick: (function (param) {
                                                           seedSourceOption.onUseClubRatings(false);
@@ -177,24 +177,24 @@ function SeedAdjustModal(props) {
                                                               }),
                                                         t`${seedSourceOption.clubName} ratings`
                                                       ],
-                                                      className: seedSourceOption.usingClubRatings ? "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm" : "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800",
+                                                      className: seedSourceOption.usingClubRatings ? "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm dark:bg-[#1e1f23] dark:text-gray-100" : "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-gray-400 dark:hover:text-gray-200",
                                                       disabled: seedSourceOption.isLoading,
                                                       onClick: (function (param) {
                                                           seedSourceOption.onUseClubRatings(true);
                                                         })
                                                     })
                                               ],
-                                              className: "inline-flex rounded-lg border border-slate-200 p-1 bg-slate-50"
+                                              className: "inline-flex rounded-lg border border-slate-200 dark:border-[#3a3b40] p-1 bg-slate-50 dark:bg-[#2a2b30]"
                                             }),
                                         JsxRuntime.jsx("p", {
                                               children: seedSourceOption.usingClubRatings ? t`Players start on the rating they earned inside this club; those with none start from the default rating. Changes during the event are measured from there.` : t`Players start on their global rating across all clubs.`,
-                                              className: "text-sm text-slate-500 mt-2"
+                                              className: "text-sm text-slate-500 dark:text-gray-400 mt-2"
                                             })
                                       ],
                                       className: "mt-4"
                                     }) : null
                             ],
-                            className: "p-6 border-b border-slate-200"
+                            className: "p-6 border-b border-slate-200 dark:border-[#2a2b30]"
                           }),
                       JsxRuntime.jsx("div", {
                             children: JsxRuntime.jsx(Core.DndContext, {
@@ -289,7 +289,7 @@ function SeedAdjustModal(props) {
                             children: [
                               JsxRuntime.jsx("button", {
                                     children: t`Cancel`,
-                                    className: "px-6 py-2.5 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors font-medium",
+                                    className: "px-6 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-[#2a2b30] rounded-lg transition-colors font-medium",
                                     onClick: (function (param) {
                                         onClose();
                                       })
@@ -302,10 +302,10 @@ function SeedAdjustModal(props) {
                                       })
                                   })
                             ],
-                            className: "p-6 border-t border-slate-200 flex items-center justify-between gap-4"
+                            className: "p-6 border-t border-slate-200 dark:border-[#2a2b30] flex items-center justify-between gap-4"
                           })
                     ],
-                    className: "bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col"
+                    className: "bg-white dark:bg-[#1e1f23] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col"
                   }),
               className: "fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
             });

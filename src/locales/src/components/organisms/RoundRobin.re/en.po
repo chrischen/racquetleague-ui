@@ -26,12 +26,12 @@ msgstr ""
 msgid "{0} of {1} checked in"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr ""
@@ -40,7 +40,7 @@ msgstr ""
 msgid "{0} ratings"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
@@ -132,10 +132,10 @@ msgid "Alternate favourite/underdog roles"
 msgstr ""
 
 #: src/components/organisms/RoundRobin.re.mjs:944
-msgid "Anti-Team {0}"
-msgstr ""
+#~ msgid "Anti-Team {0}"
+#~ msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr ""
 
@@ -195,7 +195,7 @@ msgstr ""
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 msgid "Cancel"
 msgstr ""
@@ -209,8 +209,8 @@ msgid "Classic round-robin draws"
 msgstr ""
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 msgid "Close"
 msgstr ""
@@ -253,23 +253,23 @@ msgstr ""
 msgid "Courts:"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr ""
 
@@ -310,7 +310,7 @@ msgstr ""
 msgid "Delete seed adjustment"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr ""
 
@@ -343,11 +343,11 @@ msgstr ""
 msgid "Edit match"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr ""
 
@@ -355,15 +355,15 @@ msgstr ""
 msgid "Enter each guest player's name on a new line"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
@@ -463,7 +463,11 @@ msgstr ""
 msgid "Last Round"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr ""
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr ""
 
@@ -515,7 +519,7 @@ msgstr ""
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr ""
 
@@ -523,11 +527,11 @@ msgstr ""
 msgid "New seed — deals different matches"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr ""
 
@@ -543,11 +547,11 @@ msgstr ""
 msgid "No preference"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr ""
 
@@ -729,7 +733,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr ""
 
@@ -737,7 +741,7 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr ""
 
@@ -745,7 +749,7 @@ msgstr ""
 msgid "Save Seed Adjustments"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr ""
 
@@ -814,8 +818,7 @@ msgstr ""
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/RoundRobin.re.mjs:683
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr ""
 
@@ -827,15 +830,15 @@ msgstr ""
 msgid "TEAM 2"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr ""
 
@@ -843,7 +846,7 @@ msgstr ""
 msgid "Team split"
 msgstr ""
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr ""
 
@@ -892,7 +895,7 @@ msgstr ""
 msgid "VS"
 msgstr ""
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr ""
 

@@ -30,12 +30,12 @@ msgstr "{0} không thể được xếp sân"
 msgid "{0} of {1} checked in"
 msgstr "{0} trong {1} đã check-in"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0} người chơi"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0} người chơi"
@@ -56,7 +56,7 @@ msgstr "{0} ngồi ngoài hai vòng liên tiếp — số người chơi nhiều
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} được đánh dấu là bắt buộc nhưng không có chỗ trống"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,7 +119,7 @@ msgstr "Điều chỉnh hạt giống người chơi"
 msgid "Advance to Next Round"
 msgstr "Tiến lên vòng tiếp theo"
 
-#: src/components/organisms/EventManager.re.mjs:2652
+#: src/components/organisms/EventManager.re.mjs:2661
 msgid "Advance to Round {0}"
 msgstr "Tiến lên vòng {0}"
 
@@ -135,7 +135,7 @@ msgstr "Alex Johnson"
 msgid "All checked-in players are already in this round"
 msgstr "Tất cả người chơi đã check-in đều ở trong vòng này"
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2492
 msgid "all up to date"
 msgstr "đã cập nhật"
 
@@ -143,11 +143,7 @@ msgstr "đã cập nhật"
 msgid "Alternate favourite/underdog roles"
 msgstr "Xen kẽ vai trò ưa thích/yếu thế"
 
-#: src/components/organisms/EventManager.re.mjs:2761
-msgid "Anti-Team {0}"
-msgstr "Đội phản {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "Các đội phản"
 
@@ -186,14 +182,14 @@ msgstr "Đang hiệu chỉnh"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:460
+#: src/components/organisms/EventManager.re.mjs:461
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/EventManager.re.mjs:514
+#: src/components/organisms/EventManager.re.mjs:515
 msgid "Changes aren't being saved"
 msgstr "Các thay đổi chưa được lưu"
 
@@ -202,8 +198,8 @@ msgid "Classic round-robin draws"
 msgstr "Bốc thăm round-robin cổ điển"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 #: src/components/organisms/EventStateExportModal.re.mjs:74
 #: src/components/organisms/EventStateExportModal.re.mjs:105
@@ -233,7 +229,7 @@ msgstr "Cạnh tranh+"
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/EventManager.re.mjs:340
+#: src/components/organisms/EventManager.re.mjs:341
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
@@ -262,23 +258,23 @@ msgstr "Sân {0} - Đang chỉnh sửa"
 msgid "Courts:"
 msgstr "Các sân:"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "Tạo và quản lý các đội người chơi"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "Tạo đội phản"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "Tạo đội"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "Tạo đội phản đầu tiên của bạn để ngăn người chơi ghép đôi"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "Tạo đội đầu tiên của bạn để bắt đầu"
 
@@ -294,19 +290,19 @@ msgstr "Tùy chỉnh"
 msgid "Customize from here"
 msgstr "Tùy chỉnh từ đây"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: OFF"
 msgstr "Gỡ lỗi: TẮT"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: ON"
 msgstr "Gỡ lỗi: BẬT"
 
-#: src/components/organisms/EventManager.re.mjs:467
+#: src/components/organisms/EventManager.re.mjs:468
 msgid "Delete all data"
 msgstr "Xóa tất cả dữ liệu"
 
-#: src/components/organisms/EventManager.re.mjs:396
+#: src/components/organisms/EventManager.re.mjs:397
 msgid "Delete all saved event data?"
 msgstr "Xóa tất cả dữ liệu sự kiện đã lưu?"
 
@@ -323,7 +319,7 @@ msgstr "Xóa trận đấu"
 msgid "Delete seed adjustment"
 msgstr "Xóa điều chỉnh hạt giống"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "Xóa đội"
 
@@ -336,9 +332,9 @@ msgstr "Xóa trận đấu này?"
 msgid "Deterministic"
 msgstr "Xác định"
 
-#: src/components/organisms/EventManager.re.mjs:279
-#: src/components/organisms/EventManager.re.mjs:552
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:280
+#: src/components/organisms/EventManager.re.mjs:553
+#: src/components/organisms/EventManager.re.mjs:2564
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
@@ -360,11 +356,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "Chỉnh sửa trận đấu"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "Chỉnh sửa đội"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "Chỉnh sửa đội"
 
@@ -372,15 +368,15 @@ msgstr "Chỉnh sửa đội"
 msgid "Enter each guest player's name on a new line"
 msgstr "Nhập tên từng người chơi khách trên một dòng mới"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "Nhập điểm số trận đấu"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "Nhập tên đội"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
@@ -405,12 +401,12 @@ msgstr ""
 "Mọi người luân phiên: đối tác và đối thủ mới mỗi vòng, ưu tiên các trận đấu "
 "cạnh tranh nhất trước cho đến khi sự đa dạng buộc phải pha trộn."
 
-#: src/components/organisms/EventManager.re.mjs:454
+#: src/components/organisms/EventManager.re.mjs:455
 msgid "Everything stored on this device is already synced to the server."
 msgstr "Mọi thứ được lưu trên thiết bị này đã được đồng bộ lên máy chủ."
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3000
+#: src/components/organisms/EventManager.re.mjs:2996
 msgid "Export History"
 msgstr "Xuất lịch sử"
 
@@ -434,11 +430,11 @@ msgstr "Nữ"
 msgid "Free"
 msgstr "Miễn phí"
 
-#: src/components/organisms/EventManager.re.mjs:532
+#: src/components/organisms/EventManager.re.mjs:533
 msgid "Free up space"
 msgstr "Giải phóng dung lượng"
 
-#: src/components/organisms/EventManager.re.mjs:288
+#: src/components/organisms/EventManager.re.mjs:289
 msgid "Free Up Space"
 msgstr "Giải Phóng Dung Lượng"
 
@@ -479,7 +475,7 @@ msgid "Generate Draws"
 msgstr "Tạo bốc thăm"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Generating…"
 msgstr "Đang tạo…"
 
@@ -499,7 +495,7 @@ msgstr "Tên khách (mỗi tên một dòng)"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "Gặp sự cố khi quét mã? Hãy thử tìm sự kiện từ trang câu lạc bộ."
 
-#: src/components/organisms/EventManager.re.mjs:3036
+#: src/components/organisms/EventManager.re.mjs:3032
 msgid "Help"
 msgstr "Trợ giúp"
 
@@ -508,7 +504,7 @@ msgid "Import"
 msgstr "Nhập"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3010
+#: src/components/organisms/EventManager.re.mjs:3006
 msgid "Import History"
 msgstr "Nhập lịch sử"
 
@@ -540,7 +536,11 @@ msgstr "John Smith"
 msgid "Last Round"
 msgstr "Vòng cuối"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "Để trống để đặt tên đội theo tên các người chơi."
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "Đội thua (Đội {0})"
 
@@ -594,7 +594,7 @@ msgstr "Tên"
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "Cần {0} người chơi cho {1} {courtText}. Hiện có {2} đã check-in."
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "Đội phản mới"
 
@@ -602,11 +602,11 @@ msgstr "Đội phản mới"
 msgid "New seed — deals different matches"
 msgstr "Seed mới — tạo ra các trận đấu khác nhau"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "Đội mới"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "Chưa có đội phản"
 
@@ -622,11 +622,11 @@ msgstr "Chưa có bảng đấu nào được tạo."
 msgid "No preference"
 msgstr "Không ưu tiên"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "Không có điểm"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "Chưa có đội"
 
@@ -634,7 +634,7 @@ msgstr "Chưa có đội"
 msgid "Not paid"
 msgstr "Chưa thanh toán"
 
-#: src/components/organisms/EventManager.re.mjs:319
+#: src/components/organisms/EventManager.re.mjs:320
 msgid "Not saved"
 msgstr "Chưa lưu"
 
@@ -650,12 +650,12 @@ msgstr "Mở camera điện thoại, quét mã này và tham gia sự kiện."
 msgid "Opponent variety"
 msgstr "Đa dạng đối thủ"
 
-#: src/components/organisms/EventManager.re.mjs:2551
+#: src/components/organisms/EventManager.re.mjs:2560
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 "Trình tối ưu không khả dụng — đã dùng ghép cặp tiêu chuẩn cho lịch này."
 
-#: src/components/organisms/EventManager.re.mjs:424
+#: src/components/organisms/EventManager.re.mjs:425
 msgid "Other events on this device"
 msgstr "Các sự kiện khác trên thiết bị này"
 
@@ -714,7 +714,7 @@ msgstr ""
 "Người chơi sẽ được chia thành các nhóm trình độ tương tự theo hình thức "
 "round-robin với các đội cân bằng theo kỹ năng."
 
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Preparing optimizer…"
 msgstr "Đang chuẩn bị trình tối ưu…"
 
@@ -734,7 +734,7 @@ msgstr "Vòng trước"
 msgid "Print"
 msgstr "In"
 
-#: src/components/organisms/EventManager.re.mjs:2450
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Print Draws"
 msgstr "In Bảng Đấu"
 
@@ -786,7 +786,7 @@ msgstr "Thay thế người chơi"
 msgid "Replacing:"
 msgstr "Đang thay thế:"
 
-#: src/components/organisms/EventManager.re.mjs:3019
+#: src/components/organisms/EventManager.re.mjs:3015
 msgid "Reset Storage"
 msgstr "Đặt lại bộ nhớ"
 
@@ -802,7 +802,7 @@ msgstr "Đặt lại vòng này với các cặp nam nữ hỗn hợp"
 msgid "Reset to preset"
 msgstr "Đặt lại về cài đặt sẵn"
 
-#: src/components/organisms/EventManager.re.mjs:544
+#: src/components/organisms/EventManager.re.mjs:545
 msgid "Retry"
 msgstr "Thử lại"
 
@@ -845,7 +845,7 @@ msgstr "Vòng cần nhập"
 msgid "Save"
 msgstr "Lưu"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "Lưu & Đóng"
 
@@ -853,7 +853,7 @@ msgstr "Lưu & Đóng"
 msgid "Save Changes"
 msgstr "Lưu thay đổi"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "Lưu điểm số"
 
@@ -861,15 +861,15 @@ msgstr "Lưu điểm số"
 msgid "Save Seed Adjustments"
 msgstr "Lưu điều chỉnh hạt giống"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "Lưu đội"
 
-#: src/components/organisms/EventManager.re.mjs:333
+#: src/components/organisms/EventManager.re.mjs:334
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/components/organisms/EventManager.re.mjs:327
+#: src/components/organisms/EventManager.re.mjs:328
 msgid "Saving…"
 msgstr "Đang lưu…"
 
@@ -885,7 +885,7 @@ msgstr ""
 "Chỉ gồm các trận đã ghi điểm và điều chỉnh xếp hạng. Dán nội dung này vào "
 "Nhập lịch sử trên thiết bị khác."
 
-#: src/components/organisms/EventManager.re.mjs:2405
+#: src/components/organisms/EventManager.re.mjs:2414
 msgid "Scores Synced!"
 msgstr "Điểm số đã được đồng bộ!"
 
@@ -933,11 +933,11 @@ msgstr "Đã bỏ qua, người chơi không thuộc sự kiện này"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "Một số quy tắc đã phải linh hoạt để lấp đầy các sân"
 
-#: src/components/organisms/EventManager.re.mjs:2983
+#: src/components/organisms/EventManager.re.mjs:2979
 msgid "Sports Event Draws"
 msgstr "Kết Quả Sự Kiện Thể Thao"
 
-#: src/components/organisms/EventManager.re.mjs:257
+#: src/components/organisms/EventManager.re.mjs:258
 msgid "Storage Almost Full"
 msgstr "Bộ Nhớ Gần Đầy"
 
@@ -949,24 +949,23 @@ msgstr "chiến lược"
 msgid "Strategy:"
 msgstr "Chiến lược:"
 
-#: src/components/organisms/EventManager.re.mjs:2417
+#: src/components/organisms/EventManager.re.mjs:2426
 msgid "Sync Failed"
 msgstr "Đồng bộ thất bại"
 
-#: src/components/organisms/EventManager.re.mjs:2381
+#: src/components/organisms/EventManager.re.mjs:2390
 msgid "Sync Scores"
 msgstr "Đồng bộ điểm số"
 
-#: src/components/organisms/EventManager.re.mjs:2477
+#: src/components/organisms/EventManager.re.mjs:2486
 msgid "synced"
 msgstr "đã đồng bộ"
 
-#: src/components/organisms/EventManager.re.mjs:2393
+#: src/components/organisms/EventManager.re.mjs:2402
 msgid "Syncing... {0}%"
 msgstr "Đang đồng bộ... {0}%"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/EventManager.re.mjs:2312
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "Đội {0}"
 
@@ -978,15 +977,15 @@ msgstr "ĐỘI 1"
 msgid "TEAM 2"
 msgstr "ĐỘI 2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "Quản lý đội"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "Thành viên đội ({0})"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "Tên đội"
 
@@ -994,7 +993,7 @@ msgstr "Tên đội"
 msgid "Team split"
 msgstr "Chia đội"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "Các đội"
 
@@ -1023,11 +1022,11 @@ msgstr ""
 "Các giá trị này đang tự động theo xếp hạng. Hãy cố định cách phân chia hiện "
 "tại để điều chỉnh thủ công — hệ thống sẽ ngừng thích ứng cho sự kiện này."
 
-#: src/components/organisms/EventManager.re.mjs:750
+#: src/components/organisms/EventManager.re.mjs:751
 msgid "this club"
 msgstr "câu lạc bộ này"
 
-#: src/components/organisms/EventManager.re.mjs:403
+#: src/components/organisms/EventManager.re.mjs:404
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1041,7 +1040,7 @@ msgstr ""
 msgid "This will delete all future rounds and generate new matches"
 msgstr "Điều này sẽ xóa tất cả các vòng tiếp theo và tạo trận đấu mới"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
@@ -1049,7 +1048,7 @@ msgstr ""
 "Các điểm số đó chưa đến được máy chủ. Hãy đồng bộ sự kiện này trước khi xóa, "
 "nếu không chúng sẽ bị mất."
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1061,7 +1060,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "Dải trình độ hẹp"
 
-#: src/components/organisms/EventManager.re.mjs:2479
+#: src/components/organisms/EventManager.re.mjs:2488
 msgid "to sync"
 msgstr "cần đồng bộ"
 
@@ -1069,11 +1068,11 @@ msgstr "cần đồng bộ"
 msgid "Tournament Draws"
 msgstr "Bảng Đấu Giải Đấu"
 
-#: src/components/organisms/EventManager.re.mjs:411
+#: src/components/organisms/EventManager.re.mjs:412
 msgid "Unsynced scores in this event"
 msgstr "Điểm số chưa đồng bộ trong sự kiện này"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:438
 msgid "Unsynced scores in those events"
 msgstr "Điểm số chưa đồng bộ trong các sự kiện đó"
 
@@ -1103,11 +1102,11 @@ msgstr "VS"
 msgid "Wait for the draw currently being generated to finish."
 msgstr "Hãy đợi bảng đấu đang được tạo hoàn tất."
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"
 
-#: src/components/organisms/EventManager.re.mjs:496
+#: src/components/organisms/EventManager.re.mjs:497
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1116,7 +1115,7 @@ msgstr ""
 "dùng cửa sổ riêng tư, hãy chuyển sang cửa sổ thường; nếu không, hãy cho phép "
 "dữ liệu trang web và tải lại."
 
-#: src/components/organisms/EventManager.re.mjs:499
+#: src/components/organisms/EventManager.re.mjs:500
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
@@ -1124,7 +1123,7 @@ msgstr ""
 "Trình duyệt của bạn đã hết dung lượng lưu trữ. Hãy xóa dữ liệu sự kiện cũ để "
 "giải phóng dung lượng, rồi thử lại."
 
-#: src/components/organisms/EventManager.re.mjs:502
+#: src/components/organisms/EventManager.re.mjs:503
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1132,7 +1131,7 @@ msgstr ""
 "Trình duyệt của bạn từ chối lưu sự kiện này. Hãy tải lại trang hoặc thử lại "
 "— nếu vẫn thất bại, tránh làm mới trang cho đến khi điểm số được đồng bộ."
 
-#: src/components/organisms/EventManager.re.mjs:264
+#: src/components/organisms/EventManager.re.mjs:265
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1145,6 +1144,10 @@ msgstr ""
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
 #~ msgstr "Thêm {0}khách{1}"
+
+#: src/components/organisms/EventManager.re.mjs:2761
+#~ msgid "Anti-Team {0}"
+#~ msgstr "Đội phản {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

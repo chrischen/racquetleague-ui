@@ -21,13 +21,6 @@ open Rating
 
 type teamSide = Team1 | Team2
 
-// Dark-theme text for the PlayerRows inside a dark surface (this modal and
-// MatchCard). PlayerRow has no dark variants of its own because it is still
-// rendered on white cards elsewhere (SeedAdjustModal), so the dark surface
-// lightens its name (a span; the avatar's initial is a slate-600 div on a
-// light disc and must stay dark) and its #id/play-count line from outside.
-let playerRowDark = "dark:[&_span.text-slate-800]:text-gray-100 dark:[&_span.text-slate-600]:text-gray-300 dark:[&_span.text-pink-700]:text-pink-300 dark:[&_span.text-pink-600]:text-pink-400 dark:[&_.text-slate-500]:text-gray-400"
-
 @react.component
 let make = (
   ~match: Match.t<'a>,
@@ -155,7 +148,7 @@ let make = (
           <Lucide.X className="w-5 h-5 text-slate-600 dark:text-gray-400" />
         </button>
       </div>
-      <div className={`p-6 space-y-6 ${playerRowDark}`}>
+      <div className="p-6 space-y-6">
         // Score for the team the match card was tapped on
         <div className="space-y-3">
           {teamHeading(~teamNumber=winningTeamNumber, ~isWinningSide=true)}

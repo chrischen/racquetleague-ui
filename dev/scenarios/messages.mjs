@@ -5,12 +5,13 @@ import { cast, directMessage, eventNotice, expired, me, saturday, thursday, worl
 // Mika. A private message can only answer one you received, so every
 // conversation starts with an invite note.
 // - Aki (/messages/User_aki): invited you, you replied, Aki answered
-//   (unread). Reply works.
+//   (unread). Reply works. Your reply shows "Read".
 // - Yui (/messages/User_yui): answered your invite with a long,
 //   multi-line message (unread).
-// - Ken (/messages/User_ken): you invited him and he hasn't written back:
-//   no reply box yet. Only your sent note exists, which is not a
-//   notification, so open his conversation by URL.
+// - Ken (/messages/User_ken): you invited him and he hasn't written back
+//   or read it: no reply box yet, and no "Read" under your note. Only your
+//   sent note exists, which is not a notification, so open his conversation
+//   by URL.
 // - Daniel (/messages/User_daniel): his message is too old to answer;
 //   sending a reply shows the
 //   "no longer available" error.
@@ -35,6 +36,7 @@ export default {
       directMessage({
         id: "DM_mika_reply_aki",
         copy: "sent",
+        seen: true,
         from: me,
         to: cast.aki,
         about: thursday,
@@ -77,6 +79,7 @@ export default {
       directMessage({
         id: "DM_invite_yui",
         copy: "sent",
+        seen: true,
         from: me,
         to: cast.yui,
         about: saturday,
@@ -99,6 +102,7 @@ export default {
       directMessage({
         id: "DM_invite_daniel",
         copy: "sent",
+        seen: true,
         from: me,
         to: cast.daniel,
         invite: true,

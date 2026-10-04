@@ -13,82 +13,86 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Invitation thread"
 msgstr "초대 스레드"
 
-#: src/components/organisms/MessageThread.re.mjs:646
+#: src/components/organisms/MessageThread.re.mjs:706
 msgid "Invited you"
 msgstr "나를 초대함"
 
-#: src/components/organisms/MessageThread.re.mjs:663
+#: src/components/organisms/MessageThread.re.mjs:723
 msgid "Message"
 msgstr "메시지"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Message thread"
 msgstr "메시지 스레드"
 
-#: src/components/organisms/MessageThread.re.mjs:725
+#: src/components/organisms/MessageThread.re.mjs:786
 msgid "Messages with {name}"
 msgstr "{name}님과의 메시지"
 
-#: src/components/organisms/MessageThread.re.mjs:756
+#: src/components/organisms/MessageThread.re.mjs:817
 msgid "No recent messages with this person."
 msgstr "이 사람과 주고받은 최근 메시지가 없습니다."
 
-#: src/components/pages/MessageThreadPage.re.mjs:104
+#: src/components/pages/MessageThreadPage.re.mjs:112
 msgid "Notifications"
 msgstr "알림"
 
-#: src/components/organisms/MessageThread.re.mjs:188
+#: src/components/organisms/MessageThread.re.mjs:554
+msgid "Read"
+msgstr "읽음"
+
+#: src/components/organisms/MessageThread.re.mjs:209
 msgid "Reply to {name}"
 msgstr "{name}님에게 답장"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Send"
 msgstr "전송"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Sending"
 msgstr "보내는 중"
 
-#: src/components/organisms/MessageThread.re.mjs:53
+#: src/components/organisms/MessageThread.re.mjs:74
 msgid "Sign in to reply."
 msgstr "답장하려면 로그인하세요."
 
-#: src/components/organisms/MessageThread.re.mjs:49
+#: src/components/organisms/MessageThread.re.mjs:70
 msgid "That message is no longer available, so it can't be answered."
 msgstr "이 메시지는 더 이상 사용할 수 없어 답장할 수 없습니다."
 
-#: src/components/organisms/MessageThread.re.mjs:51
+#: src/components/organisms/MessageThread.re.mjs:72
 msgid "That message is too long."
 msgstr "메시지가 너무 깁니다."
 
-#: src/components/organisms/MessageThread.re.mjs:433
+#: src/components/organisms/MessageThread.re.mjs:454
 msgid "View"
 msgstr "보기"
 
-#: src/components/organisms/MessageThread.re.mjs:575
+#: src/components/organisms/MessageThread.re.mjs:608
 msgid "View event"
 msgstr "이벤트 보기"
 
-#: src/components/organisms/MessageThread.re.mjs:47
+#: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr "먼저 메시지를 입력하세요."
 
-#: src/components/organisms/MessageThread.re.mjs:196
+#: src/components/organisms/MessageThread.re.mjs:217
 msgid "Write a reply"
 msgstr "답장 작성"
 
-#: src/components/organisms/MessageThread.re.mjs:733
+#: src/components/organisms/MessageThread.re.mjs:794
 msgid "You can reply once {firstName} writes back."
 msgstr "{firstName}님이 답장하면 답장할 수 있습니다."
 
-#: src/components/organisms/MessageThread.re.mjs:654
+#: src/components/organisms/MessageThread.re.mjs:714
 msgid "You invited them"
 msgstr "내가 초대함"
 
-#: src/components/organisms/MessageThread.re.mjs:55
+#: src/components/organisms/MessageThread.re.mjs:76
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "답장을 보내지 못했습니다. 다시 시도해 주세요."

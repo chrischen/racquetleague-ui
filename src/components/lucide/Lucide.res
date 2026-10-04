@@ -218,6 +218,11 @@ module Check = {
   ) => React.element = "Check"
 }
 
+module CheckCheck = {
+  @module("lucide-react") @react.component
+  external make: (~size: int=?, ~className: string=?, ~\"aria-hidden": string=?) => React.element = "CheckCheck"
+}
+
 module ArrowUpCircle = {
   @module("lucide-react") @react.component
   external make: (~size: int=?, ~className: string=?, ~\"aria-hidden": string=?) => React.element =

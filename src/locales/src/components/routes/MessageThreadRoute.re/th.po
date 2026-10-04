@@ -13,82 +13,86 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Invitation thread"
 msgstr "เธรดคำเชิญ"
 
-#: src/components/organisms/MessageThread.re.mjs:646
+#: src/components/organisms/MessageThread.re.mjs:706
 msgid "Invited you"
 msgstr "เชิญคุณ"
 
-#: src/components/organisms/MessageThread.re.mjs:663
+#: src/components/organisms/MessageThread.re.mjs:723
 msgid "Message"
 msgstr "ข้อความ"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Message thread"
 msgstr "เธรดข้อความ"
 
-#: src/components/organisms/MessageThread.re.mjs:725
+#: src/components/organisms/MessageThread.re.mjs:786
 msgid "Messages with {name}"
 msgstr "ข้อความกับ {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:756
+#: src/components/organisms/MessageThread.re.mjs:817
 msgid "No recent messages with this person."
 msgstr "ไม่มีข้อความล่าสุดกับบุคคลนี้"
 
-#: src/components/pages/MessageThreadPage.re.mjs:104
+#: src/components/pages/MessageThreadPage.re.mjs:112
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
-#: src/components/organisms/MessageThread.re.mjs:188
+#: src/components/organisms/MessageThread.re.mjs:554
+msgid "Read"
+msgstr "อ่านแล้ว"
+
+#: src/components/organisms/MessageThread.re.mjs:209
 msgid "Reply to {name}"
 msgstr "ตอบกลับ {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Send"
 msgstr "ส่ง"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Sending"
 msgstr "กำลังส่ง"
 
-#: src/components/organisms/MessageThread.re.mjs:53
+#: src/components/organisms/MessageThread.re.mjs:74
 msgid "Sign in to reply."
 msgstr "เข้าสู่ระบบเพื่อตอบกลับ"
 
-#: src/components/organisms/MessageThread.re.mjs:49
+#: src/components/organisms/MessageThread.re.mjs:70
 msgid "That message is no longer available, so it can't be answered."
 msgstr "ข้อความนี้ไม่พร้อมใช้งานแล้ว จึงไม่สามารถตอบกลับได้"
 
-#: src/components/organisms/MessageThread.re.mjs:51
+#: src/components/organisms/MessageThread.re.mjs:72
 msgid "That message is too long."
 msgstr "ข้อความยาวเกินไป"
 
-#: src/components/organisms/MessageThread.re.mjs:433
+#: src/components/organisms/MessageThread.re.mjs:454
 msgid "View"
 msgstr "ดู"
 
-#: src/components/organisms/MessageThread.re.mjs:575
+#: src/components/organisms/MessageThread.re.mjs:608
 msgid "View event"
 msgstr "ดูกิจกรรม"
 
-#: src/components/organisms/MessageThread.re.mjs:47
+#: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr "กรุณาพิมพ์ข้อความก่อน"
 
-#: src/components/organisms/MessageThread.re.mjs:196
+#: src/components/organisms/MessageThread.re.mjs:217
 msgid "Write a reply"
 msgstr "เขียนคำตอบ"
 
-#: src/components/organisms/MessageThread.re.mjs:733
+#: src/components/organisms/MessageThread.re.mjs:794
 msgid "You can reply once {firstName} writes back."
 msgstr "คุณจะตอบกลับได้เมื่อ {firstName} ตอบกลับมา"
 
-#: src/components/organisms/MessageThread.re.mjs:654
+#: src/components/organisms/MessageThread.re.mjs:714
 msgid "You invited them"
 msgstr "คุณเชิญเขา"
 
-#: src/components/organisms/MessageThread.re.mjs:55
+#: src/components/organisms/MessageThread.re.mjs:76
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "ส่งคำตอบไม่สำเร็จ กรุณาลองอีกครั้ง"

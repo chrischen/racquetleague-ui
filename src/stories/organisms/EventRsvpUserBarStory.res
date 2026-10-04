@@ -1,7 +1,7 @@
 // Storybook support for EventRsvpUserBar.stories.tsx; the app never imports
 // this. EventRsvpUserBar reads a player's LINE name and picture and draws them
-// with RsvpUser (a row with a rating bar), as the check-in list
-// (SelectPlayersList) does for each registered player.
+// with RsvpUser (a row with a rating bar), as the match picker (SelectMatch)
+// does for each registered player.
 module Query = %relay(`
   query EventRsvpUserBarStoryQuery {
     user(id: "user-emily") {

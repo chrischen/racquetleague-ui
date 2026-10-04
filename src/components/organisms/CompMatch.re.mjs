@@ -24,24 +24,22 @@ import { t, plural } from '@lingui/macro'
 
 function CompMatch$PlayerMini(props) {
   var player = props.player;
-  return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+  return JsxRuntime.jsxs("span", {
               children: [
+                player.name,
                 JsxRuntime.jsxs("span", {
                       children: [
-                        player.name,
-                        "(",
-                        player.rating.mu.toFixed(2),
-                        ")",
+                        " (" + player.rating.mu.toFixed(2) + ")",
                         Core__Option.getOr(Core__Option.map(Core__Option.map(props.session, (function (s) {
-                                        return "x" + Session.get(s, player.id).count.toString();
+                                        return " x" + Session.get(s, player.id).count.toString();
                                       })), (function (prim) {
                                     return prim;
                                   })), null)
                       ],
-                      className: "mr-2"
-                    }),
-                JsxRuntime.jsx("br", {})
-              ]
+                      className: "whitespace-nowrap"
+                    })
+              ],
+              className: "block break-words"
             });
 }
 
@@ -67,7 +65,7 @@ function CompMatch$MatchMini(props) {
                                                     }, p.id);
                                         })
                                   }),
-                              className: Core.cx("col-span-3 px-2 my-1 ml-1", Core__Option.getOr(Core__Option.map(highlight, (function (h) {
+                              className: Core.cx("min-w-0 px-2 my-1 ml-1 text-sm sm:text-base", Core__Option.getOr(Core__Option.map(highlight, (function (h) {
                                               switch (h) {
                                                 case "Left" :
                                                 case "Both" :
@@ -83,8 +81,8 @@ function CompMatch$MatchMini(props) {
                                             })), ""))
                             }),
                         JsxRuntime.jsx("div", {
-                              children: " VS ",
-                              className: "col-span-1 text-center text-2xl text-gray-800 dark:text-gray-200 font-bold"
+                              children: "VS",
+                              className: "text-center text-lg sm:text-2xl text-gray-800 dark:text-gray-200 font-bold"
                             }),
                         JsxRuntime.jsx("div", {
                               children: JsxRuntime.jsx("span", {
@@ -95,7 +93,7 @@ function CompMatch$MatchMini(props) {
                                                     }, p.id);
                                         })
                                   }),
-                              className: Core.cx("col-span-3 justify-right text-right my-1 mr-1", Core__Option.getOr(Core__Option.map(highlight, (function (h) {
+                              className: Core.cx("min-w-0 px-2 text-right my-1 mr-1 text-sm sm:text-base", Core__Option.getOr(Core__Option.map(highlight, (function (h) {
                                               switch (h) {
                                                 case "Right" :
                                                 case "Both" :
@@ -111,7 +109,7 @@ function CompMatch$MatchMini(props) {
                                             })), ""))
                             })
                       ],
-                      className: Core.cx("flex-1 grid grid-cols-7 items-center place-content-center", Core__Option.getOr(Core__Option.map(props.border, (function (h) {
+                      className: Core.cx("min-w-0 flex-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2", Core__Option.getOr(Core__Option.map(props.border, (function (h) {
                                       if (h === "Red") {
                                         return "border-red-200 border-4";
                                       } else {
@@ -126,10 +124,10 @@ function CompMatch$MatchMini(props) {
                                             f(match);
                                           })), undefined);
                               }),
-                            className: "ml-3 inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
+                            className: "sm:ml-3 inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
                             children: t`Select`
                           }),
-                      className: "self-center p-3"
+                      className: "self-center py-3 pl-1 pr-2 sm:p-3"
                     })
               ],
               className: "flex pt-2 pl-2 pr-2"

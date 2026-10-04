@@ -10935,6 +10935,149 @@ msgstr ""
 msgid "New message"
 msgstr ""
 
+#: src/components/molecules/EventBookings.re.mjs:93
+msgid "{0} confirmed"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:48
+msgid "{0} court reservations"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:53
+msgid "1 court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:130
+msgid "booked by"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:412
+msgid "Capacity"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with {count} other events"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:107
+msgid "Combined with another event"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservation"
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:89
+msgid "Court reservations"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:352
+msgid ""
+"Everyone moves to the merged event, and their details are combined. The "
+"other events' pages will lead to it; their chat stays on them."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:362
+msgid "Keep the title and settings from"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:321
+#: src/components/organisms/ClubEventsMerge.re.mjs:444
+msgid "Merge"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:348
+msgid "Merge these events?"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:86
+msgid "Merged into another event"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:233
+msgid ""
+"One of these events was cancelled or already merged. Refresh and try again."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:223
+msgid "Only the club's owner and full members can merge its events."
+msgstr ""
+
+#: src/components/molecules/EventBookings.re.mjs:144
+msgid "Open on {0}"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:354
+msgid ""
+"Players the event you're keeping wouldn't admit as new RSVPs (its level, "
+"Smart RSVP, its price) go on its pending list."
+msgstr ""
+
+#: src/components/organisms/ClubEventsList.re.mjs:259
+msgid "Select {0}"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:204
+#: src/components/organisms/ClubEventsMerge.re.mjs:231
+msgid "Select at least two events to merge."
+msgstr ""
+
+#: src/components/organisms/ClubEventsList.re.mjs:494
+msgid "Select to merge"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:296
+msgid "Selected: {0}"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:229
+msgid ""
+"Someone has paid for more than one of these events, so they can't be merged."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:227
+msgid ""
+"The host of the event you're keeping has another just like it in this "
+"selection. Keep the earlier one instead."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:210
+#: src/components/organisms/ClubEventsMerge.re.mjs:225
+msgid ""
+"There's a gap between these events. Only events that overlap or follow on "
+"directly can be merged."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:206
+#: src/components/organisms/ClubEventsMerge.re.mjs:221
+msgid "These events are at different venues."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:208
+#: src/components/organisms/ClubEventsMerge.re.mjs:219
+msgid "These events are for different sports."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:217
+msgid "These events don't all belong to this club."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:404
+msgid "Time"
+msgstr ""
+
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:554
+msgid "Read"
+msgstr ""
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr ""
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "We couldn't send the email. Try \"Resend\" in a moment."

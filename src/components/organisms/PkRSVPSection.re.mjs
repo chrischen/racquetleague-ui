@@ -7,6 +7,7 @@ import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
+import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as PkEventRsvp from "./PkEventRsvp.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as EventInvites from "./EventInvites.re.mjs";
@@ -292,7 +293,6 @@ function PkRSVPSection(props) {
         }, undefined, undefined, undefined, undefined, undefined, undefined);
   };
   var rsvps = getConnectionNodes(eventData.rsvps);
-  console.log(rsvps);
   var maxRsvps = Core__Option.getOr(eventData.maxRsvps, 0);
   var minRating = eventData.minRating;
   var activitySlug = Core__Option.flatMap(eventData.activity, (function (a) {
@@ -538,18 +538,20 @@ function PkRSVPSection(props) {
         }));
   var maleMedianMu = medianMu(maleMus);
   var femaleMedianMu = medianMu(femaleMus);
-  var maleMedianDuprStr = Core__Option.getOr(Core__Option.map(maleMedianMu, (function (mu) {
-              return Rating.guessDupr(mu).toFixed(1);
-            })), "—");
-  var femaleMedianDuprStr = Core__Option.getOr(Core__Option.map(femaleMedianMu, (function (mu) {
-              return Rating.guessDupr(mu).toFixed(1);
-            })), "—");
+  var shownDupr = function (mu) {
+    return Rating.guessDupr(mu).toFixed(1);
+  };
+  var maleMedianDuprStr = Core__Option.getOr(Core__Option.map(maleMedianMu, shownDupr), "—");
+  var femaleMedianDuprStr = Core__Option.getOr(Core__Option.map(femaleMedianMu, shownDupr), "—");
   var totalWithGender = maleMus.length + femaleMus.length | 0;
   var malePct = totalWithGender > 0 ? Math.round(maleMus.length / totalWithGender * 100) | 0 : 50;
   var genderGapStr;
   if (maleMedianMu !== undefined && femaleMedianMu !== undefined) {
-    var gap = Rating.guessDupr(Math.abs(maleMedianMu - femaleMedianMu));
-    genderGapStr = gap < 0.1 ? "even" : "Δ" + gap.toFixed(1);
+    var shown = function (mu) {
+      return Core__Option.getOr(Core__Float.fromString(shownDupr(mu)), 0);
+    };
+    var gap = Math.abs(shown(maleMedianMu) - shown(femaleMedianMu));
+    genderGapStr = gap < 0.05 ? t`even` : "Δ" + gap.toFixed(1);
   } else {
     genderGapStr = "—";
   }
@@ -745,9 +747,9 @@ function PkRSVPSection(props) {
                               children: t`${confirmedRsvps.length.toString() + (
                                 maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
                               )} joined` + (
-                                waitlistCount > 0 ? t` · +${waitlistCount.toString()} waitlist` : ""
+                                waitlistCount > 0 ? " " + t`· +${waitlistCount.toString()} waitlist` : ""
                               ) + (
-                                pendingCount > 0 ? t` · ${pendingCount.toString()} pending` : ""
+                                pendingCount > 0 ? " " + t`· ${pendingCount.toString()} pending` : ""
                               ),
                               className: "font-mono text-xs text-gray-600 dark:text-gray-400"
                             })

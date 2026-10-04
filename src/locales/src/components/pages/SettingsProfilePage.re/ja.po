@@ -21,7 +21,7 @@ msgstr "\\\"ホーム画面に追加\\\""
 msgid "Account email"
 msgstr "アカウントのメール"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:337
+#: src/components/organisms/SettingsProfileForm.re.mjs:336
 msgid "Active"
 msgstr "有効"
 
@@ -41,7 +41,7 @@ msgstr "通知を有効にするにはホーム画面に追加してください
 msgid "Advanced"
 msgstr "詳細設定"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:376
+#: src/components/organisms/SettingsProfileForm.re.mjs:375
 msgid ""
 "Attendees of your paid events save a card when they RSVP; nothing is charged "
 "up front. From an event's RSVP list you can charge one attendee or everyone, "
@@ -51,7 +51,7 @@ msgstr ""
 "ベントのRSVPリストから個別または全員に請求でき、売上はこのアカウントに入金さ"
 "れます。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:370
+#: src/components/organisms/SettingsProfileForm.re.mjs:369
 msgid ""
 "Attendees of your paid events still save a card when they RSVP, but it can't "
 "be charged, so you collect the fee at the event. Connect a Stripe account to "
@@ -61,7 +61,7 @@ msgstr ""
 "費はイベント当日に集金することになります。RSVPリストから保存済みカードに請求"
 "し、売上をここで受け取るにはStripeアカウントを接続してください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:430
+#: src/components/organisms/SettingsProfileForm.re.mjs:429
 msgid "Australia"
 msgstr "オーストラリア"
 
@@ -73,7 +73,7 @@ msgstr "確認待ち"
 msgid "Beginner"
 msgstr "初心者"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:568
+#: src/components/organisms/SettingsProfileForm.re.mjs:567
 msgid "Biography"
 msgstr "自己紹介"
 
@@ -94,7 +94,7 @@ msgstr ""
 "chris@pkuru.com に転送した予約は、これらのアドレスから送られた場合にアカウン"
 "トに追加されます。予約確認メールを受け取る他のアドレスを追加してください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:434
+#: src/components/organisms/SettingsProfileForm.re.mjs:433
 msgid "Canada"
 msgstr "カナダ"
 
@@ -120,11 +120,11 @@ msgstr "確認"
 msgid "Confirmed"
 msgstr "確認済み"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:399
+#: src/components/organisms/SettingsProfileForm.re.mjs:398
 msgid "Connect Stripe account"
 msgstr "Stripeアカウントを接続"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:395
+#: src/components/organisms/SettingsProfileForm.re.mjs:394
 msgid "Connecting..."
 msgstr "接続中..."
 
@@ -134,7 +134,7 @@ msgstr "接続中..."
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "DUPRに接続できませんでした。しばらくしてからもう一度お試しください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:415
+#: src/components/organisms/SettingsProfileForm.re.mjs:414
 msgid "Country"
 msgstr "国"
 
@@ -154,11 +154,11 @@ msgstr "DUPRの連携を解除"
 msgid "Disconnect DUPR?"
 msgstr "DUPRの連携を解除しますか？"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:503
+#: src/components/organisms/SettingsProfileForm.re.mjs:502
 msgid "Display Name"
 msgstr "表示名"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:520
+#: src/components/organisms/SettingsProfileForm.re.mjs:519
 msgid "Doe John"
 msgstr "ジョン・ドウ"
 
@@ -203,27 +203,27 @@ msgstr ""
 msgid "Enable notifications"
 msgstr "通知を有効にする"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/SettingsProfileForm.re.mjs:619
 msgid "Estimated DUPR"
 msgstr "推定DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:542
+#: src/components/organisms/SettingsProfileForm.re.mjs:541
 msgid "Female"
 msgstr "女性"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:516
+#: src/components/organisms/SettingsProfileForm.re.mjs:515
 msgid "Full name"
 msgstr "フルネーム"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:531
+#: src/components/organisms/SettingsProfileForm.re.mjs:530
 msgid "Gender"
 msgstr "性別"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:446
+#: src/components/organisms/SettingsProfileForm.re.mjs:445
 msgid "Hong Kong"
 msgstr "香港"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:507
+#: src/components/organisms/SettingsProfileForm.re.mjs:506
 msgid "How you appear to other players"
 msgstr "他のプレイヤーへの表示方法"
 
@@ -239,7 +239,7 @@ msgstr "中級者"
 msgid "Intermediate+"
 msgstr "中級者+"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:422
+#: src/components/organisms/SettingsProfileForm.re.mjs:421
 msgid "Japan"
 msgstr "日本"
 
@@ -247,7 +247,7 @@ msgstr "日本"
 msgid "Last synced"
 msgstr "最終同期"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:583
+#: src/components/organisms/SettingsProfileForm.re.mjs:582
 msgid "Level"
 msgstr "レベル"
 
@@ -284,7 +284,7 @@ msgstr "読み込み中..."
 msgid "Log in with DUPR"
 msgstr "DUPRでログイン"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:538
+#: src/components/organisms/SettingsProfileForm.re.mjs:537
 msgid "Male"
 msgstr "男性"
 
@@ -297,11 +297,11 @@ msgstr "name@example.com"
 msgid "New account email"
 msgstr "新しいアカウントのメールアドレス"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:357
+#: src/components/organisms/SettingsProfileForm.re.mjs:356
 msgid "No Stripe account is connected."
 msgstr "Stripeアカウントが接続されていません。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:331
+#: src/components/organisms/SettingsProfileForm.re.mjs:330
 msgid "Not connected"
 msgstr "未接続"
 
@@ -310,7 +310,7 @@ msgstr "未接続"
 msgid "Not linked"
 msgstr "未連携"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:656
+#: src/components/organisms/SettingsProfileForm.re.mjs:647
 msgid "Notifications"
 msgstr "通知"
 
@@ -340,7 +340,7 @@ msgstr "pkuruにログインした状態でリンクを開くと、アドレス�
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr "ホーム画面からアプリを開き、通知を有効にしてください"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:334
+#: src/components/organisms/SettingsProfileForm.re.mjs:333
 msgid "Pending"
 msgstr "保留中"
 
@@ -365,7 +365,7 @@ msgstr ""
 "プッシュ通知がブロックされています。このサイトのブラウザまたはデバイスの通知"
 "設定を確認して、もう一度お試しください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:664
+#: src/components/organisms/SettingsProfileForm.re.mjs:655
 msgid "Receive push notifications for event reminders and updates."
 msgstr "イベントのリマインダーや更新情報をプッシュ通知で受け取る。"
 
@@ -385,21 +385,17 @@ msgstr "この受信用メールアドレスを削除しますか？"
 msgid "Resend"
 msgstr "再送信"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:402
+#: src/components/organisms/SettingsProfileForm.re.mjs:401
 msgid "Resume onboarding"
 msgstr "登録を再開"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:642
+#: src/components/organisms/SettingsProfileForm.re.mjs:633
 msgid "Save profile"
 msgstr "プロフィールを保存"
 
 #: src/components/shared/InstallPwa.re.mjs:289
 msgid "Scroll down and tap"
 msgstr "下にスクロールしてタップ"
-
-#: src/components/organisms/SeekingPartnerInput.re.mjs:36
-msgid "seeking a doubles partner"
-msgstr "ダブルスパートナーを探しています"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
@@ -409,14 +405,6 @@ msgstr "自己評価"
 msgid "Send link"
 msgstr "リンクを送信"
 
-#: src/components/organisms/SeekingPartnerInput.re.mjs:41
-msgid ""
-"shows a badge next to your name in RSVP lists to tell people you are looking "
-"for a partner"
-msgstr ""
-"RSVPリストのあなたの名前の横にバッジを表示し、あなたが探していることを伝えま"
-"す。"
-
 #: src/components/organisms/DuprConnectCard.re.mjs:404
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
@@ -425,7 +413,7 @@ msgstr ""
 "DUPRにサインインしてアカウントを連携してください。保存されるのはDUPR IDとレー"
 "ティングのみで、DUPRのパスワードは保存されません。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:442
+#: src/components/organisms/SettingsProfileForm.re.mjs:441
 msgid "Singapore"
 msgstr "シンガポール"
 
@@ -433,7 +421,7 @@ msgstr "シンガポール"
 msgid "singles"
 msgstr "シングルス"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:523
+#: src/components/organisms/SettingsProfileForm.re.mjs:522
 msgid "Some events require your legal name as shown on an ID card."
 msgstr "一部のイベントでは、IDカードに表示されている通りの法的名前が必要です。"
 
@@ -442,15 +430,15 @@ msgstr "一部のイベントでは、IDカードに表示されている通り�
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:454
+#: src/components/organisms/SettingsProfileForm.re.mjs:453
 msgid "South Korea"
 msgstr "韓国"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:691
+#: src/components/organisms/SettingsProfileForm.re.mjs:682
 msgid "Stripe Connect"
 msgstr "Stripe Connect"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:450
+#: src/components/organisms/SettingsProfileForm.re.mjs:449
 msgid "Taiwan"
 msgstr "台湾"
 
@@ -458,11 +446,11 @@ msgstr "台湾"
 msgid "Tap the Share button"
 msgstr "共有ボタンをタップ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:574
+#: src/components/organisms/SettingsProfileForm.re.mjs:573
 msgid "tell us a little about yourself"
 msgstr "自己紹介をしてください"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:572
+#: src/components/organisms/SettingsProfileForm.re.mjs:571
 msgid "Tell us a little about yourself..."
 msgstr "自己紹介を入力してください..."
 
@@ -490,15 +478,15 @@ msgstr "それはすでにアカウントのメールアドレスです。"
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr "送信回数が多すぎます。少し待ってからもう一度お試しください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:438
+#: src/components/organisms/SettingsProfileForm.re.mjs:437
 msgid "United Kingdom"
 msgstr "イギリス"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:426
+#: src/components/organisms/SettingsProfileForm.re.mjs:425
 msgid "United States"
 msgstr "アメリカ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:373
+#: src/components/organisms/SettingsProfileForm.re.mjs:372
 msgid ""
 "Until onboarding is complete, your paid events run on the platform account: "
 "attendees save a card when they RSVP, but you can't charge it. Collect the "
@@ -560,7 +548,7 @@ msgid ""
 "back."
 msgstr "DUPRレーティングはここで使用されなくなり、自己評価の選択に戻ります。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:605
+#: src/components/organisms/SettingsProfileForm.re.mjs:604
 msgid ""
 "Your rating comes from DUPR. Disconnect DUPR below to set your own level "
 "again."
@@ -568,16 +556,16 @@ msgstr ""
 "レーティングはDUPRから取得しています。自分でレベルを設定するには、以下から"
 "DUPRの連携を解除してください。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/SettingsProfileForm.re.mjs:619
 msgid "Your self-reported skill level"
 msgstr "自己申告のスキルレベル"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:360
+#: src/components/organisms/SettingsProfileForm.re.mjs:359
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr ""
 "Stripeアカウントは接続済みですが、オンボーディングがまだ完了していません。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:363
+#: src/components/organisms/SettingsProfileForm.re.mjs:362
 msgid "Your Stripe account is connected."
 msgstr "Stripeアカウントが接続されています。"
 
@@ -631,6 +619,18 @@ msgstr "Stripeアカウントが接続されています。"
 #: src/components/molecules/forms/Form.re.mjs:311
 #~ msgid "save"
 #~ msgstr "保存"
+
+#: src/components/organisms/SeekingPartnerInput.re.mjs:36
+#~ msgid "seeking a doubles partner"
+#~ msgstr "ダブルスパートナーを探しています"
+
+#: src/components/organisms/SeekingPartnerInput.re.mjs:41
+#~ msgid ""
+#~ "shows a badge next to your name in RSVP lists to tell people you are "
+#~ "looking for a partner"
+#~ msgstr ""
+#~ "RSVPリストのあなたの名前の横にバッジを表示し、あなたが探していることを伝え"
+#~ "ます。"
 
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy

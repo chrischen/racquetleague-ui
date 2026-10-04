@@ -680,7 +680,7 @@ function RoundRobin(props) {
   var teamsAsData = Util.NonEmptyArray.toArray(teams).map(function (team, index) {
         return {
                 id: index,
-                name: t`Team ${(index + 1 | 0).toString()}`,
+                name: undefined,
                 playerIds: team.map(function (p) {
                       return p.id;
                     })
@@ -941,7 +941,7 @@ function RoundRobin(props) {
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
                                       id: index,
-                                      name: t`Anti-Team ${(index + 1 | 0).toString()}`,
+                                      name: undefined,
                                       playerIds: team.map(function (p) {
                                             return p.id;
                                           })

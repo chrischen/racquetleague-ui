@@ -64,21 +64,29 @@ function MessageThreadPage$Thread(props) {
                               };
                       }));
         }));
-  var messages = Core__Array.filterMap(Core__Array.filterMap(Core__Option.getOr(Core__Option.flatMap(Core__Option.flatMap(match.viewer, (function (v) {
-                          return v.directMessages;
-                        })), (function (c) {
-                      return c.edges;
-                    })), []), (function (edge) {
-              return Core__Option.flatMap(edge, (function (e) {
-                            return e.node;
-                          }));
-            })), (function (n) {
+  var nodes = Core__Array.filterMap(Core__Option.getOr(Core__Option.flatMap(Core__Option.flatMap(match.viewer, (function (v) {
+                      return v.directMessages;
+                    })), (function (c) {
+                  return c.edges;
+                })), []), (function (edge) {
+          return Core__Option.flatMap(edge, (function (e) {
+                        return e.node;
+                      }));
+        }));
+  var messages = Core__Array.filterMap(nodes, (function (n) {
           return DirectMessage.decode(n.id, n.topic, n.payload, n.createdAt);
+        }));
+  var readIds = Core__Array.filterMap(nodes, (function (n) {
+          if (n.isReadByRecipient) {
+            return n.id;
+          }
+          
         }));
   return JsxRuntime.jsx(MessageThread.make, {
               withUserId: withUserId,
               person: person,
-              messages: messages
+              messages: messages,
+              readIds: readIds
             }, withUserId);
 }
 

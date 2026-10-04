@@ -44,11 +44,11 @@ module SortableItemContent = {
     let ts = Lingui.UtilString.t
 
     <div
-      className="bg-white border-2 border-slate-200 rounded-lg hover:border-blue-400 transition-all">
+      className="bg-white dark:bg-[#2a2b30] border-2 border-slate-200 dark:border-[#3a3b40] rounded-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all">
       <div className="flex items-center gap-3 p-3">
         // Rank number
         <div className="flex-shrink-0 w-8 text-center">
-          <span className="text-lg font-bold text-slate-700">
+          <span className="text-lg font-bold text-slate-700 dark:text-gray-200">
             {(index + 1)->Int.toString->React.string}
           </span>
         </div>
@@ -64,7 +64,7 @@ module SortableItemContent = {
           onPointerDown={dragHandleProps
           ->Option.flatMap(props => props["onPointerDown"]->Obj.magic->Nullable.toOption)
           ->Option.getOr(Obj.magic(Js.Nullable.null))}>
-          <Lucide.GripVertical className="w-5 h-5 text-slate-400" />
+          <Lucide.GripVertical className="w-5 h-5 text-slate-400 dark:text-gray-500" />
         </div>
         // Player info
         <div className="flex-1 min-w-0">
@@ -79,10 +79,10 @@ module SortableItemContent = {
         </div>
         // Rating display
         <div className="flex-shrink-0 text-right">
-          <div className="text-sm font-semibold text-slate-700">
+          <div className="text-sm font-semibold text-slate-700 dark:text-gray-200">
             {player.rating.mu->Float.toFixed(~digits=1)->React.string}
           </div>
-          <div className="text-xs text-slate-500"> {(ts`mu`)->React.string} </div>
+          <div className="text-xs text-slate-500 dark:text-gray-400"> {(ts`mu`)->React.string} </div>
         </div>
       </div>
     </div>
@@ -132,50 +132,50 @@ let make = (
   }
 
   <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-    <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col">
+    <div className="bg-white dark:bg-[#1e1f23] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col">
       // Header
-      <div className="p-6 border-b border-slate-200">
+      <div className="p-6 border-b border-slate-200 dark:border-[#2a2b30]">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-800">
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-gray-100">
               {(ts`Adjust Player Seeds`)->React.string}
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-600 dark:text-gray-400 mt-1">
               {(ts`Drag players in order of strongest to weakest.`)->React.string}
             </p>
           </div>
           <button
             onClick={_ => onClose()}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
-            <Lucide.X className="w-6 h-6 text-slate-600" />
+            className="p-2 hover:bg-slate-100 dark:hover:bg-[#2a2b30] rounded-lg transition-colors">
+            <Lucide.X className="w-6 h-6 text-slate-600 dark:text-gray-400" />
           </button>
         </div>
         {switch seedSourceOption {
         | None => React.null
         | Some(option) =>
           <div className="mt-4">
-            <div className="inline-flex rounded-lg border border-slate-200 p-1 bg-slate-50">
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-[#3a3b40] p-1 bg-slate-50 dark:bg-[#2a2b30]">
               <button
                 onClick={_ => option.onUseClubRatings(false)}
                 disabled={option.isLoading}
                 className={!option.usingClubRatings
-                  ? "px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm"
-                  : "px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800"}>
+                  ? "px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm dark:bg-[#1e1f23] dark:text-gray-100"
+                  : "px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-gray-400 dark:hover:text-gray-200"}>
                 {(ts`Global ratings`)->React.string}
               </button>
               <button
                 onClick={_ => option.onUseClubRatings(true)}
                 disabled={option.isLoading}
                 className={option.usingClubRatings
-                  ? "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm"
-                  : "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800"}>
+                  ? "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium bg-white text-slate-800 shadow-sm dark:bg-[#1e1f23] dark:text-gray-100"
+                  : "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-gray-400 dark:hover:text-gray-200"}>
                 {option.isLoading
                   ? <Lucide.Loader2 className="w-3.5 h-3.5 animate-spin" />
                   : <Lucide.Users className="w-3.5 h-3.5" />}
                 {(ts`${option.clubName} ratings`)->React.string}
               </button>
             </div>
-            <p className="text-sm text-slate-500 mt-2">
+            <p className="text-sm text-slate-500 dark:text-gray-400 mt-2">
               {(option.usingClubRatings
                 ? ts`Players start on the rating they earned inside this club; those with none start from the default rating. Changes during the event are measured from there.`
                 : ts`Players start on their global rating across all clubs.`)->React.string}
@@ -272,10 +272,10 @@ let make = (
         </DndKit.DndContext>
       </div>
       // Footer with actions
-      <div className="p-6 border-t border-slate-200 flex items-center justify-between gap-4">
+      <div className="p-6 border-t border-slate-200 dark:border-[#2a2b30] flex items-center justify-between gap-4">
         <button
           onClick={_ => onClose()}
-          className="px-6 py-2.5 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors font-medium">
+          className="px-6 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-[#2a2b30] rounded-lg transition-colors font-medium">
           {(ts`Cancel`)->React.string}
         </button>
         <button

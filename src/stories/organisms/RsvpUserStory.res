@@ -1,5 +1,5 @@
 // Storybook support for RsvpUser.stories.tsx; the app never imports this.
-// RsvpUser is a player row on the check-in list (SelectPlayersList): picture,
+// RsvpUser is a player row in the match picker (SelectMatch): picture,
 // name, and a bar for the player's rating (and, when known, its uncertainty).
 // Guests added by name have no picture.
 @genType @react.component

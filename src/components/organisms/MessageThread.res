@@ -28,6 +28,19 @@ module SendMutation = %relay(`
   }
 `)
 
+// Moves the viewer's inbox read cursor up to a message. The cursor is what
+// the other person's read receipt goes by.
+module MarkReadMutation = %relay(`
+  mutation MessageThreadMarkReadMutation($lastReadMessageId: ID!) {
+    markInboxRead(lastReadMessageId: $lastReadMessageId) {
+      viewerMetadata {
+        id
+        unreadInboxCount
+      }
+    }
+  }
+`)
+
 // The server's error codes, in words.
 let errorText = (code: string): string => {
   let ts = Lingui.UtilString.t
@@ -379,8 +392,10 @@ module InviteEventStrip = {
 }
 
 module Bubble = {
+  // `read` marks the viewer's message the other person has read up to.
   @react.component
-  let make = (~message: DirectMessage.t) => {
+  let make = (~message: DirectMessage.t, ~read: bool) => {
+    let ts = Lingui.UtilString.t
     let outgoing = message.copy == DirectMessage.Sent
     // An invite note carries its event inside the bubble, so each invite in
     // a conversation shows the event it was for.
@@ -409,6 +424,12 @@ module Bubble = {
         </div>
         <span className="mt-1 block font-mono text-[10px] text-gray-400 dark:text-gray-500">
           {NotificationRow.relativeTimeStr(message.createdAt)->React.string}
+          {read
+            ? <span className="ml-1.5 inline-flex items-center gap-0.5 align-bottom">
+                <Lucide.CheckCheck size=11 \"aria-hidden"="true" />
+                {(ts`Read`)->React.string}
+              </span>
+            : React.null}
         </span>
       </div>
     </div>
@@ -462,7 +483,13 @@ module EventLink = {
 }
 
 @react.component
-let make = (~withUserId: string, ~person: option<person>, ~messages: array<DirectMessage.t>) => {
+let make = (
+  ~withUserId: string,
+  ~person: option<person>,
+  ~messages: array<DirectMessage.t>,
+  // The viewer's messages the other person has read.
+  ~readIds: array<string>,
+) => {
   let ts = Lingui.UtilString.t
   // Replies sent from this page, shown at once rather than after a reload.
   let (sent, setSent) = React.useState((): array<DirectMessage.t> => [])
@@ -477,6 +504,29 @@ let make = (~withUserId: string, ~person: option<person>, ~messages: array<Direc
   | (None, Some(c)) => Some({name: c.withUserName, picture: None})
   | (None, None) => None
   }
+  // The read receipt goes under the newest of the viewer's messages the other
+  // person has read. It is as fine as their read cursor, which only moves
+  // forward, so everything before that message is read too.
+  let readUpToId =
+    conversation->Option.flatMap(c =>
+      c.messages
+      ->Array.toReversed
+      ->Array.find(m => m.copy == Sent && readIds->Array.includes(m.id))
+      ->Option.map(m => m.id)
+    )
+  // Seeing the conversation is reading it: move the viewer's own cursor up to
+  // the latest message they received here, so the other person gets their
+  // receipt even when the viewer came straight to this page.
+  let (markRead, _) = MarkReadMutation.use()
+  let latestReceivedId = conversation->Option.flatMap(c => c.replyTarget)->Option.map(m => m.id)
+  React.useEffect1(() => {
+    switch latestReceivedId {
+    | Some(id) =>
+      markRead(~variables={lastReadMessageId: id})->RescriptRelay.Disposable.ignore
+    | None => ()
+    }
+    None
+  }, [latestReceivedId])
   // An invite note either way marks the conversation as an invitation.
   let inviteFrom =
     conversation->Option.flatMap(c =>
@@ -537,7 +587,9 @@ let make = (~withUserId: string, ~person: option<person>, ~messages: array<Direc
           className="border-y border-gray-100 bg-gray-50/70 px-4 py-4 dark:border-[#2a2b30] dark:bg-[#191a1d] md:px-5">
           <div className="space-y-3" ariaLabel={ts`Messages with ${name}`}>
             {conversation.messages
-            ->Array.map(message => <Bubble key=message.id message />)
+            ->Array.map(message =>
+              <Bubble key=message.id message read={Some(message.id) == readUpToId} />
+            )
             ->React.array}
           </div>
           {switch conversation.replyTarget {

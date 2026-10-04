@@ -129,7 +129,7 @@ module PredictionBar = {
         }}
       </div>
       <div
-        className="overflow-hidden rounded-l-full bg-gray-200 mt-1 place-content-end border-r-4 border-black">
+        className="overflow-hidden rounded-l-full bg-gray-200 dark:bg-[#2a2b30] mt-1 place-content-end border-r-4 border-black dark:border-gray-300">
         <FramerMotion.Div
           className="h-2 rounded-l-full bg-red-400 float-right"
           initial={width: "0%"}
@@ -137,7 +137,7 @@ module PredictionBar = {
         />
       </div>
       <div
-        className="overflow-hidden rounded-r-full bg-gray-200 mt-1 border-l-4 border-black border-l-radius">
+        className="overflow-hidden rounded-r-full bg-gray-200 dark:bg-[#2a2b30] mt-1 border-l-4 border-black dark:border-gray-300 border-l-radius">
         <FramerMotion.Div
           className="h-2 rounded-r-full bg-blue-400"
           initial={width: "0%"}
@@ -275,14 +275,14 @@ let make = (
   let defaultView =
     <div
       onClick={_ => setView(_ => SubmitMatch)}
-      className="grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm">
+      className="grid grid-cols-1 gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm">
       <div
-        className="grid grid-cols-1 gap-0 p-0 bg-white rounded-tl-lg rounded-tr-lg shadow truncate">
+        className="grid grid-cols-1 gap-0 p-0 bg-white dark:bg-[#1e1f23] rounded-tl-lg rounded-tr-lg shadow truncate">
         {team1
         ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
         ->React.array}
       </div>
-      <div className="grid grid-cols-1 gap-0 p-0 bg-white shadow truncate">
+      <div className="grid grid-cols-1 gap-0 p-0 bg-white dark:bg-[#1e1f23] shadow truncate">
         {team2
         ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
         ->React.array}
@@ -314,20 +314,20 @@ let make = (
     <div className="grid col-span-1 items-start gap-2 md:gap-4">
       {<>
         <div
-          className="grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 rounded-lg shadow-sm">
+          className="grid col-span-1 items-start gap-2 p-0 border bg-white border-gray-200 dark:bg-[#1e1f23] dark:border-[#2a2b30] rounded-lg shadow-sm">
           <div
             onClick={_ => setView(_ => Default)}
-            className="flex relative p-0 justify-between rounded-tl-lg rounded-tr-lg bg-white shadow truncate">
+            className="flex relative p-0 justify-between rounded-tl-lg rounded-tr-lg bg-white dark:bg-[#1e1f23] shadow truncate">
             <div className="grid grid-cols-1 gap-0">
               {team1
               ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
               ->React.array}
             </div>
-            <div className="flex bg-white z-10">
+            <div className="flex bg-white dark:bg-[#1e1f23] z-10">
               {unratedMatch
               ->Result.map(_ =>
                 <Input
-                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
+                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
                   placeholder={ts`Points`}
                   onClick={e => {
                     e->JsxEventU.Mouse.stopPropagation
@@ -362,17 +362,17 @@ let make = (
           </div>
           <div
             onClick={_ => setView(_ => Default)}
-            className="flex relative p-0 justify-between bg-white shadow truncate">
+            className="flex relative p-0 justify-between bg-white dark:bg-[#1e1f23] shadow truncate">
             <div className="grid grid-cols-1 gap-0 truncate">
               {team2
               ->Array.map(player => <PlayerView key=player.id player minRating maxRating />)
               ->React.array}
             </div>
-            <div className="flex bg-white z-10">
+            <div className="flex bg-white dark:bg-[#1e1f23] z-10">
               {unratedMatch
               ->Result.map(_ =>
                 <Input
-                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
+                  className="w-24 sm:w-32 md:w-48 flex-1 border-0 bg-transparent py-3.5 pl-1 text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500 focus:ring-0 text-2xl sm:text-4xl sm:leading-6"
                   placeholder={ts`Points`}
                   onClick={e => {
                     e->JsxEventU.Mouse.stopPropagation

@@ -6,19 +6,18 @@ open Rating
 module PlayerMini = {
   @react.component
   let make = (~player: Player.t<'a>, ~session: option<Session.t>=?) => {
-    <>
-      <span className="mr-2">
-        {player.name->React.string}
-        {"("->React.string}
-        {player.rating.mu->Float.toFixed(~digits=2)->React.string}
-        {")"->React.string}
+    // One player per line; the rating and play count stay together when
+    // a long name wraps.
+    <span className="block break-words">
+      {player.name->React.string}
+      <span className="whitespace-nowrap">
+        {(" (" ++ player.rating.mu->Float.toFixed(~digits=2) ++ ")")->React.string}
         {session
-        ->Option.map(s => "x" ++ (s->Session.get(player.id)).count->Int.toString)
+        ->Option.map(s => " x" ++ (s->Session.get(player.id)).count->Int.toString)
         ->Option.map(React.string)
         ->Option.getOr(React.null)}
       </span>
-      <br />
-    </>
+    </span>
   }
 }
 
@@ -37,7 +36,9 @@ module MatchMini = {
     <div className="flex pt-2 pl-2 pr-2">
       <div
         className={Util.cx([
-          "flex-1 grid grid-cols-7 items-center place-content-center",
+          // Two flexible team columns around "VS", which takes only its own
+          // width: a fixed seventh let long names run into it at phone width.
+          "min-w-0 flex-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2",
           border
           ->Option.map(h =>
             switch h {
@@ -49,7 +50,7 @@ module MatchMini = {
         ])}>
         <div
           className={Util.cx([
-            "col-span-3 px-2 my-1 ml-1",
+            "min-w-0 px-2 my-1 ml-1 text-sm sm:text-base",
             highlight
             ->Option.map(h =>
               switch h {
@@ -64,12 +65,12 @@ module MatchMini = {
             {team1->Array.map(p => <PlayerMini key={p.id} player=p session />)->React.array}
           </span>
         </div>
-        <div className="col-span-1 text-center text-2xl text-gray-800 dark:text-gray-200 font-bold">
-          {" VS "->React.string}
+        <div className="text-center text-lg sm:text-2xl text-gray-800 dark:text-gray-200 font-bold">
+          {"VS"->React.string}
         </div>
         <div
           className={Util.cx([
-            "col-span-3 justify-right text-right my-1 mr-1",
+            "min-w-0 px-2 text-right my-1 mr-1 text-sm sm:text-base",
             highlight
             ->Option.map(h =>
               switch h {
@@ -85,9 +86,9 @@ module MatchMini = {
           </span>
         </div>
       </div>
-      <div className="self-center p-3">
+      <div className="self-center py-3 pl-1 pr-2 sm:p-3">
         <UiAction
-          className="ml-3 inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className="sm:ml-3 inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           onClick={_ => onSelect->Option.map(f => f(match))->Option.getOr()}>
           {t`Select`}
         </UiAction>

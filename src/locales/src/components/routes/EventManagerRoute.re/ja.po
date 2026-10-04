@@ -30,12 +30,12 @@ msgstr "{0}にコートを割り当てられませんでした"
 msgid "{0} of {1} checked in"
 msgstr "{1}人中{0}人がチェックイン済み"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0}人のプレイヤー"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0}人のプレイヤー"
@@ -56,7 +56,7 @@ msgstr "{0}が2ラウンド連続で休みます — 席よりプレイヤーが
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0}は必須としてマークされましたが、席がありませんでした"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,7 +119,7 @@ msgstr "プレイヤーシードを調整"
 msgid "Advance to Next Round"
 msgstr "次のラウンドへ進む"
 
-#: src/components/organisms/EventManager.re.mjs:2652
+#: src/components/organisms/EventManager.re.mjs:2661
 msgid "Advance to Round {0}"
 msgstr "ラウンド{0}に進む"
 
@@ -135,7 +135,7 @@ msgstr "アレックス・ジョンソン"
 msgid "All checked-in players are already in this round"
 msgstr "チェックイン済みのプレイヤーは全員このラウンドに参加しています"
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2492
 msgid "all up to date"
 msgstr "すべて最新"
 
@@ -143,11 +143,7 @@ msgstr "すべて最新"
 msgid "Alternate favourite/underdog roles"
 msgstr "お気に入り／アンダードッグの役割を交互に"
 
-#: src/components/organisms/EventManager.re.mjs:2761
-msgid "Anti-Team {0}"
-msgstr "アンチチーム {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "アンチチーム"
 
@@ -186,14 +182,14 @@ msgstr "キャリブレーション中"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:460
+#: src/components/organisms/EventManager.re.mjs:461
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/organisms/EventManager.re.mjs:514
+#: src/components/organisms/EventManager.re.mjs:515
 msgid "Changes aren't being saved"
 msgstr "変更は保存されていません"
 
@@ -202,8 +198,8 @@ msgid "Classic round-robin draws"
 msgstr "クラシック総当たり抽選"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 #: src/components/organisms/EventStateExportModal.re.mjs:74
 #: src/components/organisms/EventStateExportModal.re.mjs:105
@@ -233,7 +229,7 @@ msgstr "競技+"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/EventManager.re.mjs:340
+#: src/components/organisms/EventManager.re.mjs:341
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -262,23 +258,23 @@ msgstr "コート{0} - 編集中"
 msgid "Courts:"
 msgstr "コート数："
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "プレイヤーチームを作成・管理"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "アンチチームを作成"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "チームを作成"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "プレイヤーがペアにならないように、最初のアンチチームを作成します"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "最初のチームを作成して始めましょう"
 
@@ -294,19 +290,19 @@ msgstr "カスタム"
 msgid "Customize from here"
 msgstr "ここからカスタマイズ"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: OFF"
 msgstr "デバッグ：オフ"
 
-#: src/components/organisms/EventManager.re.mjs:3048
+#: src/components/organisms/EventManager.re.mjs:3044
 msgid "Debug: ON"
 msgstr "デバッグ：オン"
 
-#: src/components/organisms/EventManager.re.mjs:467
+#: src/components/organisms/EventManager.re.mjs:468
 msgid "Delete all data"
 msgstr "すべてのデータを削除"
 
-#: src/components/organisms/EventManager.re.mjs:396
+#: src/components/organisms/EventManager.re.mjs:397
 msgid "Delete all saved event data?"
 msgstr "保存済みのイベントデータをすべて削除しますか？"
 
@@ -323,7 +319,7 @@ msgstr "試合を削除"
 msgid "Delete seed adjustment"
 msgstr "シード調整を削除"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "チームを削除"
 
@@ -336,9 +332,9 @@ msgstr "この試合を削除しますか？"
 msgid "Deterministic"
 msgstr "決定論的"
 
-#: src/components/organisms/EventManager.re.mjs:279
-#: src/components/organisms/EventManager.re.mjs:552
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:280
+#: src/components/organisms/EventManager.re.mjs:553
+#: src/components/organisms/EventManager.re.mjs:2564
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -360,11 +356,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "試合を編集"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "チームを編集"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "チームを編集"
 
@@ -372,15 +368,15 @@ msgstr "チームを編集"
 msgid "Enter each guest player's name on a new line"
 msgstr "各ゲストプレイヤーの名前を1行ずつ入力してください"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "試合のスコアを入力"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "チーム名を入力"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "同点 — 引き分けとして記録されます"
 
@@ -404,14 +400,14 @@ msgstr ""
 "全員がローテーション：毎ラウンド新鮮なパートナーと対戦相手、多様性のための"
 "ミックスが必要になるまで最も競争力のある対戦を優先します。"
 
-#: src/components/organisms/EventManager.re.mjs:454
+#: src/components/organisms/EventManager.re.mjs:455
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 "このデバイスに保存されているすべてのデータは、すでにサーバーと同期されていま"
 "す。"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3000
+#: src/components/organisms/EventManager.re.mjs:2996
 msgid "Export History"
 msgstr "履歴をエクスポート"
 
@@ -435,11 +431,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "無料"
 
-#: src/components/organisms/EventManager.re.mjs:532
+#: src/components/organisms/EventManager.re.mjs:533
 msgid "Free up space"
 msgstr "空き容量を確保"
 
-#: src/components/organisms/EventManager.re.mjs:288
+#: src/components/organisms/EventManager.re.mjs:289
 msgid "Free Up Space"
 msgstr "空き容量を確保"
 
@@ -479,7 +475,7 @@ msgid "Generate Draws"
 msgstr "組み合わせを生成"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -499,7 +495,7 @@ msgstr "ゲスト名（1行に1名）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "スキャンできない場合は、クラブページからイベントを探してください。"
 
-#: src/components/organisms/EventManager.re.mjs:3036
+#: src/components/organisms/EventManager.re.mjs:3032
 msgid "Help"
 msgstr "ヘルプ"
 
@@ -508,7 +504,7 @@ msgid "Import"
 msgstr "インポート"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3010
+#: src/components/organisms/EventManager.re.mjs:3006
 msgid "Import History"
 msgstr "履歴をインポート"
 
@@ -540,7 +536,11 @@ msgstr "ジョン・スミス"
 msgid "Last Round"
 msgstr "前回のラウンド"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "空欄のままにすると、選手名がチーム名になります。"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "敗北チーム（チーム{0}）"
 
@@ -596,7 +596,7 @@ msgstr ""
 "{1}{courtText}には{0}人のプレイヤーが必要です。現在{2}人がチェックイン済みで"
 "す。"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "新しいアンチチーム"
 
@@ -604,11 +604,11 @@ msgstr "新しいアンチチーム"
 msgid "New seed — deals different matches"
 msgstr "新しいシード — 異なる試合を生成"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "新しいチーム"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "アンチチームはまだありません"
 
@@ -624,11 +624,11 @@ msgstr "まだトーナメント表が生成されていません。"
 msgid "No preference"
 msgstr "こだわりなし"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "スコアなし"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "チームがまだありません"
 
@@ -636,7 +636,7 @@ msgstr "チームがまだありません"
 msgid "Not paid"
 msgstr "未払い"
 
-#: src/components/organisms/EventManager.re.mjs:319
+#: src/components/organisms/EventManager.re.mjs:320
 msgid "Not saved"
 msgstr "未保存"
 
@@ -654,12 +654,12 @@ msgstr ""
 msgid "Opponent variety"
 msgstr "対戦相手の多様性"
 
-#: src/components/organisms/EventManager.re.mjs:2551
+#: src/components/organisms/EventManager.re.mjs:2560
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 "オプティマイザー利用不可 — このドローには標準マッチメイキングを使用しました。"
 
-#: src/components/organisms/EventManager.re.mjs:424
+#: src/components/organisms/EventManager.re.mjs:425
 msgid "Other events on this device"
 msgstr "このデバイス上の他のイベント"
 
@@ -720,7 +720,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr "セッションを管理する前にログインしてください"
 
-#: src/components/organisms/EventManager.re.mjs:1962
+#: src/components/organisms/EventManager.re.mjs:1969
 msgid "Preparing optimizer…"
 msgstr "オプティマイザーを準備中…"
 
@@ -740,7 +740,7 @@ msgstr "前のラウンド"
 msgid "Print"
 msgstr "印刷"
 
-#: src/components/organisms/EventManager.re.mjs:2450
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Print Draws"
 msgstr "トーナメント表を印刷"
 
@@ -792,7 +792,7 @@ msgstr "プレイヤーを交代"
 msgid "Replacing:"
 msgstr "交代するプレイヤー："
 
-#: src/components/organisms/EventManager.re.mjs:3019
+#: src/components/organisms/EventManager.re.mjs:3015
 msgid "Reset Storage"
 msgstr "ストレージをリセット"
 
@@ -808,7 +808,7 @@ msgstr "混合ペアでこのラウンドをリセット"
 msgid "Reset to preset"
 msgstr "プリセットにリセット"
 
-#: src/components/organisms/EventManager.re.mjs:544
+#: src/components/organisms/EventManager.re.mjs:545
 msgid "Retry"
 msgstr "再試行"
 
@@ -851,7 +851,7 @@ msgstr "インポートするラウンド"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "保存して閉じる"
 
@@ -859,7 +859,7 @@ msgstr "保存して閉じる"
 msgid "Save Changes"
 msgstr "変更を保存"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "スコアを保存"
 
@@ -867,15 +867,15 @@ msgstr "スコアを保存"
 msgid "Save Seed Adjustments"
 msgstr "シード調整を保存"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "チームを保存"
 
-#: src/components/organisms/EventManager.re.mjs:333
+#: src/components/organisms/EventManager.re.mjs:334
 msgid "Saved"
 msgstr "保存済み"
 
-#: src/components/organisms/EventManager.re.mjs:327
+#: src/components/organisms/EventManager.re.mjs:328
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -891,7 +891,7 @@ msgstr ""
 "スコア済みの試合とレーティング調整のみ。別のデバイスの「履歴をインポート」に"
 "貼り付けてください。"
 
-#: src/components/organisms/EventManager.re.mjs:2405
+#: src/components/organisms/EventManager.re.mjs:2414
 msgid "Scores Synced!"
 msgstr "スコアを同期しました！"
 
@@ -939,11 +939,11 @@ msgstr "スキップ（このイベントにいない選手）"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "コートを埋めるためにルールを一部調整しました"
 
-#: src/components/organisms/EventManager.re.mjs:2983
+#: src/components/organisms/EventManager.re.mjs:2979
 msgid "Sports Event Draws"
 msgstr "スポーツイベントのドロー"
 
-#: src/components/organisms/EventManager.re.mjs:257
+#: src/components/organisms/EventManager.re.mjs:258
 msgid "Storage Almost Full"
 msgstr "ストレージがほぼいっぱい"
 
@@ -955,24 +955,23 @@ msgstr "戦略"
 msgid "Strategy:"
 msgstr "戦略："
 
-#: src/components/organisms/EventManager.re.mjs:2417
+#: src/components/organisms/EventManager.re.mjs:2426
 msgid "Sync Failed"
 msgstr "同期に失敗しました"
 
-#: src/components/organisms/EventManager.re.mjs:2381
+#: src/components/organisms/EventManager.re.mjs:2390
 msgid "Sync Scores"
 msgstr "スコアを同期"
 
-#: src/components/organisms/EventManager.re.mjs:2477
+#: src/components/organisms/EventManager.re.mjs:2486
 msgid "synced"
 msgstr "同期済み"
 
-#: src/components/organisms/EventManager.re.mjs:2393
+#: src/components/organisms/EventManager.re.mjs:2402
 msgid "Syncing... {0}%"
 msgstr "同期中... {0}%"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/EventManager.re.mjs:2312
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "チーム {0}"
 
@@ -984,15 +983,15 @@ msgstr "チーム1"
 msgid "TEAM 2"
 msgstr "チーム2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "チーム管理"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "チームメンバー（{0}人）"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "チーム名"
 
@@ -1000,7 +999,7 @@ msgstr "チーム名"
 msgid "Team split"
 msgstr "チーム分け"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "チーム"
 
@@ -1029,11 +1028,11 @@ msgstr ""
 "これらの値はレーティングに基づいて自動的に設定されています。手動で調整するに"
 "は現在のミックスを固定してください — このイベントへの自動適応が停止されます。"
 
-#: src/components/organisms/EventManager.re.mjs:750
+#: src/components/organisms/EventManager.re.mjs:751
 msgid "this club"
 msgstr "このクラブ"
 
-#: src/components/organisms/EventManager.re.mjs:403
+#: src/components/organisms/EventManager.re.mjs:404
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1047,7 +1046,7 @@ msgstr ""
 msgid "This will delete all future rounds and generate new matches"
 msgstr "すべての今後のラウンドを削除して新しい試合を生成します"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
@@ -1055,7 +1054,7 @@ msgstr ""
 "これらのスコアはサーバーに届いていません。削除前にこのイベントを同期してくだ"
 "さい。同期しない場合、データは失われます。"
 
-#: src/components/organisms/EventManager.re.mjs:451
+#: src/components/organisms/EventManager.re.mjs:452
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1067,7 +1066,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "狭いバンド"
 
-#: src/components/organisms/EventManager.re.mjs:2479
+#: src/components/organisms/EventManager.re.mjs:2488
 msgid "to sync"
 msgstr "同期する"
 
@@ -1075,11 +1074,11 @@ msgstr "同期する"
 msgid "Tournament Draws"
 msgstr "トーナメント表"
 
-#: src/components/organisms/EventManager.re.mjs:411
+#: src/components/organisms/EventManager.re.mjs:412
 msgid "Unsynced scores in this event"
 msgstr "このイベントの未同期スコア"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:438
 msgid "Unsynced scores in those events"
 msgstr "これらのイベントの未同期スコア"
 
@@ -1109,11 +1108,11 @@ msgstr "VS"
 msgid "Wait for the draw currently being generated to finish."
 msgstr "現在生成中のドローが完了するまでお待ちください。"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "勝利チーム（チーム{0}）"
 
-#: src/components/organisms/EventManager.re.mjs:496
+#: src/components/organisms/EventManager.re.mjs:497
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1122,7 +1121,7 @@ msgstr ""
 "をご利用の場合は通常のウィンドウに切り替えてください。そうでない場合はサイト"
 "データを許可してページをリロードしてください。"
 
-#: src/components/organisms/EventManager.re.mjs:499
+#: src/components/organisms/EventManager.re.mjs:500
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
@@ -1130,7 +1129,7 @@ msgstr ""
 "ブラウザのストレージ容量が不足しています。古いイベントデータを削除して空き容"
 "量を確保してから、再試行してください。"
 
-#: src/components/organisms/EventManager.re.mjs:502
+#: src/components/organisms/EventManager.re.mjs:503
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1139,7 +1138,7 @@ msgstr ""
 "ください。問題が続く場合は、スコアが同期されるまでページの更新を避けてくださ"
 "い。"
 
-#: src/components/organisms/EventManager.re.mjs:264
+#: src/components/organisms/EventManager.re.mjs:265
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1160,6 +1159,10 @@ msgstr ""
 #: src/components/molecules/DrawGenerator.re.mjs:109
 #~ msgid "and generate new matches for {0} players"
 #~ msgstr "{0}人のプレイヤーで新しい試合を生成"
+
+#: src/components/organisms/EventManager.re.mjs:2761
+#~ msgid "Anti-Team {0}"
+#~ msgstr "アンチチーム {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

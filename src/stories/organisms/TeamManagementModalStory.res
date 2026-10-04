@@ -1,8 +1,9 @@
 // Storybook support for TeamManagementModal.stories.tsx; the app never imports this.
 // The event manager's teams dialog: fixed partnerships ("Teams") and pairs the
-// draw must keep apart ("Anti-Teams"), each edited in a player picker. Names
-// follow EventManager, which labels teams by position ("Team 1", "Anti-Team 1").
-// Players are the shared match roster plus tonight's two walk-ins.
+// draw must keep apart ("Anti-Teams"), each edited in a player picker. One
+// team has a name of its own ("Night Owls"); the rest are named after their
+// players ("Kenji & Yuki"). Players are the shared match roster plus tonight's
+// two walk-ins.
 open StoryFixturesMatch
 
 @genType.import(("relay-runtime", "ConcreteRequest"))
@@ -19,22 +20,23 @@ let team = (id, name, members: array<int>): TeamManagementModal.teamData => {
 }
 
 let teams = [
-  team(0, "Team 1", [kenji, yuki]),
-  team(1, "Team 2", [chris, emily]),
-  team(2, "Team 3", [takumi, alexandra]),
+  team(0, None, [kenji, yuki]),
+  team(1, Some("Night Owls"), [chris, emily]),
+  team(2, None, [takumi, alexandra]),
 ]
 
 let antiTeams = [
   // A couple who would rather not partner each other.
-  team(0, "Anti-Team 1", [aiko, hiroshi]),
+  team(0, None, [aiko, hiroshi]),
   // Three newcomers who should each be paired with someone experienced.
-  team(1, "Anti-Team 2", [daniel, sarah, tom]),
+  team(1, None, [daniel, sarah, tom]),
 ]
 
-// Summaries for the Actions panel: "Team 1: Kenji Tanaka, Yuki Sato".
+// Summaries for the Actions panel: "Night Owls: Chris Chen, Emily Parker",
+// or "auto: ..." for a team named after its players.
 let describe = (players: array<Rating.Player.t<'a>>, teams: array<TeamManagementModal.teamData>) =>
   teams->Array.map(team =>
-    team.name ++
+    team.name->Option.getOr("auto") ++
     ": " ++
     team.playerIds
     ->Array.filterMap(id => players->Array.find(p => p.id == id)->Option.map(p => p.name))

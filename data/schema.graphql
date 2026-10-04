@@ -1180,6 +1180,13 @@ type Message {
   createdAt: String!
   id: ID!
   isRead: Boolean!
+
+  """
+  Whether the person a private message went to has read it: their inbox read
+   cursor has reached it. Only ever true on the viewer's own copy of a message
+   they sent ("<viewer>.sent.direct"); false on every other row.
+  """
+  isReadByRecipient: Boolean!
   payload: String
   topic: String!
 }
@@ -1308,14 +1315,18 @@ type Mutation {
   Merge a club's events into one: the kept event takes the others'
    attendees (each person keeps one place, payments and all) and match results,
    covers all their times, gets the most capacity in use at once, and adds their
-   details to its own. The others are cancelled and their links lead to it;
-   their chat stays with them. The viewer, a full member of the club, becomes
-   its owner, and everyone on it is told. Only events of one club, at one venue
-   and for one sport, whose times overlap or meet with no gap. Error codes:
-   NOT_LOGGED_IN, NOT_ALLOWED, TOO_FEW, DIFFERENT_CLUB, DIFFERENT_VENUE,
-   DIFFERENT_SPORT, NOT_CONTIGUOUS, UNAVAILABLE (missing, cancelled, already
-   merged, or a venue's session), PAYMENT_CONFLICT (someone has payments on two
-   of them), OWNER_CONFLICT (the viewer already hosts an identical event).
+   details to its own. It keeps its host and settings. The others are cancelled
+   and their links lead to it; their chat stays with them. The viewer must be a
+   full member of the club, and everyone on the merged event is told. Only
+   events of one club, at one venue and for one sport, whose times overlap or
+   meet with no gap. Everyone moving onto the kept event is placed by its join
+   gate as a new RSVP would be: those it wouldn't admit (its level, Smart RSVP,
+   its price) go on its pending list. Error codes: NOT_LOGGED_IN, NOT_ALLOWED,
+   TOO_FEW, DIFFERENT_CLUB, DIFFERENT_VENUE, DIFFERENT_SPORT, NOT_CONTIGUOUS,
+   UNAVAILABLE (missing, cancelled, already merged, or a venue's session),
+   PAYMENT_CONFLICT (someone has payments on two of them), OWNER_CONFLICT (the
+   kept event's host also hosts an absorbed event with its title at the merged
+   start).
   """
   mergeEvents(input: MergeEventsInput!): MergeEventsResult!
   processEventPayment(eventId: ID!): ProcessEventPaymentResult!

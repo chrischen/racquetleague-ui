@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { make as ViewerRsvpStatusStory, query } from "./ViewerRsvpStatusStory.gen";
 
-// The join / leave link on the legacy event RSVP list (EventRsvps). It reads
+// The join / leave link from the legacy event RSVP list (since removed). It reads
 // the viewer from GlobalQuery's context: signed out, it asks the visitor to
 // log in with LINE.
 const meta = {

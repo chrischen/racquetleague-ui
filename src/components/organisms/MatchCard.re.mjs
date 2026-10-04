@@ -551,7 +551,7 @@ function MatchCard(props) {
                                                                       debug: debug
                                                                     }, player.id);
                                                         }),
-                                                    className: playersClass + " " + ScoreModal.playerRowDark
+                                                    className: playersClass
                                                   })
                                             ],
                                             className: "flex items-center gap-2 lg:gap-1.5 min-w-0"
@@ -647,7 +647,7 @@ function MatchCard(props) {
                                                                       debug: debug
                                                                     }, player.id);
                                                         }),
-                                                    className: playersClass + " " + ScoreModal.playerRowDark + " lg:order-1"
+                                                    className: playersClass + " lg:order-1"
                                                   })
                                             ],
                                             className: "flex items-center gap-2 lg:gap-1.5 min-w-0"

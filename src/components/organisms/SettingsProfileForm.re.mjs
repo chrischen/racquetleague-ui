@@ -19,7 +19,6 @@ import * as RatingSourceChip from "../molecules/RatingSourceChip.re.mjs";
 import * as PushNotifications from "../shared/PushNotifications.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as ReceivingEmailsCard from "./ReceivingEmailsCard.re.mjs";
-import * as SeekingPartnerInput from "./SeekingPartnerInput.re.mjs";
 import * as AppContext from "../layouts/appContext";
 import * as RescriptRelay_Fragment from "rescript-relay/src/RescriptRelay_Fragment.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
@@ -623,14 +622,6 @@ function SettingsProfileForm(props) {
                                                                                 ]
                                                                               })
                                                                       ]
-                                                                    }),
-                                                                JsxRuntime.jsx("div", {
-                                                                      children: JsxRuntime.jsx(SeekingPartnerInput.make, {
-                                                                            seekingPartner: undefined,
-                                                                            onChange: (function (param) {
-                                                                                
-                                                                              })
-                                                                          })
                                                                     })
                                                               ],
                                                               className: "px-4 pb-4 pt-6 space-y-6"

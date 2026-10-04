@@ -5,9 +5,36 @@ open Rating
 
 type teamData = {
   id: int,
-  name: string,
+  // None: the team is named after its players (autoName).
+  name: option<string>,
   playerIds: array<string>,
 }
+
+// The name of a team nobody has named: its players' first names, "Kenji &
+// Aiko", or "Kenji, Aiko & Yuki". Players who share a first name add their
+// last initial: "Kenji T. & Kenji W.".
+let autoName = (names: array<string>): string => {
+  let words = name => name->String.trim->String.split(" ")->Array.filter(w => w != "")
+  let first = name => words(name)->Array.get(0)->Option.getOr(name->String.trim)
+  let short = names->Array.map(name => {
+    let given = first(name)
+    let shared = names->Array.filter(other => first(other) == given)->Array.length > 1
+    switch (shared, words(name)->Array.at(-1)) {
+    | (true, Some(last)) if words(name)->Array.length > 1 =>
+      given ++ " " ++ last->String.charAt(0) ++ "."
+    | _ => given
+    }
+  })
+  switch short->Array.at(-1) {
+  | Some(last) if short->Array.length > 1 =>
+    short->Array.slice(~start=0, ~end=short->Array.length - 1)->Array.join(", ") ++ " & " ++ last
+  | _ => short->Array.join("")
+  }
+}
+
+// The players' names for a list of ids, in the order given.
+let namesOf = (players: array<Player.t<'a>>, ids: array<string>) =>
+  ids->Array.filterMap(id => players->Array.find(p => p.id == id))->Array.map(p => p.name)
 
 module TeamEditor = {
   @react.component
@@ -18,10 +45,12 @@ module TeamEditor = {
     ~onCancel: unit => unit,
   ) => {
     let ts = Lingui.UtilString.t
-    let (name, setName) = React.useState(() => team.name)
+    let (name, setName) = React.useState(() => team.name->Option.getOr(""))
     let (selectedPlayerIds, setSelectedPlayerIds) = React.useState(() =>
       team.playerIds->Set.fromArray
     )
+    // What a blank name will show, following the players as they're picked.
+    let generatedName = autoName(players->namesOf(selectedPlayerIds->Set.values->Array.fromIterator))
 
     let handleTogglePlayer = (playerId: string) => {
       setSelectedPlayerIds(prev => {
@@ -36,9 +65,10 @@ module TeamEditor = {
     }
 
     let handleSave = () => {
+      let trimmed = name->String.trim
       onSave({
         id: team.id,
-        name,
+        name: trimmed == "" ? None : Some(trimmed),
         playerIds: selectedPlayerIds->Set.values->Array.fromIterator,
       })
     }
@@ -74,8 +104,11 @@ module TeamEditor = {
                 setName(_ => value)
               }}
               className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder={ts`Enter team name`}
+              placeholder={generatedName == "" ? ts`Enter team name` : generatedName}
             />
+            <p className="mt-1 text-xs text-slate-500">
+              {t`Leave blank to name the team after its players.`}
+            </p>
           </div>
           // Players
           <div>
@@ -136,10 +169,7 @@ module TeamEditor = {
           </button>
           <button
             onClick={_ => handleSave()}
-            disabled={name->String.trim == ""}
-            className={name->String.trim == ""
-              ? "px-6 py-2 rounded-lg font-medium transition-colors shadow-md bg-slate-300 text-slate-500 cursor-not-allowed"
-              : "px-6 py-2 rounded-lg font-medium transition-colors shadow-md bg-blue-600 text-white hover:bg-blue-700"}>
+            className="px-6 py-2 rounded-lg font-medium transition-colors shadow-md bg-blue-600 text-white hover:bg-blue-700">
             {t`Save Team`}
           </button>
         </div>
@@ -166,7 +196,7 @@ let make = (
   let handleCreateTeam = () => {
     let newTeam: teamData = {
       id: Js.Date.now()->Float.toInt,
-      name: activeTab == #teams ? ts`New Team` : ts`New Anti-Team`,
+      name: None,
       playerIds: [],
     }
     setEditingTeam(_ => Some(newTeam))
@@ -275,7 +305,14 @@ let make = (
                     className="flex items-center gap-3 p-4 bg-slate-50 rounded-lg border border-slate-200">
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-slate-800">
-                        {team.name->React.string}
+                        {switch team.name {
+                        | Some(name) => name
+                        | None =>
+                          switch autoName(players->namesOf(team.playerIds)) {
+                          | "" => activeTab == #teams ? ts`New Team` : ts`New Anti-Team`
+                          | generated => generated
+                          }
+                        }->React.string}
                       </div>
                       <div className="text-sm text-slate-600">
                         {

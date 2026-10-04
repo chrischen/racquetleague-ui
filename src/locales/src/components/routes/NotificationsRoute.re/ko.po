@@ -13,20 +13,24 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr "이벤트에 추가됨"
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr "이벤트 취소됨"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr "이벤트 취소 해제됨"
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "이벤트 업데이트"
+
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr "호스트 메시지"
 
@@ -34,23 +38,23 @@ msgstr "호스트 메시지"
 msgid "Inbox"
 msgstr "받은 편지함"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr "초대"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr "이벤트 초대"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr "참가함"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr "클럽 가입됨"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr "이벤트 나감"
 
@@ -58,7 +62,7 @@ msgstr "이벤트 나감"
 msgid "New Comment"
 msgstr "새 댓글"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr "새 메시지"
 
@@ -66,7 +70,7 @@ msgstr "새 메시지"
 msgid "Nothing here yet"
 msgstr "아직 아무것도 없습니다"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr "알림"
 
@@ -74,11 +78,11 @@ msgstr "알림"
 msgid "Notifications"
 msgstr "알림"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr "대기열 해제"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr "이벤트에서 제거됨"
 

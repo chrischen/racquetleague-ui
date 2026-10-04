@@ -35,6 +35,10 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+    // Vite 5.2.8 caches which files exist, so a file created after the
+    // server starts is served untransformed until a restart. Later Vite
+    // versions turn this cache off by default.
+    fs: { cachedChecks: false },
   },
   worker: {
     // The HiGHS solver worker (src/lib/rating/solver/highsWorker.ts) imports

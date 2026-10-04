@@ -8,6 +8,7 @@ import * as Js_math from "rescript/lib/es6/js_math.js";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as CostModel from "../../lib/rating/solver/CostModel.re.mjs";
+import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as RoundHeader from "../molecules/RoundHeader.re.mjs";
@@ -1287,11 +1288,17 @@ function EventManager(props) {
             setTeams(function (param) {
                   return Util.NonEmptyArray.fromArray(storedTeams);
                 });
+            setTeamNames(function (param) {
+                  return EventManagerPersistence.loadTeamNames(data.id);
+                });
           }
           var storedAntiTeams = EventManagerPersistence.loadAntiTeams(data.id);
           if (storedAntiTeams.length > 0) {
             setAntiTeams(function (param) {
                   return Util.NonEmptyArray.fromArray(storedAntiTeams);
+                });
+            setAntiTeamNames(function (param) {
+                  return EventManagerPersistence.loadAntiTeamNames(data.id);
                 });
           }
           var storedPlayerOverrides = EventManagerPersistence.loadPlayerOverrides(data.id);
@@ -2309,7 +2316,9 @@ function EventManager(props) {
   var teamsAsData = Util.NonEmptyArray.toArray(teams).map(function (team, index) {
         return {
                 id: index,
-                name: Core__Option.getOr(teamNames[index], t`Team ${(index + 1 | 0).toString()}`),
+                name: Core__Option.flatMap(teamNames[index], (function (name) {
+                        return name;
+                      })),
                 playerIds: team.map(function (p) {
                       return p.id;
                     })
@@ -2758,7 +2767,9 @@ function EventManager(props) {
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
                                       id: index,
-                                      name: Core__Option.getOr(antiTeamNames[index], t`Anti-Team ${(index + 1 | 0).toString()}`),
+                                      name: Core__Option.flatMap(antiTeamNames[index], (function (name) {
+                                              return name;
+                                            })),
                                       playerIds: team.map(function (p) {
                                             return p.id;
                                           })
@@ -2783,15 +2794,16 @@ function EventManager(props) {
                             var newTeams = namedTeams.map(function (prim) {
                                   return prim[0];
                                 });
+                            var newTeamNames = namedTeams.map(function (prim) {
+                                  return prim[1];
+                                });
                             setTeams(function (param) {
                                   return Util.NonEmptyArray.fromArray(newTeams);
                                 });
                             setTeamNames(function (param) {
-                                  return namedTeams.map(function (prim) {
-                                              return prim[1];
-                                            });
+                                  return newTeamNames;
                                 });
-                            EventManagerPersistence.saveTeams(data.id, newTeams);
+                            EventManagerPersistence.saveTeams(data.id, newTeams, newTeamNames);
                             var namedAntiTeams = Core__Array.filterMap(updatedAntiTeams, (function (teamData) {
                                     var teamPlayers = Core__Array.filterMap(teamData.playerIds, (function (id) {
                                             return playersWithCounts.find(function (p) {
@@ -2809,15 +2821,16 @@ function EventManager(props) {
                             var newAntiTeams = namedAntiTeams.map(function (prim) {
                                   return prim[0];
                                 });
+                            var newAntiTeamNames = namedAntiTeams.map(function (prim) {
+                                  return prim[1];
+                                });
                             setAntiTeams(function (param) {
                                   return Util.NonEmptyArray.fromArray(newAntiTeams);
                                 });
                             setAntiTeamNames(function (param) {
-                                  return namedAntiTeams.map(function (prim) {
-                                              return prim[1];
-                                            });
+                                  return newAntiTeamNames;
                                 });
-                            EventManagerPersistence.saveAntiTeams(data.id, newAntiTeams);
+                            EventManagerPersistence.saveAntiTeams(data.id, newAntiTeams, newAntiTeamNames);
                             setTeamManagementOpen(function (param) {
                                   return false;
                                 });
@@ -2855,57 +2868,40 @@ function EventManager(props) {
                                                     newSet.delete(playerId);
                                                     return newSet;
                                                   });
-                                              var keepNames = function (names, teams) {
-                                                return names.filter(function (param, i) {
-                                                            return Core__Option.mapOr(Util.NonEmptyArray.toArray(teams)[i], true, (function (team) {
-                                                                          return team.some(function (p) {
-                                                                                      return p.id !== playerId;
-                                                                                    });
-                                                                        }));
+                                              var withoutPlayer = function (teams, names) {
+                                                return Util.NonEmptyArray.toArray(teams).map(function (team, i) {
+                                                              return [
+                                                                      team.filter(function (p) {
+                                                                            return p.id !== playerId;
+                                                                          }),
+                                                                      Core__Option.flatMap(names[i], (function (name) {
+                                                                              return name;
+                                                                            }))
+                                                                    ];
+                                                            }).filter(function (param) {
+                                                            return param[0].length > 0;
                                                           });
                                               };
-                                              setTeamNames(function (names) {
-                                                    return keepNames(names, teams);
+                                              var match = Belt_Array.unzip(withoutPlayer(teams, teamNames));
+                                              var updatedTeamNames = match[1];
+                                              var updatedTeams = match[0];
+                                              setTeams(function (param) {
+                                                    return Util.NonEmptyArray.fromArray(updatedTeams);
                                                   });
-                                              setAntiTeamNames(function (names) {
-                                                    return keepNames(names, antiTeams);
+                                              setTeamNames(function (param) {
+                                                    return updatedTeamNames;
                                                   });
-                                              var updatedTeams = Util.NonEmptyArray.toArray(teams).map(function (team) {
-                                                      return team.filter(function (p) {
-                                                                  return p.id !== playerId;
-                                                                });
-                                                    }).filter(function (team) {
-                                                    return team.length > 0;
+                                              EventManagerPersistence.saveTeams(data.id, updatedTeams, updatedTeamNames);
+                                              var match$1 = Belt_Array.unzip(withoutPlayer(antiTeams, antiTeamNames));
+                                              var updatedAntiTeamNames = match$1[1];
+                                              var updatedAntiTeams = match$1[0];
+                                              setAntiTeams(function (param) {
+                                                    return Util.NonEmptyArray.fromArray(updatedAntiTeams);
                                                   });
-                                              if (updatedTeams.length > 0) {
-                                                setTeams(function (param) {
-                                                      return Util.NonEmptyArray.fromArray(updatedTeams);
-                                                    });
-                                                EventManagerPersistence.saveTeams(data.id, updatedTeams);
-                                              } else {
-                                                setTeams(function (param) {
-                                                      
-                                                    });
-                                                EventManagerPersistence.saveTeams(data.id, []);
-                                              }
-                                              var updatedAntiTeams = Util.NonEmptyArray.toArray(antiTeams).map(function (team) {
-                                                      return team.filter(function (p) {
-                                                                  return p.id !== playerId;
-                                                                });
-                                                    }).filter(function (team) {
-                                                    return team.length > 0;
+                                              setAntiTeamNames(function (param) {
+                                                    return updatedAntiTeamNames;
                                                   });
-                                              if (updatedAntiTeams.length > 0) {
-                                                setAntiTeams(function (param) {
-                                                      return Util.NonEmptyArray.fromArray(updatedAntiTeams);
-                                                    });
-                                                EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams);
-                                              } else {
-                                                setAntiTeams(function (param) {
-                                                      
-                                                    });
-                                                EventManagerPersistence.saveAntiTeams(data.id, []);
-                                              }
+                                              EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams, updatedAntiTeamNames);
                                               EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers);
                                               EventManagerPersistence.saveCheckedInPlayerIds(data.id, Array.from(checkedInPlayerIds.values()).filter(function (id) {
                                                         return id !== playerId;

@@ -82,13 +82,14 @@ all three scenarios; only your RSVP on Thursday's game and the inbox differ.
 | Accepting an invite | `invited` | `/__dev/scenario/invited?to=/events/Event_thursday-doubles` |
 | Inviting with a note, the swipe deck | `invite-host` | `/__dev/scenario/invite-host?to=/events/Event_saturday-drills` |
 | Message notifications among event notifications | `messages` | `/__dev/scenario/messages?to=/notifications` |
-| Conversation states: replied (Aki), long message (Yui), waiting on them (Ken), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_ken`, `User_daniel`) |
+| Conversation states: replied, with your reply read (Aki), long message (Yui), waiting on them and unread (Ken), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_ken`, `User_daniel`) |
 
 The mocks answer the way the server does: `viewer.inbox` lists notifications
 but not your own sent messages, `viewer.directMessages` returns one
 conversation, inviting adds an invited RSVP, Claim spot turns your invite
-into a going RSVP, a reply appears in its conversation, and replying to
-Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
+into a going RSVP, a reply appears in its conversation, opening a
+conversation reads the inbox up to its latest message (the bell count drops),
+and replying to Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
 so a reply is gone once you leave the conversation, and a reload starts over. Editing
 `_invites-world.mjs` needs a dev server restart, like `_shared.mjs`.
 

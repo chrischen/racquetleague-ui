@@ -25,14 +25,15 @@ var Internal = {
 var Utils = {};
 
 var node = ((function(){
-var v0 = [
-  {
-    "alias": null,
-    "args": null,
-    "kind": "ScalarField",
-    "name": "id",
-    "storageKey": null
-  },
+var v0 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "id",
+  "storageKey": null
+},
+v1 = [
+  (v0/*: any*/),
   {
     "alias": null,
     "args": null,
@@ -61,6 +62,7 @@ return {
   "metadata": null,
   "name": "EventMergeNotes_event",
   "selections": [
+    (v0/*: any*/),
     {
       "alias": null,
       "args": null,
@@ -75,7 +77,7 @@ return {
       "kind": "LinkedField",
       "name": "mergedInto",
       "plural": false,
-      "selections": (v0/*: any*/),
+      "selections": (v1/*: any*/),
       "storageKey": null
     },
     {
@@ -85,7 +87,7 @@ return {
       "kind": "LinkedField",
       "name": "mergedFrom",
       "plural": true,
-      "selections": (v0/*: any*/),
+      "selections": (v1/*: any*/),
       "storageKey": null
     }
   ],

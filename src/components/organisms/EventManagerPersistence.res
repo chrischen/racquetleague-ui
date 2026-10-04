@@ -1008,14 +1008,47 @@ let loadTeams = (eventId: string): array<array<Player.t<'a>>> => {
   ->Option.getOr([])
 }
 
-// Save teams for an event to TinyBase
-let saveTeams = (eventId: string, teams: array<array<Player.t<'a>>>) => {
+// Team names, by team position: a string, or null for a team that takes its
+// name from its players. Each list sits beside its teams in the event's row
+// ("teamNames" by "teams", "antiTeamNames" by "antiTeams") and is written in
+// the same setRow. Rows saved before names were kept have no names cell, so
+// their teams load unnamed.
+let namesToJsonString = (names: array<option<string>>): string =>
+  names
+  ->Array.map(name => name->Option.mapOr(Js.Json.null, s => Js.Json.string(s)))
+  ->Js.Json.array
+  ->Js.Json.stringify
+
+let loadNamesCell = (eventId: string, cell: string): array<option<string>> =>
+  eventStore
+  ->TinyBase.getTable("eventState")
+  ->Js.Dict.get(eventId)
+  ->Option.flatMap(row => row->Js.Dict.get(cell))
+  ->Option.flatMap(v => v->Js.Json.decodeString)
+  ->Option.flatMap(str =>
+    try {
+      str
+      ->Js.Json.parseExn
+      ->Js.Json.decodeArray
+      ->Option.map(names => names->Array.map(name => name->Js.Json.decodeString))
+    } catch {
+    | _ => None
+    }
+  )
+  ->Option.getOr([])
+
+let loadTeamNames = (eventId: string) => loadNamesCell(eventId, "teamNames")
+let loadAntiTeamNames = (eventId: string) => loadNamesCell(eventId, "antiTeamNames")
+
+// Save teams for an event to TinyBase, with their names (see above).
+let saveTeams = (eventId: string, teams: array<array<Player.t<'a>>>, ~names: array<option<string>>) => {
   let eventsTable = eventStore->TinyBase.getTable("eventState")
   let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
 
   let teamsJson = teams->Array.map(team => team->Array.map(Player.toJson)->Js.Json.array)
   let teamsStr = teamsJson->Js.Json.array->Js.Json.stringifyAny->Option.getOr("[]")
   existingRow->Js.Dict.set("teams", teamsStr->Js.Json.string)
+  existingRow->Js.Dict.set("teamNames", names->namesToJsonString->Js.Json.string)
   eventStore->TinyBase.setRow("eventState", eventId, existingRow)
 }
 
@@ -1046,14 +1079,19 @@ let loadAntiTeams = (eventId: string): array<array<Player.t<'a>>> => {
   ->Option.getOr([])
 }
 
-// Save anti-teams for an event to TinyBase
-let saveAntiTeams = (eventId: string, antiTeams: array<array<Player.t<'a>>>) => {
+// Save anti-teams for an event to TinyBase, with their names.
+let saveAntiTeams = (
+  eventId: string,
+  antiTeams: array<array<Player.t<'a>>>,
+  ~names: array<option<string>>,
+) => {
   let eventsTable = eventStore->TinyBase.getTable("eventState")
   let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
 
   let antiTeamsJson = antiTeams->Array.map(team => team->Array.map(Player.toJson)->Js.Json.array)
   let antiTeamsStr = antiTeamsJson->Js.Json.array->Js.Json.stringifyAny->Option.getOr("[]")
   existingRow->Js.Dict.set("antiTeams", antiTeamsStr->Js.Json.string)
+  existingRow->Js.Dict.set("antiTeamNames", names->namesToJsonString->Js.Json.string)
   eventStore->TinyBase.setRow("eventState", eventId, existingRow)
 }
 

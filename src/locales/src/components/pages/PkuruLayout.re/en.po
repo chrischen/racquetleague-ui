@@ -218,7 +218,7 @@ msgstr ""
 msgid "activity is required"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr ""
 
@@ -756,7 +756,7 @@ msgstr ""
 #~ msgid "Evening"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr ""
 
@@ -788,14 +788,18 @@ msgstr ""
 msgid "Event type"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr ""
 
 #: src/components/molecules/NotificationsPreview.re.mjs:329
 #~ msgid "Event Update"
 #~ msgstr ""
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr ""
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:872
 msgid "Events"
@@ -917,7 +921,7 @@ msgstr ""
 #~ msgid "Host an event"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr ""
 
@@ -967,11 +971,11 @@ msgstr ""
 #~ msgid "Intermediate+"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr ""
 
@@ -979,11 +983,11 @@ msgstr ""
 msgid "Japan Time"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr ""
 
@@ -1003,7 +1007,7 @@ msgstr ""
 msgid "Leaderboard"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr ""
 
@@ -1138,7 +1142,7 @@ msgstr ""
 msgid "New event"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr ""
 
@@ -1187,7 +1191,7 @@ msgstr ""
 #~ msgid "Not now"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr ""
 
@@ -1201,7 +1205,7 @@ msgstr ""
 #~ msgid "NR"
 #~ msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr ""
 
@@ -1292,7 +1296,7 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr ""
 
@@ -1547,8 +1551,4 @@ msgstr ""
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:225
 msgid "You can include any additional event details like the level, max players, price, etc. in the email that you forward."
-msgstr ""
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Event Updated"
 msgstr ""

@@ -64,10 +64,10 @@ let make = (
       "rounded-lg shadow",
       compact ? "p-2" : "p-4",
       switch highlight {
-      | Playing => "bg-white opacity-20"
-      | Available => "bg-white"
-      | Queued => "bg-green-300"
-      | Break => "bg-yellow-300"
+      | Playing => "bg-white dark:bg-[#2a2b30] opacity-20"
+      | Available => "bg-white dark:bg-[#2a2b30]"
+      | Queued => "bg-green-300 dark:bg-green-900/50"
+      | Break => "bg-yellow-300 dark:bg-yellow-900/50"
       },
     ])}>
     <div className="relative flex-none">
@@ -95,7 +95,7 @@ let make = (
         </div>,
       )}
       <div
-        className="absolute -bottom-1 -right-1 flex items-center justify-center w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold border-2 border-white">
+        className="absolute -bottom-1 -right-1 flex items-center justify-center w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold border-2 border-white dark:border-[#2a2b30]">
         {player.intId->Int.toString->React.string}
       </div>
     </div>
@@ -104,8 +104,8 @@ let make = (
         className={Util.cx([
           "text-2xl font-semibold leading-6",
           switch player.gender {
-          | Rating.Gender.Female => "text-pink-500"
-          | _ => "text-gray-900"
+          | Rating.Gender.Female => "text-pink-500 dark:text-pink-400"
+          | _ => "text-gray-900 dark:text-gray-100"
           },
         ])}>
         {switch link {
@@ -125,21 +125,21 @@ let make = (
             {user.name->React.string}
             {playCount
             ->Option.map(count =>
-              <span className="ml-2 text-sm text-gray-600">
+              <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">
                 {`${count->Int.toString}`->React.string}
               </span>
             )
             ->Option.getOr(React.null)}
             {highlight == Break
               ? <Lucide.Clock
-                  className="mr-1.5 h-7 w-7 flex-shrink-0 text-gray-500" \"aria-hidden"="true"
+                  className="mr-1.5 h-7 w-7 flex-shrink-0 text-gray-500 dark:text-gray-400" \"aria-hidden"="true"
                 />
               : React.null}
             // }}
           </>
         }}
       </p>
-      <p className="mt-1 flex text-xs leading-5 text-gray-500">
+      <p className="mt-1 flex text-xs leading-5 text-gray-500 dark:text-gray-400">
         <span className="relative truncate hover:underline" />
       </p>
     </div>

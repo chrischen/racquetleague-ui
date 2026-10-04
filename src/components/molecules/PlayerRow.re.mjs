@@ -35,7 +35,7 @@ function PlayerRow(props) {
   var debug = __debug !== undefined ? __debug : false;
   var playCount = player.count;
   var isBold = winner !== undefined ? winner === props.teamSide : true;
-  var containerClassName = props.isEditing ? "flex items-center gap-2 bg-white p-2 rounded border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition-all cursor-pointer" : "flex items-center gap-1.5 flex-1 min-w-0";
+  var containerClassName = props.isEditing ? "flex items-center gap-2 bg-white dark:bg-[#2a2b30] p-2 rounded border border-slate-200 dark:border-[#3a3b40] hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all cursor-pointer" : "flex items-center gap-1.5 flex-1 min-w-0";
   var pictureUrl = Core__Option.flatMap(player.data, (function (data) {
           return Core__Option.flatMap(getUserFragmentRefs(data), (function (fragmentRefs) {
                         return use(fragmentRefs).picture;
@@ -44,9 +44,9 @@ function PlayerRow(props) {
   var match = player.gender;
   var colorClass;
   colorClass = match === "Male" ? (
-      isBold ? "text-slate-800" : "text-slate-600"
+      isBold ? "text-slate-800 dark:text-gray-100" : "text-slate-600 dark:text-gray-300"
     ) : (
-      isBold ? "text-pink-700" : "text-pink-600"
+      isBold ? "text-pink-700 dark:text-pink-300" : "text-pink-600 dark:text-pink-400"
     );
   var weightClass = isBold ? "font-bold" : "font-normal";
   return JsxRuntime.jsxs("div", {
@@ -83,11 +83,11 @@ function PlayerRow(props) {
                                         ]
                                       }) : null
                               ],
-                              className: "flex items-center gap-1.5 text-xs text-slate-500"
+                              className: "flex items-center gap-1.5 text-xs text-slate-500 dark:text-gray-400"
                             }),
                         debug ? JsxRuntime.jsx("div", {
                                 children: "μ: " + player.rating.mu.toFixed(2) + " σ: " + player.rating.sigma.toFixed(2),
-                                className: "text-xs text-slate-400 font-mono"
+                                className: "text-xs text-slate-400 dark:text-gray-500 font-mono"
                               }) : null
                       ],
                       className: "flex flex-col min-w-0 flex-1"

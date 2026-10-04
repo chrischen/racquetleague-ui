@@ -117,6 +117,7 @@ function hasOpenSpots(edge) {
 }
 
 function PkEventsList$Day(props) {
+  var __isPast = props.isPast;
   var triggerLabel = props.triggerLabel;
   var __requireProfile = props.requireProfile;
   var __showInlineCourts = props.showInlineCourts;
@@ -135,6 +136,7 @@ function PkEventsList$Day(props) {
   var requireProfile = __requireProfile !== undefined ? __requireProfile : (function (action) {
         action();
       });
+  var isPast = __isPast !== undefined ? __isPast : false;
   var y = (date.getFullYear() | 0).toString();
   var m = ((date.getMonth() | 0) + 1 | 0).toString().padStart(2, "0");
   var d = (date.getDate() | 0).toString().padStart(2, "0");
@@ -256,33 +258,33 @@ function PkEventsList$Day(props) {
                   };
                   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
                               children: [
-                                JsxRuntime.jsx(PkEventsAvailabilityDay.make, {
-                                      data: availabilityData,
-                                      localDate: isoDate,
-                                      dateGroup: label,
-                                      activityId: Core__Option.getOr(activityId, defaultActivityId),
-                                      onRefetchNeeded: onAvailabilityRefetchNeeded,
-                                      isLoggedIn: isLoggedIn,
-                                      onCreateEvent: (function (intent) {
-                                          navigate(createHref([
-                                                    [
-                                                      "date",
-                                                      isoDate
-                                                    ],
-                                                    [
-                                                      "startHour",
-                                                      intent.start.toString()
-                                                    ],
-                                                    [
-                                                      "endHour",
-                                                      intent.end.toString()
-                                                    ]
-                                                  ]), undefined);
-                                        }),
-                                      renderHeader: renderHeader,
-                                      requireProfile: requireProfile,
-                                      triggerLabel: triggerLabel
-                                    }),
+                                isPast ? renderHeader(null) : JsxRuntime.jsx(PkEventsAvailabilityDay.make, {
+                                        data: availabilityData,
+                                        localDate: isoDate,
+                                        dateGroup: label,
+                                        activityId: Core__Option.getOr(activityId, defaultActivityId),
+                                        onRefetchNeeded: onAvailabilityRefetchNeeded,
+                                        isLoggedIn: isLoggedIn,
+                                        onCreateEvent: (function (intent) {
+                                            navigate(createHref([
+                                                      [
+                                                        "date",
+                                                        isoDate
+                                                      ],
+                                                      [
+                                                        "startHour",
+                                                        intent.start.toString()
+                                                      ],
+                                                      [
+                                                        "endHour",
+                                                        intent.end.toString()
+                                                      ]
+                                                    ]), undefined);
+                                          }),
+                                        renderHeader: renderHeader,
+                                        requireProfile: requireProfile,
+                                        triggerLabel: triggerLabel
+                                      }),
                                 showInlineCourts ? JsxRuntime.jsx(PkEventsDayFeed.make, {
                                         data: availabilityData,
                                         localDate: isoDate,
@@ -514,7 +516,10 @@ function PkEventsList(props) {
                                       shouldHideEvent: shouldHideEvent,
                                       showInlineCourts: showInlineCourts,
                                       requireProfile: availabilityGate.require,
-                                      triggerLabel: match[3]
+                                      triggerLabel: match[3],
+                                      isPast: Core__Option.mapOr(Core__Int.fromString(key, undefined), false, (function (n) {
+                                              return n < 0;
+                                            }))
                                     })
                               ];
                       }));

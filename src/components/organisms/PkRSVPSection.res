@@ -251,7 +251,6 @@ let make = (
   }
 
   let rsvps = eventData.rsvps->Fragment.getConnectionNodes
-  Js.log(rsvps)
   let maxRsvps = eventData.maxRsvps->Option.getOr(0)
   let minRating = eventData.minRating
   let activitySlug = eventData.activity->Option.flatMap(a => a.slug)
@@ -443,14 +442,10 @@ let make = (
 
   let maleMedianMu = medianMu(maleMus)
   let femaleMedianMu = medianMu(femaleMus)
-  let maleMedianDuprStr =
-    maleMedianMu
-    ->Option.map(mu => mu->Rating.guessDupr->Js.Float.toFixedWithPrecision(~digits=1))
-    ->Option.getOr("—")
-  let femaleMedianDuprStr =
-    femaleMedianMu
-    ->Option.map(mu => mu->Rating.guessDupr->Js.Float.toFixedWithPrecision(~digits=1))
-    ->Option.getOr("—")
+  // The medians as shown, on the DUPR scale to one decimal.
+  let shownDupr = mu => mu->Rating.guessDupr->Js.Float.toFixedWithPrecision(~digits=1)
+  let maleMedianDuprStr = maleMedianMu->Option.map(shownDupr)->Option.getOr("—")
+  let femaleMedianDuprStr = femaleMedianMu->Option.map(shownDupr)->Option.getOr("—")
   let totalWithGender = maleMus->Array.length + femaleMus->Array.length
   let malePct =
     totalWithGender > 0
@@ -458,11 +453,14 @@ let make = (
           Float.fromInt(maleMus->Array.length) /. Float.fromInt(totalWithGender) *. 100.,
         )->Float.toInt
       : 50
+  // The gap between the two medians as shown. Converting the difference
+  // itself would add guessDupr's offset (about 3.5) to it.
   let genderGapStr = switch (maleMedianMu, femaleMedianMu) {
   | (Some(m), Some(f)) =>
-    let gap = Js.Math.abs_float(m -. f)->Rating.guessDupr
-    if gap < 0.1 {
-      "even"
+    let shown = mu => mu->shownDupr->Float.fromString->Option.getOr(0.)
+    let gap = Js.Math.abs_float(shown(m) -. shown(f))
+    if gap < 0.05 {
+      ts`even`
     } else {
       "Δ" ++ gap->Js.Float.toFixedWithPrecision(~digits=1)
     }
@@ -595,8 +593,10 @@ let make = (
             maxRsvps > 0 ? "/" ++ Int.toString(maxRsvps) : ""
           )} joined`
         ) ++
-        (waitlistCount > 0 ? ts` · +${Int.toString(waitlistCount)} waitlist` : "") ++ (
-          pendingCount > 0 ? ts` · ${Int.toString(pendingCount)} pending` : ""
+        // The space before each separator sits outside the message: Lingui
+        // trims a message's edge spaces.
+        (waitlistCount > 0 ? " " ++ ts`· +${Int.toString(waitlistCount)} waitlist` : "") ++ (
+          pendingCount > 0 ? " " ++ ts`· ${Int.toString(pendingCount)} pending` : ""
         ))->React.string}
       </span>
     </div>

@@ -10,8 +10,6 @@ import * as JsxRuntime from "react/jsx-runtime";
 import { t } from '@lingui/macro'
 ;
 
-var playerRowDark = "dark:[&_span.text-slate-800]:text-gray-100 dark:[&_span.text-slate-600]:text-gray-300 dark:[&_span.text-pink-700]:text-pink-300 dark:[&_span.text-pink-600]:text-pink-400 dark:[&_.text-slate-500]:text-gray-400";
-
 function ScoreModal(props) {
   var getUserFragmentRefs = props.getUserFragmentRefs;
   var onClose = props.onClose;
@@ -249,7 +247,7 @@ function ScoreModal(props) {
                                     className: "space-y-3"
                                   })
                             ],
-                            className: "p-6 space-y-6 " + playerRowDark
+                            className: "p-6 space-y-6"
                           }),
                       JsxRuntime.jsxs("div", {
                             children: [
@@ -295,7 +293,6 @@ function ScoreModal(props) {
 var make = ScoreModal;
 
 export {
-  playerRowDark ,
   make ,
 }
 /*  Not a pure module */

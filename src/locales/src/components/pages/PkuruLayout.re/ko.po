@@ -190,7 +190,7 @@ msgstr "종목"
 msgid "activity is required"
 msgstr "종목이 필요합니다"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:147
 msgid "Added to Event"
 msgstr "이벤트에 추가됨"
 
@@ -569,7 +569,7 @@ msgid "Enter the event details yourself or ask the assistant to fill them in."
 msgstr ""
 "이벤트 세부 정보를 직접 입력하거나 어시스턴트에게 채워 달라고 요청하세요."
 
-#: src/components/molecules/NotificationRow.re.mjs:135
+#: src/components/molecules/NotificationRow.re.mjs:137
 msgid "Event Canceled"
 msgstr "이벤트 취소됨"
 
@@ -597,10 +597,14 @@ msgstr "이벤트 제목"
 msgid "Event type"
 msgstr "이벤트 유형"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
-#: src/components/molecules/NotificationRow.re.mjs:140
+#: src/components/molecules/NotificationRow.re.mjs:139
+#: src/components/molecules/NotificationRow.re.mjs:142
 msgid "Event Uncanceled"
 msgstr "이벤트 취소 해제됨"
+
+#: src/components/molecules/NotificationRow.re.mjs:129
+msgid "Event Updated"
+msgstr "이벤트 업데이트"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:872
 msgid "Events"
@@ -703,7 +707,7 @@ msgstr ""
 msgid "Hold RSVPs"
 msgstr "RSVP 보류"
 
-#: src/components/molecules/NotificationRow.re.mjs:143
+#: src/components/molecules/NotificationRow.re.mjs:145
 msgid "Host Message"
 msgstr "호스트 메시지"
 
@@ -728,11 +732,11 @@ msgstr "설치"
 msgid "Install Pkuru.com App"
 msgstr "Pkuru.com 앱 설치"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:133
 msgid "Invitation"
 msgstr "초대"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:153
 msgid "Invited to Event"
 msgstr "이벤트 초대"
 
@@ -740,11 +744,11 @@ msgstr "이벤트 초대"
 msgid "Japan Time"
 msgstr "일본 시간"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:149
 msgid "Joined"
 msgstr "참가함"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "Joined Club"
 msgstr "클럽 가입됨"
 
@@ -760,7 +764,7 @@ msgstr "한국 시간"
 msgid "Leaderboard"
 msgstr "리더보드"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:151
 msgid "Left Event"
 msgstr "이벤트 나감"
 
@@ -859,7 +863,7 @@ msgstr "새 댓글"
 msgid "New event"
 msgstr "새 이벤트"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:131
 msgid "New message"
 msgstr "새 메시지"
 
@@ -900,7 +904,7 @@ msgstr "최소값 없음"
 msgid "No notifications"
 msgstr "알림 없음"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Notification"
 msgstr "알림"
 
@@ -910,7 +914,7 @@ msgstr "알림"
 msgid "Notifications"
 msgstr "알림"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "Off Waitlist"
 msgstr "대기열 해제"
 
@@ -984,7 +988,7 @@ msgstr "레크리에이션"
 msgid "Remove"
 msgstr "제거"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Removed from Event"
 msgstr "이벤트에서 제거됨"
 
@@ -1632,7 +1636,3 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Event Updated"
-msgstr "이벤트 업데이트"

@@ -37,7 +37,7 @@ let make = (
   }
 
   let containerClassName = if isEditing {
-    "flex items-center gap-2 bg-white p-2 rounded border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition-all cursor-pointer"
+    "flex items-center gap-2 bg-white dark:bg-[#2a2b30] p-2 rounded border border-slate-200 dark:border-[#3a3b40] hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all cursor-pointer"
   } else {
     "flex items-center gap-1.5 flex-1 min-w-0"
   }
@@ -62,15 +62,15 @@ let make = (
       <span
         className={
           let colorClass = switch player.gender {
-          | Female => isBold ? "text-pink-700" : "text-pink-600"
-          | Male => isBold ? "text-slate-800" : "text-slate-600"
+          | Female => isBold ? "text-pink-700 dark:text-pink-300" : "text-pink-600 dark:text-pink-400"
+          | Male => isBold ? "text-slate-800 dark:text-gray-100" : "text-slate-600 dark:text-gray-300"
           }
           let weightClass = isBold ? "font-bold" : "font-normal"
           `text-base ${weightClass} ${colorClass} truncate leading-tight`
         }>
         {player.name->React.string}
       </span>
-      <div className="flex items-center gap-1.5 text-xs text-slate-500">
+      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-gray-400">
         <span className="font-mono"> {("#" ++ player.intId->Int.toString)->React.string} </span>
         {playCount > 0
           ? <>
@@ -81,7 +81,7 @@ let make = (
           : React.null}
       </div>
       {debug
-        ? <div className="text-xs text-slate-400 font-mono">
+        ? <div className="text-xs text-slate-400 dark:text-gray-500 font-mono">
             {`μ: ${player.rating.mu->Float.toFixed(
                 ~digits=2,
               )} σ: ${player.rating.sigma->Float.toFixed(~digits=2)}`->React.string}

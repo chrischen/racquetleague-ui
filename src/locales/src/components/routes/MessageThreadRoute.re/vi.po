@@ -13,82 +13,86 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Invitation thread"
 msgstr "Cuộc trò chuyện mời"
 
-#: src/components/organisms/MessageThread.re.mjs:646
+#: src/components/organisms/MessageThread.re.mjs:706
 msgid "Invited you"
 msgstr "Đã mời bạn"
 
-#: src/components/organisms/MessageThread.re.mjs:663
+#: src/components/organisms/MessageThread.re.mjs:723
 msgid "Message"
 msgstr "Tin nhắn"
 
-#: src/components/organisms/MessageThread.re.mjs:768
+#: src/components/organisms/MessageThread.re.mjs:829
 msgid "Message thread"
 msgstr "Cuộc trò chuyện"
 
-#: src/components/organisms/MessageThread.re.mjs:725
+#: src/components/organisms/MessageThread.re.mjs:786
 msgid "Messages with {name}"
 msgstr "Tin nhắn với {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:756
+#: src/components/organisms/MessageThread.re.mjs:817
 msgid "No recent messages with this person."
 msgstr "Không có tin nhắn gần đây với người này."
 
-#: src/components/pages/MessageThreadPage.re.mjs:104
+#: src/components/pages/MessageThreadPage.re.mjs:112
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/components/organisms/MessageThread.re.mjs:188
+#: src/components/organisms/MessageThread.re.mjs:554
+msgid "Read"
+msgstr "Đã xem"
+
+#: src/components/organisms/MessageThread.re.mjs:209
 msgid "Reply to {name}"
 msgstr "Trả lời {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Send"
 msgstr "Gửi"
 
-#: src/components/organisms/MessageThread.re.mjs:220
+#: src/components/organisms/MessageThread.re.mjs:241
 msgid "Sending"
 msgstr "Đang gửi"
 
-#: src/components/organisms/MessageThread.re.mjs:53
+#: src/components/organisms/MessageThread.re.mjs:74
 msgid "Sign in to reply."
 msgstr "Đăng nhập để trả lời."
 
-#: src/components/organisms/MessageThread.re.mjs:49
+#: src/components/organisms/MessageThread.re.mjs:70
 msgid "That message is no longer available, so it can't be answered."
 msgstr "Tin nhắn này không còn khả dụng nên không thể trả lời."
 
-#: src/components/organisms/MessageThread.re.mjs:51
+#: src/components/organisms/MessageThread.re.mjs:72
 msgid "That message is too long."
 msgstr "Tin nhắn quá dài."
 
-#: src/components/organisms/MessageThread.re.mjs:433
+#: src/components/organisms/MessageThread.re.mjs:454
 msgid "View"
 msgstr "Xem"
 
-#: src/components/organisms/MessageThread.re.mjs:575
+#: src/components/organisms/MessageThread.re.mjs:608
 msgid "View event"
 msgstr "Xem sự kiện"
 
-#: src/components/organisms/MessageThread.re.mjs:47
+#: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr "Vui lòng nhập tin nhắn trước."
 
-#: src/components/organisms/MessageThread.re.mjs:196
+#: src/components/organisms/MessageThread.re.mjs:217
 msgid "Write a reply"
 msgstr "Viết trả lời"
 
-#: src/components/organisms/MessageThread.re.mjs:733
+#: src/components/organisms/MessageThread.re.mjs:794
 msgid "You can reply once {firstName} writes back."
 msgstr "Bạn có thể trả lời khi {firstName} nhắn lại."
 
-#: src/components/organisms/MessageThread.re.mjs:654
+#: src/components/organisms/MessageThread.re.mjs:714
 msgid "You invited them"
 msgstr "Bạn đã mời họ"
 
-#: src/components/organisms/MessageThread.re.mjs:55
+#: src/components/organisms/MessageThread.re.mjs:76
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "Không thể gửi trả lời. Vui lòng thử lại."

@@ -22,12 +22,12 @@ msgstr "{0} {matchText}"
 msgid "{0} of {1} checked in"
 msgstr "{0}/{1} 체크인"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:379
+#: src/components/organisms/TeamManagementModal.re.mjs:436
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:127
 msgid "{0} player"
 msgstr "{0}명"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:380
+#: src/components/organisms/TeamManagementModal.re.mjs:437
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:128
 msgid "{0} players"
 msgstr "{0}명"
@@ -36,7 +36,7 @@ msgstr "{0}명"
 msgid "{0} ratings"
 msgstr "{0}개의 평점"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:378
+#: src/components/organisms/TeamManagementModal.re.mjs:435
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:126
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
@@ -119,11 +119,7 @@ msgstr "체크인한 모든 플레이어가 이미 이 라운드에 있습니다
 msgid "Alternate favourite/underdog roles"
 msgstr "강자/약자 역할 교대"
 
-#: src/components/organisms/RoundRobin.re.mjs:944
-msgid "Anti-Team {0}"
-msgstr "안티팀 {0}"
-
-#: src/components/organisms/TeamManagementModal.re.mjs:337
+#: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "안티팀"
 
@@ -162,7 +158,7 @@ msgstr "보정 중"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/SeedAdjustModal.re.mjs:291
 #: src/components/organisms/PlayerSettingsModal.re.mjs:174
-#: src/components/organisms/TeamManagementModal.re.mjs:152
+#: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 msgid "Cancel"
 msgstr "취소"
@@ -172,8 +168,8 @@ msgid "Classic round-robin draws"
 msgstr "클래식 라운드 로빈 대진"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:63
-#: src/components/organisms/TeamManagementModal.re.mjs:52
-#: src/components/organisms/TeamManagementModal.re.mjs:314
+#: src/components/organisms/TeamManagementModal.re.mjs:96
+#: src/components/organisms/TeamManagementModal.re.mjs:361
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:57
 msgid "Close"
 msgstr "닫기"
@@ -216,23 +212,23 @@ msgstr "코트 {0} - 편집 중"
 msgid "Courts:"
 msgstr "코트:"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:302
+#: src/components/organisms/TeamManagementModal.re.mjs:349
 msgid "Create and manage player teams"
 msgstr "플레이어 팀 만들기 및 관리"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Anti-Team"
 msgstr "안티팀 만들기"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:437
+#: src/components/organisms/TeamManagementModal.re.mjs:494
 msgid "Create Team"
 msgstr "팀 만들기"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first anti-team to prevent players from pairing"
 msgstr "플레이어 페어링을 방지하기 위해 첫 번째 안티팀을 만드세요"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:361
+#: src/components/organisms/TeamManagementModal.re.mjs:408
 msgid "Create your first team to get started"
 msgstr "시작하려면 첫 번째 팀을 만드세요"
 
@@ -269,7 +265,7 @@ msgstr "경기 삭제"
 msgid "Delete seed adjustment"
 msgstr "시드 조정 삭제"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:404
+#: src/components/organisms/TeamManagementModal.re.mjs:461
 msgid "Delete team"
 msgstr "팀 삭제"
 
@@ -299,11 +295,11 @@ msgstr ""
 msgid "Edit match"
 msgstr "경기 편집"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:392
+#: src/components/organisms/TeamManagementModal.re.mjs:449
 msgid "Edit team"
 msgstr "팀 편집"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:42
+#: src/components/organisms/TeamManagementModal.re.mjs:86
 msgid "Edit Team"
 msgstr "팀 편집"
 
@@ -311,15 +307,15 @@ msgstr "팀 편집"
 msgid "Enter each guest player's name on a new line"
 msgstr "각 게스트 플레이어 이름을 새 줄에 입력하세요"
 
-#: src/components/organisms/ScoreModal.re.mjs:116
+#: src/components/organisms/ScoreModal.re.mjs:114
 msgid "Enter Match Score"
 msgstr "경기 점수 입력"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:71
+#: src/components/organisms/TeamManagementModal.re.mjs:115
 msgid "Enter team name"
 msgstr "팀 이름 입력"
 
-#: src/components/organisms/ScoreModal.re.mjs:261
+#: src/components/organisms/ScoreModal.re.mjs:259
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
@@ -429,7 +425,11 @@ msgstr "John Smith"
 msgid "Last Round"
 msgstr "지난 라운드"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/TeamManagementModal.re.mjs:126
+msgid "Leave blank to name the team after its players."
+msgstr "비워 두면 선수 이름으로 팀 이름이 지정됩니다."
+
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr "패배 팀 (팀 {0})"
 
@@ -477,7 +477,7 @@ msgstr "이름"
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} {courtText}에 {0}명의 플레이어가 필요합니다. 현재 {2}명 체크인."
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Anti-Team"
 msgstr "새 안티팀"
 
@@ -485,11 +485,11 @@ msgstr "새 안티팀"
 msgid "New seed — deals different matches"
 msgstr "새 시드 — 다른 경기를 배정합니다"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:212
+#: src/components/organisms/TeamManagementModal.re.mjs:422
 msgid "New Team"
 msgstr "새 팀"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No anti-teams yet"
 msgstr "아직 안티팀이 없습니다"
 
@@ -501,11 +501,11 @@ msgstr "가능한 플레이어 없음"
 msgid "No preference"
 msgstr "선호 없음"
 
-#: src/components/organisms/ScoreModal.re.mjs:270
+#: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
 msgstr "점수 없음"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:357
+#: src/components/organisms/TeamManagementModal.re.mjs:404
 msgid "No teams yet"
 msgstr "아직 팀이 없습니다"
 
@@ -676,7 +676,7 @@ msgstr "실력이 균형잡힌 팀으로 라운드 로빈."
 msgid "Save"
 msgstr "저장"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:445
+#: src/components/organisms/TeamManagementModal.re.mjs:502
 msgid "Save & Close"
 msgstr "저장 & 닫기"
 
@@ -684,7 +684,7 @@ msgstr "저장 & 닫기"
 msgid "Save Changes"
 msgstr "변경 사항 저장"
 
-#: src/components/organisms/ScoreModal.re.mjs:278
+#: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "점수 저장"
 
@@ -692,7 +692,7 @@ msgstr "점수 저장"
 msgid "Save Seed Adjustments"
 msgstr "시드 조정 저장"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:159
+#: src/components/organisms/TeamManagementModal.re.mjs:207
 msgid "Save Team"
 msgstr "팀 저장"
 
@@ -736,8 +736,7 @@ msgstr "전략"
 msgid "Strategy:"
 msgstr "전략:"
 
-#: src/components/organisms/ScoreModal.re.mjs:80
-#: src/components/organisms/RoundRobin.re.mjs:683
+#: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "팀 {0}"
 
@@ -749,15 +748,15 @@ msgstr "팀 1"
 msgid "TEAM 2"
 msgstr "팀 2"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:298
+#: src/components/organisms/TeamManagementModal.re.mjs:345
 msgid "Team Management"
 msgstr "팀 관리"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:86
+#: src/components/organisms/TeamManagementModal.re.mjs:134
 msgid "Team Members ({0})"
 msgstr "팀 멤버 ({0})"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:66
+#: src/components/organisms/TeamManagementModal.re.mjs:110
 msgid "Team Name"
 msgstr "팀 이름"
 
@@ -765,7 +764,7 @@ msgstr "팀 이름"
 msgid "Team split"
 msgstr "팀 구성"
 
-#: src/components/organisms/TeamManagementModal.re.mjs:326
+#: src/components/organisms/TeamManagementModal.re.mjs:373
 msgid "Teams"
 msgstr "팀"
 
@@ -824,7 +823,7 @@ msgstr ""
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/ScoreModal.re.mjs:81
+#: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "승리 팀 (팀 {0})"
 
@@ -835,6 +834,10 @@ msgstr "이 기능을 사용하기에는 브라우저가 너무 오래되었습�
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
 #~ msgstr "{0}게스트{1} 추가"
+
+#: src/components/organisms/RoundRobin.re.mjs:944
+#~ msgid "Anti-Team {0}"
+#~ msgstr "안티팀 {0}"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:208
 #~ msgid "Any mix"

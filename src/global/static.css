@@ -87,6 +87,12 @@
 		/* font-weight: 400; */
 
 	}
+	/* Dialogs, menus and tooltips are portalled to <body>, outside the
+	   layout's font-sans wrapper, so they would inherit the monospace above.
+	   :where() keeps this at zero specificity: a font class on the element wins. */
+	body > :where(:not(#root)) {
+		@apply font-sans;
+	}
 	img {
 		max-width: 100%;
 		height: auto;

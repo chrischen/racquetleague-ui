@@ -30,6 +30,40 @@ const medianPlayer = (res: any) => {
 
 // Just enough of a player for the win-probability model.
 const pl = (intId: number, mu: number) => ({ intId, id: `p${intId}`, rating: { mu, sigma: 2 } });
+
+// For each game the player was in where some split put them on the favoured
+// side: their win probability in the split that was played, and in the most
+// one-sided favoured split available. Re-scored from the ratings the round was
+// built with, as RoleAnalysis.probeOutcome does.
+const favouredSplits = (res: any, player: number) => {
+  const run = res.runs[0];
+  const out: { played: number; best: number }[] = [];
+  run.frames.forEach((f: any) => {
+    const before = run.frames[f.round - 1];
+    if (!before || f.round <= 0) return;
+    const at = (i: number) => ({
+      intId: i,
+      id: `p${i}`,
+      rating: { mu: before.mu[i] ?? 25, sigma: before.sigma[i] ?? 25 / 3 },
+    });
+    const own = (partner: number, rest: number[]) =>
+      SimLab.ownWinProbIn([[at(player), at(partner)], rest.map(at)], player);
+    f.games.forEach((g: any) => {
+      if (!g.playerIndices.includes(player)) return;
+      const others = g.playerIndices.filter((i: number) => i !== player);
+      const favoured = others
+        .map((partner: number, k: number) => own(partner, others.filter((_: number, j: number) => j !== k)))
+        .filter((p: number) => p > 0.5);
+      if (favoured.length === 0) return;
+      const team1 = g.playerIndices.slice(0, 2);
+      const mine = team1.includes(player) ? team1 : g.playerIndices.slice(2);
+      const partner = mine.find((i: number) => i !== player);
+      const rest = g.playerIndices.filter((i: number) => i !== player && i !== partner);
+      out.push({ played: own(partner, rest), best: Math.max(...favoured) });
+    });
+  });
+  return out;
+};
 const ids = (match: any) => [match[0].map((p: any) => p.intId), match[1].map((p: any) => p.intId)];
 
 describe("applyRoleProbe", () => {
@@ -101,15 +135,22 @@ describe("role probe", () => {
     }
   }, 300_000);
 
-  it("the Farthest pick is at least as one-sided as Nearest", async () => {
+  // Farthest is only "more one-sided than Nearest" within the same foursome.
+  // Comparing the two runs' mean edge does not test that: the runs diverge
+  // (the probe changes who wins, so ratings and later foursomes differ), and a
+  // Farthest run dealt closer foursomes can average a smaller edge while
+  // having picked the most one-sided split every time. So the pick is checked
+  // game by game against the splits that game offered.
+  it("the Farthest pick plays the most one-sided favoured split in every game", async () => {
     const baseline = await runWith(undefined);
     const player = medianPlayer(baseline);
-    const near = { playerIntId: player, target: "ForceFavored", margin: 0, pick: "Nearest" };
-    const far = { ...near, pick: "Farthest" };
-    const a = RoleAnalysis.probeOutcome(await runWith(near), 0, near);
-    const b = RoleAnalysis.probeOutcome(await runWith(far), 0, far);
-    expect(b.achieved).toBe(b.achievable);
-    expect(b.meanEdge).toBeGreaterThanOrEqual(a.meanEdge - 1e-9);
+    const far = { playerIntId: player, target: "ForceFavored", margin: 0, pick: "Farthest" };
+    const res = await runWith(far);
+    const out = RoleAnalysis.probeOutcome(res, 0, far);
+    expect(out.achieved).toBe(out.achievable);
+    const games = favouredSplits(res, player);
+    expect(games.length).toBeGreaterThan(0);
+    for (const g of games) expect(g.played).toBeCloseTo(g.best, 9);
   }, 300_000);
 
   it("leaves the match alone when no split can meet the target", async () => {
