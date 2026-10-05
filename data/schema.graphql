@@ -1392,9 +1392,12 @@ type Mutation {
   resendAlternateEmailVerification(email: String!): AlternateEmailResult!
 
   """
-  Sends a private message. Errors are codes the client translates:
-   NOT_LOGGED_IN, EMPTY_MESSAGE, MESSAGE_TOO_LONG, MESSAGE_NOT_FOUND (it never
-   existed, is not yours, or has expired), REPLIES_ONLY, NOT_YOUR_MESSAGE,
+  Sends a private message: an answer to one the viewer received, or, from an
+   organiser (`User.viewerCanMessage`), the start of a conversation. Errors are
+   codes the client translates: NOT_LOGGED_IN, EMPTY_MESSAGE, MESSAGE_TOO_LONG,
+   MESSAGE_NOT_FOUND (it never existed, is not yours, or has expired),
+   REPLIES_ONLY (the viewer may only answer this person, or does not organise
+   the event for them), EVENT_NOT_FOUND (not an event id), NOT_YOUR_MESSAGE,
    WRONG_RECIPIENT, CANNOT_MESSAGE_SELF, RECIPIENT_NOT_FOUND, NO_RECIPIENT,
    SEND_FAILED.
   """
@@ -1804,12 +1807,20 @@ type SavedCard {
 input SendDirectMessageInput {
   body: String!
 
+  """
+  The event whose page the message was written from. The message is about
+     it, as an invite's note is, when the viewer organises the event for the
+     recipient; a first message must be, and is refused otherwise. A reply that
+     isn't keeps the event of the message it answers.
+  """
+  eventId: ID
+
   """Defaults to whoever wrote the message being answered."""
   recipientId: ID
 
   """
-  The message this one answers. Required for now: a private message can
-     only answer one you received.
+  The message this one answers. Without one, only an organiser may send:
+     see `User.viewerCanMessage`.
   """
   replyToMessageId: ID
 }
@@ -2076,6 +2087,15 @@ type User implements Node {
   selfRating: Float
   stripeAccountId: String
   stripeChargesEnabled: Boolean
+
+  """
+  Whether the viewer may start a conversation with this user, by sending a
+   message that answers nothing: they host an event this user is on, or are a
+   full member of its club or of a club this user is in. Anyone may still answer
+   a message they received. Ask it of a single user, not of a list: it is a
+   database query per user.
+  """
+  viewerCanMessage: Boolean!
 }
 
 type UserMessage {

@@ -42,6 +42,7 @@ var Fragment = {
 function PkEventRsvp(props) {
   var __connectionKey = props.connectionKey;
   var __showRating = props.showRating;
+  var __canMessage = props.canMessage;
   var threadPath = props.threadPath;
   var __isInvited = props.isInvited;
   var __isPending = props.isPending;
@@ -57,6 +58,7 @@ function PkEventRsvp(props) {
   var isHost = __isHost !== undefined ? __isHost : false;
   var isPending = __isPending !== undefined ? __isPending : false;
   var isInvited = __isInvited !== undefined ? __isInvited : false;
+  var canMessage = __canMessage !== undefined ? __canMessage : false;
   var showRating = __showRating !== undefined ? __showRating : true;
   var connectionKey = __connectionKey !== undefined ? __connectionKey : "RSVPSection_event_rsvps";
   var rsvp = use(props.rsvp);
@@ -109,6 +111,8 @@ function PkEventRsvp(props) {
                                   chargesEnabled: chargesEnabled,
                                   connectionKey: connectionKey,
                                   triggerClassName: "relative flex items-center gap-2 pl-0.5 pr-2 py-1 rounded-md cursor-pointer hover:bg-gray-50 dark:hover:bg-[#26272b] transition-all text-left w-full",
+                                  threadPath: threadPath,
+                                  canMessage: canMessage,
                                   children: [
                                     JsxRuntime.jsx("span", {
                                           children: pos.toString(),
@@ -177,7 +181,28 @@ function PkEventRsvp(props) {
                           ]
                         });
                     var name = Core__Option.getOr(user.lineUsername, "?");
-                    if (isInvited && threadPath !== undefined) {
+                    var match$2 = isInvited ? [
+                        "border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20",
+                        "hover:bg-violet-100 dark:hover:bg-violet-900/30",
+                        "border-violet-200 text-violet-500 hover:text-violet-700 dark:border-violet-800/60 dark:text-violet-400 dark:hover:text-violet-200",
+                        "focus-visible:ring-violet-500"
+                      ] : (
+                        isPending ? [
+                            "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70",
+                            "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+                            "border-dashed border-gray-300 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+                            "focus-visible:ring-[#94c93a]"
+                          ] : [
+                            "border border-gray-200 dark:border-[#3a3b40]",
+                            "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+                            "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+                            "focus-visible:ring-[#94c93a]"
+                          ]
+                      );
+                    var ring = match$2[3];
+                    var hover = match$2[1];
+                    var border = match$2[0];
+                    if (threadPath !== undefined) {
                       return JsxRuntime.jsxs("span", {
                                   children: [
                                     JsxRuntime.jsx(RsvpOptions.make, {
@@ -187,7 +212,7 @@ function PkEventRsvp(props) {
                                           isAdmin: isAdmin,
                                           chargesEnabled: chargesEnabled,
                                           connectionKey: connectionKey,
-                                          triggerClassName: "relative inline-flex h-full items-center gap-1.5 rounded-l-full py-0.5 pl-0.5 pr-1.5 cursor-pointer transition-colors hover:bg-violet-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:hover:bg-violet-900/30",
+                                          triggerClassName: "relative inline-flex h-full items-center gap-1.5 rounded-l-full py-0.5 pl-0.5 pr-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 " + hover + " " + ring,
                                           threadPath: threadPath,
                                           children: chipContent
                                         }),
@@ -203,27 +228,24 @@ function PkEventRsvp(props) {
                                                   className: "sr-only"
                                                 })
                                           ],
-                                          className: "inline-flex w-7 items-center justify-center rounded-r-full border-l border-violet-200 text-violet-500 transition-colors hover:bg-violet-100 hover:text-violet-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-violet-800/60 dark:text-violet-400 dark:hover:bg-violet-900/30 dark:hover:text-violet-200"
+                                          className: "inline-flex w-7 items-center justify-center rounded-r-full border-l transition-colors focus:outline-none focus-visible:ring-2 " + match$2[2] + " " + hover + " " + ring
                                         })
                                   ],
-                                  className: "relative inline-flex items-stretch rounded-full border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20"
+                                  className: "relative inline-flex items-stretch rounded-full " + border
+                                });
+                    } else {
+                      return JsxRuntime.jsx(RsvpOptions.make, {
+                                  rsvp: rsvp.fragmentRefs,
+                                  eventId: eventId,
+                                  eventActivitySlug: Core__Option.getOr(activitySlug, "badminton"),
+                                  isAdmin: isAdmin,
+                                  chargesEnabled: chargesEnabled,
+                                  connectionKey: connectionKey,
+                                  triggerClassName: "relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors " + border + " " + hover,
+                                  canMessage: canMessage,
+                                  children: chipContent
                                 });
                     }
-                    return JsxRuntime.jsx(RsvpOptions.make, {
-                                rsvp: rsvp.fragmentRefs,
-                                eventId: eventId,
-                                eventActivitySlug: Core__Option.getOr(activitySlug, "badminton"),
-                                isAdmin: isAdmin,
-                                chargesEnabled: chargesEnabled,
-                                connectionKey: connectionKey,
-                                triggerClassName: "relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors " + (
-                                  isInvited ? "border border-violet-200 dark:border-violet-800/60 bg-violet-50 dark:bg-violet-950/20 hover:bg-violet-100 dark:hover:bg-violet-900/30" : (
-                                      isPending ? "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70 hover:bg-gray-50 dark:hover:bg-[#26272b]" : "border border-gray-200 dark:border-[#3a3b40] hover:bg-gray-50 dark:hover:bg-[#26272b]"
-                                    )
-                                ),
-                                threadPath: threadPath,
-                                children: chipContent
-                              });
                   })), null);
 }
 

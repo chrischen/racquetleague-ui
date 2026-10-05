@@ -287,6 +287,7 @@ module Query = %relay(`
       picture
       lineUsername
       gender
+      viewerCanMessage
       ...LeaguePlayerPage_userStats
         @arguments(activitySlug: $activitySlug, namespace: $namespace, clubSlug: $clubSlug)
       ...MatchHistoryListUser_user
@@ -487,6 +488,9 @@ module PlayerContent = {
     ~clubSlug: option<string>,
     ~mainFragmentRefs,
     ~userRefs=?,
+    // The viewer may write to this player first: they host an event the
+    // player is on, or run a club the player is in.
+    ~canMessage: bool=false,
   ) => {
     open Lingui.Util
     let navigate = Router.useNavigate()
@@ -607,9 +611,19 @@ module PlayerContent = {
               </div>,
             )}
             <div className="flex-1">
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                {lineUsername->Option.getOr("")->React.string}
-              </h1>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-3xl font-bold text-gray-900">
+                  {lineUsername->Option.getOr("")->React.string}
+                </h1>
+                {canMessage
+                  ? <LangProvider.Router.Link
+                      to={DirectMessage.threadPath(userId)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]">
+                      <Lucide.MessageCircle size=15 \"aria-hidden"="true" />
+                      {t`Message`}
+                    </LangProvider.Router.Link>
+                  : React.null}
+              </div>
               <div className="flex flex-wrap gap-6 mt-4">
                 // Current Rating
                 <div>
@@ -1303,6 +1317,7 @@ let make = () => {
           clubSlug
           mainFragmentRefs=fragmentRefs
           userRefs
+          canMessage=user.viewerCanMessage
         />
       </>}
     </WaitForMessages>

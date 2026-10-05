@@ -151,11 +151,11 @@ module CandidatesLoader = {
   }
 }
 
-// The people the viewer has a private conversation with about this event:
-// the invitees they sent a note to, and anyone who wrote to them about it.
-// An invited chip links into that conversation only when one exists (a chat
-// segment and a menu item, see PkEventRsvp), so a host who didn't send a
-// given invite isn't sent to an empty thread.
+// The people the viewer has a private conversation with, about this event
+// (`eventId`) or about anything (None): the invitees they sent a note to, and
+// anyone who wrote to them. A chip links into that conversation only when one
+// exists (a chat segment and a menu item, see PkEventRsvp), so a host who
+// didn't send a given invite isn't sent to an empty thread.
 module ThreadsLoader = {
   module Query = %relay(`
     query EventInvitesThreadsQuery {
@@ -175,7 +175,7 @@ module ThreadsLoader = {
   `)
 
   @react.component
-  let make = (~eventId: string, ~onLoaded: Belt.Set.String.t => unit) => {
+  let make = (~eventId: option<string>, ~onLoaded: Belt.Set.String.t => unit) => {
     // Refresh on each visit: the conversations change outside this page.
     let data = Query.use(~variables=(), ~fetchPolicy=RescriptRelay.StoreAndNetwork)
     React.useEffect1(() => {
@@ -187,7 +187,7 @@ module ThreadsLoader = {
       ->Array.filterMap(n =>
         DirectMessage.decode(~id=n.id, ~topic=n.topic, ~payload=n.payload, ~createdAt=n.createdAt)
       )
-      ->Array.filter(m => m.eventId == Some(eventId))
+      ->Array.filter(m => eventId->Option.mapOr(true, id => m.eventId == Some(id)))
       ->Array.map(m => fst(DirectMessage.counterpart(m)))
       ->Belt.Set.String.fromArray
       ->onLoaded
@@ -394,7 +394,7 @@ let make = (
       : React.null}
     {mounted && invitedCount > 0
       ? <React.Suspense fallback=React.null>
-          <ThreadsLoader eventId onLoaded={ids => setLoadedThreadIds(_ => ids)} />
+          <ThreadsLoader eventId=Some(eventId) onLoaded={ids => setLoadedThreadIds(_ => ids)} />
         </React.Suspense>
       : React.null}
     {canInvite && mounted

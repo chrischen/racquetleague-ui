@@ -59,6 +59,29 @@ export const OrganizerPending: Story = {
   },
 };
 
+/** An organizer may write to a player they have no conversation with yet. */
+export const OrganizerMessage: Story = {
+  args: { isAdmin: true, canMessage: true },
+  play: async ({ canvasElement }) => {
+    await expect(await items(canvasElement)).toEqual([
+      "View Profile",
+      "Message",
+      "Move to Pending List",
+      "Remove from event",
+    ]);
+  },
+};
+
+/** A conversation with the player already exists: open it instead. */
+export const WithConversation: Story = {
+  args: { isAdmin: true, canMessage: true, threadPath: "/messages/user-kenji" },
+  play: async ({ canvasElement }) => {
+    const menu = await items(canvasElement);
+    await expect(menu).toContain("View message thread");
+    await expect(menu).not.toContain("Message");
+  },
+};
+
 /** A saved card on a club that collects payments: charge it. */
 export const CardOnFile: Story = {
   args: { isAdmin: true, chargesEnabled: true },

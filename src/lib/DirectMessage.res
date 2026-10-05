@@ -84,6 +84,11 @@ let decode = (~id: string, ~topic: string, ~payload: option<string>, ~createdAt:
 // The page holding the viewer's conversation with a person ("User_<uuid>").
 let threadPath = (withUserId: string) => "/messages/" ++ withUserId
 
+// The same, opened from an event's page ("Event_<uuid>"): a first message
+// written there is about that event, as an invite's note is.
+let threadPathFromEvent = (withUserId: string, ~eventId: string) =>
+  threadPath(withUserId) ++ "?event=" ++ Js.Global.encodeURIComponent(eventId)
+
 // The person on the other side, from the inbox owner's point of view.
 let counterpart = (t: t): (string, string) =>
   switch t.copy {
@@ -159,4 +164,33 @@ let conversations = (messages: array<t>): array<conversation> => {
     })
   )
   ->Array.toSorted((a, b) => String.compare(b.latestAt, a.latestAt))
+}
+
+// A conversation's messages in runs about the same event, in order: each run
+// with the event it is about (id, name), or None for a run about no event.
+// The thread shows a run's event in its first bubble and highlights the run,
+// so it reads as one part of the conversation.
+type block = {event: option<(string, string)>, messages: array<t>}
+
+let eventBlocks = (messages: array<t>): array<block> => {
+  let eventOf = (m: t) =>
+    switch (m.eventId, m.eventName) {
+    | (Some(id), Some(name)) => Some((id, name))
+    | _ => None
+    }
+  let sameEvent = (a, b) =>
+    switch (a, b) {
+    | (Some((x, _)), Some((y, _))) => x == y
+    | (None, None) => true
+    | _ => false
+    }
+  let blocks: array<block> = []
+  messages->Array.forEach(m => {
+    let event = eventOf(m)
+    switch blocks->Array.at(-1) {
+    | Some(last) if sameEvent(last.event, event) => last.messages->Array.push(m)
+    | _ => blocks->Array.push({event, messages: [m]})
+    }
+  })
+  blocks
 }

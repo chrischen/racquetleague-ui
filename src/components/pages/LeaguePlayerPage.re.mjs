@@ -8,6 +8,7 @@ import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
+import * as DirectMessage from "../../lib/DirectMessage.re.mjs";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as DuprRatingBadge from "../molecules/DuprRatingBadge.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
@@ -321,12 +322,14 @@ function renderStatEntry(score, id, name, picture, colorType, userId, predictedO
 }
 
 function LeaguePlayerPage$PlayerContent(props) {
+  var __canMessage = props.canMessage;
   var mainFragmentRefs = props.mainFragmentRefs;
   var clubSlug = props.clubSlug;
   var activitySlug = props.activitySlug;
   var clubs = props.clubs;
   var lineUsername = props.lineUsername;
   var userId = props.userId;
+  var canMessage = __canMessage !== undefined ? __canMessage : false;
   var navigate = ReactRouterDom.useNavigate();
   var match = useRefetchable(props.userStats);
   var refetch = match[1];
@@ -885,9 +888,25 @@ function LeaguePlayerPage$PlayerContent(props) {
                                               })),
                                       JsxRuntime.jsxs("div", {
                                             children: [
-                                              JsxRuntime.jsx("h1", {
-                                                    children: Core__Option.getOr(lineUsername, ""),
-                                                    className: "text-3xl font-bold text-gray-900 mb-2"
+                                              JsxRuntime.jsxs("div", {
+                                                    children: [
+                                                      JsxRuntime.jsx("h1", {
+                                                            children: Core__Option.getOr(lineUsername, ""),
+                                                            className: "text-3xl font-bold text-gray-900"
+                                                          }),
+                                                      canMessage ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
+                                                              to: DirectMessage.threadPath(userId),
+                                                              children: [
+                                                                JsxRuntime.jsx(LucideReact.MessageCircle, {
+                                                                      size: 15,
+                                                                      "aria-hidden": "true"
+                                                                    }),
+                                                                t`Message`
+                                                              ],
+                                                              className: "inline-flex items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]"
+                                                            }) : null
+                                                    ],
+                                                    className: "mb-2 flex flex-wrap items-center justify-between gap-3"
                                                   }),
                                               JsxRuntime.jsxs("div", {
                                                     children: [
@@ -1335,7 +1354,8 @@ function LeaguePlayerPage(props) {
                                                       activitySlug: activitySlug,
                                                       clubSlug: clubSlug,
                                                       mainFragmentRefs: fragmentRefs,
-                                                      userRefs: Caml_option.some(userRefs)
+                                                      userRefs: Caml_option.some(userRefs),
+                                                      canMessage: user.viewerCanMessage
                                                     }))
                                           });
                               })

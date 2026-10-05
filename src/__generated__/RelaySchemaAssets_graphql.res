@@ -614,6 +614,7 @@ and input_RemoveUserFromClubInput_nullable = {
 @live
 and input_SendDirectMessageInput = {
   body: string,
+  eventId?: string,
   recipientId?: string,
   replyToMessageId?: string,
 }
@@ -621,6 +622,7 @@ and input_SendDirectMessageInput = {
 @live
 and input_SendDirectMessageInput_nullable = {
   body: string,
+  eventId?: Js.Null.t<string>,
   recipientId?: Js.Null.t<string>,
   replyToMessageId?: Js.Null.t<string>,
 }

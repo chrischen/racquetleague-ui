@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RsvpOptions.re.mjs:188
+#: src/components/organisms/RsvpOptions.re.mjs:192
 msgid "Approve RSVP"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:338
+#: src/components/organisms/RsvpOptions.re.mjs:349
 msgid "Are you sure you want to remove this person from the event?"
 msgstr ""
 
@@ -25,11 +25,11 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:220
+#: src/components/organisms/RsvpOptions.re.mjs:224
 msgid "Capture payment"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:241
+#: src/components/organisms/RsvpOptions.re.mjs:245
 msgid "Charge payment"
 msgstr ""
 
@@ -37,8 +37,12 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:198
-#: src/components/organisms/RsvpOptions.re.mjs:353
+#: src/components/organisms/RsvpOptions.re.mjs:331
+msgid "Message"
+msgstr ""
+
+#: src/components/organisms/RsvpOptions.re.mjs:202
+#: src/components/organisms/RsvpOptions.re.mjs:364
 msgid "Move to Pending List"
 msgstr ""
 
@@ -54,30 +58,30 @@ msgstr ""
 msgid "Player"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:259
+#: src/components/organisms/RsvpOptions.re.mjs:263
 msgid "Refund payment"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:287
+#: src/components/organisms/RsvpOptions.re.mjs:291
 msgid "Remove from event"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:337
+#: src/components/organisms/RsvpOptions.re.mjs:348
 msgid "Remove this RSVP"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:228
+#: src/components/organisms/RsvpOptions.re.mjs:232
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:354
+#: src/components/organisms/RsvpOptions.re.mjs:365
 msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:321
+#: src/components/organisms/RsvpOptions.re.mjs:325
 msgid "View message thread"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:314
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "View Profile"
 msgstr ""

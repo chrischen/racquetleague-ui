@@ -95,6 +95,18 @@ export const OrganizerCharges: Story = {
   },
 };
 
+/** Going players the viewer has a conversation with: each pill carries a chat
+    segment that opens it. */
+export const WithConversations: Story = {
+  args: { withConversations: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const links = canvas.getAllByRole("link", { name: /View message thread with/ });
+    await expect(links.length).toBeGreaterThan(0);
+    await expect(links[0].getAttribute("href")).toMatch(/\/messages\//);
+  },
+};
+
 /** Long names wrap the row of chips. */
 export const LongNames: Story = {
   parameters: {

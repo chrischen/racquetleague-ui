@@ -86,6 +86,10 @@ function threadPath(withUserId) {
   return "/messages/" + withUserId;
 }
 
+function threadPathFromEvent(withUserId, eventId) {
+  return "/messages/" + withUserId + "?event=" + encodeURIComponent(eventId);
+}
+
 function counterpart(t) {
   var match = t.copy;
   if (match === "Received") {
@@ -164,13 +168,54 @@ function conversations(messages) {
             });
 }
 
+function eventBlocks(messages) {
+  var eventOf = function (m) {
+    var match = m.eventId;
+    var match$1 = m.eventName;
+    if (match !== undefined && match$1 !== undefined) {
+      return [
+              match,
+              match$1
+            ];
+    }
+    
+  };
+  var sameEvent = function (a, b) {
+    if (a !== undefined) {
+      if (b !== undefined) {
+        return Caml_obj.equal(a[0], b[0]);
+      } else {
+        return false;
+      }
+    } else {
+      return b === undefined;
+    }
+  };
+  var blocks = [];
+  messages.forEach(function (m) {
+        var $$event = eventOf(m);
+        var last = blocks.at(-1);
+        if (last !== undefined && sameEvent(last.event, $$event)) {
+          last.messages.push(m);
+          return ;
+        }
+        blocks.push({
+              event: $$event,
+              messages: [m]
+            });
+      });
+  return blocks;
+}
+
 export {
   copyOfTopic ,
   isInvite ,
   decode ,
   threadPath ,
+  threadPathFromEvent ,
   counterpart ,
   dedupe ,
   conversations ,
+  eventBlocks ,
 }
 /* No side effect */

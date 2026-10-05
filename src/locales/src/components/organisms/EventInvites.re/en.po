@@ -134,7 +134,7 @@ msgstr ""
 msgid "Intermediate+"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Invite to {eventTitle}"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr ""
 #~ msgid "Invited players have moved into the event’s invited list."
 #~ msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 msgid "Not yet rated"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr ""
 
@@ -219,7 +219,7 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr ""
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "Skip {0}"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 #~ msgid "View message thread with {name}"
 #~ msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr ""
 

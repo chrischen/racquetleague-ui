@@ -64,7 +64,7 @@ until it has an effect.
 | `me-no-saved-card` | overlay | Your real session and data, but no card on file: joining a priced event opens the Stripe card form, and a joined-but-unpaid spot offers "Save card" instead of "Join with saved card". Saving uses Stripe test mode (card 4242 4242 4242 4242) on your dev account. |
 | `invited` | mock | Aki has invited you to Thursday Night Doubles. His note is unread in the bell and on `/notifications`; clicking it opens your conversation at `/messages/User_aki`, with a reply box. On `/events/Event_thursday-doubles` you're listed under Invites, and Claim spot accepts. |
 | `invite-host` | mock | You host Saturday Morning Drills with three seats open and Ken and Yui invited. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
-| `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one waiting for the other person to write back, one too old to answer. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
+| `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one you started as a host, one waiting for the other person to write back, one too old to answer. You host Saturday Morning Drills, so you can write first to its players. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
 | `merge-events` | mock | You're a full member of Shibaura Pickleball Club. Its schedule, `/clubs/shibaura-pc/events`, has events to merge in every combination the merge bar and dialog handle; `/events/Event_doubles-night` shows an earlier merge. Merges are kept until you activate the scenario again. |
 
 #### Invites and private messages
@@ -82,13 +82,16 @@ all three scenarios; only your RSVP on Thursday's game and the inbox differ.
 | Accepting an invite | `invited` | `/__dev/scenario/invited?to=/events/Event_thursday-doubles` |
 | Inviting with a note, the swipe deck | `invite-host` | `/__dev/scenario/invite-host?to=/events/Event_saturday-drills` |
 | Message notifications among event notifications | `messages` | `/__dev/scenario/messages?to=/notifications` |
-| Conversation states: replied, with your reply read (Aki), long message (Yui), waiting on them and unread (Ken), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_ken`, `User_daniel`) |
+| Conversation states: replied, with your reply read, and moving between his Thursday game and your Saturday one (Aki), long message (Yui), started by you as host (Takeshi), your invite unread but you host the game (Ken), waiting on them on a game you don't host (Haruto), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_takeshi`, `User_ken`, `User_haruto`, `User_daniel`) |
+| Writing first, as the host: a Message item on your players' pills, a chat segment on a going player you've written to (Takeshi), and a box on an empty conversation (Rina); someone not on your game gets neither (Emma) | `messages` | `/__dev/scenario/messages?to=/events/Event_saturday-drills`, then `/messages/User_rina` and `/messages/User_emma`. Opened from Saturday's pills, the box says "About Saturday Morning Drills", and a reply to Aki from there is about Saturday |
 
 The mocks answer the way the server does: `viewer.inbox` lists notifications
 but not your own sent messages, `viewer.directMessages` returns one
 conversation, inviting adds an invited RSVP, Claim spot turns your invite
 into a going RSVP, a reply appears in its conversation, and replying to
-Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. Nothing is stored,
+Daniel's 29-day-old message returns `MESSAGE_NOT_FOUND`. You host Saturday, so
+`User.viewerCanMessage` is true for its four players and you may write to
+them first; a first message to anyone else returns `REPLIES_ONLY`. Nothing is stored,
 so a reply is gone once you leave the conversation, and a reload starts over. Editing
 `_invites-world.mjs` needs a dev server restart, like `_shared.mjs`.
 

@@ -8,6 +8,7 @@ module Types = {
     @live id: string,
     lineUsername: option<string>,
     picture: option<string>,
+    viewerCanMessage: bool,
   }
   and response_viewer_directMessages_edges_node = {
     createdAt: string,
@@ -153,6 +154,13 @@ v2 = [
         "kind": "ScalarField",
         "name": "picture",
         "storageKey": null
+      },
+      {
+        "alias": null,
+        "args": null,
+        "kind": "ScalarField",
+        "name": "viewerCanMessage",
+        "storageKey": null
       }
     ],
     "storageKey": null
@@ -255,12 +263,12 @@ return {
     "selections": (v2/*: any*/)
   },
   "params": {
-    "cacheID": "ada689eb49de3a09839467eed04a78cd",
+    "cacheID": "4fd411659052e41abfd7be0eb5a4a4f8",
     "id": null,
     "metadata": {},
     "name": "MessageThreadPageQuery",
     "operationKind": "query",
-    "text": "query MessageThreadPageQuery(\n  $withUserId: ID!\n) {\n  user(id: $withUserId) {\n    id\n    lineUsername\n    picture\n  }\n  viewer {\n    directMessages(withUserId: $withUserId) {\n      edges {\n        node {\n          id\n          topic\n          payload\n          createdAt\n          isReadByRecipient\n        }\n      }\n    }\n  }\n}\n"
+    "text": "query MessageThreadPageQuery(\n  $withUserId: ID!\n) {\n  user(id: $withUserId) {\n    id\n    lineUsername\n    picture\n    viewerCanMessage\n  }\n  viewer {\n    directMessages(withUserId: $withUserId) {\n      edges {\n        node {\n          id\n          topic\n          payload\n          createdAt\n          isReadByRecipient\n        }\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

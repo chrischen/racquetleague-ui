@@ -17,11 +17,11 @@ msgstr ""
 msgid "...more"
 msgstr "...更多"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:752
+#: src/components/organisms/PkRSVPSection.re.mjs:786
 msgid "· {0} pending"
 msgstr "· {0} 待处理"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:784
 msgid "· +{0} waitlist"
 msgstr "· +{0} 候补"
 
@@ -99,7 +99,7 @@ msgstr "{0} 个活动"
 msgid "{0} events"
 msgstr "{0} 个活动"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:747
+#: src/components/organisms/PkRSVPSection.re.mjs:781
 msgid "{0} joined"
 msgstr "{0} 已参加"
 
@@ -187,7 +187,7 @@ msgstr "{hs}小时 {ms}分钟"
 msgid "{locationCount, plural, one {{0}} other {{1}}}"
 msgstr "{locationCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "{messageCountStr} messages · {totalCountStr} updates"
 msgstr "{messageCountStr} 条消息 · {totalCountStr} 条动态"
 
@@ -230,7 +230,7 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← 上一页"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:864
+#: src/components/organisms/PkRSVPSection.re.mjs:898
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 技术"
 
@@ -246,7 +246,7 @@ msgstr "请填写留言"
 msgid "About"
 msgstr "关于"
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
+#: src/components/organisms/PkEventMessages.re.mjs:333
 msgid "Activity"
 msgstr "活动"
 
@@ -275,6 +275,12 @@ msgstr "下午"
 msgid "All levels"
 msgstr "所有级别"
 
+#: src/components/molecules/EventUnmerge.re.mjs:39
+msgid ""
+"An event just like one of the originals has been made since. Cancel it "
+"first, then undo the merge."
+msgstr "之后已创建了一个与原活动相同的活动。请先取消它，再撤销合并。"
+
 #: src/components/molecules/PlayIntentRow.re.mjs:249
 msgid "Anytime"
 msgstr "任意时间"
@@ -295,7 +301,7 @@ msgstr "批准 {0}"
 msgid "Approve for {eventTitle}"
 msgstr "为 {eventTitle} 批准"
 
-#: src/components/organisms/RsvpOptions.re.mjs:188
+#: src/components/organisms/RsvpOptions.re.mjs:192
 msgid "Approve RSVP"
 msgstr "批准报名"
 
@@ -303,7 +309,7 @@ msgstr "批准报名"
 msgid "Approved players have moved into the confirmed list."
 msgstr "已批准的选手已移至确认列表。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:338
+#: src/components/organisms/RsvpOptions.re.mjs:349
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "您确定要将这个人从活动中移除吗？"
 
@@ -332,7 +338,7 @@ msgstr "全程可参加"
 msgid "Back to event"
 msgstr "返回活动"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:464
+#: src/components/organisms/PkRSVPSection.re.mjs:498
 msgid "balanced"
 msgstr "平衡"
 
@@ -411,7 +417,7 @@ msgstr "取消中..."
 msgid "Cannot access variable \\\"title\\\""
 msgstr "无法访问变量 \\\"title\\\""
 
-#: src/components/organisms/RsvpOptions.re.mjs:220
+#: src/components/organisms/RsvpOptions.re.mjs:224
 msgid "Capture payment"
 msgstr "收取付款"
 
@@ -442,7 +448,7 @@ msgstr "更改时间"
 msgid "Charge failed"
 msgstr "扣款失败"
 
-#: src/components/organisms/RsvpOptions.re.mjs:241
+#: src/components/organisms/RsvpOptions.re.mjs:245
 msgid "Charge payment"
 msgstr "收取款项"
 
@@ -459,7 +465,7 @@ msgstr "占位 · {0}"
 msgid "Clear"
 msgstr "清除"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1149
+#: src/components/organisms/PkRSVPSection.re.mjs:1187
 msgid "Clear preview"
 msgstr "清除预览"
 
@@ -479,11 +485,11 @@ msgstr "关闭请求审核"
 msgid "Close swipe invitations"
 msgstr "关闭滑动邀请"
 
-#: src/components/molecules/EventMergeNotes.re.mjs:107
+#: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
 msgstr "已与另外 {count} 个活动合并"
 
-#: src/components/molecules/EventMergeNotes.re.mjs:107
+#: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with another event"
 msgstr "已与另一个活动合并"
 
@@ -525,7 +531,7 @@ msgstr "确认移动"
 msgid "Confirmed"
 msgstr "已确认"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:951
+#: src/components/organisms/PkRSVPSection.re.mjs:985
 msgid "Confirmed · {0}"
 msgstr "已确认 · {0}"
 
@@ -549,7 +555,7 @@ msgid "Could not save your profile. Please try again."
 msgstr "无法保存您的个人资料，请重试。"
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1232
+#: src/components/organisms/PkRSVPSection.re.mjs:1283
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
 msgid "Court"
@@ -631,8 +637,8 @@ msgstr "双打"
 msgid "Drag or resize within"
 msgstr "在范围内拖动或调整大小"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
-#: src/components/organisms/PkRSVPSection.re.mjs:855
+#: src/components/organisms/PkRSVPSection.re.mjs:872
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -697,12 +703,12 @@ msgstr "输入比赛比分"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "比分相同 — 将记录为平局"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1117
+#: src/components/organisms/PkRSVPSection.re.mjs:1155
 msgid "Evaluating pending requests…"
 msgstr "正在评估待处理请求…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:460
-#: src/components/organisms/PkRSVPSection.re.mjs:554
+#: src/components/organisms/PkRSVPSection.re.mjs:494
+#: src/components/organisms/PkRSVPSection.re.mjs:588
 msgid "even"
 msgstr "均衡"
 
@@ -715,8 +721,8 @@ msgstr "晚上"
 msgid "event"
 msgstr "活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
-#: src/components/organisms/PkEventMessages.re.mjs:465
+#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:470
 msgid "Event chat"
 msgstr "活动聊天"
 
@@ -732,7 +738,7 @@ msgstr "找不到活动"
 msgid "Event tag: {tag}"
 msgstr "活动标签：{tag}"
 
-#: src/components/organisms/PkEventMessages.re.mjs:213
+#: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
 msgstr "活动已更新"
 
@@ -826,7 +832,7 @@ msgstr "中级"
 msgid "Intermediate+"
 msgstr "中级+"
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr "邀请"
 
@@ -847,7 +853,7 @@ msgstr "邀请球员"
 msgid "Invite to {eventTitle}"
 msgstr "邀请至 {eventTitle}"
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr "已邀请及潜在球员"
 
@@ -855,7 +861,7 @@ msgstr "已邀请及潜在球员"
 msgid "Invited players have moved into the event's invited list."
 msgstr "受邀玩家已移至活动的邀请列表。"
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr "邀请 · {0}"
 
@@ -867,7 +873,7 @@ msgstr "加入"
 msgid "Join on {externalSource2}"
 msgstr "在 {externalSource2} 上加入"
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "Join this event to take part in the chat"
 msgstr "加入此活动即可参与聊天"
 
@@ -887,11 +893,11 @@ msgstr "使用已保存的卡加入"
 msgid "Joined"
 msgstr "已加入"
 
-#: src/components/organisms/PkEventMessages.re.mjs:204
+#: src/components/organisms/PkEventMessages.re.mjs:209
 msgid "joined from waitlist"
 msgstr "从等待列表加入"
 
-#: src/components/organisms/PkEventMessages.re.mjs:194
+#: src/components/organisms/PkEventMessages.re.mjs:199
 msgid "joined the event"
 msgstr "加入了活动"
 
@@ -933,7 +939,7 @@ msgstr "退出候补名单"
 msgid "Leaving..."
 msgstr "离开中..."
 
-#: src/components/organisms/PkEventMessages.re.mjs:259
+#: src/components/organisms/PkEventMessages.re.mjs:264
 msgid "left the event"
 msgstr "退出了活动"
 
@@ -945,8 +951,8 @@ msgstr "收起"
 msgid "Level"
 msgstr "级别"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:640
-#: src/components/organisms/PkRSVPSection.re.mjs:661
+#: src/components/organisms/PkRSVPSection.re.mjs:674
+#: src/components/organisms/PkRSVPSection.re.mjs:695
 msgid "LEVEL RESTRICTION"
 msgstr "级别限制"
 
@@ -998,19 +1004,27 @@ msgstr "标记为空闲"
 msgid "Matches will be submitted to DUPR."
 msgstr "比赛结果将提交至 DUPR。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:847
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "MEDIAN"
 msgstr "中位数"
 
-#: src/components/molecules/EventMergeNotes.re.mjs:86
+#: src/components/molecules/EventMergeNotes.re.mjs:119
+msgid "Merged from {count} events"
+msgstr "由 {count} 个活动合并而成"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:97
 msgid "Merged into another event"
 msgstr "已合并到另一个活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:331
+msgid "Message"
+msgstr "消息"
+
+#: src/components/organisms/PkEventMessages.re.mjs:372
 msgid "Message everyone in this event"
 msgstr "向此活动的所有人发消息"
 
-#: src/components/organisms/PkEventMessages.re.mjs:369
+#: src/components/organisms/PkEventMessages.re.mjs:374
 msgid "Message everyone in this event…"
 msgstr "向此活动的所有人发消息…"
 
@@ -1018,7 +1032,7 @@ msgstr "向此活动的所有人发消息…"
 msgid "Minimum event level"
 msgstr "最低活动级别"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:467
+#: src/components/organisms/PkRSVPSection.re.mjs:501
 msgid "mixed"
 msgstr "混合"
 
@@ -1034,8 +1048,8 @@ msgstr "更多 →"
 msgid "Morning"
 msgstr "上午"
 
-#: src/components/organisms/RsvpOptions.re.mjs:198
-#: src/components/organisms/RsvpOptions.re.mjs:353
+#: src/components/organisms/RsvpOptions.re.mjs:202
+#: src/components/organisms/RsvpOptions.re.mjs:364
 msgid "Move to Pending List"
 msgstr "移至待审核列表"
 
@@ -1051,7 +1065,7 @@ msgstr "附近 · {radius} 公里"
 msgid "Next {dayName}"
 msgstr "下周{dayName}"
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
+#: src/components/organisms/PkEventMessages.re.mjs:349
 msgid "No activity yet"
 msgstr "尚无活动"
 
@@ -1071,8 +1085,8 @@ msgstr "暂无可用球场"
 msgid "No message left with the request"
 msgstr "请求未附留言"
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
-#: src/components/organisms/PkEventMessages.re.mjs:469
+#: src/components/organisms/PkEventMessages.re.mjs:349
+#: src/components/organisms/PkEventMessages.re.mjs:474
 msgid "No messages yet"
 msgstr "暂无消息"
 
@@ -1125,11 +1139,15 @@ msgstr "无评级"
 msgid "On waitlist"
 msgstr "候补中"
 
+#: src/components/molecules/EventUnmerge.re.mjs:35
+msgid "Only its host and the club's full members can undo this merge."
+msgstr "只有主办者和俱乐部正式会员可以撤销此合并。"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:214
 msgid "Open {externalSource2}"
 msgstr "打开 {externalSource2}"
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr "打开 {0} 的邀请操作"
 
@@ -1153,7 +1171,7 @@ msgstr "同时段的其他地点"
 msgid "Other times at {venue}"
 msgstr "{venue} 的其他时间"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:719
+#: src/components/organisms/PkRSVPSection.re.mjs:753
 msgid "Participants"
 msgstr "参与者"
 
@@ -1185,7 +1203,7 @@ msgstr "需完成付款以确认您的名额"
 msgid "Pending"
 msgstr "待审核"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1084
+#: src/components/organisms/PkRSVPSection.re.mjs:1122
 msgid "Pending · {0}"
 msgstr "待处理 · {0}"
 
@@ -1201,7 +1219,7 @@ msgstr "选择一个时间段来举办活动"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1134
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Placing on the waitlist…"
 msgstr "正在加入候补名单…"
 
@@ -1247,11 +1265,11 @@ msgstr "季后赛选秀"
 msgid "Presented by"
 msgstr "由...呈现"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1125
+#: src/components/organisms/PkRSVPSection.re.mjs:1163
 msgid "Preview Smart RSVP"
 msgstr "预览智能报名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1125
+#: src/components/organisms/PkRSVPSection.re.mjs:1163
 msgid "Previewing…"
 msgstr "预览中…"
 
@@ -1318,7 +1336,7 @@ msgstr "刷新赛事详情"
 msgid "Refreshing…"
 msgstr "刷新中…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:259
+#: src/components/organisms/RsvpOptions.re.mjs:263
 msgid "Refund payment"
 msgstr "退款"
 
@@ -1335,7 +1353,7 @@ msgstr "移除"
 msgid "Remove all"
 msgstr "全部移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:287
+#: src/components/organisms/RsvpOptions.re.mjs:291
 msgid "Remove from event"
 msgstr "从活动中移除"
 
@@ -1343,7 +1361,7 @@ msgstr "从活动中移除"
 msgid "Remove from slot"
 msgstr "从时段中移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:337
+#: src/components/organisms/RsvpOptions.re.mjs:348
 msgid "Remove this RSVP"
 msgstr "移除此 RSVP"
 
@@ -1351,11 +1369,11 @@ msgstr "移除此 RSVP"
 msgid "Repeat"
 msgstr "重复"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:644
+#: src/components/organisms/PkRSVPSection.re.mjs:678
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "需要: DUPR {minDuprStr}以上"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:665
+#: src/components/organisms/PkRSVPSection.re.mjs:699
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "参加需要 DUPR {minDuprStr}以上"
 
@@ -1367,15 +1385,15 @@ msgstr "预订"
 msgid "Results will be submitted to competitive ratings."
 msgstr "比赛结果将提交至竞技评分系统。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:228
+#: src/components/organisms/RsvpOptions.re.mjs:232
 msgid "Retry charge"
 msgstr "重试扣款"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1100
+#: src/components/organisms/PkRSVPSection.re.mjs:1138
 msgid "Review {0} pending requests with swipe cards"
 msgstr "通过滑动卡片审核 {0} 条待定请求"
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr "通过滑动卡片查看 {0} 位潜在球员"
 
@@ -1396,7 +1414,7 @@ msgstr "循环赛抽签"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1117
+#: src/components/organisms/PkRSVPSection.re.mjs:1155
 msgid "Run Smart RSVP now"
 msgstr "立即运行智能报名"
 
@@ -1446,11 +1464,11 @@ msgid "Semi-Pro"
 msgstr "半职业"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr "发送邀请"
 
-#: src/components/organisms/PkEventMessages.re.mjs:389
+#: src/components/organisms/PkEventMessages.re.mjs:394
 msgid "Send message"
 msgstr "发送消息"
 
@@ -1458,7 +1476,7 @@ msgstr "发送消息"
 msgid "Sending…"
 msgstr "发送中…"
 
-#: src/components/organisms/PkEventRsvp.re.mjs:164
+#: src/components/organisms/PkEventRsvp.re.mjs:168
 msgid "sent"
 msgstr "已发送"
 
@@ -1480,7 +1498,7 @@ msgstr "分享一些关于您自己的信息，让组织者或其他球员了解
 msgid "Show {0} more"
 msgstr "显示更多 {0} 条"
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "Show less"
 msgstr "收起"
 
@@ -1504,24 +1522,28 @@ msgstr "跳过"
 msgid "Skip {0}"
 msgstr "跳过 {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:615
+#: src/components/organisms/PkRSVPSection.re.mjs:649
 msgid "SMART RSVP"
 msgstr "智能报名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1147
+#: src/components/organisms/PkRSVPSection.re.mjs:1185
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "智能报名将从 {1} 个待处理请求中通过 {0} 个：已在下方标记。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1134
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Smart Waitlist"
 msgstr "智能候补名单"
+
+#: src/components/molecules/EventUnmerge.re.mjs:41
+msgid "Something went wrong. Please try again."
+msgstr "出现错误，请重试。"
 
 #: src/components/shared/EventsListView.re.mjs:141
 msgid "SORTED BY START TIME"
 msgstr "按开始时间排序"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:942
 msgid "SPREAD"
 msgstr "分布"
 
@@ -1529,7 +1551,7 @@ msgstr "分布"
 msgid "Sunday"
 msgstr "星期日"
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr "滑动邀请"
 
@@ -1541,7 +1563,7 @@ msgstr "左滑保留待定 · 右滑批准"
 msgid "Swipe left to skip · right to invite"
 msgstr "左滑跳过 · 右滑邀请"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1098
+#: src/components/organisms/PkRSVPSection.re.mjs:1136
 msgid "Swipe review"
 msgstr "滑动审核"
 
@@ -1597,7 +1619,7 @@ msgid ""
 "the next person. Are you sure?"
 msgstr "候补名单中有球员。如果您退出，您的位置将会给下一位。确定吗？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:619
+#: src/components/organisms/PkRSVPSection.re.mjs:653
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -1610,6 +1632,19 @@ msgid ""
 "from the organizer."
 msgstr "这个活动是私人活动。请勿在没有组织者许可的情况下分享这个活动。"
 
+#: src/components/molecules/EventUnmerge.re.mjs:37
+msgid "This event was merged before merges could be undone."
+msgstr "此活动是在合并可以撤销之前合并的。"
+
+#: src/components/molecules/EventUnmerge.re.mjs:33
+msgid ""
+"This merged event has been used since — people joined or left, someone was "
+"charged, results were entered or its courts changed — so it can't be split "
+"back. Edit or cancel it instead."
+msgstr ""
+"此合并活动之后已被使用（有人加入或离开、有人被扣款、录入了结果或场地有变），"
+"无法拆回。请改为编辑或取消它。"
+
 #: src/components/organisms/EventLocationAvailability.re.mjs:513
 msgid ""
 "This moves the event to another venue and reschedules everyone who already "
@@ -1621,7 +1656,7 @@ msgstr ""
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr "此操作将为所有已报名的人重新安排时间。再次点击以确认。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:354
+#: src/components/organisms/RsvpOptions.re.mjs:365
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -1655,11 +1690,11 @@ msgstr "东京"
 msgid "Tomorrow"
 msgstr "明天"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:830
+#: src/components/organisms/PkRSVPSection.re.mjs:864
 msgid "TOP 6 AVG"
 msgstr "前6均值"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:793
+#: src/components/organisms/PkRSVPSection.re.mjs:827
 msgid "Top court DUPR"
 msgstr "最高球场 DUPR"
 
@@ -1670,6 +1705,14 @@ msgstr "星期二"
 #: src/components/pages/PkEventPage.re.mjs:899
 msgid "uncancel event"
 msgstr "取消取消活动"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:200
+msgid "Undo merge"
+msgstr "撤销合并"
+
+#: src/components/organisms/PkEventMessages.re.mjs:185
+msgid "updated the event's details"
+msgstr "更新了活动详情"
 
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
@@ -1695,7 +1738,7 @@ msgstr "使用该选项"
 msgid "Use time"
 msgstr "使用该时间"
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "View all {totalCountStr} updates"
 msgstr "查看全部 {totalCountStr} 条动态"
 
@@ -1703,7 +1746,7 @@ msgstr "查看全部 {totalCountStr} 条动态"
 msgid "View all events at this location"
 msgstr "查看该场地的所有活动"
 
-#: src/components/molecules/EventMergeNotes.re.mjs:162
+#: src/components/molecules/EventMergeNotes.re.mjs:180
 msgid "View event"
 msgstr "查看活动"
 
@@ -1711,24 +1754,24 @@ msgstr "查看活动"
 msgid "View Full Draws"
 msgstr "查看完整抽签"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:838
 msgid "View less"
 msgstr "收起"
 
-#: src/components/organisms/RsvpOptions.re.mjs:321
+#: src/components/organisms/RsvpOptions.re.mjs:325
 msgid "View message thread"
 msgstr "查看消息对话"
 
-#: src/components/organisms/PkEventRsvp.re.mjs:202
+#: src/components/organisms/PkEventRsvp.re.mjs:227
 msgid "View message thread with {name}"
 msgstr "查看与 {name} 的消息对话"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:838
 msgid "View more"
 msgstr "查看更多"
 
-#: src/components/organisms/RsvpOptions.re.mjs:314
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/RsvpOptions.re.mjs:318
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr "查看资料"
 
@@ -1750,7 +1793,7 @@ msgstr "等待加入审批"
 msgid "Waitlist"
 msgstr "等待列表"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1018
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "Waitlist · {0}"
 msgstr "候补名单 · {0}"
 
@@ -1758,11 +1801,11 @@ msgstr "候补名单 · {0}"
 msgid "Waitlisted"
 msgstr "已在候补名单"
 
-#: src/components/organisms/PkEventMessages.re.mjs:189
+#: src/components/organisms/PkEventMessages.re.mjs:194
 msgid "was added to the event by admin"
 msgstr "已被管理员添加至活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:199
+#: src/components/organisms/PkEventMessages.re.mjs:204
 msgid "was invited to the event"
 msgstr "已被邀请参加活动"
 
@@ -1798,7 +1841,7 @@ msgstr "撤回报名"
 msgid "Withdrawing..."
 msgstr "撤回中..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1190
+#: src/components/organisms/PkRSVPSection.re.mjs:1230
 msgid "Would be admitted"
 msgstr "将被通过"
 
@@ -1840,7 +1883,7 @@ msgid ""
 "participation fee later."
 msgstr "您的银行卡现已保存，暂未扣款。主办方稍后将收取参与费用。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:648
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

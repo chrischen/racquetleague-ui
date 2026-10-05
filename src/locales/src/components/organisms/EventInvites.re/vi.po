@@ -126,7 +126,7 @@ msgstr "Trung cấp"
 msgid "Intermediate+"
 msgstr "Trung cấp+"
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr "mời"
 
@@ -147,7 +147,7 @@ msgstr "Mời người chơi"
 msgid "Invite to {eventTitle}"
 msgstr "Mời vào {eventTitle}"
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr "Người chơi đã mời và tiềm năng"
 
@@ -155,7 +155,7 @@ msgstr "Người chơi đã mời và tiềm năng"
 msgid "Invited players have moved into the event's invited list."
 msgstr "Người chơi được mời đã được chuyển vào danh sách mời của sự kiện."
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr "Lời mời · {0}"
 
@@ -183,7 +183,7 @@ msgstr "Chưa cung cấp"
 msgid "Not yet rated"
 msgstr "Chưa được xếp hạng"
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr "Mở tùy chọn mời cho {0}"
 
@@ -203,7 +203,7 @@ msgstr "tạm thời"
 msgid "Rating"
 msgstr "Xếp hạng"
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr "Xem {0} người chơi tiềm năng bằng thẻ vuốt"
 
@@ -220,7 +220,7 @@ msgid "Self-rated"
 msgstr "Tự đánh giá"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr "Gửi lời mời"
 
@@ -236,7 +236,7 @@ msgstr "BỎ QUA"
 msgid "Skip {0}"
 msgstr "Bỏ qua {0}"
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr "Vuốt để mời"
 
@@ -252,7 +252,7 @@ msgstr "Vuốt trái để bỏ qua · phải để mời"
 msgid "Thought you'd be a good fit for this one."
 msgstr "Thấy bạn rất hợp với trận này."
 
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr "Xem hồ sơ"
 

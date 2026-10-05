@@ -48,6 +48,9 @@ let make = (
   ~showRating=true,
   // The organizer's user id: their chip gets the host star.
   ~hostId: option<string>=?,
+  // The viewer has a conversation with every player: each pill gets a chat
+  // segment.
+  ~withConversations=false,
 ) => {
   let data = Query.use(~variables=())
   switch data.event {
@@ -94,6 +97,10 @@ let make = (
         waitlistPosition=?{list == #waitlist ? Some(i + 1) : None}
         isPending={list == #pending}
         isInvited={list == #invited}
+        threadPath=?{withConversations
+          ? node.user->Option.map(user => DirectMessage.threadPath(user.id))
+          : None}
+        canMessage=isAdmin
         connectionKey="PkRSVPSection_event_rsvps"
       />
     }

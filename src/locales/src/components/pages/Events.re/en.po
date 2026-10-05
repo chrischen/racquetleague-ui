@@ -31,11 +31,11 @@ msgstr ""
 msgid "...more"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:752
+#: src/components/organisms/PkRSVPSection.re.mjs:786
 msgid "· {0} pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:784
 msgid "· +{0} waitlist"
 msgstr ""
 
@@ -176,7 +176,7 @@ msgstr ""
 #~ msgid "{0} hours"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:747
+#: src/components/organisms/PkRSVPSection.re.mjs:781
 msgid "{0} joined"
 msgstr ""
 
@@ -328,7 +328,7 @@ msgstr ""
 msgid "{locationCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "{messageCountStr} messages · {totalCountStr} updates"
 msgstr ""
 
@@ -408,7 +408,7 @@ msgstr ""
 msgid "← previous"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:864
+#: src/components/organisms/PkRSVPSection.re.mjs:898
 msgid "♂/♀ SKILL"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
+#: src/components/organisms/PkEventMessages.re.mjs:333
 msgid "Activity"
 msgstr ""
 
@@ -497,6 +497,10 @@ msgstr ""
 #~ msgid "An error occurred. Please try again."
 #~ msgstr ""
 
+#: src/components/molecules/EventUnmerge.re.mjs:39
+msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr ""
+
 #: src/components/molecules/PlayIntentRow.re.mjs:249
 msgid "Anytime"
 msgstr ""
@@ -517,7 +521,7 @@ msgstr ""
 msgid "Approve for {eventTitle}"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:188
+#: src/components/organisms/RsvpOptions.re.mjs:192
 msgid "Approve RSVP"
 msgstr ""
 
@@ -525,7 +529,7 @@ msgstr ""
 msgid "Approved players have moved into the confirmed list."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:338
+#: src/components/organisms/RsvpOptions.re.mjs:349
 msgid "Are you sure you want to remove this person from the event?"
 msgstr ""
 
@@ -579,7 +583,7 @@ msgstr ""
 #~ msgid "Badminton every thursday next month at Akabane Elementary 7-9pm."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:464
+#: src/components/organisms/PkRSVPSection.re.mjs:498
 msgid "balanced"
 msgstr ""
 
@@ -673,7 +677,7 @@ msgstr ""
 msgid "Cannot access variable \\\"title\\\""
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:220
+#: src/components/organisms/RsvpOptions.re.mjs:224
 msgid "Capture payment"
 msgstr ""
 
@@ -709,7 +713,7 @@ msgstr ""
 msgid "Charge failed"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:241
+#: src/components/organisms/RsvpOptions.re.mjs:245
 msgid "Charge payment"
 msgstr ""
 
@@ -735,7 +739,7 @@ msgstr ""
 #~ msgid "clear filter"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1149
+#: src/components/organisms/PkRSVPSection.re.mjs:1187
 msgid "Clear preview"
 msgstr ""
 
@@ -759,11 +763,11 @@ msgstr ""
 msgid "Close swipe invitations"
 msgstr ""
 
-#: src/components/molecules/EventMergeNotes.re.mjs:107
+#: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
 msgstr ""
 
-#: src/components/molecules/EventMergeNotes.re.mjs:107
+#: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with another event"
 msgstr ""
 
@@ -808,7 +812,7 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:951
+#: src/components/organisms/PkRSVPSection.re.mjs:985
 msgid "Confirmed · {0}"
 msgstr ""
 
@@ -840,7 +844,7 @@ msgid "Could not save your profile. Please try again."
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1232
+#: src/components/organisms/PkRSVPSection.re.mjs:1283
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
 msgid "Court"
@@ -967,8 +971,8 @@ msgstr ""
 msgid "Drag or resize within"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
-#: src/components/organisms/PkRSVPSection.re.mjs:855
+#: src/components/organisms/PkRSVPSection.re.mjs:872
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "DUPR"
 msgstr ""
 
@@ -1037,12 +1041,12 @@ msgstr ""
 #~ msgid "Error creating events. Please try again."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1117
+#: src/components/organisms/PkRSVPSection.re.mjs:1155
 msgid "Evaluating pending requests…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:460
-#: src/components/organisms/PkRSVPSection.re.mjs:554
+#: src/components/organisms/PkRSVPSection.re.mjs:494
+#: src/components/organisms/PkRSVPSection.re.mjs:588
 msgid "even"
 msgstr ""
 
@@ -1055,8 +1059,8 @@ msgstr ""
 msgid "event"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
-#: src/components/organisms/PkEventMessages.re.mjs:465
+#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:470
 msgid "Event chat"
 msgstr ""
 
@@ -1076,7 +1080,7 @@ msgstr ""
 msgid "Event tag: {tag}"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:213
+#: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
 msgstr ""
 
@@ -1202,7 +1206,7 @@ msgstr ""
 msgid "Intermediate+"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr ""
 
@@ -1227,7 +1231,7 @@ msgstr ""
 msgid "Invite to {eventTitle}"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr ""
 
@@ -1239,7 +1243,7 @@ msgstr ""
 #~ msgid "Invited players have moved into the event’s invited list."
 #~ msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr ""
 
@@ -1259,7 +1263,7 @@ msgstr ""
 msgid "Join on {externalSource2}"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "Join this event to take part in the chat"
 msgstr ""
 
@@ -1283,11 +1287,11 @@ msgstr ""
 msgid "Joined"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:204
+#: src/components/organisms/PkEventMessages.re.mjs:209
 msgid "joined from waitlist"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:194
+#: src/components/organisms/PkEventMessages.re.mjs:199
 msgid "joined the event"
 msgstr ""
 
@@ -1333,7 +1337,7 @@ msgstr ""
 msgid "Leaving..."
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:259
+#: src/components/organisms/PkEventMessages.re.mjs:264
 msgid "left the event"
 msgstr ""
 
@@ -1349,8 +1353,8 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:640
-#: src/components/organisms/PkRSVPSection.re.mjs:661
+#: src/components/organisms/PkRSVPSection.re.mjs:674
+#: src/components/organisms/PkRSVPSection.re.mjs:695
 msgid "LEVEL RESTRICTION"
 msgstr ""
 
@@ -1423,19 +1427,27 @@ msgstr ""
 msgid "Matches will be submitted to DUPR."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:847
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "MEDIAN"
 msgstr ""
 
-#: src/components/molecules/EventMergeNotes.re.mjs:86
+#: src/components/molecules/EventMergeNotes.re.mjs:119
+msgid "Merged from {count} events"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:97
 msgid "Merged into another event"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:331
+msgid "Message"
+msgstr ""
+
+#: src/components/organisms/PkEventMessages.re.mjs:372
 msgid "Message everyone in this event"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:369
+#: src/components/organisms/PkEventMessages.re.mjs:374
 msgid "Message everyone in this event…"
 msgstr ""
 
@@ -1448,7 +1460,7 @@ msgstr ""
 msgid "Minimum event level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:467
+#: src/components/organisms/PkRSVPSection.re.mjs:501
 msgid "mixed"
 msgstr ""
 
@@ -1464,8 +1476,8 @@ msgstr ""
 msgid "Morning"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:198
-#: src/components/organisms/RsvpOptions.re.mjs:353
+#: src/components/organisms/RsvpOptions.re.mjs:202
+#: src/components/organisms/RsvpOptions.re.mjs:364
 msgid "Move to Pending List"
 msgstr ""
 
@@ -1497,7 +1509,7 @@ msgstr ""
 msgid "Next {dayName}"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
+#: src/components/organisms/PkEventMessages.re.mjs:349
 msgid "No activity yet"
 msgstr ""
 
@@ -1517,8 +1529,8 @@ msgstr ""
 msgid "No message left with the request"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
-#: src/components/organisms/PkEventMessages.re.mjs:469
+#: src/components/organisms/PkEventMessages.re.mjs:349
+#: src/components/organisms/PkEventMessages.re.mjs:474
 msgid "No messages yet"
 msgstr ""
 
@@ -1575,6 +1587,10 @@ msgstr ""
 msgid "On waitlist"
 msgstr ""
 
+#: src/components/molecules/EventUnmerge.re.mjs:35
+msgid "Only its host and the club's full members can undo this merge."
+msgstr ""
+
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"
 #~ msgstr ""
@@ -1587,7 +1603,7 @@ msgstr ""
 msgid "Open {externalSource2}"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr ""
 
@@ -1623,7 +1639,7 @@ msgstr ""
 #~ msgid "others"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:719
+#: src/components/organisms/PkRSVPSection.re.mjs:753
 msgid "Participants"
 msgstr ""
 
@@ -1667,7 +1683,7 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1084
+#: src/components/organisms/PkRSVPSection.re.mjs:1122
 msgid "Pending · {0}"
 msgstr ""
 
@@ -1703,7 +1719,7 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1134
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Placing on the waitlist…"
 msgstr ""
 
@@ -1773,11 +1789,11 @@ msgstr ""
 msgid "Presented by"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1125
+#: src/components/organisms/PkRSVPSection.re.mjs:1163
 msgid "Preview Smart RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1125
+#: src/components/organisms/PkRSVPSection.re.mjs:1163
 msgid "Previewing…"
 msgstr ""
 
@@ -1851,7 +1867,7 @@ msgstr ""
 msgid "Refreshing…"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:259
+#: src/components/organisms/RsvpOptions.re.mjs:263
 msgid "Refund payment"
 msgstr ""
 
@@ -1876,7 +1892,7 @@ msgstr ""
 msgid "Remove all"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:287
+#: src/components/organisms/RsvpOptions.re.mjs:291
 msgid "Remove from event"
 msgstr ""
 
@@ -1884,7 +1900,7 @@ msgstr ""
 msgid "Remove from slot"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:337
+#: src/components/organisms/RsvpOptions.re.mjs:348
 msgid "Remove this RSVP"
 msgstr ""
 
@@ -1896,11 +1912,11 @@ msgstr ""
 #~ msgid "Reply"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:644
+#: src/components/organisms/PkRSVPSection.re.mjs:678
 msgid "Required: DUPR {minDuprStr}+"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:665
+#: src/components/organisms/PkRSVPSection.re.mjs:699
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr ""
 
@@ -1912,15 +1928,15 @@ msgstr ""
 msgid "Results will be submitted to competitive ratings."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:228
+#: src/components/organisms/RsvpOptions.re.mjs:232
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1100
+#: src/components/organisms/PkRSVPSection.re.mjs:1138
 msgid "Review {0} pending requests with swipe cards"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr ""
 
@@ -1945,7 +1961,7 @@ msgstr ""
 #~ msgid "Run Smart RSVP (best-fit, test)"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1117
+#: src/components/organisms/PkRSVPSection.re.mjs:1155
 msgid "Run Smart RSVP now"
 msgstr ""
 
@@ -2008,11 +2024,11 @@ msgid "Semi-Pro"
 msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:389
+#: src/components/organisms/PkEventMessages.re.mjs:394
 msgid "Send message"
 msgstr ""
 
@@ -2020,7 +2036,7 @@ msgstr ""
 msgid "Sending…"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:164
+#: src/components/organisms/PkEventRsvp.re.mjs:168
 msgid "sent"
 msgstr ""
 
@@ -2052,7 +2068,7 @@ msgstr ""
 #~ msgid "Show all {0} items"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "Show less"
 msgstr ""
 
@@ -2076,16 +2092,20 @@ msgstr ""
 msgid "Skip {0}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:615
+#: src/components/organisms/PkRSVPSection.re.mjs:649
 msgid "SMART RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1147
+#: src/components/organisms/PkRSVPSection.re.mjs:1185
 msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1134
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Smart Waitlist"
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs:41
+msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: src/components/shared/EventsListView.re.mjs:141
@@ -2100,7 +2120,7 @@ msgstr ""
 #~ msgid "Spot held — pay to confirm"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:942
 msgid "SPREAD"
 msgstr ""
 
@@ -2112,7 +2132,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr ""
 
@@ -2124,7 +2144,7 @@ msgstr ""
 msgid "Swipe left to skip · right to invite"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1098
+#: src/components/organisms/PkRSVPSection.re.mjs:1136
 msgid "Swipe review"
 msgstr ""
 
@@ -2190,12 +2210,16 @@ msgstr ""
 #~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:619
+#: src/components/organisms/PkRSVPSection.re.mjs:653
 msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
 msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:54
 msgid "This event is private. Please do not share this event without permission from the organizer."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs:37
+msgid "This event was merged before merges could be undone."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:189
@@ -2210,6 +2234,10 @@ msgstr ""
 #~ msgid "This is how others will see you"
 #~ msgstr ""
 
+#: src/components/molecules/EventUnmerge.re.mjs:33
+msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
+msgstr ""
+
 #: src/components/organisms/EventLocationAvailability.re.mjs:513
 msgid "This moves the event to another venue and reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
@@ -2218,7 +2246,7 @@ msgstr ""
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:354
+#: src/components/organisms/RsvpOptions.re.mjs:365
 msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
 msgstr ""
 
@@ -2256,11 +2284,11 @@ msgstr ""
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:830
+#: src/components/organisms/PkRSVPSection.re.mjs:864
 msgid "TOP 6 AVG"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:793
+#: src/components/organisms/PkRSVPSection.re.mjs:827
 msgid "Top court DUPR"
 msgstr ""
 
@@ -2274,6 +2302,14 @@ msgstr ""
 
 #: src/components/pages/PkEventPage.re.mjs:899
 msgid "uncancel event"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:200
+msgid "Undo merge"
+msgstr ""
+
+#: src/components/organisms/PkEventMessages.re.mjs:185
+msgid "updated the event's details"
 msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:36
@@ -2312,7 +2348,7 @@ msgstr ""
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "View all {totalCountStr} updates"
 msgstr ""
 
@@ -2320,7 +2356,7 @@ msgstr ""
 msgid "View all events at this location"
 msgstr ""
 
-#: src/components/molecules/EventMergeNotes.re.mjs:162
+#: src/components/molecules/EventMergeNotes.re.mjs:180
 msgid "View event"
 msgstr ""
 
@@ -2328,24 +2364,24 @@ msgstr ""
 msgid "View Full Draws"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:838
 msgid "View less"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:321
+#: src/components/organisms/RsvpOptions.re.mjs:325
 msgid "View message thread"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:202
+#: src/components/organisms/PkEventRsvp.re.mjs:227
 msgid "View message thread with {name}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:838
 msgid "View more"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:314
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/RsvpOptions.re.mjs:318
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr ""
 
@@ -2375,7 +2411,7 @@ msgstr ""
 msgid "Waitlist"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1018
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "Waitlist · {0}"
 msgstr ""
 
@@ -2387,11 +2423,11 @@ msgstr ""
 #~ msgid "Want to play {dayWord}? Mark yourself available or host an event."
 #~ msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:189
+#: src/components/organisms/PkEventMessages.re.mjs:194
 msgid "was added to the event by admin"
 msgstr ""
 
-#: src/components/organisms/PkEventMessages.re.mjs:199
+#: src/components/organisms/PkEventMessages.re.mjs:204
 msgid "was invited to the event"
 msgstr ""
 
@@ -2435,7 +2471,7 @@ msgstr ""
 #~ msgid "Within {0} km · {1}, {2}"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1190
+#: src/components/organisms/PkRSVPSection.re.mjs:1230
 msgid "Would be admitted"
 msgstr ""
 
@@ -2499,7 +2535,7 @@ msgstr ""
 msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:648
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 msgstr ""
 
@@ -2509,36 +2545,4 @@ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:402
 msgid "Your RSVP is awaiting admin approval"
-msgstr ""
-
-#: src/components/molecules/EventUnmerge.re.mjs
-msgid "Only its host and the club's full members can undo this merge."
-msgstr ""
-
-#: src/components/molecules/EventUnmerge.re.mjs
-msgid "This event was merged before merges could be undone."
-msgstr ""
-
-#: src/components/molecules/EventUnmerge.re.mjs
-msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
-msgstr ""
-
-#: src/components/molecules/EventUnmerge.re.mjs
-msgid "Something went wrong. Please try again."
-msgstr ""
-
-#: src/components/molecules/EventMergeNotes.re.mjs
-msgid "Merged from {count} events"
-msgstr ""
-
-#: src/components/molecules/EventMergeNotes.re.mjs
-msgid "Undo merge"
-msgstr ""
-
-#: src/components/organisms/PkEventMessages.re.mjs
-msgid "updated the event's details"
-msgstr ""
-
-#: src/components/molecules/EventUnmerge.re.mjs
-msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
 msgstr ""

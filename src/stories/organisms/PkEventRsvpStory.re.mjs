@@ -3,6 +3,7 @@
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as PkEventRsvp from "../../components/organisms/PkEventRsvp.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as DirectMessage from "../../lib/DirectMessage.re.mjs";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
@@ -45,6 +46,7 @@ var Query = {
 };
 
 function PkEventRsvpStory(props) {
+  var __withConversations = props.withConversations;
   var hostId = props.hostId;
   var __showRating = props.showRating;
   var __chargesEnabled = props.chargesEnabled;
@@ -54,6 +56,7 @@ function PkEventRsvpStory(props) {
   var isAdmin = __isAdmin !== undefined ? __isAdmin : false;
   var chargesEnabled = __chargesEnabled !== undefined ? __chargesEnabled : false;
   var showRating = __showRating !== undefined ? __showRating : true;
+  var withConversations = __withConversations !== undefined ? __withConversations : false;
   var data = use(undefined, undefined, undefined, undefined);
   var $$event = data.event;
   if ($$event === undefined) {
@@ -104,6 +107,10 @@ function PkEventRsvpStory(props) {
                 waitlistPosition: list === "waitlist" ? i + 1 | 0 : undefined,
                 isPending: list === "pending",
                 isInvited: list === "invited",
+                threadPath: withConversations ? Core__Option.map(node.user, (function (user) {
+                          return DirectMessage.threadPath(user.id);
+                        })) : undefined,
+                canMessage: isAdmin,
                 showRating: showRating,
                 connectionKey: "PkRSVPSection_event_rsvps"
               }, node.id);

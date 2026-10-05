@@ -294,6 +294,40 @@ function PkRSVPSection(props) {
   };
   var rsvps = getConnectionNodes(eventData.rsvps);
   var maxRsvps = Core__Option.getOr(eventData.maxRsvps, 0);
+  var match$11 = React.useState(function () {
+        return false;
+      });
+  var setMounted = match$11[1];
+  React.useEffect((function () {
+          setMounted(function (param) {
+                return true;
+              });
+        }), []);
+  var match$12 = React.useState(function () {
+        
+      });
+  var setConversationUserIds = match$12[1];
+  var conversationUserIds = match$12[0];
+  var viewerId = Core__Option.map(viewerUser, (function (v) {
+          return v.id;
+        }));
+  var threadPathOf = function (user) {
+    return Core__Option.flatMap(user, (function (u) {
+                  if (Belt_SetString.has(conversationUserIds, u.id)) {
+                    return DirectMessage.threadPathFromEvent(u.id, eventData.id);
+                  }
+                  
+                }));
+  };
+  var canMessageOf = function (user) {
+    if (eventData.viewerIsAdmin) {
+      return Core__Option.mapOr(user, false, (function (u) {
+                    return Caml_obj.notequal(u.id, viewerId);
+                  }));
+    } else {
+      return false;
+    }
+  };
   var minRating = eventData.minRating;
   var activitySlug = Core__Option.flatMap(eventData.activity, (function (a) {
           return a.slug;
@@ -445,7 +479,7 @@ function PkRSVPSection(props) {
           }
         }));
   var maxRating$1 = maxRating === 0 ? 1 : maxRating;
-  var match$11;
+  var match$13;
   if (mus.length >= 2) {
     var duprVals = mus.map(Rating.guessDupr);
     var n = duprVals.length;
@@ -456,7 +490,7 @@ function PkRSVPSection(props) {
             return acc + (v - mean) * (v - mean);
           })) / n;
     var stdDev = Math.sqrt(variance);
-    var match$12 = stdDev < 0.3 ? [
+    var match$14 = stdDev < 0.3 ? [
         t`even`,
         "text-emerald-500 dark:text-emerald-400"
       ] : (
@@ -468,13 +502,13 @@ function PkRSVPSection(props) {
             "text-amber-500 dark:text-amber-400"
           ]
       );
-    match$11 = [
+    match$13 = [
       "±" + stdDev.toFixed(2),
-      match$12[0],
-      match$12[1]
+      match$14[0],
+      match$14[1]
     ];
   } else {
-    match$11 = [
+    match$13 = [
       "—",
       "",
       "text-gray-400 dark:text-gray-500"
@@ -605,10 +639,10 @@ function PkRSVPSection(props) {
                                           })), false);
                         });
             })), false);
-  var match$13 = eventData.smartRsvpThreshold;
+  var match$15 = eventData.smartRsvpThreshold;
   var ratingWarning;
   var exit$1 = 0;
-  if (match$13 !== undefined && viewerUser !== undefined) {
+  if (match$15 !== undefined && viewerUser !== undefined) {
     ratingWarning = viewerHasRsvp ? null : JsxRuntime.jsxs("div", {
             children: [
               JsxRuntime.jsx("div", {
@@ -909,12 +943,12 @@ function PkRSVPSection(props) {
                                                   className: "text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$11[0],
+                                                  children: match$13[0],
                                                   className: "mt-0.5 text-lg font-semibold text-gray-900 dark:text-gray-100"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$11[1],
-                                                  className: "text-[11px] " + match$11[2]
+                                                  children: match$13[1],
+                                                  className: "text-[11px] " + match$13[2]
                                                 })
                                           ],
                                           className: "px-3 py-2.5"
@@ -975,6 +1009,8 @@ function PkRSVPSection(props) {
                                                   isAdmin: eventData.viewerIsAdmin,
                                                   chargesEnabled: eventData.chargesEnabled,
                                                   isHost: isHost,
+                                                  threadPath: threadPathOf(edge.user),
+                                                  canMessage: canMessageOf(edge.user),
                                                   showRating: isCompetitive,
                                                   connectionKey: "PkRSVPSection_event_rsvps"
                                                 }, edge.id);
@@ -1035,6 +1071,8 @@ function PkRSVPSection(props) {
                                                   isAdmin: eventData.viewerIsAdmin,
                                                   chargesEnabled: eventData.chargesEnabled,
                                                   waitlistPosition: i + 1 | 0,
+                                                  threadPath: threadPathOf(edge.user),
+                                                  canMessage: canMessageOf(edge.user),
                                                   showRating: isCompetitive,
                                                   connectionKey: "PkRSVPSection_event_rsvps"
                                                 }, edge.id);
@@ -1171,6 +1209,8 @@ function PkRSVPSection(props) {
                                             isAdmin: eventData.viewerIsAdmin,
                                             chargesEnabled: eventData.chargesEnabled,
                                             isPending: true,
+                                            threadPath: threadPathOf(edge.user),
+                                            canMessage: canMessageOf(edge.user),
                                             showRating: isCompetitive,
                                             connectionKey: "PkRSVPSection_event_rsvps"
                                           }, edge.id);
@@ -1216,6 +1256,17 @@ function PkRSVPSection(props) {
                                 });
                           })
                       }) : null,
+                eventData.viewerIsAdmin && match$11[0] ? JsxRuntime.jsx(React.Suspense, {
+                        children: Caml_option.some(JsxRuntime.jsx(EventInvites.ThreadsLoader.make, {
+                                  eventId: undefined,
+                                  onLoaded: (function (ids) {
+                                      setConversationUserIds(function (param) {
+                                            return ids;
+                                          });
+                                    })
+                                })),
+                        fallback: Caml_option.some(null)
+                      }) : null,
                 JsxRuntime.jsx(EventInvites.make, {
                       eventId: eventData.id,
                       canInvite: eventData.viewerIsAdmin && Caml_obj.notequal(eventData.shadow, true),
@@ -1254,10 +1305,11 @@ function PkRSVPSection(props) {
                                                         isInvited: true,
                                                         threadPath: Core__Option.flatMap(edge.user, (function (user) {
                                                                 if (Belt_SetString.has(threadUserIds, user.id)) {
-                                                                  return DirectMessage.threadPath(user.id);
+                                                                  return DirectMessage.threadPathFromEvent(user.id, eventData.id);
                                                                 }
                                                                 
                                                               })),
+                                                        canMessage: canMessageOf(edge.user),
                                                         showRating: isCompetitive,
                                                         connectionKey: "PkRSVPSection_event_rsvps"
                                                       }),

@@ -6,6 +6,7 @@ import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as ConfirmDialog from "../molecules/ConfirmDialog.re.mjs";
+import * as DirectMessage from "../../lib/DirectMessage.re.mjs";
 import * as RelayRuntime from "relay-runtime";
 import * as React$1 from "@headlessui/react";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -119,6 +120,7 @@ var RsvpOptionsRefundPaymentMutation = {
 };
 
 function RsvpOptions(props) {
+  var __canMessage = props.canMessage;
   var threadPath = props.threadPath;
   var __triggerClassName = props.triggerClassName;
   var __connectionKey = props.connectionKey;
@@ -130,6 +132,7 @@ function RsvpOptions(props) {
   var chargesEnabled = __chargesEnabled !== undefined ? __chargesEnabled : false;
   var connectionKey = __connectionKey !== undefined ? __connectionKey : "RSVPSection_event_rsvps";
   var triggerClassName = __triggerClassName !== undefined ? __triggerClassName : "w-full text-left";
+  var canMessage = __canMessage !== undefined ? __canMessage : false;
   var match = use$1();
   var commitMutationDeleteRsvp = match[0];
   var match$1 = use$2();
@@ -178,13 +181,14 @@ function RsvpOptions(props) {
                 });
           }), undefined, undefined);
   };
+  var match$7 = rsvp.user;
   var tmp;
   if (isAdmin) {
-    var match$7 = rsvp.listType;
+    var match$8 = rsvp.listType;
     var tmp$1;
     var exit = 0;
-    if (match$7 !== undefined && match$7 !== 0) {
-      tmp$1 = match$7 !== 1 ? null : JsxRuntime.jsx(Dropdown.DropdownItem.make, {
+    if (match$8 !== undefined && match$8 !== 0) {
+      tmp$1 = match$8 !== 1 ? null : JsxRuntime.jsx(Dropdown.DropdownItem.make, {
               children: t`Approve RSVP`,
               onClick: (function (param) {
                   onUpdateListType(rsvp.id, 0);
@@ -204,17 +208,17 @@ function RsvpOptions(props) {
               })
           });
     }
-    var match$8 = rsvp.payment;
+    var match$9 = rsvp.payment;
     var tmp$2;
-    if (match$8 !== undefined) {
+    if (match$9 !== undefined) {
       var exit$1 = 0;
-      if (match$8.chargeable) {
-        var match$9 = match$8.status;
-        if (match$9 > 5 || match$9 < 0) {
+      if (match$9.chargeable) {
+        var match$10 = match$9.status;
+        if (match$10 > 5 || match$10 < 0) {
           exit$1 = 1;
         } else {
-          var paymentId = match$8.id;
-          switch (match$9) {
+          var paymentId = match$9.id;
+          switch (match$10) {
             case 0 :
                 tmp$2 = chargesEnabled ? JsxRuntime.jsx(Dropdown.DropdownItem.make, {
                         children: t`Capture payment`,
@@ -251,10 +255,10 @@ function RsvpOptions(props) {
         exit$1 = 1;
       }
       if (exit$1 === 1) {
-        if (match$8.status !== 1) {
+        if (match$9.status !== 1) {
           tmp$2 = null;
         } else {
-          var paymentId$1 = match$8.id;
+          var paymentId$1 = match$9.id;
           tmp$2 = JsxRuntime.jsx(Dropdown.DropdownItem.make, {
                 children: t`Refund payment`,
                 onClick: (function (param) {
@@ -322,7 +326,14 @@ function RsvpOptions(props) {
                                         onClick: (function (param) {
                                             nav(threadPath, undefined);
                                           })
-                                      }) : null,
+                                      }) : (
+                                    canMessage && match$7 !== undefined ? JsxRuntime.jsx(Dropdown.DropdownItem.make, {
+                                            children: t`Message`,
+                                            onClick: (function (param) {
+                                                nav(DirectMessage.threadPathFromEvent(match$7.id, eventId), undefined);
+                                              })
+                                          }) : null
+                                  ),
                                 tmp
                               ]
                             })

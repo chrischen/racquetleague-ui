@@ -72,6 +72,8 @@ function errorText(code) {
         return t`That message is too long.`;
     case "NOT_LOGGED_IN" :
         return t`Sign in to reply.`;
+    case "REPLIES_ONLY" :
+        return t`You can only reply to messages from this person.`;
     default:
       return t`Your reply couldn't be sent. Please try again.`;
   }
@@ -137,133 +139,6 @@ function MessageThread$PersonAvatar(props) {
 
 var PersonAvatar = {
   make: MessageThread$PersonAvatar
-};
-
-function MessageThread$Composer(props) {
-  var onSent = props.onSent;
-  var replyTo = props.replyTo;
-  var match = React.useState(function () {
-        return "";
-      });
-  var setBody = match[1];
-  var body = match[0];
-  var match$1 = React.useState(function () {
-        
-      });
-  var setError = match$1[1];
-  var error = match$1[0];
-  var match$2 = use();
-  var inFlight = match$2[1];
-  var commit = match$2[0];
-  var trimmed = body.trim();
-  var canSend = trimmed !== "" && !inFlight;
-  var fieldId = "reply-" + replyTo.id;
-  var name = props.person.name;
-  var submit = function () {
-    if (canSend) {
-      setError(function (param) {
-            
-          });
-      commit({
-            input: {
-              body: trimmed,
-              replyToMessageId: replyTo.id
-            }
-          }, undefined, undefined, undefined, (function (response, param) {
-              var match = response.sendDirectMessage;
-              var errors = match.errors;
-              if (errors !== undefined && errors.length > 0) {
-                return setError(function (param) {
-                            return Core__Option.map(errors[0], (function (e) {
-                                          return errorText(e.message);
-                                        }));
-                          });
-              }
-              var m = match.message;
-              if (m === undefined) {
-                return setError(function (param) {
-                            return errorText("SEND_FAILED");
-                          });
-              }
-              var sent = DirectMessage.decode(m.id, m.topic, m.payload, m.createdAt);
-              if (sent !== undefined) {
-                onSent(sent);
-              }
-              setBody(function (param) {
-                    return "";
-                  });
-            }), (function (param) {
-              setError(function (param) {
-                    return errorText("SEND_FAILED");
-                  });
-            }), undefined);
-      return ;
-    }
-    
-  };
-  return JsxRuntime.jsxs("form", {
-              children: [
-                JsxRuntime.jsxs("div", {
-                      children: [
-                        JsxRuntime.jsx("label", {
-                              children: t`Reply to ${name}`,
-                              className: "sr-only",
-                              htmlFor: fieldId
-                            }),
-                        JsxRuntime.jsx("textarea", {
-                              className: "min-h-10 min-w-0 flex-1 resize-none rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/30 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100",
-                              id: fieldId,
-                              maxLength: 2000,
-                              placeholder: t`Write a reply`,
-                              rows: 1,
-                              value: body,
-                              onKeyDown: (function (e) {
-                                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                                    e.preventDefault();
-                                    return submit();
-                                  }
-                                  
-                                }),
-                              onChange: (function (e) {
-                                  var value = e.target.value;
-                                  setBody(function (param) {
-                                        return value;
-                                      });
-                                })
-                            }),
-                        JsxRuntime.jsxs("button", {
-                              children: [
-                                JsxRuntime.jsx(LucideReact.Send, {
-                                      size: 14,
-                                      "aria-hidden": "true"
-                                    }),
-                                JsxRuntime.jsx("span", {
-                                      children: inFlight ? t`Sending` : t`Send`,
-                                      className: "hidden sm:inline"
-                                    })
-                              ],
-                              className: "inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:cursor-not-allowed disabled:opacity-40",
-                              disabled: !canSend,
-                              type: "submit"
-                            })
-                      ],
-                      className: "flex items-end gap-2"
-                    }),
-                error !== undefined ? JsxRuntime.jsx("p", {
-                        children: error,
-                        className: "mt-2 text-xs text-red-600 dark:text-red-400"
-                      }) : null
-              ],
-              className: "mt-4",
-              onSubmit: (function (e) {
-                  e.preventDefault();
-                  submit();
-                })
-            });
-}
-
-var Composer = {
-  make: MessageThread$Composer
 };
 
 var convertVariables$2 = MessageThreadEventQuery_graphql.Internal.convertVariables;
@@ -354,6 +229,7 @@ function use$3(eventId) {
                 var max = $$event.maxRsvps;
                 return {
                         title: $$event.title,
+                        isOrganiser: $$event.viewerIsAdmin,
                         when_: when_,
                         venue: Core__Option.flatMap($$event.location, (function (l) {
                                 return l.name;
@@ -418,7 +294,7 @@ var EventMeta = {
   make: MessageThread$EventMeta
 };
 
-function MessageThread$InviteEventStrip$View(props) {
+function MessageThread$EventStrip$View(props) {
   var outgoing = props.outgoing;
   var summary = props.summary;
   return JsxRuntime.jsxs(LangProvider.Router.Link.make, {
@@ -467,16 +343,16 @@ function MessageThread$InviteEventStrip$View(props) {
 }
 
 var View = {
-  make: MessageThread$InviteEventStrip$View
+  make: MessageThread$EventStrip$View
 };
 
-function MessageThread$InviteEventStrip$Loaded(props) {
+function MessageThread$EventStrip$Loaded(props) {
   var eventId = props.eventId;
   var summary = use$3(eventId);
   var title = Core__Option.getOr(Core__Option.flatMap(summary, (function (s) {
               return s.title;
             })), props.eventName);
-  return JsxRuntime.jsx(MessageThread$InviteEventStrip$View, {
+  return JsxRuntime.jsx(MessageThread$EventStrip$View, {
               eventId: eventId,
               title: title,
               summary: summary,
@@ -485,20 +361,20 @@ function MessageThread$InviteEventStrip$Loaded(props) {
 }
 
 var Loaded = {
-  make: MessageThread$InviteEventStrip$Loaded
+  make: MessageThread$EventStrip$Loaded
 };
 
-function MessageThread$InviteEventStrip(props) {
+function MessageThread$EventStrip(props) {
   var outgoing = props.outgoing;
   var eventName = props.eventName;
   var eventId = props.eventId;
   return JsxRuntime.jsx(React.Suspense, {
-              children: Caml_option.some(JsxRuntime.jsx(MessageThread$InviteEventStrip$Loaded, {
+              children: Caml_option.some(JsxRuntime.jsx(MessageThread$EventStrip$Loaded, {
                         eventId: eventId,
                         eventName: eventName,
                         outgoing: outgoing
                       })),
-              fallback: Caml_option.some(JsxRuntime.jsx(MessageThread$InviteEventStrip$View, {
+              fallback: Caml_option.some(JsxRuntime.jsx(MessageThread$EventStrip$View, {
                         eventId: eventId,
                         title: eventName,
                         summary: undefined,
@@ -507,19 +383,21 @@ function MessageThread$InviteEventStrip(props) {
             });
 }
 
-var InviteEventStrip = {
+var EventStrip = {
   View: View,
   Loaded: Loaded,
-  make: MessageThread$InviteEventStrip
+  make: MessageThread$EventStrip
 };
 
 function MessageThread$Bubble(props) {
+  var __showEvent = props.showEvent;
   var message = props.message;
+  var showEvent = __showEvent !== undefined ? __showEvent : false;
   var outgoing = message.copy === "Sent";
-  var match = DirectMessage.isInvite(message);
+  var match = showEvent || DirectMessage.isInvite(message);
   var match$1 = message.eventId;
   var match$2 = message.eventName;
-  var invitedTo = match && match$1 !== undefined && match$2 !== undefined ? [
+  var about = match && match$1 !== undefined && match$2 !== undefined ? [
       match$1,
       match$2
     ] : undefined;
@@ -532,9 +410,9 @@ function MessageThread$Bubble(props) {
                                     children: message.body,
                                     className: "whitespace-pre-wrap break-words px-3.5 py-2.5"
                                   }),
-                              invitedTo !== undefined ? JsxRuntime.jsx(MessageThread$InviteEventStrip, {
-                                      eventId: invitedTo[0],
-                                      eventName: invitedTo[1],
+                              about !== undefined ? JsxRuntime.jsx(MessageThread$EventStrip, {
+                                      eventId: about[0],
+                                      eventName: about[1],
                                       outgoing: outgoing
                                     }) : null
                             ],
@@ -560,7 +438,7 @@ function MessageThread$Bubble(props) {
                           })
                     ],
                     className: (
-                      Core__Option.isSome(invitedTo) ? "max-w-[96%] md:max-w-[82%]" : "max-w-[88%] md:max-w-[72%]"
+                      Core__Option.isSome(about) ? "max-w-[96%] md:max-w-[82%]" : "max-w-[88%] md:max-w-[72%]"
                     ) + (
                       outgoing ? " text-right" : ""
                     )
@@ -573,71 +451,188 @@ var Bubble = {
   make: MessageThread$Bubble
 };
 
-function MessageThread$EventLink$Loaded(props) {
-  var eventId = props.eventId;
-  var summary = use$3(eventId);
-  var title = Core__Option.getOr(Core__Option.flatMap(summary, (function (s) {
-              return s.title;
-            })), props.eventName);
-  return JsxRuntime.jsxs(LangProvider.Router.Link.make, {
-              to: "/events/" + eventId,
-              children: [
-                JsxRuntime.jsx("span", {
-                      children: JsxRuntime.jsx(LucideReact.CalendarDays, {
-                            size: 20,
-                            "aria-hidden": "true"
-                          }),
-                      className: "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d]/20 text-[#5b8218] dark:text-[#bdf25d]"
-                    }),
-                JsxRuntime.jsxs("span", {
-                      children: [
-                        JsxRuntime.jsx("span", {
-                              children: title,
-                              className: "block truncate text-base font-semibold text-gray-900 dark:text-gray-100"
-                            }),
-                        summary !== undefined ? JsxRuntime.jsx(MessageThread$EventMeta, {
-                                summary: summary,
-                                className: "mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400",
-                                iconSize: 12
-                              }) : null
-                      ],
-                      className: "min-w-0 flex-1"
-                    }),
-                JsxRuntime.jsxs("span", {
-                      children: [
-                        t`View event`,
-                        JsxRuntime.jsx(LucideReact.ArrowRight, {
-                              size: 15,
-                              "aria-hidden": "true"
-                            })
-                      ],
-                      className: "inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 py-2 text-sm font-semibold text-black shadow-sm transition-colors group-hover:bg-[#aee050]"
-                    })
-              ],
-              className: "group flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-[#bdf25d]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#94c93a] md:px-5"
-            });
+function MessageThread$AboutEvent$Loaded(props) {
+  var match = use$3(props.eventId);
+  if (match === undefined) {
+    return null;
+  }
+  var title = match.title;
+  if (title !== undefined && match.isOrganiser) {
+    return JsxRuntime.jsxs("p", {
+                children: [
+                  JsxRuntime.jsx(LucideReact.CalendarDays, {
+                        size: 12,
+                        "aria-hidden": "true"
+                      }),
+                  JsxRuntime.jsx("span", {
+                        children: t`About ${title}`,
+                        className: "truncate"
+                      })
+                ],
+                className: "mb-2 flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400"
+              });
+  } else {
+    return null;
+  }
 }
 
 var Loaded$1 = {
-  make: MessageThread$EventLink$Loaded
+  make: MessageThread$AboutEvent$Loaded
 };
 
-function MessageThread$EventLink(props) {
+function MessageThread$AboutEvent(props) {
   return JsxRuntime.jsx(React.Suspense, {
-              children: Caml_option.some(JsxRuntime.jsx(MessageThread$EventLink$Loaded, {
-                        eventId: props.eventId,
-                        eventName: props.eventName
+              children: Caml_option.some(JsxRuntime.jsx(MessageThread$AboutEvent$Loaded, {
+                        eventId: props.eventId
                       })),
               fallback: Caml_option.some(null)
             });
 }
 
-var EventLink = {
+var AboutEvent = {
   Loaded: Loaded$1,
-  make: MessageThread$EventLink
+  make: MessageThread$AboutEvent
+};
+
+function MessageThread$Composer(props) {
+  var onSent = props.onSent;
+  var aboutEventId = props.aboutEventId;
+  var replyTo = props.replyTo;
+  var withUserId = props.withUserId;
+  var match = React.useState(function () {
+        return "";
+      });
+  var setBody = match[1];
+  var body = match[0];
+  var match$1 = React.useState(function () {
+        
+      });
+  var setError = match$1[1];
+  var error = match$1[0];
+  var match$2 = use();
+  var inFlight = match$2[1];
+  var commit = match$2[0];
+  var trimmed = body.trim();
+  var canSend = trimmed !== "" && !inFlight;
+  var fieldId = "message-" + withUserId;
+  var name = props.person.name;
+  var submit = function () {
+    if (canSend) {
+      setError(function (param) {
+            
+          });
+      commit({
+            input: {
+              body: trimmed,
+              eventId: aboutEventId,
+              recipientId: withUserId,
+              replyToMessageId: Core__Option.map(replyTo, (function (m) {
+                      return m.id;
+                    }))
+            }
+          }, undefined, undefined, undefined, (function (response, param) {
+              var match = response.sendDirectMessage;
+              var errors = match.errors;
+              if (errors !== undefined && errors.length > 0) {
+                return setError(function (param) {
+                            return Core__Option.map(errors[0], (function (e) {
+                                          return errorText(e.message);
+                                        }));
+                          });
+              }
+              var m = match.message;
+              if (m === undefined) {
+                return setError(function (param) {
+                            return errorText("SEND_FAILED");
+                          });
+              }
+              var sent = DirectMessage.decode(m.id, m.topic, m.payload, m.createdAt);
+              if (sent !== undefined) {
+                onSent(sent);
+              }
+              setBody(function (param) {
+                    return "";
+                  });
+            }), (function (param) {
+              setError(function (param) {
+                    return errorText("SEND_FAILED");
+                  });
+            }), undefined);
+      return ;
+    }
+    
+  };
+  return JsxRuntime.jsxs("form", {
+              children: [
+                aboutEventId !== undefined ? JsxRuntime.jsx(MessageThread$AboutEvent, {
+                        eventId: aboutEventId
+                      }) : null,
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("label", {
+                              children: Core__Option.isSome(replyTo) ? t`Reply to ${name}` : t`Write a message`,
+                              className: "sr-only",
+                              htmlFor: fieldId
+                            }),
+                        JsxRuntime.jsx("textarea", {
+                              className: "min-h-10 min-w-0 flex-1 resize-none rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/30 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100",
+                              id: fieldId,
+                              maxLength: 2000,
+                              placeholder: Core__Option.isSome(replyTo) ? t`Write a reply` : t`Write a message`,
+                              rows: 1,
+                              value: body,
+                              onKeyDown: (function (e) {
+                                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                                    e.preventDefault();
+                                    return submit();
+                                  }
+                                  
+                                }),
+                              onChange: (function (e) {
+                                  var value = e.target.value;
+                                  setBody(function (param) {
+                                        return value;
+                                      });
+                                })
+                            }),
+                        JsxRuntime.jsxs("button", {
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Send, {
+                                      size: 14,
+                                      "aria-hidden": "true"
+                                    }),
+                                JsxRuntime.jsx("span", {
+                                      children: inFlight ? t`Sending` : t`Send`,
+                                      className: "hidden sm:inline"
+                                    })
+                              ],
+                              className: "inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:cursor-not-allowed disabled:opacity-40",
+                              disabled: !canSend,
+                              type: "submit"
+                            })
+                      ],
+                      className: "flex items-end gap-2"
+                    }),
+                error !== undefined ? JsxRuntime.jsx("p", {
+                        children: error,
+                        className: "mt-2 text-xs text-red-600 dark:text-red-400"
+                      }) : null
+              ],
+              className: "mt-4",
+              onSubmit: (function (e) {
+                  e.preventDefault();
+                  submit();
+                })
+            });
+}
+
+var Composer = {
+  make: MessageThread$Composer
 };
 
 function MessageThread(props) {
+  var aboutEventId = props.aboutEventId;
+  var canStart = props.canStart;
   var readIds = props.readIds;
   var person = props.person;
   var withUserId = props.withUserId;
@@ -693,55 +688,128 @@ function MessageThread(props) {
         }));
   var tmp;
   var exit = 0;
-  if (conversation !== undefined && person$1 !== undefined) {
-    var name = person$1.name;
-    var firstName = firstNameOf(name);
-    var tmp$1;
-    tmp$1 = inviteFrom !== undefined ? (
-        inviteFrom === "Received" ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                children: [
-                  JsxRuntime.jsx(LucideReact.UserPlus, {
-                        size: 12,
-                        "aria-hidden": "true"
-                      }),
-                  t`Invited you`
-                ]
-              }) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                children: [
-                  JsxRuntime.jsx(LucideReact.UserPlus, {
-                        size: 12,
-                        "aria-hidden": "true"
-                      }),
-                  t`You invited them`
-                ]
-              })
-      ) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
-            children: [
-              JsxRuntime.jsx(LucideReact.MessageCircle, {
-                    size: 12,
-                    "aria-hidden": "true"
-                  }),
-              t`Message`
-            ]
-          });
-    var replyTo = conversation.replyTarget;
-    var match$2 = conversation.event;
-    var tmp$2;
-    if (match$2 !== undefined) {
-      var eventId = match$2[0];
-      tmp$2 = conversation.messages.some(function (m) {
-            if (DirectMessage.isInvite(m)) {
-              return Caml_obj.equal(m.eventId, eventId);
-            } else {
-              return false;
-            }
-          }) ? null : JsxRuntime.jsx(MessageThread$EventLink, {
-              eventId: eventId,
-              eventName: match$2[1]
+  if (conversation !== undefined) {
+    if (person$1 !== undefined) {
+      var name = person$1.name;
+      var firstName = firstNameOf(name);
+      var tmp$1;
+      tmp$1 = inviteFrom !== undefined ? (
+          inviteFrom === "Received" ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                  children: [
+                    JsxRuntime.jsx(LucideReact.UserPlus, {
+                          size: 12,
+                          "aria-hidden": "true"
+                        }),
+                    t`Invited you`
+                  ]
+                }) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                  children: [
+                    JsxRuntime.jsx(LucideReact.UserPlus, {
+                          size: 12,
+                          "aria-hidden": "true"
+                        }),
+                    t`You invited them`
+                  ]
+                })
+        ) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+              children: [
+                JsxRuntime.jsx(LucideReact.MessageCircle, {
+                      size: 12,
+                      "aria-hidden": "true"
+                    }),
+                t`Message`
+              ]
             });
+      var match$2 = conversation.replyTarget;
+      tmp = JsxRuntime.jsxs("article", {
+            children: [
+              JsxRuntime.jsxs("header", {
+                    children: [
+                      JsxRuntime.jsx(MessageThread$PersonAvatar, {
+                            id: withUserId,
+                            person: person$1
+                          }),
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsxs("div", {
+                                    children: [
+                                      JsxRuntime.jsx("h2", {
+                                            children: name,
+                                            className: "truncate text-sm font-semibold text-gray-900 dark:text-gray-100"
+                                          }),
+                                      JsxRuntime.jsx("span", {
+                                            children: tmp$1,
+                                            className: "inline-flex items-center gap-1 text-[11px] font-medium text-gray-500 dark:text-gray-400"
+                                          })
+                                    ],
+                                    className: "flex items-center gap-2"
+                                  }),
+                              JsxRuntime.jsx("p", {
+                                    children: NotificationRow.relativeTimeStr(conversation.latestAt),
+                                    className: "mt-0.5 font-mono text-[10px] text-gray-400 dark:text-gray-500"
+                                  })
+                            ],
+                            className: "min-w-0 flex-1"
+                          })
+                    ],
+                    className: "flex items-center gap-3 px-4 py-3.5 md:px-5"
+                  }),
+              JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsx("div", {
+                            children: DirectMessage.eventBlocks(conversation.messages).map(function (block) {
+                                  var key = Core__Option.mapOr(block.messages[0], "", (function (m) {
+                                          return m.id;
+                                        }));
+                                  var bubbles = block.messages.map(function (message, i) {
+                                        return JsxRuntime.jsx(MessageThread$Bubble, {
+                                                    message: message,
+                                                    read: Caml_obj.equal(message.id, readUpToId),
+                                                    showEvent: i === 0
+                                                  }, message.id);
+                                      });
+                                  var match = block.event;
+                                  if (match !== undefined) {
+                                    return JsxRuntime.jsx("div", {
+                                                children: bubbles,
+                                                className: "-mx-2 space-y-3 rounded-2xl bg-[#bdf25d]/[0.08] px-2 py-2 dark:bg-[#bdf25d]/[0.05]"
+                                              }, key);
+                                  } else {
+                                    return JsxRuntime.jsx(React.Fragment, {
+                                                children: bubbles
+                                              }, key);
+                                  }
+                                }),
+                            "aria-label": t`Messages with ${name}`,
+                            className: "space-y-3"
+                          }),
+                      match$2 !== undefined ? JsxRuntime.jsx(MessageThread$Composer, {
+                              withUserId: withUserId,
+                              replyTo: match$2,
+                              aboutEventId: aboutEventId,
+                              person: person$1,
+                              onSent: onSent
+                            }) : (
+                          canStart ? JsxRuntime.jsx(MessageThread$Composer, {
+                                  withUserId: withUserId,
+                                  aboutEventId: aboutEventId,
+                                  person: person$1,
+                                  onSent: onSent
+                                }) : JsxRuntime.jsx("p", {
+                                  children: t`You can reply once ${firstName} writes back.`,
+                                  className: "mt-4 text-xs text-gray-500 dark:text-gray-400"
+                                })
+                        )
+                    ],
+                    className: "border-y border-gray-100 bg-gray-50/70 px-4 py-4 dark:border-[#2a2b30] dark:bg-[#191a1d] md:px-5"
+                  })
+            ],
+            className: "overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#34353a] dark:bg-[#1e1f23]"
+          });
     } else {
-      tmp$2 = null;
+      exit = 1;
     }
+  } else if (person$1 !== undefined && canStart) {
     tmp = JsxRuntime.jsxs("article", {
           children: [
             JsxRuntime.jsxs("header", {
@@ -750,55 +818,28 @@ function MessageThread(props) {
                           id: withUserId,
                           person: person$1
                         }),
-                    JsxRuntime.jsxs("div", {
-                          children: [
-                            JsxRuntime.jsxs("div", {
-                                  children: [
-                                    JsxRuntime.jsx("h2", {
-                                          children: name,
-                                          className: "truncate text-sm font-semibold text-gray-900 dark:text-gray-100"
-                                        }),
-                                    JsxRuntime.jsx("span", {
-                                          children: tmp$1,
-                                          className: "inline-flex items-center gap-1 text-[11px] font-medium text-gray-500 dark:text-gray-400"
-                                        })
-                                  ],
-                                  className: "flex items-center gap-2"
-                                }),
-                            JsxRuntime.jsx("p", {
-                                  children: NotificationRow.relativeTimeStr(conversation.latestAt),
-                                  className: "mt-0.5 font-mono text-[10px] text-gray-400 dark:text-gray-500"
-                                })
-                          ],
-                          className: "min-w-0 flex-1"
+                    JsxRuntime.jsx("h2", {
+                          children: person$1.name,
+                          className: "min-w-0 flex-1 truncate text-sm font-semibold text-gray-900 dark:text-gray-100"
                         })
                   ],
                   className: "flex items-center gap-3 px-4 py-3.5 md:px-5"
                 }),
             JsxRuntime.jsxs("div", {
                   children: [
-                    JsxRuntime.jsx("div", {
-                          children: conversation.messages.map(function (message) {
-                                return JsxRuntime.jsx(MessageThread$Bubble, {
-                                            message: message,
-                                            read: Caml_obj.equal(message.id, readUpToId)
-                                          }, message.id);
-                              }),
-                          "aria-label": t`Messages with ${name}`,
-                          className: "space-y-3"
+                    JsxRuntime.jsx("p", {
+                          children: t`No messages yet.`,
+                          className: "text-xs text-gray-500 dark:text-gray-400"
                         }),
-                    replyTo !== undefined ? JsxRuntime.jsx(MessageThread$Composer, {
-                            replyTo: replyTo,
-                            person: person$1,
-                            onSent: onSent
-                          }) : JsxRuntime.jsx("p", {
-                            children: t`You can reply once ${firstName} writes back.`,
-                            className: "mt-4 text-xs text-gray-500 dark:text-gray-400"
-                          })
+                    JsxRuntime.jsx(MessageThread$Composer, {
+                          withUserId: withUserId,
+                          aboutEventId: aboutEventId,
+                          person: person$1,
+                          onSent: onSent
+                        })
                   ],
-                  className: "border-y border-gray-100 bg-gray-50/70 px-4 py-4 dark:border-[#2a2b30] dark:bg-[#191a1d] md:px-5"
-                }),
-            tmp$2
+                  className: "border-t border-gray-100 bg-gray-50/70 px-4 py-4 dark:border-[#2a2b30] dark:bg-[#191a1d] md:px-5"
+                })
           ],
           className: "overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#34353a] dark:bg-[#1e1f23]"
         });
@@ -860,12 +901,12 @@ export {
   avatarColorOf ,
   firstNameOf ,
   PersonAvatar ,
-  Composer ,
   EventSummary ,
   EventMeta ,
-  InviteEventStrip ,
+  EventStrip ,
   Bubble ,
-  EventLink ,
+  AboutEvent ,
+  Composer ,
   make ,
 }
 /*  Not a pure module */

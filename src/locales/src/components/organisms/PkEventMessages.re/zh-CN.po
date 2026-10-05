@@ -13,73 +13,77 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "{messageCountStr} messages · {totalCountStr} updates"
 msgstr "{messageCountStr} 条消息 · {totalCountStr} 条动态"
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
+#: src/components/organisms/PkEventMessages.re.mjs:333
 msgid "Activity"
 msgstr "活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:328
-#: src/components/organisms/PkEventMessages.re.mjs:465
+#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:470
 msgid "Event chat"
 msgstr "活动聊天"
 
-#: src/components/organisms/PkEventMessages.re.mjs:213
+#: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
 msgstr "活动已更新"
 
-#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "Join this event to take part in the chat"
 msgstr "加入此活动即可参与聊天"
 
-#: src/components/organisms/PkEventMessages.re.mjs:204
+#: src/components/organisms/PkEventMessages.re.mjs:209
 msgid "joined from waitlist"
 msgstr "从等待列表加入"
 
-#: src/components/organisms/PkEventMessages.re.mjs:194
+#: src/components/organisms/PkEventMessages.re.mjs:199
 msgid "joined the event"
 msgstr "加入了活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:259
+#: src/components/organisms/PkEventMessages.re.mjs:264
 msgid "left the event"
 msgstr "退出了活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:367
+#: src/components/organisms/PkEventMessages.re.mjs:372
 msgid "Message everyone in this event"
 msgstr "向此活动的所有人发消息"
 
-#: src/components/organisms/PkEventMessages.re.mjs:369
+#: src/components/organisms/PkEventMessages.re.mjs:374
 msgid "Message everyone in this event…"
 msgstr "向此活动的所有人发消息…"
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
+#: src/components/organisms/PkEventMessages.re.mjs:349
 msgid "No activity yet"
 msgstr "尚无活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:344
-#: src/components/organisms/PkEventMessages.re.mjs:469
+#: src/components/organisms/PkEventMessages.re.mjs:349
+#: src/components/organisms/PkEventMessages.re.mjs:474
 msgid "No messages yet"
 msgstr "暂无消息"
 
-#: src/components/organisms/PkEventMessages.re.mjs:389
+#: src/components/organisms/PkEventMessages.re.mjs:394
 msgid "Send message"
 msgstr "发送消息"
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "Show less"
 msgstr "收起"
 
-#: src/components/organisms/PkEventMessages.re.mjs:355
+#: src/components/organisms/PkEventMessages.re.mjs:185
+msgid "updated the event's details"
+msgstr "更新了活动详情"
+
+#: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "View all {totalCountStr} updates"
 msgstr "查看全部 {totalCountStr} 条动态"
 
-#: src/components/organisms/PkEventMessages.re.mjs:189
+#: src/components/organisms/PkEventMessages.re.mjs:194
 msgid "was added to the event by admin"
 msgstr "已被管理员添加至活动"
 
-#: src/components/organisms/PkEventMessages.re.mjs:199
+#: src/components/organisms/PkEventMessages.re.mjs:204
 msgid "was invited to the event"
 msgstr "已被邀请参加活动"
 

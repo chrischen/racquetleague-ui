@@ -13,43 +13,51 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:468
+msgid "About {title}"
+msgstr "{title}について"
+
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Invitation thread"
 msgstr "招待のスレッド"
 
-#: src/components/organisms/MessageThread.re.mjs:706
+#: src/components/organisms/MessageThread.re.mjs:703
 msgid "Invited you"
 msgstr "あなたを招待しました"
 
-#: src/components/organisms/MessageThread.re.mjs:723
+#: src/components/organisms/MessageThread.re.mjs:720
 msgid "Message"
 msgstr "メッセージ"
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Message thread"
 msgstr "メッセージのスレッド"
 
-#: src/components/organisms/MessageThread.re.mjs:786
+#: src/components/organisms/MessageThread.re.mjs:783
 msgid "Messages with {name}"
 msgstr "{name}さんとのメッセージ"
 
-#: src/components/organisms/MessageThread.re.mjs:817
+#: src/components/organisms/MessageThread.re.mjs:831
+msgid "No messages yet."
+msgstr "まだメッセージはありません。"
+
+#: src/components/organisms/MessageThread.re.mjs:859
 msgid "No recent messages with this person."
 msgstr "この方との最近のメッセージはありません。"
 
-#: src/components/organisms/MessageThread.re.mjs:554
+#: src/components/organisms/MessageThread.re.mjs:432
 msgid "Read"
 msgstr "既読"
 
-#: src/components/organisms/MessageThread.re.mjs:209
+#: src/components/organisms/MessageThread.re.mjs:573
 msgid "Reply to {name}"
 msgstr "{name}さんに返信"
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Send"
 msgstr "送信"
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Sending"
 msgstr "送信中"
 
@@ -65,30 +73,39 @@ msgstr "このメッセージは利用できなくなったため、返信でき
 msgid "That message is too long."
 msgstr "メッセージが長すぎます。"
 
-#: src/components/organisms/MessageThread.re.mjs:454
+#: src/components/organisms/MessageThread.re.mjs:330
 msgid "View"
 msgstr "見る"
 
-#: src/components/organisms/MessageThread.re.mjs:608
-msgid "View event"
-msgstr "イベントを見る"
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:581
+msgid "Write a message"
+msgstr "メッセージを書く"
 
 #: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr "まずメッセージを入力してください。"
 
-#: src/components/organisms/MessageThread.re.mjs:217
+#: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a reply"
 msgstr "返信を書く"
 
-#: src/components/organisms/MessageThread.re.mjs:794
+#: src/components/organisms/MessageThread.re.mjs:76
+msgid "You can only reply to messages from this person."
+msgstr "この方には、届いたメッセージへの返信のみできます。"
+
+#: src/components/organisms/MessageThread.re.mjs:799
 msgid "You can reply once {firstName} writes back."
 msgstr "{firstName}さんから返信があると、返信できるようになります。"
 
-#: src/components/organisms/MessageThread.re.mjs:714
+#: src/components/organisms/MessageThread.re.mjs:711
 msgid "You invited them"
 msgstr "あなたが招待しました"
 
-#: src/components/organisms/MessageThread.re.mjs:76
+#: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "返信を送信できませんでした。もう一度お試しください。"
+
+#: src/components/organisms/MessageThread.re.mjs:608
+#~ msgid "View event"
+#~ msgstr "イベントを見る"

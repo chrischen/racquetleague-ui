@@ -31,7 +31,14 @@ type concreteRequest
 let query: concreteRequest = RsvpOptionsStoryQuery_graphql.node->Obj.magic
 
 @genType @react.component
-let make = (~isAdmin=false, ~chargesEnabled=false) => {
+let make = (
+  ~isAdmin=false,
+  ~chargesEnabled=false,
+  // The viewer may write to the player first.
+  ~canMessage=false,
+  // The viewer's conversation with the player, when there is one.
+  ~threadPath: option<string>=?,
+) => {
   let data = Query.use(~variables=())
   switch data.event {
   | Some(event) =>
@@ -49,6 +56,8 @@ let make = (~isAdmin=false, ~chargesEnabled=false) => {
             eventActivitySlug="pickleball"
             isAdmin
             chargesEnabled
+            canMessage
+            ?threadPath
             connectionKey="PkRSVPSection_event_rsvps"
             triggerClassName="relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors border border-gray-200 dark:border-[#3a3b40] hover:bg-gray-50 dark:hover:bg-[#26272b]">
             <AvatarWithProgress

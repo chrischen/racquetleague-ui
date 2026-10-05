@@ -13,43 +13,51 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:468
+msgid "About {title}"
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Invitation thread"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:706
+#: src/components/organisms/MessageThread.re.mjs:703
 msgid "Invited you"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:723
+#: src/components/organisms/MessageThread.re.mjs:720
 msgid "Message"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Message thread"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:786
+#: src/components/organisms/MessageThread.re.mjs:783
 msgid "Messages with {name}"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:817
+#: src/components/organisms/MessageThread.re.mjs:831
+msgid "No messages yet."
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:859
 msgid "No recent messages with this person."
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:554
+#: src/components/organisms/MessageThread.re.mjs:432
 msgid "Read"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:209
+#: src/components/organisms/MessageThread.re.mjs:573
 msgid "Reply to {name}"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Send"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Sending"
 msgstr ""
 
@@ -65,30 +73,39 @@ msgstr ""
 msgid "That message is too long."
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:454
+#: src/components/organisms/MessageThread.re.mjs:330
 msgid "View"
 msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:608
-msgid "View event"
+#~ msgid "View event"
+#~ msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:581
+msgid "Write a message"
 msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:217
+#: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a reply"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:794
+#: src/components/organisms/MessageThread.re.mjs:76
+msgid "You can only reply to messages from this person."
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:799
 msgid "You can reply once {firstName} writes back."
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:714
+#: src/components/organisms/MessageThread.re.mjs:711
 msgid "You invited them"
 msgstr ""
 
-#: src/components/organisms/MessageThread.re.mjs:76
+#: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr ""

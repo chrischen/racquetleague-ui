@@ -11078,6 +11078,90 @@ msgstr ""
 msgid "Event Updated"
 msgstr ""
 
+#: src/components/molecules/EventUnmerge.re.mjs:39
+msgid ""
+"An event just like one of the originals has been made since. Cancel it "
+"first, then undo the merge."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:232
+msgid ""
+"Its host already has an event just like the merged one would be. Take "
+"another event's title, or cancel that one first."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:510
+msgid "Merged {0} events"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:119
+msgid "Merged from {count} events"
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs:35
+msgid "Only its host and the club's full members can undo this merge."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:218
+msgid ""
+"Someone has been charged for one of these events. Refund the charge first, "
+"then merge."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:381
+msgid "Take the title and settings from"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:374
+msgid ""
+"The merged event takes one event's title, host and settings; everyone moves "
+"onto it. You can undo it afterwards."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs:37
+msgid "This event was merged before merges could be undone."
+msgstr ""
+
+#: src/components/molecules/EventUnmerge.re.mjs:33
+msgid ""
+"This merged event has been used since — people joined or left, someone was "
+"charged, results were entered or its courts changed — so it can't be split "
+"back. Edit or cancel it instead."
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:525
+msgid "Undo"
+msgstr ""
+
+#: src/components/molecules/EventMergeNotes.re.mjs:200
+msgid "Undo merge"
+msgstr ""
+
+#: src/components/organisms/PkEventMessages.re.mjs:185
+msgid "updated the event's details"
+msgstr ""
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:371
+msgid "Which title and settings?"
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:468
+msgid "About {title}"
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:831
+msgid "No messages yet."
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:581
+msgid "Write a message"
+msgstr ""
+
+#: src/components/organisms/MessageThread.re.mjs:76
+msgid "You can only reply to messages from this person."
+msgstr ""
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "We couldn't send the email. Try \"Resend\" in a moment."

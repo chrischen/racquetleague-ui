@@ -42,9 +42,12 @@ let make = (
   ~waitlistPosition: option<int>=?,
   ~isPending: bool=false,
   ~isInvited: bool=false,
-  // The viewer's conversation with this person about the event. On an
-  // invited chip it adds a chat segment to the pill and a menu item.
+  // The viewer's conversation with this person: a chat segment on the pill
+  // and a menu item.
   ~threadPath: option<string>=?,
+  // The viewer may write to this person first: a menu item when there is no
+  // conversation yet.
+  ~canMessage: bool=false,
   ~showRating: bool=true,
   ~connectionKey: string="RSVPSection_event_rsvps",
 ) => {
@@ -93,6 +96,8 @@ let make = (
         isAdmin
         chargesEnabled
         connectionKey
+        ?threadPath
+        canMessage
         triggerClassName="relative flex items-center gap-2 pl-0.5 pr-2 py-1 rounded-md cursor-pointer hover:bg-gray-50 dark:hover:bg-[#26272b] transition-all text-left w-full">
         <span
           className="font-mono text-[11px] text-gray-400 dark:text-gray-500 w-4 text-right flex-shrink-0">
@@ -172,12 +177,36 @@ let make = (
             : React.null}
         </>
       let name = user.lineUsername->Option.getOr("?")
-      switch (isInvited, threadPath) {
-      // A sent invite with a conversation: one pill, its name opening the
-      // menu and a chat segment on its right edge opening the thread.
-      | (true, Some(path)) =>
-        <span
-          className="relative inline-flex items-stretch rounded-full border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20">
+      // The pill's colours by state: an invite, a pending place, or going.
+      // `border` frames the pill, `hover` tints what the pointer is over,
+      // `segment` is the chat segment's edge and icon.
+      let (border, hover, segment, ring) = if isInvited {
+        (
+          "border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20",
+          "hover:bg-violet-100 dark:hover:bg-violet-900/30",
+          "border-violet-200 text-violet-500 hover:text-violet-700 dark:border-violet-800/60 dark:text-violet-400 dark:hover:text-violet-200",
+          "focus-visible:ring-violet-500",
+        )
+      } else if isPending {
+        (
+          "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70",
+          "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+          "border-dashed border-gray-300 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+          "focus-visible:ring-[#94c93a]",
+        )
+      } else {
+        (
+          "border border-gray-200 dark:border-[#3a3b40]",
+          "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+          "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+          "focus-visible:ring-[#94c93a]",
+        )
+      }
+      switch threadPath {
+      // A conversation with this person: one pill, its name opening the menu
+      // and a chat segment on its right edge opening the thread.
+      | Some(path) =>
+        <span className={"relative inline-flex items-stretch rounded-full " ++ border}>
           <RsvpOptions
             rsvp={rsvp.fragmentRefs}
             eventId
@@ -186,19 +215,27 @@ let make = (
             chargesEnabled
             connectionKey
             threadPath=path
-            triggerClassName="relative inline-flex h-full items-center gap-1.5 rounded-l-full py-0.5 pl-0.5 pr-1.5 cursor-pointer transition-colors hover:bg-violet-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:hover:bg-violet-900/30">
+            triggerClassName={"relative inline-flex h-full items-center gap-1.5 rounded-l-full py-0.5 pl-0.5 pr-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 " ++
+            hover ++
+            " " ++
+            ring}>
             {chipContent}
           </RsvpOptions>
           <LangProvider.Router.Link
             to=path
-            className="inline-flex w-7 items-center justify-center rounded-r-full border-l border-violet-200 text-violet-500 transition-colors hover:bg-violet-100 hover:text-violet-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-violet-800/60 dark:text-violet-400 dark:hover:bg-violet-900/30 dark:hover:text-violet-200">
+            className={"inline-flex w-7 items-center justify-center rounded-r-full border-l transition-colors focus:outline-none focus-visible:ring-2 " ++
+            segment ++
+            " " ++
+            hover ++
+            " " ++
+            ring}>
             <Lucide.MessageCircle size=12 \"aria-hidden"="true" />
             <span className="sr-only">
               {(Lingui.UtilString.t`View message thread with ${name}`)->React.string}
             </span>
           </LangProvider.Router.Link>
         </span>
-      | _ =>
+      | None =>
         <RsvpOptions
           rsvp={rsvp.fragmentRefs}
           eventId
@@ -206,16 +243,11 @@ let make = (
           isAdmin
           chargesEnabled
           connectionKey
-          ?threadPath
-          triggerClassName={"relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors " ++ if (
-            isInvited
-          ) {
-            "border border-violet-200 dark:border-violet-800/60 bg-violet-50 dark:bg-violet-950/20 hover:bg-violet-100 dark:hover:bg-violet-900/30"
-          } else if isPending {
-            "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70 hover:bg-gray-50 dark:hover:bg-[#26272b]"
-          } else {
-            "border border-gray-200 dark:border-[#3a3b40] hover:bg-gray-50 dark:hover:bg-[#26272b]"
-          }}>
+          canMessage
+          triggerClassName={"relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors " ++
+          border ++
+          " " ++
+          hover}>
           {chipContent}
         </RsvpOptions>
       }

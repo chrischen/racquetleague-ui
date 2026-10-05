@@ -233,7 +233,9 @@ function EventInvites$ThreadsLoader(props) {
                                 })), (function (n) {
                               return DirectMessage.decode(n.id, n.topic, n.payload, n.createdAt);
                             })).filter(function (m) {
-                          return Caml_obj.equal(m.eventId, eventId);
+                          return Core__Option.mapOr(eventId, true, (function (id) {
+                                        return Caml_obj.equal(m.eventId, id);
+                                      }));
                         }).map(function (m) {
                         return DirectMessage.counterpart(m)[0];
                       })));

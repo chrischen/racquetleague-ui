@@ -11,6 +11,7 @@ module Query = %relay(`
       id
       lineUsername
       picture
+      viewerCanMessage
     }
     viewer {
       directMessages(withUserId: $withUserId) {
@@ -36,7 +37,11 @@ external useLoaderData: unit => WaitForMessages.data<MessageThreadPageQuery_grap
 
 module Thread = {
   @react.component
-  let make = (~queryRef: MessageThreadPageQuery_graphql.queryRef, ~withUserId: string) => {
+  let make = (
+    ~queryRef: MessageThreadPageQuery_graphql.queryRef,
+    ~withUserId: string,
+    ~aboutEventId: option<string>,
+  ) => {
     let {viewer, user} = Query.usePreloaded(~queryRef)
     let person = user->Option.flatMap(u =>
       u.lineUsername->Option.map(name => {MessageThread.name, picture: u.picture})
@@ -52,8 +57,10 @@ module Thread = {
     )
     // The viewer's messages the other person has read.
     let readIds = nodes->Array.filterMap(n => n.isReadByRecipient ? Some(n.id) : None)
+    // Whether the viewer may write first: they organise for this person.
+    let canStart = user->Option.mapOr(false, u => u.viewerCanMessage)
     // Keyed by person so moving between conversations starts afresh.
-    <MessageThread key=withUserId withUserId person messages readIds />
+    <MessageThread key=withUserId withUserId person messages readIds canStart ?aboutEventId />
   }
 }
 
@@ -62,6 +69,10 @@ let make = () => {
   let ts = Lingui.UtilString.t
   let query = useLoaderData()
   let params: params = Router.useParams()
+  // Opened from an event's page (?event=Event_<uuid>): a first message is
+  // about that event.
+  let (searchParams, _) = Router.useSearchParams()
+  let aboutEventId = searchParams->Router.SearchParams.get("event")
 
   <WaitForMessages>
     {() =>
@@ -80,7 +91,7 @@ let make = () => {
                 className="w-[18px] h-[18px] text-gray-400 dark:text-gray-500"
               />
             </div>}>
-            <Thread queryRef=query.data withUserId=params.userId />
+            <Thread queryRef=query.data withUserId=params.userId aboutEventId />
           </React.Suspense>
         </div>
       </div>}

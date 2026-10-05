@@ -13,43 +13,51 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:468
+msgid "About {title}"
+msgstr "关于 {title}"
+
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Invitation thread"
 msgstr "邀请对话"
 
-#: src/components/organisms/MessageThread.re.mjs:706
+#: src/components/organisms/MessageThread.re.mjs:703
 msgid "Invited you"
 msgstr "邀请了你"
 
-#: src/components/organisms/MessageThread.re.mjs:723
+#: src/components/organisms/MessageThread.re.mjs:720
 msgid "Message"
 msgstr "消息"
 
-#: src/components/organisms/MessageThread.re.mjs:829
+#: src/components/organisms/MessageThread.re.mjs:871
 msgid "Message thread"
 msgstr "消息对话"
 
-#: src/components/organisms/MessageThread.re.mjs:786
+#: src/components/organisms/MessageThread.re.mjs:783
 msgid "Messages with {name}"
 msgstr "与 {name} 的消息"
 
-#: src/components/organisms/MessageThread.re.mjs:817
+#: src/components/organisms/MessageThread.re.mjs:831
+msgid "No messages yet."
+msgstr "还没有消息。"
+
+#: src/components/organisms/MessageThread.re.mjs:859
 msgid "No recent messages with this person."
 msgstr "最近没有与此人的消息。"
 
-#: src/components/organisms/MessageThread.re.mjs:554
+#: src/components/organisms/MessageThread.re.mjs:432
 msgid "Read"
 msgstr "已读"
 
-#: src/components/organisms/MessageThread.re.mjs:209
+#: src/components/organisms/MessageThread.re.mjs:573
 msgid "Reply to {name}"
 msgstr "回复 {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Send"
 msgstr "发送"
 
-#: src/components/organisms/MessageThread.re.mjs:241
+#: src/components/organisms/MessageThread.re.mjs:605
 msgid "Sending"
 msgstr "发送中"
 
@@ -65,30 +73,39 @@ msgstr "该消息已不可用，无法回复。"
 msgid "That message is too long."
 msgstr "消息太长了。"
 
-#: src/components/organisms/MessageThread.re.mjs:454
+#: src/components/organisms/MessageThread.re.mjs:330
 msgid "View"
 msgstr "查看"
 
-#: src/components/organisms/MessageThread.re.mjs:608
-msgid "View event"
-msgstr "查看活动"
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:581
+msgid "Write a message"
+msgstr "写消息"
 
 #: src/components/organisms/MessageThread.re.mjs:68
 msgid "Write a message first."
 msgstr "请先输入消息。"
 
-#: src/components/organisms/MessageThread.re.mjs:217
+#: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a reply"
 msgstr "写回复"
 
-#: src/components/organisms/MessageThread.re.mjs:794
+#: src/components/organisms/MessageThread.re.mjs:76
+msgid "You can only reply to messages from this person."
+msgstr "您只能回复此人发来的消息。"
+
+#: src/components/organisms/MessageThread.re.mjs:799
 msgid "You can reply once {firstName} writes back."
 msgstr "{firstName} 回复后，你就可以回复了。"
 
-#: src/components/organisms/MessageThread.re.mjs:714
+#: src/components/organisms/MessageThread.re.mjs:711
 msgid "You invited them"
 msgstr "你邀请了对方"
 
-#: src/components/organisms/MessageThread.re.mjs:76
+#: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "回复发送失败，请重试。"
+
+#: src/components/organisms/MessageThread.re.mjs:608
+#~ msgid "View event"
+#~ msgstr "查看活动"

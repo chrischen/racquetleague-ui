@@ -118,3 +118,46 @@ describe("conversations", () => {
     expect(rin.messages.filter((m: any) => m.id === "5").length).toBe(1);
   });
 });
+
+describe("eventBlocks", () => {
+  const SUNDAY = "Event_55555555-5555-5555-5555-555555555555";
+  const about = (eventId: string, eventName: string, extra: Record<string, string> = {}) => ({
+    eventId,
+    eventName,
+    ...extra,
+  });
+  // Each run: the event it is about (or null) and its message ids.
+  const blocks = (messages: any[]) =>
+    DM.eventBlocks(messages).map((b: any) => [b.event ?? null, b.messages.map((m: any) => m.id)]);
+
+  it("keeps a conversation about one event, or none, in one run", () => {
+    const one = [
+      row("1", "sent", ME, RIN, "a", "2026-10-01T10:00:00.000Z", about(EVENT, "Saturday")),
+      row("2", "inbox", RIN, ME, "b", "2026-10-01T11:00:00.000Z", about(EVENT, "Saturday")),
+    ];
+    expect(blocks(one)).toEqual([[[EVENT, "Saturday"], ["1", "2"]]]);
+    const none = [
+      row("3", "sent", ME, RIN, "c", "2026-10-01T10:00:00.000Z"),
+      row("4", "inbox", RIN, ME, "d", "2026-10-01T11:00:00.000Z"),
+    ];
+    expect(blocks(none)).toEqual([[null, ["3", "4"]]]);
+  });
+
+  it("starts a run wherever the event changes, a message about no event included", () => {
+    const messages = [
+      row("1", "inbox", RIN, ME, "a", "2026-10-01T10:00:00.000Z", about(EVENT, "Saturday", { context: "rsvp_invited" })),
+      row("2", "sent", ME, RIN, "b", "2026-10-01T11:00:00.000Z", about(EVENT, "Saturday")),
+      row("3", "sent", ME, RIN, "c", "2026-10-01T12:00:00.000Z", about(SUNDAY, "Sunday")),
+      row("4", "inbox", RIN, ME, "d", "2026-10-01T13:00:00.000Z"),
+      row("5", "inbox", RIN, ME, "e", "2026-10-01T14:00:00.000Z", about(SUNDAY, "Sunday")),
+      row("6", "sent", ME, RIN, "f", "2026-10-01T15:00:00.000Z", about(EVENT, "Saturday")),
+    ];
+    expect(blocks(messages)).toEqual([
+      [[EVENT, "Saturday"], ["1", "2"]],
+      [[SUNDAY, "Sunday"], ["3"]],
+      [null, ["4"]],
+      [[SUNDAY, "Sunday"], ["5"]],
+      [[EVENT, "Saturday"], ["6"]],
+    ]);
+  });
+});

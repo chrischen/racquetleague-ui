@@ -126,7 +126,7 @@ msgstr "中級者"
 msgid "Intermediate+"
 msgstr "中級者+"
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr "招待する"
 
@@ -147,7 +147,7 @@ msgstr "プレイヤーを招待"
 msgid "Invite to {eventTitle}"
 msgstr "{eventTitle}に招待"
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr "招待済みおよび候補プレイヤー"
 
@@ -155,7 +155,7 @@ msgstr "招待済みおよび候補プレイヤー"
 msgid "Invited players have moved into the event's invited list."
 msgstr "招待されたプレイヤーがイベントの招待リストに移動しました。"
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr "招待 · {0}"
 
@@ -183,7 +183,7 @@ msgstr "未提供"
 msgid "Not yet rated"
 msgstr "未評価"
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr "{0}の招待アクションを開く"
 
@@ -203,7 +203,7 @@ msgstr "暫定"
 msgid "Rating"
 msgstr "評価"
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr "スワイプカードで{0}人の候補プレイヤーを確認"
 
@@ -220,7 +220,7 @@ msgid "Self-rated"
 msgstr "自己評価"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr "招待を送る"
 
@@ -236,7 +236,7 @@ msgstr "スキップ"
 msgid "Skip {0}"
 msgstr "{0}をスキップ"
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr "スワイプ招待"
 
@@ -252,7 +252,7 @@ msgstr "左にスワイプでスキップ・右にスワイプで招待"
 msgid "Thought you'd be a good fit for this one."
 msgstr "あなたにぴったりだと思って誘いました。"
 
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr "プロフィールを表示"
 

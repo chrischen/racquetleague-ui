@@ -252,6 +252,26 @@ let make = (
 
   let rsvps = eventData.rsvps->Fragment.getConnectionNodes
   let maxRsvps = eventData.maxRsvps->Option.getOr(0)
+
+  // Writing to the people on the event. An organiser (the event's admin) may
+  // write to any of them first; anyone they already have a conversation with
+  // gets a chat segment on their pill. Those conversations are loaded on the
+  // client, for organisers only, like the invite tools.
+  let (mounted, setMounted) = React.useState(() => false)
+  React.useEffect0(() => {
+    setMounted(_ => true)
+    None
+  })
+  let (conversationUserIds, setConversationUserIds) = React.useState(() => Belt.Set.String.empty)
+  let viewerId = viewerUser->Option.map(v => v.id)
+  let threadPathOf = (user: option<PkRSVPSection_event_graphql.Types.fragment_rsvps_edges_node_user>) =>
+    user->Option.flatMap(u =>
+      conversationUserIds->Belt.Set.String.has(u.id)
+        ? Some(DirectMessage.threadPathFromEvent(u.id, ~eventId=eventData.id))
+        : None
+    )
+  let canMessageOf = (user: option<PkRSVPSection_event_graphql.Types.fragment_rsvps_edges_node_user>) =>
+    eventData.viewerIsAdmin && user->Option.mapOr(false, u => Some(u.id) != viewerId)
   let minRating = eventData.minRating
   let activitySlug = eventData.activity->Option.flatMap(a => a.slug)
 
@@ -786,6 +806,8 @@ let make = (
                 isAdmin=eventData.viewerIsAdmin
                 chargesEnabled=eventData.chargesEnabled
                 isHost
+                threadPath=?{threadPathOf(edge.user)}
+                canMessage={canMessageOf(edge.user)}
                 showRating=isCompetitive
                 connectionKey="PkRSVPSection_event_rsvps"
               />
@@ -832,6 +854,8 @@ let make = (
                 isAdmin=eventData.viewerIsAdmin
                 chargesEnabled=eventData.chargesEnabled
                 waitlistPosition={i + 1}
+                threadPath=?{threadPathOf(edge.user)}
+                canMessage={canMessageOf(edge.user)}
                 showRating=isCompetitive
                 connectionKey="PkRSVPSection_event_rsvps"
               />
@@ -939,6 +963,8 @@ let make = (
                   isAdmin=eventData.viewerIsAdmin
                 chargesEnabled=eventData.chargesEnabled
                   isPending=true
+                  threadPath=?{threadPathOf(edge.user)}
+                  canMessage={canMessageOf(edge.user)}
                   showRating=isCompetitive
                   connectionKey="PkRSVPSection_event_rsvps"
                 />
@@ -973,6 +999,13 @@ let make = (
           onClose={() => setPendingSwipeOpen(_ => false)}
         />
       : React.null}
+    {eventData.viewerIsAdmin && mounted
+      ? <React.Suspense fallback=React.null>
+          <EventInvites.ThreadsLoader
+            eventId=None onLoaded={ids => setConversationUserIds(_ => ids)}
+          />
+        </React.Suspense>
+      : React.null}
     /* Sent and potential invites */
     <EventInvites
       eventId=eventData.id
@@ -1006,9 +1039,10 @@ let make = (
             isInvited=true
             threadPath=?{edge.user->Option.flatMap(user =>
               threadUserIds->Belt.Set.String.has(user.id)
-                ? Some(DirectMessage.threadPath(user.id))
+                ? Some(DirectMessage.threadPathFromEvent(user.id, ~eventId=eventData.id))
                 : None
             )}
+            canMessage={canMessageOf(edge.user)}
             showRating=isCompetitive
             connectionKey="PkRSVPSection_event_rsvps"
           />

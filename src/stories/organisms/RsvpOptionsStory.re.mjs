@@ -45,10 +45,13 @@ var Query = {
 };
 
 function RsvpOptionsStory(props) {
+  var threadPath = props.threadPath;
+  var __canMessage = props.canMessage;
   var __chargesEnabled = props.chargesEnabled;
   var __isAdmin = props.isAdmin;
   var isAdmin = __isAdmin !== undefined ? __isAdmin : false;
   var chargesEnabled = __chargesEnabled !== undefined ? __chargesEnabled : false;
+  var canMessage = __canMessage !== undefined ? __canMessage : false;
   var data = use(undefined, undefined, undefined, undefined);
   var $$event = data.event;
   if ($$event !== undefined) {
@@ -72,6 +75,8 @@ function RsvpOptionsStory(props) {
                                         chargesEnabled: chargesEnabled,
                                         connectionKey: "PkRSVPSection_event_rsvps",
                                         triggerClassName: "relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors border border-gray-200 dark:border-[#3a3b40] hover:bg-gray-50 dark:hover:bg-[#26272b]",
+                                        threadPath: threadPath,
+                                        canMessage: canMessage,
                                         children: [
                                           JsxRuntime.jsx(AvatarWithProgress.make, {
                                                 src: Core__Option.getOr(Core__Option.flatMap(node.user, (function (u) {

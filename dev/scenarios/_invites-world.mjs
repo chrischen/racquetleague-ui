@@ -93,6 +93,10 @@ export const cast = {
 
 const directory = Object.fromEntries([me, ...Object.values(cast)].map((p) => [p.id, p]));
 
+// Everyone on your Saturday game, going or invited, before a scenario adds
+// anyone (`saturdayAlsoGoing`).
+const saturdayPlayers = [cast.rina, cast.takeshi, cast.ken, cast.yui];
+
 // --- Events ------------------------------------------------------------------
 
 const pickleball = { id: "Activity_pickleball", name: "Pickleball", slug: "pickleball" };
@@ -169,8 +173,9 @@ export function thursdayEvent({ viewerListType = 2 } = {}) {
   );
 }
 
-// Your game: three going, Ken and Yui invited, three seats open.
-export function saturdayEvent() {
+// Your game: three going, Ken and Yui invited, three seats open; a scenario
+// may put more people on the going list.
+export function saturdayEvent({ alsoGoing = [] } = {}) {
   return event(
     saturday.key,
     {
@@ -196,6 +201,7 @@ export function saturdayEvent() {
       rsvp(saturday.key, cast.takeshi),
       rsvp(saturday.key, cast.ken, 2),
       rsvp(saturday.key, cast.yui, 2),
+      ...alsoGoing.map((p) => rsvp(saturday.key, p)),
     ],
   );
 }
@@ -275,7 +281,11 @@ const recommendation = (user, { availability, fit, strong = false, dupr, establi
  * Builds a scenario's mocks. `inbox` is newest-first; `thursdayInvite` is your
  * RSVP on Aki's game (2 invited, 0 going, null none).
  */
-export function worldMocks({ inbox, thursdayInvite = 2 }) {
+export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [] }) {
+  // The people you may write to first (User.viewerCanMessage): everyone on
+  // your Saturday game, since you host it. Anyone else you can only answer.
+  const yourPlayers = new Set([...saturdayPlayers, ...saturdayAlsoGoing].map((p) => p.id));
+  const SATURDAY_ID = `Event_${saturday.key}`;
   const byId = Object.fromEntries(inbox.map((m) => [m.id, m]));
   const rows = () => inbox.map(({ meta, ...row }) => row);
   // As the server answers: your own sent copies are not notifications, and a
@@ -291,13 +301,16 @@ export function worldMocks({ inbox, thursdayInvite = 2 }) {
   const unread = notifications().filter((m) => !m.isRead).length;
   const events = {
     [`Event_${thursday.key}`]: () => thursdayEvent({ viewerListType: thursdayInvite }),
-    [`Event_${saturday.key}`]: saturdayEvent,
+    [`Event_${saturday.key}`]: () => saturdayEvent({ alsoGoing: saturdayAlsoGoing }),
   };
 
   return {
     Query: {
       viewer: {},
       event: (_source, args) => events[args.id]?.() ?? null,
+      // A person's profile (the conversation page and player page ask for it);
+      // the User mock below fills it in.
+      user: (_source, args) => (directory[args.id] ? { id: args.id } : null),
       availabilityUsersForDay: () => [
         availability(cast.haruto, [{ startHour: 8, endHour: 12 }]),
         availability(cast.emma, [{ startHour: 9, endHour: 11 }]),
@@ -325,7 +338,8 @@ export function worldMocks({ inbox, thursdayInvite = 2 }) {
           rows().filter((row) => isDirect(row) && (args.withUserId == null || counterpartOf(row) === args.withUserId)),
         ),
     }),
-    User: (source) => directory[source.id] ?? {},
+    User: (source) =>
+      directory[source.id] ? { ...directory[source.id], viewerCanMessage: yourPlayers.has(source.id) } : {},
     Mutation: {
       // The invite becomes an "invited" RSVP on the event.
       inviteToEvent: (_source, args) => ({
@@ -336,20 +350,35 @@ export function worldMocks({ inbox, thursdayInvite = 2 }) {
         },
       }),
       // A reply answers a message you received, back to its sender.
+      // A message that answers nothing may only start a conversation with
+      // someone on your game. Written from its page (`eventId`), a message to
+      // someone on it is about the game, as on the server; a reply written
+      // anywhere else keeps the event of the message it answers.
       sendDirectMessage: (_source, { input }) => {
-        const original = byId[input.replyToMessageId];
         const body = (input.body ?? "").trim();
         if (!body) return { errors: [{ message: "EMPTY_MESSAGE" }], message: null };
-        if (!original || original.meta.expired) return { errors: [{ message: "MESSAGE_NOT_FOUND" }], message: null };
+        let to, about, replyTo;
+        if (input.replyToMessageId != null) {
+          const original = byId[input.replyToMessageId];
+          if (!original || original.meta.expired) return { errors: [{ message: "MESSAGE_NOT_FOUND" }], message: null };
+          const organised = input.eventId === SATURDAY_ID && yourPlayers.has(original.meta.from.id);
+          [to, about, replyTo] = [original.meta.from, organised ? saturday : original.meta.about, original.id];
+        } else if (input.eventId != null && input.eventId !== SATURDAY_ID) {
+          return { errors: [{ message: "REPLIES_ONLY" }], message: null };
+        } else if (yourPlayers.has(input.recipientId)) {
+          [to, about, replyTo] = [directory[input.recipientId], input.eventId != null ? saturday : null, null];
+        } else {
+          return { errors: [{ message: "REPLIES_ONLY" }], message: null };
+        }
         const sent = directMessage({
           id: `DM_sent_${Date.now()}`,
           copy: "sent",
           from: me,
-          to: original.meta.from,
+          to,
           body,
           minutes: 0,
-          about: original.meta.about,
-          replyTo: original.id,
+          about,
+          replyTo,
         });
         const { meta, ...message } = sent;
         return { errors: null, message: { ...message, createdAt: new Date().toISOString() } };

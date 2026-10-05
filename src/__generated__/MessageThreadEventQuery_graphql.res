@@ -25,6 +25,7 @@ module Types = {
     startDate: option<Util.Datetime.t>,
     timezone: option<string>,
     title: option<string>,
+    viewerIsAdmin: bool,
   }
   type response = {
     event: option<response_event>,
@@ -146,45 +147,52 @@ v4 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "startDate",
+  "name": "viewerIsAdmin",
   "storageKey": null
 },
 v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "endDate",
+  "name": "startDate",
   "storageKey": null
 },
 v6 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "timezone",
+  "name": "endDate",
   "storageKey": null
 },
 v7 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "maxRsvps",
+  "name": "timezone",
   "storageKey": null
 },
 v8 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
+  "name": "maxRsvps",
+  "storageKey": null
+},
+v9 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
   "name": "name",
   "storageKey": null
 },
-v9 = [
+v10 = [
   {
     "kind": "Literal",
     "name": "first",
     "value": 100
   }
 ],
-v10 = {
+v11 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -212,6 +220,7 @@ return {
           (v5/*: any*/),
           (v6/*: any*/),
           (v7/*: any*/),
+          (v8/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -220,13 +229,13 @@ return {
             "name": "location",
             "plural": false,
             "selections": [
-              (v8/*: any*/)
+              (v9/*: any*/)
             ],
             "storageKey": null
           },
           {
             "alias": null,
-            "args": (v9/*: any*/),
+            "args": (v10/*: any*/),
             "concreteType": "EventRsvpConnection",
             "kind": "LinkedField",
             "name": "rsvps",
@@ -248,7 +257,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v10/*: any*/)
+                      (v11/*: any*/)
                     ],
                     "storageKey": null
                   }
@@ -285,6 +294,7 @@ return {
           (v5/*: any*/),
           (v6/*: any*/),
           (v7/*: any*/),
+          (v8/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -293,14 +303,14 @@ return {
             "name": "location",
             "plural": false,
             "selections": [
-              (v8/*: any*/),
+              (v9/*: any*/),
               (v2/*: any*/)
             ],
             "storageKey": null
           },
           {
             "alias": null,
-            "args": (v9/*: any*/),
+            "args": (v10/*: any*/),
             "concreteType": "EventRsvpConnection",
             "kind": "LinkedField",
             "name": "rsvps",
@@ -322,7 +332,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v10/*: any*/),
+                      (v11/*: any*/),
                       (v2/*: any*/)
                     ],
                     "storageKey": null
@@ -339,12 +349,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "7099c322b71529dd2d97901fa7f4f617",
+    "cacheID": "886dde8bed0760198f40e9e387c59bf5",
     "id": null,
     "metadata": {},
     "name": "MessageThreadEventQuery",
     "operationKind": "query",
-    "text": "query MessageThreadEventQuery(\n  $eventId: ID!\n) {\n  event(id: $eventId) {\n    id\n    title\n    startDate\n    endDate\n    timezone\n    maxRsvps\n    location {\n      name\n      id\n    }\n    rsvps(first: 100) {\n      edges {\n        node {\n          listType\n          id\n        }\n      }\n    }\n  }\n}\n"
+    "text": "query MessageThreadEventQuery(\n  $eventId: ID!\n) {\n  event(id: $eventId) {\n    id\n    title\n    viewerIsAdmin\n    startDate\n    endDate\n    timezone\n    maxRsvps\n    location {\n      name\n      id\n    }\n    rsvps(first: 100) {\n      edges {\n        node {\n          listType\n          id\n        }\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

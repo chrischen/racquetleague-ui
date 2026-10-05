@@ -9,12 +9,13 @@ import type {ConcreteRequest as $$concreteRequest} from 'relay-runtime';
 
 export type concreteRequest = $$concreteRequest;
 
-export type props<list,isAdmin,chargesEnabled,showRating,hostId> = {
+export type props<list,isAdmin,chargesEnabled,showRating,hostId,withConversations> = {
   readonly list?: list; 
   readonly isAdmin?: isAdmin; 
   readonly chargesEnabled?: chargesEnabled; 
   readonly showRating?: showRating; 
-  readonly hostId?: hostId
+  readonly hostId?: hostId; 
+  readonly withConversations?: withConversations
 };
 
 /** The operation for the story's `parameters.relay.query`. */
@@ -29,5 +30,6 @@ export const make: React.ComponentType<{
   readonly isAdmin?: boolean; 
   readonly chargesEnabled?: boolean; 
   readonly showRating?: boolean; 
-  readonly hostId?: string
+  readonly hostId?: string; 
+  readonly withConversations?: boolean
 }> = PkEventRsvpStoryJS.make as any;

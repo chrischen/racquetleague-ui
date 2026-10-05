@@ -88,9 +88,12 @@ let make = (
   ~chargesEnabled=false,
   ~connectionKey="RSVPSection_event_rsvps",
   ~triggerClassName="w-full text-left",
-  // The viewer's conversation with this person, when they have one about the
-  // event (an invite's note): offered as a menu item.
+  // The viewer's conversation with this person, when they have one: offered
+  // as a menu item.
   ~threadPath: option<string>=?,
+  // The viewer may write to this person first (they organise the event).
+  // Offered only when there is no conversation to open.
+  ~canMessage: bool=false,
   ~children,
 ) => {
   let (commitMutationDeleteRsvp, _isMutationInFlight) = RsvpOptionsDeleteMutation.use()
@@ -175,10 +178,15 @@ let make = (
           </DropdownItem>
         )
         ->Option.getOr(React.null)}
-        {switch threadPath {
-        | Some(path) =>
+        {switch (threadPath, canMessage, rsvp.user) {
+        | (Some(path), _, _) =>
           <DropdownItem onClick={_ => nav(path, None)}> {t`View message thread`} </DropdownItem>
-        | None => React.null
+        | (None, true, Some(user)) =>
+          <DropdownItem
+            onClick={_ => nav(DirectMessage.threadPathFromEvent(user.id, ~eventId), None)}>
+            {t`Message`}
+          </DropdownItem>
+        | _ => React.null
         }}
         {isAdmin
           ? <>

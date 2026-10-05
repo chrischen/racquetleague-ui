@@ -126,7 +126,7 @@ msgstr "中级"
 msgid "Intermediate+"
 msgstr "中级+"
 
-#: src/components/organisms/EventInvites.re.mjs:547
+#: src/components/organisms/EventInvites.re.mjs:549
 msgid "invite"
 msgstr "邀请"
 
@@ -147,7 +147,7 @@ msgstr "邀请球员"
 msgid "Invite to {eventTitle}"
 msgstr "邀请至 {eventTitle}"
 
-#: src/components/organisms/EventInvites.re.mjs:636
+#: src/components/organisms/EventInvites.re.mjs:638
 msgid "Invited and potential players"
 msgstr "已邀请及潜在球员"
 
@@ -155,7 +155,7 @@ msgstr "已邀请及潜在球员"
 msgid "Invited players have moved into the event's invited list."
 msgstr "受邀玩家已移至活动的邀请列表。"
 
-#: src/components/organisms/EventInvites.re.mjs:486
+#: src/components/organisms/EventInvites.re.mjs:488
 msgid "Invites · {0}"
 msgstr "邀请 · {0}"
 
@@ -183,7 +183,7 @@ msgstr "未提供"
 msgid "Not yet rated"
 msgstr "尚未评级"
 
-#: src/components/organisms/EventInvites.re.mjs:551
+#: src/components/organisms/EventInvites.re.mjs:553
 msgid "Open invite actions for {0}"
 msgstr "打开 {0} 的邀请操作"
 
@@ -203,7 +203,7 @@ msgstr "临时"
 msgid "Rating"
 msgstr "评分"
 
-#: src/components/organisms/EventInvites.re.mjs:503
+#: src/components/organisms/EventInvites.re.mjs:505
 msgid "Review {0} potential players with swipe cards"
 msgstr "通过滑动卡片查看 {0} 位潜在球员"
 
@@ -220,7 +220,7 @@ msgid "Self-rated"
 msgstr "自评"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
-#: src/components/organisms/EventInvites.re.mjs:600
+#: src/components/organisms/EventInvites.re.mjs:602
 msgid "Send invite"
 msgstr "发送邀请"
 
@@ -236,7 +236,7 @@ msgstr "跳过"
 msgid "Skip {0}"
 msgstr "跳过 {0}"
 
-#: src/components/organisms/EventInvites.re.mjs:501
+#: src/components/organisms/EventInvites.re.mjs:503
 msgid "Swipe invites"
 msgstr "滑动邀请"
 
@@ -252,7 +252,7 @@ msgstr "左滑跳过 · 右滑邀请"
 msgid "Thought you'd be a good fit for this one."
 msgstr "觉得你很适合这场。"
 
-#: src/components/organisms/EventInvites.re.mjs:583
+#: src/components/organisms/EventInvites.re.mjs:585
 msgid "View Profile"
 msgstr "查看资料"
 
