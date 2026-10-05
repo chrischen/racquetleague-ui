@@ -28,6 +28,40 @@ type enum_CourtType_input =
 
 
 @live @unboxed
+type enum_DuprAccess = 
+  | @as("basic") Basic
+  | @as("plus") Plus
+  | @as("restricted") Restricted
+  | @as("unverified") Unverified
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_DuprAccess_input = 
+  | @as("basic") Basic
+  | @as("plus") Plus
+  | @as("restricted") Restricted
+  | @as("unverified") Unverified
+
+
+@live @unboxed
+type enum_DuprSubmissionStatus = 
+  | @as("blocked") Blocked
+  | @as("failed") Failed
+  | @as("submitted") Submitted
+  | @as("withdrawn") Withdrawn
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_DuprSubmissionStatus_input = 
+  | @as("blocked") Blocked
+  | @as("failed") Failed
+  | @as("submitted") Submitted
+  | @as("withdrawn") Withdrawn
+
+
+@live @unboxed
 type enum_Gender = 
   | @as("female") Female
   | @as("male") Male

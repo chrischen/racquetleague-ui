@@ -1366,6 +1366,13 @@ function PkEventPage$Inner(props) {
                       maxRsvps: maxRsvps,
                       tz: tz,
                       queryFragmentRefs: queryFragmentRefs,
+                      requiresDupr: Core__Option.getOr($$event.tags, []).some(function (t) {
+                            return t.toLowerCase() === "dupr";
+                          }),
+                      viewerHasDupr: Core__Option.isSome(Core__Option.flatMap(viewerUser, (function (u) {
+                                  return u.dupr;
+                                }))),
+                      duprQuery: Caml_option.some(queryFragmentRefs),
                       hasComputedRating: Core__Option.isSome(Core__Option.flatMap(viewerUser, (function (u) {
                                   return u.eventRating;
                                 }))),

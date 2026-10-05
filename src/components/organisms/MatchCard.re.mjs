@@ -197,6 +197,7 @@ function team1ServesFor(serviceKey) {
 }
 
 function MatchCard(props) {
+  var __scoreFirst = props.scoreFirst;
   var serviceKey = props.serviceKey;
   var __matchHistory = props.matchHistory;
   var __team2History = props.team2History;
@@ -217,6 +218,7 @@ function MatchCard(props) {
   var team1History = __team1History !== undefined ? __team1History : "NoHistory";
   var team2History = __team2History !== undefined ? __team2History : "NoHistory";
   var matchHistory = __matchHistory !== undefined ? __matchHistory : "NoHistory";
+  var scoreFirst = __scoreFirst !== undefined ? __scoreFirst : false;
   var team1Serves = serviceKey !== undefined ? team1ServesFor(serviceKey) : true;
   var match$1 = React.useState(function () {
         return defaultView;
@@ -261,14 +263,14 @@ function MatchCard(props) {
                 ]);
           }));
   };
-  var handleLongPress = function (team) {
+  var openScoreEntry = function (team) {
     var winningTeam;
     winningTeam = team === "Left" ? "Team1" : "Team2";
     setSelectedWinner(function (param) {
           return winningTeam;
         });
   };
-  var handleClick = function (team) {
+  var pickWinner = function (team) {
     var scoreData;
     scoreData = team === "Left" ? [
         1,
@@ -284,6 +286,26 @@ function MatchCard(props) {
           ],
           scoreData
         ]);
+  };
+  var longPressedAt = React.useRef(0);
+  var handleLongPress = function (team) {
+    if (scoreFirst) {
+      longPressedAt.current = Date.now();
+      return pickWinner(team);
+    } else {
+      return openScoreEntry(team);
+    }
+  };
+  var handleClick = function (team) {
+    if (scoreFirst) {
+      if (Date.now() - longPressedAt.current > 700) {
+        return openScoreEntry(team);
+      } else {
+        return ;
+      }
+    } else {
+      return pickWinner(team);
+    }
   };
   var options1_onCancel = (function (_event, _meta) {
       

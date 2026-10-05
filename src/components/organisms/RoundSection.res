@@ -180,6 +180,8 @@ let make = (
   ~debug: bool=false,
   ~getUserFragmentRefs: 'a => option<RescriptRelay.fragmentRefs<[> #MatchCard_user]>>,
   ~allRounds: array<array<completedMatchEntity<'a>>>,
+  // A DUPR event, where a tap asks for the score (see MatchCard).
+  ~scoreFirst: bool=false,
 ) => {
   let ts = Lingui.UtilString.t
   let matchCount = matches->Array.length
@@ -340,7 +342,8 @@ let make = (
           team1History
           team2History
           matchHistory
-          serviceKey={matchId}>
+          serviceKey={matchId}
+          scoreFirst>
           {[]}
         </MatchCard>
       })
@@ -394,7 +397,8 @@ let make = (
                 team1History
                 team2History
                 matchHistory
-                serviceKey={matchId}>
+                serviceKey={matchId}
+                scoreFirst>
                 {children}
               </MatchCard>
             })

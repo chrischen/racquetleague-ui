@@ -151,6 +151,7 @@ var AverageQualityDebug = {
 };
 
 function RoundSection(props) {
+  var __scoreFirst = props.scoreFirst;
   var allRounds = props.allRounds;
   var getUserFragmentRefs = props.getUserFragmentRefs;
   var __debug = props.debug;
@@ -171,6 +172,7 @@ function RoundSection(props) {
   var roundNumber = props.roundNumber;
   var matches = props.matches;
   var debug = __debug !== undefined ? __debug : false;
+  var scoreFirst = __scoreFirst !== undefined ? __scoreFirst : false;
   var matchCount = matches.length;
   var matchText = plural(matchCount, {
         one: t`match`,
@@ -377,7 +379,8 @@ function RoundSection(props) {
                                                         team1History: team1History,
                                                         team2History: team2History,
                                                         matchHistory: matchHistory,
-                                                        serviceKey: matchId
+                                                        serviceKey: matchId,
+                                                        scoreFirst: scoreFirst
                                                       }, matchId);
                                           })), null);
                         }),
@@ -501,7 +504,8 @@ function RoundSection(props) {
                             team1History: team1History,
                             team2History: team2History,
                             matchHistory: matchHistory,
-                            serviceKey: matchId
+                            serviceKey: matchId,
+                            scoreFirst: scoreFirst
                           }, matchId);
               }),
           className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"

@@ -60,6 +60,7 @@ module Types = {
     rsvps: option<fragment_rsvps>,
     startDate: option<Util.Datetime.t>,
     tags: option<array<string>>,
+    fragmentRefs: RescriptRelay.fragmentRefs<[ | #DuprSubmissionPanel_event]>,
   }
 }
 
@@ -68,7 +69,7 @@ module Internal = {
   type fragmentRaw
   @live
   let fragmentConverter: Js.Dict.t<Js.Dict.t<Js.Dict.t<string>>> = %raw(
-    json`{"__root":{"startDate":{"c":"Util.Datetime"},"rsvps_edges_node_user":{"f":""}}}`
+    json`{"__root":{"startDate":{"c":"Util.Datetime"},"rsvps_edges_node_user":{"f":""},"":{"f":""}}}`
   )
   @live
   let fragmentConverterMap = {
@@ -237,6 +238,11 @@ return {
       "kind": "ScalarField",
       "name": "maxRsvps",
       "storageKey": null
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
+      "name": "DuprSubmissionPanel_event"
     },
     {
       "alias": null,

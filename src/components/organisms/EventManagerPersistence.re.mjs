@@ -243,6 +243,55 @@ function saveCurrentRound(eventId, currentRound) {
   eventStore.setRow("eventState", eventId, existingRow);
 }
 
+var pendingDeletesCell = "pendingMatchDeletes";
+
+function decodeStringList(raw) {
+  return Core__Option.getOr(Core__Option.map(Core__Option.flatMap(Core__Option.flatMap(raw, Js_json.decodeString), (function (str) {
+                        try {
+                          return Js_json.decodeArray(JSON.parse(str));
+                        }
+                        catch (exn){
+                          return ;
+                        }
+                      })), (function (arr) {
+                    return Core__Array.filterMap(arr, Js_json.decodeString);
+                  })), []);
+}
+
+function loadPendingMatchDeletes(eventId) {
+  return decodeStringList(Core__Option.flatMap(Js_dict.get(eventStore.getTable("eventState"), eventId), (function (row) {
+                    return Js_dict.get(row, pendingDeletesCell);
+                  })));
+}
+
+function savePendingMatchDeletes(eventId, ids) {
+  var eventsTable = eventStore.getTable("eventState");
+  var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
+  var json = Core__Option.getOr(JSON.stringify(ids), "[]");
+  existingRow[pendingDeletesCell] = json;
+  eventStore.setRow("eventState", eventId, existingRow);
+}
+
+function addPendingMatchDeletes(eventId, ids) {
+  if (ids.length <= 0) {
+    return ;
+  }
+  var current = loadPendingMatchDeletes(eventId);
+  var added = ids.filter(function (id) {
+        return !current.includes(id);
+      });
+  if (added.length > 0) {
+    return savePendingMatchDeletes(eventId, current.concat(added));
+  }
+  
+}
+
+function removePendingMatchDeletes(eventId, ids) {
+  savePendingMatchDeletes(eventId, loadPendingMatchDeletes(eventId).filter(function (id) {
+            return !ids.includes(id);
+          }));
+}
+
 function decodeBool(row, key) {
   return Core__Option.getOr(Core__Option.flatMap(Js_dict.get(row, key), Js_json.decodeBoolean), false);
 }
@@ -261,6 +310,15 @@ function isUnsyncedScore(row) {
 
 function summarizeStoredData(currentEventId) {
   var matchRows = Js_dict.values(eventStore.getTable("matches"));
+  var pendingDeleteCount = function (belongsToCurrent) {
+    return Core__Array.reduce(Js_dict.entries(eventStore.getTable("eventState")), 0, (function (total, param) {
+                  if (param[0] === currentEventId === belongsToCurrent) {
+                    return total + decodeStringList(Js_dict.get(param[1], pendingDeletesCell)).length | 0;
+                  } else {
+                    return total;
+                  }
+                }));
+  };
   var countUnsynced = function (belongsToCurrent) {
     return matchRows.filter(function (row) {
                 var eventId = matchEventId(row);
@@ -289,8 +347,8 @@ function summarizeStoredData(currentEventId) {
       });
   return {
           otherEventCount: otherEventIds.size,
-          currentUnsyncedMatchCount: countUnsynced(true),
-          otherUnsyncedMatchCount: countUnsynced(false)
+          currentUnsyncedMatchCount: countUnsynced(true) + pendingDeleteCount(true) | 0,
+          otherUnsyncedMatchCount: countUnsynced(false) + pendingDeleteCount(false) | 0
         };
 }
 
@@ -1126,6 +1184,12 @@ export {
   Health ,
   loadCurrentRound ,
   saveCurrentRound ,
+  pendingDeletesCell ,
+  decodeStringList ,
+  loadPendingMatchDeletes ,
+  savePendingMatchDeletes ,
+  addPendingMatchDeletes ,
+  removePendingMatchDeletes ,
   decodeBool ,
   matchEventId ,
   isUnsyncedScore ,

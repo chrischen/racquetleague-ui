@@ -26,6 +26,32 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0}にコートを割り当てられませんでした"
 
+#: src/components/organisms/EventManager.re.mjs:2111
+msgid ""
+"{0} deleted matches are more than 7 days old, so they stay on the server and "
+"in ratings."
+msgstr ""
+"削除された試合のうち{0}件は7日以上前のものため、サーバーとレーティングに残り"
+"ます。"
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid ""
+"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
+"there. Only the event's owner can do that; this device tries again at its "
+"next sync."
+msgstr ""
+"削除された試合が{0}件、まだDUPRに残っています。DUPR側で取り消されるまでは残り"
+"続けます。取り消せるのはイベントの所有者のみで、このデバイスは次回の同期時に"
+"再試行します。"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "{0} deleted matches to remove from the server"
+msgstr "サーバーから削除する削除済み試合 {0} 件"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0}件未送信"
+
 #: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{1}人中{0}人がチェックイン済み"
@@ -43,6 +69,10 @@ msgstr "{0}人のプレイヤー"
 #: src/components/organisms/SeedAdjustModal.re.mjs:178
 msgid "{0} ratings"
 msgstr "{0} 件の評価"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "{0}件がDUPRに拒否されました"
 
 #: src/components/molecules/SolverWarnings.re.mjs:48
 msgid "{0} sits out again"
@@ -73,6 +103,14 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 #: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "¥"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "1 deleted match to remove from the server"
+msgstr "サーバーから削除する削除済み試合 1 件"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+msgid "A deleted match"
+msgstr "削除された試合"
 
 #: src/components/organisms/RoundSection.re.mjs:527
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
@@ -241,6 +279,10 @@ msgstr "コピーしました"
 msgid "Copy"
 msgstr "コピー"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "サーバーに接続できませんでした。もう一度お試しください。"
+
 #: src/components/organisms/MatchCard.re.mjs:399
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
@@ -341,6 +383,14 @@ msgstr "閉じる"
 #: src/components/organisms/SeedAdjustModal.re.mjs:142
 msgid "Drag players in order of strongest to weakest."
 msgstr "強い順にプレイヤーをドラッグしてください。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPRは最新の状態です。"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:543
 msgid ""
@@ -524,6 +574,14 @@ msgstr "プレイヤーを招待"
 msgid "Invite player with QR code"
 msgstr "QRコードでプレイヤーを招待"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"DUPRから削除されており、ここでスコアを編集しても再送信されません。DUPRは取り"
+"下げた試合を再受付しません。"
+
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:76
 msgid "Jane Doe"
 msgstr "ジェーン・ドゥ"
@@ -565,6 +623,10 @@ msgstr "試合スタイル"
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "試合"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+msgid "Matches DUPR has"
+msgstr "DUPRにある試合"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:43
 msgid "Matches to import"
@@ -640,9 +702,26 @@ msgstr "未払い"
 msgid "Not saved"
 msgstr "未保存"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+msgid "not sent"
+msgstr "未送信"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+msgid "Not sent"
+msgstr "未送信"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "オフ"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid ""
+"Only the event's owner and its club's full members can sync its results."
+msgstr "イベントの主催者とクラブの正会員のみが結果を同期できます。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "結果をDUPRに送信できるのは、イベントの所有者またはクラブのオーナーのみです。"
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -771,6 +850,10 @@ msgstr "試合を再調整"
 #: src/components/organisms/RoundSection.re.mjs:563
 msgid "Rebalance this round with current players"
 msgstr "現在のプレイヤーでこのラウンドを再調整"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+msgid "refused"
+msgstr "拒否"
 
 #: src/components/molecules/DrawGenerator.re.mjs:286
 msgid "Regenerate Rounds?"
@@ -903,6 +986,26 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr "シード調整済み"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Send to DUPR"
+msgstr "DUPRに送信"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "DUPRへの結果送信はまだ設定されていません。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Sending…"
+msgstr "送信中…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+msgid "sent"
+msgstr "送信済み"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "{0}件を新規送信"
+
 #: src/components/organisms/FullScreenRoundView.re.mjs:109
 msgid "SERVING"
 msgstr "サーブ権"
@@ -931,9 +1034,21 @@ msgstr "スキップ（既に存在）"
 msgid "Skipped, players not in this event"
 msgstr "スキップ（このイベントにいない選手）"
 
+#: src/components/organisms/EventManager.re.mjs:2225
+msgid ""
+"Some edited matches are more than 7 days old and can no longer be changed, "
+"so the server keeps their original result."
+msgstr ""
+"編集された試合の一部は7日以上前のもので変更できないため、サーバーには元の結果"
+"が保持されます。"
+
 #: src/components/molecules/SolverWarnings.re.mjs:71
 msgid "Some rules had to be bent to fill the courts"
 msgstr "コートを埋めるためにルールを一部調整しました"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "変更がありました。再読み込みしてお試しください。"
 
 #: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
@@ -962,6 +1077,10 @@ msgstr "スコアを同期"
 #: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "同期済み"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "このイベントの同期済みスコアはDUPRに送信されます。"
 
 #: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
@@ -1038,6 +1157,10 @@ msgstr ""
 "す。サーバーに同期済みのイベントは再度開くことができますが、未同期のデータは"
 "復元できません。"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "このイベントはDUPRイベントに設定されていません。"
+
 #: src/components/molecules/DrawGenerator.re.mjs:310
 msgid "This will delete all future rounds and generate new matches"
 msgstr "すべての今後のラウンドを削除して新しい試合を生成します"
@@ -1087,6 +1210,10 @@ msgstr "今後のラウンドを更新"
 msgid "Update Rounds Below"
 msgstr "以降のラウンドを更新"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "{0}件を更新"
+
 #: src/components/organisms/SeedAdjustModal.re.mjs:276
 msgid ""
 "Uses ratings earned inside this club. Players with none are reset to the "
@@ -1107,6 +1234,26 @@ msgstr "現在生成中のドローが完了するまでお待ちください。
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "勝利チーム（チーム{0}）"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+msgid "Withdraw"
+msgstr "取り下げる"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Withdraw this match from DUPR?"
+msgstr "この試合をDUPRから取り下げますか？"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+msgid "withdrawn"
+msgstr "取り下げ済み"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+msgid "Withdrawn from DUPR."
+msgstr "DUPRから取り下げました。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "{0}件を取り下げ"
 
 #: src/components/organisms/EventManager.re.mjs:497
 msgid ""
@@ -1147,6 +1294,14 @@ msgstr ""
 #: src/components/organisms/EventManager.re.mjs:851
 #~ msgid "({0} players per round)"
 #~ msgstr "(ラウンドあたり{0}人のプレイヤー)"
+
+#: src/components/organisms/EventManager.re.mjs:2113
+#~ msgid ""
+#~ "{0} deleted matches were synced before pkuru kept a record of their "
+#~ "rating changes, so ratings still include them."
+#~ msgstr ""
+#~ "{0} 件の削除済み試合は、pkuru がレーティング変動の記録を開始する前に同期さ"
+#~ "れたため、レーティングには引き続き含まれています。"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
@@ -1248,6 +1403,14 @@ msgstr ""
 #~ msgid "Not Playing This Round"
 #~ msgstr "このラウンドは不参加"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "結果をDUPRに送信できるのはイベント主催者のみです。"
+
+#: src/components/organisms/EventManager.re.mjs:865
+#~ msgid "Only the event's owner can sync its results."
+#~ msgstr "結果を同期できるのは、イベントの所有者のみです。"
+
 #: src/components/molecules/DrawGenerator.re.mjs:94
 #~ msgid ""
 #~ "Optimised draws that prioritise evenly matched games within a skill band."
@@ -1341,3 +1504,7 @@ msgstr ""
 #~ msgstr ""
 #~ "これらのスコアはサーバーに届いていません。削除前にこのイベントを同期してく"
 #~ "ださい。同期しない場合、データは失われます。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "結果をDUPRに送信できるのは、イベントの所有者またはクラブのオーナーのみです。スコアを同期してから履歴をエクスポートし、どちらかに送ってください。受け取った人がここでインポートしてDUPRに送信します。"

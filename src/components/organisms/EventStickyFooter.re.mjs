@@ -8,6 +8,7 @@ import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as DuprJoinGate from "./DuprJoinGate.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as Core from "@linaria/core";
 import * as ConfirmDialog from "../molecules/ConfirmDialog.re.mjs";
@@ -110,6 +111,9 @@ function EventStickyFooter(props) {
   var __cardRequiredOnJoin = props.cardRequiredOnJoin;
   var onPayClick = props.onPayClick;
   var charging = props.charging;
+  var duprQuery = props.duprQuery;
+  var __viewerHasDupr = props.viewerHasDupr;
+  var __requiresDupr = props.requiresDupr;
   var tz = props.tz;
   var maxRsvps = props.maxRsvps;
   var waitlistPosition = props.waitlistPosition;
@@ -126,6 +130,8 @@ function EventStickyFooter(props) {
   var onUseSavedCard = __onUseSavedCard !== undefined ? __onUseSavedCard : (function () {
         
       });
+  var requiresDupr = __requiresDupr !== undefined ? __requiresDupr : false;
+  var viewerHasDupr = __viewerHasDupr !== undefined ? __viewerHasDupr : false;
   var cardRequiredOnJoin = __cardRequiredOnJoin !== undefined ? __cardRequiredOnJoin : false;
   var onJoinedNeedsCard = __onJoinedNeedsCard !== undefined ? __onJoinedNeedsCard : (function (param) {
         
@@ -149,6 +155,10 @@ function EventStickyFooter(props) {
         return false;
       });
   var setShowLeaveConfirm = match$3[1];
+  var match$4 = React.useState(function () {
+        return false;
+      });
+  var setShowDuprGate = match$4[1];
   var performLeave = function () {
     var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
     leaveEvent({
@@ -172,7 +182,13 @@ function EventStickyFooter(props) {
             connections: [connectionId],
             eventId: $$event.id
           }, undefined, undefined, undefined, (function (response, param) {
-              if (cardRequiredOnJoin && Core__Option.getOr(response.joinEvent.errors, []).length === 0) {
+              if (Core__Option.getOr(response.joinEvent.errors, []).some(function (e) {
+                      return e.message === "DUPR_LINK_REQUIRED";
+                    })) {
+                return setShowDuprGate(function (param) {
+                            return true;
+                          });
+              } else if (cardRequiredOnJoin && Core__Option.getOr(response.joinEvent.errors, []).length === 0) {
                 return Core__Option.forEach(Core__Option.filter(Core__Option.flatMap(response.joinEvent.edge, (function (e) {
                                       return e.node;
                                     })), (function (node) {
@@ -185,17 +201,24 @@ function EventStickyFooter(props) {
                                 })), (function (node) {
                               onJoinedNeedsCard(node.id);
                             }));
+              } else {
+                return ;
               }
-              
             }), undefined, undefined);
     };
-    profileGate.require(proceed);
+    if (requiresDupr && !viewerHasDupr && Core__Option.isSome(duprQuery)) {
+      return setShowDuprGate(function (param) {
+                  return true;
+                });
+    } else {
+      return profileGate.require(proceed);
+    }
   };
   var externalSource = Core__Option.map($$event.externalUrl, Util.externalSource);
   var goingLabel = confirmedCount.toString() + (
     maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
   );
-  var match$4 = $$event.externalUrl;
+  var match$5 = $$event.externalUrl;
   var externalFooter = JsxRuntime.jsxs(EventStickyFooter$Row, {
         className: Core.cx("sticky bottom-0 overflow-hidden bg-white dark:bg-[#1e1f23] border-t border-gray-200 dark:border-[#2a2b30] flex-shrink-0", fullWidth ? "" : "rounded-t-xl"),
         inner: "px-5 py-3 flex items-center justify-between gap-3",
@@ -220,7 +243,7 @@ function EventStickyFooter(props) {
                 ],
                 className: "min-w-0"
               }),
-          match$4 !== undefined && externalSource !== undefined ? JsxRuntime.jsxs("a", {
+          match$5 !== undefined && externalSource !== undefined ? JsxRuntime.jsxs("a", {
                   children: [
                     t`Open ${externalSource}`,
                     JsxRuntime.jsx(LucideReact.ExternalLink, {
@@ -229,11 +252,11 @@ function EventStickyFooter(props) {
                         })
                   ],
                   className: "inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] dark:border-[#3a3b40] dark:bg-transparent dark:text-gray-200 dark:hover:bg-[#2a2b30]",
-                  href: match$4,
+                  href: match$5,
                   rel: "noopener noreferrer",
                   target: "_blank",
                   onClick: (function (e) {
-                      if (InstallPwa.openInSystemSafari(match$4)) {
+                      if (InstallPwa.openInSystemSafari(match$5)) {
                         e.preventDefault();
                         return ;
                       }
@@ -242,13 +265,13 @@ function EventStickyFooter(props) {
                 }) : null
         ]
       });
-  var match$5 = $$event.deleted;
-  if (match$5 !== undefined) {
+  var match$6 = $$event.deleted;
+  if (match$6 !== undefined) {
     return null;
   }
   if (props.viewerUser !== undefined) {
-    var match$6 = $$event.shadow;
-    if (match$6 !== undefined && match$6) {
+    var match$7 = $$event.shadow;
+    if (match$7 !== undefined && match$7) {
       return externalFooter;
     }
     var cancelDeadlineDate = Core__Option.flatMap($$event.startDate, (function (sd) {
@@ -763,6 +786,27 @@ function EventStickyFooter(props) {
                         className: Core.cx("sticky bottom-0 overflow-hidden bg-white dark:bg-[#1e1f23] border-t border-gray-200 dark:border-[#2a2b30] flex flex-col flex-shrink-0", fullWidth ? "" : "rounded-t-xl")
                       }),
                   profileGate.modal,
+                  duprQuery !== undefined ? JsxRuntime.jsx(DuprJoinGate.make, {
+                          isOpen: match$4[0],
+                          onClose: (function () {
+                              setShowDuprGate(function (param) {
+                                    return false;
+                                  });
+                            }),
+                          query: Caml_option.valFromOption(duprQuery),
+                          onLinked: (function () {
+                              setShowDuprGate(function (param) {
+                                    return false;
+                                  });
+                              profileGate.require(function () {
+                                    var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
+                                    joinEvent({
+                                          connections: [connectionId],
+                                          eventId: $$event.id
+                                        }, undefined, undefined, undefined, undefined, undefined, undefined);
+                                  });
+                            })
+                        }) : null,
                   JsxRuntime.jsx(ConfirmDialog.make, {
                         title: t`Leave event`,
                         description: t`There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?`,
@@ -775,8 +819,8 @@ function EventStickyFooter(props) {
                 ]
               });
   }
-  var match$7 = $$event.shadow;
-  if (match$7 !== undefined && match$7) {
+  var match$8 = $$event.shadow;
+  if (match$8 !== undefined && match$8) {
     return externalFooter;
   }
   return JsxRuntime.jsxs(EventStickyFooter$Row, {

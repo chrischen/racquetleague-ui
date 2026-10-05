@@ -28,9 +28,11 @@ import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as PrintableDraws from "./PrintableDraws.re.mjs";
 import * as RatingBaseline from "../../lib/rating/RatingBaseline.re.mjs";
 import * as SolverWarnings from "../molecules/SolverWarnings.re.mjs";
+import * as Caml_exceptions from "rescript/lib/es6/caml_exceptions.js";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as Caml_js_exceptions from "rescript/lib/es6/caml_js_exceptions.js";
 import * as EventStateTransfer from "../../lib/rating/EventStateTransfer.re.mjs";
+import * as DuprSubmissionPanel from "./DuprSubmissionPanel.re.mjs";
 import * as FullScreenRoundView from "./FullScreenRoundView.re.mjs";
 import * as PlayerSettingsModal from "./PlayerSettingsModal.re.mjs";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
@@ -46,21 +48,22 @@ import * as EventManager_event_graphql from "../../__generated__/EventManager_ev
 import * as EventManagerClubRatingsQuery_graphql from "../../__generated__/EventManagerClubRatingsQuery_graphql.re.mjs";
 import * as EventManagerRsvpsRefetchQuery_graphql from "../../__generated__/EventManagerRsvpsRefetchQuery_graphql.re.mjs";
 import * as EventManagerSubmitMatchMutation_graphql from "../../__generated__/EventManagerSubmitMatchMutation_graphql.re.mjs";
+import * as EventManagerDeleteMatchesMutation_graphql from "../../__generated__/EventManagerDeleteMatchesMutation_graphql.re.mjs";
 
 import { t, plural } from '@lingui/macro'
 ;
 
-var convertVariables = EventManagerSubmitMatchMutation_graphql.Internal.convertVariables;
+var convertVariables = EventManagerDeleteMatchesMutation_graphql.Internal.convertVariables;
 
-var convertResponse = EventManagerSubmitMatchMutation_graphql.Internal.convertResponse;
+var convertResponse = EventManagerDeleteMatchesMutation_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse = EventManagerSubmitMatchMutation_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse = EventManagerDeleteMatchesMutation_graphql.Internal.convertWrapRawResponse;
 
-var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables, EventManagerSubmitMatchMutation_graphql.node, convertResponse, convertWrapRawResponse);
+var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables, EventManagerDeleteMatchesMutation_graphql.node, convertResponse, convertWrapRawResponse);
 
-var use = RescriptRelay_Mutation.useMutation(convertVariables, EventManagerSubmitMatchMutation_graphql.node, convertResponse, convertWrapRawResponse);
+var use = RescriptRelay_Mutation.useMutation(convertVariables, EventManagerDeleteMatchesMutation_graphql.node, convertResponse, convertWrapRawResponse);
 
-var CreateLeagueMatchMutation = {
+var DeleteMatchesMutation = {
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables,
@@ -70,11 +73,33 @@ var CreateLeagueMatchMutation = {
   use: use
 };
 
+var SyncRefused = /* @__PURE__ */Caml_exceptions.create("EventManager.SyncRefused");
+
+var convertVariables$1 = EventManagerSubmitMatchMutation_graphql.Internal.convertVariables;
+
+var convertResponse$1 = EventManagerSubmitMatchMutation_graphql.Internal.convertResponse;
+
+var convertWrapRawResponse$1 = EventManagerSubmitMatchMutation_graphql.Internal.convertWrapRawResponse;
+
+var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$1, EventManagerSubmitMatchMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
+
+var use$1 = RescriptRelay_Mutation.useMutation(convertVariables$1, EventManagerSubmitMatchMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
+
+var CreateLeagueMatchMutation = {
+  Operation: undefined,
+  Types: undefined,
+  convertVariables: convertVariables$1,
+  convertResponse: convertResponse$1,
+  convertWrapRawResponse: convertWrapRawResponse$1,
+  commitMutation: commitMutation$1,
+  use: use$1
+};
+
 var getConnectionNodes = EventManager_event_graphql.Utils.getConnectionNodes;
 
 var convertFragment = EventManager_event_graphql.Internal.convertFragment;
 
-function use$1(fRef) {
+function use$2(fRef) {
   return RescriptRelay_Fragment.useFragment(EventManager_event_graphql.node, convertFragment, fRef);
 }
 
@@ -109,7 +134,7 @@ var Fragment = {
   Types: undefined,
   Operation: undefined,
   convertFragment: convertFragment,
-  use: use$1,
+  use: use$2,
   useOpt: useOpt,
   makeRefetchVariables: makeRefetchVariables,
   convertRefetchVariables: convertRefetchVariables,
@@ -656,35 +681,35 @@ var OverallAverageQualityDebug = {
 
 var clubRatingNamespace = "doubles:comp";
 
-var convertVariables$1 = EventManagerClubRatingsQuery_graphql.Internal.convertVariables;
+var convertVariables$2 = EventManagerClubRatingsQuery_graphql.Internal.convertVariables;
 
-var convertResponse$1 = EventManagerClubRatingsQuery_graphql.Internal.convertResponse;
+var convertResponse$2 = EventManagerClubRatingsQuery_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$1 = EventManagerClubRatingsQuery_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$2 = EventManagerClubRatingsQuery_graphql.Internal.convertWrapRawResponse;
 
-var use$2 = RescriptRelay_Query.useQuery(convertVariables$1, EventManagerClubRatingsQuery_graphql.node, convertResponse$1);
+var use$3 = RescriptRelay_Query.useQuery(convertVariables$2, EventManagerClubRatingsQuery_graphql.node, convertResponse$2);
 
-var useLoader = RescriptRelay_Query.useLoader(convertVariables$1, EventManagerClubRatingsQuery_graphql.node, (function (prim) {
+var useLoader = RescriptRelay_Query.useLoader(convertVariables$2, EventManagerClubRatingsQuery_graphql.node, (function (prim) {
         return prim;
       }));
 
-var usePreloaded = RescriptRelay_Query.usePreloaded(EventManagerClubRatingsQuery_graphql.node, convertResponse$1, (function (prim) {
+var usePreloaded = RescriptRelay_Query.usePreloaded(EventManagerClubRatingsQuery_graphql.node, convertResponse$2, (function (prim) {
         return prim;
       }));
 
-var $$fetch = RescriptRelay_Query.$$fetch(EventManagerClubRatingsQuery_graphql.node, convertResponse$1, convertVariables$1);
+var $$fetch = RescriptRelay_Query.$$fetch(EventManagerClubRatingsQuery_graphql.node, convertResponse$2, convertVariables$2);
 
-var fetchPromised = RescriptRelay_Query.fetchPromised(EventManagerClubRatingsQuery_graphql.node, convertResponse$1, convertVariables$1);
+var fetchPromised = RescriptRelay_Query.fetchPromised(EventManagerClubRatingsQuery_graphql.node, convertResponse$2, convertVariables$2);
 
-var retain = RescriptRelay_Query.retain(EventManagerClubRatingsQuery_graphql.node, convertVariables$1);
+var retain = RescriptRelay_Query.retain(EventManagerClubRatingsQuery_graphql.node, convertVariables$2);
 
 var ClubRatingsQuery = {
   Operation: undefined,
   Types: undefined,
-  convertVariables: convertVariables$1,
-  convertResponse: convertResponse$1,
-  convertWrapRawResponse: convertWrapRawResponse$1,
-  use: use$2,
+  convertVariables: convertVariables$2,
+  convertResponse: convertResponse$2,
+  convertWrapRawResponse: convertWrapRawResponse$2,
+  use: use$3,
   useLoader: useLoader,
   usePreloaded: usePreloaded,
   $$fetch: $$fetch,
@@ -694,7 +719,7 @@ var ClubRatingsQuery = {
 
 function EventManager$ClubRatingsLoader(props) {
   var onLoaded = props.onLoaded;
-  var data = use$2({
+  var data = use$3({
         activitySlug: props.activitySlug,
         clubId: props.clubId,
         eventId: props.eventId,
@@ -737,30 +762,32 @@ function EventManager(props) {
   var __debug = props.debug;
   var eventId = props.eventId;
   var debug = __debug !== undefined ? __debug : false;
-  var data = use$1(props.event);
-  var match = use();
+  var data = use$2(props.event);
+  var match = use$1();
   var commitMutationCreateLeagueMatch = match[0];
+  var match$1 = use();
+  var commitDeleteMatches = match$1[0];
   var eventTags = Core__Option.getOr(data.tags, []);
   var eventNamespace = eventTags.includes("comp") ? "doubles:comp" : "doubles:rec";
-  var match$1 = data.club;
-  var match$2 = Core__Option.flatMap(data.activity, (function (a) {
+  var match$2 = data.club;
+  var match$3 = Core__Option.flatMap(data.activity, (function (a) {
           return a.slug;
         }));
-  var clubRatingSource = match$1 !== undefined && match$2 !== undefined ? [
-      match$1.id,
-      Core__Option.getOr(match$1.name, t`this club`),
-      match$2
+  var clubRatingSource = match$2 !== undefined && match$3 !== undefined ? [
+      match$2.id,
+      Core__Option.getOr(match$2.name, t`this club`),
+      match$3
     ] : undefined;
-  var match$3 = React.useState(function () {
+  var match$4 = React.useState(function () {
         return "GlobalRatings";
       });
-  var setSeedSource = match$3[1];
-  var seedSource = match$3[0];
-  var match$4 = React.useState(function () {
+  var setSeedSource = match$4[1];
+  var seedSource = match$4[0];
+  var match$5 = React.useState(function () {
         
       });
-  var setClubRatings = match$4[1];
-  var clubRatings = match$4[0];
+  var setClubRatings = match$5[1];
+  var clubRatings = match$5[0];
   var eventStartTime = Core__Option.getOr(Core__Option.map(data.startDate, Util.Datetime.toDate), new Date());
   var submitMatch = function (match, score, activitySlug, matchId, createdAt) {
     var match$1 = Rating.Match.getWinners(match, score);
@@ -786,47 +813,89 @@ function EventManager(props) {
                           namespace: eventNamespace,
                           syncId: matchId
                         }
-                      }, undefined, undefined, undefined, (function (param, errs) {
+                      }, undefined, undefined, undefined, (function (response, errs) {
+                          var match = Core__Option.flatMap(response.createMatch.errors, (function (e) {
+                                  return e[0];
+                                }));
                           if (errs !== undefined) {
                             console.log(errs);
-                            return ;
+                            return reject({
+                                        RE_EXN_ID: SyncRefused,
+                                        _1: "GRAPHQL_ERROR"
+                                      });
+                          } else if (match !== undefined) {
+                            return reject({
+                                        RE_EXN_ID: SyncRefused,
+                                        _1: match.message
+                                      });
                           } else {
                             return resolve();
                           }
                         }), (function (e) {
-                          reject(e);
+                          console.log("Could not sync match:", e);
+                          reject({
+                                RE_EXN_ID: SyncRefused,
+                                _1: "NETWORK_ERROR"
+                              });
                         }), undefined);
                 }));
   };
-  var match$5 = React.useState(function () {
+  var match$6 = React.useState(function () {
         return debug;
       });
-  var setDebugMode = match$5[1];
-  var debugMode = match$5[0];
-  var match$6 = React.useState(function () {
+  var setDebugMode = match$6[1];
+  var debugMode = match$6[0];
+  var match$7 = React.useState(function () {
         return "Idle";
       });
-  var setSyncState = match$6[1];
-  var syncState = match$6[0];
-  var match$7 = React.useState(function () {
+  var setSyncState = match$7[1];
+  var syncState = match$7[0];
+  var match$8 = React.useState(function () {
+        return [];
+      });
+  var setSyncNotes = match$8[1];
+  var addSyncNote = function (note) {
+    setSyncNotes(function (notes) {
+          if (notes.includes(note)) {
+            return notes;
+          } else {
+            return notes.concat([note]);
+          }
+        });
+  };
+  var notAllowedNote = t`Only the event's owner and its club's full members can sync its results.`;
+  var isDuprEvent = eventTags.includes("dupr");
+  var match$9 = React.useState(function () {
         return 0;
       });
-  var setSyncProgress = match$7[1];
+  var setDuprSendRequest = match$9[1];
+  var requestDuprSend = function () {
+    if (isDuprEvent) {
+      return setDuprSendRequest(function (n) {
+                  return n + 1 | 0;
+                });
+    }
+    
+  };
+  var match$10 = React.useState(function () {
+        return 0;
+      });
+  var setSyncProgress = match$10[1];
   var persistenceHealth = EventManagerPersistence.Health.use();
-  var match$8 = React.useState(function () {
+  var match$11 = React.useState(function () {
         
       });
-  var setDismissedFailure = match$8[1];
-  var match$9 = React.useState(function () {
+  var setDismissedFailure = match$11[1];
+  var match$12 = React.useState(function () {
         return false;
       });
-  var setShowClearAllStorage = match$9[1];
-  var match$10 = persistenceHealth.failure;
+  var setShowClearAllStorage = match$12[1];
+  var match$13 = persistenceHealth.failure;
   var visibleFailure;
-  if (match$10 !== undefined) {
-    var detail = match$10[1];
-    visibleFailure = Caml_obj.notequal(match$8[0], detail) ? [
-        match$10[0],
+  if (match$13 !== undefined) {
+    var detail = match$13[1];
+    visibleFailure = Caml_obj.notequal(match$11[0], detail) ? [
+        match$13[0],
         detail
       ] : undefined;
   } else {
@@ -854,39 +923,39 @@ function EventManager(props) {
                     clearTimeout(timeoutId);
                   });
         }), [syncState]);
-  var match$11 = React.useState(function () {
+  var match$14 = React.useState(function () {
         return [];
       });
-  var setGuestPlayers = match$11[1];
-  var guestPlayers = match$11[0];
-  var match$12 = React.useState(function () {
+  var setGuestPlayers = match$14[1];
+  var guestPlayers = match$14[0];
+  var match$15 = React.useState(function () {
         return {};
       });
-  var setGuestJoinTimes = match$12[1];
-  var guestJoinTimes = match$12[0];
-  var match$13 = React.useState(function () {
+  var setGuestJoinTimes = match$15[1];
+  var guestJoinTimes = match$15[0];
+  var match$16 = React.useState(function () {
         return 9000;
       });
-  var setNextGuestId = match$13[1];
-  var nextGuestId = match$13[0];
-  var match$14 = React.useState(function () {
-        return false;
-      });
-  var setShowAddGuestsModal = match$14[1];
-  var match$15 = React.useState(function () {
-        return false;
-      });
-  var setShowExportHistory = match$15[1];
-  var showExportHistory = match$15[0];
-  var match$16 = React.useState(function () {
-        return false;
-      });
-  var setShowImportHistory = match$16[1];
+  var setNextGuestId = match$16[1];
+  var nextGuestId = match$16[0];
   var match$17 = React.useState(function () {
+        return false;
+      });
+  var setShowAddGuestsModal = match$17[1];
+  var match$18 = React.useState(function () {
+        return false;
+      });
+  var setShowExportHistory = match$18[1];
+  var showExportHistory = match$18[0];
+  var match$19 = React.useState(function () {
+        return false;
+      });
+  var setShowImportHistory = match$19[1];
+  var match$20 = React.useState(function () {
         return {};
       });
-  var setPlayerOverrides = match$17[1];
-  var playerOverrides = match$17[0];
+  var setPlayerOverrides = match$20[1];
+  var playerOverrides = match$20[0];
   var baseRatingFor = function (userId, rsvpRating, duprDoubles, duprReliability, duprReliable, selfMu) {
     var defaultRating = Rating.Rating.makeDefault();
     if (seedSource !== "GlobalRatings" && clubRatings !== undefined) {
@@ -1024,26 +1093,26 @@ function EventManager(props) {
         seedSource,
         clubRatings
       ]);
-  var match$18 = React.useState(function () {
+  var match$21 = React.useState(function () {
         return [];
       });
-  var setRounds = match$18[1];
-  var rounds = match$18[0];
-  var match$19 = React.useState(function () {
+  var setRounds = match$21[1];
+  var rounds = match$21[0];
+  var match$22 = React.useState(function () {
         return false;
       });
-  var setIsDirty = match$19[1];
-  var isDirty = match$19[0];
-  var match$20 = React.useState(function () {
+  var setIsDirty = match$22[1];
+  var isDirty = match$22[0];
+  var match$23 = React.useState(function () {
         return new Set();
       });
-  var setCheckedInPlayerIds = match$20[1];
-  var checkedInPlayerIds = match$20[0];
-  var match$21 = React.useState(function () {
+  var setCheckedInPlayerIds = match$23[1];
+  var checkedInPlayerIds = match$23[0];
+  var match$24 = React.useState(function () {
         return 0;
       });
-  var setCurrentRoundInt = match$21[1];
-  var currentRoundInt = match$21[0];
+  var setCurrentRoundInt = match$24[1];
+  var currentRoundInt = match$24[0];
   var currentRoundRef = React.useRef(null);
   var allGoingOrPending = Core__Option.getOr(Core__Option.flatMap(data.rsvps, (function (rsvps) {
                 return rsvps.edges;
@@ -1060,11 +1129,11 @@ function EventManager(props) {
       }).length;
   var max = data.maxRsvps;
   var goingPlayerCount = max !== undefined ? Math.min(allGoingOrPending, max) : allGoingOrPending;
-  var match$22 = React.useState(function () {
+  var match$25 = React.useState(function () {
         return Rating.suggestedCourtCount(goingPlayerCount);
       });
-  var setCourtCount = match$22[1];
-  var courtCount = match$22[0];
+  var setCourtCount = match$25[1];
+  var courtCount = match$25[0];
   var modernizeStrategy = function (s) {
     if (HighsBindings.isAvailable()) {
       switch (s) {
@@ -1095,16 +1164,16 @@ function EventManager(props) {
       }
     }
   };
-  var match$23 = React.useState(function () {
+  var match$26 = React.useState(function () {
         return modernizeStrategy("CompetitivePlus");
       });
-  var setStrategy = match$23[1];
-  var strategy = match$23[0];
-  var match$24 = React.useState(function () {
+  var setStrategy = match$26[1];
+  var strategy = match$26[0];
+  var match$27 = React.useState(function () {
         return 1;
       });
-  var setDrawSeed = match$24[1];
-  var drawSeed = match$24[0];
+  var setDrawSeed = match$27[1];
+  var drawSeed = match$27[0];
   var generationSeed = data.id + ":" + drawSeed.toString();
   var handleNewSeed = function () {
     var next = Js_math.random_int(1, 100000);
@@ -1116,31 +1185,31 @@ function EventManager(props) {
           return true;
         });
   };
-  var match$25 = React.useState(function () {
+  var match$28 = React.useState(function () {
         
       });
-  var setWeightConfig = match$25[1];
-  var weightConfig = match$25[0];
-  var match$26 = React.useState(function () {
+  var setWeightConfig = match$28[1];
+  var weightConfig = match$28[0];
+  var match$29 = React.useState(function () {
         return false;
       });
-  var setIsGenerating = match$26[1];
-  var isGenerating = match$26[0];
-  var match$27 = React.useState(function () {
+  var setIsGenerating = match$29[1];
+  var isGenerating = match$29[0];
+  var match$30 = React.useState(function () {
         return 0;
       });
-  var setHistoryRevision = match$27[1];
-  var historyRevision = match$27[0];
+  var setHistoryRevision = match$30[1];
+  var historyRevision = match$30[0];
   var bumpHistoryRevision = function () {
     setHistoryRevision(function (prev) {
           return prev + 1 | 0;
         });
   };
-  var match$28 = React.useState(function () {
+  var match$31 = React.useState(function () {
         return 0;
       });
-  var setLineupRevision = match$28[1];
-  var lineupRevision = match$28[0];
+  var setLineupRevision = match$31[1];
+  var lineupRevision = match$31[0];
   var bumpLineupRevision = function () {
     setLineupRevision(function (prev) {
           return prev + 1 | 0;
@@ -1151,16 +1220,16 @@ function EventManager(props) {
     generationRequestRef.current = generationRequestRef.current + 1 | 0;
     return generationRequestRef.current;
   };
-  var match$29 = React.useState(function () {
+  var match$32 = React.useState(function () {
         return {};
       });
-  var setSolverMatchViolations = match$29[1];
-  var solverMatchViolations = match$29[0];
-  var match$30 = React.useState(function () {
+  var setSolverMatchViolations = match$32[1];
+  var solverMatchViolations = match$32[0];
+  var match$33 = React.useState(function () {
         return {};
       });
-  var setSolverRoundViolations = match$30[1];
-  var solverRoundViolations = match$30[0];
+  var setSolverRoundViolations = match$33[1];
+  var solverRoundViolations = match$33[0];
   var setAndSaveSolverMatchViolations = function (updater) {
     setSolverMatchViolations(function (prev) {
           var next = updater(prev);
@@ -1175,61 +1244,61 @@ function EventManager(props) {
           return next;
         });
   };
-  var match$31 = React.useState(function () {
+  var match$34 = React.useState(function () {
         return true;
       });
-  var setSolverNoticeDismissed = match$31[1];
-  var match$32 = React.useState(function () {
+  var setSolverNoticeDismissed = match$34[1];
+  var match$35 = React.useState(function () {
         return [];
       });
-  var setRatingAdjustmentHistory = match$32[1];
-  var ratingAdjustmentHistory = match$32[0];
-  var match$33 = React.useState(function () {
+  var setRatingAdjustmentHistory = match$35[1];
+  var ratingAdjustmentHistory = match$35[0];
+  var match$36 = React.useState(function () {
         return {};
       });
-  var setRatingBaseline = match$33[1];
-  var ratingBaseline = match$33[0];
-  var match$34 = React.useState(function () {
-        return false;
-      });
-  var setHydrated = match$34[1];
-  var hydrated = match$34[0];
-  var match$35 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
-      });
-  var setTeams = match$35[1];
-  var teams = match$35[0];
-  var match$36 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
-      });
-  var setAntiTeams = match$36[1];
-  var antiTeams = match$36[0];
+  var setRatingBaseline = match$36[1];
+  var ratingBaseline = match$36[0];
   var match$37 = React.useState(function () {
-        return [];
+        return false;
       });
-  var setTeamNames = match$37[1];
-  var teamNames = match$37[0];
+  var setHydrated = match$37[1];
+  var hydrated = match$37[0];
   var match$38 = React.useState(function () {
+        return Util.NonEmptyArray.empty;
+      });
+  var setTeams = match$38[1];
+  var teams = match$38[0];
+  var match$39 = React.useState(function () {
+        return Util.NonEmptyArray.empty;
+      });
+  var setAntiTeams = match$39[1];
+  var antiTeams = match$39[0];
+  var match$40 = React.useState(function () {
         return [];
       });
-  var setAntiTeamNames = match$38[1];
-  var antiTeamNames = match$38[0];
-  var match$39 = React.useState(function () {
-        return false;
-      });
-  var setTeamManagementOpen = match$39[1];
-  var match$40 = React.useState(function () {
-        
-      });
-  var setPlayerSettingsOpen = match$40[1];
+  var setTeamNames = match$40[1];
+  var teamNames = match$40[0];
   var match$41 = React.useState(function () {
-        return false;
+        return [];
       });
-  var setShowFullScreenRound = match$41[1];
+  var setAntiTeamNames = match$41[1];
+  var antiTeamNames = match$41[0];
   var match$42 = React.useState(function () {
         return false;
       });
-  var setShowPrintableDraws = match$42[1];
+  var setTeamManagementOpen = match$42[1];
+  var match$43 = React.useState(function () {
+        
+      });
+  var setPlayerSettingsOpen = match$43[1];
+  var match$44 = React.useState(function () {
+        return false;
+      });
+  var setShowFullScreenRound = match$44[1];
+  var match$45 = React.useState(function () {
+        return false;
+      });
+  var setShowPrintableDraws = match$45[1];
   var teamConstraints = React.useMemo((function () {
           var teamsArray = Util.NonEmptyArray.toArray(teams);
           if (teamsArray.length > 0) {
@@ -1255,6 +1324,21 @@ function EventManager(props) {
         currentRoundInt
       ]);
   var hasExportableHistory = EventStateTransfer.hasExportableHistory(rounds);
+  var duprPanel = JsxRuntime.jsx(DuprSubmissionPanel.make, {
+        event: data.fragmentRefs,
+        sendRequest: match$9[0],
+        onExport: (function () {
+            setShowExportHistory(function (param) {
+                  return true;
+                });
+          }),
+        canExport: hasExportableHistory,
+        onImport: (function () {
+            setShowImportHistory(function (param) {
+                  return true;
+                });
+          })
+      });
   var exportHistoryText = React.useMemo((function () {
           if (showExportHistory) {
             return EventStateTransfer.encode(data.id, Date.now(), rounds, ratingAdjustmentHistory);
@@ -1447,6 +1531,25 @@ function EventManager(props) {
   var updateRounds = function (updater) {
     setRounds(function (currentRounds) {
           var newRounds = updater(currentRounds);
+          var stillScored = new Set(newRounds.flatMap(function (r) {
+                    return Core__Array.filterMap(r, (function (m) {
+                                  return Core__Option.map(m.score, (function (param) {
+                                                return m.id;
+                                              }));
+                                }));
+                  }));
+          var removed = currentRounds.flatMap(function (r) {
+                    return r;
+                  }).filter(function (m) {
+                  if (m.synced || Core__Option.isSome(m.score)) {
+                    return !stillScored.has(m.id);
+                  } else {
+                    return false;
+                  }
+                }).map(function (m) {
+                return m.id;
+              });
+          EventManagerPersistence.addPendingMatchDeletes(data.id, removed);
           EventManagerPersistence.syncRoundsToDb(data.id, newRounds);
           return newRounds;
         });
@@ -2041,6 +2144,61 @@ function EventManager(props) {
         });
     EventManagerPersistence.saveCurrentRound(data.id, newRoundInt);
   };
+  var syncDeletions = function () {
+    var present = new Set(rounds.flatMap(function (r) {
+              return Core__Array.filterMap(r, (function (m) {
+                            return Core__Option.map(m.score, (function (param) {
+                                          return m.id;
+                                        }));
+                          }));
+            }));
+    var pending = EventManagerPersistence.loadPendingMatchDeletes(data.id).filter(function (id) {
+          return !present.has(id);
+        });
+    EventManagerPersistence.removePendingMatchDeletes(data.id, EventManagerPersistence.loadPendingMatchDeletes(data.id).filter(function (id) {
+              return present.has(id);
+            }));
+    if (pending.length === 0) {
+      return Promise.resolve(true);
+    } else {
+      return new Promise((function (resolve, param) {
+                    commitDeleteMatches({
+                          eventId: eventId,
+                          syncIds: pending
+                        }, undefined, undefined, undefined, (function (response, param) {
+                            var r = response.deleteEventMatches;
+                            var e = Core__Option.flatMap(r.errors, (function (e) {
+                                    return e[0];
+                                  }));
+                            if (e !== undefined) {
+                              console.log("Could not delete matches:", e.message);
+                              if (e.message === "RESULTS_NOT_ALLOWED") {
+                                addSyncNote(notAllowedNote);
+                              }
+                              return resolve(false);
+                            }
+                            var keptIds = Core__Option.getOr(r.keptSyncIds, []);
+                            EventManagerPersistence.removePendingMatchDeletes(data.id, pending.filter(function (id) {
+                                      return !keptIds.includes(id);
+                                    }));
+                            Core__Option.forEach(Core__Option.filter(r.locked, (function (n) {
+                                        return n > 0;
+                                      })), (function (n) {
+                                    addSyncNote(t`${n.toString()} deleted matches are more than 7 days old, so they stay on the server and in ratings.`);
+                                  }));
+                            Core__Option.forEach(Core__Option.filter(r.keptInDupr, (function (n) {
+                                        return n > 0;
+                                      })), (function (n) {
+                                    addSyncNote(t`${n.toString()} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync.`);
+                                  }));
+                            resolve(true);
+                          }), (function (e) {
+                            console.log("Could not delete matches:", e);
+                            resolve(false);
+                          }), undefined);
+                  }));
+    }
+  };
   var handleSyncScores = async function () {
     setSyncState(function (param) {
           return "Syncing";
@@ -2048,6 +2206,10 @@ function EventManager(props) {
     setSyncProgress(function (param) {
           return 0;
         });
+    setSyncNotes(function (param) {
+          return [];
+        });
+    var deletionsSynced = await syncDeletions();
     var activitySlug = Core__Option.flatMap(data.activity, (function (a) {
             return a.slug;
           }));
@@ -2073,9 +2235,18 @@ function EventManager(props) {
       var totalMatches = matchesWithScores.length;
       if (totalMatches === 0) {
         console.log("No unsynced scored matches to sync");
-        return setSyncState(function (param) {
-                    return "Success";
-                  });
+        setSyncState(function (param) {
+              if (deletionsSynced) {
+                return "Success";
+              } else {
+                return "Error";
+              }
+            });
+        if (deletionsSynced) {
+          return requestDuprSend();
+        } else {
+          return ;
+        }
       }
       var results = [];
       for(var i = 0; i < totalMatches; ++i){
@@ -2118,13 +2289,30 @@ function EventManager(props) {
                         }), 500);
                 }));
         }
-        catch (raw_error){
-          var error = Caml_js_exceptions.internalToOCamlException(raw_error);
-          console.log("Error syncing match:", error);
-          results.push({
-                TAG: "Error",
-                _0: undefined
-              });
+        catch (raw_code){
+          var code = Caml_js_exceptions.internalToOCamlException(raw_code);
+          if (code.RE_EXN_ID === SyncRefused) {
+            results.push({
+                  TAG: "Error",
+                  _0: undefined
+                });
+            switch (code._1) {
+              case "MATCH_LOCKED" :
+                  addSyncNote(t`Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result.`);
+                  break;
+              case "RESULTS_NOT_ALLOWED" :
+                  addSyncNote(notAllowedNote);
+                  break;
+              default:
+                
+            }
+          } else {
+            console.log("Error syncing match:", code);
+            results.push({
+                  TAG: "Error",
+                  _0: undefined
+                });
+          }
         }
       }
       var allSucceeded = results.every(function (result) {
@@ -2134,13 +2322,18 @@ function EventManager(props) {
               return false;
             }
           });
-      return setSyncState(function (param) {
-                  if (allSucceeded) {
-                    return "Success";
-                  } else {
-                    return "Error";
-                  }
-                });
+      setSyncState(function (param) {
+            if (allSucceeded && deletionsSynced) {
+              return "Success";
+            } else {
+              return "Error";
+            }
+          });
+      if (allSucceeded && deletionsSynced) {
+        return requestDuprSend();
+      } else {
+        return ;
+      }
     }
     console.log("No activity slug found, cannot sync scores");
     return setSyncState(function (param) {
@@ -2395,7 +2588,7 @@ function EventManager(props) {
               };
       });
   var tmp;
-  if (match$41[0]) {
+  if (match$44[0]) {
     var currentRoundMatches = Core__Option.getOr(displayRounds[currentRoundInt - 1 | 0], []);
     tmp = JsxRuntime.jsx(FullScreenRoundView.make, {
           matches: currentRoundMatches,
@@ -2448,6 +2641,7 @@ function EventManager(props) {
               return false;
             }
           }).length;
+      var deleteCount = EventManagerPersistence.loadPendingMatchDeletes(data.id).length;
       var tmp$4;
       switch (syncState) {
         case "Idle" :
@@ -2469,7 +2663,7 @@ function EventManager(props) {
                           className: "w-5 h-5 animate-spin"
                         }),
                     JsxRuntime.jsx("span", {
-                          children: t`Syncing... ${match$7[0].toString()}%`
+                          children: t`Syncing... ${match$10[0].toString()}%`
                         })
                   ]
                 });
@@ -2547,6 +2741,16 @@ function EventManager(props) {
                     ],
                     className: "flex items-center gap-3"
                   }),
+              deleteCount > 0 ? JsxRuntime.jsx("p", {
+                      children: deleteCount === 1 ? t`1 deleted match to remove from the server` : t`${deleteCount.toString()} deleted matches to remove from the server`,
+                      className: "text-sm text-amber-600 font-medium"
+                    }) : null,
+              match$8[0].map(function (note) {
+                    return JsxRuntime.jsx("p", {
+                                children: note,
+                                className: "max-w-md text-center text-xs text-slate-500"
+                              }, note);
+                  }),
               syncedCount > 0 || unsyncedCount > 0 ? JsxRuntime.jsxs("p", {
                       children: [
                         JsxRuntime.jsx("span", {
@@ -2565,7 +2769,8 @@ function EventManager(props) {
                           )
                       ],
                       className: "text-sm text-slate-500"
-                    }) : null
+                    }) : null,
+              isDuprEvent ? duprPanel : null
             ],
             className: "mt-8 flex flex-col items-center gap-2"
           });
@@ -2621,7 +2826,7 @@ function EventManager(props) {
                                       }));
                               })
                           }) : null,
-                    match$31[0] ? null : JsxRuntime.jsxs("div", {
+                    match$34[0] ? null : JsxRuntime.jsxs("div", {
                             children: [
                               JsxRuntime.jsx(LucideReact.AlertTriangle, {
                                     className: "w-4 h-4 mt-0.5 shrink-0"
@@ -2722,7 +2927,8 @@ function EventManager(props) {
                                                           }),
                                                         debug: debugMode,
                                                         getUserFragmentRefs: getUserFragmentRefs,
-                                                        allRounds: displayRounds
+                                                        allRounds: displayRounds,
+                                                        scoreFirst: isDuprEvent
                                                       }),
                                                   canAdvance ? JsxRuntime.jsx("div", {
                                                           children: JsxRuntime.jsxs("button", {
@@ -2795,7 +3001,8 @@ function EventManager(props) {
                                                   }),
                                                 debug: debugMode,
                                                 getUserFragmentRefs: getUserFragmentRefs,
-                                                allRounds: displayRounds
+                                                allRounds: displayRounds,
+                                                scoreFirst: isDuprEvent
                                               }),
                                         isCurrentRound ? JsxRuntime.jsx(DrawGenerator.make, {
                                                 courtCount: courtCount,
@@ -2832,7 +3039,7 @@ function EventManager(props) {
   }
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
-                match$39[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
+                match$42[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
                         teams: teamsAsData,
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
@@ -2915,7 +3122,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                Core__Option.getOr(Core__Option.map(match$40[0], (function (player) {
+                Core__Option.getOr(Core__Option.map(match$43[0], (function (player) {
                             var isGuest = Core__Option.isNone(player.data);
                             if (isGuest) {
                               return JsxRuntime.jsx(PlayerSettingsModal.make, {
@@ -3001,7 +3208,7 @@ function EventManager(props) {
                                         });
                             }
                           })), null),
-                match$14[0] ? JsxRuntime.jsx(AddGuestPlayersModal.make, {
+                match$17[0] ? JsxRuntime.jsx(AddGuestPlayersModal.make, {
                         onAdd: handleAddGuestPlayers,
                         onClose: (function () {
                             setShowAddGuestsModal(function (param) {
@@ -3017,7 +3224,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                match$16[0] ? JsxRuntime.jsx(EventStateImportModal.make, {
+                match$19[0] ? JsxRuntime.jsx(EventStateImportModal.make, {
                         preview: previewImportHistory,
                         onImport: handleImportHistory,
                         disabled: isGenerating,
@@ -3039,7 +3246,7 @@ function EventManager(props) {
                               });
                         })
                     }),
-                match$9[0] ? JsxRuntime.jsx(EventManager$ClearAllStorageModal, {
+                match$12[0] ? JsxRuntime.jsx(EventManager$ClearAllStorageModal, {
                         currentEventId: data.id,
                         onConfirm: handleClearAllStorage,
                         onCancel: (function () {
@@ -3197,34 +3404,40 @@ function EventManager(props) {
                                             };
                                     }))
                             }),
-                        hasExistingDraws ? null : JsxRuntime.jsx(JsxRuntime.Fragment, {
-                                children: Caml_option.some(JsxRuntime.jsx(DrawGenerator.make, {
-                                          courtCount: courtCount,
-                                          checkedInPlayerCount: checkedInCount,
-                                          hasExistingDraws: false,
-                                          strategy: strategy,
-                                          onStrategyChange: handleStrategyChange,
-                                          onGenerateDraws: handleGenerateDraws,
-                                          onCourtCountChange: handleCourtCountChange,
-                                          isInitiallyExpanded: true,
-                                          highlight: isDirty,
-                                          futureRoundsHaveScores: futureRoundsHaveScores,
-                                          weightConfig: effectiveWeightConfig,
-                                          weightConfigIsCustom: Core__Option.isSome(weightConfig),
-                                          blendT: blendT,
-                                          onWeightConfigChange: handleWeightConfigChange,
-                                          onWeightConfigReset: handleWeightConfigReset,
-                                          isGenerating: isGenerating,
-                                          generatingLabel: generatingLabel,
-                                          drawSeed: drawSeed,
-                                          onNewSeed: handleNewSeed
-                                        }))
+                        hasExistingDraws ? null : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                children: [
+                                  JsxRuntime.jsx(DrawGenerator.make, {
+                                        courtCount: courtCount,
+                                        checkedInPlayerCount: checkedInCount,
+                                        hasExistingDraws: false,
+                                        strategy: strategy,
+                                        onStrategyChange: handleStrategyChange,
+                                        onGenerateDraws: handleGenerateDraws,
+                                        onCourtCountChange: handleCourtCountChange,
+                                        isInitiallyExpanded: true,
+                                        highlight: isDirty,
+                                        futureRoundsHaveScores: futureRoundsHaveScores,
+                                        weightConfig: effectiveWeightConfig,
+                                        weightConfigIsCustom: Core__Option.isSome(weightConfig),
+                                        blendT: blendT,
+                                        onWeightConfigChange: handleWeightConfigChange,
+                                        onWeightConfigReset: handleWeightConfigReset,
+                                        isGenerating: isGenerating,
+                                        generatingLabel: generatingLabel,
+                                        drawSeed: drawSeed,
+                                        onNewSeed: handleNewSeed
+                                      }),
+                                  isDuprEvent ? JsxRuntime.jsx("div", {
+                                          children: duprPanel,
+                                          className: "flex flex-col items-center px-4 pb-8"
+                                        }) : null
+                                ]
                               }),
                         tmp$2
                       ],
                       className: "min-h-screen bg-slate-50 flex flex-col"
                     }),
-                match$42[0] ? JsxRuntime.jsx(PrintableDraws.make, {
+                match$45[0] ? JsxRuntime.jsx(PrintableDraws.make, {
                         rounds: displayRounds.map(function (roundMatches, roundIdx) {
                               return {
                                       roundNumber: roundIdx + 1 | 0,
@@ -3268,6 +3481,8 @@ function EventManager(props) {
 var make = EventManager;
 
 export {
+  DeleteMatchesMutation ,
+  SyncRefused ,
   CreateLeagueMatchMutation ,
   Fragment ,
   StorageUsageDebug ,

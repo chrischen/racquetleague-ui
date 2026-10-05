@@ -10740,6 +10740,70 @@ msgstr ""
 "Your account now uses the new address. Your previous address is kept as a "
 "receiving email, which you can remove in your profile settings."
 
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid ""
+"Results from this event are sent to DUPR, so only players with a linked DUPR "
+"account can join. Link yours below, then you're in."
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:296
+msgid "A deleted match"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "Matches DUPR has"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:326
+msgid "not sent"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "Not sent"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's organizers can send results to DUPR."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:330
+msgid "refused"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
+msgid "Send to DUPR"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr ""
+
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
 msgstr ""
@@ -10778,6 +10842,46 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Sending…"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:365
+msgid "Synced scores from this event are sent to DUPR."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Withdraw"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
+msgid "Withdraw this match from DUPR?"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:334
+msgid "withdrawn"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:272
+msgid "Withdrawn from DUPR."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
 msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
@@ -10853,6 +10957,52 @@ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "{0} deleted matches to remove from the server"
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2074
+msgid ""
+"{0} deleted matches were synced before pkuru kept a record of their rating "
+"changes, so ratings still include them."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "1 deleted match to remove from the server"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2108
+msgid ""
+"{0} deleted matches are more than 7 days old, so they stay on the server and "
+"in ratings."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner can sync its results."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2223
+msgid ""
+"Some edited matches are more than 7 days old and can no longer be changed, "
+"so the server keeps their original result."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid ""
+"Only the event's owner and its club's full members can sync its results."
+msgstr ""
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid ""
+"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
+"there. Only the event's owner can do that; this device tries again at its "
+"next sync."
 msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:768
@@ -11323,3 +11473,7 @@ msgstr ""
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "We couldn't send the email. Try \"Resend\" in a moment."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr ""

@@ -26,6 +26,30 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0}에게 코트를 배정할 수 없습니다"
 
+#: src/components/organisms/EventManager.re.mjs:2111
+msgid ""
+"{0} deleted matches are more than 7 days old, so they stay on the server and "
+"in ratings."
+msgstr "삭제된 경기 {0}개는 7일이 지나 서버와 레이팅에 그대로 남습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid ""
+"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
+"there. Only the event's owner can do that; this device tries again at its "
+"next sync."
+msgstr ""
+"삭제된 경기 {0}건이 아직 DUPR에 남아 있으며, DUPR에서 철회되기 전까지 유지됩"
+"니다. 철회는 이벤트 소유자만 할 수 있으며, 이 기기는 다음 동기화 시 다시 시도"
+"합니다."
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "{0} deleted matches to remove from the server"
+msgstr "서버에서 제거할 삭제된 경기 {0}개"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0}개 미전송"
+
 #: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{0}/{1} 체크인"
@@ -43,6 +67,10 @@ msgstr "{0}명"
 #: src/components/organisms/SeedAdjustModal.re.mjs:178
 msgid "{0} ratings"
 msgstr "{0}개의 평점"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "DUPR에서 거부된 {0}개"
 
 #: src/components/molecules/SolverWarnings.re.mjs:48
 msgid "{0} sits out again"
@@ -73,6 +101,14 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 #: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "$"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "1 deleted match to remove from the server"
+msgstr "서버에서 제거할 삭제된 경기 1개"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+msgid "A deleted match"
+msgstr "삭제된 경기"
 
 #: src/components/organisms/RoundSection.re.mjs:527
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
@@ -241,6 +277,10 @@ msgstr "복사됨"
 msgid "Copy"
 msgstr "복사"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "서버에 연결할 수 없습니다. 다시 시도하세요."
+
 #: src/components/organisms/MatchCard.re.mjs:399
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
@@ -341,6 +381,14 @@ msgstr "닫기"
 #: src/components/organisms/SeedAdjustModal.re.mjs:142
 msgid "Drag players in order of strongest to weakest."
 msgstr "강한 순서대로 플레이어를 드래그하세요."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR이 최신 상태입니다."
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:543
 msgid ""
@@ -520,6 +568,14 @@ msgstr "플레이어 초대"
 msgid "Invite player with QR code"
 msgstr "QR 코드로 플레이어 초대"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"DUPR에서 삭제되었으며, 여기서 점수를 수정해도 다시 전송되지 않습니다. DUPR은 "
+"철회된 경기를 다시 받지 않습니다."
+
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:76
 msgid "Jane Doe"
 msgstr "Jane Doe"
@@ -561,6 +617,10 @@ msgstr "경기 방식"
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "경기"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+msgid "Matches DUPR has"
+msgstr "DUPR에 있는 경기"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:43
 msgid "Matches to import"
@@ -634,9 +694,26 @@ msgstr "미납"
 msgid "Not saved"
 msgstr "저장되지 않음"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+msgid "not sent"
+msgstr "미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+msgid "Not sent"
+msgstr "미전송"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "끄기"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid ""
+"Only the event's owner and its club's full members can sync its results."
+msgstr "이벤트 소유자와 해당 클럽의 정회원만 결과를 동기화할 수 있습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다."
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -766,6 +843,10 @@ msgstr "경기 재조정"
 #: src/components/organisms/RoundSection.re.mjs:563
 msgid "Rebalance this round with current players"
 msgstr "현재 플레이어로 이 라운드 재조정"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+msgid "refused"
+msgstr "거부됨"
 
 #: src/components/molecules/DrawGenerator.re.mjs:286
 msgid "Regenerate Rounds?"
@@ -898,6 +979,26 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr "시드 조정됨"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Send to DUPR"
+msgstr "DUPR로 전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "DUPR 결과 전송이 아직 설정되지 않았습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Sending…"
+msgstr "전송 중…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+msgid "sent"
+msgstr "전송됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "{0}개 새로 전송"
+
 #: src/components/organisms/FullScreenRoundView.re.mjs:109
 msgid "SERVING"
 msgstr "서브 중"
@@ -926,9 +1027,21 @@ msgstr "건너뜀, 이미 있음"
 msgid "Skipped, players not in this event"
 msgstr "건너뜀, 이 이벤트에 없는 선수"
 
+#: src/components/organisms/EventManager.re.mjs:2225
+msgid ""
+"Some edited matches are more than 7 days old and can no longer be changed, "
+"so the server keeps their original result."
+msgstr ""
+"수정된 일부 경기는 7일이 지나 변경할 수 없으므로 서버에는 원래 결과가 유지됩"
+"니다."
+
 #: src/components/molecules/SolverWarnings.re.mjs:71
 msgid "Some rules had to be bent to fill the courts"
 msgstr "코트를 채우기 위해 일부 규칙을 조정해야 했습니다"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "변경 사항이 있습니다. 새로고침 후 다시 시도하세요."
 
 #: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
@@ -957,6 +1070,10 @@ msgstr "점수 동기화"
 #: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "동기화됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "이 이벤트의 동기화된 점수는 DUPR로 전송됩니다."
 
 #: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
@@ -1033,6 +1150,10 @@ msgstr ""
 "미 서버에 동기화된 이벤트는 다시 열 수 있지만, 동기화되지 않은 데이터는 복구"
 "할 수 없습니다."
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "이 이벤트는 DUPR 이벤트로 지정되지 않았습니다."
+
 #: src/components/molecules/DrawGenerator.re.mjs:310
 msgid "This will delete all future rounds and generate new matches"
 msgstr "향후 모든 라운드가 삭제되고 새 경기가 생성됩니다"
@@ -1082,6 +1203,10 @@ msgstr "향후 라운드 업데이트"
 msgid "Update Rounds Below"
 msgstr "아래 라운드 업데이트"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "{0}개 업데이트"
+
 #: src/components/organisms/SeedAdjustModal.re.mjs:276
 msgid ""
 "Uses ratings earned inside this club. Players with none are reset to the "
@@ -1102,6 +1227,26 @@ msgstr "현재 생성 중인 대진표가 완료될 때까지 기다리세요."
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "승리 팀 (팀 {0})"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+msgid "Withdraw"
+msgstr "철회"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Withdraw this match from DUPR?"
+msgstr "이 경기를 DUPR에서 철회할까요?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+msgid "withdrawn"
+msgstr "철회됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+msgid "Withdrawn from DUPR."
+msgstr "DUPR에서 철회되었습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "{0}개 철회"
 
 #: src/components/organisms/EventManager.re.mjs:497
 msgid ""
@@ -1136,6 +1281,14 @@ msgstr ""
 "브라우저 저장 공간이 {0}% 찼습니다. 저장 공간이 부족하면 데이터가 손실될 수 "
 "있습니다. 공간을 확보하면 이 기기의 모든 이벤트에 저장된 데이터가 삭제됩니다 "
 "— 삭제되는 항목을 미리 확인할 수 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2113
+#~ msgid ""
+#~ "{0} deleted matches were synced before pkuru kept a record of their "
+#~ "rating changes, so ratings still include them."
+#~ msgstr ""
+#~ "삭제된 경기 {0}개는 pkuru가 레이팅 변동 기록을 보관하기 전에 동기화되었기 "
+#~ "때문에, 레이팅에는 여전히 포함되어 있습니다."
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
@@ -1192,6 +1345,14 @@ msgstr ""
 #: src/components/organisms/FullScreenRoundView.re.mjs:151
 #~ msgid "Not Playing This Round"
 #~ msgstr "이번 라운드 불참"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "이벤트 주최자만 DUPR로 결과를 전송할 수 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:865
+#~ msgid "Only the event's owner can sync its results."
+#~ msgstr "이벤트 소유자만 결과를 동기화할 수 있습니다."
 
 #: src/components/molecules/DrawGenerator.re.mjs:94
 #~ msgid ""
@@ -1260,3 +1421,7 @@ msgstr ""
 #~ msgstr ""
 #~ "해당 점수가 서버에 전달되지 않았습니다. 삭제하기 전에 이 이벤트를 동기화하"
 #~ "세요. 그렇지 않으면 데이터가 손실됩니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다. 점수를 동기화한 뒤 기록을 내보내 그중 한 명에게 보내세요. 받은 사람이 여기서 가져와 DUPR에 전송합니다."

@@ -9038,7 +9038,7 @@ msgstr "มาเล่นกับเราสิ!"
 msgid "Same as your last invite. Write this one for them."
 msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
-#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
 msgid "Sending…"
 msgstr "กำลังส่ง…"
 
@@ -9060,60 +9060,96 @@ msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr "คลิปอัตโนมัติ"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr "ปิดคลิปอัตโนมัติ"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr "เปิดคลิปอัตโนมัติ"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr "เชื่อมต่อเครื่องอ่าน"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr "ดาวน์โหลด JSON สำหรับดีบัก"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr "บัตร FELICA · ทดสอบ"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr "เครื่องอ่าน FELICA (ทดสอบ)"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr "ดีบักความเข้มข้น"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr "ตัดคลิปแรลลีเดือดอัตโนมัติแล้ว"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1900
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr "Sony RC-S300 ผ่าน USB แตะบัตร IC สำหรับระบบขนส่ง (Suica, PASMO, ICOCA, …) หรือโทรศัพท์ที่ตั้งเป็นบัตร Express Transit แล้ว ระบบจะแสดงรหัสบัตรขึ้นมา"
 
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "{0} deleted matches to remove from the server"
+msgstr "แมตช์ที่ลบแล้ว {0} รายการที่ต้องลบออกจากเซิร์ฟเวอร์"
+
+#: src/components/organisms/EventManager.re.mjs:2074
+msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
+msgstr "แมตช์ที่ลบแล้ว {0} รายการถูกซิงค์ก่อนที่ pkuru จะเริ่มบันทึกการเปลี่ยนแปลงเรตติ้ง เรตติ้งจึงยังรวมแมตช์เหล่านั้นอยู่"
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "1 deleted match to remove from the server"
+msgstr "แมตช์ที่ลบแล้ว 1 รายการที่ต้องลบออกจากเซิร์ฟเวอร์"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "เฉพาะเจ้าของอีเวนต์หรือเจ้าของคลับเท่านั้นที่สามารถส่งผลการแข่งขันไปยัง DUPR ได้"
+
+#: src/components/organisms/EventManager.re.mjs:2108
+msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
+msgstr "แมตช์ที่ถูกลบ {0} รายการมีอายุเกิน 7 วัน จึงยังคงอยู่บนเซิร์ฟเวอร์และในคะแนนเรตติ้ง"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner can sync its results."
+msgstr "เฉพาะเจ้าของอีเวนต์เท่านั้นที่สามารถซิงค์ผลการแข่งขันได้"
+
+#: src/components/organisms/EventManager.re.mjs:2223
+msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
+msgstr "แมตช์ที่แก้ไขบางรายการมีอายุเกิน 7 วันและไม่สามารถเปลี่ยนแปลงได้อีก เซิร์ฟเวอร์จึงเก็บผลการแข่งขันเดิมไว้"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner and its club's full members can sync its results."
+msgstr "เฉพาะเจ้าของอีเวนต์และสมาชิกเต็มรูปแบบของคลับเท่านั้นที่สามารถซิงค์ผลการแข่งขันได้"
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
+msgstr "แมตช์ที่ลบแล้ว {0} รายการยังอยู่ใน DUPR จึงจะยังคงอยู่จนกว่าจะถูกถอนออกที่นั่น เฉพาะเจ้าของอีเวนต์เท่านั้นที่ทำได้ อุปกรณ์นี้จะลองอีกครั้งในการซิงค์ครั้งถัดไป"
+
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr "กำลังเริ่ม…"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr "เบราว์เซอร์นี้ไม่รองรับ WebUSB — ใช้ Chrome หรือ Edge บนคอมพิวเตอร์เครื่องนี้"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr "ปิด"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr "กำลังรอบัตร"
+msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:768
 msgid "Invitation thread"
@@ -9400,6 +9436,106 @@ msgstr "เขียนข้อความ"
 #: src/components/organisms/MessageThread.re.mjs:76
 msgid "You can only reply to messages from this person."
 msgstr "คุณตอบกลับได้เฉพาะข้อความจากบุคคลนี้เท่านั้น"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr "ผลการแข่งขันจากอีเวนต์นี้จะถูกส่งไปยัง DUPR ดังนั้นเฉพาะผู้เล่นที่เชื่อมต่อบัญชี DUPR แล้วจึงจะเข้าร่วมได้ เชื่อมต่อบัญชีของคุณด้านล่าง แล้วคุณก็พร้อมเข้าร่วม"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "นี่คืออีเวนต์ DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "ยังไม่ส่ง {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "DUPR ปฏิเสธ {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:296
+msgid "A deleted match"
+msgstr "แมตช์ที่ถูกลบ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ลองอีกครั้ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR เป็นข้อมูลล่าสุดแล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "แมตช์นี้ถูกลบออกจาก DUPR แล้ว และจะไม่ถูกส่งอีก แม้คุณจะแก้ไขคะแนนที่นี่ DUPR ไม่รับแมตช์ที่ถอนออกแล้วกลับเข้าไป"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "Matches DUPR has"
+msgstr "แมตช์ที่ DUPR มี"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:326
+msgid "not sent"
+msgstr "ยังไม่ส่ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "Not sent"
+msgstr "ยังไม่ส่ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's organizers can send results to DUPR."
+msgstr "เฉพาะผู้จัดอีเวนต์เท่านั้นที่ส่งผลไปยัง DUPR ได้"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:330
+msgid "refused"
+msgstr "ถูกปฏิเสธ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
+msgid "Send to DUPR"
+msgstr "ส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "ยังไม่ได้ตั้งค่าการส่งผลไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "ส่งใหม่ {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "มีบางอย่างเปลี่ยนแปลง โหลดใหม่แล้วลองอีกครั้ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:365
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "คะแนนที่ซิงค์จากอีเวนต์นี้จะถูกส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "อีเวนต์นี้ไม่ได้ถูกกำหนดเป็นอีเวนต์ DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "อัปเดต {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Withdraw"
+msgstr "ถอนออก"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
+msgid "Withdraw this match from DUPR?"
+msgstr "ถอนแมตช์นี้ออกจาก DUPR?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:334
+msgid "withdrawn"
+msgstr "ถอนออกแล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:272
+msgid "Withdrawn from DUPR."
+msgstr "ถอนออกจาก DUPR แล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "ถอนออก {0} รายการ"
 
 #: src/components/organisms/RsvpOptions.re.mjs:360
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
@@ -9750,3 +9886,7 @@ msgstr "ไม่มีบัตรที่บันทึกไว้รอก
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "การจอง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "เฉพาะเจ้าของอีเวนต์หรือเจ้าของคลับเท่านั้นที่ส่งผลไปยัง DUPR ได้ ซิงค์คะแนนของคุณก่อน แล้วส่งออกประวัติและส่งให้คนใดคนหนึ่ง เขาจะนำเข้าที่นี่และส่งไปยัง DUPR"

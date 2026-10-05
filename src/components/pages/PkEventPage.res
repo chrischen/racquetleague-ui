@@ -10,11 +10,16 @@ module EventQuery = %relay(`
     $before: String
   ) {
     ...UseProfileGate_query
+    ...DuprConnectCard_query
     viewer {
       user {
         id
         lineUsername
         email
+        # A DUPR event only admits players who have linked DUPR.
+        dupr {
+          duprId
+        }
         eventRating(eventId: $eventId) {
           id
         }
@@ -633,7 +638,7 @@ module Inner = {
     ~event: PkEventPageQuery_graphql.Types.response_event,
     ~viewer: option<PkEventPageQuery_graphql.Types.response_viewer>,
     ~queryFragmentRefs: RescriptRelay.fragmentRefs<
-      [> #UseProfileGate_query | #PkEventMessages_query],
+      [> #UseProfileGate_query | #PkEventMessages_query | #DuprConnectCard_query],
     >,
     ~onRefresh: option<unit => Js.Promise.t<unit>>=?,
     // Rendered as a route rather than inside the events drawer: the page
@@ -1126,6 +1131,11 @@ module Inner = {
           maxRsvps
           tz
           queryFragmentRefs
+          requiresDupr={event.tags
+          ->Option.getOr([])
+          ->Array.some(t => t->String.toLowerCase == "dupr")}
+          viewerHasDupr={viewerUser->Option.flatMap(u => u.dupr)->Option.isSome}
+          duprQuery=queryFragmentRefs
           charging={charging || settingUp}
           savedCardFlow
           fullWidth=asPage

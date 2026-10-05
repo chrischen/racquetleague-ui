@@ -34,6 +34,7 @@ msgid "Biography is required"
 msgstr "자기소개를 입력해주세요"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/DuprConnectCard.re.mjs:440
 msgid "Cancel"
 msgstr "취소"
 
@@ -113,6 +114,24 @@ msgstr "결제 확인"
 msgid "Could not save your profile. Please try again."
 msgstr "프로필을 저장하지 못했습니다. 다시 시도해주세요."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:162
+#: src/components/organisms/DuprConnectCard.re.mjs:246
+#: src/components/organisms/DuprConnectCard.re.mjs:283
+msgid "Couldn't reach DUPR. Please try again in a moment."
+msgstr "DUPR에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:507
+msgid "Create one at mydupr.com or in the DUPR app"
+msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:476
+msgid "Disconnect DUPR"
+msgstr "DUPR 연결 해제"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:527
+msgid "Disconnect DUPR?"
+msgstr "DUPR 연결을 해제할까요?"
+
 #: src/components/organisms/ProfileModal.re.mjs:500
 msgid "Display name"
 msgstr "표시 이름"
@@ -121,9 +140,42 @@ msgstr "표시 이름"
 msgid "Display name is required"
 msgstr "표시 이름이 필요합니다"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:504
+msgid "Don't have a DUPR account?"
+msgstr "DUPR 계정이 없으신가요?"
+
 #: src/components/molecules/DuprRatingBadge.re.mjs:55
 msgid "doubles"
 msgstr "복식"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:456
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:172
+msgid "DUPR couldn't complete the sign-in."
+msgstr "DUPR 로그인을 완료하지 못했습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:344
+msgid "DUPR ID"
+msgstr "DUPR ID"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:158
+#: src/components/organisms/DuprConnectCard.re.mjs:519
+msgid "DUPR linking isn't available right now."
+msgstr "지금은 DUPR 연결을 사용할 수 없습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:416
+msgid "DUPR login"
+msgstr "DUPR 로그인"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:168
+msgid ""
+"DUPR needs you to finish setting up your account before it can be linked. "
+"Follow the steps in the DUPR panel, then sign in again."
+msgstr ""
+"계정을 연결하려면 먼저 DUPR에서 계정 설정을 완료해야 합니다. DUPR 패널의 단계"
+"를 따른 후 다시 로그인하세요."
 
 #: src/components/organisms/ProfileModal.re.mjs:387
 msgid "Email address"
@@ -194,6 +246,10 @@ msgstr "참가 중..."
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "커뮤니티에 도움이 되도록 플레이어 프로필을 정확하게 유지하세요."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+msgid "Last synced"
+msgstr "마지막 동기화"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:655
 #: src/components/organisms/EventStickyFooter.re.mjs:767
 msgid "Leave event"
@@ -211,6 +267,30 @@ msgstr "나가는 중..."
 msgid "Level"
 msgstr "레벨"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:357
+msgid ""
+"Link your DUPR account to use your verified DUPR rating here. While it's "
+"linked, it replaces your self-rating."
+msgstr ""
+"DUPR 계정을 연결하면 인증된 DUPR 레이팅을 여기서 사용할 수 있습니다. 연결된 "
+"동안에는 자가 평가를 대체합니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:289
+msgid "Linked"
+msgstr "연결됨"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:294
+msgid "Linking"
+msgstr "연결 중"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:386
+msgid "Linking your account…"
+msgstr "계정 연결 중…"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:411
+msgid "Loading DUPR…"
+msgstr "DUPR 불러오는 중…"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:302
 #: src/components/organisms/EventStickyFooter.re.mjs:314
 #: src/components/organisms/EventStickyFooter.re.mjs:370
@@ -219,10 +299,21 @@ msgstr "레벨"
 msgid "Loading..."
 msgstr "로딩 중..."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:401
+#: src/components/organisms/DuprConnectCard.re.mjs:490
+msgid "Log in with DUPR"
+msgstr "DUPR으로 로그인"
+
 #: src/components/organisms/ProfileModal.re.mjs:520
 msgid "Male"
 msgstr "남성"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:297
+#: src/components/organisms/DuprConnectCard.re.mjs:301
+msgid "Not linked"
+msgstr "연결 안 됨"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:41
 #: src/components/organisms/ProfileModal.re.mjs:601
 msgid "Not now"
 msgstr "나중에"
@@ -264,6 +355,14 @@ msgstr "프로"
 msgid "provisional"
 msgstr "잠정"
 
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid ""
+"Results from this event are sent to DUPR, so only players with a linked DUPR "
+"account can join. Link yours below, then you're in."
+msgstr ""
+"이 이벤트의 결과는 DUPR로 전송되므로 DUPR 계정이 연결된 선수만 참가할 수 있습"
+"니다. 아래에서 계정을 연결하면 참가 완료됩니다."
+
 #: src/components/organisms/EventStickyFooter.re.mjs:370
 msgid "Save a different card"
 msgstr "다른 카드 저장"
@@ -288,6 +387,14 @@ msgstr ""
 "주최자나 다른 플레이어들이 초대 이유를 알 수 있도록 자신에 대해 간략히 소개해"
 "주세요."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:404
+msgid ""
+"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+"never your DUPR password."
+msgstr ""
+"DUPR에 로그인하여 계정을 연결하세요. DUPR ID와 레이팅만 저장하며, DUPR 비밀번"
+"호는 저장하지 않습니다."
+
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
 msgstr "단식"
@@ -295,6 +402,14 @@ msgstr "단식"
 #: src/components/organisms/ProfileModal.re.mjs:308
 msgid "That doesn't look like an email address."
 msgstr "이메일 주소 형식이 아닌 것 같습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:156
+msgid "That DUPR account is already linked to another player."
+msgstr "해당 DUPR 계정은 이미 다른 선수와 연결되어 있습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:160
+msgid "That DUPR sign-in has expired. Please try again."
+msgstr "DUPR 로그인이 만료되었습니다. 다시 시도해 주세요."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:358
 msgid ""
@@ -336,6 +451,10 @@ msgstr ""
 "대기자 명단에 플레이어가 있습니다. 나가면 자리가 다음 사람에게 넘어갑니다. 확"
 "실합니까?"
 
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "DUPR 이벤트입니다"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:302
 #: src/components/organisms/EventStickyFooter.re.mjs:450
 msgid "Use a different card"
@@ -353,6 +472,14 @@ msgstr "참가 취소"
 msgid "Withdrawing..."
 msgstr "취소 중..."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:170
+msgid ""
+"You declined to share your DUPR data, so nothing was linked. Sign in again "
+"and choose Authorize to link."
+msgstr ""
+"DUPR 데이터 공유를 거부하여 아무것도 연결되지 않았습니다. 다시 로그인한 후 "
+"'승인'을 선택하여 연결하세요."
+
 #: src/components/organisms/EventStickyFooter.re.mjs:643
 msgid "You're in"
 msgstr "참가 완료"
@@ -364,6 +491,13 @@ msgid ""
 msgstr ""
 "카드는 지금 저장만 되고 결제되지 않습니다 — 주최자가 행사 후에 참가비를 청구"
 "합니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:528
+msgid ""
+"Your DUPR rating will stop being used here and your self-rating picker comes "
+"back."
+msgstr ""
+"DUPR 레이팅이 더 이상 사용되지 않으며 자가 평가 선택이 다시 표시됩니다."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:284
 msgid "Your card issuer needs you to confirm this payment"

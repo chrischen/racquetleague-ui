@@ -26,6 +26,29 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} 無法被分配到場地"
 
+#: src/components/organisms/EventManager.re.mjs:2111
+msgid ""
+"{0} deleted matches are more than 7 days old, so they stay on the server and "
+"in ratings."
+msgstr "有 {0} 場已刪除的比賽超過 7 天，因此仍會保留在伺服器上並計入評分。"
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid ""
+"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
+"there. Only the event's owner can do that; this device tries again at its "
+"next sync."
+msgstr ""
+"有 {0} 場已刪除的比賽仍存在於 DUPR 中，必須在該處撤回後才會移除。只有活動擁有"
+"者才能執行此操作；本裝置將於下次同步時再試一次。"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "{0} deleted matches to remove from the server"
+msgstr "{0} 筆已刪除的比賽待從伺服器移除"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0} 未傳送"
+
 #: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{1} 人中有 {0} 人已報到"
@@ -43,6 +66,10 @@ msgstr "{0} 位球員"
 #: src/components/organisms/SeedAdjustModal.re.mjs:178
 msgid "{0} ratings"
 msgstr "{0} 個評分"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "{0} 被 DUPR 拒絕"
 
 #: src/components/molecules/SolverWarnings.re.mjs:48
 msgid "{0} sits out again"
@@ -73,6 +100,14 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 #: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "$"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "1 deleted match to remove from the server"
+msgstr "1 筆已刪除的比賽待從伺服器移除"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+msgid "A deleted match"
+msgstr "已刪除的比賽"
 
 #: src/components/organisms/RoundSection.re.mjs:527
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
@@ -241,6 +276,10 @@ msgstr "已複製"
 msgid "Copy"
 msgstr "複製"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "無法連線至伺服器，請重試。"
+
 #: src/components/organisms/MatchCard.re.mjs:399
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
@@ -341,6 +380,14 @@ msgstr "關閉"
 #: src/components/organisms/SeedAdjustModal.re.mjs:142
 msgid "Drag players in order of strongest to weakest."
 msgstr "依強至弱的順序拖曳排列球員。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR 已是最新狀態。"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:543
 msgid ""
@@ -518,6 +565,14 @@ msgstr "邀請球員"
 msgid "Invite player with QR code"
 msgstr "使用 QR 碼邀請球員"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比"
+"賽重新提交。"
+
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:76
 msgid "Jane Doe"
 msgstr "簡·多伊"
@@ -559,6 +614,10 @@ msgstr "比賽模式"
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "場比賽"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+msgid "Matches DUPR has"
+msgstr "DUPR 已有的比賽"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:43
 msgid "Matches to import"
@@ -632,9 +691,26 @@ msgstr "未付款"
 msgid "Not saved"
 msgstr "未儲存"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+msgid "not sent"
+msgstr "未傳送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+msgid "Not sent"
+msgstr "未傳送"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "關閉"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid ""
+"Only the event's owner and its club's full members can sync its results."
+msgstr "只有活動的擁有者及其俱樂部的正式會員才能同步賽果。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。"
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -756,6 +832,10 @@ msgstr "重新平衡比賽"
 #: src/components/organisms/RoundSection.re.mjs:563
 msgid "Rebalance this round with current players"
 msgstr "用當前球員重新平衡這個回合"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+msgid "refused"
+msgstr "已拒絕"
 
 #: src/components/molecules/DrawGenerator.re.mjs:286
 msgid "Regenerate Rounds?"
@@ -885,6 +965,26 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr "種子已調整"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Send to DUPR"
+msgstr "傳送至 DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "尚未設定將成績傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Sending…"
+msgstr "傳送中…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+msgid "sent"
+msgstr "已發送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "已傳送 {0} 筆新比賽"
+
 #: src/components/organisms/FullScreenRoundView.re.mjs:109
 msgid "SERVING"
 msgstr "發球中"
@@ -913,9 +1013,19 @@ msgstr "已略過，這裡已存在"
 msgid "Skipped, players not in this event"
 msgstr "已略過，球員不在此活動中"
 
+#: src/components/organisms/EventManager.re.mjs:2225
+msgid ""
+"Some edited matches are more than 7 days old and can no longer be changed, "
+"so the server keeps their original result."
+msgstr "部分已編輯的比賽超過 7 天，無法再變更，因此伺服器會保留其原始結果。"
+
 #: src/components/molecules/SolverWarnings.re.mjs:71
 msgid "Some rules had to be bent to fill the courts"
 msgstr "為填滿球場，部分規則須彈性調整"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "資料已變更，請重新載入後再試。"
 
 #: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
@@ -944,6 +1054,10 @@ msgstr "同步比分"
 #: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "已同步"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "本賽事已同步的比分會傳送至 DUPR。"
 
 #: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
@@ -1017,6 +1131,10 @@ msgstr ""
 "此操作將刪除此裝置上所有賽事的已儲存資料，包含本賽事。已同步至伺服器的賽事可"
 "重新開啟；未同步的資料將無法復原。"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "此賽事未標記為 DUPR 賽事。"
+
 #: src/components/molecules/DrawGenerator.re.mjs:310
 msgid "This will delete all future rounds and generate new matches"
 msgstr "這將刪除所有未來回合並生成新比賽"
@@ -1064,6 +1182,10 @@ msgstr "更新未來回合"
 msgid "Update Rounds Below"
 msgstr "更新以下回合"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "已更新 {0} 筆"
+
 #: src/components/organisms/SeedAdjustModal.re.mjs:276
 msgid ""
 "Uses ratings earned inside this club. Players with none are reset to the "
@@ -1084,6 +1206,26 @@ msgstr "請等待目前正在產生的賽程表完成。"
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+msgid "Withdraw"
+msgstr "撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Withdraw this match from DUPR?"
+msgstr "要將這場比賽從 DUPR 撤回嗎？"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+msgid "withdrawn"
+msgstr "已撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+msgid "Withdrawn from DUPR."
+msgstr "已從 DUPR 撤回。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "已撤回 {0} 筆"
 
 #: src/components/organisms/EventManager.re.mjs:497
 msgid ""
@@ -1119,6 +1261,14 @@ msgstr ""
 #: src/components/organisms/EventManager.re.mjs:851
 #~ msgid "({0} players per round)"
 #~ msgstr "(每回合 {0} 名球員)"
+
+#: src/components/organisms/EventManager.re.mjs:2113
+#~ msgid ""
+#~ "{0} deleted matches were synced before pkuru kept a record of their "
+#~ "rating changes, so ratings still include them."
+#~ msgstr ""
+#~ "{0} 筆已刪除的比賽在 pkuru 開始記錄評分變動前就已同步，因此評分仍包含這些"
+#~ "比賽。"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
@@ -1215,6 +1365,14 @@ msgstr ""
 #~ msgid "Not Playing This Round"
 #~ msgstr "本輪不上場"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "只有賽事主辦者才能將成績傳送至 DUPR。"
+
+#: src/components/organisms/EventManager.re.mjs:865
+#~ msgid "Only the event's owner can sync its results."
+#~ msgstr "只有活動的擁有者才能同步其結果。"
+
 #: src/components/molecules/DrawGenerator.re.mjs:94
 #~ msgid ""
 #~ "Optimised draws that prioritise evenly matched games within a skill band."
@@ -1305,3 +1463,7 @@ msgstr ""
 #~ "before deleting, or they will be lost."
 #~ msgstr ""
 #~ "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"

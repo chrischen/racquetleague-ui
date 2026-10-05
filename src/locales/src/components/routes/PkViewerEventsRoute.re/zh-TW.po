@@ -608,6 +608,12 @@ msgstr "無法儲存你的卡片"
 msgid "Could not save your profile. Please try again."
 msgstr "無法儲存您的個人資料，請再試一次。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:162
+#: src/components/organisms/DuprConnectCard.re.mjs:246
+#: src/components/organisms/DuprConnectCard.re.mjs:283
+msgid "Couldn't reach DUPR. Please try again in a moment."
+msgstr "無法連線至 DUPR，請稍後再試。"
+
 #: src/components/molecules/EventBookings.re.mjs:101
 #: src/components/organisms/PkRSVPSection.re.mjs:1367
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
@@ -653,6 +659,10 @@ msgstr "場地數："
 msgid "Create event"
 msgstr "建立賽事"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:507
+msgid "Create one at mydupr.com or in the DUPR app"
+msgstr "可至 mydupr.com 或 DUPR App 建立帳號"
+
 #: src/components/molecules/LocationFilterControl.re.mjs:108
 msgid "Current location is not supported by this browser."
 msgstr "目前的瀏覽器不支援定位功能。"
@@ -667,6 +677,14 @@ msgstr "刪除比賽"
 msgid "Delete this match?"
 msgstr "刪除這場比賽？"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:476
+msgid "Disconnect DUPR"
+msgstr "解除連結 DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:527
+msgid "Disconnect DUPR?"
+msgstr "要解除連結 DUPR 嗎？"
+
 #: src/components/organisms/ProfileModal.re.mjs:500
 msgid "Display name"
 msgstr "顯示名稱"
@@ -674,6 +692,10 @@ msgstr "顯示名稱"
 #: src/components/organisms/ProfileModal.re.mjs:112
 msgid "Display name is required"
 msgstr "請輸入顯示名稱"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:504
+msgid "Don't have a DUPR account?"
+msgstr "還沒有 DUPR 帳號？"
 
 #: src/components/molecules/LocationFilter.re.mjs:56
 msgid "Done"
@@ -696,9 +718,34 @@ msgstr "在範圍內拖曳或調整大小"
 msgid "DUPR"
 msgstr "DUPR"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:172
+msgid "DUPR couldn't complete the sign-in."
+msgstr "DUPR 無法完成登入。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:344
+msgid "DUPR ID"
+msgstr "DUPR ID"
+
 #: src/components/molecules/SkillDistributionChart.re.mjs:201
 msgid "DUPR level key"
 msgstr "DUPR 等級說明"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:158
+#: src/components/organisms/DuprConnectCard.re.mjs:519
+msgid "DUPR linking isn't available right now."
+msgstr "目前無法連結 DUPR。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:416
+msgid "DUPR login"
+msgstr "DUPR 登入"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:168
+msgid ""
+"DUPR needs you to finish setting up your account before it can be linked. "
+"Follow the steps in the DUPR panel, then sign in again."
+msgstr ""
+"DUPR 需要您先完成帳號設定才能連結。請依照 DUPR 面板中的步驟操作，然後重新登"
+"入。"
 
 #: src/components/molecules/EditableSection.re.mjs:41
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:380
@@ -979,6 +1026,10 @@ msgstr "保持您的球員個人資料準確且對社群有用。"
 msgid "Last Round"
 msgstr "上一輪"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+msgid "Last synced"
+msgstr "上次同步"
+
 #: src/components/organisms/PkEventRow.re.mjs:621
 msgid "Leave"
 msgstr "退出"
@@ -1014,6 +1065,30 @@ msgstr "等級"
 msgid "LEVEL RESTRICTION"
 msgstr "等級限制"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:357
+msgid ""
+"Link your DUPR account to use your verified DUPR rating here. While it's "
+"linked, it replaces your self-rating."
+msgstr ""
+"連結你的 DUPR 帳號，即可在此使用已驗證的 DUPR 評分。連結期間將取代你的自評分"
+"數。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:289
+msgid "Linked"
+msgstr "已連結"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:294
+msgid "Linking"
+msgstr "連結中"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:386
+msgid "Linking your account…"
+msgstr "正在連結你的帳號…"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:411
+msgid "Loading DUPR…"
+msgstr "正在載入 DUPR…"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:302
 #: src/components/organisms/EventStickyFooter.re.mjs:314
 #: src/components/organisms/EventStickyFooter.re.mjs:370
@@ -1038,6 +1113,11 @@ msgstr "位置存取遭拒。請允許存取或選擇場地。"
 #: src/components/molecules/LocationFilter.re.mjs:46
 msgid "Location:"
 msgstr "地點："
+
+#: src/components/organisms/DuprConnectCard.re.mjs:401
+#: src/components/organisms/DuprConnectCard.re.mjs:490
+msgid "Log in with DUPR"
+msgstr "使用 DUPR 登入"
 
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
@@ -1174,6 +1254,11 @@ msgstr "無比分"
 #: src/components/organisms/EventLocationAvailability.re.mjs:319
 msgid "Not available"
 msgstr "不可用"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:297
+#: src/components/organisms/DuprConnectCard.re.mjs:301
+msgid "Not linked"
+msgstr "未連結"
 
 #: src/components/organisms/ProfileModal.re.mjs:601
 #: src/components/organisms/StripePaymentEmbed.re.mjs:345
@@ -1451,6 +1536,14 @@ msgstr "參加需要 DUPR {minDuprStr}以上"
 msgid "Reserve"
 msgstr "預訂"
 
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid ""
+"Results from this event are sent to DUPR, so only players with a linked DUPR "
+"account can join. Link yours below, then you're in."
+msgstr ""
+"本賽事成績將傳送至 DUPR，因此僅限已連結 DUPR 帳號的球員參加。請在下方連結您的"
+"帳號即可加入。"
+
 #: src/components/atoms/EventTag.re.mjs:46
 msgid "Results will be submitted to competitive ratings."
 msgstr "結果將提交至競技評分。"
@@ -1580,6 +1673,14 @@ msgstr "顯示更少"
 msgid "Show location details"
 msgstr "顯示地點詳細資訊"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:404
+msgid ""
+"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+"never your DUPR password."
+msgstr ""
+"登入 DUPR 以連結帳號。我們只會儲存你的 DUPR ID 與評分，絕不會儲存你的 DUPR 密"
+"碼。"
+
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
 msgstr "單打"
@@ -1675,6 +1776,14 @@ msgstr "隊伍 2"
 msgid "That doesn't look like an email address."
 msgstr "這看起來不像電子郵件地址。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:156
+msgid "That DUPR account is already linked to another player."
+msgstr "該 DUPR 帳號已連結至其他球員。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:160
+msgid "That DUPR sign-in has expired. Please try again."
+msgstr "此 DUPR 登入已逾期，請再試一次。"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
 "The card form could not be loaded. Check your connection or turn off any "
@@ -1747,6 +1856,10 @@ msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "此活動為私人活動。未經主辦單位許可，請勿分享此活動。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "這是 DUPR 賽事"
 
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
@@ -1983,6 +2096,13 @@ msgstr "將被錄取"
 msgid "Yesterday"
 msgstr "昨天"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:170
+msgid ""
+"You declined to share your DUPR data, so nothing was linked. Sign in again "
+"and choose Authorize to link."
+msgstr ""
+"您拒絕分享 DUPR 資料，因此未建立連結。請重新登入並選擇「授權」以進行連結。"
+
 #: src/components/molecules/PlayIntentRow.re.mjs:613
 msgid "You want to play {dayWord}"
 msgstr "你想在{dayWord}打球"
@@ -2051,6 +2171,12 @@ msgid ""
 "Your card is saved now, not charged. The organizer will charge the "
 "participation fee later."
 msgstr "您的卡片現已儲存，尚未扣款。主辦人稍後將收取參加費用。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:528
+msgid ""
+"Your DUPR rating will stop being used here and your self-rating picker comes "
+"back."
+msgstr "此處將不再使用你的 DUPR 評分，並恢復自評分數選擇。"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:284
 msgid "Your card issuer needs you to confirm this payment"

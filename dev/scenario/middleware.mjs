@@ -49,8 +49,9 @@ function operationTypeOf(request) {
 }
 
 const safeRedirect = (to) => (typeof to === "string" && to.startsWith("/") && !to.startsWith("//") ? to : "/");
-// Where a scenario is best looked at: its `start` path, else the home page.
-const landingOf = (scenario) => safeRedirect(scenario.start);
+// Where a scenario is best looked at: its `start` path, else the first of the
+// pages it lists (`pages: [{ label, path }]`), else the home page.
+const landingOf = (scenario) => safeRedirect(scenario.start ?? scenario.pages?.[0]?.path);
 
 const escapeHtml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -158,13 +159,20 @@ export function createScenarioMiddleware({ scenariosDir, schemaPath, upstream })
     try {
       const active = readCookie(req.headers.cookie, COOKIE);
       const scenarios = await registry.list();
+      const activate = (s, path) => `/__dev/scenario/${encodeURIComponent(s.name)}?to=${encodeURIComponent(path)}`;
       const rows = scenarios
         .map(
           (s) => `<tr${s.name === active ? ' class="active"' : ""}>
-  <td><a href="/__dev/scenario/${encodeURIComponent(s.name)}?to=${encodeURIComponent(landingOf(s))}">${escapeHtml(s.name)}</a></td>
+  <td><a href="${activate(s, landingOf(s))}">${escapeHtml(s.name)}</a></td>
   <td>${escapeHtml(s.mode)}</td>
   <td><code>${escapeHtml(landingOf(s))}</code></td>
-  <td>${escapeHtml(s.description)}</td>
+  <td>${escapeHtml(s.description)}${
+    s.pages?.length
+      ? `<ul class="pages">${s.pages
+          .map((p) => `<li><a href="${activate(s, p.path)}">${escapeHtml(p.label)}</a> <code>${escapeHtml(p.path)}</code></li>`)
+          .join("")}</ul>`
+      : ""
+  }</td>
 </tr>`,
         )
         .join("\n");
@@ -177,6 +185,8 @@ export function createScenarioMiddleware({ scenariosDir, schemaPath, upstream })
   td, th { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
   tr.active { background: #fef2f2; }
   code { background: #f3f4f6; padding: 0 .25rem; border-radius: 4px; }
+  ul.pages { margin: .5rem 0 0; padding-left: 1.1rem; }
+  ul.pages code { font-size: 12px; color: #6b7280; }
 </style>
 <h1>Dev scenarios</h1>
 <p>Active: <strong>${active ? escapeHtml(active) : "none (real backend)"}</strong>${active ? ' · <a href="/__dev/scenario/off?to=/">turn off</a>' : ""}</p>
@@ -188,6 +198,43 @@ ${rows}
     } catch (e) {
       next(e);
     }
+  });
+
+  // A stand-in for DUPR's login page (Query.duprSsoUrl in the DUPR
+  // scenarios). DUPR's test login can't be used from dev, so this posts
+  // made-up tokens to the page that framed it, the way DUPR does. The
+  // scenario's connectDupr reads the DUPR id from the token (mock-access-<id>).
+  routes.get(/^\/__dev\/dupr-sso(\/.*)?$/, (_req, res) => {
+    const account = (duprId, label) => `<button data-id="${duprId}">${escapeHtml(label)}</button>`;
+    res.setHeader("cache-control", "no-store");
+    res.type("html").send(`<!doctype html>
+<title>DUPR (dev stand-in)</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 2rem; color: #111; background: #f8fafc; }
+  main { max-width: 26rem; margin: 0 auto; }
+  h1 { font-size: 1.25rem; margin: 0 0 .25rem; }
+  p { color: #475569; margin: 0 0 1.25rem; }
+  button { display: block; width: 100%; margin: 0 0 .5rem; padding: .65rem .9rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+  button:hover { border-color: #0f172a; }
+</style>
+<main>
+  <h1>DUPR login (dev stand-in)</h1>
+  <p>Dev scenarios can't reach DUPR's real login, so this page answers for it. Choose an account.</p>
+  ${account("8K5K5Q", "Test player 8K5K5Q")}
+  ${account("35Q5G5", "Aki's account, 35Q5G5 (already linked to another player)")}
+  <button data-unreadable>Send something unreadable</button>
+</main>
+<script>
+  for (const button of document.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      const id = button.dataset.id;
+      const message = id
+        ? { userToken: "mock-access-" + id, refreshToken: "mock-refresh-" + id, duprId: id }
+        : { hello: "unreadable" };
+      window.parent.postMessage(message, "*");
+    });
+  }
+</script>`);
   });
 
   routes.get("/__dev/scenario/off", (req, res) => {

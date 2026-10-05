@@ -462,6 +462,12 @@ msgstr "カードを保存できませんでした"
 msgid "Could not save your profile. Please try again."
 msgstr "プロフィールを保存できませんでした。もう一度お試しください。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:162
+#: src/components/organisms/DuprConnectCard.re.mjs:246
+#: src/components/organisms/DuprConnectCard.re.mjs:283
+msgid "Couldn't reach DUPR. Please try again in a moment."
+msgstr "DUPRに接続できませんでした。しばらくしてからもう一度お試しください。"
+
 #: src/components/molecules/EventBookings.re.mjs:101
 #: src/components/organisms/PkRSVPSection.re.mjs:1367
 msgid "Court"
@@ -500,6 +506,10 @@ msgstr "コート数："
 msgid "Create event"
 msgstr "イベントを作成"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:507
+msgid "Create one at mydupr.com or in the DUPR app"
+msgstr "mydupr.com またはDUPRアプリで作成できます"
+
 #: src/components/organisms/MatchCardEdit.re.mjs:63
 #: src/components/organisms/MatchCard.re.mjs:440
 msgid "Delete match"
@@ -510,6 +520,14 @@ msgstr "試合を削除"
 msgid "Delete this match?"
 msgstr "この試合を削除しますか？"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:476
+msgid "Disconnect DUPR"
+msgstr "DUPRの連携を解除"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:527
+msgid "Disconnect DUPR?"
+msgstr "DUPRの連携を解除しますか？"
+
 #: src/components/organisms/ProfileModal.re.mjs:500
 msgid "Display name"
 msgstr "表示名"
@@ -517,6 +535,10 @@ msgstr "表示名"
 #: src/components/organisms/ProfileModal.re.mjs:112
 msgid "Display name is required"
 msgstr "表示名は必須です"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:504
+msgid "Don't have a DUPR account?"
+msgstr "DUPRアカウントをお持ちではありませんか？"
 
 #: src/components/pages/PkEventPage.re.mjs:1039
 msgid "Done editing"
@@ -531,9 +553,34 @@ msgstr "ダブルス"
 msgid "DUPR"
 msgstr "DUPR"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:172
+msgid "DUPR couldn't complete the sign-in."
+msgstr "DUPRでサインインを完了できませんでした。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:344
+msgid "DUPR ID"
+msgstr "DUPR ID"
+
 #: src/components/molecules/SkillDistributionChart.re.mjs:201
 msgid "DUPR level key"
 msgstr "DUPRレベルの凡例"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:158
+#: src/components/organisms/DuprConnectCard.re.mjs:519
+msgid "DUPR linking isn't available right now."
+msgstr "現在DUPRの連携はご利用いただけません。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:416
+msgid "DUPR login"
+msgstr "DUPRログイン"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:168
+msgid ""
+"DUPR needs you to finish setting up your account before it can be linked. "
+"Follow the steps in the DUPR panel, then sign in again."
+msgstr ""
+"連携するには、DUPRでアカウント設定を完了する必要があります。DUPRパネルの手順"
+"に従ってから、もう一度サインインしてください。"
 
 #: src/components/molecules/EditableSection.re.mjs:41
 msgid "Edit"
@@ -756,6 +803,10 @@ msgstr "プレイヤープロフィールをコミュニティに役立つ正確
 msgid "Last Round"
 msgstr "前回のラウンド"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+msgid "Last synced"
+msgstr "最終同期"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:655
 #: src/components/organisms/EventStickyFooter.re.mjs:767
 msgid "Leave event"
@@ -786,6 +837,30 @@ msgstr "レベル"
 msgid "LEVEL RESTRICTION"
 msgstr "レベル制限"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:357
+msgid ""
+"Link your DUPR account to use your verified DUPR rating here. While it's "
+"linked, it replaces your self-rating."
+msgstr ""
+"DUPRアカウントを連携すると、認証済みのDUPRレーティングをここで使用できます。"
+"連携中は自己評価の代わりに適用されます。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:289
+msgid "Linked"
+msgstr "連携済み"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:294
+msgid "Linking"
+msgstr "連携中"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:386
+msgid "Linking your account…"
+msgstr "アカウントを連携しています…"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:411
+msgid "Loading DUPR…"
+msgstr "DUPRを読み込み中…"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:302
 #: src/components/organisms/EventStickyFooter.re.mjs:314
 #: src/components/organisms/EventStickyFooter.re.mjs:370
@@ -797,6 +872,11 @@ msgstr "読み込み中..."
 #: src/components/pages/PkEventPage.re.mjs:510
 msgid "Location"
 msgstr "場所"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:401
+#: src/components/organisms/DuprConnectCard.re.mjs:490
+msgid "Log in with DUPR"
+msgstr "DUPRでログイン"
 
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
@@ -897,6 +977,11 @@ msgstr "スコアなし"
 #: src/components/organisms/EventLocationAvailability.re.mjs:319
 msgid "Not available"
 msgstr "利用不可"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:297
+#: src/components/organisms/DuprConnectCard.re.mjs:301
+msgid "Not linked"
+msgstr "未連携"
 
 #: src/components/organisms/ProfileModal.re.mjs:601
 #: src/components/organisms/StripePaymentEmbed.re.mjs:345
@@ -1110,6 +1195,14 @@ msgstr "参加にはDUPR {minDuprStr}以上が必要です"
 msgid "Reserve"
 msgstr "予約する"
 
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid ""
+"Results from this event are sent to DUPR, so only players with a linked DUPR "
+"account can join. Link yours below, then you're in."
+msgstr ""
+"このイベントの結果はDUPRに送信されるため、DUPRアカウントを連携している選手の"
+"み参加できます。下から連携すれば参加完了です。"
+
 #: src/components/atoms/EventTag.re.mjs:46
 msgid "Results will be submitted to competitive ratings."
 msgstr "結果は競技レーティングに提出されます。"
@@ -1225,6 +1318,14 @@ msgstr "折りたたむ"
 msgid "Show location details"
 msgstr "開催場所の詳細を表示"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:404
+msgid ""
+"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+"never your DUPR password."
+msgstr ""
+"DUPRにサインインしてアカウントを連携してください。保存されるのはDUPR IDとレー"
+"ティングのみで、DUPRのパスワードは保存されません。"
+
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
 msgstr "シングルス"
@@ -1303,6 +1404,14 @@ msgstr "チーム2"
 #: src/components/organisms/ProfileModal.re.mjs:308
 msgid "That doesn't look like an email address."
 msgstr "メールアドレスの形式ではないようです。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:156
+msgid "That DUPR account is already linked to another player."
+msgstr "そのDUPRアカウントは既に別のプレーヤーと連携されています。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:160
+msgid "That DUPR sign-in has expired. Please try again."
+msgstr "DUPRのサインインの有効期限が切れました。もう一度お試しください。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
@@ -1383,6 +1492,10 @@ msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "このイベントは非公開です。主催者の許可なく共有しないでください。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "これはDUPRイベントです"
 
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
@@ -1563,6 +1676,14 @@ msgstr "取り消し中..."
 msgid "Would be admitted"
 msgstr "承認されます"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:170
+msgid ""
+"You declined to share your DUPR data, so nothing was linked. Sign in again "
+"and choose Authorize to link."
+msgstr ""
+"DUPRデータの共有を拒否したため、連携されませんでした。もう一度サインインし、"
+"「承認」を選択して連携してください。"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:643
 msgid "You're in"
 msgstr "参加済み"
@@ -1629,6 +1750,12 @@ msgid ""
 msgstr ""
 "カードは今登録されるだけで、請求はされません。主催者が後で参加費を請求しま"
 "す。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:528
+msgid ""
+"Your DUPR rating will stop being used here and your self-rating picker comes "
+"back."
+msgstr "DUPRレーティングはここで使用されなくなり、自己評価の選択に戻ります。"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:284
 msgid "Your card issuer needs you to confirm this payment"

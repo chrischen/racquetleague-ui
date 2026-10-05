@@ -9038,7 +9038,7 @@ msgstr "一起來打球吧！"
 msgid "Same as your last invite. Write this one for them."
 msgstr "和你上次的邀請一樣。為他們寫一則專屬的吧。"
 
-#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
 msgid "Sending…"
 msgstr "傳送中…"
 
@@ -9060,60 +9060,96 @@ msgstr "我們還缺一位球友——你能來嗎？"
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr "自動剪輯"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr "自動剪輯關閉"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr "自動剪輯開啟"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr "連接讀卡機"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr "下載除錯 JSON"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr "FELICA 卡片 · 測試"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr "FELICA 讀卡機（測試）"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr "精彩度除錯"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr "精彩對拉已自動剪輯"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1900
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr "透過 USB 連接 Sony RC-S300。感應交通 IC 卡（Suica、PASMO、ICOCA…）或已設定快速交通卡的手機，即會顯示卡片 ID。"
 
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "{0} deleted matches to remove from the server"
+msgstr "{0} 筆已刪除的比賽待從伺服器移除"
+
+#: src/components/organisms/EventManager.re.mjs:2074
+msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
+msgstr "{0} 筆已刪除的比賽在 pkuru 開始記錄評分變動前就已同步，因此評分仍包含這些比賽。"
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "1 deleted match to remove from the server"
+msgstr "1 筆已刪除的比賽待從伺服器移除"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。"
+
+#: src/components/organisms/EventManager.re.mjs:2108
+msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
+msgstr "有 {0} 場已刪除的比賽超過 7 天，因此仍會保留在伺服器上並計入評分。"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner can sync its results."
+msgstr "只有活動的擁有者才能同步其結果。"
+
+#: src/components/organisms/EventManager.re.mjs:2223
+msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
+msgstr "部分已編輯的比賽超過 7 天，無法再變更，因此伺服器會保留其原始結果。"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner and its club's full members can sync its results."
+msgstr "只有活動的擁有者及其俱樂部的正式會員才能同步賽果。"
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
+msgstr "有 {0} 場已刪除的比賽仍存在於 DUPR 中，必須在該處撤回後才會移除。只有活動擁有者才能執行此操作；本裝置將於下次同步時再試一次。"
+
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr "啟動中…"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr "此瀏覽器不支援 WebUSB——請在這台電腦使用 Chrome 或 Edge。"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr "關閉"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr "等待感應卡片"
+msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:768
 msgid "Invitation thread"
@@ -9400,6 +9436,106 @@ msgstr "寫訊息"
 #: src/components/organisms/MessageThread.re.mjs:76
 msgid "You can only reply to messages from this person."
 msgstr "您只能回覆此人傳來的訊息。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr "本賽事成績將傳送至 DUPR，因此僅限已連結 DUPR 帳號的球員參加。請在下方連結您的帳號即可加入。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "這是 DUPR 賽事"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0} 未傳送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "{0} 被 DUPR 拒絕"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:296
+msgid "A deleted match"
+msgstr "已刪除的比賽"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "無法連線至伺服器，請重試。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR 已是最新狀態。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比賽重新提交。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "Matches DUPR has"
+msgstr "DUPR 已有的比賽"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:326
+msgid "not sent"
+msgstr "未傳送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "Not sent"
+msgstr "未傳送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's organizers can send results to DUPR."
+msgstr "只有賽事主辦者才能將成績傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:330
+msgid "refused"
+msgstr "已拒絕"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
+msgid "Send to DUPR"
+msgstr "傳送至 DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "尚未設定將成績傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "已傳送 {0} 筆新比賽"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "資料已變更，請重新載入後再試。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:365
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "本賽事已同步的比分會傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "此賽事未標記為 DUPR 賽事。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "已更新 {0} 筆"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Withdraw"
+msgstr "撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
+msgid "Withdraw this match from DUPR?"
+msgstr "要將這場比賽從 DUPR 撤回嗎？"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:334
+msgid "withdrawn"
+msgstr "已撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:272
+msgid "Withdrawn from DUPR."
+msgstr "已從 DUPR 撤回。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "已撤回 {0} 筆"
 
 #: src/components/organisms/RsvpOptions.re.mjs:360
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
@@ -9755,3 +9891,7 @@ msgstr "沒有等待收款的已儲存信用卡。"
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "預訂"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"

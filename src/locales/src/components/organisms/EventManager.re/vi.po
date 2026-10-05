@@ -26,6 +26,32 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} không thể được xếp sân"
 
+#: src/components/organisms/EventManager.re.mjs:2111
+msgid ""
+"{0} deleted matches are more than 7 days old, so they stay on the server and "
+"in ratings."
+msgstr ""
+"{0} trận đã xóa cũ hơn 7 ngày, nên vẫn được giữ trên máy chủ và trong điểm "
+"xếp hạng."
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid ""
+"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
+"there. Only the event's owner can do that; this device tries again at its "
+"next sync."
+msgstr ""
+"{0} trận đấu đã xóa vẫn còn trong DUPR, nên chúng sẽ tồn tại cho đến khi "
+"được rút khỏi đó. Chỉ chủ sở hữu sự kiện mới có thể làm việc này; thiết bị "
+"này sẽ thử lại ở lần đồng bộ tiếp theo."
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "{0} deleted matches to remove from the server"
+msgstr "{0} trận đã xóa cần gỡ khỏi máy chủ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0} chưa gửi"
+
 #: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{0} trong {1} đã check-in"
@@ -43,6 +69,10 @@ msgstr "{0} người chơi"
 #: src/components/organisms/SeedAdjustModal.re.mjs:178
 msgid "{0} ratings"
 msgstr "{0} đánh giá"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "{0} bị DUPR từ chối"
 
 #: src/components/molecules/SolverWarnings.re.mjs:48
 msgid "{0} sits out again"
@@ -73,6 +103,14 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 #: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "$"
+
+#: src/components/organisms/EventManager.re.mjs:2651
+msgid "1 deleted match to remove from the server"
+msgstr "1 trận đã xóa cần gỡ khỏi máy chủ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+msgid "A deleted match"
+msgstr "Một trận đã xoá"
 
 #: src/components/organisms/RoundSection.re.mjs:527
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
@@ -241,6 +279,10 @@ msgstr "Đã sao chép"
 msgid "Copy"
 msgstr "Sao chép"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "Không kết nối được máy chủ. Hãy thử lại."
+
 #: src/components/organisms/MatchCard.re.mjs:399
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
@@ -341,6 +383,14 @@ msgstr "Bỏ qua"
 #: src/components/organisms/SeedAdjustModal.re.mjs:142
 msgid "Drag players in order of strongest to weakest."
 msgstr "Kéo người chơi theo thứ tự từ mạnh nhất đến yếu nhất."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR đã được cập nhật."
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:543
 msgid ""
@@ -524,6 +574,14 @@ msgstr "Mời người chơi"
 msgid "Invite player with QR code"
 msgstr "Mời người chơi bằng mã QR"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"Trận đã bị xoá khỏi DUPR và sẽ không được gửi lại, dù bạn sửa tỉ số tại đây. "
+"DUPR không nhận lại trận đã rút."
+
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:76
 msgid "Jane Doe"
 msgstr "Jane Doe"
@@ -565,6 +623,10 @@ msgstr "Hình thức trận đấu"
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "trận đấu"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+msgid "Matches DUPR has"
+msgstr "Các trận DUPR đang có"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:43
 msgid "Matches to import"
@@ -638,9 +700,28 @@ msgstr "Chưa thanh toán"
 msgid "Not saved"
 msgstr "Chưa lưu"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+msgid "not sent"
+msgstr "chưa gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+msgid "Not sent"
+msgstr "Chưa gửi"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "Tắt"
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid ""
+"Only the event's owner and its club's full members can sync its results."
+msgstr ""
+"Chỉ chủ sở hữu sự kiện và các thành viên chính thức của câu lạc bộ mới có "
+"thể đồng bộ kết quả."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR."
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -769,6 +850,10 @@ msgstr "Cân bằng lại trận đấu"
 #: src/components/organisms/RoundSection.re.mjs:563
 msgid "Rebalance this round with current players"
 msgstr "Cân bằng lại vòng này với người chơi hiện tại"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+msgid "refused"
+msgstr "bị từ chối"
 
 #: src/components/molecules/DrawGenerator.re.mjs:286
 msgid "Regenerate Rounds?"
@@ -901,6 +986,26 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr "Đã điều chỉnh hạt giống"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Send to DUPR"
+msgstr "Gửi tới DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "Chưa thiết lập việc gửi kết quả tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+msgid "sent"
+msgstr "đã gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "đã gửi {0} trận mới"
+
 #: src/components/organisms/FullScreenRoundView.re.mjs:109
 msgid "SERVING"
 msgstr "ĐANG GIAO BÓNG"
@@ -929,9 +1034,21 @@ msgstr "Đã bỏ qua, đã có ở đây"
 msgid "Skipped, players not in this event"
 msgstr "Đã bỏ qua, người chơi không thuộc sự kiện này"
 
+#: src/components/organisms/EventManager.re.mjs:2225
+msgid ""
+"Some edited matches are more than 7 days old and can no longer be changed, "
+"so the server keeps their original result."
+msgstr ""
+"Một số trận đã chỉnh sửa cũ hơn 7 ngày và không thể thay đổi nữa, nên máy "
+"chủ vẫn giữ kết quả ban đầu."
+
 #: src/components/molecules/SolverWarnings.re.mjs:71
 msgid "Some rules had to be bent to fill the courts"
 msgstr "Một số quy tắc đã phải linh hoạt để lấp đầy các sân"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "Có thay đổi. Hãy tải lại và thử lại."
 
 #: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
@@ -960,6 +1077,10 @@ msgstr "Đồng bộ điểm số"
 #: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "đã đồng bộ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "Tỉ số đã đồng bộ của sự kiện này được gửi tới DUPR."
 
 #: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
@@ -1036,6 +1157,10 @@ msgstr ""
 "gồm cả sự kiện hiện tại. Các sự kiện đã đồng bộ lên máy chủ có thể mở lại; "
 "những sự kiện chưa đồng bộ sẽ không thể khôi phục."
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "Sự kiện này không được đánh dấu là sự kiện DUPR."
+
 #: src/components/molecules/DrawGenerator.re.mjs:310
 msgid "This will delete all future rounds and generate new matches"
 msgstr "Điều này sẽ xóa tất cả các vòng tiếp theo và tạo trận đấu mới"
@@ -1085,6 +1210,10 @@ msgstr "Cập nhật các vòng tiếp theo"
 msgid "Update Rounds Below"
 msgstr "Cập nhật các vòng bên dưới"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "đã cập nhật {0}"
+
 #: src/components/organisms/SeedAdjustModal.re.mjs:276
 msgid ""
 "Uses ratings earned inside this club. Players with none are reset to the "
@@ -1105,6 +1234,26 @@ msgstr "Hãy đợi bảng đấu đang được tạo hoàn tất."
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+msgid "Withdraw"
+msgstr "Rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Withdraw this match from DUPR?"
+msgstr "Rút trận này khỏi DUPR?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+msgid "withdrawn"
+msgstr "đã rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+msgid "Withdrawn from DUPR."
+msgstr "Đã rút khỏi DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "đã rút {0}"
 
 #: src/components/organisms/EventManager.re.mjs:497
 msgid ""
@@ -1140,6 +1289,14 @@ msgstr ""
 "Bộ nhớ trình duyệt của bạn đã đầy {0}%. Ứng dụng có thể mất dữ liệu nếu hết "
 "dung lượng. Giải phóng dung lượng sẽ xóa dữ liệu đã lưu cho mọi sự kiện trên "
 "thiết bị này — bạn sẽ có cơ hội xem lại những gì bị xóa."
+
+#: src/components/organisms/EventManager.re.mjs:2113
+#~ msgid ""
+#~ "{0} deleted matches were synced before pkuru kept a record of their "
+#~ "rating changes, so ratings still include them."
+#~ msgstr ""
+#~ "{0} trận đã xóa được đồng bộ trước khi pkuru lưu lại thay đổi điểm, nên "
+#~ "điểm vẫn bao gồm chúng."
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:135
 #~ msgid "Add {0}Guest{1}"
@@ -1196,6 +1353,14 @@ msgstr ""
 #: src/components/organisms/FullScreenRoundView.re.mjs:151
 #~ msgid "Not Playing This Round"
 #~ msgstr "Không Chơi Vòng Này"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "Chỉ ban tổ chức sự kiện mới có thể gửi kết quả tới DUPR."
+
+#: src/components/organisms/EventManager.re.mjs:865
+#~ msgid "Only the event's owner can sync its results."
+#~ msgstr "Chỉ chủ sở hữu sự kiện mới có thể đồng bộ kết quả."
 
 #: src/components/molecules/DrawGenerator.re.mjs:94
 #~ msgid ""
@@ -1266,3 +1431,7 @@ msgstr ""
 #~ msgstr ""
 #~ "Các điểm số đó chưa đến được máy chủ. Hãy đồng bộ sự kiện này trước khi "
 #~ "xóa, nếu không chúng sẽ bị mất."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR. Hãy đồng bộ điểm số, rồi xuất lịch sử và gửi cho một trong hai người: họ sẽ nhập tại đây và gửi lên DUPR."

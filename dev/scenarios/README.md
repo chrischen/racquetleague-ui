@@ -23,8 +23,8 @@ Start the dev server as usual (`yarn start`, or `NODE_ENV=development node serve
 
 | URL | Effect |
 | --- | --- |
-| `/__dev/scenario` | Lists the scenarios and shows the active one; each link lands on the page the scenario is about. |
-| `/__dev/scenario/payment-confirm` | Activates `payment-confirm` for this browser, then goes to its page (`start` in the scenario file; `/` when it has none). |
+| `/__dev/scenario` | Lists the scenarios, with links to the pages each one sets up, and shows the active one; each scenario's link lands on the page it is about. |
+| `/__dev/scenario/payment-confirm` | Activates `payment-confirm` for this browser, then goes to its page (`start` in the scenario file, else the first of its `pages`; `/` when it has neither). |
 | `/__dev/scenario/new-user?to=/availability` | Activates `new-user`, then goes to `/availability` instead. |
 | `/__dev/scenario/off?to=/` | Back to the real backend. |
 
@@ -70,6 +70,9 @@ until it has an effect.
 | `payment-declined` | mock | Aki charged your saved card for Sunday Open Play and the bank declined it: `/events/Event_sunday-open-play` says so in the footer and offers "Save a different card". |
 | `payment-confirm` | mock | Aki's charge of your saved card needs your authentication (3-D Secure): the footer offers "Confirm payment", which opens the modal, and "Use a different card". |
 | `payment-host` | mock | You host Sunday Open Play with a player in every payment state; charge, retry, capture and refund one at a time, or "Charge all" and read the banks' answers under each name. |
+| `dupr-unlinked` | mock | No DUPR link. `/settings/profile` offers Log in with DUPR, through a stand-in for DUPR's login. Joining Aki's DUPR event, `/events/Event_dupr-ladder`, asks you to link first. |
+| `dupr-linked` | mock | DUPR linked as test player 8K5K5Q (3.62 doubles). Settings shows the link and rating, and Aki's DUPR event lets you join. |
+| `dupr-event` | mock | You host today's DUPR Match Day with three other linked players. The round-robin tool, `/league/events/Event_dupr-match-day/pickleball/manager`, sends synced results to DUPR, updates edited ones and withdraws deleted ones. |
 
 #### Invites and private messages
 
@@ -196,6 +199,49 @@ and the page refreshes into the joined state; "Confirm payment" opens the
 modal, but there is no intent behind the mock's secret, so Confirm shows
 Stripe's "No such setupintent".
 
+#### DUPR
+
+`dupr-unlinked`, `dupr-linked` and `dupr-event` share one world, defined in
+`_dupr-world.mjs`. You are Mika Sato again. Aki hosts DUPR Doubles Ladder
+next Thursday. It is tagged `dupr`, so only players with a linked DUPR
+account may join. In `dupr-event` you also host DUPR Match Day, under way
+today, with Aki, Ken and Yui. All four of you are linked, as DUPR's four UAT
+test players, and DUPR already holds one match.
+
+| To check | Scenario | Open |
+| --- | --- | --- |
+| Linking: Log in with DUPR, an id already linked to someone else, a message the app can't read | `dupr-unlinked` | `/__dev/scenario/dupr-unlinked?to=/settings/profile` |
+| The DUPR gate on joining, and the join going ahead once you link | `dupr-unlinked` | `/__dev/scenario/dupr-unlinked?to=/events/Event_dupr-ladder` |
+| A linked account: the card, the rating in place of the level picker, Disconnect | `dupr-linked` | `/__dev/scenario/dupr-linked?to=/settings/profile` |
+| Joining a DUPR event while linked | `dupr-linked` | `/__dev/scenario/dupr-linked?to=/events/Event_dupr-ladder` |
+| Sending results: check in all four, Generate, tap a team to enter the score, Sync Scores; the DUPR panel under it sends, and lists what DUPR holds with Withdraw. A winner picked by long press syncs but is held back from DUPR | `dupr-event` | `/__dev/scenario/dupr-event?to=/league/events/Event_dupr-match-day/pickleball/manager` |
+
+DUPR's real test login can't be used from dev. In these scenarios, Log in
+with DUPR opens `/__dev/dupr-sso` instead, a stand-in served by
+`dev/scenario/middleware.mjs`. It posts made-up tokens to the app the way DUPR
+does, and the scenario's `connectDupr` links the DUPR id they name.
+
+The mocks answer the way the server does:
+
+- Joining the ladder while unlinked returns `DUPR_LINK_REQUIRED`.
+- A DUPR id another player holds returns `DUPR_ALREADY_LINKED`.
+- Sending follows the plan in the backend's `src/rl/dupr/Submission.re`:
+  - A match is created in DUPR once, and updated when its score changes.
+  - A deleted match is withdrawn first.
+  - A withdrawn match is never sent again.
+  - A match with a player who isn't linked, no score (a winner picked by
+    long press), a tied score, a winner under 6 points, or a player on both
+    sides is held back. Disconnect DUPR in settings to see the first of
+    these.
+  - A match DUPR already holds stays there, even after a player unlinks.
+
+Like `merge-events`, these keep state between requests: your link, joins,
+recorded matches and what DUPR holds. Each scenario keeps its own, in the dev
+server's memory, until you activate it again. The round-robin tool also keeps
+its own copy of the session in the browser (IndexedDB), and activating the
+scenario doesn't clear it. Editing `_dupr-world.mjs` needs a dev server
+restart, like `_shared.mjs`.
+
 ### Writing one
 
 A scenario is a file `dev/scenarios/<name>.mjs` (lowercase letters, digits,
@@ -210,6 +256,9 @@ export default {
   // and /__dev/scenario/<name> land when no ?to= is given. Default "/".
   start: "/events/Event_thursday-doubles",
   mode: "mock", // "mock" (default) or "overlay"
+  // Optional. The pages that show the scenario, listed under it on the index
+  // page. Without `start`, activating it with no ?to= lands on the first.
+  pages: [{ label: "Join a game", path: "/events/Event_thursday-doubles" }],
   mocks: {
     Query: { viewer: {} },
     Viewer: signedInViewer(),

@@ -248,6 +248,56 @@ let saveCurrentRound = (eventId: string, currentRound: int) => {
   eventStore->TinyBase.setRow("eventState", eventId, existingRow)
 }
 
+// Matches removed on this device — cancelled, or replaced by resetting or
+// rebalancing a round — that may already be on the server. The next sync
+// deletes them there, which also takes them back out of pkuru ratings (and,
+// on a DUPR event, out of DUPR). Kept until that sync succeeds.
+let pendingDeletesCell = "pendingMatchDeletes"
+
+let decodeStringList = (raw: option<Js.Json.t>): array<string> =>
+  raw
+  ->Option.flatMap(v => v->Js.Json.decodeString)
+  ->Option.flatMap(str =>
+    try {
+      str->Js.Json.parseExn->Js.Json.decodeArray
+    } catch {
+    | _ => None
+    }
+  )
+  ->Option.map(arr => arr->Array.filterMap(item => item->Js.Json.decodeString))
+  ->Option.getOr([])
+
+let loadPendingMatchDeletes = (eventId: string): array<string> =>
+  eventStore
+  ->TinyBase.getTable("eventState")
+  ->Js.Dict.get(eventId)
+  ->Option.flatMap(row => row->Js.Dict.get(pendingDeletesCell))
+  ->decodeStringList
+
+let savePendingMatchDeletes = (eventId: string, ids: array<string>) => {
+  let eventsTable = eventStore->TinyBase.getTable("eventState")
+  let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
+  let json = ids->Js.Json.stringifyAny->Option.getOr("[]")
+  existingRow->Js.Dict.set(pendingDeletesCell, json->Js.Json.string)
+  eventStore->TinyBase.setRow("eventState", eventId, existingRow)
+}
+
+// Idempotent, so it is safe inside a state updater React may run twice.
+let addPendingMatchDeletes = (eventId: string, ids: array<string>) =>
+  if ids->Array.length > 0 {
+    let current = loadPendingMatchDeletes(eventId)
+    let added = ids->Array.filter(id => !(current->Array.includes(id)))
+    if added->Array.length > 0 {
+      savePendingMatchDeletes(eventId, current->Array.concat(added))
+    }
+  }
+
+let removePendingMatchDeletes = (eventId: string, ids: array<string>) =>
+  savePendingMatchDeletes(
+    eventId,
+    loadPendingMatchDeletes(eventId)->Array.filter(id => !(ids->Array.includes(id))),
+  )
+
 // What a reset would destroy, so the confirmation can name real numbers instead
 // of issuing a vague warning. The current event is counted separately from the
 // rest: its unsynced scores can be pushed from the screen the organiser is
@@ -271,6 +321,16 @@ let isUnsyncedScore = (row: TinyBase.row) =>
 
 let summarizeStoredData = (currentEventId: string): storageSummary => {
   let matchRows = eventStore->TinyBase.getTable("matches")->Js.Dict.values
+
+  let pendingDeleteCount = (belongsToCurrent: bool) =>
+    eventStore
+    ->TinyBase.getTable("eventState")
+    ->Js.Dict.entries
+    ->Array.reduce(0, (total, (eventId, row)) =>
+      (eventId == currentEventId) == belongsToCurrent
+        ? total + row->Js.Dict.get(pendingDeletesCell)->decodeStringList->Array.length
+        : total
+    )
 
   let countUnsynced = (belongsToCurrent: bool) =>
     matchRows
@@ -301,8 +361,10 @@ let summarizeStoredData = (currentEventId: string): storageSummary => {
 
   {
     otherEventCount: otherEventIds->Set.size,
-    currentUnsyncedMatchCount: countUnsynced(true),
-    otherUnsyncedMatchCount: countUnsynced(false),
+    // A deletion waiting to sync is unsynced work too: lose it and the match
+    // stays on the server, still counted in ratings.
+    currentUnsyncedMatchCount: countUnsynced(true) + pendingDeleteCount(true),
+    otherUnsyncedMatchCount: countUnsynced(false) + pendingDeleteCount(false),
   }
 }
 

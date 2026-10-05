@@ -28,6 +28,28 @@ open Rating
 external scrollIntoView: (Dom.element, {"behavior": string, "block": string}) => unit =
   "scrollIntoView"
 
+// Deletes matches removed on this device, by their ids. Ratings are left for
+// the next rebuild. A match DUPR holds is withdrawn there first, which only
+// the event's owner or its club's owner can do; otherwise the server keeps it
+// and hands its id back, and this device tries again at its next sync.
+module DeleteMatchesMutation = %relay(`
+  mutation EventManagerDeleteMatchesMutation($eventId: ID!, $syncIds: [String!]!) {
+    deleteEventMatches(eventId: $eventId, syncIds: $syncIds) {
+      deleted
+      locked
+      keptInDupr
+      keptSyncIds
+      errors {
+        message
+      }
+    }
+  }
+`)
+
+// The server refused a match, with the code it gave (RESULTS_NOT_ALLOWED,
+// MATCH_LOCKED, ...). The match stays unsynced.
+exception SyncRefused(string)
+
 module CreateLeagueMatchMutation = %relay(`
  mutation EventManagerSubmitMatchMutation(
    $matchInput: LeagueMatchInput!
@@ -72,6 +94,7 @@ module Fragment = %relay(`
     tags
     startDate
     maxRsvps
+    ...DuprSubmissionPanel_event
     activity {
       id
       slug
@@ -645,6 +668,7 @@ let make = (
 
   // Mutation hook for submitting matches
   let (commitMutationCreateLeagueMatch, _isMutationInFlight) = CreateLeagueMatchMutation.use()
+  let (commitDeleteMatches, _) = DeleteMatchesMutation.use()
 
   // Determine namespace from event tags: if "comp" tag exists => doubles:comp, else doubles:rec
   let eventTags: array<string> = data.tags->Option.getOr([])
@@ -700,14 +724,19 @@ let make = (
             syncId: matchId,
           },
         },
-        ~onCompleted=(_, errs) => {
-          switch errs {
-          | Some(errs) => Js.log(errs)
-          | None => resolve()
-          }
-        },
+        ~onCompleted=(response, errs) =>
+          // A refusal comes back as data, not as a transport error: without
+          // this a refused match would be marked synced.
+          switch (errs, response.createMatch.errors->Option.flatMap(e => e->Array.get(0))) {
+          | (Some(errs), _) =>
+            Js.log(errs)
+            reject(SyncRefused("GRAPHQL_ERROR"))
+          | (None, Some(e)) => reject(SyncRefused(e.message))
+          | (None, None) => resolve()
+          },
         ~onError=e => {
-          reject(e)
+          Js.log2("Could not sync match:", e)
+          reject(SyncRefused("NETWORK_ERROR"))
         },
       )->RescriptRelay.Disposable.ignore
     })
@@ -718,6 +747,25 @@ let make = (
 
   // Sync state
   let (syncState, setSyncState) = React.useState(() => Idle)
+  // What the last sync could not do, and why, in the organiser's words:
+  // someone who may not sync this event's results, matches too old to
+  // change, deletions whose rating changes pkuru never recorded.
+  let (syncNotes, setSyncNotes) = React.useState((): array<string> => [])
+  let addSyncNote = note =>
+    setSyncNotes(notes => notes->Array.includes(note) ? notes : notes->Array.concat([note]))
+  // The event's owner and its club's full members sync results; sending them
+  // to DUPR stays with the event's owner or its club's owner (the DUPR panel
+  // says so itself).
+  let notAllowedNote = ts`Only the event's owner and its club's full members can sync its results.`
+  // Results of an event tagged `dupr` go to DUPR after every successful sync;
+  // each tick asks the DUPR panel to send. Sending is idempotent, so a sync
+  // that changed nothing costs one no-op round trip.
+  let isDuprEvent = eventTags->Array.includes("dupr")
+  let (duprSendRequest, setDuprSendRequest) = React.useState(() => 0)
+  let requestDuprSend = () =>
+    if isDuprEvent {
+      setDuprSendRequest(n => n + 1)
+    }
   let (syncProgress, setSyncProgress) = React.useState(() => 0)
 
   // Local persistence health, so a blocked or full IndexedDB is visible rather
@@ -1144,6 +1192,18 @@ let make = (
   // Only scored matches travel, so there is nothing to export until one exists.
   let hasExportableHistory = EventStateTransfer.hasExportableHistory(rounds)
 
+  // A DUPR event's panel: for those who can send, sending (and importing a
+  // full member's history); for everyone else, how to get the results to
+  // someone who can (exporting the history).
+  let duprPanel =
+    <DuprSubmissionPanel
+      event={data.fragmentRefs}
+      sendRequest=duprSendRequest
+      onExport={() => setShowExportHistory(_ => true)}
+      canExport=hasExportableHistory
+      onImport={() => setShowImportHistory(_ => true)}
+    />
+
   // Built only while the modal is open, so `exportedAt` does not churn on every
   // render of the manager.
   let exportHistoryText = React.useMemo(() =>
@@ -1357,6 +1417,23 @@ let make = (
   ) => {
     setRounds(currentRounds => {
       let newRounds = updater(currentRounds)
+      // A match that may be on the server — synced, or scored and so about
+      // to be — and is gone from the rounds now is queued for deletion there.
+      // Every path that removes one comes through here: cancelling a match,
+      // resetting, rebalancing or regenerating a round.
+      // A match whose score was removed (a round reset that keeps the match)
+      // counts as deleted too: its result is gone.
+      let stillScored = Set.fromArray(
+        newRounds->Array.flatMap(r =>
+          r->Array.filterMap(m => m.score->Option.map(_ => m.id))
+        ),
+      )
+      let removed =
+        currentRounds
+        ->Array.flatMap(r => r)
+        ->Array.filter(m => (m.synced || m.score->Option.isSome) && !(stillScored->Set.has(m.id)))
+        ->Array.map(m => m.id)
+      EventManagerPersistence.addPendingMatchDeletes(data.id, removed)
       // Sync to TinyBase
       EventManagerPersistence.syncRoundsToDb(data.id, newRounds)
       newRounds
@@ -2134,9 +2211,79 @@ let make = (
   }
 
   // Handle sync scores - submit all completed matches to server
+  // Deletions go first, so a match replaced by an edit never sits on the
+  // server twice. An id scored again in the rounds (an undo, an import) is
+  // dropped rather than deleted: the score sync updates it instead. Resolves
+  // to whether the server took them.
+  let syncDeletions = (): Promise.t<bool> => {
+    let present = Set.fromArray(
+      rounds->Array.flatMap(r => r->Array.filterMap(m => m.score->Option.map(_ => m.id))),
+    )
+    let pending =
+      EventManagerPersistence.loadPendingMatchDeletes(data.id)->Array.filter(id =>
+        !(present->Set.has(id))
+      )
+    EventManagerPersistence.removePendingMatchDeletes(
+      data.id,
+      EventManagerPersistence.loadPendingMatchDeletes(data.id)->Array.filter(id =>
+        present->Set.has(id)
+      ),
+    )
+    if pending->Array.length == 0 {
+      Promise.resolve(true)
+    } else {
+      Promise.make((resolve, _) => {
+        commitDeleteMatches(
+          ~variables={eventId, syncIds: pending},
+          ~onCompleted=(response, _) => {
+            let r = response.deleteEventMatches
+            switch r.errors->Option.flatMap(e => e->Array.get(0)) {
+            | Some(e) =>
+              Js.log2("Could not delete matches:", e.message)
+              if e.message == "RESULTS_NOT_ALLOWED" {
+                addSyncNote(notAllowedNote)
+              }
+              resolve(false)
+            | None =>
+              // Done with every id sent — deleted, never there, or too old to
+              // delete, which is final — except the ones DUPR still holds,
+              // which stay queued for the next sync.
+              let keptIds = r.keptSyncIds->Option.getOr([])
+              EventManagerPersistence.removePendingMatchDeletes(
+                data.id,
+                pending->Array.filter(id => !(keptIds->Array.includes(id))),
+              )
+              r.locked
+              ->Option.filter(n => n > 0)
+              ->Option.forEach(n =>
+                addSyncNote(
+                  ts`${n->Int.toString} deleted matches are more than 7 days old, so they stay on the server and in ratings.`,
+                )
+              )
+              r.keptInDupr
+              ->Option.filter(n => n > 0)
+              ->Option.forEach(n =>
+                addSyncNote(
+                  ts`${n->Int.toString} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync.`,
+                )
+              )
+              resolve(true)
+            }
+          },
+          ~onError=e => {
+            Js.log2("Could not delete matches:", e)
+            resolve(false)
+          },
+        )->RescriptRelay.Disposable.ignore
+      })
+    }
+  }
+
   let handleSyncScores = async () => {
     setSyncState(_ => Syncing)
     setSyncProgress(_ => 0)
+    setSyncNotes(_ => [])
+    let deletionsSynced = await syncDeletions()
 
     // Get activity slug
     let activitySlug = data.activity->Option.flatMap(a => a.slug)
@@ -2163,7 +2310,10 @@ let make = (
 
         if totalMatches == 0 {
           Js.log("No unsynced scored matches to sync")
-          setSyncState(_ => Success)
+          setSyncState(_ => deletionsSynced ? Success : Error)
+          if deletionsSynced {
+            requestDuprSend()
+          }
         } else {
           // Submit matches with 500ms delay between each
           let results = []
@@ -2188,6 +2338,16 @@ let make = (
                 let _ = setTimeout(() => resolve(), 500)
               })
             } catch {
+            | SyncRefused(code) =>
+              results->Array.push(Error())->ignore
+              switch code {
+              | "RESULTS_NOT_ALLOWED" => addSyncNote(notAllowedNote)
+              | "MATCH_LOCKED" =>
+                addSyncNote(
+                  ts`Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result.`,
+                )
+              | _ => ()
+              }
             | error => {
                 Js.log2("Error syncing match:", error)
                 results->Array.push(Error())->ignore
@@ -2203,7 +2363,10 @@ let make = (
             }
           )
 
-          setSyncState(_ => allSucceeded ? Success : Error)
+          setSyncState(_ => allSucceeded && deletionsSynced ? Success : Error)
+          if allSucceeded && deletionsSynced {
+            requestDuprSend()
+          }
         }
       }
     }
@@ -2791,6 +2954,11 @@ let make = (
               highlight={isDirty}
               futureRoundsHaveScores
             />
+            // Before any rounds: an owner can still import a history and
+            // send what full members synced; anyone else learns how.
+            {isDuprEvent
+              ? <div className="flex flex-col items-center px-4 pb-8"> {duprPanel} </div>
+              : React.null}
           </>
         : React.null}
       {hasExistingDraws
@@ -2907,6 +3075,7 @@ let make = (
                         <RoundSection
                           matches={roundMatches}
                           roundNumber={roundNum}
+                          scoreFirst=isDuprEvent
                           isCurrentRound
                           isPastRound
                           playersCache
@@ -2970,6 +3139,7 @@ let make = (
                     : <RoundSection
                         matches={roundMatches}
                         roundNumber={roundNum}
+                        scoreFirst=isDuprEvent
                         isCurrentRound
                         isPastRound
                         playersCache
@@ -3035,6 +3205,8 @@ let make = (
                       allMatches
                       ->Array.filter(m => m.score->Option.isSome && !m.synced)
                       ->Array.length
+                    let deleteCount =
+                      EventManagerPersistence.loadPendingMatchDeletes(data.id)->Array.length
                     <div className="mt-8 flex flex-col items-center gap-2">
                       <div className="flex items-center gap-3">
                         <button
@@ -3076,6 +3248,22 @@ let make = (
                           }}
                         </button>
                       </div>
+                      {deleteCount > 0
+                        ? <p className="text-sm text-amber-600 font-medium">
+                            {React.string(
+                              deleteCount == 1
+                                ? ts`1 deleted match to remove from the server`
+                                : ts`${deleteCount->Int.toString} deleted matches to remove from the server`,
+                            )}
+                          </p>
+                        : React.null}
+                      {syncNotes
+                      ->Array.map(note =>
+                        <p key=note className="max-w-md text-center text-xs text-slate-500">
+                          {note->React.string}
+                        </p>
+                      )
+                      ->React.array}
                       {syncedCount > 0 || unsyncedCount > 0
                         ? <p className="text-sm text-slate-500">
                             <span className="font-semibold text-green-600">
@@ -3095,6 +3283,7 @@ let make = (
                               : React.null}
                           </p>
                         : React.null}
+                      {isDuprEvent ? duprPanel : React.null}
                     </div>
                   }
                 : React.null}

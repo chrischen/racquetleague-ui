@@ -8588,7 +8588,7 @@ msgstr "같이 경기해요!"
 msgid "Same as your last invite. Write this one for them."
 msgstr "지난 초대와 동일합니다. 이번엔 새로 작성해 보세요."
 
-#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
 msgid "Sending…"
 msgstr "전송 중…"
 
@@ -8610,47 +8610,83 @@ msgstr "한 명이 부족해요 — 와주실 수 있나요?"
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr "자동 클립"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr "자동 클립 끔"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr "자동 클립 켬"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr "리더 연결"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr "디버그 JSON 다운로드"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr "FELICA 카드 · 테스트"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr "FELICA 리더 (테스트)"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr "열기 디버그"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr "치열한 랠리가 자동 클립됨"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1900
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr "USB로 연결된 Sony RC-S300. 교통 IC 카드(Suica, PASMO, ICOCA 등) 또는 익스프레스 교통 카드로 설정된 휴대폰을 태그하면 카드 ID가 표시됩니다."
 
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "{0} deleted matches to remove from the server"
+msgstr "서버에서 제거할 삭제된 경기 {0}개"
+
+#: src/components/organisms/EventManager.re.mjs:2074
+msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
+msgstr "삭제된 경기 {0}개는 pkuru가 레이팅 변동 기록을 보관하기 전에 동기화되었기 때문에, 레이팅에는 여전히 포함되어 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "1 deleted match to remove from the server"
+msgstr "서버에서 제거할 삭제된 경기 1개"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2108
+msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
+msgstr "삭제된 경기 {0}개는 7일이 지나 서버와 레이팅에 그대로 남습니다."
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner can sync its results."
+msgstr "이벤트 소유자만 결과를 동기화할 수 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2223
+msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
+msgstr "수정된 일부 경기는 7일이 지나 변경할 수 없으므로 서버에는 원래 결과가 유지됩니다."
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner and its club's full members can sync its results."
+msgstr "이벤트 소유자와 해당 클럽의 정회원만 결과를 동기화할 수 있습니다."
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
+msgstr "삭제된 경기 {0}건이 아직 DUPR에 남아 있으며, DUPR에서 철회되기 전까지 유지됩니다. 철회는 이벤트 소유자만 할 수 있으며, 이 기기는 다음 동기화 시 다시 시도합니다."
+
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr "시작 중…"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
@@ -8659,11 +8695,11 @@ msgstr "이 브라우저는 WebUSB를 지원하지 않습니다 — 이 컴퓨�
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr "끄기"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr "카드 대기 중"
+msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:768
 msgid "Invitation thread"
@@ -8950,6 +8986,106 @@ msgstr "메시지 작성"
 #: src/components/organisms/MessageThread.re.mjs:76
 msgid "You can only reply to messages from this person."
 msgstr "이 사람에게는 받은 메시지에 대한 답장만 보낼 수 있습니다."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr "이 이벤트의 결과는 DUPR로 전송되므로 DUPR 계정이 연결된 선수만 참가할 수 있습니다. 아래에서 계정을 연결하면 참가 완료됩니다."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "DUPR 이벤트입니다"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0}개 미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "DUPR에서 거부된 {0}개"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:296
+msgid "A deleted match"
+msgstr "삭제된 경기"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "서버에 연결할 수 없습니다. 다시 시도하세요."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR이 최신 상태입니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "DUPR에서 삭제되었으며, 여기서 점수를 수정해도 다시 전송되지 않습니다. DUPR은 철회된 경기를 다시 받지 않습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "Matches DUPR has"
+msgstr "DUPR에 있는 경기"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:326
+msgid "not sent"
+msgstr "미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "Not sent"
+msgstr "미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's organizers can send results to DUPR."
+msgstr "이벤트 주최자만 DUPR로 결과를 전송할 수 있습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:330
+msgid "refused"
+msgstr "거부됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
+msgid "Send to DUPR"
+msgstr "DUPR로 전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "DUPR 결과 전송이 아직 설정되지 않았습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "{0}개 새로 전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "변경 사항이 있습니다. 새로고침 후 다시 시도하세요."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:365
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "이 이벤트의 동기화된 점수는 DUPR로 전송됩니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "이 이벤트는 DUPR 이벤트로 지정되지 않았습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "{0}개 업데이트"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Withdraw"
+msgstr "철회"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
+msgid "Withdraw this match from DUPR?"
+msgstr "이 경기를 DUPR에서 철회할까요?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:334
+msgid "withdrawn"
+msgstr "철회됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:272
+msgid "Withdrawn from DUPR."
+msgstr "DUPR에서 철회되었습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "{0}개 철회"
 
 #: src/components/organisms/RsvpOptions.re.mjs:360
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
@@ -9265,3 +9401,7 @@ msgstr "결제 대기 중인 저장된 카드가 없습니다."
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "예약"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다. 점수를 동기화한 뒤 기록을 내보내 그중 한 명에게 보내세요. 받은 사람이 여기서 가져와 DUPR에 전송합니다."

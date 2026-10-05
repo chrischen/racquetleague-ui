@@ -9,7 +9,7 @@ import * as EventManagerRsvpsRefetchQuery_graphql from "./EventManagerRsvpsRefet
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"startDate":{"c":"Util.Datetime"},"rsvps_edges_node_user":{"f":""}}};
+var fragmentConverter = {"__root":{"startDate":{"c":"Util.Datetime"},"rsvps_edges_node_user":{"f":""},"":{"f":""}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -157,6 +157,11 @@ return {
       "kind": "ScalarField",
       "name": "maxRsvps",
       "storageKey": null
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
+      "name": "DuprSubmissionPanel_event"
     },
     {
       "alias": null,

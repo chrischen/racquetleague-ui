@@ -452,6 +452,34 @@ type DeleteClubResult implements HasErrors {
   errors: [Error!]
 }
 
+type DeleteEventMatchesResult implements HasErrors {
+  """
+  How many matches were deleted. Ids that match nothing here (never
+     synced, or already deleted) are ignored.
+  """
+  deleted: Int
+  errors: [Error!]
+
+  """
+  How many were kept because DUPR still has them: only the event's owner
+     or its club's owner can withdraw a match from DUPR, or DUPR refused the
+     withdrawal.
+  """
+  keptInDupr: Int
+
+  """
+  The round-robin tool's ids of the matches kept because DUPR still has
+     them, to send again later.
+  """
+  keptSyncIds: [String!]
+
+  """
+  How many were not deleted because they are older than the change
+     window allows. Final: they will never be deleted.
+  """
+  locked: Int
+}
+
 type DisciplineRating {
   mu: Float!
   sigma: Float!
@@ -465,10 +493,31 @@ input DoublesMatchInput {
 }
 
 """
+Where DUPR stands on a linked player (its user-gating entitlements):
+ `unverified` when DUPR hasn't answered about them in the last 24 hours,
+ `restricted` when it restricts them from play (no BASIC_L1), `basic`
+ (BASIC_L1) for DUPR events, and `plus` (BASIC_L1 and PREMIUM_L1) for DUPR+
+ events too.
+"""
+enum DuprAccess {
+  basic
+  plus
+  restricted
+  unverified
+}
+
+"""
 A player's linked DUPR account. Ratings are on the DUPR scale, as DUPR
  reports them.
 """
 type DuprLink {
+  """
+  Where DUPR stands on the player for rated play, from its answer in the
+     last 24 hours. A DUPR event takes `basic` and `plus` players; a DUPR+
+     event only `plus`.
+  """
+  access: DuprAccess!
+
   """Doubles rating, absent when DUPR has not rated this player in doubles."""
   doubles: Float
 
@@ -494,9 +543,68 @@ type DuprLink {
   syncedAt: Datetime
 }
 
+"""One match from an event, as sent (or not) to DUPR."""
+type DuprMatchSubmission {
+  """Why the last attempt did not go through."""
+  error: String
+
+  """The id we gave DUPR for this match. Pass it to `withdrawDuprMatch`."""
+  identifier: String!
+  losers: [String!]!
+
+  """DUPR's own id for the match, once it has accepted it."""
+  matchCode: String
+
+  """Winners' score, then losers'."""
+  score: [Float!]
+  status: DuprSubmissionStatus!
+  submittedAt: Datetime
+
+  """
+  The round-robin tool's id for the match, so it can show the status
+     against its own row.
+  """
+  syncId: String
+
+  """Winners' names, then losers'."""
+  winners: [String!]!
+}
+
 type DuprResult implements HasErrors {
   errors: [Error!]
   viewer: User
+}
+
+"""
+Where one match stands with DUPR. `submitted`: DUPR accepted it.
+ `failed`: DUPR refused it, and `error` says why. `blocked`: not sent, because
+ a player has not linked DUPR or the score is one DUPR does not accept.
+ Sending again retries both of those. `withdrawn`: removed from DUPR, and
+ never sent again.
+"""
+enum DuprSubmissionStatus {
+  blocked
+  failed
+  submitted
+  withdrawn
+}
+
+type DuprSubmitResult implements HasErrors {
+  errors: [Error!]
+
+  """Every match of the event as it now stands with DUPR."""
+  submissions: [DuprMatchSubmission!]
+  summary: DuprSubmitSummary
+}
+
+"""What one send did."""
+type DuprSubmitSummary {
+  blocked: Int!
+  created: Int!
+  failed: Int!
+  unchanged: Int!
+  updated: Int!
+  withdrawn: Int!
 }
 
 type Error {
@@ -549,6 +657,13 @@ type Event implements Node {
   courtAvailability(radiusKm: Float): [LocationAvailabilityDay!]!
   deleted: Datetime
   details: String
+
+  """
+  The event's matches as they stand with DUPR, empty until something has
+   been sent. Only the event's owner or its club's owner sees it, since it
+   names players who have not linked DUPR; it is null for everyone else.
+  """
+  duprSubmissions: [DuprMatchSubmission!]
   endDate: Datetime
 
   """
@@ -1346,6 +1461,13 @@ type Mutation {
   deleteClub(input: DeleteClubInput!): DeleteClubResult!
 
   """
+  Delete matches of an event by the round-robin tool's ids. For the event's
+   owner and its club's full members, and only matches inside the change
+   window. Ratings catch up at the next rebuild.
+  """
+  deleteEventMatches(eventId: ID!, syncIds: [String!]!): DeleteEventMatchesResult!
+
+  """
   Removes a player's RSVP. A collected payment is refunded unless `refund`
     is false (an organizer only): the RSVP is then kept, Cancelled, holding the
     payment, and reads as removed everywhere. Rejoining moves the player back
@@ -1482,6 +1604,13 @@ type Mutation {
      those. Only an organizer of the event may call it.
   """
   smartWaitlist(algorithm: SmartRsvpAlgorithm, eventId: ID!): SmartWaitlistResult!
+
+  """
+  Send an event's matches to DUPR, or bring DUPR up to date with them.
+   Safe to run again at any time: only what changed is sent. The event's owner
+   or its club's owner only, and only for an event tagged `dupr`.
+  """
+  submitEventMatchesToDupr(eventId: ID!): DuprSubmitResult!
   unbanUserFromClub(input: UnbanUserFromClubInput!): UnbanUserFromClubResult!
   uncancelEvent(eventId: ID!): MutationResult2!
 
@@ -1542,6 +1671,13 @@ type Mutation {
    address), NOT_LOGGED_IN.
   """
   verifyEmail(token: String!): VerifyEmailResult!
+
+  """
+  Remove one match from DUPR, for a result that should not count. It is
+   never sent again, even if the match is edited here: DUPR does not accept a
+   withdrawn match back. The event's owner or its club's owner only.
+  """
+  withdrawDuprMatch(eventId: ID!, identifier: String!): DuprSubmitResult!
 }
 
 type MutationResult implements HasErrors {

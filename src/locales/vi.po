@@ -8588,7 +8588,7 @@ msgstr "Đến chơi với bọn mình nhé!"
 msgid "Same as your last invite. Write this one for them."
 msgstr "Giống lời mời trước của bạn. Hãy viết riêng cho họ."
 
-#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
 msgid "Sending…"
 msgstr "Đang gửi…"
 
@@ -8610,47 +8610,83 @@ msgstr "Bọn mình thiếu một người — bạn tham gia được không?"
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
-msgstr "CLIP TỰ ĐỘNG"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP OFF"
-msgstr "TẮT CLIP TỰ ĐỘNG"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2090
 msgid "AUTO-CLIP ON"
-msgstr "BẬT CLIP TỰ ĐỘNG"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1632
 msgid "Connect reader"
-msgstr "Kết nối đầu đọc"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
-msgstr "Tải JSON gỡ lỗi"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
-msgstr "THẺ FELICA · THỬ NGHIỆM"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1896
 msgid "FELICA READER (TEST)"
-msgstr "ĐẦU ĐỌC FELICA (THỬ NGHIỆM)"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:498
 msgid "HEAT DEBUG"
-msgstr "GỠ LỖI HEAT"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3777
 msgid "Heated rally auto-clipped"
-msgstr "Đã tự động cắt clip pha bóng gay cấn"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1900
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr "Sony RC-S300 qua USB. Chạm thẻ IC giao thông (Suica, PASMO, ICOCA, …) hoặc điện thoại đã đặt thẻ Express Transit sẽ hiện ID thẻ."
 
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "{0} deleted matches to remove from the server"
+msgstr "{0} trận đã xóa cần gỡ khỏi máy chủ"
+
+#: src/components/organisms/EventManager.re.mjs:2074
+msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
+msgstr "{0} trận đã xóa được đồng bộ trước khi pkuru lưu lại thay đổi điểm, nên điểm vẫn bao gồm chúng."
+
+#: src/components/organisms/EventManager.re.mjs:2591
+msgid "1 deleted match to remove from the server"
+msgstr "1 trận đã xóa cần gỡ khỏi máy chủ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR."
+
+#: src/components/organisms/EventManager.re.mjs:2108
+msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
+msgstr "{0} trận đã xóa cũ hơn 7 ngày, nên vẫn được giữ trên máy chủ và trong điểm xếp hạng."
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner can sync its results."
+msgstr "Chỉ chủ sở hữu sự kiện mới có thể đồng bộ kết quả."
+
+#: src/components/organisms/EventManager.re.mjs:2223
+msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
+msgstr "Một số trận đã chỉnh sửa cũ hơn 7 ngày và không thể thay đổi nữa, nên máy chủ vẫn giữ kết quả ban đầu."
+
+#: src/components/organisms/EventManager.re.mjs:865
+msgid "Only the event's owner and its club's full members can sync its results."
+msgstr "Chỉ chủ sở hữu sự kiện và các thành viên chính thức của câu lạc bộ mới có thể đồng bộ kết quả."
+
+#: src/components/organisms/EventManager.re.mjs:2116
+msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
+msgstr "{0} trận đấu đã xóa vẫn còn trong DUPR, nên chúng sẽ tồn tại cho đến khi được rút khỏi đó. Chỉ chủ sở hữu sự kiện mới có thể làm việc này; thiết bị này sẽ thử lại ở lần đồng bộ tiếp theo."
+
 #: src/components/organisms/Kiosk.re.mjs:2009
 msgid "STARTING…"
-msgstr "ĐANG KHỞI ĐỘNG…"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
@@ -8659,11 +8695,11 @@ msgstr "Trình duyệt này không hỗ trợ WebUSB — hãy dùng Chrome hoặ
 #: src/components/organisms/Kiosk.re.mjs:1646
 #: src/components/organisms/Kiosk.re.mjs:1655
 msgid "Turn off"
-msgstr "Tắt"
+msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
-msgstr "đang chờ thẻ"
+msgstr ""
 
 #: src/components/organisms/MessageThread.re.mjs:768
 msgid "Invitation thread"
@@ -8950,6 +8986,106 @@ msgstr "Viết tin nhắn"
 #: src/components/organisms/MessageThread.re.mjs:76
 msgid "You can only reply to messages from this person."
 msgstr "Bạn chỉ có thể trả lời tin nhắn từ người này."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:30
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr "Kết quả của sự kiện này được gửi tới DUPR, nên chỉ người chơi đã liên kết tài khoản DUPR mới có thể tham gia. Hãy liên kết tài khoản của bạn bên dưới là xong."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:27
+msgid "This is a DUPR event"
+msgstr "Đây là sự kiện DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "{0} chưa gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "{0} bị DUPR từ chối"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:296
+msgid "A deleted match"
+msgstr "Một trận đã xoá"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "Không kết nối được máy chủ. Hãy thử lại."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR đã được cập nhật."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "Trận đã bị xoá khỏi DUPR và sẽ không được gửi lại, dù bạn sửa tỉ số tại đây. DUPR không nhận lại trận đã rút."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "Matches DUPR has"
+msgstr "Các trận DUPR đang có"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:326
+msgid "not sent"
+msgstr "chưa gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "Not sent"
+msgstr "Chưa gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's organizers can send results to DUPR."
+msgstr "Chỉ ban tổ chức sự kiện mới có thể gửi kết quả tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:330
+msgid "refused"
+msgstr "bị từ chối"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:371
+msgid "Send to DUPR"
+msgstr "Gửi tới DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "Chưa thiết lập việc gửi kết quả tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "đã gửi {0} trận mới"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "Có thay đổi. Hãy tải lại và thử lại."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:365
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "Tỉ số đã đồng bộ của sự kiện này được gửi tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "Sự kiện này không được đánh dấu là sự kiện DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "đã cập nhật {0}"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Withdraw"
+msgstr "Rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
+msgid "Withdraw this match from DUPR?"
+msgstr "Rút trận này khỏi DUPR?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:334
+msgid "withdrawn"
+msgstr "đã rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:272
+msgid "Withdrawn from DUPR."
+msgstr "Đã rút khỏi DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "đã rút {0}"
 
 #: src/components/organisms/RsvpOptions.re.mjs:360
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
@@ -9265,3 +9401,7 @@ msgstr "Không có thẻ đã lưu nào đang chờ tính phí."
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "Lượt đặt sân"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR. Hãy đồng bộ điểm số, rồi xuất lịch sử và gửi cho một trong hai người: họ sẽ nhập tại đây và gửi lên DUPR."

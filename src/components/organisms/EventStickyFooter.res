@@ -109,6 +109,15 @@ let make = (
   ~maxRsvps: int,
   ~tz: string,
   ~queryFragmentRefs: RescriptRelay.fragmentRefs<[> #UseProfileGate_query]>,
+  // An event whose results go to DUPR (tagged `dupr`) only admits players
+  // with a linked DUPR account. Without one, joining opens the link flow
+  // instead; the server refuses the join too, so this is for the player's
+  // sake, not the rule's.
+  ~requiresDupr: bool=false,
+  ~viewerHasDupr: bool=false,
+  // The query the DUPR connect card reads, so the link flow can open right
+  // here. Without it the gate is off and the server's refusal is all there is.
+  ~duprQuery: option<RescriptRelay.fragmentRefs<[> #DuprConnectCard_query]>>=?,
   ~hasComputedRating: bool,
   ~charging: bool,
   ~onPayClick: unit => unit,
@@ -149,6 +158,7 @@ let make = (
     ~hasComputedRating,
   )
   let (showLeaveConfirm, setShowLeaveConfirm) = React.useState(() => false)
+  let (showDuprGate, setShowDuprGate) = React.useState(() => false)
 
   let performLeave = () => {
     let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
@@ -178,7 +188,16 @@ let make = (
         response,
         _,
       ) =>
-        if cardRequiredOnJoin && response.joinEvent.errors->Option.getOr([])->Array.length == 0 {
+        if (
+          response.joinEvent.errors
+          ->Option.getOr([])
+          ->Array.some(e => e.message == "DUPR_LINK_REQUIRED")
+        ) {
+          // The page's copy of the viewer was stale: the server knows best.
+          setShowDuprGate(_ => true)
+        } else if (
+          cardRequiredOnJoin && response.joinEvent.errors->Option.getOr([])->Array.length == 0
+        ) {
           // Only an RSVP the gate held back needs the form. One the server
           // confirmed outright (an exemption the client didn't mirror)
           // does not.
@@ -194,7 +213,11 @@ let make = (
         }
       )->ignore
     }
-    profileGate.require(proceed)
+    if requiresDupr && !viewerHasDupr && duprQuery->Option.isSome {
+      setShowDuprGate(_ => true)
+    } else {
+      profileGate.require(proceed)
+    }
   }
 
   // A shadow event is a session the venue runs: it is joined on the venue's
@@ -707,6 +730,29 @@ let make = (
             }}
           </div>
           {profileGate.modal}
+          {switch duprQuery {
+          | Some(query) =>
+            <DuprJoinGate
+                isOpen=showDuprGate
+                onClose={() => setShowDuprGate(_ => false)}
+                query
+                onLinked={() => {
+                  setShowDuprGate(_ => false)
+                  // Linked just now: the join the player asked for goes ahead.
+                  profileGate.require(() => {
+                    let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
+                      event.__id,
+                      "PkRSVPSection_event_rsvps",
+                      (),
+                    )
+                    joinEvent(
+                      ~variables={eventId: event.id, connections: [connectionId]},
+                    )->ignore
+                  })
+                }}
+              />
+          | None => React.null
+          }}
           <ConfirmDialog
             title={t`Leave event`}
             description={t`There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?`}

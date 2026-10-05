@@ -397,6 +397,59 @@ return {
           {
             "alias": null,
             "args": null,
+            "concreteType": "DuprMatchSubmission",
+            "kind": "LinkedField",
+            "name": "duprSubmissions",
+            "plural": true,
+            "selections": [
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "identifier",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "status",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "error",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "winners",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "losers",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "score",
+                "storageKey": null
+              }
+            ],
+            "storageKey": null
+          },
+          {
+            "alias": null,
+            "args": null,
             "concreteType": "Club",
             "kind": "LinkedField",
             "name": "club",
@@ -419,12 +472,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "cfd3319ae9a27b800a1bc9ccb0e20b1b",
+    "cacheID": "bfe32ad291d4c617447d9ce333d05b59",
     "id": null,
     "metadata": {},
     "name": "StoryFixturesMatchQuery",
     "operationKind": "query",
-    "text": "query StoryFixturesMatchQuery {\n  event(id: \"evt-story-match\") {\n    ...AiTetsu_event\n    ...EventManager_event\n    id\n  }\n}\n\nfragment AiTetsu_event on Event {\n  id\n  tags\n  activity {\n    id\n    slug\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        user {\n          id\n          lineUsername\n          gender\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventManager_event on Event {\n  id\n  tags\n  startDate\n  maxRsvps\n  activity {\n    id\n    slug\n  }\n  club {\n    id\n    name\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        listType\n        joinTime\n        rsvpId\n        user {\n          id\n          lineUsername\n          gender\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n          ...PlayerCheckin_user\n          ...MatchCard_user\n          ...PlayerReplaceModal_user\n          ...PlayerRow_user\n          ...SeedAdjustmentTimeline_user\n          ...PlayerAvatar_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventMatchRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvpUserBar_user on User {\n  picture\n  lineUsername\n}\n\nfragment MatchCard_user on User {\n  ...PlayerRow_user\n  ...PlayerAvatar_user\n}\n\nfragment PlayerAvatar_user on User {\n  picture\n}\n\nfragment PlayerCheckin_user on User {\n  ...PlayerAvatar_user\n  lineUsername\n}\n\nfragment PlayerReplaceModal_user on User {\n  picture\n}\n\nfragment PlayerRow_user on User {\n  picture\n}\n\nfragment SeedAdjustmentTimeline_user on User {\n  picture\n}\n"
+    "text": "query StoryFixturesMatchQuery {\n  event(id: \"evt-story-match\") {\n    ...AiTetsu_event\n    ...EventManager_event\n    id\n  }\n}\n\nfragment AiTetsu_event on Event {\n  id\n  tags\n  activity {\n    id\n    slug\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        user {\n          id\n          lineUsername\n          gender\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment DuprSubmissionPanel_event on Event {\n  id\n  duprSubmissions {\n    identifier\n    status\n    error\n    winners\n    losers\n    score\n  }\n}\n\nfragment EventManager_event on Event {\n  id\n  tags\n  startDate\n  maxRsvps\n  ...DuprSubmissionPanel_event\n  activity {\n    id\n    slug\n  }\n  club {\n    id\n    name\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        listType\n        joinTime\n        rsvpId\n        user {\n          id\n          lineUsername\n          gender\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n          ...PlayerCheckin_user\n          ...MatchCard_user\n          ...PlayerReplaceModal_user\n          ...PlayerRow_user\n          ...SeedAdjustmentTimeline_user\n          ...PlayerAvatar_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventMatchRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvpUserBar_user on User {\n  picture\n  lineUsername\n}\n\nfragment MatchCard_user on User {\n  ...PlayerRow_user\n  ...PlayerAvatar_user\n}\n\nfragment PlayerAvatar_user on User {\n  picture\n}\n\nfragment PlayerCheckin_user on User {\n  ...PlayerAvatar_user\n  lineUsername\n}\n\nfragment PlayerReplaceModal_user on User {\n  picture\n}\n\nfragment PlayerRow_user on User {\n  picture\n}\n\nfragment SeedAdjustmentTimeline_user on User {\n  picture\n}\n"
   }
 };
 })());

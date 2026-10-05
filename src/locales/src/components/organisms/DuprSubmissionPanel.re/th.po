@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-01 04:01+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+msgid "{0} not sent"
+msgstr "ยังไม่ส่ง {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "{0} refused by DUPR"
+msgstr "DUPR ปฏิเสธ {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+msgid "A deleted match"
+msgstr "แมตช์ที่ถูกลบ"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:33
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:41
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+msgid "Couldn't reach the server. Try again."
+msgstr "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ลองอีกครั้ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+msgid "DUPR"
+msgstr "DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+msgid "DUPR is up to date."
+msgstr "DUPR เป็นข้อมูลล่าสุดแล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"แมตช์นี้ถูกลบออกจาก DUPR แล้ว และจะไม่ถูกส่งอีก แม้คุณจะแก้ไขคะแนนที่นี่ DUPR "
+"ไม่รับแมตช์ที่ถอนออกแล้วกลับเข้าไป"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+msgid "Matches DUPR has"
+msgstr "แมตช์ที่ DUPR มี"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+msgid "not sent"
+msgstr "ยังไม่ส่ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+msgid "Not sent"
+msgstr "ยังไม่ส่ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "เฉพาะเจ้าของอีเวนต์หรือเจ้าของคลับเท่านั้นที่สามารถส่งผลการแข่งขันไปยัง DUPR ได้"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+msgid "refused"
+msgstr "ถูกปฏิเสธ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Send to DUPR"
+msgstr "ส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "ยังไม่ได้ตั้งค่าการส่งผลไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+msgid "Sending…"
+msgstr "กำลังส่ง…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+msgid "sent"
+msgstr "ส่งแล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+msgid "sent {0} new"
+msgstr "ส่งใหม่ {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+msgid "Something changed. Reload and try again."
+msgstr "มีบางอย่างเปลี่ยนแปลง โหลดใหม่แล้วลองอีกครั้ง"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "คะแนนที่ซิงค์จากอีเวนต์นี้จะถูกส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+msgid "This event isn't marked as a DUPR event."
+msgstr "อีเวนต์นี้ไม่ได้ถูกกำหนดเป็นอีเวนต์ DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+msgid "updated {0}"
+msgstr "อัปเดต {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+msgid "Withdraw"
+msgstr "ถอนออก"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Withdraw this match from DUPR?"
+msgstr "ถอนแมตช์นี้ออกจาก DUPR?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+msgid "withdrawn"
+msgstr "ถอนออกแล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+msgid "Withdrawn from DUPR."
+msgstr "ถอนออกจาก DUPR แล้ว"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+msgid "withdrew {0}"
+msgstr "ถอนออก {0} รายการ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "เฉพาะผู้จัดอีเวนต์เท่านั้นที่ส่งผลไปยัง DUPR ได้"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "เฉพาะเจ้าของอีเวนต์หรือเจ้าของคลับเท่านั้นที่ส่งผลไปยัง DUPR ได้ ซิงค์คะแนนของคุณก่อน แล้วส่งออกประวัติและส่งให้คนใดคนหนึ่ง เขาจะนำเข้าที่นี่และส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
+msgid "Export History"
+msgstr "ส่งออกประวัติ"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+msgid "Import History"
+msgstr "นำเข้าประวัติ"

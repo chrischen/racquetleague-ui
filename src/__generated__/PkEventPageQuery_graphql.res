@@ -91,10 +91,14 @@ module Types = {
     brand: string,
     last4: string,
   }
+  and response_viewer_user_dupr = {
+    duprId: string,
+  }
   and response_viewer_user_eventRating = {
     @live id: string,
   }
   and response_viewer_user = {
+    dupr: option<response_viewer_user_dupr>,
     email: option<string>,
     eventRating: option<response_viewer_user_eventRating>,
     @live id: string,
@@ -108,7 +112,7 @@ module Types = {
   type response = {
     event: option<response_event>,
     viewer: option<response_viewer>,
-    fragmentRefs: RescriptRelay.fragmentRefs<[ | #PkEventMessages_query | #UseProfileGate_query]>,
+    fragmentRefs: RescriptRelay.fragmentRefs<[ | #DuprConnectCard_query | #PkEventMessages_query | #UseProfileGate_query]>,
   }
   @live
   type rawResponse = response
@@ -287,17 +291,24 @@ v7 = {
   "name": "email",
   "storageKey": null
 },
-v8 = [
+v8 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "duprId",
+  "storageKey": null
+},
+v9 = [
   {
     "kind": "Variable",
     "name": "eventId",
     "variableName": "eventId"
   }
 ],
-v9 = [
+v10 = [
   (v5/*: any*/)
 ],
-v10 = {
+v11 = {
   "alias": null,
   "args": null,
   "concreteType": "SavedCard",
@@ -322,161 +333,161 @@ v10 = {
   ],
   "storageKey": null
 },
-v11 = [
+v12 = [
   {
     "kind": "Variable",
     "name": "id",
     "variableName": "eventId"
   }
 ],
-v12 = {
+v13 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "title",
   "storageKey": null
 },
-v13 = {
+v14 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "startDate",
   "storageKey": null
 },
-v14 = {
+v15 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "endDate",
   "storageKey": null
 },
-v15 = {
+v16 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "timezone",
   "storageKey": null
 },
-v16 = {
+v17 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "tags",
   "storageKey": null
 },
-v17 = {
+v18 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "listed",
   "storageKey": null
 },
-v18 = {
+v19 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "viewerIsAdmin",
   "storageKey": null
 },
-v19 = {
+v20 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "viewerIsBanned",
   "storageKey": null
 },
-v20 = {
+v21 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "deleted",
   "storageKey": null
 },
-v21 = {
+v22 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "shadow",
   "storageKey": null
 },
-v22 = {
+v23 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "externalUrl",
   "storageKey": null
 },
-v23 = {
+v24 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "details",
   "storageKey": null
 },
-v24 = {
+v25 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "maxRsvps",
   "storageKey": null
 },
-v25 = {
+v26 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "minRating",
   "storageKey": null
 },
-v26 = {
+v27 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "cancelDeadline",
   "storageKey": null
 },
-v27 = {
+v28 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "price",
   "storageKey": null
 },
-v28 = {
+v29 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "name",
   "storageKey": null
 },
-v29 = {
+v30 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "slug",
   "storageKey": null
 },
-v30 = {
+v31 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "chargesEnabled",
   "storageKey": null
 },
-v31 = {
+v32 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "exemptMembersFromPayment",
   "storageKey": null
 },
-v32 = {
+v33 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "status",
   "storageKey": null
 },
-v33 = {
+v34 = {
   "alias": null,
   "args": null,
   "concreteType": "Location",
@@ -485,8 +496,8 @@ v33 = {
   "plural": false,
   "selections": [
     (v5/*: any*/),
-    (v28/*: any*/),
-    (v23/*: any*/),
+    (v29/*: any*/),
+    (v24/*: any*/),
     {
       "alias": null,
       "args": null,
@@ -529,14 +540,14 @@ v33 = {
   ],
   "storageKey": null
 },
-v34 = {
+v35 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "picture",
   "storageKey": null
 },
-v35 = {
+v36 = {
   "alias": null,
   "args": null,
   "concreteType": "User",
@@ -546,46 +557,46 @@ v35 = {
   "selections": [
     (v5/*: any*/),
     (v6/*: any*/),
-    (v34/*: any*/)
+    (v35/*: any*/)
   ],
-  "storageKey": null
-},
-v36 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "listType",
   "storageKey": null
 },
 v37 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "joinTime",
+  "name": "listType",
   "storageKey": null
 },
 v38 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "currency",
+  "name": "joinTime",
   "storageKey": null
 },
 v39 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "__typename",
+  "name": "currency",
   "storageKey": null
 },
 v40 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "cursor",
+  "name": "__typename",
   "storageKey": null
 },
 v41 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "cursor",
+  "storageKey": null
+},
+v42 = {
   "alias": null,
   "args": null,
   "concreteType": "PageInfo",
@@ -610,7 +621,7 @@ v41 = {
   ],
   "storageKey": null
 },
-v42 = {
+v43 = {
   "kind": "ClientExtension",
   "selections": [
     {
@@ -622,7 +633,7 @@ v42 = {
     }
   ]
 },
-v43 = [
+v44 = [
   {
     "kind": "Variable",
     "name": "after",
@@ -644,94 +655,83 @@ v43 = [
     "variableName": "topic"
   }
 ],
-v44 = {
+v45 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "biography",
   "storageKey": null
 },
-v45 = {
+v46 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "gender",
   "storageKey": null
 },
-v46 = {
+v47 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "selfRating",
   "storageKey": null
 },
-v47 = {
-  "alias": null,
-  "args": null,
-  "concreteType": "DuprLink",
-  "kind": "LinkedField",
-  "name": "dupr",
-  "plural": false,
-  "selections": [
-    {
-      "alias": null,
-      "args": null,
-      "kind": "ScalarField",
-      "name": "doubles",
-      "storageKey": null
-    },
-    {
-      "alias": null,
-      "args": null,
-      "kind": "ScalarField",
-      "name": "doublesReliable",
-      "storageKey": null
-    },
-    {
-      "alias": null,
-      "args": null,
-      "kind": "ScalarField",
-      "name": "doublesReliability",
-      "storageKey": null
-    }
-  ],
-  "storageKey": null
-},
 v48 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "ordinal",
+  "name": "doubles",
   "storageKey": null
 },
 v49 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "mu",
+  "name": "doublesReliable",
   "storageKey": null
 },
 v50 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
+  "name": "doublesReliability",
+  "storageKey": null
+},
+v51 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "ordinal",
+  "storageKey": null
+},
+v52 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "mu",
+  "storageKey": null
+},
+v53 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
   "name": "sigma",
   "storageKey": null
 },
-v51 = [
+v54 = [
   (v5/*: any*/),
-  (v12/*: any*/),
   (v13/*: any*/),
-  (v14/*: any*/)
+  (v14/*: any*/),
+  (v15/*: any*/)
 ],
-v52 = [
+v55 = [
   {
     "kind": "Literal",
     "name": "first",
     "value": 100
   }
 ],
-v53 = {
+v56 = {
   "alias": null,
   "args": null,
   "concreteType": "AvailabilityInterval",
@@ -775,6 +775,11 @@ return {
         "name": "UseProfileGate_query"
       },
       {
+        "args": null,
+        "kind": "FragmentSpread",
+        "name": "DuprConnectCard_query"
+      },
+      {
         "alias": null,
         "args": null,
         "concreteType": "Viewer",
@@ -795,36 +800,47 @@ return {
               (v7/*: any*/),
               {
                 "alias": null,
-                "args": (v8/*: any*/),
+                "args": null,
+                "concreteType": "DuprLink",
+                "kind": "LinkedField",
+                "name": "dupr",
+                "plural": false,
+                "selections": [
+                  (v8/*: any*/)
+                ],
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": (v9/*: any*/),
                 "concreteType": "Rating",
                 "kind": "LinkedField",
                 "name": "eventRating",
                 "plural": false,
-                "selections": (v9/*: any*/),
+                "selections": (v10/*: any*/),
                 "storageKey": null
               },
               {
-                "args": (v8/*: any*/),
+                "args": (v9/*: any*/),
                 "kind": "FragmentSpread",
                 "name": "PkRSVPSection_user"
               }
             ],
             "storageKey": null
           },
-          (v10/*: any*/)
+          (v11/*: any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
-        "args": (v11/*: any*/),
+        "args": (v12/*: any*/),
         "concreteType": "Event",
         "kind": "LinkedField",
         "name": "event",
         "plural": false,
         "selections": [
           (v5/*: any*/),
-          (v12/*: any*/),
           (v13/*: any*/),
           (v14/*: any*/),
           (v15/*: any*/),
@@ -835,6 +851,7 @@ return {
           (v20/*: any*/),
           (v21/*: any*/),
           (v22/*: any*/),
+          (v23/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -842,7 +859,7 @@ return {
             "kind": "LinkedField",
             "name": "mergedInto",
             "plural": false,
-            "selections": (v9/*: any*/),
+            "selections": (v10/*: any*/),
             "storageKey": null
           },
           {
@@ -855,11 +872,11 @@ return {
             "kind": "FragmentSpread",
             "name": "EventMergeNotes_event"
           },
-          (v23/*: any*/),
           (v24/*: any*/),
           (v25/*: any*/),
           (v26/*: any*/),
           (v27/*: any*/),
+          (v28/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -868,12 +885,12 @@ return {
             "name": "activity",
             "plural": false,
             "selections": [
-              (v28/*: any*/),
-              (v29/*: any*/)
+              (v29/*: any*/),
+              (v30/*: any*/)
             ],
             "storageKey": null
           },
-          (v30/*: any*/),
+          (v31/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -883,9 +900,9 @@ return {
             "plural": false,
             "selections": [
               (v5/*: any*/),
-              (v28/*: any*/),
               (v29/*: any*/),
-              (v31/*: any*/),
+              (v30/*: any*/),
+              (v32/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -894,15 +911,15 @@ return {
                 "name": "viewerMembership",
                 "plural": false,
                 "selections": [
-                  (v32/*: any*/)
+                  (v33/*: any*/)
                 ],
                 "storageKey": null
               }
             ],
             "storageKey": null
           },
-          (v33/*: any*/),
-          (v35/*: any*/),
+          (v34/*: any*/),
+          (v36/*: any*/),
           {
             "alias": "rsvps",
             "args": null,
@@ -928,8 +945,8 @@ return {
                     "plural": false,
                     "selections": [
                       (v5/*: any*/),
-                      (v36/*: any*/),
                       (v37/*: any*/),
+                      (v38/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -937,7 +954,7 @@ return {
                         "kind": "LinkedField",
                         "name": "user",
                         "plural": false,
-                        "selections": (v9/*: any*/),
+                        "selections": (v10/*: any*/),
                         "storageKey": null
                       },
                       {
@@ -949,20 +966,20 @@ return {
                         "plural": false,
                         "selections": [
                           (v5/*: any*/),
-                          (v32/*: any*/),
-                          (v38/*: any*/)
+                          (v33/*: any*/),
+                          (v39/*: any*/)
                         ],
                         "storageKey": null
                       },
-                      (v39/*: any*/)
+                      (v40/*: any*/)
                     ],
                     "storageKey": null
                   },
-                  (v40/*: any*/)
+                  (v41/*: any*/)
                 ],
                 "storageKey": null
               },
-              (v41/*: any*/)
+              (v42/*: any*/)
             ],
             "storageKey": null
           },
@@ -976,12 +993,12 @@ return {
             "kind": "FragmentSpread",
             "name": "EventLocationAvailability_event"
           },
-          (v42/*: any*/)
+          (v43/*: any*/)
         ],
         "storageKey": null
       },
       {
-        "args": (v43/*: any*/),
+        "args": (v44/*: any*/),
         "kind": "FragmentSpread",
         "name": "PkEventMessages_query"
       }
@@ -1027,10 +1044,45 @@ return {
                 "name": "fullName",
                 "storageKey": null
               },
-              (v44/*: any*/),
               (v45/*: any*/),
               (v46/*: any*/),
               (v47/*: any*/),
+              {
+                "alias": null,
+                "args": null,
+                "concreteType": "DuprLink",
+                "kind": "LinkedField",
+                "name": "dupr",
+                "plural": false,
+                "selections": [
+                  (v48/*: any*/),
+                  (v49/*: any*/),
+                  (v50/*: any*/),
+                  (v8/*: any*/),
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "singles",
+                    "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "singlesReliable",
+                    "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "syncedAt",
+                    "storageKey": null
+                  }
+                ],
+                "storageKey": null
+              },
               {
                 "alias": null,
                 "args": [
@@ -1044,7 +1096,7 @@ return {
                 "kind": "LinkedField",
                 "name": "rating",
                 "plural": false,
-                "selections": (v9/*: any*/),
+                "selections": (v10/*: any*/),
                 "storageKey": "rating(activitySlug:\"pickleball\")"
               }
             ],
@@ -1063,37 +1115,57 @@ return {
               (v7/*: any*/),
               {
                 "alias": null,
-                "args": (v8/*: any*/),
-                "concreteType": "Rating",
+                "args": null,
+                "concreteType": "DuprLink",
                 "kind": "LinkedField",
-                "name": "eventRating",
+                "name": "dupr",
                 "plural": false,
                 "selections": [
-                  (v5/*: any*/),
+                  (v8/*: any*/),
                   (v48/*: any*/),
                   (v49/*: any*/),
                   (v50/*: any*/)
                 ],
                 "storageKey": null
               },
-              (v47/*: any*/)
+              {
+                "alias": null,
+                "args": (v9/*: any*/),
+                "concreteType": "Rating",
+                "kind": "LinkedField",
+                "name": "eventRating",
+                "plural": false,
+                "selections": [
+                  (v5/*: any*/),
+                  (v51/*: any*/),
+                  (v52/*: any*/),
+                  (v53/*: any*/)
+                ],
+                "storageKey": null
+              }
             ],
             "storageKey": null
           },
-          (v10/*: any*/)
+          (v11/*: any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
-        "args": (v11/*: any*/),
+        "args": null,
+        "kind": "ScalarField",
+        "name": "duprSsoUrl",
+        "storageKey": null
+      },
+      {
+        "alias": null,
+        "args": (v12/*: any*/),
         "concreteType": "Event",
         "kind": "LinkedField",
         "name": "event",
         "plural": false,
         "selections": [
           (v5/*: any*/),
-          (v12/*: any*/),
           (v13/*: any*/),
           (v14/*: any*/),
           (v15/*: any*/),
@@ -1104,6 +1176,7 @@ return {
           (v20/*: any*/),
           (v21/*: any*/),
           (v22/*: any*/),
+          (v23/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -1111,7 +1184,7 @@ return {
             "kind": "LinkedField",
             "name": "mergedInto",
             "plural": false,
-            "selections": (v51/*: any*/),
+            "selections": (v54/*: any*/),
             "storageKey": null
           },
           {
@@ -1129,8 +1202,8 @@ return {
                 "name": "court",
                 "storageKey": null
               },
-              (v13/*: any*/),
               (v14/*: any*/),
+              (v15/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -1189,14 +1262,14 @@ return {
             "kind": "LinkedField",
             "name": "mergedFrom",
             "plural": true,
-            "selections": (v51/*: any*/),
+            "selections": (v54/*: any*/),
             "storageKey": null
           },
-          (v23/*: any*/),
           (v24/*: any*/),
           (v25/*: any*/),
           (v26/*: any*/),
           (v27/*: any*/),
+          (v28/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -1205,13 +1278,13 @@ return {
             "name": "activity",
             "plural": false,
             "selections": [
-              (v28/*: any*/),
               (v29/*: any*/),
+              (v30/*: any*/),
               (v5/*: any*/)
             ],
             "storageKey": null
           },
-          (v30/*: any*/),
+          (v31/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -1221,9 +1294,9 @@ return {
             "plural": false,
             "selections": [
               (v5/*: any*/),
-              (v28/*: any*/),
               (v29/*: any*/),
-              (v31/*: any*/),
+              (v30/*: any*/),
+              (v32/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -1232,7 +1305,7 @@ return {
                 "name": "viewerMembership",
                 "plural": false,
                 "selections": [
-                  (v32/*: any*/),
+                  (v33/*: any*/),
                   (v5/*: any*/)
                 ],
                 "storageKey": null
@@ -1240,11 +1313,11 @@ return {
             ],
             "storageKey": null
           },
-          (v33/*: any*/),
-          (v35/*: any*/),
+          (v34/*: any*/),
+          (v36/*: any*/),
           {
             "alias": null,
-            "args": (v52/*: any*/),
+            "args": (v55/*: any*/),
             "concreteType": "EventRsvpConnection",
             "kind": "LinkedField",
             "name": "rsvps",
@@ -1267,8 +1340,8 @@ return {
                     "plural": false,
                     "selections": [
                       (v5/*: any*/),
-                      (v36/*: any*/),
                       (v37/*: any*/),
+                      (v38/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -1278,12 +1351,25 @@ return {
                         "plural": false,
                         "selections": [
                           (v5/*: any*/),
-                          (v34/*: any*/),
+                          (v35/*: any*/),
                           (v6/*: any*/),
-                          (v45/*: any*/),
                           (v46/*: any*/),
                           (v47/*: any*/),
-                          (v44/*: any*/)
+                          {
+                            "alias": null,
+                            "args": null,
+                            "concreteType": "DuprLink",
+                            "kind": "LinkedField",
+                            "name": "dupr",
+                            "plural": false,
+                            "selections": [
+                              (v48/*: any*/),
+                              (v49/*: any*/),
+                              (v50/*: any*/)
+                            ],
+                            "storageKey": null
+                          },
+                          (v45/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -1296,8 +1382,8 @@ return {
                         "plural": false,
                         "selections": [
                           (v5/*: any*/),
-                          (v32/*: any*/),
-                          (v38/*: any*/),
+                          (v33/*: any*/),
+                          (v39/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1315,7 +1401,7 @@ return {
                         ],
                         "storageKey": null
                       },
-                      (v39/*: any*/),
+                      (v40/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -1331,9 +1417,9 @@ return {
                         "name": "rating",
                         "plural": false,
                         "selections": [
-                          (v48/*: any*/),
-                          (v49/*: any*/),
-                          (v50/*: any*/),
+                          (v51/*: any*/),
+                          (v52/*: any*/),
+                          (v53/*: any*/),
                           (v5/*: any*/)
                         ],
                         "storageKey": null
@@ -1348,17 +1434,17 @@ return {
                     ],
                     "storageKey": null
                   },
-                  (v40/*: any*/)
+                  (v41/*: any*/)
                 ],
                 "storageKey": null
               },
-              (v41/*: any*/)
+              (v42/*: any*/)
             ],
             "storageKey": "rsvps(first:100)"
           },
           {
             "alias": null,
-            "args": (v52/*: any*/),
+            "args": (v55/*: any*/),
             "filters": null,
             "handle": "connection",
             "key": "PkRSVPSection_event_rsvps",
@@ -1397,11 +1483,11 @@ return {
                 "plural": false,
                 "selections": [
                   (v5/*: any*/),
-                  (v28/*: any*/)
+                  (v29/*: any*/)
                 ],
                 "storageKey": null
               },
-              (v53/*: any*/),
+              (v56/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -1456,7 +1542,7 @@ return {
                 "name": "courts",
                 "plural": true,
                 "selections": [
-                  (v28/*: any*/),
+                  (v29/*: any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -1464,21 +1550,21 @@ return {
                     "name": "courtType",
                     "storageKey": null
                   },
-                  (v27/*: any*/),
-                  (v53/*: any*/)
+                  (v28/*: any*/),
+                  (v56/*: any*/)
                 ],
                 "storageKey": null
               }
             ],
             "storageKey": null
           },
-          (v42/*: any*/)
+          (v43/*: any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
-        "args": (v43/*: any*/),
+        "args": (v44/*: any*/),
         "concreteType": "EventMessageConnection",
         "kind": "LinkedField",
         "name": "messagesByTopic",
@@ -1522,21 +1608,21 @@ return {
                     "name": "topic",
                     "storageKey": null
                   },
-                  (v39/*: any*/)
+                  (v40/*: any*/)
                 ],
                 "storageKey": null
               },
-              (v40/*: any*/)
+              (v41/*: any*/)
             ],
             "storageKey": null
           },
-          (v41/*: any*/)
+          (v42/*: any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
-        "args": (v43/*: any*/),
+        "args": (v44/*: any*/),
         "filters": [
           "topic"
         ],
@@ -1545,11 +1631,11 @@ return {
         "kind": "LinkedHandle",
         "name": "messagesByTopic"
       },
-      (v42/*: any*/)
+      (v43/*: any*/)
     ]
   },
   "params": {
-    "cacheID": "d9e960ecf5552edfda12181c4c3f1b62",
+    "cacheID": "03f23476f458ad2cc75459d8925cb5ca",
     "id": null,
     "metadata": {
       "connection": [
@@ -1566,7 +1652,7 @@ return {
     },
     "name": "PkEventPageQuery",
     "operationKind": "query",
-    "text": "query PkEventPageQuery(\n  $eventId: ID!\n  $topic: String!\n  $after: String\n  $first: Int\n  $before: String\n) {\n  ...UseProfileGate_query\n  viewer {\n    user {\n      id\n      lineUsername\n      email\n      eventRating(eventId: $eventId) {\n        id\n      }\n      ...PkRSVPSection_user_32qNee\n    }\n    savedCard {\n      brand\n      last4\n    }\n  }\n  event(id: $eventId) {\n    id\n    title\n    startDate\n    endDate\n    timezone\n    tags\n    listed\n    viewerIsAdmin\n    viewerIsBanned\n    deleted\n    shadow\n    externalUrl\n    mergedInto {\n      id\n    }\n    ...EventBookings_event\n    ...EventMergeNotes_event\n    details\n    maxRsvps\n    minRating\n    cancelDeadline\n    price\n    activity {\n      name\n      slug\n      id\n    }\n    chargesEnabled\n    club {\n      id\n      name\n      slug\n      exemptMembersFromPayment\n      viewerMembership {\n        status\n        id\n      }\n    }\n    location {\n      id\n      name\n      details\n      address\n      links\n      coords {\n        lat\n        lng\n      }\n    }\n    owner {\n      id\n      lineUsername\n      picture\n    }\n    rsvps(first: 100) {\n      edges {\n        node {\n          id\n          listType\n          joinTime\n          user {\n            id\n          }\n          payment {\n            id\n            status\n            currency\n          }\n          __typename\n        }\n        cursor\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n      }\n    }\n    ...PkRSVPSection_event\n    ...EventLocationAvailability_event\n  }\n  ...PkEventMessages_query_VpiI6\n}\n\nfragment EventBookings_event on Event {\n  timezone\n  bookings {\n    court\n    startDate\n    endDate\n    provider\n    reference\n    url\n    cancelled\n    bookedBy {\n      id\n      lineUsername\n    }\n  }\n}\n\nfragment EventLocationAvailability_event on Event {\n  id\n  title\n  details\n  startDate\n  endDate\n  timezone\n  listed\n  tags\n  maxRsvps\n  minRating\n  cancelDeadline\n  price\n  smartRsvpThreshold\n  activity {\n    id\n  }\n  club {\n    id\n  }\n  location {\n    id\n  }\n  courtAvailability {\n    id\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n    courts {\n      name\n      courtType\n      price\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n\nfragment EventMergeNotes_event on Event {\n  id\n  timezone\n  viewerIsAdmin\n  mergedAt\n  mergedInto {\n    id\n    title\n    startDate\n    endDate\n  }\n  mergedFrom {\n    id\n    title\n    startDate\n    endDate\n  }\n}\n\nfragment MiniEventRsvp_rsvp on Rsvp {\n  user {\n    id\n    picture\n    lineUsername\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n\nfragment PkEventMessages_query_VpiI6 on Query {\n  messagesByTopic(topic: $topic, after: $after, first: $first, before: $before) {\n    edges {\n      node {\n        id\n        createdAt\n        payload\n        topic\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment PkEventRsvp_rsvp on Rsvp {\n  id\n  user {\n    id\n    picture\n    lineUsername\n    gender\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n  payment {\n    id\n    ...PaymentIndicator_payment\n  }\n  ...RsvpOptions_rsvp\n}\n\nfragment PkRSVPSection_event on Event {\n  id\n  title\n  startDate\n  endDate\n  timezone\n  maxRsvps\n  price\n  chargesEnabled\n  shadow\n  minRating\n  smartRsvpThreshold\n  viewerIsAdmin\n  tags\n  club {\n    id\n  }\n  activity {\n    id\n    slug\n  }\n  location {\n    id\n    name\n  }\n  owner {\n    lineUsername\n    id\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        listType\n        message\n        payment {\n          id\n          status\n          amount\n          currency\n        }\n        ...PkEventRsvp_rsvp\n        ...MiniEventRsvp_rsvp\n        user {\n          id\n          lineUsername\n          gender\n          picture\n          biography\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment PkRSVPSection_user_32qNee on User {\n  id\n  eventRating(eventId: $eventId) {\n    id\n    ordinal\n    mu\n    sigma\n  }\n  dupr {\n    doubles\n    doublesReliable\n    doublesReliability\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n    lineUsername\n  }\n  payment {\n    id\n    amount\n    currency\n    status\n    chargeable\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
+    "text": "query PkEventPageQuery(\n  $eventId: ID!\n  $topic: String!\n  $after: String\n  $first: Int\n  $before: String\n) {\n  ...UseProfileGate_query\n  ...DuprConnectCard_query\n  viewer {\n    user {\n      id\n      lineUsername\n      email\n      dupr {\n        duprId\n      }\n      eventRating(eventId: $eventId) {\n        id\n      }\n      ...PkRSVPSection_user_32qNee\n    }\n    savedCard {\n      brand\n      last4\n    }\n  }\n  event(id: $eventId) {\n    id\n    title\n    startDate\n    endDate\n    timezone\n    tags\n    listed\n    viewerIsAdmin\n    viewerIsBanned\n    deleted\n    shadow\n    externalUrl\n    mergedInto {\n      id\n    }\n    ...EventBookings_event\n    ...EventMergeNotes_event\n    details\n    maxRsvps\n    minRating\n    cancelDeadline\n    price\n    activity {\n      name\n      slug\n      id\n    }\n    chargesEnabled\n    club {\n      id\n      name\n      slug\n      exemptMembersFromPayment\n      viewerMembership {\n        status\n        id\n      }\n    }\n    location {\n      id\n      name\n      details\n      address\n      links\n      coords {\n        lat\n        lng\n      }\n    }\n    owner {\n      id\n      lineUsername\n      picture\n    }\n    rsvps(first: 100) {\n      edges {\n        node {\n          id\n          listType\n          joinTime\n          user {\n            id\n          }\n          payment {\n            id\n            status\n            currency\n          }\n          __typename\n        }\n        cursor\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n      }\n    }\n    ...PkRSVPSection_event\n    ...EventLocationAvailability_event\n  }\n  ...PkEventMessages_query_VpiI6\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n      }\n    }\n  }\n}\n\nfragment EventBookings_event on Event {\n  timezone\n  bookings {\n    court\n    startDate\n    endDate\n    provider\n    reference\n    url\n    cancelled\n    bookedBy {\n      id\n      lineUsername\n    }\n  }\n}\n\nfragment EventLocationAvailability_event on Event {\n  id\n  title\n  details\n  startDate\n  endDate\n  timezone\n  listed\n  tags\n  maxRsvps\n  minRating\n  cancelDeadline\n  price\n  smartRsvpThreshold\n  activity {\n    id\n  }\n  club {\n    id\n  }\n  location {\n    id\n  }\n  courtAvailability {\n    id\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n    courts {\n      name\n      courtType\n      price\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n\nfragment EventMergeNotes_event on Event {\n  id\n  timezone\n  viewerIsAdmin\n  mergedAt\n  mergedInto {\n    id\n    title\n    startDate\n    endDate\n  }\n  mergedFrom {\n    id\n    title\n    startDate\n    endDate\n  }\n}\n\nfragment MiniEventRsvp_rsvp on Rsvp {\n  user {\n    id\n    picture\n    lineUsername\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n\nfragment PkEventMessages_query_VpiI6 on Query {\n  messagesByTopic(topic: $topic, after: $after, first: $first, before: $before) {\n    edges {\n      node {\n        id\n        createdAt\n        payload\n        topic\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment PkEventRsvp_rsvp on Rsvp {\n  id\n  user {\n    id\n    picture\n    lineUsername\n    gender\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n  payment {\n    id\n    ...PaymentIndicator_payment\n  }\n  ...RsvpOptions_rsvp\n}\n\nfragment PkRSVPSection_event on Event {\n  id\n  title\n  startDate\n  endDate\n  timezone\n  maxRsvps\n  price\n  chargesEnabled\n  shadow\n  minRating\n  smartRsvpThreshold\n  viewerIsAdmin\n  tags\n  club {\n    id\n  }\n  activity {\n    id\n    slug\n  }\n  location {\n    id\n    name\n  }\n  owner {\n    lineUsername\n    id\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        listType\n        message\n        payment {\n          id\n          status\n          amount\n          currency\n        }\n        ...PkEventRsvp_rsvp\n        ...MiniEventRsvp_rsvp\n        user {\n          id\n          lineUsername\n          gender\n          picture\n          biography\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment PkRSVPSection_user_32qNee on User {\n  id\n  eventRating(eventId: $eventId) {\n    id\n    ordinal\n    mu\n    sigma\n  }\n  dupr {\n    doubles\n    doublesReliable\n    doublesReliability\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n    lineUsername\n  }\n  payment {\n    id\n    amount\n    currency\n    status\n    chargeable\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

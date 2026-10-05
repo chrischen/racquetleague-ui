@@ -212,6 +212,10 @@ let make = (
   ~matchHistory: history=NoHistory,
   // Stable key for deriving the service indicator — the match entity's UUID.
   ~serviceKey: option<string>=?,
+  // A DUPR event, where results go to DUPR only with their score: tapping a
+  // team opens the score entry, and long-pressing records the winner alone
+  // (the reverse of the usual).
+  ~scoreFirst: bool=false,
 ) => {
   let ts = Lingui.UtilString.t
 
@@ -269,8 +273,8 @@ let make = (
     ->ignore
   }
 
-  // Handle long-press to open score modal
-  let handleLongPress = (team: winners) => {
+  // Open the score modal, with the pressed team as the winner
+  let openScoreEntry = (team: winners) => {
     let winningTeam = switch team {
     | Left => ScoreModal.Team1
     | Right => ScoreModal.Team2
@@ -278,14 +282,34 @@ let make = (
     setSelectedWinner(_ => Some(winningTeam))
   }
 
-  // Handle regular click to select winner
-  let handleClick = (team: winners) => {
+  // Record the pressed team as the winner, without a score
+  let pickWinner = (team: winners) => {
     let scoreData = switch team {
     | Left => (1., -1.)
     | Right => (-1., 1.)
     }
     handleSave(((team1, team2), Some(scoreData)))
   }
+
+  // The browser still fires a click when a long press is released. With the
+  // gestures reversed that click would open the score entry over the winner
+  // just recorded, so a click this soon after a long press is ignored.
+  let longPressedAt = React.useRef(0.)
+
+  let handleLongPress = (team: winners) =>
+    if scoreFirst {
+      longPressedAt.current = Date.now()
+      pickWinner(team)
+    } else {
+      openScoreEntry(team)
+    }
+
+  let handleClick = (team: winners) =>
+    if !scoreFirst {
+      pickWinner(team)
+    } else if Date.now() -. longPressedAt.current > 700. {
+      openScoreEntry(team)
+    }
 
   // Setup UseLongPress for Team 1
   let options1: UseLongPress.options<unit> = {
