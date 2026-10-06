@@ -119,7 +119,7 @@ msgstr "플레이어 시드 조정"
 msgid "Advance to Next Round"
 msgstr "다음 라운드로 진행"
 
-#: src/components/organisms/EventManager.re.mjs:2699
+#: src/components/organisms/EventManager.re.mjs:2730
 msgid "Advance to Round {0}"
 msgstr "라운드 {0}으로 진행"
 
@@ -135,7 +135,7 @@ msgstr "Alex Johnson"
 msgid "All checked-in players are already in this round"
 msgstr "체크인한 모든 플레이어가 이미 이 라운드에 있습니다"
 
-#: src/components/organisms/EventManager.re.mjs:2530
+#: src/components/organisms/EventManager.re.mjs:2561
 msgid "all up to date"
 msgstr "모두 최신 상태"
 
@@ -290,11 +290,11 @@ msgstr "사용자 지정"
 msgid "Customize from here"
 msgstr "여기서 맞춤 설정"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: OFF"
 msgstr "디버그: 끄기"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: ON"
 msgstr "디버그: 켜기"
 
@@ -334,7 +334,7 @@ msgstr "결정적"
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2602
+#: src/components/organisms/EventManager.re.mjs:2633
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -404,7 +404,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr "이 기기에 저장된 모든 항목이 이미 서버에 동기화되었습니다."
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3040
+#: src/components/organisms/EventManager.re.mjs:3072
 msgid "Export History"
 msgstr "기록 내보내기"
 
@@ -471,7 +471,7 @@ msgid "Generate Draws"
 msgstr "대진 생성"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Generating…"
 msgstr "생성 중…"
 
@@ -491,7 +491,7 @@ msgstr "게스트 이름 (줄당 하나)"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "스캔에 문제가 있으신가요? 클럽 페이지에서 이벤트를 찾아보세요."
 
-#: src/components/organisms/EventManager.re.mjs:3076
+#: src/components/organisms/EventManager.re.mjs:3108
 msgid "Help"
 msgstr "도움말"
 
@@ -500,7 +500,7 @@ msgid "Import"
 msgstr "가져오기"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3050
+#: src/components/organisms/EventManager.re.mjs:3082
 msgid "Import History"
 msgstr "기록 가져오기"
 
@@ -646,7 +646,7 @@ msgstr "휴대폰 카메라를 열고 이 코드를 스캔하여 이벤트에 �
 msgid "Opponent variety"
 msgstr "상대 다양성"
 
-#: src/components/organisms/EventManager.re.mjs:2598
+#: src/components/organisms/EventManager.re.mjs:2629
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "최적화 도구를 사용할 수 없어 이 대진에 표준 매치메이킹을 사용했습니다."
 
@@ -712,7 +712,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr "세션을 관리하기 전에 로그인하세요"
 
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Preparing optimizer…"
 msgstr "최적화 도구 준비 중…"
 
@@ -732,7 +732,7 @@ msgstr "이전 라운드"
 msgid "Print"
 msgstr "인쇄"
 
-#: src/components/organisms/EventManager.re.mjs:2497
+#: src/components/organisms/EventManager.re.mjs:2528
 msgid "Print Draws"
 msgstr "대진표 인쇄"
 
@@ -783,7 +783,7 @@ msgstr "플레이어 교체"
 msgid "Replacing:"
 msgstr "교체 중:"
 
-#: src/components/organisms/EventManager.re.mjs:3059
+#: src/components/organisms/EventManager.re.mjs:3091
 msgid "Reset Storage"
 msgstr "저장소 초기화"
 
@@ -882,7 +882,7 @@ msgstr ""
 "점수가 기록된 경기와 레이팅 조정만 포함됩니다. 다른 기기의 기록 가져오기에 붙"
 "여넣으세요."
 
-#: src/components/organisms/EventManager.re.mjs:2452
+#: src/components/organisms/EventManager.re.mjs:2483
 msgid "Scores Synced!"
 msgstr "점수 동기화됨!"
 
@@ -930,7 +930,7 @@ msgstr "건너뜀, 이 이벤트에 없는 선수"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "코트를 채우기 위해 일부 규칙을 조정해야 했습니다"
 
-#: src/components/organisms/EventManager.re.mjs:3023
+#: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
 msgstr "스포츠 이벤트 대진표"
 
@@ -946,19 +946,19 @@ msgstr "전략"
 msgid "Strategy:"
 msgstr "전략:"
 
-#: src/components/organisms/EventManager.re.mjs:2464
+#: src/components/organisms/EventManager.re.mjs:2495
 msgid "Sync Failed"
 msgstr "동기화 실패"
 
-#: src/components/organisms/EventManager.re.mjs:2428
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Sync Scores"
 msgstr "점수 동기화"
 
-#: src/components/organisms/EventManager.re.mjs:2524
+#: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "동기화됨"
 
-#: src/components/organisms/EventManager.re.mjs:2440
+#: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
 msgstr "동기화 중... {0}%"
 
@@ -1057,7 +1057,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "촘촘한 밴드"
 
-#: src/components/organisms/EventManager.re.mjs:2526
+#: src/components/organisms/EventManager.re.mjs:2557
 msgid "to sync"
 msgstr "동기화 필요"
 

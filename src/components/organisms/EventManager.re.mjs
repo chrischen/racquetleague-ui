@@ -1139,10 +1139,10 @@ function EventManager(props) {
   var match$28 = React.useState(function () {
         return 0;
       });
-  var setRosterRevision = match$28[1];
-  var rosterRevision = match$28[0];
-  var bumpRosterRevision = function () {
-    setRosterRevision(function (prev) {
+  var setLineupRevision = match$28[1];
+  var lineupRevision = match$28[0];
+  var bumpLineupRevision = function () {
+    setLineupRevision(function (prev) {
           return prev + 1 | 0;
         });
   };
@@ -1697,7 +1697,7 @@ function EventManager(props) {
     setIsDirty(function (param) {
           return true;
         });
-    bumpRosterRevision();
+    bumpLineupRevision();
     setCheckedInPlayerIds(function (prev) {
           var newSet = new Set(Array.from(prev.values()));
           if (prev.has(playerId)) {
@@ -1965,16 +1965,16 @@ function EventManager(props) {
           
         }), [historyRevision]);
   React.useEffect((function () {
-          if (!(rosterRevision > 0 && rounds.length > 0)) {
+          if (!(lineupRevision > 0 && rounds.length > 0)) {
             return ;
           }
           var timer = setTimeout((function () {
-                  autoRegenerateFutureRounds("roster changed");
+                  autoRegenerateFutureRounds("lineup changed");
                 }), 600);
           return (function () {
                     clearTimeout(timer);
                   });
-        }), [rosterRevision]);
+        }), [lineupRevision]);
   var handleCourtCountChange = function (count) {
     setCourtCount(function (param) {
           return count;
@@ -2298,9 +2298,10 @@ function EventManager(props) {
           return updated;
         });
     if (genderChanged) {
-      return setIsDirty(function (param) {
-                  return true;
-                });
+      setIsDirty(function (param) {
+            return true;
+          });
+      return bumpLineupRevision();
     }
     
   };
@@ -2376,7 +2377,7 @@ function EventManager(props) {
         });
     EventManagerPersistence.saveCheckedInPlayerIds(data.id, updatedCheckedInIds.concat(newGuestIds));
     if (newGuests.length > 0) {
-      bumpRosterRevision();
+      bumpLineupRevision();
     }
     setShowAddGuestsModal(function (param) {
           return false;
@@ -2906,6 +2907,7 @@ function EventManager(props) {
                             setIsDirty(function (param) {
                                   return true;
                                 });
+                            bumpLineupRevision();
                           }),
                         onClose: (function () {
                             setTeamManagementOpen(function (param) {
@@ -2984,7 +2986,7 @@ function EventManager(props) {
                                               setIsDirty(function (param) {
                                                     return true;
                                                   });
-                                              bumpRosterRevision();
+                                              bumpLineupRevision();
                                             })
                                         });
                             } else {

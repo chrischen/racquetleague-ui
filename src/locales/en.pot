@@ -11281,6 +11281,45 @@ msgstr ""
 msgid "Your card was declined"
 msgstr ""
 
+#: src/components/organisms/PkRSVPSection.re.mjs:759
+msgid "{0} charged"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:760
+msgid "{0} refused"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:879
+msgid ""
+"A declined card is retried only if its player has saved a new one; a payment "
+"waiting on its player's bank is skipped."
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:827
+msgid "Add player"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:774
+msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:771
+msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:839
+#: src/components/organisms/PkRSVPSection.re.mjs:874
+msgid "Charge all payments"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:753
+msgid "Charging…"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:777
+msgid "No saved cards are waiting to be charged."
+msgstr ""
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "We couldn't send the email. Try \"Resend\" in a moment."

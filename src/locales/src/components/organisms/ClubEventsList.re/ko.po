@@ -77,11 +77,11 @@ msgstr "모든 레벨"
 msgid "...more"
 msgstr "...더 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:786
+#: src/components/organisms/PkRSVPSection.re.mjs:856
 msgid "· {0} pending"
 msgstr "· {0} 대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:784
+#: src/components/organisms/PkRSVPSection.re.mjs:854
 msgid "· +{0} waitlist"
 msgstr "· +{0} 대기자"
 
@@ -106,6 +106,10 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
 msgstr "{0}자 남음"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:759
+msgid "{0} charged"
+msgstr "{0}건 결제 완료"
 
 #: src/components/molecules/EventBookings.re.mjs:93
 msgid "{0} confirmed"
@@ -145,7 +149,7 @@ msgstr "{0}개 이벤트"
 msgid "{0} events"
 msgstr "{0}개 이벤트"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:781
+#: src/components/organisms/PkRSVPSection.re.mjs:851
 msgid "{0} joined"
 msgstr "{0} 참가함"
 
@@ -184,6 +188,10 @@ msgstr "{0}명"
 #: src/components/molecules/PlayIntentRow.re.mjs:334
 msgid "{0} players"
 msgstr "{0}명"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:760
+msgid "{0} refused"
+msgstr "{0}건 거절됨"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:344
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
@@ -257,13 +265,21 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← 이전"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:898
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 스킬"
 
 #: src/components/molecules/EventBookings.re.mjs:53
 msgid "1 court reservation"
 msgstr "코트 예약 1건"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:879
+msgid ""
+"A declined card is retried only if its player has saved a new one; a payment "
+"waiting on its player's bank is skipped."
+msgstr ""
+"거절된 카드는 해당 선수가 새 카드를 저장한 경우에만 재시도되며, 선수의 은행 "
+"승인을 기다리는 결제는 건너뜁니다."
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
@@ -288,6 +304,10 @@ msgstr "개인 메시지를 남겨보세요 — 초대장에 표시됩니다."
 #: src/components/pages/PkEventPage.re.mjs:664
 msgid "Add details participants should know before arriving"
 msgstr "참가자가 도착 전에 알아야 할 세부 정보를 추가하세요"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:827
+msgid "Add player"
+msgstr "선수 추가"
 
 #: src/components/organisms/ClubEventsList.re.mjs:601
 msgid "Add to {dayName}"
@@ -391,7 +411,7 @@ msgstr "전체 이벤트 참가 가능"
 msgid "Back to event"
 msgstr "이벤트로 돌아가기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:498
+#: src/components/organisms/PkRSVPSection.re.mjs:537
 msgid "balanced"
 msgstr "균형"
 
@@ -498,6 +518,19 @@ msgstr "자리 확정을 위해 카드 등록 필요"
 msgid "Change times"
 msgstr "시간 변경"
 
+#: src/components/organisms/PkRSVPSection.re.mjs:774
+msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
+msgstr "저장된 카드 {cardCount}장, 총 {chargeAmountLabel}을(를) 결제할까요?"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:771
+msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
+msgstr "저장된 카드 1장, 총 {chargeAmountLabel}을(를) 결제할까요?"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:839
+#: src/components/organisms/PkRSVPSection.re.mjs:874
+msgid "Charge all payments"
+msgstr "모든 결제 청구"
+
 #: src/components/atoms/PaymentIndicator.re.mjs:80
 msgid "Charge failed"
 msgstr "결제 실패"
@@ -505,6 +538,10 @@ msgstr "결제 실패"
 #: src/components/organisms/RsvpOptions.re.mjs:272
 msgid "Charge payment"
 msgstr "결제 청구"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:753
+msgid "Charging…"
+msgstr "결제 중…"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:708
 #: src/components/organisms/EventStickyFooter.re.mjs:816
@@ -519,7 +556,7 @@ msgstr "참가 신청 · {0}"
 msgid "Clear"
 msgstr "지우기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1187
+#: src/components/organisms/PkRSVPSection.re.mjs:1271
 msgid "Clear preview"
 msgstr "미리보기 지우기"
 
@@ -594,7 +631,7 @@ msgstr "결제를 확인하세요"
 msgid "Confirmed"
 msgstr "확인됨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:985
+#: src/components/organisms/PkRSVPSection.re.mjs:1069
 msgid "Confirmed · {0}"
 msgstr "확인됨 · {0}"
 
@@ -618,7 +655,7 @@ msgid "Could not save your profile. Please try again."
 msgstr "프로필을 저장하지 못했습니다. 다시 시도해주세요."
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1283
+#: src/components/organisms/PkRSVPSection.re.mjs:1367
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 msgid "Court"
 msgstr "코트"
@@ -694,8 +731,8 @@ msgstr "편집 완료"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:872
-#: src/components/organisms/PkRSVPSection.re.mjs:889
+#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:973
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -759,12 +796,12 @@ msgstr "경기 점수 입력"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1155
+#: src/components/organisms/PkRSVPSection.re.mjs:1239
 msgid "Evaluating pending requests…"
 msgstr "대기 중인 요청 평가 중…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:494
-#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:533
+#: src/components/organisms/PkRSVPSection.re.mjs:627
 msgid "even"
 msgstr "균등"
 
@@ -1015,8 +1052,8 @@ msgstr "간략히"
 msgid "Level"
 msgstr "레벨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:674
-#: src/components/organisms/PkRSVPSection.re.mjs:695
+#: src/components/organisms/PkRSVPSection.re.mjs:713
+#: src/components/organisms/PkRSVPSection.re.mjs:734
 msgid "LEVEL RESTRICTION"
 msgstr "레벨 제한"
 
@@ -1053,7 +1090,7 @@ msgstr "가능 표시"
 msgid "Matches will be submitted to DUPR."
 msgstr "경기 결과가 DUPR에 제출됩니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:965
 msgid "MEDIAN"
 msgstr "중간값"
 
@@ -1090,7 +1127,7 @@ msgstr "이 이벤트의 모든 참가자에게 메시지 보내기…"
 msgid "Minimum event level"
 msgstr "최소 이벤트 레벨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:501
+#: src/components/organisms/PkRSVPSection.re.mjs:540
 msgid "mixed"
 msgstr "혼합"
 
@@ -1159,6 +1196,10 @@ msgstr "플레이어를 찾을 수 없습니다"
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr "실력 제한 없음. 모든 플레이어 환영."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:777
+msgid "No saved cards are waiting to be charged."
+msgstr "결제 대기 중인 저장된 카드가 없습니다."
 
 #: src/components/organisms/ScoreModal.re.mjs:268
 msgid "No Score"
@@ -1241,7 +1282,7 @@ msgstr "이 시간대의 다른 장소"
 msgid "Other times at {venue}"
 msgstr "{venue}의 다른 시간대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:753
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "Participants"
 msgstr "참가자"
 
@@ -1273,7 +1314,7 @@ msgstr "자리 확정을 위해 결제가 필요합니다"
 msgid "Pending"
 msgstr "대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1122
+#: src/components/organisms/PkRSVPSection.re.mjs:1206
 msgid "Pending · {0}"
 msgstr "대기 중 · {0}"
 
@@ -1289,7 +1330,7 @@ msgstr "이벤트를 주최할 시간대를 선택하세요"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
 
@@ -1324,11 +1365,11 @@ msgstr "플레이오프 드래프트"
 msgid "Presented by"
 msgstr "제공"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1163
+#: src/components/organisms/PkRSVPSection.re.mjs:1247
 msgid "Preview Smart RSVP"
 msgstr "스마트 RSVP 미리보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1163
+#: src/components/organisms/PkRSVPSection.re.mjs:1247
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
@@ -1432,11 +1473,11 @@ msgstr "이 RSVP 제거"
 msgid "Repeat"
 msgstr "반복"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:678
+#: src/components/organisms/PkRSVPSection.re.mjs:717
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "필수: DUPR {minDuprStr}+"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:699
+#: src/components/organisms/PkRSVPSection.re.mjs:738
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "참가하려면 DUPR {minDuprStr}+ 필요"
 
@@ -1452,7 +1493,7 @@ msgstr "결과가 경쟁 레이팅에 제출됩니다."
 msgid "Retry charge"
 msgstr "결제 재시도"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1138
+#: src/components/organisms/PkRSVPSection.re.mjs:1222
 msgid "Review {0} pending requests with swipe cards"
 msgstr "스와이프 카드로 대기 중인 요청 {0}건 검토"
 
@@ -1477,7 +1518,7 @@ msgstr "라운드 로빈 대진"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1155
+#: src/components/organisms/PkRSVPSection.re.mjs:1239
 msgid "Run Smart RSVP now"
 msgstr "지금 스마트 RSVP 실행"
 
@@ -1604,18 +1645,18 @@ msgstr "건너뛰기"
 msgid "Skip {0}"
 msgstr "{0} 건너뛰기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:649
+#: src/components/organisms/PkRSVPSection.re.mjs:688
 msgid "SMART RSVP"
 msgstr "스마트 RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1185
+#: src/components/organisms/PkRSVPSection.re.mjs:1269
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "스마트 RSVP가 대기 중인 요청 {1}건 중 {0}건을 수락합니다. 아래에 표시되어 있"
 "습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Smart Waitlist"
 msgstr "스마트 대기자 명단"
 
@@ -1635,7 +1676,7 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "SORTED BY START TIME"
 msgstr "시작 시간 순 정렬"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:942
+#: src/components/organisms/PkRSVPSection.re.mjs:1026
 msgid "SPREAD"
 msgstr "분산"
 
@@ -1663,7 +1704,7 @@ msgstr "왼쪽으로 스와이프하면 대기 유지 · 오른쪽으로 스와�
 msgid "Swipe left to skip · right to invite"
 msgstr "왼쪽으로 스와이프하여 건너뛰기 · 오른쪽으로 초대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1136
+#: src/components/organisms/PkRSVPSection.re.mjs:1220
 msgid "Swipe review"
 msgstr "스와이프 검토"
 
@@ -1792,7 +1833,7 @@ msgstr "종목이 다른 이벤트가 있습니다."
 msgid "These events don't all belong to this club."
 msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:653
+#: src/components/organisms/PkRSVPSection.re.mjs:692
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -1871,11 +1912,11 @@ msgstr "오늘"
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:864
+#: src/components/organisms/PkRSVPSection.re.mjs:948
 msgid "TOP 6 AVG"
 msgstr "상위6평균"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:827
+#: src/components/organisms/PkRSVPSection.re.mjs:911
 msgid "Top court DUPR"
 msgstr "최고 코트 DUPR"
 
@@ -1936,7 +1977,7 @@ msgstr "이벤트 보기"
 msgid "View Full Draws"
 msgstr "전체 대진 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "View less"
 msgstr "간략히 보기"
 
@@ -1948,7 +1989,7 @@ msgstr "메시지 스레드 보기"
 msgid "View message thread with {name}"
 msgstr "{name}님과의 메시지 스레드 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "View more"
 msgstr "더 보기"
 
@@ -1983,7 +2024,7 @@ msgstr "은행 응답 대기 중…"
 msgid "Waitlist"
 msgstr "대기자 명단"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1138
 msgid "Waitlist · {0}"
 msgstr "대기자 명단 · {0}"
 
@@ -2035,7 +2076,7 @@ msgstr "참가 취소"
 msgid "Withdrawing..."
 msgstr "취소 중..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1230
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Would be admitted"
 msgstr "수락 예정"
 
@@ -2120,7 +2161,7 @@ msgstr "카드사에서 이 결제의 확인을 요구합니다"
 msgid "Your card was declined"
 msgstr "카드가 거절되었습니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:682
+#: src/components/organisms/PkRSVPSection.re.mjs:721
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

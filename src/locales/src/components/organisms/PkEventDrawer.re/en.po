@@ -17,11 +17,11 @@ msgstr ""
 msgid "...more"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:786
+#: src/components/organisms/PkRSVPSection.re.mjs:856
 msgid "· {0} pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:784
+#: src/components/organisms/PkRSVPSection.re.mjs:854
 msgid "· +{0} waitlist"
 msgstr ""
 
@@ -32,6 +32,10 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:759
+msgid "{0} charged"
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:93
@@ -60,7 +64,7 @@ msgstr ""
 msgid "{0} courts"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:781
+#: src/components/organisms/PkRSVPSection.re.mjs:851
 msgid "{0} joined"
 msgstr ""
 
@@ -74,6 +78,10 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:79
 msgid "{0} more characters needed"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:760
+msgid "{0} refused"
 msgstr ""
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
@@ -118,12 +126,16 @@ msgstr ""
 msgid "{position} in queue"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:898
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid "♂/♀ SKILL"
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:53
 msgid "1 court reservation"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:879
+msgid "A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped."
 msgstr ""
 
 #: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
@@ -152,6 +164,10 @@ msgstr ""
 
 #: src/components/pages/PkEventPage.re.mjs:664
 msgid "Add details participants should know before arriving"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:827
+msgid "Add player"
 msgstr ""
 
 #: src/components/molecules/LevelPicker.re.mjs:42
@@ -220,7 +236,7 @@ msgstr ""
 msgid "Back to event"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:498
+#: src/components/organisms/PkRSVPSection.re.mjs:537
 msgid "balanced"
 msgstr ""
 
@@ -314,12 +330,29 @@ msgstr ""
 msgid "Card required to confirm your spot"
 msgstr ""
 
+#: src/components/organisms/PkRSVPSection.re.mjs:774
+msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:771
+msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:839
+#: src/components/organisms/PkRSVPSection.re.mjs:874
+msgid "Charge all payments"
+msgstr ""
+
 #: src/components/atoms/PaymentIndicator.re.mjs:80
 msgid "Charge failed"
 msgstr ""
 
 #: src/components/organisms/RsvpOptions.re.mjs:272
 msgid "Charge payment"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:753
+msgid "Charging…"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:708
@@ -331,7 +364,7 @@ msgstr ""
 msgid "Claim spot · {0}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1187
+#: src/components/organisms/PkRSVPSection.re.mjs:1271
 msgid "Clear preview"
 msgstr ""
 
@@ -409,7 +442,7 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:985
+#: src/components/organisms/PkRSVPSection.re.mjs:1069
 msgid "Confirmed · {0}"
 msgstr ""
 
@@ -433,7 +466,7 @@ msgid "Could not save your profile. Please try again."
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1283
+#: src/components/organisms/PkRSVPSection.re.mjs:1367
 msgid "Court"
 msgstr ""
 
@@ -512,8 +545,8 @@ msgstr ""
 msgid "doubles"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:872
-#: src/components/organisms/PkRSVPSection.re.mjs:889
+#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:973
 msgid "DUPR"
 msgstr ""
 
@@ -573,12 +606,12 @@ msgstr ""
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1155
+#: src/components/organisms/PkRSVPSection.re.mjs:1239
 msgid "Evaluating pending requests…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:494
-#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:533
+#: src/components/organisms/PkRSVPSection.re.mjs:627
 msgid "even"
 msgstr ""
 
@@ -780,8 +813,8 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:674
-#: src/components/organisms/PkRSVPSection.re.mjs:695
+#: src/components/organisms/PkRSVPSection.re.mjs:713
+#: src/components/organisms/PkRSVPSection.re.mjs:734
 msgid "LEVEL RESTRICTION"
 msgstr ""
 
@@ -814,7 +847,7 @@ msgstr ""
 msgid "Matches will be submitted to DUPR."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:965
 msgid "MEDIAN"
 msgstr ""
 
@@ -838,7 +871,7 @@ msgstr ""
 msgid "Message everyone in this event…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:501
+#: src/components/organisms/PkRSVPSection.re.mjs:540
 msgid "mixed"
 msgstr ""
 
@@ -882,6 +915,10 @@ msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:777
+msgid "No saved cards are waiting to be charged."
 msgstr ""
 
 #: src/components/organisms/ScoreModal.re.mjs:268
@@ -950,7 +987,7 @@ msgstr ""
 msgid "Other times at {venue}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:753
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "Participants"
 msgstr ""
 
@@ -986,7 +1023,7 @@ msgstr ""
 msgid "Payment required to confirm your spot"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1122
+#: src/components/organisms/PkRSVPSection.re.mjs:1206
 msgid "Pending · {0}"
 msgstr ""
 
@@ -998,7 +1035,7 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Placing on the waitlist…"
 msgstr ""
 
@@ -1026,11 +1063,11 @@ msgstr ""
 msgid "Presented by"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1163
+#: src/components/organisms/PkRSVPSection.re.mjs:1247
 msgid "Preview Smart RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1163
+#: src/components/organisms/PkRSVPSection.re.mjs:1247
 msgid "Previewing…"
 msgstr ""
 
@@ -1119,11 +1156,11 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:678
+#: src/components/organisms/PkRSVPSection.re.mjs:717
 msgid "Required: DUPR {minDuprStr}+"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:699
+#: src/components/organisms/PkRSVPSection.re.mjs:738
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr ""
 
@@ -1139,7 +1176,7 @@ msgstr ""
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1138
+#: src/components/organisms/PkRSVPSection.re.mjs:1222
 msgid "Review {0} pending requests with swipe cards"
 msgstr ""
 
@@ -1168,7 +1205,7 @@ msgstr ""
 #~ msgid "Run Smart RSVP (best-fit, test)"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1155
+#: src/components/organisms/PkRSVPSection.re.mjs:1239
 msgid "Run Smart RSVP now"
 msgstr ""
 
@@ -1279,15 +1316,15 @@ msgstr ""
 msgid "Skip {0}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:649
+#: src/components/organisms/PkRSVPSection.re.mjs:688
 msgid "SMART RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1185
+#: src/components/organisms/PkRSVPSection.re.mjs:1269
 msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Smart Waitlist"
 msgstr ""
 
@@ -1299,7 +1336,7 @@ msgstr ""
 #~ msgid "Sponsor logo"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:942
+#: src/components/organisms/PkRSVPSection.re.mjs:1026
 msgid "SPREAD"
 msgstr ""
 
@@ -1319,7 +1356,7 @@ msgstr ""
 msgid "Swipe left to skip · right to invite"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1136
+#: src/components/organisms/PkRSVPSection.re.mjs:1220
 msgid "Swipe review"
 msgstr ""
 
@@ -1384,7 +1421,7 @@ msgstr ""
 #~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:653
+#: src/components/organisms/PkRSVPSection.re.mjs:692
 msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
 msgstr ""
 
@@ -1432,11 +1469,11 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:864
+#: src/components/organisms/PkRSVPSection.re.mjs:948
 msgid "TOP 6 AVG"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:827
+#: src/components/organisms/PkRSVPSection.re.mjs:911
 msgid "Top court DUPR"
 msgstr ""
 
@@ -1493,7 +1530,7 @@ msgstr ""
 msgid "View Full Draws"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "View less"
 msgstr ""
 
@@ -1505,7 +1542,7 @@ msgstr ""
 msgid "View message thread with {name}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:838
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "View more"
 msgstr ""
 
@@ -1540,7 +1577,7 @@ msgstr ""
 msgid "Waiting for your bank…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1138
 msgid "Waitlist · {0}"
 msgstr ""
 
@@ -1572,7 +1609,7 @@ msgstr ""
 msgid "Withdrawing..."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1230
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Would be admitted"
 msgstr ""
 
@@ -1624,7 +1661,7 @@ msgstr ""
 msgid "Your card was declined"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:682
+#: src/components/organisms/PkRSVPSection.re.mjs:721
 msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 msgstr ""
 

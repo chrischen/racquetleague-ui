@@ -1028,13 +1028,16 @@ let make = (
   let (historyRevision, setHistoryRevision) = React.useState(() => 0)
   let bumpHistoryRevision = () => setHistoryRevision(prev => prev + 1)
 
-  // Bumped whenever the *roster* changes — a player checked in or out, a
-  // guest added or removed. The rounds ahead were drawn for a different set of
-  // players, so they are stale for every strategy, not only the
-  // skill-sensitive ones. Separate from `historyRevision` so each can carry
-  // its own rule; a counter so two check-ins in a row both count.
-  let (rosterRevision, setRosterRevision) = React.useState(() => 0)
-  let bumpRosterRevision = () => setRosterRevision(prev => prev + 1)
+  // Bumped whenever the *lineup* changes — who is here and how they may be
+  // paired: a player checked in or out, a guest added or removed, teams or
+  // anti-teams edited, a player's gender corrected. The rounds ahead were
+  // drawn for a different set of players or under different pairing rules,
+  // so they are stale for every strategy, not only the skill-sensitive ones.
+  // Separate from `historyRevision` so each can carry its own rule, and from
+  // `isDirty`, which the settings (courts, strategy, weights, seed) light
+  // for a manual update. A counter, so two changes in a row both count.
+  let (lineupRevision, setLineupRevision) = React.useState(() => 0)
+  let bumpLineupRevision = () => setLineupRevision(prev => prev + 1)
 
   // Only the newest generation request may write to `rounds`. Without this a
   // slow first solve — the one that also waits on the ~3 MB wasm download — can
@@ -1650,11 +1653,11 @@ let make = (
     })
   }
 
-  // Toggle player check-in. The rounds ahead are redrawn for the new roster
-  // (see rosterRevision); `isDirty` keeps the button lit meanwhile.
+  // Toggle player check-in. The rounds ahead are redrawn for the new lineup
+  // (see lineupRevision); `isDirty` keeps the button lit meanwhile.
   let handleToggleCheckin = (playerId: string) => {
     setIsDirty(_ => true)
-    bumpRosterRevision()
+    bumpLineupRevision()
     setCheckedInPlayerIds(prev => {
       let newSet = Set.fromArray(prev->Set.values->Array.fromIterator)
       if prev->Set.has(playerId) {
@@ -2036,24 +2039,25 @@ let make = (
     None
   }, [historyRevision])
 
-  // Auto-regenerate future rounds when the roster changes — a player checked
-  // in or out, a guest added or removed. Every strategy qualifies: a player
-  // who has left is still drawn into the rounds ahead, and one who has just
-  // arrived is not in them, whatever the strategy. Only once rounds exist;
-  // before the first Generate, check-ins just assemble the pool. The arrivals
+  // Auto-regenerate future rounds when the lineup changes — a player checked
+  // in or out, a guest added or removed, teams or anti-teams edited, a gender
+  // corrected. Every strategy qualifies: a player who has left is still drawn
+  // into the rounds ahead, one who has just arrived is not in them, and a new
+  // team or anti-team is not honoured, whatever the strategy. Only once rounds
+  // exist; before the first Generate, these just set up the pool. The arrivals
   // at the start of a night come in bursts, so a short wait coalesces them
   // into one redraw rather than a solver run per tap.
   React.useEffect1(() => {
-    if rosterRevision > 0 && rounds->Array.length > 0 {
+    if lineupRevision > 0 && rounds->Array.length > 0 {
       let timer = Js.Global.setTimeout(
-        () => autoRegenerateFutureRounds(~reason="roster changed"),
+        () => autoRegenerateFutureRounds(~reason="lineup changed"),
         600,
       )
       Some(() => Js.Global.clearTimeout(timer))
     } else {
       None
     }
-  }, [rosterRevision])
+  }, [lineupRevision])
 
   // Handle court count change
   let handleCourtCountChange = (count: int) => {
@@ -2386,10 +2390,12 @@ let make = (
       updated
     })
 
-    // Mark as dirty only if gender changed
-    // Gender changes affect match generation (e.g., for gender-mixed doubles)
+    // Only a gender change touches the draw (mixed doubles, the solver's
+    // gender balance): the rounds ahead are redrawn for it (see
+    // lineupRevision). A name or payment is display only.
     if genderChanged {
       setIsDirty(_ => true)
+      bumpLineupRevision()
     }
   }
 
@@ -2463,7 +2469,7 @@ let make = (
 
     // They are checked in, so the rounds ahead are redrawn with them.
     if newGuests->Array.length > 0 {
-      bumpRosterRevision()
+      bumpLineupRevision()
     }
 
     // Close modal
@@ -2518,9 +2524,9 @@ let make = (
       checkedInPlayerIds->Set.values->Array.fromIterator->Array.filter(id => id != playerId),
     )
 
-    // The rounds ahead are redrawn without them (see rosterRevision).
+    // The rounds ahead are redrawn without them (see lineupRevision).
     setIsDirty(_ => true)
-    bumpRosterRevision()
+    bumpLineupRevision()
   }
 
   // Convert teams from NonEmptyArray to TeamManagementModal.teamData format
@@ -2593,7 +2599,10 @@ let make = (
             EventManagerPersistence.saveAntiTeams(data.id, newAntiTeams, ~names=newAntiTeamNames)
 
             setTeamManagementOpen(_ => false)
+            // Teams and anti-teams are pairing rules the rounds ahead must
+            // honour, so they are redrawn (see lineupRevision).
             setIsDirty(_ => true)
+            bumpLineupRevision()
           }}
           onClose={() => setTeamManagementOpen(_ => false)}
         />

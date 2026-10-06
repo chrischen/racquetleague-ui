@@ -119,7 +119,7 @@ msgstr "Điều chỉnh hạt giống người chơi"
 msgid "Advance to Next Round"
 msgstr "Tiến lên vòng tiếp theo"
 
-#: src/components/organisms/EventManager.re.mjs:2699
+#: src/components/organisms/EventManager.re.mjs:2730
 msgid "Advance to Round {0}"
 msgstr "Tiến lên vòng {0}"
 
@@ -135,7 +135,7 @@ msgstr "Alex Johnson"
 msgid "All checked-in players are already in this round"
 msgstr "Tất cả người chơi đã check-in đều ở trong vòng này"
 
-#: src/components/organisms/EventManager.re.mjs:2530
+#: src/components/organisms/EventManager.re.mjs:2561
 msgid "all up to date"
 msgstr "đã cập nhật"
 
@@ -290,11 +290,11 @@ msgstr "Tùy chỉnh"
 msgid "Customize from here"
 msgstr "Tùy chỉnh từ đây"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: OFF"
 msgstr "Gỡ lỗi: TẮT"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: ON"
 msgstr "Gỡ lỗi: BẬT"
 
@@ -334,7 +334,7 @@ msgstr "Xác định"
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2602
+#: src/components/organisms/EventManager.re.mjs:2633
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
@@ -406,7 +406,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr "Mọi thứ được lưu trên thiết bị này đã được đồng bộ lên máy chủ."
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3040
+#: src/components/organisms/EventManager.re.mjs:3072
 msgid "Export History"
 msgstr "Xuất lịch sử"
 
@@ -475,7 +475,7 @@ msgid "Generate Draws"
 msgstr "Tạo bốc thăm"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Generating…"
 msgstr "Đang tạo…"
 
@@ -495,7 +495,7 @@ msgstr "Tên khách (mỗi tên một dòng)"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "Gặp sự cố khi quét mã? Hãy thử tìm sự kiện từ trang câu lạc bộ."
 
-#: src/components/organisms/EventManager.re.mjs:3076
+#: src/components/organisms/EventManager.re.mjs:3108
 msgid "Help"
 msgstr "Trợ giúp"
 
@@ -504,7 +504,7 @@ msgid "Import"
 msgstr "Nhập"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3050
+#: src/components/organisms/EventManager.re.mjs:3082
 msgid "Import History"
 msgstr "Nhập lịch sử"
 
@@ -650,7 +650,7 @@ msgstr "Mở camera điện thoại, quét mã này và tham gia sự kiện."
 msgid "Opponent variety"
 msgstr "Đa dạng đối thủ"
 
-#: src/components/organisms/EventManager.re.mjs:2598
+#: src/components/organisms/EventManager.re.mjs:2629
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 "Trình tối ưu không khả dụng — đã dùng ghép cặp tiêu chuẩn cho lịch này."
@@ -718,7 +718,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr "vui lòng đăng nhập trước khi quản lý phiên"
 
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Preparing optimizer…"
 msgstr "Đang chuẩn bị trình tối ưu…"
 
@@ -738,7 +738,7 @@ msgstr "Vòng trước"
 msgid "Print"
 msgstr "In"
 
-#: src/components/organisms/EventManager.re.mjs:2497
+#: src/components/organisms/EventManager.re.mjs:2528
 msgid "Print Draws"
 msgstr "In Bảng Đấu"
 
@@ -790,7 +790,7 @@ msgstr "Thay thế người chơi"
 msgid "Replacing:"
 msgstr "Đang thay thế:"
 
-#: src/components/organisms/EventManager.re.mjs:3059
+#: src/components/organisms/EventManager.re.mjs:3091
 msgid "Reset Storage"
 msgstr "Đặt lại bộ nhớ"
 
@@ -889,7 +889,7 @@ msgstr ""
 "Chỉ gồm các trận đã ghi điểm và điều chỉnh xếp hạng. Dán nội dung này vào "
 "Nhập lịch sử trên thiết bị khác."
 
-#: src/components/organisms/EventManager.re.mjs:2452
+#: src/components/organisms/EventManager.re.mjs:2483
 msgid "Scores Synced!"
 msgstr "Điểm số đã được đồng bộ!"
 
@@ -937,7 +937,7 @@ msgstr "Đã bỏ qua, người chơi không thuộc sự kiện này"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "Một số quy tắc đã phải linh hoạt để lấp đầy các sân"
 
-#: src/components/organisms/EventManager.re.mjs:3023
+#: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
 msgstr "Kết Quả Sự Kiện Thể Thao"
 
@@ -953,19 +953,19 @@ msgstr "chiến lược"
 msgid "Strategy:"
 msgstr "Chiến lược:"
 
-#: src/components/organisms/EventManager.re.mjs:2464
+#: src/components/organisms/EventManager.re.mjs:2495
 msgid "Sync Failed"
 msgstr "Đồng bộ thất bại"
 
-#: src/components/organisms/EventManager.re.mjs:2428
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Sync Scores"
 msgstr "Đồng bộ điểm số"
 
-#: src/components/organisms/EventManager.re.mjs:2524
+#: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "đã đồng bộ"
 
-#: src/components/organisms/EventManager.re.mjs:2440
+#: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
 msgstr "Đang đồng bộ... {0}%"
 
@@ -1064,7 +1064,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "Dải trình độ hẹp"
 
-#: src/components/organisms/EventManager.re.mjs:2526
+#: src/components/organisms/EventManager.re.mjs:2557
 msgid "to sync"
 msgstr "cần đồng bộ"
 

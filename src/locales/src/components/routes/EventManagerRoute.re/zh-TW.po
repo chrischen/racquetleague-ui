@@ -119,7 +119,7 @@ msgstr "調整球員種子"
 msgid "Advance to Next Round"
 msgstr "前進至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2699
+#: src/components/organisms/EventManager.re.mjs:2730
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 輪"
 
@@ -135,7 +135,7 @@ msgstr "亞歷克斯·約翰遜"
 msgid "All checked-in players are already in this round"
 msgstr "所有已報到的球員都已在這個回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2530
+#: src/components/organisms/EventManager.re.mjs:2561
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -290,11 +290,11 @@ msgstr "自訂"
 msgid "Customize from here"
 msgstr "從此處自訂"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: OFF"
 msgstr "調試：關閉"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: ON"
 msgstr "調試：開啟"
 
@@ -334,7 +334,7 @@ msgstr "確定性"
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2602
+#: src/components/organisms/EventManager.re.mjs:2633
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -404,7 +404,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr "此裝置上儲存的所有內容已同步至伺服器。"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3040
+#: src/components/organisms/EventManager.re.mjs:3072
 msgid "Export History"
 msgstr "匯出紀錄"
 
@@ -469,7 +469,7 @@ msgid "Generate Draws"
 msgstr "生成對戰表"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -489,7 +489,7 @@ msgstr "訪客姓名（每行一個）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "掃描有問題嗎？請嘗試從俱樂部頁面尋找活動。"
 
-#: src/components/organisms/EventManager.re.mjs:3076
+#: src/components/organisms/EventManager.re.mjs:3108
 msgid "Help"
 msgstr "說明"
 
@@ -498,7 +498,7 @@ msgid "Import"
 msgstr "匯入"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3050
+#: src/components/organisms/EventManager.re.mjs:3082
 msgid "Import History"
 msgstr "匯入紀錄"
 
@@ -644,7 +644,7 @@ msgstr "開啟手機相機，掃描此碼並加入活動。"
 msgid "Opponent variety"
 msgstr "對手多樣性"
 
-#: src/components/organisms/EventManager.re.mjs:2598
+#: src/components/organisms/EventManager.re.mjs:2629
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "最佳化工具無法使用——此籤表改用標準配對機制。"
 
@@ -707,7 +707,7 @@ msgstr "球員將被分為技能水平相似的組別，以技能平衡的隊伍
 msgid "please login before managing the session"
 msgstr "請在管理會話之前登入"
 
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Preparing optimizer…"
 msgstr "正在準備最佳化工具…"
 
@@ -727,7 +727,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "列印"
 
-#: src/components/organisms/EventManager.re.mjs:2497
+#: src/components/organisms/EventManager.re.mjs:2528
 msgid "Print Draws"
 msgstr "列印賽程"
 
@@ -777,7 +777,7 @@ msgstr "替換球員"
 msgid "Replacing:"
 msgstr "替換："
 
-#: src/components/organisms/EventManager.re.mjs:3059
+#: src/components/organisms/EventManager.re.mjs:3091
 msgid "Reset Storage"
 msgstr "重置儲存空間"
 
@@ -873,7 +873,7 @@ msgid ""
 "on another device."
 msgstr "僅包含已計分的比賽與評分調整。請將此內容貼到另一部裝置的「匯入紀錄」。"
 
-#: src/components/organisms/EventManager.re.mjs:2452
+#: src/components/organisms/EventManager.re.mjs:2483
 msgid "Scores Synced!"
 msgstr "比分已同步！"
 
@@ -921,7 +921,7 @@ msgstr "已略過，球員不在此活動中"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "為填滿球場，部分規則須彈性調整"
 
-#: src/components/organisms/EventManager.re.mjs:3023
+#: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
 msgstr "運動賽事籤表"
 
@@ -937,19 +937,19 @@ msgstr "策略"
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2464
+#: src/components/organisms/EventManager.re.mjs:2495
 msgid "Sync Failed"
 msgstr "同步失敗"
 
-#: src/components/organisms/EventManager.re.mjs:2428
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2524
+#: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "已同步"
 
-#: src/components/organisms/EventManager.re.mjs:2440
+#: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
@@ -1043,7 +1043,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "緊密分組"
 
-#: src/components/organisms/EventManager.re.mjs:2526
+#: src/components/organisms/EventManager.re.mjs:2557
 msgid "to sync"
 msgstr "待同步"
 

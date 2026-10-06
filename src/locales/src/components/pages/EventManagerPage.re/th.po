@@ -119,7 +119,7 @@ msgstr "ปรับซีดผู้เล่น"
 msgid "Advance to Next Round"
 msgstr "ไปยังรอบถัดไป"
 
-#: src/components/organisms/EventManager.re.mjs:2699
+#: src/components/organisms/EventManager.re.mjs:2730
 msgid "Advance to Round {0}"
 msgstr "ไปยังรอบ {0}"
 
@@ -135,7 +135,7 @@ msgstr "อเล็กซ์ จอห์นสัน"
 msgid "All checked-in players are already in this round"
 msgstr "ผู้เล่นที่เช็คอินแล้วมีอยู่ในรอบนี้ทั้งหมดแล้ว"
 
-#: src/components/organisms/EventManager.re.mjs:2530
+#: src/components/organisms/EventManager.re.mjs:2561
 msgid "all up to date"
 msgstr "ทุกอย่างเป็นปัจจุบัน"
 
@@ -290,11 +290,11 @@ msgstr "กำหนดเอง"
 msgid "Customize from here"
 msgstr "ปรับแต่งจากนี้"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: OFF"
 msgstr "ดีบัก: ปิด"
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: ON"
 msgstr "ดีบัก: เปิด"
 
@@ -334,7 +334,7 @@ msgstr "กำหนดแน่นอน"
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2602
+#: src/components/organisms/EventManager.re.mjs:2633
 msgid "Dismiss"
 msgstr "ปิด"
 
@@ -404,7 +404,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr "ทุกอย่างที่จัดเก็บบนอุปกรณ์นี้ได้ซิงค์กับเซิร์ฟเวอร์แล้ว"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3040
+#: src/components/organisms/EventManager.re.mjs:3072
 msgid "Export History"
 msgstr "ส่งออกประวัติ"
 
@@ -469,7 +469,7 @@ msgid "Generate Draws"
 msgstr "สร้างคู่แข่ง"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Generating…"
 msgstr "กำลังสร้าง…"
 
@@ -489,7 +489,7 @@ msgstr "ชื่อแขก (หนึ่งชื่อต่อบรรท�
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "สแกนไม่ได้ใช่ไหม? ลองค้นหากิจกรรมจากหน้าคลับ"
 
-#: src/components/organisms/EventManager.re.mjs:3076
+#: src/components/organisms/EventManager.re.mjs:3108
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
@@ -498,7 +498,7 @@ msgid "Import"
 msgstr "นำเข้า"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3050
+#: src/components/organisms/EventManager.re.mjs:3082
 msgid "Import History"
 msgstr "นำเข้าประวัติ"
 
@@ -643,7 +643,7 @@ msgstr "เปิดกล้องโทรศัพท์ สแกนโค�
 msgid "Opponent variety"
 msgstr "ความหลากหลายของคู่แข่ง"
 
-#: src/components/organisms/EventManager.re.mjs:2598
+#: src/components/organisms/EventManager.re.mjs:2629
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "ไม่สามารถใช้ตัวเพิ่มประสิทธิภาพได้ — ใช้การจับคู่มาตรฐานแทน"
 
@@ -706,7 +706,7 @@ msgstr "ผู้เล่นจะถูกแบ่งเป็นกลุ่
 msgid "please login before managing the session"
 msgstr "กรุณาล็อคอินก่อนจัดการเซสชั่น"
 
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Preparing optimizer…"
 msgstr "กำลังเตรียมตัวเพิ่มประสิทธิภาพ…"
 
@@ -726,7 +726,7 @@ msgstr "รอบก่อนหน้า"
 msgid "Print"
 msgstr "พิมพ์"
 
-#: src/components/organisms/EventManager.re.mjs:2497
+#: src/components/organisms/EventManager.re.mjs:2528
 msgid "Print Draws"
 msgstr "พิมพ์ตารางการแข่งขัน"
 
@@ -776,7 +776,7 @@ msgstr "เปลี่ยนผู้เล่น"
 msgid "Replacing:"
 msgstr "กำลังเปลี่ยน:"
 
-#: src/components/organisms/EventManager.re.mjs:3059
+#: src/components/organisms/EventManager.re.mjs:3091
 msgid "Reset Storage"
 msgstr "รีเซ็ตที่เก็บข้อมูล"
 
@@ -871,7 +871,7 @@ msgid ""
 "on another device."
 msgstr "เฉพาะแมตช์ที่บันทึกคะแนนแล้วและการปรับเรตติ้ง วางข้อมูลนี้ในเมนูนำเข้าประวัติบนอุปกรณ์อื่น"
 
-#: src/components/organisms/EventManager.re.mjs:2452
+#: src/components/organisms/EventManager.re.mjs:2483
 msgid "Scores Synced!"
 msgstr "ซิงค์คะแนนเรียบร้อยแล้ว!"
 
@@ -919,7 +919,7 @@ msgstr "ข้าม เพราะผู้เล่นไม่ได้อ�
 msgid "Some rules had to be bent to fill the courts"
 msgstr "ต้องผ่อนปรนกฎบางข้อเพื่อให้ครบสนาม"
 
-#: src/components/organisms/EventManager.re.mjs:3023
+#: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
 msgstr "ตารางการแข่งขันกีฬา"
 
@@ -935,19 +935,19 @@ msgstr "กลยุทธ์"
 msgid "Strategy:"
 msgstr "กลยุทธ์:"
 
-#: src/components/organisms/EventManager.re.mjs:2464
+#: src/components/organisms/EventManager.re.mjs:2495
 msgid "Sync Failed"
 msgstr "ซิงค์ล้มเหลว"
 
-#: src/components/organisms/EventManager.re.mjs:2428
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Sync Scores"
 msgstr "ซิงค์คะแนน"
 
-#: src/components/organisms/EventManager.re.mjs:2524
+#: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr "ซิงค์แล้ว"
 
-#: src/components/organisms/EventManager.re.mjs:2440
+#: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
 msgstr "กำลังซิงค์... {0}%"
 
@@ -1042,7 +1042,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "กลุ่มระดับทักษะแคบ"
 
-#: src/components/organisms/EventManager.re.mjs:2526
+#: src/components/organisms/EventManager.re.mjs:2557
 msgid "to sync"
 msgstr "ที่จะซิงค์"
 

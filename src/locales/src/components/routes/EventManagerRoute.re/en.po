@@ -127,7 +127,7 @@ msgstr ""
 msgid "Advance to Next Round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2699
+#: src/components/organisms/EventManager.re.mjs:2730
 msgid "Advance to Round {0}"
 msgstr ""
 
@@ -143,7 +143,7 @@ msgstr ""
 msgid "All checked-in players are already in this round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2530
+#: src/components/organisms/EventManager.re.mjs:2561
 msgid "all up to date"
 msgstr ""
 
@@ -339,11 +339,11 @@ msgstr ""
 msgid "Customize from here"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: OFF"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3088
+#: src/components/organisms/EventManager.re.mjs:3120
 msgid "Debug: ON"
 msgstr ""
 
@@ -387,7 +387,7 @@ msgstr ""
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2602
+#: src/components/organisms/EventManager.re.mjs:2633
 msgid "Dismiss"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3040
+#: src/components/organisms/EventManager.re.mjs:3072
 msgid "Export History"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Generating…"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3076
+#: src/components/organisms/EventManager.re.mjs:3108
 msgid "Help"
 msgstr ""
 
@@ -558,7 +558,7 @@ msgid "Import"
 msgstr ""
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3050
+#: src/components/organisms/EventManager.re.mjs:3082
 msgid "Import History"
 msgstr ""
 
@@ -712,7 +712,7 @@ msgstr ""
 #~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2598
+#: src/components/organisms/EventManager.re.mjs:2629
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 
@@ -776,7 +776,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:1995
+#: src/components/organisms/EventManager.re.mjs:2023
 msgid "Preparing optimizer…"
 msgstr ""
 
@@ -800,7 +800,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2497
+#: src/components/organisms/EventManager.re.mjs:2528
 msgid "Print Draws"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3059
+#: src/components/organisms/EventManager.re.mjs:3091
 msgid "Reset Storage"
 msgstr ""
 
@@ -960,7 +960,7 @@ msgstr ""
 msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2452
+#: src/components/organisms/EventManager.re.mjs:2483
 msgid "Scores Synced!"
 msgstr ""
 
@@ -1024,7 +1024,7 @@ msgstr ""
 #~ msgid "Split each match into its most even teams"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3023
+#: src/components/organisms/EventManager.re.mjs:3055
 msgid "Sports Event Draws"
 msgstr ""
 
@@ -1048,19 +1048,19 @@ msgstr ""
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2464
+#: src/components/organisms/EventManager.re.mjs:2495
 msgid "Sync Failed"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2428
+#: src/components/organisms/EventManager.re.mjs:2459
 msgid "Sync Scores"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2524
+#: src/components/organisms/EventManager.re.mjs:2555
 msgid "synced"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2440
+#: src/components/organisms/EventManager.re.mjs:2471
 msgid "Syncing... {0}%"
 msgstr ""
 
@@ -1149,7 +1149,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2526
+#: src/components/organisms/EventManager.re.mjs:2557
 msgid "to sync"
 msgstr ""
 
