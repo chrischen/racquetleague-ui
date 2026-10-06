@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:458
+#: src/components/organisms/EventStickyFooter.re.mjs:581
 msgid "{position} in queue"
 msgstr "待ち{position}番目"
 
@@ -37,31 +37,31 @@ msgstr "自己紹介は必須です"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:317
+#: src/components/organisms/EventStickyFooter.re.mjs:440
 msgid "Cancel RSVP"
 msgstr "参加をキャンセルする"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:437
 #: src/components/organisms/EventStickyFooter.re.mjs:560
+#: src/components/organisms/EventStickyFooter.re.mjs:683
 msgid "Cancellation deadline"
 msgstr "キャンセル期限"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:568
+#: src/components/organisms/EventStickyFooter.re.mjs:691
 msgid "Cancellation deadline passed."
 msgstr "キャンセル期限を過ぎています。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:445
+#: src/components/organisms/EventStickyFooter.re.mjs:568
 msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr ""
 "キャンセル期限を過ぎています。キャンセルするには、このページで主催者に連絡し"
 "てください。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:317
+#: src/components/organisms/EventStickyFooter.re.mjs:440
 msgid "Cancelling..."
 msgstr "キャンセル中..."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:265
+#: src/components/organisms/EventStickyFooter.re.mjs:388
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now — the organizer charges "
 "the fee after the event."
@@ -69,16 +69,16 @@ msgstr ""
 "登録済みのカード: {cardLabel}。今は請求されません。イベント後に主催者が料金を"
 "請求します。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:306
+#: src/components/organisms/EventStickyFooter.re.mjs:429
 msgid "Card required to confirm your spot"
 msgstr "参加確定にはカードの登録が必要です"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:585
-#: src/components/organisms/EventStickyFooter.re.mjs:693
+#: src/components/organisms/EventStickyFooter.re.mjs:708
+#: src/components/organisms/EventStickyFooter.re.mjs:816
 msgid "Claim spot"
 msgstr "参加する"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:581
+#: src/components/organisms/EventStickyFooter.re.mjs:704
 msgid "Claim spot · {0}"
 msgstr "スポットを予約 · {0}"
 
@@ -104,6 +104,10 @@ msgstr ""
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
 msgstr "確認"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:314
+msgid "Confirm payment"
+msgstr "支払いを確認"
 
 #: src/components/organisms/ProfileModal.re.mjs:263
 #: src/components/organisms/ProfileModal.re.mjs:272
@@ -140,7 +144,7 @@ msgstr ""
 msgid "Email is required"
 msgstr "メールアドレスは必須です"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:201
+#: src/components/organisms/EventStickyFooter.re.mjs:212
 msgid "External event"
 msgstr "外部イベント"
 
@@ -169,23 +173,23 @@ msgstr "中級者"
 msgid "Intermediate+"
 msgstr "中級者+"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:206
+#: src/components/organisms/EventStickyFooter.re.mjs:217
 msgid "Join on {externalSource2}"
 msgstr "{externalSource2}で参加"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:693
+#: src/components/organisms/EventStickyFooter.re.mjs:816
 msgid "Join waitlist"
 msgstr "キャンセル待ちに登録"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:578
+#: src/components/organisms/EventStickyFooter.re.mjs:701
 msgid "Join waitlist (#{0})"
 msgstr "キャンセル待ちに参加 (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:284
+#: src/components/organisms/EventStickyFooter.re.mjs:407
 msgid "Join with saved card"
 msgstr "保存したカードで参加"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:282
+#: src/components/organisms/EventStickyFooter.re.mjs:405
 msgid "Joining..."
 msgstr "参加中..."
 
@@ -193,16 +197,16 @@ msgstr "参加中..."
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "プレイヤープロフィールをコミュニティに役立つ正確な情報に保ちましょう。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:532
-#: src/components/organisms/EventStickyFooter.re.mjs:644
+#: src/components/organisms/EventStickyFooter.re.mjs:655
+#: src/components/organisms/EventStickyFooter.re.mjs:767
 msgid "Leave event"
 msgstr "イベントを退出"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:532
+#: src/components/organisms/EventStickyFooter.re.mjs:655
 msgid "Leave waitlist"
 msgstr "キャンセル待ちを取り消す"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:531
+#: src/components/organisms/EventStickyFooter.re.mjs:654
 msgid "Leaving..."
 msgstr "キャンセル中..."
 
@@ -210,8 +214,11 @@ msgstr "キャンセル中..."
 msgid "Level"
 msgstr "レベル"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:286
-#: src/components/organisms/EventStickyFooter.re.mjs:327
+#: src/components/organisms/EventStickyFooter.re.mjs:302
+#: src/components/organisms/EventStickyFooter.re.mjs:314
+#: src/components/organisms/EventStickyFooter.re.mjs:370
+#: src/components/organisms/EventStickyFooter.re.mjs:409
+#: src/components/organisms/EventStickyFooter.re.mjs:450
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -227,23 +234,23 @@ msgstr "後で"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:520
+#: src/components/organisms/EventStickyFooter.re.mjs:643
 msgid "On waitlist"
 msgstr "キャンセル待ち中"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:214
+#: src/components/organisms/EventStickyFooter.re.mjs:225
 msgid "Open {externalSource2}"
 msgstr "{externalSource2}を開く"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:294
-msgid "Pay {priceStr}"
-msgstr "{priceStr} を支払う"
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid "Pay {payAmount}"
+msgstr "{payAmount}を支払う"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:306
+#: src/components/organisms/EventStickyFooter.re.mjs:429
 msgid "Payment required to confirm your spot"
 msgstr "スポットを確定するには支払いが必要です"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:398
+#: src/components/organisms/EventStickyFooter.re.mjs:521
 msgid "Pending approval"
 msgstr "承認待ち"
 
@@ -260,7 +267,11 @@ msgstr "プロ"
 msgid "provisional"
 msgstr "暫定"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:288
+#: src/components/organisms/EventStickyFooter.re.mjs:370
+msgid "Save a different card"
+msgstr "別のカードを保存"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:411
 msgid "Save card"
 msgstr "カードを保存"
 
@@ -288,7 +299,39 @@ msgstr "シングルス"
 msgid "That doesn't look like an email address."
 msgstr "メールアドレスの形式ではないようです。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:645
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge {declinedAmount} to your saved card. Save a "
+"different card so they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主催者は保存されたカードに{declinedAmount}を請求できませんでした。料金を回収"
+"できるよう別のカードを保存してください。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge your saved card. Save a different card so "
+"they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主催者は保存されたカードに請求できませんでした。料金を回収できるよう別のカー"
+"ドを保存してください。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge {priceStr} to your saved card, but your bank "
+"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主催者が保存されたカードに{priceStr}を請求しようとしましたが、銀行から本人確"
+"認（3Dセキュア）が求められました。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge your saved card, but your bank asked to verify "
+"it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主催者が保存されたカードに請求しようとしましたが、銀行から本人確認（3Dセキュ"
+"ア）が求められました。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:768
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -296,7 +339,8 @@ msgstr ""
 "キャンセル待ちのプレイヤーがいます。退出すると、あなたの枠は次の人に渡されま"
 "す。よろしいですか？"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:327
+#: src/components/organisms/EventStickyFooter.re.mjs:302
+#: src/components/organisms/EventStickyFooter.re.mjs:450
 msgid "Use a different card"
 msgstr "別のカードを使用"
 
@@ -304,19 +348,19 @@ msgstr "別のカードを使用"
 msgid "We need a few details before you can join this event"
 msgstr "イベント参加に必要な情報を入力してください"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:412
+#: src/components/organisms/EventStickyFooter.re.mjs:535
 msgid "Withdraw RSVP"
 msgstr "参加登録を取り消す"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:412
+#: src/components/organisms/EventStickyFooter.re.mjs:535
 msgid "Withdrawing..."
 msgstr "取り消し中..."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:520
+#: src/components/organisms/EventStickyFooter.re.mjs:643
 msgid "You're in"
 msgstr "参加済み"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:267
+#: src/components/organisms/EventStickyFooter.re.mjs:390
 msgid ""
 "Your card is saved now, not charged — the organizer charges the fee after "
 "the event."
@@ -324,7 +368,15 @@ msgstr ""
 "カードは保存されるだけで、請求はされません。主催者がイベント後に参加費を請求"
 "します。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:402
+#: src/components/organisms/EventStickyFooter.re.mjs:284
+msgid "Your card issuer needs you to confirm this payment"
+msgstr "カード発行会社がこの支払いの確認を求めています"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:349
+msgid "Your card was declined"
+msgstr "カードが拒否されました"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:525
 msgid "Your RSVP is awaiting admin approval"
 msgstr "あなたの参加登録は管理者の承認待ちです"
 
@@ -361,6 +413,10 @@ msgstr "あなたの参加登録は管理者の承認待ちです"
 #: src/components/organisms/EventStickyFooter.re.mjs:203
 #~ msgid "Open {externalSource}"
 #~ msgstr "{externalSource}を開く"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:294
+#~ msgid "Pay {priceStr}"
+#~ msgstr "{priceStr} を支払う"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:182
 #~ msgid "Please save your card again"

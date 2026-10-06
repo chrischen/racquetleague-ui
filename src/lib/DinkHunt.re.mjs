@@ -168,9 +168,30 @@ var courtFields = "ok solved message";
 
 var courtFieldsWithCamera = "ok solved message camera { k m t lensK k1 rmsPx }";
 
-async function courtRequest(operation, field, fields, width, height, corners) {
+async function courtRequestOnce(operation, field, fields, width, height, corners, frame) {
   try {
-    var query = operation + "($w: Int!, $h: Int!, $c: [CornerInput!]!) { " + field + "(width: $w, height: $h, corners: $c) { " + fields + " } }";
+    var match = frame !== undefined ? [
+        ", $nw: Int, $nh: Int, $ox: Float, $oy: Float",
+        ", nativeWidth: $nw, nativeHeight: $nh, offsetX: $ox, offsetY: $oy",
+        {
+          w: width,
+          h: height,
+          c: corners,
+          nw: frame.nativeWidth,
+          nh: frame.nativeHeight,
+          ox: frame.offsetX,
+          oy: frame.offsetY
+        }
+      ] : [
+        "",
+        "",
+        {
+          w: width,
+          h: height,
+          c: corners
+        }
+      ];
+    var query = operation + "($w: Int!, $h: Int!, $c: [CornerInput!]!" + match[0] + ") { " + field + "(width: $w, height: $h, corners: $c" + match[1] + ") { " + fields + " } }";
     var response = await fetch(base + "/graphql", {
           method: "POST",
           headers: {
@@ -178,11 +199,7 @@ async function courtRequest(operation, field, fields, width, height, corners) {
           },
           body: JSON.stringify({
                 query: query,
-                variables: {
-                  w: width,
-                  h: height,
-                  c: corners
-                }
+                variables: match[2]
               })
         });
     var payload = await response.json();
@@ -225,12 +242,21 @@ async function courtRequest(operation, field, fields, width, height, corners) {
   }
 }
 
-function setKioskCourt(width, height, corners) {
-  return courtRequest("mutation", "setKioskCourt", courtFields, width, height, corners);
+async function courtRequest(operation, field, fields, width, height, corners, frame) {
+  var message = await courtRequestOnce(operation, field, fields, width, height, corners, frame);
+  if (message.TAG === "Ok" || !(Core__Option.isSome(frame) && message._0.includes("Unknown argument"))) {
+    return message;
+  } else {
+    return await courtRequestOnce(operation, field, fields, width, height, corners, undefined);
+  }
 }
 
-function previewKioskCourt(width, height, corners) {
-  return courtRequest("query", "previewKioskCourt", courtFieldsWithCamera, width, height, corners);
+function setKioskCourt(width, height, corners, frame) {
+  return courtRequest("mutation", "setKioskCourt", courtFields, width, height, corners, frame);
+}
+
+function previewKioskCourt(width, height, corners, frame) {
+  return courtRequest("query", "previewKioskCourt", courtFieldsWithCamera, width, height, corners, frame);
 }
 
 var testClipName = "test_challenge.mov";
@@ -371,6 +397,7 @@ export {
   challengeBounces ,
   courtFields ,
   courtFieldsWithCamera ,
+  courtRequestOnce ,
   courtRequest ,
   setKioskCourt ,
   previewKioskCourt ,

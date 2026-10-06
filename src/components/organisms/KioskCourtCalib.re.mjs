@@ -822,7 +822,13 @@ function solvePayload(placed, nativeW, nativeH) {
             offset: [
               r.x,
               r.y
-            ]
+            ],
+            frame: {
+              nativeWidth: nativeW,
+              nativeHeight: nativeH,
+              offsetX: r.x,
+              offsetY: r.y
+            }
           };
   } else {
     return {
@@ -832,13 +838,19 @@ function solvePayload(placed, nativeW, nativeH) {
             offset: [
               0,
               0
-            ]
+            ],
+            frame: {
+              nativeWidth: nativeW,
+              nativeHeight: nativeH,
+              offsetX: 0,
+              offsetY: 0
+            }
           };
   }
 }
 
 function payloadKey(p) {
-  return p.width.toString() + "x" + p.height.toString() + p.corners.map(function (c) {
+  return p.width.toString() + "x" + p.height.toString() + "+" + p.frame.offsetX.toFixed(0) + "," + p.frame.offsetY.toFixed(0) + "/" + p.frame.nativeWidth.toString() + "x" + p.frame.nativeHeight.toString() + p.corners.map(function (c) {
                 return c.name + "@" + c.x.toFixed(1) + "," + c.y.toFixed(1);
               }).join(";");
 }
@@ -1049,7 +1061,7 @@ function KioskCourtCalib(props) {
               });
           var timer = setTimeout((function () {
                   var run = async function () {
-                    var result = await DinkHunt.previewKioskCourt(payload.width, payload.height, payload.corners);
+                    var result = await DinkHunt.previewKioskCourt(payload.width, payload.height, payload.corners, payload.frame);
                     var outcome;
                     if (result.TAG === "Ok") {
                       var result$1 = result._0;
@@ -1232,7 +1244,7 @@ function KioskCourtCalib(props) {
           return "Saving";
         });
     var run = async function () {
-      var result = await DinkHunt.setKioskCourt(payload.width, payload.height, payload.corners);
+      var result = await DinkHunt.setKioskCourt(payload.width, payload.height, payload.corners, payload.frame);
       if (result.TAG === "Ok") {
         var result$1 = result._0;
         if (result$1.ok) {

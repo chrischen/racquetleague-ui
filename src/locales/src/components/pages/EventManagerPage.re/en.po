@@ -30,7 +30,7 @@ msgstr ""
 msgid "{0} could not be given a court"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:154
+#: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgstr ""
 msgid "{previewCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:323
+#: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr ""
 
@@ -99,11 +99,11 @@ msgstr ""
 #~ msgid "Add {0}Guest{1}"
 #~ msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:355
+#: src/components/organisms/PlayerCheckin.re.mjs:357
 msgid "Add guest"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:362
+#: src/components/organisms/PlayerCheckin.re.mjs:364
 msgid "Add guest players"
 msgstr ""
 
@@ -115,7 +115,7 @@ msgstr ""
 msgid "Add Guests"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:188
+#: src/components/organisms/PlayerCheckin.re.mjs:190
 msgid "Adjust player seeds"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgstr ""
 msgid "Advance to Next Round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2661
+#: src/components/organisms/EventManager.re.mjs:2699
 msgid "Advance to Round {0}"
 msgstr ""
 
@@ -143,7 +143,7 @@ msgstr ""
 msgid "All checked-in players are already in this round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2492
+#: src/components/organisms/EventManager.re.mjs:2530
 msgid "all up to date"
 msgstr ""
 
@@ -339,11 +339,11 @@ msgstr ""
 msgid "Customize from here"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3044
+#: src/components/organisms/EventManager.re.mjs:3088
 msgid "Debug: OFF"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3044
+#: src/components/organisms/EventManager.re.mjs:3088
 msgid "Debug: ON"
 msgstr ""
 
@@ -387,7 +387,7 @@ msgstr ""
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2564
+#: src/components/organisms/EventManager.re.mjs:2602
 msgid "Dismiss"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:2996
+#: src/components/organisms/EventManager.re.mjs:3040
 msgid "Export History"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1969
+#: src/components/organisms/EventManager.re.mjs:1995
 msgid "Generating…"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3032
+#: src/components/organisms/EventManager.re.mjs:3076
 msgid "Help"
 msgstr ""
 
@@ -558,7 +558,7 @@ msgid "Import"
 msgstr ""
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3006
+#: src/components/organisms/EventManager.re.mjs:3050
 msgid "Import History"
 msgstr ""
 
@@ -566,11 +566,11 @@ msgstr ""
 msgid "Imported matches count as already synced, and keep their original ids so syncing again cannot duplicate them on the server."
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:374
+#: src/components/organisms/PlayerCheckin.re.mjs:376
 msgid "Invite player"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:379
+#: src/components/organisms/PlayerCheckin.re.mjs:381
 msgid "Invite player with QR code"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgstr ""
 msgid "Male"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:173
+#: src/components/organisms/PlayerCheckin.re.mjs:175
 msgid "Manage teams"
 msgstr ""
 
@@ -684,7 +684,7 @@ msgstr ""
 msgid "No teams yet"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr ""
 
@@ -712,7 +712,7 @@ msgstr ""
 #~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2560
+#: src/components/organisms/EventManager.re.mjs:2598
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 
@@ -720,7 +720,7 @@ msgstr ""
 msgid "Other events on this device"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Paid"
 msgstr ""
 
@@ -732,7 +732,7 @@ msgstr ""
 msgid "Paste an exported history"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:150
+#: src/components/organisms/PlayerCheckin.re.mjs:152
 msgid "Player Check-in"
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Player name"
 msgstr ""
 
-#: src/components/organisms/PlayerCheckin.re.mjs:316
+#: src/components/organisms/PlayerCheckin.re.mjs:318
 msgid "Player settings"
 msgstr ""
 
@@ -776,7 +776,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:1969
+#: src/components/organisms/EventManager.re.mjs:1995
 msgid "Preparing optimizer…"
 msgstr ""
 
@@ -800,7 +800,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2459
+#: src/components/organisms/EventManager.re.mjs:2497
 msgid "Print Draws"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3015
+#: src/components/organisms/EventManager.re.mjs:3059
 msgid "Reset Storage"
 msgstr ""
 
@@ -960,7 +960,7 @@ msgstr ""
 msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2414
+#: src/components/organisms/EventManager.re.mjs:2452
 msgid "Scores Synced!"
 msgstr ""
 
@@ -1024,7 +1024,7 @@ msgstr ""
 #~ msgid "Split each match into its most even teams"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2979
+#: src/components/organisms/EventManager.re.mjs:3023
 msgid "Sports Event Draws"
 msgstr ""
 
@@ -1048,19 +1048,19 @@ msgstr ""
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2426
+#: src/components/organisms/EventManager.re.mjs:2464
 msgid "Sync Failed"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2390
+#: src/components/organisms/EventManager.re.mjs:2428
 msgid "Sync Scores"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2486
+#: src/components/organisms/EventManager.re.mjs:2524
 msgid "synced"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2402
+#: src/components/organisms/EventManager.re.mjs:2440
 msgid "Syncing... {0}%"
 msgstr ""
 
@@ -1149,7 +1149,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2488
+#: src/components/organisms/EventManager.re.mjs:2526
 msgid "to sync"
 msgstr ""
 

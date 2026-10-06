@@ -26,7 +26,7 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} 无法分配场地"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:154
+#: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{1} 人中有 {0} 人已报到"
 
@@ -70,7 +70,7 @@ msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 msgid "{previewCount, plural, one {{0}} other {{1}}}"
 msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:323
+#: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "$"
 
@@ -91,11 +91,11 @@ msgstr "添加 {0} 位访客"
 msgid "Add {0} Guests"
 msgstr "添加 {0} 位访客"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:355
+#: src/components/organisms/PlayerCheckin.re.mjs:357
 msgid "Add guest"
 msgstr "添加访客"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:362
+#: src/components/organisms/PlayerCheckin.re.mjs:364
 msgid "Add guest players"
 msgstr "添加访客球员"
 
@@ -107,7 +107,7 @@ msgstr "添加访客球员"
 msgid "Add Guests"
 msgstr "添加访客"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:188
+#: src/components/organisms/PlayerCheckin.re.mjs:190
 msgid "Adjust player seeds"
 msgstr "调整选手种子"
 
@@ -119,7 +119,7 @@ msgstr "调整球员种子"
 msgid "Advance to Next Round"
 msgstr "前进至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2661
+#: src/components/organisms/EventManager.re.mjs:2699
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 轮"
 
@@ -135,7 +135,7 @@ msgstr "亚历克斯·约翰逊"
 msgid "All checked-in players are already in this round"
 msgstr "所有已报到的球员都已在这个回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2492
+#: src/components/organisms/EventManager.re.mjs:2530
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -290,11 +290,11 @@ msgstr "自定义"
 msgid "Customize from here"
 msgstr "从此处自定义"
 
-#: src/components/organisms/EventManager.re.mjs:3044
+#: src/components/organisms/EventManager.re.mjs:3088
 msgid "Debug: OFF"
 msgstr "调试：关闭"
 
-#: src/components/organisms/EventManager.re.mjs:3044
+#: src/components/organisms/EventManager.re.mjs:3088
 msgid "Debug: ON"
 msgstr "调试：开启"
 
@@ -334,7 +334,7 @@ msgstr "确定性"
 
 #: src/components/organisms/EventManager.re.mjs:280
 #: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2564
+#: src/components/organisms/EventManager.re.mjs:2602
 msgid "Dismiss"
 msgstr "关闭"
 
@@ -404,7 +404,7 @@ msgid "Everything stored on this device is already synced to the server."
 msgstr "此设备上存储的所有内容已同步到服务器。"
 
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:2996
+#: src/components/organisms/EventManager.re.mjs:3040
 msgid "Export History"
 msgstr "导出历史记录"
 
@@ -469,7 +469,7 @@ msgid "Generate Draws"
 msgstr "生成对战表"
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:1969
+#: src/components/organisms/EventManager.re.mjs:1995
 msgid "Generating…"
 msgstr "生成中……"
 
@@ -489,7 +489,7 @@ msgstr "访客姓名（每行一个）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "扫描遇到问题？请尝试从俱乐部页面查找活动。"
 
-#: src/components/organisms/EventManager.re.mjs:3032
+#: src/components/organisms/EventManager.re.mjs:3076
 msgid "Help"
 msgstr "帮助"
 
@@ -498,7 +498,7 @@ msgid "Import"
 msgstr "导入"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3006
+#: src/components/organisms/EventManager.re.mjs:3050
 msgid "Import History"
 msgstr "导入历史记录"
 
@@ -509,11 +509,11 @@ msgid ""
 msgstr ""
 "导入的比赛视为已同步，并保留原有 ID，因此再次同步不会在服务器上产生重复。"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:374
+#: src/components/organisms/PlayerCheckin.re.mjs:376
 msgid "Invite player"
 msgstr "邀请球员"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:379
+#: src/components/organisms/PlayerCheckin.re.mjs:381
 msgid "Invite player with QR code"
 msgstr "通过二维码邀请球员"
 
@@ -541,7 +541,7 @@ msgstr "输球队（队伍 {0}）"
 msgid "Male"
 msgstr "男性"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:173
+#: src/components/organisms/PlayerCheckin.re.mjs:175
 msgid "Manage teams"
 msgstr "管理队伍"
 
@@ -623,7 +623,7 @@ msgstr "无比分"
 msgid "No teams yet"
 msgstr "还没有队伍"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr "未支付"
 
@@ -643,7 +643,7 @@ msgstr "打开手机摄像头，扫描此二维码，加入活动。"
 msgid "Opponent variety"
 msgstr "对手多样性"
 
-#: src/components/organisms/EventManager.re.mjs:2560
+#: src/components/organisms/EventManager.re.mjs:2598
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "优化器不可用——本次排列已使用标准配对方式。"
 
@@ -651,7 +651,7 @@ msgstr "优化器不可用——本次排列已使用标准配对方式。"
 msgid "Other events on this device"
 msgstr "此设备上的其他赛事"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Paid"
 msgstr "已支付"
 
@@ -663,7 +663,7 @@ msgstr "搭档多样性"
 msgid "Paste an exported history"
 msgstr "粘贴导出的历史记录"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:150
+#: src/components/organisms/PlayerCheckin.re.mjs:152
 msgid "Player Check-in"
 msgstr "球员报到"
 
@@ -675,7 +675,7 @@ msgstr "球员ID"
 msgid "Player name"
 msgstr "选手姓名"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:316
+#: src/components/organisms/PlayerCheckin.re.mjs:318
 msgid "Player settings"
 msgstr "选手设置"
 
@@ -702,7 +702,7 @@ msgid ""
 "with teams balanced by skill."
 msgstr "球员将被分为技能水平相似的组别，以技能平衡的队伍进行循环赛。"
 
-#: src/components/organisms/EventManager.re.mjs:1969
+#: src/components/organisms/EventManager.re.mjs:1995
 msgid "Preparing optimizer…"
 msgstr "正在准备优化器……"
 
@@ -722,7 +722,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "打印"
 
-#: src/components/organisms/EventManager.re.mjs:2459
+#: src/components/organisms/EventManager.re.mjs:2497
 msgid "Print Draws"
 msgstr "打印对阵表"
 
@@ -772,7 +772,7 @@ msgstr "替换球员"
 msgid "Replacing:"
 msgstr "替换："
 
-#: src/components/organisms/EventManager.re.mjs:3015
+#: src/components/organisms/EventManager.re.mjs:3059
 msgid "Reset Storage"
 msgstr "重置存储"
 
@@ -867,7 +867,7 @@ msgid ""
 "on another device."
 msgstr "仅含已计分的比赛和评分调整。将其粘贴到其他设备的“导入历史记录”中。"
 
-#: src/components/organisms/EventManager.re.mjs:2414
+#: src/components/organisms/EventManager.re.mjs:2452
 msgid "Scores Synced!"
 msgstr "比分已同步！"
 
@@ -915,7 +915,7 @@ msgstr "已跳过，球员不在本赛事中"
 msgid "Some rules had to be bent to fill the courts"
 msgstr "为填满场地，部分规则已作灵活处理"
 
-#: src/components/organisms/EventManager.re.mjs:2979
+#: src/components/organisms/EventManager.re.mjs:3023
 msgid "Sports Event Draws"
 msgstr "体育赛事签表"
 
@@ -931,19 +931,19 @@ msgstr "策略"
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2426
+#: src/components/organisms/EventManager.re.mjs:2464
 msgid "Sync Failed"
 msgstr "同步失败"
 
-#: src/components/organisms/EventManager.re.mjs:2390
+#: src/components/organisms/EventManager.re.mjs:2428
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2486
+#: src/components/organisms/EventManager.re.mjs:2524
 msgid "synced"
 msgstr "已同步"
 
-#: src/components/organisms/EventManager.re.mjs:2402
+#: src/components/organisms/EventManager.re.mjs:2440
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
@@ -1037,7 +1037,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "紧密分组"
 
-#: src/components/organisms/EventManager.re.mjs:2488
+#: src/components/organisms/EventManager.re.mjs:2526
 msgid "to sync"
 msgstr "待同步"
 

@@ -12293,6 +12293,149 @@ msgstr "メッセージを書く"
 msgid "You can only reply to messages from this person."
 msgstr "この方には、届いたメッセージへの返信のみできます。"
 
+#: src/components/organisms/RsvpOptions.re.mjs:360
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name}さんは{paid}を支払い済みです。返金してイベントから削除するか、支払いは"
+"そのままにして返金せずに参加申込をキャンセルします。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:314
+msgid "Confirm payment"
+msgstr "支払いを確認"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "支払いを確認してください"
+
+#: src/components/organisms/RsvpOptions.re.mjs:375
+msgid "Keep payment"
+msgstr "支払いを保持"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid "Pay {payAmount}"
+msgstr "{payAmount}を支払う"
+
+#: src/components/organisms/RsvpOptions.re.mjs:357
+msgid "Refund {name}?"
+msgstr "{name}さんに返金しますか？"
+
+#: src/components/organisms/RsvpOptions.re.mjs:382
+msgid "Refund and remove"
+msgstr "返金して削除"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:370
+msgid "Save a different card"
+msgstr "別のカードを保存"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr ""
+"Stripeを読み込めませんでした。接続を確認するか、コンテンツブロッカーをオフに"
+"してもう一度お試しください。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge {declinedAmount} to your saved card. Save a "
+"different card so they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主催者は保存されたカードに{declinedAmount}を請求できませんでした。料金を回収"
+"できるよう別のカードを保存してください。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge your saved card. Save a different card so "
+"they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主催者は保存されたカードに請求できませんでした。料金を回収できるよう別のカー"
+"ドを保存してください。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge {priceStr} to your saved card, but your bank "
+"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主催者が保存されたカードに{priceStr}を請求しようとしましたが、銀行から本人確"
+"認（3Dセキュア）が求められました。その間、参加枠は確保されています。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge your saved card, but your bank asked to verify "
+"it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主催者が保存されたカードに請求しようとしましたが、銀行から本人確認（3Dセキュ"
+"ア）が求められました。その間、参加枠は確保されています。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "支払いを確認できませんでした"
+
+#: src/components/organisms/RsvpOptions.re.mjs:344
+msgid "This player"
+msgstr "このプレーヤー"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:89
+msgid "Waiting for the player to authenticate the payment"
+msgstr "プレーヤーの支払い認証を待っています"
+
+#: src/components/organisms/RsvpOptions.re.mjs:290
+msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+msgstr "プレーヤーの支払い認証（3Dセキュア）を待っています"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "銀行の応答を待っています…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"保存されたカードに{amountLabel}を請求する前に、銀行がもう一度確認を求めていま"
+"す。「確認」を押して銀行の手順に従ってください。カードに関するその他の変更は"
+"ありません。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"保存されたカードに料金を請求する前に、銀行がもう一度確認を求めています。「確"
+"認」を押して銀行の手順に従ってください。カードに関するその他の変更はありませ"
+"ん。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"保存されたカードに{amountLabel}を請求する前に、銀行が本人確認を求めています。"
+"「確認」を押して銀行の手順に従ってください。その後カードに請求され、認証済み"
+"のカードとして次回のイベントでも使用できます。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"保存されたカードに料金を請求する前に、銀行が本人確認を求めています。「確認」"
+"を押して銀行の手順に従ってください。その後カードに請求され、認証済みのカード"
+"として次回のイベントでも使用できます。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:284
+msgid "Your card issuer needs you to confirm this payment"
+msgstr "カード発行会社がこの支払いの確認を求めています"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:349
+msgid "Your card was declined"
+msgstr "カードが拒否されました"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"

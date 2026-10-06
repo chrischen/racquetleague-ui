@@ -21,8 +21,20 @@ msgstr ""
 msgid "Complete payment"
 msgstr ""
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Confirm"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr ""
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+msgid "Not now"
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
@@ -45,12 +57,40 @@ msgstr ""
 msgid "Save your card"
 msgstr ""
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgstr ""
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid "The card form could not be loaded. Check your connection or turn off any content blocker, then try again."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151

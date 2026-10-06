@@ -18,6 +18,12 @@ module Types = {
   and fragment_owner = {
     lineUsername: option<string>,
   }
+  and fragment_rsvps_edges_node_payment = {
+    amount: int,
+    currency: string,
+    @live id: string,
+    status: int,
+  }
   and fragment_rsvps_edges_node_rating = {
     mu: option<float>,
     ordinal: option<float>,
@@ -41,6 +47,7 @@ module Types = {
     @live id: string,
     listType: option<int>,
     message: option<string>,
+    payment: option<fragment_rsvps_edges_node_payment>,
     rating: option<fragment_rsvps_edges_node_rating>,
     user: option<fragment_rsvps_edges_node_user>,
     fragmentRefs: RescriptRelay.fragmentRefs<[ | #MiniEventRsvp_rsvp | #PkEventRsvp_rsvp]>,
@@ -368,6 +375,39 @@ return {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "message",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "concreteType": "Payment",
+                  "kind": "LinkedField",
+                  "name": "payment",
+                  "plural": false,
+                  "selections": [
+                    (v0/*: any*/),
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "status",
+                      "storageKey": null
+                    },
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "amount",
+                      "storageKey": null
+                    },
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "currency",
+                      "storageKey": null
+                    }
+                  ],
                   "storageKey": null
                 },
                 {

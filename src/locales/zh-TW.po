@@ -11521,6 +11521,142 @@ msgstr "寫訊息"
 msgid "You can only reply to messages from this person."
 msgstr "您只能回覆此人傳來的訊息。"
 
+#: src/components/organisms/RsvpOptions.re.mjs:360
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} 已付款 {paid}。可退款並將其移出活動，或保留款項並取消其報名而不退款。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:314
+msgid "Confirm payment"
+msgstr "確認付款"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "確認你的付款"
+
+#: src/components/organisms/RsvpOptions.re.mjs:375
+msgid "Keep payment"
+msgstr "保留款項"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid "Pay {payAmount}"
+msgstr "支付 {payAmount}"
+
+#: src/components/organisms/RsvpOptions.re.mjs:357
+msgid "Refund {name}?"
+msgstr "退款給 {name}？"
+
+#: src/components/organisms/RsvpOptions.re.mjs:382
+msgid "Refund and remove"
+msgstr "退款並移除"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:370
+msgid "Save a different card"
+msgstr "改存其他卡片"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr "無法載入 Stripe。請檢查網路連線或關閉內容封鎖程式後再試一次。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge {declinedAmount} to your saved card. Save a "
+"different card so they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主辦人無法從你已儲存的卡片扣款 {declinedAmount}。請改存其他卡片以便收取費用；"
+"期間會為你保留名額。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge your saved card. Save a different card so "
+"they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"主辦人無法從你已儲存的卡片扣款。請改存其他卡片以便收取費用；期間會為你保留名"
+"額。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge {priceStr} to your saved card, but your bank "
+"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主辦人嘗試從你已儲存的卡片扣款 {priceStr}，但你的銀行要求驗證身分（3-D "
+"Secure）。期間會為你保留名額。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge your saved card, but your bank asked to verify "
+"it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"主辦人嘗試從你已儲存的卡片扣款，但你的銀行要求驗證身分（3-D Secure）。期間會"
+"為你保留名額。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "無法確認付款"
+
+#: src/components/organisms/RsvpOptions.re.mjs:344
+msgid "This player"
+msgstr "此球員"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:89
+msgid "Waiting for the player to authenticate the payment"
+msgstr "等待球員完成付款驗證"
+
+#: src/components/organisms/RsvpOptions.re.mjs:290
+msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+msgstr "等待球員完成付款驗證（3-D Secure）"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "等待銀行回應…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行需再次確認。請按「確認」並依銀行"
+"指示操作；你的卡片其他設定不會變更。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"在從你已儲存的卡片扣取費用前，銀行需再次確認。請按「確認」並依銀行指示操作；"
+"你的卡片其他設定不會變更。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行要確認是否為本人。請按「確認」並"
+"依銀行指示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"在從你已儲存的卡片扣取費用前，銀行要確認是否為本人。請按「確認」並依銀行指示"
+"操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:284
+msgid "Your card issuer needs you to confirm this payment"
+msgstr "發卡機構需要你確認這筆付款"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:349
+msgid "Your card was declined"
+msgstr "你的卡片遭拒絕"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"

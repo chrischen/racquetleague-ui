@@ -233,18 +233,36 @@ export const OrganizerChargePlayers: Story = {
     {
       price: 1500,
       chargesEnabled: true,
+      // One charged, one declined, seven cards on file: the dialog counts the
+      // seven (¥10,500) and leaves the declined one to its own rule.
       rsvps: connection(
         rsvps(9).map((r, i) => ({ ...r, payment: payment(r.id, i === 0 ? 1 : i === 6 ? 3 : 5) })),
       ),
     },
     {},
-    // What captureEventRsvpPayments answers: one error per declined card.
-    { CaptureEventPaymentsResult: { payments: [], errors: [{ message: "Rin: Your card was declined." }] } },
+    // What captureEventRsvpPayments answers: the cards it charged, and one
+    // error per card a bank refused, under the player's name.
+    {
+      CaptureEventPaymentsResult: {
+        payments: rsvps(9)
+          .filter((_, i) => i !== 0 && i !== 6 && i !== 3)
+          .map((r) => ({ ...payment(r.id, 1) })),
+        errors: [{ message: "Rin: Stripe error: Your card was declined (generic_decline)" }],
+      },
+    },
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByTitle("Charge all payments"));
-    await expect(await canvas.findByText(/Rin: Your card was declined/)).toBeVisible();
+    // Charging moves money for everyone going, so it asks first. The dialog
+    // fades in, so wait for it to be visible rather than merely present.
+    await waitFor(() =>
+      expect(body.getByText(/Charge 7 saved cards, ¥10500 in total\?/)).toBeVisible(),
+    );
+    await userEvent.click(body.getByRole("button", { name: "Confirm" }));
+    await expect(await canvas.findByText(/Rin: Stripe error: Your card was declined/)).toBeVisible();
+    await expect(canvas.getByText("6 charged · 1 refused")).toBeVisible();
   },
 };
 

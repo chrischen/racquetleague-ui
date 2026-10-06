@@ -167,31 +167,57 @@ type courtResult = {
 let courtFields = "ok solved message"
 let courtFieldsWithCamera = "ok solved message camera { k m t lensK k1 rmsPx }"
 
+// Where the analysis crop sits in the camera's full frame. The server takes
+// the full frame's centre as its optical-centre estimate: a crop's own centre
+// is wherever the court happened to put it (2026-10-06: a crop hugging the top
+// of a 1080p frame left the solve 30 px off every line).
+type courtFrame = {nativeWidth: int, nativeHeight: int, offsetX: float, offsetY: float}
+
+external anyToJson: 'a => Js.Json.t = "%identity"
+
 // POST one calibration request and pull `field` out of `data`.
-let courtRequest = async (
+let courtRequestOnce = async (
   ~operation: string,
   ~field: string,
   ~fields: string,
   ~width: int,
   ~height: int,
   ~corners: array<courtCorner>,
+  ~frame: option<courtFrame>,
 ): result<courtResult, string> =>
   try {
+    let (declared, args, variables) = switch frame {
+    | Some(f) => (
+        ", $nw: Int, $nh: Int, $ox: Float, $oy: Float",
+        ", nativeWidth: $nw, nativeHeight: $nh, offsetX: $ox, offsetY: $oy",
+        anyToJson({
+          "w": width,
+          "h": height,
+          "c": corners,
+          "nw": f.nativeWidth,
+          "nh": f.nativeHeight,
+          "ox": f.offsetX,
+          "oy": f.offsetY,
+        }),
+      )
+    | None => ("", "", anyToJson({"w": width, "h": height, "c": corners}))
+    }
     let query =
       operation ++
-      "($w: Int!, $h: Int!, $c: [CornerInput!]!) { " ++
+      "($w: Int!, $h: Int!, $c: [CornerInput!]!" ++
+      declared ++
+      ") { " ++
       field ++
-      "(width: $w, height: $h, corners: $c) { " ++
+      "(width: $w, height: $h, corners: $c" ++
+      args ++
+      ") { " ++
       fields ++ " } }"
     let response = await fetch(
       base ++ "/graphql",
       {
         "method": "POST",
         "headers": {"Content-Type": "application/json"},
-        "body": Js.Json.stringifyAny({
-          "query": query,
-          "variables": {"w": width, "h": height, "c": corners},
-        }),
+        "body": Js.Json.stringifyAny({"query": query, "variables": variables}),
       },
     )
     let payload: gqlEnvelope = unsafeFromJson(await response->json)
@@ -207,10 +233,20 @@ let courtRequest = async (
   | _ => Error("dinkhunt server unreachable at " ++ base)
   }
 
+// With the full-frame arguments first; an analysis server that predates them
+// (the user restarts it on their own schedule) rejects them as unknown, and
+// the request is repeated without — the older solve, not a broken kiosk.
+let courtRequest = async (~operation, ~field, ~fields, ~width, ~height, ~corners, ~frame) =>
+  switch await courtRequestOnce(~operation, ~field, ~fields, ~width, ~height, ~corners, ~frame) {
+  | Error(message) if frame->Option.isSome && String.includes(message, "Unknown argument") =>
+    await courtRequestOnce(~operation, ~field, ~fields, ~width, ~height, ~corners, ~frame=None)
+  | outcome => outcome
+  }
+
 // Persist the kiosk camera's court corners on the analysis server (it writes
 // the court pkl that gets attached to every spooled clip) and solve the pose
 // immediately so bad drags fail loudly here, not hours later on a clip.
-let setKioskCourt = (~width, ~height, ~corners) =>
+let setKioskCourt = (~width, ~height, ~corners, ~frame=?) =>
   courtRequest(
     ~operation="mutation",
     ~field="setKioskCourt",
@@ -218,11 +254,12 @@ let setKioskCourt = (~width, ~height, ~corners) =>
     ~width,
     ~height,
     ~corners,
+    ~frame,
   )
 
 // The same solve WITHOUT saving: live feedback while the user drags (the
 // kiosk reprojects the court through the returned lens-corrected camera).
-let previewKioskCourt = (~width, ~height, ~corners) =>
+let previewKioskCourt = (~width, ~height, ~corners, ~frame=?) =>
   courtRequest(
     ~operation="query",
     ~field="previewKioskCourt",
@@ -230,8 +267,8 @@ let previewKioskCourt = (~width, ~height, ~corners) =>
     ~width,
     ~height,
     ~corners,
+    ~frame,
   )
-
 
 // ── Test mode (fixed clip, no camera needed) ─────────────────────────────────
 

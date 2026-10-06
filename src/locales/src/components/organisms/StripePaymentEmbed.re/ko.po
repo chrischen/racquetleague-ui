@@ -21,9 +21,21 @@ msgstr "취소"
 msgid "Complete payment"
 msgstr "결제 완료"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Confirm"
+msgstr "확인"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "결제를 확인하세요"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
 msgstr "카드를 저장하지 못했습니다"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+msgid "Not now"
+msgstr "나중에"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Pay now"
@@ -45,6 +57,14 @@ msgstr "카드 저장"
 msgid "Save your card"
 msgstr "카드 저장하기"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr ""
+"Stripe를 불러오지 못했습니다. 연결 상태를 확인하거나 콘텐츠 차단 기능을 끈 "
+"후 다시 시도하세요."
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
 "The card form could not be loaded. Check your connection or turn off any "
@@ -56,6 +76,52 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "카드 양식을 불러올 수 없습니다. 닫은 후 다시 시도하세요."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "결제를 확인할 수 없습니다"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "은행 응답 대기 중…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"저장된 카드로 {amountLabel}이(가) 청구되기 전에 은행에서 한 번 더 확인을 요청"
+"합니다. 확인을 누르고 은행 안내에 따르세요. 카드 정보에는 다른 변경이 없습니"
+"다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"저장된 카드로 요금이 청구되기 전에 은행에서 한 번 더 확인을 요청합니다. 확인"
+"을 누르고 은행 안내에 따르세요. 카드 정보에는 다른 변경이 없습니다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"저장된 카드로 {amountLabel}이(가) 청구되기 전에 은행이 본인 여부를 확인하려 "
+"합니다. 확인을 누르고 은행 안내에 따르세요. 이후 카드에 청구되며, 인증된 상태"
+"로 저장되어 다음 이벤트에도 사용됩니다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"저장된 카드로 요금이 청구되기 전에 은행이 본인 여부를 확인하려 합니다. 확인"
+"을 누르고 은행 안내에 따르세요. 이후 카드에 청구되며, 인증된 상태로 저장되어 "
+"다음 이벤트에도 사용됩니다."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""

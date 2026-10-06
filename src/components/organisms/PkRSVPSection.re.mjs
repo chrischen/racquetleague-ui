@@ -12,6 +12,7 @@ import * as PkEventRsvp from "./PkEventRsvp.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as EventInvites from "./EventInvites.re.mjs";
 import * as LucideReact from "lucide-react";
+import * as ConfirmDialog from "../molecules/ConfirmDialog.re.mjs";
 import * as DirectMessage from "../../lib/DirectMessage.re.mjs";
 import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 import * as FramerMotion from "framer-motion";
@@ -19,6 +20,7 @@ import * as RelayRuntime from "relay-runtime";
 import * as Belt_SetString from "rescript/lib/es6/belt_SetString.js";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as AutocompleteUser from "./AutocompleteUser.re.mjs";
+import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
 import * as PlayerInviteSwipeDeck from "./PlayerInviteSwipeDeck.re.mjs";
@@ -264,23 +266,46 @@ function PkRSVPSection(props) {
   var match$8 = use$5();
   var commitMutationAddUser = match$8[0];
   var match$9 = use$6();
+  var isCaptureAllInFlight = match$9[1];
   var commitCaptureAll = match$9[0];
   var match$10 = React.useState(function () {
+        return false;
+      });
+  var setIsChargeAllOpen = match$10[1];
+  var match$11 = React.useState(function () {
+        
+      });
+  var setChargeSummary = match$11[1];
+  var chargeSummary = match$11[0];
+  var match$12 = React.useState(function () {
         return [];
       });
-  var setChargeErrors = match$10[1];
-  var chargeErrors = match$10[0];
+  var setChargeErrors = match$12[1];
+  var chargeErrors = match$12[0];
   var onChargeAll = function () {
     setChargeErrors(function (param) {
           return [];
         });
+    setChargeSummary(function (param) {
+          
+        });
     commitCaptureAll({
           eventId: eventData.id
         }, undefined, undefined, undefined, (function (response, param) {
+            var errors = Core__Option.getOr(response.captureEventRsvpPayments.errors, []);
+            var charged = Core__Option.getOr(response.captureEventRsvpPayments.payments, []).filter(function (p) {
+                  return p.status === 1;
+                }).length;
             setChargeErrors(function (param) {
-                  return Core__Option.getOr(response.captureEventRsvpPayments.errors, []).map(function (e) {
+                  return errors.map(function (e) {
                               return e.message;
                             });
+                });
+            setChargeSummary(function (param) {
+                  return [
+                          charged,
+                          errors.length
+                        ];
                 });
           }), undefined, undefined);
   };
@@ -294,20 +319,20 @@ function PkRSVPSection(props) {
   };
   var rsvps = getConnectionNodes(eventData.rsvps);
   var maxRsvps = Core__Option.getOr(eventData.maxRsvps, 0);
-  var match$11 = React.useState(function () {
+  var match$13 = React.useState(function () {
         return false;
       });
-  var setMounted = match$11[1];
+  var setMounted = match$13[1];
   React.useEffect((function () {
           setMounted(function (param) {
                 return true;
               });
         }), []);
-  var match$12 = React.useState(function () {
+  var match$14 = React.useState(function () {
         
       });
-  var setConversationUserIds = match$12[1];
-  var conversationUserIds = match$12[0];
+  var setConversationUserIds = match$14[1];
+  var conversationUserIds = match$14[0];
   var viewerId = Core__Option.map(viewerUser, (function (v) {
           return v.id;
         }));
@@ -395,6 +420,20 @@ function PkRSVPSection(props) {
       });
   var waitlistCount = waitlistRsvps.length;
   var pendingCount = pendingRsvps.length;
+  var chargeCandidates = Core__Array.filterMap(confirmedRsvps, (function (node) {
+          return Core__Option.flatMap(node.payment, (function (p) {
+                        if (p.status === 5 || p.status === 0) {
+                          return p;
+                        }
+                        
+                      }));
+        }));
+  var chargeTotal = Core__Array.reduce(chargeCandidates, 0, (function (sum, p) {
+          return sum + p.amount | 0;
+        }));
+  var chargeAmountLabel = Core__Option.map(chargeCandidates[0], (function (p) {
+          return PaymentIndicator.getCurrencySymbol(p.currency) + chargeTotal.toString();
+        }));
   var pendingReviewPlayers = Core__Array.filterMap(pendingRsvps, (function (n) {
           return Core__Option.map(n.user, (function (u) {
                         var name = Core__Option.getOr(u.lineUsername, "?");
@@ -479,7 +518,7 @@ function PkRSVPSection(props) {
           }
         }));
   var maxRating$1 = maxRating === 0 ? 1 : maxRating;
-  var match$13;
+  var match$15;
   if (mus.length >= 2) {
     var duprVals = mus.map(Rating.guessDupr);
     var n = duprVals.length;
@@ -490,7 +529,7 @@ function PkRSVPSection(props) {
             return acc + (v - mean) * (v - mean);
           })) / n;
     var stdDev = Math.sqrt(variance);
-    var match$14 = stdDev < 0.3 ? [
+    var match$16 = stdDev < 0.3 ? [
         t`even`,
         "text-emerald-500 dark:text-emerald-400"
       ] : (
@@ -502,13 +541,13 @@ function PkRSVPSection(props) {
             "text-amber-500 dark:text-amber-400"
           ]
       );
-    match$13 = [
+    match$15 = [
       "±" + stdDev.toFixed(2),
-      match$14[0],
-      match$14[1]
+      match$16[0],
+      match$16[1]
     ];
   } else {
-    match$13 = [
+    match$15 = [
       "—",
       "",
       "text-gray-400 dark:text-gray-500"
@@ -639,10 +678,10 @@ function PkRSVPSection(props) {
                                           })), false);
                         });
             })), false);
-  var match$15 = eventData.smartRsvpThreshold;
+  var match$17 = eventData.smartRsvpThreshold;
   var ratingWarning;
   var exit$1 = 0;
-  if (match$15 !== undefined && viewerUser !== undefined) {
+  if (match$17 !== undefined && viewerUser !== undefined) {
     ratingWarning = viewerHasRsvp ? null : JsxRuntime.jsxs("div", {
             children: [
               JsxRuntime.jsx("div", {
@@ -709,11 +748,40 @@ function PkRSVPSection(props) {
     }
   }
   var tmp;
+  if (isCaptureAllInFlight) {
+    tmp = JsxRuntime.jsx("p", {
+          children: t`Charging…`,
+          className: "mb-3 font-mono text-[11px] text-gray-500 dark:text-gray-400 leading-tight"
+        });
+  } else if (chargeSummary !== undefined) {
+    var refused = chargeSummary[1];
+    tmp = JsxRuntime.jsx("p", {
+          children: t`${chargeSummary[0].toString()} charged` + (
+            refused > 0 ? " · " + t`${refused.toString()} refused` : ""
+          ),
+          className: "mb-3 font-mono text-[11px] text-gray-500 dark:text-gray-400 leading-tight"
+        });
+  } else {
+    tmp = null;
+  }
+  var count = chargeCandidates.length;
+  var tmp$1;
+  if (chargeAmountLabel !== undefined) {
+    if (count === 1) {
+      tmp$1 = t`Charge 1 saved card, ${chargeAmountLabel} in total?`;
+    } else {
+      var cardCount = count.toString();
+      tmp$1 = t`Charge ${cardCount} saved cards, ${chargeAmountLabel} in total?`;
+    }
+  } else {
+    tmp$1 = t`No saved cards are waiting to be charged.`;
+  }
+  var tmp$2;
   if (match[0]) {
     var clubId = Core__Option.flatMap(eventData.club, (function (c) {
             return c.id;
           }));
-    tmp = clubId !== undefined ? JsxRuntime.jsx(FramerMotion.motion.div, {
+    tmp$2 = clubId !== undefined ? JsxRuntime.jsx(FramerMotion.motion.div, {
             className: "mb-3",
             animate: {
               opacity: 1,
@@ -741,7 +809,7 @@ function PkRSVPSection(props) {
                     }))
           }, "add-player") : null;
   } else {
-    tmp = null;
+    tmp$2 = null;
   }
   return JsxRuntime.jsxs("div", {
               children: [
@@ -756,7 +824,7 @@ function PkRSVPSection(props) {
                                               className: "w-3 h-3"
                                             }),
                                         className: "p-1 rounded-md hover:bg-gray-100 dark:hover:bg-[#3a3b40] text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors",
-                                        title: "Add player",
+                                        title: t`Add player`,
                                         onClick: (function (param) {
                                             setIsAddingPlayer(function (param) {
                                                   return true;
@@ -768,10 +836,12 @@ function PkRSVPSection(props) {
                                               className: "w-3 h-3"
                                             }),
                                         className: "p-1 rounded-md hover:bg-gray-100 dark:hover:bg-[#3a3b40] text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors disabled:opacity-40",
-                                        title: "Charge all payments",
-                                        disabled: match$9[1],
+                                        title: t`Charge all payments`,
+                                        disabled: isCaptureAllInFlight,
                                         onClick: (function (param) {
-                                            onChargeAll();
+                                            setIsChargeAllOpen(function (param) {
+                                                  return true;
+                                                });
                                           })
                                       }) : null
                               ],
@@ -790,6 +860,7 @@ function PkRSVPSection(props) {
                       ],
                       className: "flex items-center justify-between mb-3"
                     }),
+                tmp,
                 chargeErrors.length > 0 ? JsxRuntime.jsx("div", {
                         children: chargeErrors.map(function (message, i) {
                               return JsxRuntime.jsx("p", {
@@ -799,8 +870,21 @@ function PkRSVPSection(props) {
                             }),
                         className: "mb-3 space-y-0.5"
                       }) : null,
+                JsxRuntime.jsx(ConfirmDialog.make, {
+                      title: t`Charge all payments`,
+                      description: JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                            children: [
+                              tmp$1,
+                              " ",
+                              t`A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped.`
+                            ]
+                          }),
+                      onConfirmed: onChargeAll,
+                      setIsOpen: setIsChargeAllOpen,
+                      isOpen: match$10[0]
+                    }),
                 JsxRuntime.jsx(FramerMotion.AnimatePresence, {
-                      children: tmp
+                      children: tmp$2
                     }),
                 JsxRuntime.jsx("div", {
                       children: JsxRuntime.jsx("div", {
@@ -943,12 +1027,12 @@ function PkRSVPSection(props) {
                                                   className: "text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$13[0],
+                                                  children: match$15[0],
                                                   className: "mt-0.5 text-lg font-semibold text-gray-900 dark:text-gray-100"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$13[1],
-                                                  className: "text-[11px] " + match$13[2]
+                                                  children: match$15[1],
+                                                  className: "text-[11px] " + match$15[2]
                                                 })
                                           ],
                                           className: "px-3 py-2.5"
@@ -1256,7 +1340,7 @@ function PkRSVPSection(props) {
                                 });
                           })
                       }) : null,
-                eventData.viewerIsAdmin && match$11[0] ? JsxRuntime.jsx(React.Suspense, {
+                eventData.viewerIsAdmin && match$13[0] ? JsxRuntime.jsx(React.Suspense, {
                         children: Caml_option.some(JsxRuntime.jsx(EventInvites.ThreadsLoader.make, {
                                   eventId: undefined,
                                   onLoaded: (function (ids) {

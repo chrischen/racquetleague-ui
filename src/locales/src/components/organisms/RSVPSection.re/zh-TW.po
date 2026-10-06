@@ -13,6 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
+#: src/components/organisms/RsvpOptions.re.mjs:360
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} 已付款 {paid}。可退款並將其移出活動，或保留款項並取消其報名而不退款。"
+
 #: src/components/organisms/GoingRsvps.re.mjs:105
 msgid "+{0} more"
 msgstr "+{0} 更多"
@@ -22,23 +29,24 @@ msgstr "+{0} 更多"
 msgid "Add Member"
 msgstr "新增成員"
 
-#: src/components/organisms/RsvpOptions.re.mjs:192
+#: src/components/organisms/RsvpOptions.re.mjs:219
 msgid "Approve RSVP"
 msgstr "批准報名"
 
-#: src/components/organisms/RsvpOptions.re.mjs:349
+#: src/components/organisms/RsvpOptions.re.mjs:438
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "您確定要將此人從活動中移除嗎？"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/RsvpOptions.re.mjs:366
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/RsvpOptions.re.mjs:224
+#: src/components/organisms/RsvpOptions.re.mjs:251
 msgid "Capture payment"
 msgstr "收取款項"
 
-#: src/components/organisms/RsvpOptions.re.mjs:245
+#: src/components/organisms/RsvpOptions.re.mjs:272
 msgid "Charge payment"
 msgstr "收取款項"
 
@@ -70,6 +78,10 @@ msgstr "加入活動"
 msgid "Join Waitlist"
 msgstr "加入等待列表"
 
+#: src/components/organisms/RsvpOptions.re.mjs:375
+msgid "Keep payment"
+msgstr "保留款項"
+
 #: src/components/organisms/RSVPSection.re.mjs:1033
 msgid "Load more"
 msgstr "載入更多"
@@ -82,12 +94,12 @@ msgstr "載入中..."
 msgid "Login to Join"
 msgstr "登入以加入"
 
-#: src/components/organisms/RsvpOptions.re.mjs:331
+#: src/components/organisms/RsvpOptions.re.mjs:420
 msgid "Message"
 msgstr "訊息"
 
-#: src/components/organisms/RsvpOptions.re.mjs:202
-#: src/components/organisms/RsvpOptions.re.mjs:364
+#: src/components/organisms/RsvpOptions.re.mjs:229
+#: src/components/organisms/RsvpOptions.re.mjs:448
 msgid "Move to Pending List"
 msgstr "移至待審核名單"
 
@@ -124,15 +136,23 @@ msgstr "預覽智慧報名"
 msgid "Previewing…"
 msgstr "預覽中…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:263
+#: src/components/organisms/RsvpOptions.re.mjs:357
+msgid "Refund {name}?"
+msgstr "退款給 {name}？"
+
+#: src/components/organisms/RsvpOptions.re.mjs:382
+msgid "Refund and remove"
+msgstr "退款並移除"
+
+#: src/components/organisms/RsvpOptions.re.mjs:293
 msgid "Refund payment"
 msgstr "退款"
 
-#: src/components/organisms/RsvpOptions.re.mjs:291
+#: src/components/organisms/RsvpOptions.re.mjs:320
 msgid "Remove from event"
 msgstr "從活動中移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:348
+#: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "Remove this RSVP"
 msgstr "移除此 RSVP"
 
@@ -140,7 +160,7 @@ msgstr "移除此 RSVP"
 msgid "Required rating: {0} (DUPR {1})"
 msgstr "所需評分：{0} (DUPR {1})"
 
-#: src/components/organisms/RsvpOptions.re.mjs:232
+#: src/components/organisms/RsvpOptions.re.mjs:259
 msgid "Retry charge"
 msgstr "重試扣款"
 
@@ -190,7 +210,11 @@ msgstr ""
 "此活動已滿，所以退出活動將把您的名額給等待列表上的人。如果您重新加入，您將加"
 "入等待列表。您確定要退出此活動嗎？"
 
-#: src/components/organisms/RsvpOptions.re.mjs:365
+#: src/components/organisms/RsvpOptions.re.mjs:344
+msgid "This player"
+msgstr "此球員"
+
+#: src/components/organisms/RsvpOptions.re.mjs:449
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -204,13 +228,17 @@ msgid ""
 "Type a status message for people to see... such as 'I will arrive at 19:00.'"
 msgstr "輸入一個狀態訊息讓大家看到...例如「我將19:00到達」。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:325
+#: src/components/organisms/RsvpOptions.re.mjs:414
 msgid "View message thread"
 msgstr "查看訊息對話"
 
-#: src/components/organisms/RsvpOptions.re.mjs:318
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "View Profile"
 msgstr "查看個人資料"
+
+#: src/components/organisms/RsvpOptions.re.mjs:290
+msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+msgstr "等待球員完成付款驗證（3-D Secure）"
 
 #: src/components/organisms/RsvpWaitlist.re.mjs:61
 msgid "Waitlist"

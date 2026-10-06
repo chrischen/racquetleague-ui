@@ -65,6 +65,14 @@ msgstr "{0} giờ"
 msgid "{0} hours and {1} minutes"
 msgstr "{0} giờ {1} phút"
 
+#: src/components/organisms/RsvpOptions.re.mjs:360
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} đã thanh toán {paid}. Hoàn tiền và xóa họ khỏi sự kiện, hoặc giữ "
+"khoản thanh toán và hủy đăng ký của họ mà không hoàn tiền."
+
 #: src/components/organisms/GoingRsvps.re.mjs:105
 msgid "+{0} more"
 msgstr "+{0} nữa"
@@ -90,15 +98,16 @@ msgstr "Người chơi nâng cao"
 msgid "Apple iCal"
 msgstr "Apple iCal"
 
-#: src/components/organisms/RsvpOptions.re.mjs:192
+#: src/components/organisms/RsvpOptions.re.mjs:219
 msgid "Approve RSVP"
 msgstr "Duyệt tham dự"
 
-#: src/components/organisms/RsvpOptions.re.mjs:349
+#: src/components/organisms/RsvpOptions.re.mjs:438
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "Bạn có chắc muốn xóa người này khỏi sự kiện không?"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/RsvpOptions.re.mjs:366
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -110,11 +119,11 @@ msgstr "hủy sự kiện"
 msgid "CANCELED"
 msgstr "ĐÃ HỦY"
 
-#: src/components/organisms/RsvpOptions.re.mjs:224
+#: src/components/organisms/RsvpOptions.re.mjs:251
 msgid "Capture payment"
 msgstr "Thu tiền thanh toán"
 
-#: src/components/organisms/RsvpOptions.re.mjs:245
+#: src/components/organisms/RsvpOptions.re.mjs:272
 msgid "Charge payment"
 msgstr "Thu tiền thanh toán"
 
@@ -194,6 +203,10 @@ msgstr "tham gia từ danh sách chờ"
 msgid "joined the event"
 msgstr "đã tham gia sự kiện"
 
+#: src/components/organisms/RsvpOptions.re.mjs:375
+msgid "Keep payment"
+msgstr "Giữ khoản thanh toán"
+
 #: src/components/pages/Event.re.mjs:558
 msgid "league"
 msgstr "giải đấu"
@@ -230,12 +243,12 @@ msgstr "Kết quả trận đấu sẽ được gửi lên DUPR."
 msgid "media"
 msgstr "phương tiện"
 
-#: src/components/organisms/RsvpOptions.re.mjs:331
+#: src/components/organisms/RsvpOptions.re.mjs:420
 msgid "Message"
 msgstr "Tin nhắn"
 
-#: src/components/organisms/RsvpOptions.re.mjs:202
-#: src/components/organisms/RsvpOptions.re.mjs:364
+#: src/components/organisms/RsvpOptions.re.mjs:229
+#: src/components/organisms/RsvpOptions.re.mjs:448
 msgid "Move to Pending List"
 msgstr "Chuyển vào danh sách chờ duyệt"
 
@@ -311,15 +324,23 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
 
-#: src/components/organisms/RsvpOptions.re.mjs:263
+#: src/components/organisms/RsvpOptions.re.mjs:357
+msgid "Refund {name}?"
+msgstr "Hoàn tiền cho {name}?"
+
+#: src/components/organisms/RsvpOptions.re.mjs:382
+msgid "Refund and remove"
+msgstr "Hoàn tiền và xóa"
+
+#: src/components/organisms/RsvpOptions.re.mjs:293
 msgid "Refund payment"
 msgstr "Hoàn tiền"
 
-#: src/components/organisms/RsvpOptions.re.mjs:291
+#: src/components/organisms/RsvpOptions.re.mjs:320
 msgid "Remove from event"
 msgstr "Xóa khỏi sự kiện"
 
-#: src/components/organisms/RsvpOptions.re.mjs:348
+#: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "Remove this RSVP"
 msgstr "Xóa RSVP này"
 
@@ -331,7 +352,7 @@ msgstr "Xếp hạng yêu cầu: {0} (DUPR {1})"
 msgid "Results will be submitted to competitive ratings."
 msgstr "Kết quả sẽ được tính vào xếp hạng thi đấu."
 
-#: src/components/organisms/RsvpOptions.re.mjs:232
+#: src/components/organisms/RsvpOptions.re.mjs:259
 msgid "Retry charge"
 msgstr "Thử thu tiền lại"
 
@@ -434,7 +455,11 @@ msgstr ""
 "đây là sự kiện riêng tư yêu cầu thành viên câu lạc bộ. Để gia nhập, hãy tham "
 "gia sự kiện Japan Pickleball League trước để được giới thiệu."
 
-#: src/components/organisms/RsvpOptions.re.mjs:365
+#: src/components/organisms/RsvpOptions.re.mjs:344
+msgid "This player"
+msgstr "Người chơi này"
+
+#: src/components/organisms/RsvpOptions.re.mjs:449
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -466,13 +491,17 @@ msgstr "Trung cấp cao trở lên"
 msgid "view events"
 msgstr "xem sự kiện"
 
-#: src/components/organisms/RsvpOptions.re.mjs:325
+#: src/components/organisms/RsvpOptions.re.mjs:414
 msgid "View message thread"
 msgstr "Xem cuộc trò chuyện"
 
-#: src/components/organisms/RsvpOptions.re.mjs:318
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "View Profile"
 msgstr "Xem hồ sơ"
+
+#: src/components/organisms/RsvpOptions.re.mjs:290
+msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+msgstr "Đang chờ người chơi xác thực thanh toán (3-D Secure)"
 
 #: src/components/organisms/RsvpWaitlist.re.mjs:61
 msgid "Waitlist"

@@ -18,7 +18,7 @@ msgstr ""
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:154
+#: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "เช็คอินแล้ว {0} จาก {1} คน"
 
@@ -50,7 +50,7 @@ msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 msgid "{previewCount, plural, one {{0}} other {{1}}}"
 msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:323
+#: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "฿"
 
@@ -71,11 +71,11 @@ msgstr "เพิ่มผู้เล่นรับเชิญ {0} คน"
 msgid "Add {0} Guests"
 msgstr "เพิ่มผู้เล่นรับเชิญ {0} คน"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:355
+#: src/components/organisms/PlayerCheckin.re.mjs:357
 msgid "Add guest"
 msgstr "เพิ่มผู้เล่นรับเชิญ"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:362
+#: src/components/organisms/PlayerCheckin.re.mjs:364
 msgid "Add guest players"
 msgstr "เพิ่มผู้เล่นแขก"
 
@@ -87,7 +87,7 @@ msgstr "เพิ่มผู้เล่นแขก"
 msgid "Add Guests"
 msgstr "เพิ่มผู้เล่นรับเชิญ"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:188
+#: src/components/organisms/PlayerCheckin.re.mjs:190
 msgid "Adjust player seeds"
 msgstr "ปรับลำดับวางผู้เล่น"
 
@@ -403,11 +403,11 @@ msgstr "สแกนไม่ได้ใช่ไหม? ลองค้นห�
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:374
+#: src/components/organisms/PlayerCheckin.re.mjs:376
 msgid "Invite player"
 msgstr "เชิญผู้เล่น"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:379
+#: src/components/organisms/PlayerCheckin.re.mjs:381
 msgid "Invite player with QR code"
 msgstr "เชิญผู้เล่นด้วย QR โค้ด"
 
@@ -435,7 +435,7 @@ msgstr "ทีมแพ้ (ทีม {0})"
 msgid "Male"
 msgstr "ชาย"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:173
+#: src/components/organisms/PlayerCheckin.re.mjs:175
 msgid "Manage teams"
 msgstr "จัดการทีม"
 
@@ -507,7 +507,7 @@ msgstr "ไม่มีคะแนน"
 msgid "No teams yet"
 msgstr "ยังไม่มีทีม"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr "ยังไม่ได้ชำระ"
 
@@ -523,7 +523,7 @@ msgstr "เปิดกล้องโทรศัพท์ สแกนโค�
 msgid "Opponent variety"
 msgstr "ความหลากหลายของคู่แข่ง"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Paid"
 msgstr "ชำระแล้ว"
 
@@ -531,7 +531,7 @@ msgstr "ชำระแล้ว"
 msgid "Partner variety"
 msgstr "ความหลากหลายของคู่"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:150
+#: src/components/organisms/PlayerCheckin.re.mjs:152
 msgid "Player Check-in"
 msgstr "เช็คอินผู้เล่น"
 
@@ -543,7 +543,7 @@ msgstr "รหัสผู้เล่น"
 msgid "Player name"
 msgstr "ชื่อผู้เล่น"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:316
+#: src/components/organisms/PlayerCheckin.re.mjs:318
 msgid "Player settings"
 msgstr "การตั้งค่าผู้เล่น"
 

@@ -21,9 +21,21 @@ msgstr "取消"
 msgid "Complete payment"
 msgstr "完成付款"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Confirm"
+msgstr "确认"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "确认你的付款"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
 msgstr "无法保存您的银行卡"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+msgid "Not now"
+msgstr "暂不"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Pay now"
@@ -45,6 +57,12 @@ msgstr "保存银行卡"
 msgid "Save your card"
 msgstr "保存您的银行卡"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr "无法加载 Stripe。请检查网络连接或关闭内容拦截插件后重试。"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
 "The card form could not be loaded. Check your connection or turn off any "
@@ -54,6 +72,50 @@ msgstr "无法加载银行卡表单。请检查网络连接或关闭内容拦截
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "无法加载银行卡表单。请关闭后重试。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "付款无法确认"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "正在等待你的银行…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"在从你保存的银行卡扣款 {amountLabel} 前，银行需要再次确认。请点击“确认”并按银"
+"行提示操作；你的银行卡其他信息不会变动。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"在从你保存的银行卡扣取费用前，银行需要再次确认。请点击“确认”并按银行提示操"
+"作；你的银行卡其他信息不会变动。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"在从你保存的银行卡扣款 {amountLabel} 前，银行需要核实是否为本人操作。请点击"
+"“确认”并按银行提示操作；之后将完成扣款，银行卡会以已验证状态保留，供下次活动"
+"使用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"在从你保存的银行卡扣取费用前，银行需要核实是否为本人操作。请点击“确认”并按银"
+"行提示操作；之后将完成扣款，银行卡会以已验证状态保留，供下次活动使用。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""

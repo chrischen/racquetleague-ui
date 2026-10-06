@@ -21,9 +21,21 @@ msgstr "ยกเลิก"
 msgid "Complete payment"
 msgstr "ชำระเงินให้เสร็จสิ้น"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "ยืนยันการชำระเงินของคุณ"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
 msgstr "ไม่สามารถบันทึกบัตรของคุณได้"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+msgid "Not now"
+msgstr "ไม่ใช่ตอนนี้"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Pay now"
@@ -45,6 +57,12 @@ msgstr "บันทึกบัตร"
 msgid "Save your card"
 msgstr "บันทึกบัตรของคุณ"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr "ไม่สามารถโหลด Stripe ได้ ตรวจสอบการเชื่อมต่อหรือปิดตัวบล็อกเนื้อหา แล้วลองใหม่อีกครั้ง"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
 "The card form could not be loaded. Check your connection or turn off any "
@@ -55,6 +73,51 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "ไม่สามารถโหลดแบบฟอร์มบัตรได้ ปิดหน้านี้แล้วลองใหม่อีกครั้ง"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "ไม่สามารถยืนยันการชำระเงินได้"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "กำลังรอธนาคาร…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร "
+"จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร "
+"จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""

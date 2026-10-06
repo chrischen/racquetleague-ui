@@ -11370,6 +11370,148 @@ msgstr "메시지 작성"
 msgid "You can only reply to messages from this person."
 msgstr "이 사람에게는 받은 메시지에 대한 답장만 보낼 수 있습니다."
 
+#: src/components/organisms/RsvpOptions.re.mjs:360
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name}님이 {paid}을(를) 결제했습니다. 환불 후 이벤트에서 제외하거나, 결제를 "
+"유지한 채 환불 없이 참가 신청만 취소하세요."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:314
+msgid "Confirm payment"
+msgstr "결제 확인"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "결제를 확인하세요"
+
+#: src/components/organisms/RsvpOptions.re.mjs:375
+msgid "Keep payment"
+msgstr "결제 유지"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid "Pay {payAmount}"
+msgstr "{payAmount} 결제"
+
+#: src/components/organisms/RsvpOptions.re.mjs:357
+msgid "Refund {name}?"
+msgstr "{name}님을 환불할까요?"
+
+#: src/components/organisms/RsvpOptions.re.mjs:382
+msgid "Refund and remove"
+msgstr "환불 후 제외"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:370
+msgid "Save a different card"
+msgstr "다른 카드 저장"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr ""
+"Stripe를 불러오지 못했습니다. 연결 상태를 확인하거나 콘텐츠 차단 기능을 끈 "
+"후 다시 시도하세요."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge {declinedAmount} to your saved card. Save a "
+"different card so they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"주최자가 저장된 카드로 {declinedAmount}을(를) 청구하지 못했습니다. 요금을 받"
+"을 수 있도록 다른 카드를 저장하세요. 그동안 자리는 유지됩니다."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:358
+msgid ""
+"The organizer could not charge your saved card. Save a different card so "
+"they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"주최자가 저장된 카드로 청구하지 못했습니다. 요금을 받을 수 있도록 다른 카드"
+"를 저장하세요. 그동안 자리는 유지됩니다."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge {priceStr} to your saved card, but your bank "
+"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"주최자가 저장된 카드로 {priceStr}을(를) 청구하려 했지만, 은행에서 본인 확인"
+"(3-D Secure)을 요청했습니다. 그동안 자리는 유지됩니다."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:293
+msgid ""
+"The organizer tried to charge your saved card, but your bank asked to verify "
+"it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"주최자가 저장된 카드로 청구하려 했지만, 은행에서 본인 확인(3-D Secure)을 요청"
+"했습니다. 그동안 자리는 유지됩니다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "결제를 확인할 수 없습니다"
+
+#: src/components/organisms/RsvpOptions.re.mjs:344
+msgid "This player"
+msgstr "이 참가자"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:89
+msgid "Waiting for the player to authenticate the payment"
+msgstr "참가자의 결제 인증을 기다리는 중"
+
+#: src/components/organisms/RsvpOptions.re.mjs:290
+msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "은행 응답 대기 중…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"저장된 카드로 {amountLabel}이(가) 청구되기 전에 은행에서 한 번 더 확인을 요청"
+"합니다. 확인을 누르고 은행 안내에 따르세요. 카드 정보에는 다른 변경이 없습니"
+"다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"저장된 카드로 요금이 청구되기 전에 은행에서 한 번 더 확인을 요청합니다. 확인"
+"을 누르고 은행 안내에 따르세요. 카드 정보에는 다른 변경이 없습니다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"저장된 카드로 {amountLabel}이(가) 청구되기 전에 은행이 본인 여부를 확인하려 "
+"합니다. 확인을 누르고 은행 안내에 따르세요. 이후 카드에 청구되며, 인증된 상태"
+"로 저장되어 다음 이벤트에도 사용됩니다."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"저장된 카드로 요금이 청구되기 전에 은행이 본인 여부를 확인하려 합니다. 확인"
+"을 누르고 은행 안내에 따르세요. 이후 카드에 청구되며, 인증된 상태로 저장되어 "
+"다음 이벤트에도 사용됩니다."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:284
+msgid "Your card issuer needs you to confirm this payment"
+msgstr "카드사에서 이 결제의 확인을 요구합니다"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:349
+msgid "Your card was declined"
+msgstr "카드가 거절되었습니다"
+
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy
 #~ msgid ""

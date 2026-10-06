@@ -18,7 +18,7 @@ msgstr ""
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:154
+#: src/components/organisms/PlayerCheckin.re.mjs:156
 msgid "{0} of {1} checked in"
 msgstr "{0}/{1} 체크인"
 
@@ -50,7 +50,7 @@ msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 msgid "{previewCount, plural, one {{0}} other {{1}}}"
 msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:323
+#: src/components/organisms/PlayerCheckin.re.mjs:325
 msgid "$"
 msgstr "$"
 
@@ -71,11 +71,11 @@ msgstr "게스트 {0}명 추가"
 msgid "Add {0} Guests"
 msgstr "게스트 {0}명 추가"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:355
+#: src/components/organisms/PlayerCheckin.re.mjs:357
 msgid "Add guest"
 msgstr "게스트 추가"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:362
+#: src/components/organisms/PlayerCheckin.re.mjs:364
 msgid "Add guest players"
 msgstr "게스트 플레이어 추가"
 
@@ -87,7 +87,7 @@ msgstr "게스트 플레이어 추가"
 msgid "Add Guests"
 msgstr "게스트 추가"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:188
+#: src/components/organisms/PlayerCheckin.re.mjs:190
 msgid "Adjust player seeds"
 msgstr "선수 시드 조정"
 
@@ -405,11 +405,11 @@ msgstr "스캔에 문제가 있으신가요? 클럽 페이지에서 이벤트를
 msgid "Help"
 msgstr "도움말"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:374
+#: src/components/organisms/PlayerCheckin.re.mjs:376
 msgid "Invite player"
 msgstr "플레이어 초대"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:379
+#: src/components/organisms/PlayerCheckin.re.mjs:381
 msgid "Invite player with QR code"
 msgstr "QR 코드로 플레이어 초대"
 
@@ -437,7 +437,7 @@ msgstr "패배 팀 (팀 {0})"
 msgid "Male"
 msgstr "남성"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:173
+#: src/components/organisms/PlayerCheckin.re.mjs:175
 msgid "Manage teams"
 msgstr "팀 관리"
 
@@ -509,7 +509,7 @@ msgstr "점수 없음"
 msgid "No teams yet"
 msgstr "아직 팀이 없습니다"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr "미납"
 
@@ -525,7 +525,7 @@ msgstr "휴대폰 카메라를 열고 이 코드를 스캔하여 이벤트에 �
 msgid "Opponent variety"
 msgstr "상대 다양성"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:325
+#: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Paid"
 msgstr "납부됨"
 
@@ -533,7 +533,7 @@ msgstr "납부됨"
 msgid "Partner variety"
 msgstr "파트너 다양성"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:150
+#: src/components/organisms/PlayerCheckin.re.mjs:152
 msgid "Player Check-in"
 msgstr "플레이어 체크인"
 
@@ -545,7 +545,7 @@ msgstr "플레이어 ID"
 msgid "Player name"
 msgstr "선수 이름"
 
-#: src/components/organisms/PlayerCheckin.re.mjs:316
+#: src/components/organisms/PlayerCheckin.re.mjs:318
 msgid "Player settings"
 msgstr "선수 설정"
 

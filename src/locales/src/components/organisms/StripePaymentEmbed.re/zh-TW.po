@@ -21,9 +21,21 @@ msgstr "取消"
 msgid "Complete payment"
 msgstr "完成付款"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Confirm"
+msgstr "確認"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+msgid "Confirm your payment"
+msgstr "確認你的付款"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
 msgstr "無法儲存你的卡片"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+msgid "Not now"
+msgstr "暫不設定"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Pay now"
@@ -45,6 +57,12 @@ msgstr "儲存卡片"
 msgid "Save your card"
 msgstr "儲存你的卡片"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:282
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
+msgstr "無法載入 Stripe。請檢查網路連線或關閉內容封鎖程式後再試一次。"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
 "The card form could not be loaded. Check your connection or turn off any "
@@ -54,6 +72,49 @@ msgstr "無法載入卡片表單。請檢查網路連線或關閉內容封鎖程
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "無法載入卡片表單。請關閉後再試一次。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+msgid "The payment could not be confirmed"
+msgstr "無法確認付款"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+msgid "Waiting for your bank…"
+msgstr "等待銀行回應…"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行需再次確認。請按「確認」並依銀行"
+"指示操作；你的卡片其他設定不會變更。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:315
+msgid ""
+"Your bank asks once more before the fee is charged to your saved card. Press "
+"Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr ""
+"在從你已儲存的卡片扣取費用前，銀行需再次確認。請按「確認」並依銀行指示操作；"
+"你的卡片其他設定不會變更。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行要確認是否為本人。請按「確認」並"
+"依銀行指示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:313
+msgid ""
+"Your bank wants to check it is really you before the fee is charged to your "
+"saved card. Press Confirm and follow your bank's steps; your card is then "
+"charged and stays on file, verified, for your next events."
+msgstr ""
+"在從你已儲存的卡片扣取費用前，銀行要確認是否為本人。請按「確認」並依銀行指示"
+"操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""

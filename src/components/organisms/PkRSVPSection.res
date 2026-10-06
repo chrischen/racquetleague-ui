@@ -43,6 +43,14 @@ module Fragment = %relay(`
           # fragment (which would need an activitySlug argument this fragment
           # has no variable for).
           message
+          # For the Charge all confirmation: how many saved cards the sweep
+          # will take, and for how much.
+          payment {
+            id
+            status
+            amount
+            currency
+          }
           ...PkEventRsvp_rsvp
           ...MiniEventRsvp_rsvp
           user {
@@ -220,18 +228,27 @@ let make = (
   let (isPreviewingSmartRsvps, setIsPreviewingSmartRsvps) = React.useState(() => false)
   let (commitMutationAddUser, _addUserInFlight) = PkRSVPSectionAddUserMutation.use()
   let (commitCaptureAll, isCaptureAllInFlight) = PkRSVPSectionCaptureAllPaymentsMutation.use()
-  // What the last "charge all" could not collect, one line per declined card.
+  // Charge all moves money for everyone on the going list, so it asks first.
+  let (isChargeAllOpen, setIsChargeAllOpen) = React.useState(() => false)
+  // What the last "charge all" did: cards charged and cards refused, shown
+  // once it has finished, with one line per refusal below.
+  let (chargeSummary, setChargeSummary) = React.useState(() => None)
   let (chargeErrors, setChargeErrors) = React.useState(() => [])
   let onChargeAll = () => {
     setChargeErrors(_ => [])
+    setChargeSummary(_ => None)
     commitCaptureAll(
       ~variables={eventId: eventData.id},
-      ~onCompleted=(response, _) =>
-        setChargeErrors(_ =>
-          response.captureEventRsvpPayments.errors
+      ~onCompleted=(response, _) => {
+        let errors = response.captureEventRsvpPayments.errors->Option.getOr([])
+        let charged =
+          response.captureEventRsvpPayments.payments
           ->Option.getOr([])
-          ->Array.map(e => e.message)
-        ),
+          ->Array.filter(p => p.status == 1)
+          ->Array.length
+        setChargeErrors(_ => errors->Array.map(e => e.message))
+        setChargeSummary(_ => Some((charged, errors->Array.length)))
+      },
     )->RescriptRelay.Disposable.ignore
   }
 
@@ -322,6 +339,20 @@ let make = (
   let waitlistRsvps = mainList->Array.filterWithIndex((_, i) => isWaitlist(i))
   let waitlistCount = waitlistRsvps->Array.length
   let pendingCount = pendingRsvps->Array.length
+
+  // What Charge all will take, as the server sweeps: the going list's saved
+  // cards (5) and legacy holds (0). A declined card (3) is retried only if
+  // its player has since saved a new one, which the page cannot see, so the
+  // dialog says so instead of counting it.
+  let chargeCandidates =
+    confirmedRsvps->Array.filterMap(node =>
+      node.payment->Option.flatMap(p => p.status == 5 || p.status == 0 ? Some(p) : None)
+    )
+  let chargeTotal = chargeCandidates->Array.reduce(0, (sum, p) => sum + p.amount)
+  let chargeAmountLabel =
+    chargeCandidates
+    ->Array.get(0)
+    ->Option.map(p => PaymentIndicator.getCurrencySymbol(p.currency) ++ Int.toString(chargeTotal))
 
   // Pending requests as review cards. The deck acts on the RSVP id, since
   // approving updates the RSVP's list type rather than the user.
@@ -593,16 +624,16 @@ let make = (
           ? <button
               onClick={_ => setIsAddingPlayer(_ => true)}
               className="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-[#3a3b40] text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-              title="Add player">
+              title={ts`Add player`}>
               <Lucide.UserPlus className="w-3 h-3" />
             </button>
           : React.null}
         {eventData.viewerIsAdmin && eventData.chargesEnabled
           ? <button
-              onClick={_ => onChargeAll()}
+              onClick={_ => setIsChargeAllOpen(_ => true)}
               disabled={isCaptureAllInFlight}
               className="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-[#3a3b40] text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors disabled:opacity-40"
-              title="Charge all payments">
+              title={ts`Charge all payments`}>
               <Lucide.CreditCard className="w-3 h-3" />
             </button>
           : React.null}
@@ -620,6 +651,23 @@ let make = (
         ))->React.string}
       </span>
     </div>
+    {if isCaptureAllInFlight {
+      <p className="mb-3 font-mono text-[11px] text-gray-500 dark:text-gray-400 leading-tight">
+        {(ts`Charging…`)->React.string}
+      </p>
+    } else {
+      switch chargeSummary {
+      | Some((charged, refused)) =>
+        <p className="mb-3 font-mono text-[11px] text-gray-500 dark:text-gray-400 leading-tight">
+          {(
+            ts`${Int.toString(charged)} charged` ++ (
+              refused > 0 ? " · " ++ ts`${Int.toString(refused)} refused` : ""
+            )
+          )->React.string}
+        </p>
+      | None => React.null
+      }
+    }}
     {chargeErrors->Array.length > 0
       ? <div className="mb-3 space-y-0.5">
           {chargeErrors
@@ -633,6 +681,28 @@ let make = (
           ->React.array}
         </div>
       : React.null}
+    <ConfirmDialog
+      title={t`Charge all payments`}
+      description={
+        let count = chargeCandidates->Array.length
+        <>
+          {switch chargeAmountLabel {
+          | Some(total) if count == 1 => t`Charge 1 saved card, ${total} in total?`
+          | Some(total) =>
+            // Named apart from the other bindings in this function: a
+            // repeated let compiles to `n$1`, a placeholder ICU cannot parse.
+            let cardCount = Int.toString(count)
+            t`Charge ${cardCount} saved cards, ${total} in total?`
+          | None => t`No saved cards are waiting to be charged.`
+          }}
+          {" "->React.string}
+          {t`A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped.`}
+        </>
+      }
+      setIsOpen={setIsChargeAllOpen}
+      isOpen={isChargeAllOpen}
+      onConfirmed={onChargeAll}
+    />
     /* Add player autocomplete */
     <FramerMotion.AnimatePresence>
       {isAddingPlayer

@@ -596,6 +596,8 @@ type solvePayload = {
   height: int,
   corners: array<DinkHunt.courtCorner>,
   offset: (float, float),
+  // the crop's place in the full frame: the server's optical-centre estimate
+  frame: DinkHunt.courtFrame,
 }
 
 let solvePayload = (placed: array<placedAnchor>, ~nativeW: int, ~nativeH: int): solvePayload => {
@@ -610,8 +612,20 @@ let solvePayload = (placed: array<placedAnchor>, ~nativeW: int, ~nativeH: int): 
         y: c.y -. Int.toFloat(r.y),
       }),
       offset: (Int.toFloat(r.x), Int.toFloat(r.y)),
+      frame: {
+        nativeWidth: nativeW,
+        nativeHeight: nativeH,
+        offsetX: Int.toFloat(r.x),
+        offsetY: Int.toFloat(r.y),
+      },
     }
-  | None => {width: nativeW, height: nativeH, corners, offset: (0., 0.)}
+  | None => {
+      width: nativeW,
+      height: nativeH,
+      corners,
+      offset: (0., 0.),
+      frame: {nativeWidth: nativeW, nativeHeight: nativeH, offsetX: 0., offsetY: 0.},
+    }
   }
 }
 
@@ -621,6 +635,14 @@ let payloadKey = (p: solvePayload) =>
   p.width->Int.toString ++
   "x" ++
   p.height->Int.toString ++
+  "+" ++
+  Float.toFixed(p.frame.offsetX, ~digits=0) ++
+  "," ++
+  Float.toFixed(p.frame.offsetY, ~digits=0) ++
+  "/" ++
+  p.frame.nativeWidth->Int.toString ++
+  "x" ++
+  p.frame.nativeHeight->Int.toString ++
   p.corners
   ->Array.map(c => c.name ++ "@" ++ Float.toFixed(c.x, ~digits=1) ++ "," ++ Float.toFixed(c.y, ~digits=1))
   ->Array.join(";")
@@ -816,6 +838,7 @@ let make = (
             ~width=requested.width,
             ~height=requested.height,
             ~corners=requested.corners,
+            ~frame=requested.frame,
           ) {
           | Ok(result) =>
             switch (result.ok, result.camera->Option.flatMap(Nullable.toOption)) {
@@ -949,8 +972,8 @@ let make = (
     setSaveStatus(_ => Saving)
     let run = async () => {
       // The same payload the live preview solves (see solvePayload).
-      let {width, height, corners} = payload
-      switch await DinkHunt.setKioskCourt(~width, ~height, ~corners) {
+      let {width, height, corners, frame} = payload
+      switch await DinkHunt.setKioskCourt(~width, ~height, ~corners, ~frame) {
       | Ok(result) if result.ok => {
           storePlaced(~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt, placed)
           setSaveStatus(_ => Idle)
