@@ -80,7 +80,7 @@ export const WithGuests: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await openPanel(canvasElement);
     await expect(canvas.getByText("18 of 22 checked in")).toBeVisible();
-    await settled(canvas.getByText("#9001"));
+    await settled(canvas.getByText("#22"));
   },
 };
 

@@ -73,15 +73,18 @@ let make = (
     | #checkedIn => checkedIn
     // Everyone on the RSVP list, plus the two walk-ins at the default 25.0.
     | #withGuests => roster->Array.concat(StoryFixturesSession.guests())
-    // The standalone round-robin tool with only walk-ins: every rating is the
-    // default, so every skill bar sits at the midpoint.
+    // The standalone round-robin tool with only walk-ins, which it numbers by
+    // position: every rating is the default, so every skill bar sits at the
+    // midpoint.
     | #walkInsOnly =>
-      StoryFixturesSession.guests()->Array.concat([
-        guest(~name="Ryo Hayashi", ~intId=9002),
-        guest(~name="Megumi Ono", ~gender=Female, ~intId=9003),
-        guest(~name="Ben Clarke", ~intId=9004),
-        guest(~name="Saki Fujita", ~gender=Female, ~intId=9005),
+      StoryFixturesSession.guests()
+      ->Array.concat([
+        guest(~name="Ryo Hayashi", ~intId=0),
+        guest(~name="Megumi Ono", ~gender=Female, ~intId=0),
+        guest(~name="Ben Clarke", ~intId=0),
+        guest(~name="Saki Fujita", ~gender=Female, ~intId=0),
       ])
+      ->Array.mapWithIndex((p, i) => {...p, intId: i + 1})
     | #clubEvent | #clubRatings | #loadingClubRatings =>
       // Still loading: the list keeps the pool it had until the club ratings arrive.
       usingClubRatings && !isLoading ? withClubRatings(roster) : roster

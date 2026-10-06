@@ -6,7 +6,6 @@ import * as Rating from "../../lib/Rating.re.mjs";
 import * as Js_dict from "rescript/lib/es6/js_dict.js";
 import * as Js_math from "rescript/lib/es6/js_math.js";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
-import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as CostModel from "../../lib/rating/solver/CostModel.re.mjs";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
@@ -23,6 +22,7 @@ import * as Core__Promise from "@rescript/core/src/Core__Promise.re.mjs";
 import * as DrawGenerator from "../molecules/DrawGenerator.re.mjs";
 import * as HighsBindings from "../../lib/rating/solver/HighsBindings.re.mjs";
 import * as PlayerCheckin from "./PlayerCheckin.re.mjs";
+import * as PlayerNumbers from "../../lib/rating/PlayerNumbers.re.mjs";
 import * as FramerMotion from "framer-motion";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as PrintableDraws from "./PrintableDraws.re.mjs";
@@ -860,28 +860,33 @@ function EventManager(props) {
   var setGuestPlayers = match$11[1];
   var guestPlayers = match$11[0];
   var match$12 = React.useState(function () {
+        return {};
+      });
+  var setGuestJoinTimes = match$12[1];
+  var guestJoinTimes = match$12[0];
+  var match$13 = React.useState(function () {
         return 9000;
       });
-  var setNextGuestId = match$12[1];
-  var nextGuestId = match$12[0];
-  var match$13 = React.useState(function () {
-        return false;
-      });
-  var setShowAddGuestsModal = match$13[1];
+  var setNextGuestId = match$13[1];
+  var nextGuestId = match$13[0];
   var match$14 = React.useState(function () {
         return false;
       });
-  var setShowExportHistory = match$14[1];
-  var showExportHistory = match$14[0];
+  var setShowAddGuestsModal = match$14[1];
   var match$15 = React.useState(function () {
         return false;
       });
-  var setShowImportHistory = match$15[1];
+  var setShowExportHistory = match$15[1];
+  var showExportHistory = match$15[0];
   var match$16 = React.useState(function () {
+        return false;
+      });
+  var setShowImportHistory = match$16[1];
+  var match$17 = React.useState(function () {
         return {};
       });
-  var setPlayerOverrides = match$16[1];
-  var playerOverrides = match$16[0];
+  var setPlayerOverrides = match$17[1];
+  var playerOverrides = match$17[0];
   var baseRatingFor = function (userId, rsvpRating, duprDoubles, duprReliability, duprReliable, selfMu) {
     var defaultRating = Rating.Rating.makeDefault();
     if (seedSource !== "GlobalRatings" && clubRatings !== undefined) {
@@ -928,57 +933,69 @@ function EventManager(props) {
           ];
   };
   var players = React.useMemo((function () {
-          return Core__Array.filterMap(Core__Option.getOr(Core__Option.flatMap(data.rsvps, (function (rsvps) {
-                                      return rsvps.edges;
-                                    })), []), (function (edge) {
-                              return Core__Option.flatMap(Core__Option.flatMap(edge, (function (edge) {
-                                                return edge.node;
-                                              })), (function (rsvp) {
-                                            var user = rsvp.user;
-                                            if (user === undefined) {
-                                              return ;
-                                            }
-                                            var override = Js_dict.get(playerOverrides, user.id);
-                                            var overrideName = Core__Option.flatMap(override, (function (o) {
-                                                    return o.name;
-                                                  }));
-                                            var overrideGender = Core__Option.flatMap(override, (function (o) {
-                                                    return o.gender;
-                                                  }));
-                                            var overridePaid = Core__Option.flatMap(override, (function (o) {
-                                                    return o.paid;
-                                                  }));
-                                            var match = baseRatingFor(user.id, Core__Option.map(rsvp.rating, (function (rating) {
-                                                        return [
-                                                                Core__Option.getOr(rating.mu, 25.0),
-                                                                Core__Option.getOr(rating.sigma, 8.333),
-                                                                Core__Option.getOr(rating.ordinal, 0.0)
-                                                              ];
-                                                      })), Core__Option.flatMap(user.dupr, (function (d) {
-                                                        return d.doubles;
-                                                      })), Core__Option.flatMap(user.dupr, (function (d) {
-                                                        return d.doublesReliability;
-                                                      })), Core__Option.getOr(Core__Option.map(user.dupr, (function (d) {
-                                                            return d.doublesReliable;
-                                                          })), false), user.selfRating);
-                                            var match$1 = user.gender;
-                                            var tmp;
-                                            tmp = match$1 !== undefined && (match$1 === "female" || match$1 === "male") && match$1 === "female" ? "Female" : "Male";
-                                            return {
-                                                    data: rsvp,
-                                                    id: user.id,
-                                                    intId: 0,
-                                                    name: Core__Option.getOr(overrideName, Core__Option.getOr(user.lineUsername, "Unknown")),
-                                                    rating: {
-                                                      mu: match[0],
-                                                      sigma: match[1]
-                                                    },
-                                                    ratingOrdinal: match[2],
-                                                    paid: Core__Option.getOr(overridePaid, false),
-                                                    gender: Core__Option.getOr(overrideGender, tmp),
-                                                    count: 0
-                                                  };
-                                          }));
+          var listedRsvps = getConnectionNodes(data.rsvps).filter(function (rsvp) {
+                return PlayerNumbers.isListed(rsvp.listType);
+              });
+          var numbers = PlayerNumbers.assign(Core__Array.filterMap(listedRsvps, (function (rsvp) {
+                      return Core__Option.map(rsvp.user, (function (user) {
+                                    return {
+                                            id: user.id,
+                                            joinedAt: rsvp.joinTime,
+                                            rsvpId: rsvp.rsvpId
+                                          };
+                                  }));
+                    })), guestPlayers.map(function (guest) {
+                    return {
+                            id: guest.id,
+                            joinedAt: Js_dict.get(guestJoinTimes, guest.id),
+                            rsvpId: undefined
+                          };
+                  }));
+          return Core__Array.filterMap(listedRsvps, (function (rsvp) {
+                              var user = rsvp.user;
+                              if (user === undefined) {
+                                return ;
+                              }
+                              var override = Js_dict.get(playerOverrides, user.id);
+                              var overrideName = Core__Option.flatMap(override, (function (o) {
+                                      return o.name;
+                                    }));
+                              var overrideGender = Core__Option.flatMap(override, (function (o) {
+                                      return o.gender;
+                                    }));
+                              var overridePaid = Core__Option.flatMap(override, (function (o) {
+                                      return o.paid;
+                                    }));
+                              var match = baseRatingFor(user.id, Core__Option.map(rsvp.rating, (function (rating) {
+                                          return [
+                                                  Core__Option.getOr(rating.mu, 25.0),
+                                                  Core__Option.getOr(rating.sigma, 8.333),
+                                                  Core__Option.getOr(rating.ordinal, 0.0)
+                                                ];
+                                        })), Core__Option.flatMap(user.dupr, (function (d) {
+                                          return d.doubles;
+                                        })), Core__Option.flatMap(user.dupr, (function (d) {
+                                          return d.doublesReliability;
+                                        })), Core__Option.getOr(Core__Option.map(user.dupr, (function (d) {
+                                              return d.doublesReliable;
+                                            })), false), user.selfRating);
+                              var match$1 = user.gender;
+                              var tmp;
+                              tmp = match$1 !== undefined && (match$1 === "female" || match$1 === "male") && match$1 === "female" ? "Female" : "Male";
+                              return {
+                                      data: rsvp,
+                                      id: user.id,
+                                      intId: 0,
+                                      name: Core__Option.getOr(overrideName, Core__Option.getOr(user.lineUsername, "Unknown")),
+                                      rating: {
+                                        mu: match[0],
+                                        sigma: match[1]
+                                      },
+                                      ratingOrdinal: match[2],
+                                      paid: Core__Option.getOr(overridePaid, false),
+                                      gender: Core__Option.getOr(overrideGender, tmp),
+                                      count: 0
+                                    };
                             })).concat(guestPlayers).toSorted(function (a, b) {
                         var ratingDiff = b.rating.mu - a.rating.mu;
                         if (ratingDiff !== 0) {
@@ -986,11 +1003,11 @@ function EventManager(props) {
                         } else {
                           return Core__String.compare(a.id, b.id);
                         }
-                      }).map(function (player, i) {
+                      }).map(function (player) {
                       return {
                               data: player.data,
                               id: player.id,
-                              intId: i + 1 | 0,
+                              intId: Core__Option.getOr(Js_dict.get(numbers, player.id), player.intId),
                               name: player.name,
                               rating: player.rating,
                               ratingOrdinal: player.ratingOrdinal,
@@ -1002,31 +1019,31 @@ function EventManager(props) {
         }), [
         data.rsvps,
         guestPlayers,
+        guestJoinTimes,
         playerOverrides,
-        nextGuestId,
         seedSource,
         clubRatings
       ]);
-  var match$17 = React.useState(function () {
+  var match$18 = React.useState(function () {
         return [];
       });
-  var setRounds = match$17[1];
-  var rounds = match$17[0];
-  var match$18 = React.useState(function () {
+  var setRounds = match$18[1];
+  var rounds = match$18[0];
+  var match$19 = React.useState(function () {
         return false;
       });
-  var setIsDirty = match$18[1];
-  var isDirty = match$18[0];
-  var match$19 = React.useState(function () {
+  var setIsDirty = match$19[1];
+  var isDirty = match$19[0];
+  var match$20 = React.useState(function () {
         return new Set();
       });
-  var setCheckedInPlayerIds = match$19[1];
-  var checkedInPlayerIds = match$19[0];
-  var match$20 = React.useState(function () {
+  var setCheckedInPlayerIds = match$20[1];
+  var checkedInPlayerIds = match$20[0];
+  var match$21 = React.useState(function () {
         return 0;
       });
-  var setCurrentRoundInt = match$20[1];
-  var currentRoundInt = match$20[0];
+  var setCurrentRoundInt = match$21[1];
+  var currentRoundInt = match$21[0];
   var currentRoundRef = React.useRef(null);
   var allGoingOrPending = Core__Option.getOr(Core__Option.flatMap(data.rsvps, (function (rsvps) {
                 return rsvps.edges;
@@ -1043,11 +1060,11 @@ function EventManager(props) {
       }).length;
   var max = data.maxRsvps;
   var goingPlayerCount = max !== undefined ? Math.min(allGoingOrPending, max) : allGoingOrPending;
-  var match$21 = React.useState(function () {
+  var match$22 = React.useState(function () {
         return Rating.suggestedCourtCount(goingPlayerCount);
       });
-  var setCourtCount = match$21[1];
-  var courtCount = match$21[0];
+  var setCourtCount = match$22[1];
+  var courtCount = match$22[0];
   var modernizeStrategy = function (s) {
     if (HighsBindings.isAvailable()) {
       switch (s) {
@@ -1078,16 +1095,16 @@ function EventManager(props) {
       }
     }
   };
-  var match$22 = React.useState(function () {
+  var match$23 = React.useState(function () {
         return modernizeStrategy("CompetitivePlus");
       });
-  var setStrategy = match$22[1];
-  var strategy = match$22[0];
-  var match$23 = React.useState(function () {
+  var setStrategy = match$23[1];
+  var strategy = match$23[0];
+  var match$24 = React.useState(function () {
         return 1;
       });
-  var setDrawSeed = match$23[1];
-  var drawSeed = match$23[0];
+  var setDrawSeed = match$24[1];
+  var drawSeed = match$24[0];
   var generationSeed = data.id + ":" + drawSeed.toString();
   var handleNewSeed = function () {
     var next = Js_math.random_int(1, 100000);
@@ -1099,21 +1116,21 @@ function EventManager(props) {
           return true;
         });
   };
-  var match$24 = React.useState(function () {
+  var match$25 = React.useState(function () {
         
       });
-  var setWeightConfig = match$24[1];
-  var weightConfig = match$24[0];
-  var match$25 = React.useState(function () {
+  var setWeightConfig = match$25[1];
+  var weightConfig = match$25[0];
+  var match$26 = React.useState(function () {
         return false;
       });
-  var setIsGenerating = match$25[1];
-  var isGenerating = match$25[0];
-  var match$26 = React.useState(function () {
+  var setIsGenerating = match$26[1];
+  var isGenerating = match$26[0];
+  var match$27 = React.useState(function () {
         return 0;
       });
-  var setHistoryRevision = match$26[1];
-  var historyRevision = match$26[0];
+  var setHistoryRevision = match$27[1];
+  var historyRevision = match$27[0];
   var bumpHistoryRevision = function () {
     setHistoryRevision(function (prev) {
           return prev + 1 | 0;
@@ -1124,16 +1141,16 @@ function EventManager(props) {
     generationRequestRef.current = generationRequestRef.current + 1 | 0;
     return generationRequestRef.current;
   };
-  var match$27 = React.useState(function () {
-        return {};
-      });
-  var setSolverMatchViolations = match$27[1];
-  var solverMatchViolations = match$27[0];
   var match$28 = React.useState(function () {
         return {};
       });
-  var setSolverRoundViolations = match$28[1];
-  var solverRoundViolations = match$28[0];
+  var setSolverMatchViolations = match$28[1];
+  var solverMatchViolations = match$28[0];
+  var match$29 = React.useState(function () {
+        return {};
+      });
+  var setSolverRoundViolations = match$29[1];
+  var solverRoundViolations = match$29[0];
   var setAndSaveSolverMatchViolations = function (updater) {
     setSolverMatchViolations(function (prev) {
           var next = updater(prev);
@@ -1148,61 +1165,61 @@ function EventManager(props) {
           return next;
         });
   };
-  var match$29 = React.useState(function () {
+  var match$30 = React.useState(function () {
         return true;
       });
-  var setSolverNoticeDismissed = match$29[1];
-  var match$30 = React.useState(function () {
+  var setSolverNoticeDismissed = match$30[1];
+  var match$31 = React.useState(function () {
         return [];
       });
-  var setRatingAdjustmentHistory = match$30[1];
-  var ratingAdjustmentHistory = match$30[0];
-  var match$31 = React.useState(function () {
+  var setRatingAdjustmentHistory = match$31[1];
+  var ratingAdjustmentHistory = match$31[0];
+  var match$32 = React.useState(function () {
         return {};
       });
-  var setRatingBaseline = match$31[1];
-  var ratingBaseline = match$31[0];
-  var match$32 = React.useState(function () {
+  var setRatingBaseline = match$32[1];
+  var ratingBaseline = match$32[0];
+  var match$33 = React.useState(function () {
         return false;
       });
-  var setHydrated = match$32[1];
-  var hydrated = match$32[0];
-  var match$33 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
-      });
-  var setTeams = match$33[1];
-  var teams = match$33[0];
+  var setHydrated = match$33[1];
+  var hydrated = match$33[0];
   var match$34 = React.useState(function () {
         return Util.NonEmptyArray.empty;
       });
-  var setAntiTeams = match$34[1];
-  var antiTeams = match$34[0];
+  var setTeams = match$34[1];
+  var teams = match$34[0];
   var match$35 = React.useState(function () {
-        return [];
+        return Util.NonEmptyArray.empty;
       });
-  var setTeamNames = match$35[1];
-  var teamNames = match$35[0];
+  var setAntiTeams = match$35[1];
+  var antiTeams = match$35[0];
   var match$36 = React.useState(function () {
         return [];
       });
-  var setAntiTeamNames = match$36[1];
-  var antiTeamNames = match$36[0];
+  var setTeamNames = match$36[1];
+  var teamNames = match$36[0];
   var match$37 = React.useState(function () {
+        return [];
+      });
+  var setAntiTeamNames = match$37[1];
+  var antiTeamNames = match$37[0];
+  var match$38 = React.useState(function () {
         return false;
       });
-  var setTeamManagementOpen = match$37[1];
-  var match$38 = React.useState(function () {
+  var setTeamManagementOpen = match$38[1];
+  var match$39 = React.useState(function () {
         
       });
-  var setPlayerSettingsOpen = match$38[1];
-  var match$39 = React.useState(function () {
-        return false;
-      });
-  var setShowFullScreenRound = match$39[1];
+  var setPlayerSettingsOpen = match$39[1];
   var match$40 = React.useState(function () {
         return false;
       });
-  var setShowPrintableDraws = match$40[1];
+  var setShowFullScreenRound = match$40[1];
+  var match$41 = React.useState(function () {
+        return false;
+      });
+  var setShowPrintableDraws = match$41[1];
   var teamConstraints = React.useMemo((function () {
           var teamsArray = Util.NonEmptyArray.toArray(teams);
           if (teamsArray.length > 0) {
@@ -1306,14 +1323,16 @@ function EventManager(props) {
                 return storedPlayerOverrides;
               });
           var storedGuestPlayers = EventManagerPersistence.loadGuestPlayers(data.id);
+          setGuestJoinTimes(function (param) {
+                return EventManagerPersistence.loadGuestJoinTimes(data.id);
+              });
           if (storedGuestPlayers.length > 0) {
             setGuestPlayers(function (param) {
                   return storedGuestPlayers;
                 });
             var maxGuestId = Core__Array.reduce(storedGuestPlayers, 8999, (function (max, player) {
-                    var playerId = Core__Option.getOr(Core__Int.fromString(player.id, undefined), 0);
-                    if (playerId > max) {
-                      return playerId;
+                    if (player.intId > max) {
+                      return player.intId;
                     } else {
                       return max;
                     }
@@ -1481,6 +1500,13 @@ function EventManager(props) {
         }), [
         playersWithCounts,
         checkedInPlayerIds
+      ]);
+  var checkedInCount = checkedInPlayers.length;
+  var displayRounds = React.useMemo((function () {
+          return PlayerNumbers.restamp(rounds, players);
+        }), [
+        rounds,
+        players
       ]);
   var playersCache = React.useMemo((function () {
           return Js_dict.fromArray(playersWithCounts.map(function (p) {
@@ -2293,6 +2319,18 @@ function EventManager(props) {
     setGuestPlayers(function (param) {
           return updatedGuestPlayers;
         });
+    var addedAt = Date.now();
+    var updatedJoinTimes = Js_dict.fromArray(Js_dict.entries(guestJoinTimes));
+    newGuests.forEach(function (guest) {
+          if (Core__Option.isNone(Js_dict.get(updatedJoinTimes, guest.id))) {
+            updatedJoinTimes[guest.id] = addedAt;
+            return ;
+          }
+          
+        });
+    setGuestJoinTimes(function (param) {
+          return updatedJoinTimes;
+        });
     setNextGuestId(function (prev) {
           return prev + names.length | 0;
         });
@@ -2303,7 +2341,7 @@ function EventManager(props) {
               });
           return newSet;
         });
-    EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers);
+    EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers, updatedJoinTimes);
     var updatedCheckedInIds = Array.from(checkedInPlayerIds.values());
     var newGuestIds = newGuests.map(function (g) {
           return g.id;
@@ -2325,8 +2363,8 @@ function EventManager(props) {
               };
       });
   var tmp;
-  if (match$39[0]) {
-    var currentRoundMatches = Core__Option.getOr(rounds[currentRoundInt - 1 | 0], []);
+  if (match$40[0]) {
+    var currentRoundMatches = Core__Option.getOr(displayRounds[currentRoundInt - 1 | 0], []);
     tmp = JsxRuntime.jsx(FullScreenRoundView.make, {
           matches: currentRoundMatches,
           roundNumber: currentRoundInt,
@@ -2518,7 +2556,7 @@ function EventManager(props) {
                           }) : null,
                     currentRoundInt === 0 ? JsxRuntime.jsx(DrawGenerator.make, {
                             courtCount: courtCount,
-                            checkedInPlayerCount: checkedInPlayerIds.size,
+                            checkedInPlayerCount: checkedInCount,
                             hasExistingDraws: rounds.length > 0,
                             strategy: strategy,
                             onStrategyChange: handleStrategyChange,
@@ -2551,7 +2589,7 @@ function EventManager(props) {
                                       }));
                               })
                           }) : null,
-                    match$29[0] ? null : JsxRuntime.jsxs("div", {
+                    match$30[0] ? null : JsxRuntime.jsxs("div", {
                             children: [
                               JsxRuntime.jsx(LucideReact.AlertTriangle, {
                                     className: "w-4 h-4 mt-0.5 shrink-0"
@@ -2572,7 +2610,7 @@ function EventManager(props) {
                             ],
                             className: "mb-4 flex items-start gap-3 rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-sm text-slate-700"
                           }),
-                    rounds.map(function (roundMatches, roundIndex) {
+                    displayRounds.map(function (roundMatches, roundIndex) {
                           var roundNum = roundIndex + 1 | 0;
                           var isCurrentRound = roundNum === currentRoundInt;
                           var isPastRound = roundNum < currentRoundInt;
@@ -2652,7 +2690,7 @@ function EventManager(props) {
                                                           }),
                                                         debug: debugMode,
                                                         getUserFragmentRefs: getUserFragmentRefs,
-                                                        allRounds: rounds
+                                                        allRounds: displayRounds
                                                       }),
                                                   canAdvance ? JsxRuntime.jsx("div", {
                                                           children: JsxRuntime.jsxs("button", {
@@ -2725,11 +2763,11 @@ function EventManager(props) {
                                                   }),
                                                 debug: debugMode,
                                                 getUserFragmentRefs: getUserFragmentRefs,
-                                                allRounds: rounds
+                                                allRounds: displayRounds
                                               }),
                                         isCurrentRound ? JsxRuntime.jsx(DrawGenerator.make, {
                                                 courtCount: courtCount,
-                                                checkedInPlayerCount: checkedInPlayerIds.size,
+                                                checkedInPlayerCount: checkedInCount,
                                                 hasExistingDraws: rounds.length > roundNum,
                                                 strategy: strategy,
                                                 onStrategyChange: handleStrategyChange,
@@ -2762,7 +2800,7 @@ function EventManager(props) {
   }
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
-                match$37[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
+                match$38[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
                         teams: teamsAsData,
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
@@ -2844,7 +2882,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                Core__Option.getOr(Core__Option.map(match$38[0], (function (player) {
+                Core__Option.getOr(Core__Option.map(match$39[0], (function (player) {
                             var isGuest = Core__Option.isNone(player.data);
                             if (isGuest) {
                               return JsxRuntime.jsx(PlayerSettingsModal.make, {
@@ -2862,6 +2900,12 @@ function EventManager(props) {
                                                   });
                                               setGuestPlayers(function (param) {
                                                     return updatedGuestPlayers;
+                                                  });
+                                              var updatedJoinTimes = Js_dict.fromArray(Js_dict.entries(guestJoinTimes).filter(function (param) {
+                                                        return param[0] !== playerId;
+                                                      }));
+                                              setGuestJoinTimes(function (param) {
+                                                    return updatedJoinTimes;
                                                   });
                                               setCheckedInPlayerIds(function (prev) {
                                                     var newSet = new Set(Array.from(prev.values()));
@@ -2902,7 +2946,7 @@ function EventManager(props) {
                                                     return updatedAntiTeamNames;
                                                   });
                                               EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams, updatedAntiTeamNames);
-                                              EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers);
+                                              EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers, updatedJoinTimes);
                                               EventManagerPersistence.saveCheckedInPlayerIds(data.id, Array.from(checkedInPlayerIds.values()).filter(function (id) {
                                                         return id !== playerId;
                                                       }));
@@ -2923,7 +2967,7 @@ function EventManager(props) {
                                         });
                             }
                           })), null),
-                match$13[0] ? JsxRuntime.jsx(AddGuestPlayersModal.make, {
+                match$14[0] ? JsxRuntime.jsx(AddGuestPlayersModal.make, {
                         onAdd: handleAddGuestPlayers,
                         onClose: (function () {
                             setShowAddGuestsModal(function (param) {
@@ -2939,7 +2983,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                match$15[0] ? JsxRuntime.jsx(EventStateImportModal.make, {
+                match$16[0] ? JsxRuntime.jsx(EventStateImportModal.make, {
                         preview: previewImportHistory,
                         onImport: handleImportHistory,
                         disabled: isGenerating,
@@ -3122,7 +3166,7 @@ function EventManager(props) {
                         hasExistingDraws ? null : JsxRuntime.jsx(JsxRuntime.Fragment, {
                                 children: Caml_option.some(JsxRuntime.jsx(DrawGenerator.make, {
                                           courtCount: courtCount,
-                                          checkedInPlayerCount: checkedInPlayerIds.size,
+                                          checkedInPlayerCount: checkedInCount,
                                           hasExistingDraws: false,
                                           strategy: strategy,
                                           onStrategyChange: handleStrategyChange,
@@ -3146,8 +3190,8 @@ function EventManager(props) {
                       ],
                       className: "min-h-screen bg-slate-50 flex flex-col"
                     }),
-                match$40[0] ? JsxRuntime.jsx(PrintableDraws.make, {
-                        rounds: rounds.map(function (roundMatches, roundIdx) {
+                match$41[0] ? JsxRuntime.jsx(PrintableDraws.make, {
+                        rounds: displayRounds.map(function (roundMatches, roundIdx) {
                               return {
                                       roundNumber: roundIdx + 1 | 0,
                                       matches: roundMatches.map(function (entity, matchIdx) {

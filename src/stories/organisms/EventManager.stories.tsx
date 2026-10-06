@@ -14,8 +14,25 @@ import { eventMock } from "./StoryFixturesMatch.gen";
 // courts, five players yet to pay (StoryFixturesMatch, StoryFixturesSession).
 // Stories start from saved rounds rather than pressing Generate, which runs the
 // HiGHS solver.
+//
+// One more RSVP is an invitation nobody has answered: Kazuo, the strongest
+// rating on the event. The manager lists only players who are coming (the
+// going list and pending requests), so he is left out of the check-in list
+// and every count. Players are numbered in the order they joined, not by
+// rating.
+const INVITED = {
+  cursor: "cursor-invited",
+  node: {
+    id: "rsvp-user-kazuo",
+    listType: 2,
+    user: { id: "user-kazuo", lineUsername: "Kazuo Inoue", gender: "male", picture: null },
+    rating: { id: "rating-user-kazuo", mu: 35, sigma: 3, ordinal: 26 },
+  },
+};
+
 const EVENT = {
   ...eventMock,
+  rsvps: { edges: [...eventMock.rsvps.edges, INVITED] },
   title: "Thursday Night Doubles",
   startDate: "2026-10-15T10:00:00.000Z",
   maxRsvps: null,
@@ -44,13 +61,19 @@ type Story = StoryObj<typeof meta>;
 // the story renders.
 const mounted = { timeout: 5000 };
 
-/** Doors not open yet: nobody checked in, so the panel starts open and Generate waits for players. */
+/** Doors not open yet: nobody checked in, so the panel starts open and Generate waits for players.
+    The invited player is not on the list, and players are numbered in the order they joined. */
 export const BeforeCheckIn: Story = {
   args: { state: "beforeCheckIn" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("0 of 20 checked in", {}, mounted)).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Generate" })).toBeDisabled();
+    // The panel opens a moment after the first render. Alexandra was 17th to
+    // RSVP, though fifth by rating.
+    const alexandra = await canvas.findByRole("button", { name: /Alexandra Montgomery-Fitzgerald.*#17\b/ }, mounted);
+    await waitFor(() => expect(alexandra).toBeVisible());
+    await expect(canvas.queryByText("Kazuo Inoue")).toBeNull();
   },
 };
 

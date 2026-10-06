@@ -332,6 +332,20 @@ return {
                         "kind": "ScalarField",
                         "name": "listType",
                         "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "joinTime",
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "rsvpId",
+                        "storageKey": null
                       }
                     ],
                     "storageKey": null
@@ -439,12 +453,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "98008afc7f5787829806b536c5aa6b46",
+    "cacheID": "cfd3319ae9a27b800a1bc9ccb0e20b1b",
     "id": null,
     "metadata": {},
     "name": "StoryFixturesMatchQuery",
     "operationKind": "query",
-    "text": "query StoryFixturesMatchQuery {\n  event(id: \"evt-story-match\") {\n    ...AiTetsu_event\n    ...EventManager_event\n    id\n  }\n}\n\nfragment AiTetsu_event on Event {\n  id\n  tags\n  activity {\n    id\n    slug\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        user {\n          id\n          lineUsername\n          gender\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventManager_event on Event {\n  id\n  tags\n  startDate\n  maxRsvps\n  activity {\n    id\n    slug\n  }\n  club {\n    id\n    name\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        listType\n        user {\n          id\n          lineUsername\n          gender\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n          ...PlayerCheckin_user\n          ...MatchCard_user\n          ...PlayerReplaceModal_user\n          ...PlayerRow_user\n          ...SeedAdjustmentTimeline_user\n          ...PlayerAvatar_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventMatchRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvpUserBar_user on User {\n  picture\n  lineUsername\n}\n\nfragment MatchCard_user on User {\n  ...PlayerRow_user\n  ...PlayerAvatar_user\n}\n\nfragment PlayerAvatar_user on User {\n  picture\n}\n\nfragment PlayerCheckin_user on User {\n  ...PlayerAvatar_user\n  lineUsername\n}\n\nfragment PlayerReplaceModal_user on User {\n  picture\n}\n\nfragment PlayerRow_user on User {\n  picture\n}\n\nfragment SeedAdjustmentTimeline_user on User {\n  picture\n}\n"
+    "text": "query StoryFixturesMatchQuery {\n  event(id: \"evt-story-match\") {\n    ...AiTetsu_event\n    ...EventManager_event\n    id\n  }\n}\n\nfragment AiTetsu_event on Event {\n  id\n  tags\n  activity {\n    id\n    slug\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        user {\n          id\n          lineUsername\n          gender\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventManager_event on Event {\n  id\n  tags\n  startDate\n  maxRsvps\n  activity {\n    id\n    slug\n  }\n  club {\n    id\n    name\n  }\n  rsvps(first: 100) {\n    edges {\n      node {\n        listType\n        joinTime\n        rsvpId\n        user {\n          id\n          lineUsername\n          gender\n          selfRating\n          dupr {\n            doubles\n            doublesReliable\n            doublesReliability\n          }\n          ...EventRsvpUserBar_user\n          ...EventMatchRsvpUser_user\n          ...PlayerCheckin_user\n          ...MatchCard_user\n          ...PlayerReplaceModal_user\n          ...PlayerRow_user\n          ...SeedAdjustmentTimeline_user\n          ...PlayerAvatar_user\n        }\n        rating {\n          id\n          mu\n          sigma\n          ordinal\n        }\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n    }\n  }\n}\n\nfragment EventMatchRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvpUserBar_user on User {\n  picture\n  lineUsername\n}\n\nfragment MatchCard_user on User {\n  ...PlayerRow_user\n  ...PlayerAvatar_user\n}\n\nfragment PlayerAvatar_user on User {\n  picture\n}\n\nfragment PlayerCheckin_user on User {\n  ...PlayerAvatar_user\n  lineUsername\n}\n\nfragment PlayerReplaceModal_user on User {\n  picture\n}\n\nfragment PlayerRow_user on User {\n  picture\n}\n\nfragment SeedAdjustmentTimeline_user on User {\n  picture\n}\n"
   }
 };
 })() `)

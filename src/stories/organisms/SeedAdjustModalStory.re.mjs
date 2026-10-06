@@ -70,11 +70,23 @@ function SeedAdjustModalStory(props) {
   var players = React.useMemo((function () {
           if (state === "walkInsOnly") {
             return StoryFixturesSession.guests().concat([
-                        StoryFixturesMatch.guest("Ryo Hayashi", undefined, undefined, 9002),
-                        StoryFixturesMatch.guest("Megumi Ono", "Female", undefined, 9003),
-                        StoryFixturesMatch.guest("Ben Clarke", undefined, undefined, 9004),
-                        StoryFixturesMatch.guest("Saki Fujita", "Female", undefined, 9005)
-                      ]);
+                          StoryFixturesMatch.guest("Ryo Hayashi", undefined, undefined, 0),
+                          StoryFixturesMatch.guest("Megumi Ono", "Female", undefined, 0),
+                          StoryFixturesMatch.guest("Ben Clarke", undefined, undefined, 0),
+                          StoryFixturesMatch.guest("Saki Fujita", "Female", undefined, 0)
+                        ]).map(function (p, i) {
+                        return {
+                                data: p.data,
+                                id: p.id,
+                                intId: i + 1 | 0,
+                                name: p.name,
+                                rating: p.rating,
+                                ratingOrdinal: p.ratingOrdinal,
+                                paid: p.paid,
+                                gender: p.gender,
+                                count: p.count
+                              };
+                      });
           } else if (state === "checkedIn") {
             return checkedIn;
           } else if (state === "withGuests") {

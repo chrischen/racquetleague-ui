@@ -1245,14 +1245,53 @@ let loadGuestPlayers = (eventId: string): array<Player.t<'a>> => {
   ->Option.getOr([])
 }
 
-// Save guest players for an event to TinyBase
-let saveGuestPlayers = (eventId: string, guestPlayers: array<Player.t<'a>>) => {
+// When each walk-in was added, epoch ms by guest id: their join time, which
+// numbers them among the RSVPs (see PlayerNumbers). Kept beside the guest list
+// ("guestJoinTimes" by "guestPlayers") and written in the same setRow. Guests
+// saved before times were kept have no entry, and are numbered last.
+let loadGuestJoinTimes = (eventId: string): Js.Dict.t<float> =>
+  eventStore
+  ->TinyBase.getTable("eventState")
+  ->Js.Dict.get(eventId)
+  ->Option.flatMap(row => row->Js.Dict.get("guestJoinTimes"))
+  ->Option.flatMap(v => v->Js.Json.decodeString)
+  ->Option.flatMap(str =>
+    try {
+      str->Js.Json.parseExn->Js.Json.decodeObject
+    } catch {
+    | _ => None
+    }
+  )
+  ->Option.map(times =>
+    times
+    ->Js.Dict.entries
+    ->Array.filterMap(((guestId, time)) =>
+      time->Js.Json.decodeNumber->Option.map(time => (guestId, time))
+    )
+    ->Js.Dict.fromArray
+  )
+  ->Option.getOr(Js.Dict.empty())
+
+// Save guest players for an event to TinyBase, with their join times (see above).
+let saveGuestPlayers = (
+  eventId: string,
+  guestPlayers: array<Player.t<'a>>,
+  ~joinTimes: Js.Dict.t<float>,
+) => {
   let guestPlayersJson = guestPlayers->Array.map(Player.toJson)
   let guestPlayersStr = guestPlayersJson->Js.Json.stringifyAny->Option.getOr("[]")
+  let joinTimesStr =
+    joinTimes
+    ->Js.Dict.entries
+    ->Array.map(((guestId, time)) => (guestId, time->Js.Json.number))
+    ->Js.Dict.fromArray
+    ->Js.Json.object_
+    ->Js.Json.stringify
 
   let eventsTable = eventStore->TinyBase.getTable("eventState")
   let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
   existingRow->Js.Dict.set("guestPlayers", guestPlayersStr->Js.Json.string)
+  existingRow->Js.Dict.set("guestJoinTimes", joinTimesStr->Js.Json.string)
   eventStore->TinyBase.setRow("eventState", eventId, existingRow)
 }
 

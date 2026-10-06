@@ -28,7 +28,10 @@ let make = (
 ) => {
   open Lingui.Util
   let ts = Lingui.UtilString.t
-  let checkedInCount = checkedInPlayerIds->Set.size
+  // Only players on this list count: a saved id can outlive its player (an
+  // RSVP withdrawn, or one the event manager leaves out, such as an invite).
+  let checkedInCount =
+    players->Array.filter(p => checkedInPlayerIds->Set.has(p.id))->Array.length
   let (isExpanded, setIsExpanded) = React.useState(() => false)
   let (showSeedModal, setShowSeedModal) = React.useState(() => false)
   let (showSelfCheckin, setShowSelfCheckin) = React.useState(() => false)

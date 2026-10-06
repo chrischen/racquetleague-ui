@@ -16,18 +16,21 @@ open StoryFixturesMatch
 
 /** The roster plus the two walk-ins (positions 20 and 21, as
  StoryFixturesSession.recordedRounds expects), numbered the way EventManager
- numbers them: by rating, strongest #1. Saved matches carry these numbers. */
-let rankedPlayers = (): array<Rating.Player.t<'a>> => {
-  let all = plainPlayers()->Array.concat(StoryFixturesSession.guests())
-  let order =
-    all
-    ->Array.toSorted((a, b) => {
-      let diff = b.rating.mu -. a.rating.mu
-      diff != 0. ? diff : String.compare(a.id, b.id)
-    })
-    ->Array.map(p => p.id)
-  all->Array.map(p => {...p, intId: order->Array.indexOf(p.id) + 1})
-}
+ numbers them: in the order they joined. The story RSVPs carry no join times,
+ so they keep the order the query lists them in (the roster's), and the
+ walk-ins, added at the desk after them, are #21 and #22. Saved matches carry
+ these numbers. */
+let numberedPlayers = (): array<Rating.Player.t<'a>> =>
+  plainPlayers()
+  ->Array.concat(StoryFixturesSession.guests())
+  ->Array.mapWithIndex((p, i) => {...p, intId: i + 1})
+
+// When the walk-ins were added at the desk, just before the 19:00 start.
+let guestJoinTimes = () =>
+  Js.Dict.fromArray([
+    (StoryFixturesSession.kaitoId, StoryFixturesSession.time("2026-10-15T09:52:00.000Z")),
+    (StoryFixturesSession.lisaId, StoryFixturesSession.time("2026-10-15T09:56:00.000Z")),
+  ])
 
 /** The 16 regulars and both walk-ins. */
 let checkedInTonight = (players: array<Rating.Player.t<'a>>) =>
@@ -93,7 +96,7 @@ module Manager = {
 
   let arrived = (eventId, players, ~courts) => {
     P.saveCourtCount(eventId, courts)
-    P.saveGuestPlayers(eventId, StoryFixturesSession.guests())
+    P.saveGuestPlayers(eventId, StoryFixturesSession.guests(), ~joinTimes=guestJoinTimes())
     P.saveCheckedInPlayerIds(eventId, checkedInTonight(players))
     markPaid(eventId, players)
   }
@@ -101,7 +104,7 @@ module Manager = {
   /** Writes one evening into EventManager's store, replacing whatever was saved for `eventId`. */
   let seed = (eventId: string, state: managerState) => {
     clear(eventId)
-    let players = rankedPlayers()
+    let players = numberedPlayers()
     switch state {
     | #beforeCheckIn => ()
     | #readyToGenerate =>

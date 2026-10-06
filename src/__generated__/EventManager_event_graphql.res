@@ -33,8 +33,10 @@ module Types = {
   }
   and fragment_rsvps_edges_node = {
     @live __id: RescriptRelay.dataId,
+    joinTime: option<float>,
     listType: option<int>,
     rating: option<fragment_rsvps_edges_node_rating>,
+    rsvpId: option<int>,
     user: option<fragment_rsvps_edges_node_user>,
   }
   and fragment_rsvps_edges = {
@@ -303,6 +305,20 @@ return {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "listType",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "joinTime",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "rsvpId",
                   "storageKey": null
                 },
                 {

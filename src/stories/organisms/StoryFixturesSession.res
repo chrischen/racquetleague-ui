@@ -13,10 +13,11 @@ open StoryFixturesMatch
 // --- Walk-ins ----------------------------------------------------------------
 
 /** Two walk-ins added at the desk: no account (initials, no avatar), unpaid, default rating.
- EventManager numbers guests from 9000. */
+ EventManager numbers players in the order they joined, and these two arrived
+ after the 20 RSVPs, so they are #21 and #22. */
 let guests = (): array<Rating.Player.t<'a>> => [
-  guest(~name="Kaito Mori", ~intId=9000),
-  guest(~name="Lisa Brown", ~gender=Female, ~intId=9001),
+  guest(~name="Kaito Mori", ~intId=21),
+  guest(~name="Lisa Brown", ~gender=Female, ~intId=22),
 ]
 
 let kaitoId = "guest-Kaito Mori"

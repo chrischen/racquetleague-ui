@@ -86,6 +86,8 @@ module Fragment = %relay(`
         node {
           __id
           listType
+          joinTime
+          rsvpId
           user {
             id
             lineUsername
@@ -752,7 +754,12 @@ let make = (
   // Guest players state - separate from RSVP players
   let (guestPlayers: array<Player.t<rsvpNode>>, setGuestPlayers) = React.useState(() => [])
 
-  // Next guest player ID (starting at 9000)
+  // When each guest was added (guest id -> epoch ms): their join time, which
+  // numbers them among the RSVPs (see PlayerNumbers).
+  let (guestJoinTimes: Js.Dict.t<float>, setGuestJoinTimes) = React.useState(() => Js.Dict.empty())
+
+  // Next guest player ID (starting at 9000). Only a placeholder intId for new
+  // guests: the number shown is assigned in `players` below.
   let (nextGuestId, setNextGuestId) = React.useState(() => 9000)
 
   // Modal state for adding guest players
@@ -815,69 +822,86 @@ let make = (
 
   // Extract players from RSVPs and merge with guest players - memoized to prevent unnecessary recalculations
   let players: array<Player.t<rsvpNode>> = React.useMemo(() => {
-    (data.rsvps
-    ->Option.flatMap(rsvps => rsvps.edges)
-    ->Option.getOr([])
-    ->Array.filterMap(edge => {
-      edge
-      ->Option.flatMap(edge => edge.node)
-      ->Option.flatMap(
-        rsvp => {
-          switch rsvp.user {
-          | Some(user) => {
-              // Get override data for this player if it exists
-              let override = playerOverrides->Js.Dict.get(user.id)
+    // The going list (waitlist overflow included) and pending requests; not
+    // invited players, who have not said they are coming.
+    let listedRsvps =
+      data.rsvps
+      ->Fragment.getConnectionNodes
+      ->Array.filter(rsvp => PlayerNumbers.isListed(rsvp.listType))
 
-              // Extract override values (using bind since o.name/gender/paid are already options)
-              let overrideName = override->Option.flatMap(o => o.name)
-              let overrideGender = override->Option.flatMap(o => o.gender)
-              let overridePaid = override->Option.flatMap(o => o.paid)
+    // Numbered by when they joined, so a number stays put while ratings,
+    // RSVPs and guests come and go (see PlayerNumbers).
+    let numbers = PlayerNumbers.assign(
+      ~rsvps=listedRsvps->Array.filterMap(rsvp =>
+        rsvp.user->Option.map(user => {
+          PlayerNumbers.id: user.id,
+          joinedAt: rsvp.joinTime,
+          rsvpId: rsvp.rsvpId,
+        })
+      ),
+      ~guests=guestPlayers->Array.map(guest => {
+        PlayerNumbers.id: guest.id,
+        joinedAt: guestJoinTimes->Js.Dict.get(guest.id),
+        rsvpId: None,
+      }),
+    )
 
-              // Starting rating, from whichever pool the organiser selected
-              let (mu, sigma, ordinal) = baseRatingFor(
-                user.id,
-                rsvp.rating->Option.map(
-                  rating => (
-                    rating.mu->Option.getOr(25.0),
-                    rating.sigma->Option.getOr(8.333),
-                    rating.ordinal->Option.getOr(0.0),
-                  ),
-                ),
-                ~duprDoubles=user.dupr->Option.flatMap(d => d.doubles),
-                ~duprReliability=user.dupr->Option.flatMap(d => d.doublesReliability),
-                ~duprReliable=user.dupr->Option.map(d => d.doublesReliable)->Option.getOr(false),
-                ~selfMu=user.selfRating,
-              )
+    listedRsvps
+    ->Array.filterMap(rsvp =>
+      switch rsvp.user {
+      | Some(user) => {
+          // Get override data for this player if it exists
+          let override = playerOverrides->Js.Dict.get(user.id)
 
-              Some({
-                Player.data: Some(rsvp),
-                id: user.id,
-                intId: 0, // Will be set based on array index
-                name: overrideName->Option.getOr(user.lineUsername->Option.getOr("Unknown")),
-                rating: {
-                  Rating.mu,
-                  sigma,
-                },
-                ratingOrdinal: ordinal,
-                paid: overridePaid->Option.getOr(false),
-                gender: overrideGender->Option.getOr(
-                  switch user.gender {
-                  | Some(Male) => Gender.Male
-                  | Some(Female) => Gender.Female
-                  | _ => Gender.Male
-                  },
-                ),
-                count: 0,
-              })
-            }
-          | None => None
-          }
-        },
-      )
-    })
+          // Extract override values (using bind since o.name/gender/paid are already options)
+          let overrideName = override->Option.flatMap(o => o.name)
+          let overrideGender = override->Option.flatMap(o => o.gender)
+          let overridePaid = override->Option.flatMap(o => o.paid)
+
+          // Starting rating, from whichever pool the organiser selected
+          let (mu, sigma, ordinal) = baseRatingFor(
+            user.id,
+            rsvp.rating->Option.map(
+              rating => (
+                rating.mu->Option.getOr(25.0),
+                rating.sigma->Option.getOr(8.333),
+                rating.ordinal->Option.getOr(0.0),
+              ),
+            ),
+            ~duprDoubles=user.dupr->Option.flatMap(d => d.doubles),
+            ~duprReliability=user.dupr->Option.flatMap(d => d.doublesReliability),
+            ~duprReliable=user.dupr->Option.map(d => d.doublesReliable)->Option.getOr(false),
+            ~selfMu=user.selfRating,
+          )
+
+          Some({
+            Player.data: Some(rsvp),
+            id: user.id,
+            intId: 0, // Set from `numbers` below
+            name: overrideName->Option.getOr(user.lineUsername->Option.getOr("Unknown")),
+            rating: {
+              Rating.mu,
+              sigma,
+            },
+            ratingOrdinal: ordinal,
+            paid: overridePaid->Option.getOr(false),
+            gender: overrideGender->Option.getOr(
+              switch user.gender {
+              | Some(Male) => Gender.Male
+              | Some(Female) => Gender.Female
+              | _ => Gender.Male
+              },
+            ),
+            count: 0,
+          })
+        }
+      | None => None
+      }
+    )
     ->Array.concat(guestPlayers)
+    // The solver takes players in this order, so it stays by rating (mu)
+    // descending, then by ID for stability; only the numbers follow join order.
     ->Array.toSorted((a, b) => {
-      // Sort by rating (mu) descending, then by ID for stable ordering
       let ratingDiff = b.rating.mu -. a.rating.mu
       if ratingDiff != 0. {
         ratingDiff
@@ -885,8 +909,11 @@ let make = (
         String.compare(a.id, b.id)
       }
     })
-    ->Array.mapWithIndex((player, i) => {...player, intId: i + 1}) :> array<Player.t<rsvpNode>>)
-  }, (data.rsvps, guestPlayers, playerOverrides, nextGuestId, seedSource, clubRatings))
+    ->Array.map(player => {
+      ...player,
+      intId: numbers->Js.Dict.get(player.id)->Option.getOr(player.intId),
+    })
+  }, (data.rsvps, guestPlayers, guestJoinTimes, playerOverrides, seedSource, clubRatings))
 
   // All matches organized by rounds: array<array<completedMatchEntity>>
   // Each element is a round containing matches (completed or not)
@@ -1190,15 +1217,15 @@ let make = (
     let storedPlayerOverrides = EventManagerPersistence.loadPlayerOverrides(data.id)
     setPlayerOverrides(_ => storedPlayerOverrides)
 
-    // Load guest players from TinyBase
+    // Load guest players, and when each was added, from TinyBase
     let storedGuestPlayers = EventManagerPersistence.loadGuestPlayers(data.id)
+    setGuestJoinTimes(_ => EventManagerPersistence.loadGuestJoinTimes(data.id))
     if storedGuestPlayers->Array.length > 0 {
       setGuestPlayers(_ => storedGuestPlayers)
-      // Set next guest ID based on existing guest players
-      let maxGuestId = storedGuestPlayers->Array.reduce(8999, (max, player) => {
-        let playerId = player.id->Int.fromString->Option.getOr(0)
-        playerId > max ? playerId : max
-      })
+      // Carry on after the highest placeholder intId already given out
+      let maxGuestId = storedGuestPlayers->Array.reduce(8999, (max, player) =>
+        player.intId > max ? player.intId : max
+      )
       setNextGuestId(_ => maxGuestId + 1)
     }
 
@@ -1394,6 +1421,20 @@ let make = (
   let checkedInPlayers = React.useMemo2(() => {
     playersWithCounts->Array.filter(p => checkedInPlayerIds->Set.has(p.id))
   }, (playersWithCounts, checkedInPlayerIds))
+
+  // Counted from the list, not the saved ids: an id can outlive its place on
+  // the list (an RSVP withdrawn, or turned into an invite).
+  let checkedInCount = checkedInPlayers->Array.length
+
+  // The rounds as they are shown. Every match carries snapshots of its
+  // players, numbers included, from wherever and whenever it was drawn (this
+  // device earlier, or another one for an imported history); this puts the
+  // check-in list's numbers on them, so the courts, the score sheet and the
+  // printout call each player what the desk does. Logic keeps to `rounds`.
+  let displayRounds = React.useMemo2(
+    () => rounds->PlayerNumbers.restamp(~players),
+    (rounds, players),
+  )
 
   // Build players cache for quick lookup using playersWithCounts (with updated counts)
   let playersCache = React.useMemo1(() => {
@@ -2345,6 +2386,17 @@ let make = (
     let updatedGuestPlayers = guestPlayers->Array.concat(newGuests)
     setGuestPlayers(_ => updatedGuestPlayers)
 
+    // They join now, which numbers them after everyone already here (and
+    // before anyone who RSVPs later). A guest already listed keeps their time.
+    let addedAt = Js.Date.now()
+    let updatedJoinTimes = guestJoinTimes->Js.Dict.entries->Js.Dict.fromArray
+    newGuests->Array.forEach(guest =>
+      if updatedJoinTimes->Js.Dict.get(guest.id)->Option.isNone {
+        updatedJoinTimes->Js.Dict.set(guest.id, addedAt)
+      }
+    )
+    setGuestJoinTimes(_ => updatedJoinTimes)
+
     // Update next guest ID
     setNextGuestId(prev => prev + names->Array.length)
 
@@ -2358,7 +2410,11 @@ let make = (
     })
 
     // Save to TinyBase
-    EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers)
+    EventManagerPersistence.saveGuestPlayers(
+      data.id,
+      updatedGuestPlayers,
+      ~joinTimes=updatedJoinTimes,
+    )
 
     // Save updated checked-in IDs
     let updatedCheckedInIds = checkedInPlayerIds->Set.values->Array.fromIterator
@@ -2374,9 +2430,12 @@ let make = (
 
   // Handle deleting a guest player
   let handleDeleteGuestPlayer = (playerId: string) => {
-    // Remove from guest players
+    // Remove from guest players, with their join time
     let updatedGuestPlayers = guestPlayers->Array.filter(p => p.id != playerId)
     setGuestPlayers(_ => updatedGuestPlayers)
+    let updatedJoinTimes =
+      guestJoinTimes->Js.Dict.entries->Array.filter(((id, _)) => id != playerId)->Js.Dict.fromArray
+    setGuestJoinTimes(_ => updatedJoinTimes)
 
     // Remove from checked-in players if present
     setCheckedInPlayerIds(prev => {
@@ -2407,7 +2466,11 @@ let make = (
     EventManagerPersistence.saveAntiTeams(data.id, updatedAntiTeams, ~names=updatedAntiTeamNames)
 
     // Save to TinyBase
-    EventManagerPersistence.saveGuestPlayers(data.id, updatedGuestPlayers)
+    EventManagerPersistence.saveGuestPlayers(
+      data.id,
+      updatedGuestPlayers,
+      ~joinTimes=updatedJoinTimes,
+    )
     EventManagerPersistence.saveCheckedInPlayerIds(
       data.id,
       checkedInPlayerIds->Set.values->Array.fromIterator->Array.filter(id => id != playerId),
@@ -2531,7 +2594,8 @@ let make = (
     <FramerMotion.AnimatePresence mode="sync">
       {showFullScreenRound
         ? {
-            let currentRoundMatches = rounds->Array.get(currentRoundInt - 1)->Option.getOr([])
+            let currentRoundMatches =
+              displayRounds->Array.get(currentRoundInt - 1)->Option.getOr([])
             <FullScreenRoundView
               key="fullscreen-round-view"
               matches={currentRoundMatches}
@@ -2657,7 +2721,7 @@ let make = (
             <DrawGenerator
               courtCount
               onCourtCountChange={handleCourtCountChange}
-              checkedInPlayerCount={checkedInPlayerIds->Set.size}
+              checkedInPlayerCount=checkedInCount
               hasExistingDraws={false}
               strategy
               onStrategyChange={handleStrategyChange}
@@ -2694,7 +2758,7 @@ let make = (
                 ? <DrawGenerator
                     courtCount
                     onCourtCountChange={handleCourtCountChange}
-                    checkedInPlayerCount={checkedInPlayerIds->Set.size}
+                    checkedInPlayerCount=checkedInCount
                     hasExistingDraws={rounds->Array.length > 0}
                     strategy
                     onStrategyChange={handleStrategyChange}
@@ -2750,7 +2814,7 @@ let make = (
                       {(ts`Dismiss`)->React.string}
                     </button>
                   </div>}
-              {rounds
+              {displayRounds
               ->Array.mapWithIndex((roundMatches, roundIndex) => {
                 let roundNum = roundIndex + 1
                 let isCurrentRound = roundNum == currentRoundInt
@@ -2820,7 +2884,7 @@ let make = (
                           onFullScreen={() => setShowFullScreenRound(_ => true)}
                           getUserFragmentRefs
                           debug={debugMode}
-                          allRounds={rounds}
+                          allRounds=displayRounds
                         />
                         // Advance Round Button - Below Current Round
                         {canAdvance
@@ -2882,13 +2946,13 @@ let make = (
                         onReset={genderMixed => handleResetRound(roundIndex, ~genderMixed)}
                         getUserFragmentRefs
                         debug={debugMode}
-                        allRounds={rounds}
+                        allRounds=displayRounds
                       />}
                   {isCurrentRound
                     ? <DrawGenerator
                         courtCount
                         onCourtCountChange={handleCourtCountChange}
-                        checkedInPlayerCount={checkedInPlayerIds->Set.size}
+                        checkedInPlayerCount=checkedInCount
                         hasExistingDraws={rounds->Array.length > roundNum}
                         strategy
                         onStrategyChange={handleStrategyChange}
@@ -2988,7 +3052,7 @@ let make = (
     </div>
     {showPrintableDraws
       ? <PrintableDraws
-          rounds={rounds->Array.mapWithIndex((roundMatches, roundIdx) => {
+          rounds={displayRounds->Array.mapWithIndex((roundMatches, roundIdx) => {
             {
               PrintableDraws.roundNumber: roundIdx + 1,
               matches: roundMatches->Array.mapWithIndex((entity, matchIdx) => {

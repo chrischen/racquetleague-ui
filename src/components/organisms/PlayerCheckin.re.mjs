@@ -47,7 +47,9 @@ function PlayerCheckin(props) {
   var onToggleCheckin = props.onToggleCheckin;
   var checkedInPlayerIds = props.checkedInPlayerIds;
   var players = props.players;
-  var checkedInCount = checkedInPlayerIds.size;
+  var checkedInCount = players.filter(function (p) {
+        return checkedInPlayerIds.has(p.id);
+      }).length;
   var match = React.useState(function () {
         return false;
       });

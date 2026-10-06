@@ -41,8 +41,9 @@ let e = (id, name, gender, mu, sigma, count, hasPicture) => {
   hasPicture,
 }
 
-// Strongest first, the order EventManager numbers players in (#1 is the top
-// seed). Ratings are on the internal openskill scale (default 25 ± 8.33).
+// Strongest first, so #1 is the top seed. The story RSVPs carry no join times,
+// so EventManager numbers them in this order too, as RSVPs that joined in it.
+// Ratings are on the internal openskill scale (default 25 ± 8.33).
 let roster = [
   e("user-kenji", "Kenji Tanaka", Male, 32.4, 3.1, 3, true),
   e("user-yuki", "Yuki Sato", Female, 30.9, 3.4, 3, true),

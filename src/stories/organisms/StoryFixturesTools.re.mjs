@@ -3,28 +3,16 @@
 import * as React from "react";
 import * as Js_dict from "rescript/lib/es6/js_dict.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
-import * as Core__String from "@rescript/core/src/Core__String.re.mjs";
 import * as StoryFixturesMatch from "./StoryFixturesMatch.re.mjs";
 import * as StoryFixturesSession from "./StoryFixturesSession.re.mjs";
 import * as EventManagerPersistence from "../../components/organisms/EventManagerPersistence.re.mjs";
 
-function rankedPlayers() {
-  var all = StoryFixturesMatch.plainPlayers().concat(StoryFixturesSession.guests());
-  var order = all.toSorted(function (a, b) {
-          var diff = b.rating.mu - a.rating.mu;
-          if (diff !== 0) {
-            return diff;
-          } else {
-            return Core__String.compare(a.id, b.id);
-          }
-        }).map(function (p) {
-        return p.id;
-      });
-  return all.map(function (p) {
+function numberedPlayers() {
+  return StoryFixturesMatch.plainPlayers().concat(StoryFixturesSession.guests()).map(function (p, i) {
               return {
                       data: p.data,
                       id: p.id,
-                      intId: order.indexOf(p.id) + 1 | 0,
+                      intId: i + 1 | 0,
                       name: p.name,
                       rating: p.rating,
                       ratingOrdinal: p.ratingOrdinal,
@@ -33,6 +21,19 @@ function rankedPlayers() {
                       count: p.count
                     };
             });
+}
+
+function guestJoinTimes() {
+  return Js_dict.fromArray([
+              [
+                StoryFixturesSession.kaitoId,
+                StoryFixturesSession.time("2026-10-15T09:52:00.000Z")
+              ],
+              [
+                StoryFixturesSession.lisaId,
+                StoryFixturesSession.time("2026-10-15T09:56:00.000Z")
+              ]
+            ]);
 }
 
 function checkedInTonight(players) {
@@ -126,14 +127,14 @@ function markPaid(eventId, players) {
 
 function arrived(eventId, players, courts) {
   EventManagerPersistence.saveCourtCount(eventId, courts);
-  EventManagerPersistence.saveGuestPlayers(eventId, StoryFixturesSession.guests());
+  EventManagerPersistence.saveGuestPlayers(eventId, StoryFixturesSession.guests(), guestJoinTimes());
   EventManagerPersistence.saveCheckedInPlayerIds(eventId, checkedInTonight(players));
   markPaid(eventId, players);
 }
 
 function seed(eventId, state) {
   clear(eventId);
-  var players = rankedPlayers();
+  var players = numberedPlayers();
   if (state === "readyToGenerate") {
     arrived(eventId, players, 3);
     return EventManagerPersistence.saveRatingAdjustmentHistory(eventId, StoryFixturesSession.seedAdjustments);
@@ -211,7 +212,8 @@ var Manager = {
 };
 
 export {
-  rankedPlayers ,
+  numberedPlayers ,
+  guestJoinTimes ,
   checkedInTonight ,
   isGuest ,
   Manager ,

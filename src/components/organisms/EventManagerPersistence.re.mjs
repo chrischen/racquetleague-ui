@@ -1024,12 +1024,42 @@ function loadGuestPlayers(eventId) {
                   })), []);
 }
 
-function saveGuestPlayers(eventId, guestPlayers) {
+function loadGuestJoinTimes(eventId) {
+  return Core__Option.getOr(Core__Option.map(Core__Option.flatMap(Core__Option.flatMap(Core__Option.flatMap(Js_dict.get(eventStore.getTable("eventState"), eventId), (function (row) {
+                                return Js_dict.get(row, "guestJoinTimes");
+                              })), Js_json.decodeString), (function (str) {
+                        try {
+                          return Js_json.decodeObject(JSON.parse(str));
+                        }
+                        catch (exn){
+                          return ;
+                        }
+                      })), (function (times) {
+                    return Js_dict.fromArray(Core__Array.filterMap(Js_dict.entries(times), (function (param) {
+                                      var guestId = param[0];
+                                      return Core__Option.map(Js_json.decodeNumber(param[1]), (function (time) {
+                                                    return [
+                                                            guestId,
+                                                            time
+                                                          ];
+                                                  }));
+                                    })));
+                  })), {});
+}
+
+function saveGuestPlayers(eventId, guestPlayers, joinTimes) {
   var guestPlayersJson = guestPlayers.map(Rating.Player.toJson);
   var guestPlayersStr = Core__Option.getOr(JSON.stringify(guestPlayersJson), "[]");
+  var joinTimesStr = JSON.stringify(Js_dict.fromArray(Js_dict.entries(joinTimes).map(function (param) {
+                return [
+                        param[0],
+                        param[1]
+                      ];
+              })));
   var eventsTable = eventStore.getTable("eventState");
   var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
   existingRow["guestPlayers"] = guestPlayersStr;
+  existingRow["guestJoinTimes"] = joinTimesStr;
   eventStore.setRow("eventState", eventId, existingRow);
 }
 
@@ -1149,6 +1179,7 @@ export {
   loadPlayerOverrides ,
   savePlayerOverride ,
   loadGuestPlayers ,
+  loadGuestJoinTimes ,
   saveGuestPlayers ,
   syncRoundsToDb ,
 }

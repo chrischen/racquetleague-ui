@@ -6,8 +6,8 @@ import * as StoryFixturesMatch from "./StoryFixturesMatch.re.mjs";
 
 function guests() {
   return [
-          StoryFixturesMatch.guest("Kaito Mori", undefined, undefined, 9000),
-          StoryFixturesMatch.guest("Lisa Brown", "Female", undefined, 9001)
+          StoryFixturesMatch.guest("Kaito Mori", undefined, undefined, 21),
+          StoryFixturesMatch.guest("Lisa Brown", "Female", undefined, 22)
         ];
 }
 
