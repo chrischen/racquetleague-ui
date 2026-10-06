@@ -655,3 +655,19 @@ msgstr ""
 #~ msgstr ""
 #~ "您的评分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低于最低要求。您将被添加到待处理列表。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "这位球员尚未关联 DUPR，因此无法参加 DUPR 活动。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR 目前无法确认这位球员，因此暂时无法参加 DUPR 活动。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR 已限制这位球员参加计分比赛，因此无法参加 DUPR 活动。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "这位球员不是 DUPR+ 会员，因此无法参加 DUPR+ 活动。"

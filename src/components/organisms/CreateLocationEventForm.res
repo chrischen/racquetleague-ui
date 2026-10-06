@@ -586,6 +586,8 @@ let make = (
   let eventType = selectedTags->Array.includes("comp") ? "competitive" : "recreational"
   let isDrill = selectedTags->Array.includes("drill")
   let isDupr = selectedTags->Array.includes("dupr")
+  // DUPR+ only (`duprplus`): an option of a DUPR event, for DUPR+ members.
+  let isDuprPlus = isDupr && selectedTags->Array.includes("duprplus")
 
   // Open the first section that has a validation error.
   React.useEffect(() => {
@@ -1030,6 +1032,9 @@ let make = (
     if isDupr {
       parts->Array.push(ts`DUPR rated`)->ignore
     }
+    if isDuprPlus {
+      parts->Array.push(ts`DUPR+ only`)->ignore
+    }
     if isDrill {
       parts->Array.push(ts`Drill session`)->ignore
     }
@@ -1400,7 +1405,7 @@ let make = (
                         onClick={_ =>
                           setSelectedTags(tags =>
                             tags
-                            ->Array.filter(t => t != "comp" && t != "dupr")
+                            ->Array.filter(t => t != "comp" && t != "dupr" && t != "duprplus")
                             ->Array.concat(["rec"])
                           )}
                         className={toggleClass(eventType == "recreational")}>
@@ -1430,11 +1435,27 @@ let make = (
                             onClick={_ =>
                               setSelectedTags(tags =>
                                 isDupr
-                                  ? tags->Array.filter(t => t != "dupr")
+                                  ? tags->Array.filter(t => t != "dupr" && t != "duprplus")
                                   : tags->Array.concat(["dupr"])
                               )}
                             className={toggleClass(isDupr)}>
                             {t`DUPR rated`}
+                          </button>
+                        : React.null}
+                      // Only DUPR+ members may join: DUPR requires partners to
+                      // offer premium events. Shown once the event is DUPR rated.
+                      {eventType == "competitive" && isDupr
+                        ? <button
+                            type_="button"
+                            ariaPressed={pressed(isDuprPlus)}
+                            onClick={_ =>
+                              setSelectedTags(tags =>
+                                isDuprPlus
+                                  ? tags->Array.filter(t => t != "duprplus")
+                                  : tags->Array.concat(["duprplus"])
+                              )}
+                            className={toggleClass(isDuprPlus)}>
+                            {t`DUPR+ only`}
                           </button>
                         : React.null}
                       <button

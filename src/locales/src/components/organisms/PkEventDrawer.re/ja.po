@@ -1962,3 +1962,67 @@ msgstr "あなたの参加登録は管理者の承認待ちです"
 #~ msgstr ""
 #~ "カードは保存されるだけで、請求はされません。主催者がイベント後に参加費を請"
 #~ "求します。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信されます。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr "もう一度試す"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:32
+msgid "Close"
+msgstr "閉じる"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr "DUPRアカウントを確認できませんでした"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPRでアカウントを確認できませんでした。しばらくしてからもう一度お試しいただくか、設定でDUPRを連携し直してください。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "DUPR設定"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPRによりアカウントが制限されています"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPRによりレーティング対象のプレーが制限されているため、DUPRイベントには参加できません。詳しくはDUPRサポートにお問い合わせください。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "DUPR+イベントです"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "このイベントにはDUPR+会員のみ参加できます。DUPRアプリでDUPR+に登録してから、もう一度お試しください。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "このアカウントはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改めて確認されます。"

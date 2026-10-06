@@ -160,3 +160,11 @@ msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ขอ
 #: src/components/organisms/DuprConnectCard.re.mjs:187
 #~ msgid "DUPR sent something we couldn't read. Please try again."
 #~ msgstr "DUPR ส่งข้อมูลที่เราอ่านไม่ได้ กรุณาลองใหม่อีกครั้ง"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR จำกัดบัญชีนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"

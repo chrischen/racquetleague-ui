@@ -175,3 +175,47 @@ msgid ""
 msgstr ""
 "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
 "lại."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr "Thử lại"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:32
+msgid "Close"
+msgstr "Đóng"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr "Không thể xác nhận tài khoản DUPR của bạn"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR chưa xác nhận được tài khoản của bạn lúc này. Hãy thử lại sau ít phút, hoặc liên kết lại DUPR trong phần cài đặt."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "Cài đặt DUPR"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPR đã hạn chế tài khoản của bạn"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR đã hạn chế tài khoản của bạn tham gia các trận có tính điểm, nên bạn không thể tham gia sự kiện DUPR. Hãy liên hệ bộ phận hỗ trợ của DUPR để được giúp đỡ."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "Đây là sự kiện DUPR+"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia sự kiện này. Hãy đăng ký DUPR+ trong ứng dụng DUPR rồi thử lại."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."

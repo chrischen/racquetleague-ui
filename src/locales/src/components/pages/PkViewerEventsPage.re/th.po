@@ -2635,3 +2635,67 @@ msgstr "RSVP ของคุณกำลังรอการอนุมัต�
 #~ msgstr ""
 #~ "คะแนนของคุณ {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}) ต่ำกว่าเกณฑ์ขั้นต่ำสุด คุณจะถูกเพิ่มในรายชื่อรอดำเนินการ"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "ผู้เล่นคนนี้ยังไม่ได้เชื่อมต่อ DUPR จึงไม่สามารถเข้าร่วมอีเวนต์ DUPR ได้"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมได้ ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr "ลองอีกครั้ง"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:32
+msgid "Close"
+msgstr "ปิด"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr "ไม่สามารถยืนยันบัญชี DUPR ของคุณได้"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR ยังไม่ยืนยันบัญชีของคุณในขณะนี้ ลองอีกครั้งในอีกสักครู่ หรือเชื่อมต่อ DUPR ใหม่ในการตั้งค่า"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "การตั้งค่า DUPR"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPR ได้จำกัดบัญชีของคุณ"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR ได้จำกัดบัญชีของคุณจากการเล่นที่นับคะแนน คุณจึงเข้าร่วมอีเวนต์ DUPR ไม่ได้ ติดต่อฝ่ายสนับสนุนของ DUPR เพื่อขอความช่วยเหลือ"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "นี่คืออีเวนต์ DUPR+"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมอีเวนต์นี้ได้ สมัคร DUPR+ ในแอป DUPR แล้วลองอีกครั้ง"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR ยังยืนยันผู้เล่นคนนี้ไม่ได้ในขณะนี้ จึงยังเข้าร่วมอีเวนต์ DUPR ไม่ได้"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR จำกัดผู้เล่นคนนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "ผู้เล่นคนนี้ไม่ใช่สมาชิก DUPR+ จึงเข้าร่วมอีเวนต์ DUPR+ ไม่ได้"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR จำกัดบัญชีนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"

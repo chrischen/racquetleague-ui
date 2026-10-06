@@ -617,3 +617,11 @@ msgstr "你的 Stripe 帳戶已連結。"
 #: src/components/organisms/SettingsProfileForm.re.mjs:350
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr "您的 Stripe 帳戶已連接，但尚未完成設定。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR 在過去一天內未確認此帳號。參加 DUPR 活動時會再次確認。"

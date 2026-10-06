@@ -2,6 +2,7 @@
 
 import * as Button from "../catalyst/Button.re.mjs";
 import * as Dialog from "../catalyst/Dialog.re.mjs";
+import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as DuprConnectCard from "./DuprConnectCard.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -9,19 +10,48 @@ import * as JsxRuntime from "react/jsx-runtime";
 import { t } from '@lingui/macro'
 ;
 
+function reasonOfCode(code) {
+  switch (code) {
+    case "DUPR_LINK_REQUIRED" :
+        return "LinkRequired";
+    case "DUPR_PLUS_REQUIRED" :
+        return "PlusRequired";
+    case "DUPR_RESTRICTED" :
+        return "Restricted";
+    case "DUPR_UNVERIFIED" :
+        return "Unverified";
+    default:
+      return ;
+  }
+}
+
 function DuprJoinGate(props) {
+  var __reason = props.reason;
   var onLinked = props.onLinked;
   var query = props.query;
   var onClose = props.onClose;
   var isOpen = props.isOpen;
+  var reason = __reason !== undefined ? __reason : "LinkRequired";
+  var notNow = JsxRuntime.jsx(Button.Button.make, {
+        plain: true,
+        children: t`Not now`,
+        onClick: (function (param) {
+            onClose();
+          })
+      });
+  var tryAgain = JsxRuntime.jsx(Button.Button.make, {
+        color: "indigo",
+        children: t`Try again`,
+        onClick: (function (param) {
+            onLinked();
+          })
+      });
   return JsxRuntime.jsx(WaitForMessages.make, {
               children: (function () {
-                  return JsxRuntime.jsxs(Dialog.Dialog.make, {
-                              open: isOpen,
-                              onClose: (function (param) {
-                                  onClose();
-                                }),
-                              size: "lg",
+                  var tmp;
+                  switch (reason) {
+                    case "LinkRequired" :
+                        tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
                               children: [
                                 JsxRuntime.jsx(Dialog.DialogTitle.make, {
                                       children: t`This is a DUPR event`
@@ -36,15 +66,82 @@ function DuprJoinGate(props) {
                                           })
                                     }),
                                 JsxRuntime.jsx(Dialog.DialogActions.make, {
+                                      children: notNow
+                                    })
+                              ]
+                            });
+                        break;
+                    case "Unverified" :
+                        tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                              children: [
+                                JsxRuntime.jsx(Dialog.DialogTitle.make, {
+                                      children: t`We couldn't confirm your DUPR account`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogDescription.make, {
+                                      children: t`DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings.`
+                                    }),
+                                JsxRuntime.jsxs(Dialog.DialogActions.make, {
+                                      children: [
+                                        JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                                              to: "/settings/profile",
+                                              children: t`DUPR settings`,
+                                              className: "mr-auto text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                            }),
+                                        notNow,
+                                        tryAgain
+                                      ]
+                                    })
+                              ]
+                            });
+                        break;
+                    case "Restricted" :
+                        tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                              children: [
+                                JsxRuntime.jsx(Dialog.DialogTitle.make, {
+                                      children: t`DUPR has restricted your account`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogDescription.make, {
+                                      children: t`DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help.`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogActions.make, {
                                       children: JsxRuntime.jsx(Button.Button.make, {
                                             plain: true,
-                                            children: t`Not now`,
+                                            children: t`Close`,
                                             onClick: (function (param) {
                                                 onClose();
                                               })
                                           })
                                     })
                               ]
+                            });
+                        break;
+                    case "PlusRequired" :
+                        tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                              children: [
+                                JsxRuntime.jsx(Dialog.DialogTitle.make, {
+                                      children: t`This is a DUPR+ event`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogDescription.make, {
+                                      children: t`Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again.`
+                                    }),
+                                JsxRuntime.jsxs(Dialog.DialogActions.make, {
+                                      children: [
+                                        notNow,
+                                        tryAgain
+                                      ]
+                                    })
+                              ]
+                            });
+                        break;
+                    
+                  }
+                  return JsxRuntime.jsx(Dialog.Dialog.make, {
+                              open: isOpen,
+                              onClose: (function (param) {
+                                  onClose();
+                                }),
+                              size: "lg",
+                              children: tmp
                             });
                 })
             });
@@ -53,6 +150,7 @@ function DuprJoinGate(props) {
 var make = DuprJoinGate;
 
 export {
+  reasonOfCode ,
   make ,
 }
 /*  Not a pure module */

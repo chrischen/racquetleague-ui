@@ -214,6 +214,8 @@ test players, and DUPR already holds one match.
 | The DUPR gate on joining, and the join going ahead once you link | `dupr-unlinked` | `/__dev/scenario/dupr-unlinked?to=/events/Event_dupr-ladder` |
 | A linked account: the card, the rating in place of the level picker, Disconnect | `dupr-linked` | `/__dev/scenario/dupr-linked?to=/settings/profile` |
 | Joining a DUPR event while linked | `dupr-linked` | `/__dev/scenario/dupr-linked?to=/events/Event_dupr-ladder` |
+| A DUPR+ event: you're DUPR-verified but not DUPR+, so joining answers `DUPR_PLUS_REQUIRED` and the dialog says how to get DUPR+ | `dupr-linked` | `/__dev/scenario/dupr-linked?to=/events/Event_dupr-plus-showcase` |
+| Approving a player who hasn't linked DUPR: Lena is pending on DUPR Match Day; Approve RSVP in her menu is refused | `dupr-event` | `/__dev/scenario/dupr-event?to=/events/Event_dupr-match-day` |
 | Sending results: check in all four, Generate, tap a team to enter the score, Sync Scores; the DUPR panel under it sends, and lists what DUPR holds with Withdraw. A winner picked by long press syncs but is held back from DUPR | `dupr-event` | `/__dev/scenario/dupr-event?to=/league/events/Event_dupr-match-day/pickleball/manager` |
 
 DUPR's real test login can't be used from dev. In these scenarios, Log in
@@ -225,6 +227,7 @@ The mocks answer the way the server does:
 
 - Joining the ladder while unlinked returns `DUPR_LINK_REQUIRED`.
 - A DUPR id another player holds returns `DUPR_ALREADY_LINKED`.
+- Joining Aki's DUPR+ Showcase returns `DUPR_PLUS_REQUIRED`: you're DUPR-verified (`access: basic`), not DUPR+ (Aki and Yui are, `access: plus`).
 - Sending follows the plan in the backend's `src/rl/dupr/Submission.re`:
   - A match is created in DUPR once, and updated when its score changes.
   - A deleted match is withdrawn first.

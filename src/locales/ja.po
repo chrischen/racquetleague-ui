@@ -10192,3 +10192,52 @@ msgstr "請求待ちの保存済みカードはありません。"
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:317
 msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
 msgstr "結果をDUPRに送信できるのは、イベントの所有者またはクラブのオーナーのみです。スコアを同期してから履歴をエクスポートし、どちらかに送ってください。受け取った人がここでインポートしてDUPRに送信します。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
+
+msgid "DUPR+ only"
+msgstr "DUPR+限定"
+
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信されます。"
+
+msgid "Try again"
+msgstr "もう一度試す"
+
+msgid "We couldn't confirm your DUPR account"
+msgstr "DUPRアカウントを確認できませんでした"
+
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPRでアカウントを確認できませんでした。しばらくしてからもう一度お試しいただくか、設定でDUPRを連携し直してください。"
+
+msgid "DUPR settings"
+msgstr "DUPR設定"
+
+msgid "DUPR has restricted your account"
+msgstr "DUPRによりアカウントが制限されています"
+
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPRによりレーティング対象のプレーが制限されているため、DUPRイベントには参加できません。詳しくはDUPRサポートにお問い合わせください。"
+
+msgid "This is a DUPR+ event"
+msgstr "DUPR+イベントです"
+
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "このイベントにはDUPR+会員のみ参加できます。DUPRアプリでDUPR+に登録してから、もう一度お試しください。"
+
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
+
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
+
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "このアカウントはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改めて確認されます。"

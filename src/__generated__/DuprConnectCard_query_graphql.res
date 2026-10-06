@@ -5,6 +5,7 @@ module Types = {
   @@warning("-30")
 
   type rec fragment_viewer_profile_dupr = {
+    access: RelaySchemaAssets_graphql.enum_DuprAccess,
     doubles: option<float>,
     doublesReliability: option<float>,
     doublesReliable: bool,
@@ -53,6 +54,21 @@ external getFragmentRef:
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external duprAccess_toString: RelaySchemaAssets_graphql.enum_DuprAccess => string = "%identity"
+  @live
+  external duprAccess_input_toString: RelaySchemaAssets_graphql.enum_DuprAccess_input => string = "%identity"
+  @live
+  let duprAccess_decode = (enum: RelaySchemaAssets_graphql.enum_DuprAccess): option<RelaySchemaAssets_graphql.enum_DuprAccess_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let duprAccess_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_DuprAccess_input> => {
+    duprAccess_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -150,6 +166,13 @@ let node: operationType = %raw(json` {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "syncedAt",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "access",
                   "storageKey": null
                 }
               ],

@@ -48,6 +48,8 @@ function getTagTooltip(tag) {
         return t`Skills practice and drills focused on technique improvement`;
     case "dupr" :
         return t`Matches will be submitted to DUPR.`;
+    case "duprplus" :
+        return t`Only DUPR+ members can join. Matches will be submitted to DUPR.`;
     case "rec" :
         return t`Recreational play that will not be submitted to competitive ratings nor DUPR.`;
     case "unlisted" :
@@ -76,6 +78,12 @@ function EventTag(props) {
                       }) : t`Rated`
               ],
               className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
+    case "duprplus" :
+        content = JsxRuntime.jsx("span", {
+              children: "DUPR+",
+              className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
             });
         break;
     case "rec" :
@@ -134,6 +142,12 @@ function EventTag$TagList(props) {
                                               }) : t`Rated`
                                       ],
                                       className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
+                            case "duprplus" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: "DUPR+",
+                                      className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
                                     });
                                 break;
                             case "rec" :

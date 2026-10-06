@@ -1200,3 +1200,11 @@ msgstr "Stripeアカウントなし"
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr "ゆびバド"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "DUPR+限定"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信されます。"

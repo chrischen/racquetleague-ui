@@ -968,3 +968,7 @@ msgstr "Stripe 계정이 없는 경우"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "DUPR+ 전용"

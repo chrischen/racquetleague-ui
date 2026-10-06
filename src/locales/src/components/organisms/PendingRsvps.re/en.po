@@ -118,3 +118,19 @@ msgstr ""
 #: src/components/organisms/PendingRsvps.re.mjs:82
 msgid "Would be admitted"
 msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr ""

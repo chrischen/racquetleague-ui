@@ -16,6 +16,7 @@ let getTagTooltip = tag => {
   | "rec" => ts`Recreational play that will not be submitted to competitive ratings nor DUPR.`
   | "comp" => ts`Results will be submitted to competitive ratings.`
   | "dupr" => ts`Matches will be submitted to DUPR.`
+  | "duprplus" => ts`Only DUPR+ members can join. Matches will be submitted to DUPR.`
   | "unlisted" =>
     ts`This event is private. Please do not share this event without permission from the organizer.`
   | "all level" => ts`No restriction on skill level. Open to all players.`
@@ -54,6 +55,12 @@ let make = (~tag: string, ~responsive: bool=false) => {
     <span
       className="px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap">
       {(ts`Recreational`)->React.string}
+    </span>
+  | "duprplus" =>
+    // DUPR+ is DUPR's own name for its membership, never translated.
+    <span
+      className="px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap">
+      {"DUPR+"->React.string}
     </span>
   | _ =>
     <span
@@ -97,6 +104,11 @@ module TagList = {
             <span
               className="px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap">
               {(ts`Recreational`)->React.string}
+            </span>
+          | "duprplus" =>
+            <span
+              className="px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap">
+              {"DUPR+"->React.string}
             </span>
           | _ =>
             <span

@@ -524,6 +524,7 @@ function CreateLocationEventForm(props) {
   var eventType = selectedTags.includes("comp") ? "competitive" : "recreational";
   var isDrill = selectedTags.includes("drill");
   var isDupr = selectedTags.includes("dupr");
+  var isDuprPlus = isDupr && selectedTags.includes("duprplus");
   React.useEffect((function () {
           var errors = formState.errors;
           if (Core__Option.isSome(errors.startDate) || Core__Option.isSome(errors.endTime) || Core__Option.isSome(errors.timezone)) {
@@ -1033,6 +1034,9 @@ function CreateLocationEventForm(props) {
   if (isDupr) {
     parts$1.push(t`DUPR rated`);
   }
+  if (isDuprPlus) {
+    parts$1.push(t`DUPR+ only`);
+  }
   if (isDrill) {
     parts$1.push(t`Drill session`);
   }
@@ -1238,8 +1242,8 @@ function CreateLocationEventForm(props) {
                                                             onClick: (function (param) {
                                                                 setSelectedTags(function (tags) {
                                                                       return tags.filter(function (t) {
-                                                                                    if (t !== "comp") {
-                                                                                      return t !== "dupr";
+                                                                                    if (t !== "comp" && t !== "dupr") {
+                                                                                      return t !== "duprplus";
                                                                                     } else {
                                                                                       return false;
                                                                                     }
@@ -1282,10 +1286,31 @@ function CreateLocationEventForm(props) {
                                                                   setSelectedTags(function (tags) {
                                                                         if (isDupr) {
                                                                           return tags.filter(function (t) {
-                                                                                      return t !== "dupr";
+                                                                                      if (t !== "dupr") {
+                                                                                        return t !== "duprplus";
+                                                                                      } else {
+                                                                                        return false;
+                                                                                      }
                                                                                     });
                                                                         } else {
                                                                           return tags.concat(["dupr"]);
+                                                                        }
+                                                                      });
+                                                                })
+                                                            }) : null,
+                                                      eventType === "competitive" && isDupr ? JsxRuntime.jsx("button", {
+                                                              children: t`DUPR+ only`,
+                                                              "aria-pressed": isDuprPlus ? "true" : "false",
+                                                              className: toggleClass(isDuprPlus),
+                                                              type: "button",
+                                                              onClick: (function (param) {
+                                                                  setSelectedTags(function (tags) {
+                                                                        if (isDuprPlus) {
+                                                                          return tags.filter(function (t) {
+                                                                                      return t !== "duprplus";
+                                                                                    });
+                                                                        } else {
+                                                                          return tags.concat(["duprplus"]);
                                                                         }
                                                                       });
                                                                 })

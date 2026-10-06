@@ -2647,3 +2647,67 @@ msgstr "您的報名正在等待管理員審核"
 #~ msgstr ""
 #~ "您的評分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 #~ "{viewerDuprHi}）低於最低要求。您將被加入待處理列表。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "這位球員尚未連結 DUPR，因此無法參加 DUPR 活動。"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr "再試一次"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:32
+msgid "Close"
+msgstr "關閉"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr "無法確認你的 DUPR 帳號"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR 目前無法確認你的帳號。請稍後再試，或在設定中重新連結 DUPR。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "DUPR 設定"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPR 已限制你的帳號"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR 已限制你的帳號參加計分比賽，因此你無法參加 DUPR 活動。如需協助，請聯絡 DUPR 客服。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "這是 DUPR+ 活動"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "僅限 DUPR+ 會員參加此活動。請在 DUPR App 中加入 DUPR+ 後再試一次。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR 目前無法確認這位球員，因此暫時無法參加 DUPR 活動。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR 已限制這位球員參加計分比賽，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "這位球員不是 DUPR+ 會員，因此無法參加 DUPR+ 活動。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR 在過去一天內未確認此帳號。參加 DUPR 活動時會再次確認。"

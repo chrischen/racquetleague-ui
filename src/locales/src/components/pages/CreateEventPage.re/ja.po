@@ -1314,3 +1314,7 @@ msgstr "Stripeアカウントなし"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripeなし"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "DUPR+限定"

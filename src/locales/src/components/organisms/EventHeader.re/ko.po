@@ -141,3 +141,7 @@ msgstr "중상급 이상"
 #: src/components/organisms/EventHeader.re.mjs:56
 #~ msgid "{0} hours and {1} minutes"
 #~ msgstr "{0}시간 {1}분"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+ 회원만 참여할 수 있습니다. 경기 결과는 DUPR에 제출됩니다."

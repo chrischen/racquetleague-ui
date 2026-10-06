@@ -1625,3 +1625,7 @@ msgstr "你可以在转发的邮件中附上其他活动详情，例如级别、
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "不使用 Stripe"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "仅限 DUPR+"

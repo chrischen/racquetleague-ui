@@ -38,13 +38,16 @@ const DAY = 24 * HOUR;
 const ago = (ms) => new Date(Date.now() - ms).toISOString();
 const daysUntil = (weekday) => ((weekday - new Date(Date.now() + 9 * HOUR).getUTCDay() + 6) % 7) + 1;
 const THURSDAY = 4;
+const FRIDAY = 5;
 
 // The stand-in login page, on this dev server. Set SCENARIO_ORIGIN when
 // running a second dev UI on another port.
 const SSO_URL = `${process.env.SCENARIO_ORIGIN || "http://localhost:3000"}/__dev/dupr-sso/mock-client`;
 
 // DUPR links, on DUPR's scale. The ids are DUPR's four UAT test players.
-const link = (duprId, doubles, singles, reliability) => ({
+// `access`: where DUPR stands on them (its entitlements): "basic" for DUPR
+// events, "plus" (DUPR+) for DUPR+ events too.
+const link = (duprId, doubles, singles, reliability, access = "basic") => ({
   duprId,
   doubles,
   singles,
@@ -52,12 +55,13 @@ const link = (duprId, doubles, singles, reliability) => ({
   singlesReliable: false,
   doublesReliability: reliability,
   syncedAt: ago(2 * HOUR),
+  access,
 });
 const MIKA_LINK = link("8K5K5Q", 3.62, 3.41, 72);
 const players = {
-  aki: { ...cast.aki, dupr: link("35Q5G5", 3.91, 3.8, 81) },
+  aki: { ...cast.aki, dupr: link("35Q5G5", 3.91, 3.8, 81, "plus") },
   ken: { ...cast.ken, dupr: link("8W0ZXG", 3.38, null, 44) },
-  yui: { ...cast.yui, dupr: link("30PL6G", 3.55, 3.2, 66) },
+  yui: { ...cast.yui, dupr: link("30PL6G", 3.55, 3.2, 66, "plus") },
   jun: cast.jun,
   saki: cast.saki,
   takeshi: cast.takeshi,
@@ -77,6 +81,7 @@ const shibaura = {
 
 export const ladder = { key: "dupr-ladder", title: "DUPR Doubles Ladder" };
 export const matchDay = { key: "dupr-match-day", title: "DUPR Match Day" };
+export const showcase = { key: "dupr-plus-showcase", title: "DUPR+ Showcase" };
 
 // listType: 0 going.
 const rsvp = (eventKey, user, listType = 0) => ({
@@ -138,9 +143,9 @@ const nameOf = (id) => (id === mika.id ? mika.lineUsername : others[id]?.lineUse
 /**
  * Builds a DUPR scenario. `linked`: whether you start with DUPR linked.
  * `hosting`: whether DUPR Match Day (yours, today) exists, with one match
- * DUPR already holds.
+ * DUPR already holds. `plus`: whether you're DUPR+ (else DUPR-verified only).
  */
-export function duprWorld({ linked, hosting = false }) {
+export function duprWorld({ linked, hosting = false, plus = false }) {
   let state;
 
   function reset() {
@@ -176,7 +181,14 @@ export function duprWorld({ linked, hosting = false }) {
     }
   }
 
-  const viewerLink = () => (state.linked ? { ...MIKA_LINK, duprId: state.linked === true ? MIKA_LINK.duprId : state.linked } : null);
+  const viewerLink = () =>
+    state.linked
+      ? {
+          ...MIKA_LINK,
+          duprId: state.linked === true ? MIKA_LINK.duprId : state.linked,
+          access: plus ? "plus" : "basic",
+        }
+      : null;
   const linkOf = (id) => (id === mika.id ? viewerLink() : others[id]?.dupr ?? null);
   const duprIdOf = (id) => linkOf(id)?.duprId ?? null;
   function keyOf(match) {
@@ -206,6 +218,27 @@ export function duprWorld({ linked, hosting = false }) {
       ],
     );
 
+  // Aki's DUPR+ event: only DUPR+ members may join (Aki and Yui are; you
+  // aren't), so joining answers DUPR_PLUS_REQUIRED, as the server does.
+  const showcaseEvent = () =>
+    event(
+      showcase.key,
+      {
+        title: showcase.title,
+        details: "A DUPR+ members' night: rated doubles, results go to DUPR.",
+        startDate: () => tokyoAt(daysUntil(FRIDAY), 19),
+        endDate: () => tokyoAt(daysUntil(FRIDAY), 21),
+        maxRsvps: 8,
+        viewerIsAdmin: false,
+        owner: { id: players.aki.id },
+        tags: ["comp", "dupr", "duprplus"],
+      },
+      [
+        ...[players.aki, players.yui].map((u) => rsvp(showcase.key, u)),
+        ...(state.joined.has(showcase.key) ? [rsvp(showcase.key, mika)] : []),
+      ],
+    );
+
   // Under way: started on the hour before last, three hours long.
   const matchDayStart = () => {
     const d = new Date(Date.now() - HOUR);
@@ -226,11 +259,17 @@ export function duprWorld({ linked, hosting = false }) {
         // Only the owner sees what DUPR holds.
         duprSubmissions: () => rows(),
       },
-      [mika, players.aki, players.ken, players.yui].map((u) => rsvp(matchDay.key, u)),
+      [
+        ...[mika, players.aki, players.ken, players.yui].map((u) => rsvp(matchDay.key, u)),
+        // Asked to join before the event went DUPR, and hasn't linked DUPR:
+        // approving her is refused, as on the server.
+        rsvp(matchDay.key, players.lena, 1),
+      ],
     );
 
   const events = {
     [`Event_${ladder.key}`]: ladderEvent,
+    [`Event_${showcase.key}`]: showcaseEvent,
     ...(hosting ? { [`Event_${matchDay.key}`]: matchDayEvent } : {}),
   };
   const MATCH_DAY_ID = `Event_${matchDay.key}`;
@@ -321,10 +360,32 @@ export function duprWorld({ linked, hosting = false }) {
         state.linked = false;
         return { viewer: { id: mika.id }, errors: null };
       },
+      // Approving a player onto the going list (listType 0) on a DUPR event
+      // needs their DUPR link (src/server/Event.res, rsvpPassesDuprGate).
+      updateRsvpListType: (_source, { input }) => {
+        const lena = `Rsvp_${matchDay.key}_${players.lena.id}`;
+        if (input.rsvpId === lena && input.listType === 0)
+          return { errors: [{ message: "DUPR_LINK_REQUIRED" }], rsvp: null };
+        return { errors: null, rsvp: { id: input.rsvpId, listType: input.listType, joinTime: Date.now() } };
+      },
+      // An organizer adding a player to a DUPR event: the same rule.
+      addRsvpToEvent: (_source, args) => {
+        const key = args.eventId.replace(/^Event_/, "");
+        const target = userOf(args.userId);
+        if (args.eventId === MATCH_DAY_ID && !(target?.dupr))
+          return { errors: [{ message: "DUPR_LINK_REQUIRED" }], edge: null };
+        return {
+          errors: null,
+          edge: { cursor: "added", node: { id: `Rsvp_${key}_${args.userId}`, listType: 0, user: { id: args.userId }, rating: null } },
+        };
+      },
       joinEvent: (_source, args) => {
         const key = args.eventId.replace(/^Event_/, "");
-        if (args.eventId === `Event_${ladder.key}` && !state.linked)
-          return { errors: [{ message: "DUPR_LINK_REQUIRED" }], edge: null };
+        const isDupr = [`Event_${ladder.key}`, `Event_${showcase.key}`].includes(args.eventId);
+        if (isDupr && !state.linked) return { errors: [{ message: "DUPR_LINK_REQUIRED" }], edge: null };
+        // A DUPR+ event takes you only if you're DUPR+.
+        if (args.eventId === `Event_${showcase.key}` && !plus)
+          return { errors: [{ message: "DUPR_PLUS_REQUIRED" }], edge: null };
         state.joined.add(key);
         return {
           errors: null,

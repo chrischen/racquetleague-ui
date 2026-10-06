@@ -160,3 +160,11 @@ msgstr "DUPRレーティングはここで使用されなくなり、自己評�
 #: src/components/organisms/DuprConnectCard.re.mjs:187
 #~ msgid "DUPR sent something we couldn't read. Please try again."
 #~ msgstr "DUPRから読み取れないデータが返されました。もう一度お試しください。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "このアカウントはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改めて確認されます。"

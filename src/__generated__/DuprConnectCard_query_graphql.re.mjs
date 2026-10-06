@@ -22,7 +22,21 @@ var Internal = {
   convertFragment: convertFragment
 };
 
-var Utils = {};
+function duprAccess_decode($$enum) {
+  if ($$enum === "restricted" || $$enum === "plus" || $$enum === "basic" || $$enum === "unverified") {
+    return $$enum;
+  }
+  
+}
+
+function duprAccess_fromString(str) {
+  return duprAccess_decode(str);
+}
+
+var Utils = {
+  duprAccess_decode: duprAccess_decode,
+  duprAccess_fromString: duprAccess_fromString
+};
 
 var node = {
   "argumentDefinitions": [],
@@ -115,6 +129,13 @@ var node = {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "syncedAt",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "access",
                   "storageKey": null
                 }
               ],

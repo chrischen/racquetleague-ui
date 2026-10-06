@@ -9,14 +9,14 @@ let getTagType = tag =>
   | "comp" => #comp
   | "rec" => #recreational
   | "drill" => #drill
-  | "dupr" => #dupr
+  | "dupr" | "duprplus" => #dupr
   | "all level" | "3.0+" | "3.5+" | "4.0+" | "4.5+" | "5.0+" => #level
   | _ => #other
   }
 
 let getTagCategory = tag =>
   switch tag {
-  | "comp" | "rec" | "drill" | "dupr" => #"type"
+  | "comp" | "rec" | "drill" | "dupr" | "duprplus" => #"type"
   | "all level" | "3.0+" | "3.5+" | "4.0+" | "4.5+" | "5.0+" => #level
   | _ => #"type"
   }
@@ -111,7 +111,7 @@ module TagLogic = {
     switch tag {
     | "rec" => !(selectedTags->Array.includes("comp")) // "rec" is selected when "comp" is not
     | "comp" => selectedTags->Array.includes("comp")
-    | "drill" | "dupr" => selectedTags->Array.includes(tag)
+    | "drill" | "dupr" | "duprplus" => selectedTags->Array.includes(tag)
     | _ => false
     }
   }
@@ -157,10 +157,13 @@ module TagLogic = {
             )
           filteredTags->Array.concat(["comp"])
         }
-      | "drill" | "dupr" =>
-        // Toggle sub tags
+      | "drill" | "dupr" | "duprplus" =>
+        // Toggle sub tags. DUPR+ only is an option of a DUPR event: dropping
+        // DUPR drops it too, and choosing it chooses DUPR.
         if selectedTags->Array.includes(tag) {
-          selectedTags->Array.filter(t => t !== tag)
+          selectedTags->Array.filter(t => t !== tag && !(tag == "dupr" && t == "duprplus"))
+        } else if tag == "duprplus" && !(selectedTags->Array.includes("dupr")) {
+          selectedTags->Array.concat(["dupr", "duprplus"])
         } else {
           selectedTags->Array.concat([tag])
         }

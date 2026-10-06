@@ -46,7 +46,21 @@ var Internal = {
   convertRawResponse: convertResponse
 };
 
-var Utils = {};
+function duprAccess_decode($$enum) {
+  if ($$enum === "restricted" || $$enum === "plus" || $$enum === "basic" || $$enum === "unverified") {
+    return $$enum;
+  }
+  
+}
+
+function duprAccess_fromString(str) {
+  return duprAccess_decode(str);
+}
+
+var Utils = {
+  duprAccess_decode: duprAccess_decode,
+  duprAccess_fromString: duprAccess_fromString
+};
 
 var node = ((function(){
 var v0 = [
@@ -135,6 +149,13 @@ v1 = [
                 "kind": "ScalarField",
                 "name": "syncedAt",
                 "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "access",
+                "storageKey": null
               }
             ],
             "storageKey": null
@@ -182,12 +203,12 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "e95293bcca2f229f7a6b88bb309617bc",
+    "cacheID": "bc774502da29d99110caf498163091a0",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardConnectMutation",
     "operationKind": "mutation",
-    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

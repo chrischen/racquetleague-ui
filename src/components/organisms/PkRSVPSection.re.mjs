@@ -282,6 +282,25 @@ function PkRSVPSection(props) {
       });
   var setChargeErrors = match$12[1];
   var chargeErrors = match$12[0];
+  var match$13 = React.useState(function () {
+        
+      });
+  var setAdminError = match$13[1];
+  var adminError = match$13[0];
+  var refusalCopy = function (code) {
+    switch (code) {
+      case "DUPR_LINK_REQUIRED" :
+          return t`This player hasn't linked DUPR, so they can't join a DUPR event.`;
+      case "DUPR_PLUS_REQUIRED" :
+          return t`This player isn't DUPR+, so they can't join a DUPR+ event.`;
+      case "DUPR_RESTRICTED" :
+          return t`DUPR restricts this player from rated play, so they can't join a DUPR event.`;
+      case "DUPR_UNVERIFIED" :
+          return t`DUPR couldn't confirm this player just now, so they can't join a DUPR event yet.`;
+      default:
+        return code;
+    }
+  };
   var onChargeAll = function () {
     setChargeErrors(function (param) {
           return [];
@@ -311,28 +330,39 @@ function PkRSVPSection(props) {
   };
   var handleAddUser = function (user) {
     var connectionId = RelayRuntime.ConnectionHandler.getConnectionID(eventData.id, "PkRSVPSection_event_rsvps", undefined);
+    setAdminError(function (param) {
+          
+        });
     commitMutationAddUser({
           connections: [connectionId],
           eventId: eventData.id,
           userId: user.id
-        }, undefined, undefined, undefined, undefined, undefined, undefined);
+        }, undefined, undefined, undefined, (function (response, param) {
+            setAdminError(function (param) {
+                  return Core__Option.map(Core__Option.flatMap(response.addRsvpToEvent.errors, (function (errors) {
+                                    return errors[0];
+                                  })), (function (e) {
+                                return refusalCopy(e.message);
+                              }));
+                });
+          }), undefined, undefined);
   };
   var rsvps = getConnectionNodes(eventData.rsvps);
   var maxRsvps = Core__Option.getOr(eventData.maxRsvps, 0);
-  var match$13 = React.useState(function () {
+  var match$14 = React.useState(function () {
         return false;
       });
-  var setMounted = match$13[1];
+  var setMounted = match$14[1];
   React.useEffect((function () {
           setMounted(function (param) {
                 return true;
               });
         }), []);
-  var match$14 = React.useState(function () {
+  var match$15 = React.useState(function () {
         
       });
-  var setConversationUserIds = match$14[1];
-  var conversationUserIds = match$14[0];
+  var setConversationUserIds = match$15[1];
+  var conversationUserIds = match$15[0];
   var viewerId = Core__Option.map(viewerUser, (function (v) {
           return v.id;
         }));
@@ -518,7 +548,7 @@ function PkRSVPSection(props) {
           }
         }));
   var maxRating$1 = maxRating === 0 ? 1 : maxRating;
-  var match$15;
+  var match$16;
   if (mus.length >= 2) {
     var duprVals = mus.map(Rating.guessDupr);
     var n = duprVals.length;
@@ -529,7 +559,7 @@ function PkRSVPSection(props) {
             return acc + (v - mean) * (v - mean);
           })) / n;
     var stdDev = Math.sqrt(variance);
-    var match$16 = stdDev < 0.3 ? [
+    var match$17 = stdDev < 0.3 ? [
         t`even`,
         "text-emerald-500 dark:text-emerald-400"
       ] : (
@@ -541,13 +571,13 @@ function PkRSVPSection(props) {
             "text-amber-500 dark:text-amber-400"
           ]
       );
-    match$15 = [
+    match$16 = [
       "±" + stdDev.toFixed(2),
-      match$16[0],
-      match$16[1]
+      match$17[0],
+      match$17[1]
     ];
   } else {
-    match$15 = [
+    match$16 = [
       "—",
       "",
       "text-gray-400 dark:text-gray-500"
@@ -678,10 +708,10 @@ function PkRSVPSection(props) {
                                           })), false);
                         });
             })), false);
-  var match$17 = eventData.smartRsvpThreshold;
+  var match$18 = eventData.smartRsvpThreshold;
   var ratingWarning;
   var exit$1 = 0;
-  if (match$17 !== undefined && viewerUser !== undefined) {
+  if (match$18 !== undefined && viewerUser !== undefined) {
     ratingWarning = viewerHasRsvp ? null : JsxRuntime.jsxs("div", {
             children: [
               JsxRuntime.jsx("div", {
@@ -886,6 +916,11 @@ function PkRSVPSection(props) {
                 JsxRuntime.jsx(FramerMotion.AnimatePresence, {
                       children: tmp$2
                     }),
+                adminError !== undefined ? JsxRuntime.jsx("p", {
+                        children: adminError,
+                        className: "mb-3 font-mono text-[11px] text-red-500 dark:text-red-400 leading-tight",
+                        role: "alert"
+                      }) : null,
                 JsxRuntime.jsx("div", {
                       children: JsxRuntime.jsx("div", {
                             children: JsxRuntime.jsx("div", {
@@ -1027,12 +1062,12 @@ function PkRSVPSection(props) {
                                                   className: "text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$15[0],
+                                                  children: match$16[0],
                                                   className: "mt-0.5 text-lg font-semibold text-gray-900 dark:text-gray-100"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: match$15[1],
-                                                  className: "text-[11px] " + match$15[2]
+                                                  children: match$16[1],
+                                                  className: "text-[11px] " + match$16[2]
                                                 })
                                           ],
                                           className: "px-3 py-2.5"
@@ -1327,12 +1362,23 @@ function PkRSVPSection(props) {
                         eventTitle: Core__Option.getOr(eventData.title, ""),
                         mode: "Approve",
                         onAccept: (function (rsvpId, _message) {
+                            setAdminError(function (param) {
+                                  
+                                });
                             commitUpdateListType({
                                   input: {
                                     listType: 0,
                                     rsvpId: rsvpId
                                   }
-                                }, undefined, undefined, undefined, undefined, undefined, undefined);
+                                }, undefined, undefined, undefined, (function (response, param) {
+                                    setAdminError(function (param) {
+                                          return Core__Option.map(Core__Option.flatMap(response.updateRsvpListType.errors, (function (errors) {
+                                                            return errors[0];
+                                                          })), (function (e) {
+                                                        return refusalCopy(e.message);
+                                                      }));
+                                        });
+                                  }), undefined, undefined);
                           }),
                         onClose: (function () {
                             setPendingSwipeOpen(function (param) {
@@ -1340,7 +1386,7 @@ function PkRSVPSection(props) {
                                 });
                           })
                       }) : null,
-                eventData.viewerIsAdmin && match$13[0] ? JsxRuntime.jsx(React.Suspense, {
+                eventData.viewerIsAdmin && match$14[0] ? JsxRuntime.jsx(React.Suspense, {
                         children: Caml_option.some(JsxRuntime.jsx(EventInvites.ThreadsLoader.make, {
                                   eventId: undefined,
                                   onLoaded: (function (ids) {

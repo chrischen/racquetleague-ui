@@ -11477,3 +11477,52 @@ msgstr ""
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:317
 msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
 msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr ""
+
+msgid "DUPR+ only"
+msgstr ""
+
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "We couldn't confirm your DUPR account"
+msgstr ""
+
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr ""
+
+msgid "DUPR settings"
+msgstr ""
+
+msgid "DUPR has restricted your account"
+msgstr ""
+
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr ""
+
+msgid "This is a DUPR+ event"
+msgstr ""
+
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr ""
+
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr ""
+
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr ""
+
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr ""
+
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr ""
+
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr ""

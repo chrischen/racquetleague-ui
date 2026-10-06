@@ -334,3 +334,7 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "Đây là cách người khác sẽ thấy bạn"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi lên DUPR."

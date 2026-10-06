@@ -156,9 +156,10 @@ function EventStickyFooter(props) {
       });
   var setShowLeaveConfirm = match$3[1];
   var match$4 = React.useState(function () {
-        return false;
+        
       });
-  var setShowDuprGate = match$4[1];
+  var setDuprGate = match$4[1];
+  var duprGate = match$4[0];
   var performLeave = function () {
     var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
     leaveEvent({
@@ -175,43 +176,44 @@ function EventStickyFooter(props) {
       return performLeave();
     }
   };
+  var submitJoin = function () {
+    var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
+    joinEvent({
+          connections: [connectionId],
+          eventId: $$event.id
+        }, undefined, undefined, undefined, (function (response, param) {
+            var reason = Core__Array.findMap(Core__Option.getOr(response.joinEvent.errors, []), (function (e) {
+                    return DuprJoinGate.reasonOfCode(e.message);
+                  }));
+            if (reason !== undefined) {
+              return setDuprGate(function (param) {
+                          return reason;
+                        });
+            } else if (cardRequiredOnJoin && Core__Option.getOr(response.joinEvent.errors, []).length === 0) {
+              return Core__Option.forEach(Core__Option.filter(Core__Option.flatMap(response.joinEvent.edge, (function (e) {
+                                    return e.node;
+                                  })), (function (node) {
+                                var match = node.listType;
+                                if (match !== undefined && match !== 0) {
+                                  return match !== 2;
+                                } else {
+                                  return false;
+                                }
+                              })), (function (node) {
+                            onJoinedNeedsCard(node.id);
+                          }));
+            } else {
+              return ;
+            }
+          }), undefined, undefined);
+  };
   var doJoin = function () {
-    var proceed = function () {
-      var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
-      joinEvent({
-            connections: [connectionId],
-            eventId: $$event.id
-          }, undefined, undefined, undefined, (function (response, param) {
-              if (Core__Option.getOr(response.joinEvent.errors, []).some(function (e) {
-                      return e.message === "DUPR_LINK_REQUIRED";
-                    })) {
-                return setShowDuprGate(function (param) {
-                            return true;
-                          });
-              } else if (cardRequiredOnJoin && Core__Option.getOr(response.joinEvent.errors, []).length === 0) {
-                return Core__Option.forEach(Core__Option.filter(Core__Option.flatMap(response.joinEvent.edge, (function (e) {
-                                      return e.node;
-                                    })), (function (node) {
-                                  var match = node.listType;
-                                  if (match !== undefined && match !== 0) {
-                                    return match !== 2;
-                                  } else {
-                                    return false;
-                                  }
-                                })), (function (node) {
-                              onJoinedNeedsCard(node.id);
-                            }));
-              } else {
-                return ;
-              }
-            }), undefined, undefined);
-    };
     if (requiresDupr && !viewerHasDupr && Core__Option.isSome(duprQuery)) {
-      return setShowDuprGate(function (param) {
-                  return true;
+      return setDuprGate(function (param) {
+                  return "LinkRequired";
                 });
     } else {
-      return profileGate.require(proceed);
+      return profileGate.require(submitJoin);
     }
   };
   var externalSource = Core__Option.map($$event.externalUrl, Util.externalSource);
@@ -787,25 +789,20 @@ function EventStickyFooter(props) {
                       }),
                   profileGate.modal,
                   duprQuery !== undefined ? JsxRuntime.jsx(DuprJoinGate.make, {
-                          isOpen: match$4[0],
+                          isOpen: Core__Option.isSome(duprGate),
                           onClose: (function () {
-                              setShowDuprGate(function (param) {
-                                    return false;
+                              setDuprGate(function (param) {
+                                    
                                   });
                             }),
                           query: Caml_option.valFromOption(duprQuery),
                           onLinked: (function () {
-                              setShowDuprGate(function (param) {
-                                    return false;
+                              setDuprGate(function (param) {
+                                    
                                   });
-                              profileGate.require(function () {
-                                    var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
-                                    joinEvent({
-                                          connections: [connectionId],
-                                          eventId: $$event.id
-                                        }, undefined, undefined, undefined, undefined, undefined, undefined);
-                                  });
-                            })
+                              profileGate.require(submitJoin);
+                            }),
+                          reason: duprGate
                         }) : null,
                   JsxRuntime.jsx(ConfirmDialog.make, {
                         title: t`Leave event`,

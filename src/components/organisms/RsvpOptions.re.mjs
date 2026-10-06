@@ -172,12 +172,35 @@ function RsvpOptions(props) {
           }), undefined, undefined);
   };
   var onUpdateListType = function (rsvpId, listType) {
+    setActionError(function (param) {
+          
+        });
     commitMutationUpdateListType({
           input: {
             listType: listType,
             rsvpId: rsvpId
           }
-        }, undefined, undefined, undefined, undefined, undefined, undefined);
+        }, undefined, undefined, undefined, (function (response, param) {
+            setActionError(function (param) {
+                  return Core__Option.map(Core__Option.flatMap(response.updateRsvpListType.errors, (function (errors) {
+                                    return errors[0];
+                                  })), (function (e) {
+                                var other = e.message;
+                                switch (other) {
+                                  case "DUPR_LINK_REQUIRED" :
+                                      return t`This player hasn't linked DUPR, so they can't join a DUPR event.`;
+                                  case "DUPR_PLUS_REQUIRED" :
+                                      return t`This player isn't DUPR+, so they can't join a DUPR+ event.`;
+                                  case "DUPR_RESTRICTED" :
+                                      return t`DUPR restricts this player from rated play, so they can't join a DUPR event.`;
+                                  case "DUPR_UNVERIFIED" :
+                                      return t`DUPR couldn't confirm this player just now, so they can't join a DUPR event yet.`;
+                                  default:
+                                    return other;
+                                }
+                              }));
+                });
+          }), undefined, undefined);
   };
   var match$5 = React.useState(function () {
         return false;

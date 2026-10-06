@@ -165,6 +165,9 @@ module PkRSVPSectionAddUserMutation = %relay(`
           }
         }
       }
+      errors {
+        message
+      }
     }
   }
 `)
@@ -234,6 +237,17 @@ let make = (
   // once it has finished, with one line per refusal below.
   let (chargeSummary, setChargeSummary) = React.useState(() => None)
   let (chargeErrors, setChargeErrors) = React.useState(() => [])
+  // Why the last player the organizer added or approved was refused, shown
+  // under the add-player box.
+  let (adminError, setAdminError) = React.useState(() => None)
+  let refusalCopy = code =>
+    switch code {
+    | "DUPR_LINK_REQUIRED" => ts`This player hasn't linked DUPR, so they can't join a DUPR event.`
+    | "DUPR_UNVERIFIED" => ts`DUPR couldn't confirm this player just now, so they can't join a DUPR event yet.`
+    | "DUPR_RESTRICTED" => ts`DUPR restricts this player from rated play, so they can't join a DUPR event.`
+    | "DUPR_PLUS_REQUIRED" => ts`This player isn't DUPR+, so they can't join a DUPR+ event.`
+    | other => other
+    }
   let onChargeAll = () => {
     setChargeErrors(_ => [])
     setChargeSummary(_ => None)
@@ -258,12 +272,19 @@ let make = (
       "PkRSVPSection_event_rsvps",
       None,
     )
+    setAdminError(_ => None)
     commitMutationAddUser(
       ~variables={
         connections: [connectionId],
         eventId: eventData.id,
         userId: user.id,
       },
+      ~onCompleted=(response, _) =>
+        setAdminError(_ =>
+          response.addRsvpToEvent.errors
+          ->Option.flatMap(errors => errors->Array.get(0))
+          ->Option.map(e => refusalCopy(e.message))
+        ),
     )->RescriptRelay.Disposable.ignore
   }
 
@@ -418,10 +439,18 @@ let make = (
 
   // Right swipe approves onto the confirmed list; a left swipe leaves the RSVP
   // pending, so there is nothing to commit for it.
-  let handleApprove = (rsvpId: string) =>
+  let handleApprove = (rsvpId: string) => {
+    setAdminError(_ => None)
     commitUpdateListType(
       ~variables={input: {rsvpId, listType: 0}},
+      ~onCompleted=(response, _) =>
+        setAdminError(_ =>
+          response.updateRsvpListType.errors
+          ->Option.flatMap(errors => errors->Array.get(0))
+          ->Option.map(e => refusalCopy(e.message))
+        ),
     )->RescriptRelay.Disposable.ignore
+  }
 
   let mus = confirmedRsvps->Array.filterMap(seedMu)
   let maxRating = mus->Array.reduce(0., (acc, mu) => mu > acc ? mu : acc)
@@ -726,6 +755,13 @@ let make = (
           }
         : React.null}
     </FramerMotion.AnimatePresence>
+    {switch adminError {
+    | Some(message) =>
+      <p className="mb-3 font-mono text-[11px] text-red-500 dark:text-red-400 leading-tight" role="alert">
+        {message->React.string}
+      </p>
+    | None => React.null
+    }}
     /* Progress bar */
     <div className="mb-1">
       <div className="h-1 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">

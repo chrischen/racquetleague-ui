@@ -158,7 +158,8 @@ let make = (
     ~hasComputedRating,
   )
   let (showLeaveConfirm, setShowLeaveConfirm) = React.useState(() => false)
-  let (showDuprGate, setShowDuprGate) = React.useState(() => false)
+  // Why DUPR won't take the viewer, while the gate is open.
+  let (duprGate, setDuprGate) = React.useState((): option<DuprJoinGate.reason> => None)
 
   let performLeave = () => {
     let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
@@ -177,44 +178,49 @@ let make = (
     }
   }
 
+  /* The join itself; refused for DUPR reasons, it opens the gate. */
+  let submitJoin = () => {
+    let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
+      event.__id,
+      "PkRSVPSection_event_rsvps",
+      (),
+    )
+    joinEvent(~variables={eventId: event.id, connections: [connectionId]}, ~onCompleted=(
+      response,
+      _,
+    ) =>
+      switch response.joinEvent.errors
+      ->Option.getOr([])
+      ->Array.findMap(e => DuprJoinGate.reasonOfCode(e.message)) {
+      | Some(reason) =>
+        // DUPR won't take them (or the page's copy of the viewer was
+        // stale): the server knows best, and says why.
+        setDuprGate(_ => Some(reason))
+      | None =>
+      if (
+        cardRequiredOnJoin && response.joinEvent.errors->Option.getOr([])->Array.length == 0
+      ) {
+        // Only an RSVP the gate held back needs the form. One the server
+        // confirmed outright (an exemption the client didn't mirror)
+        // does not.
+        response.joinEvent.edge
+        ->Option.flatMap(e => e.node)
+        ->Option.filter(node =>
+          switch node.listType {
+          | None | Some(0) | Some(2) => false
+          | Some(_) => true
+          }
+        )
+        ->Option.forEach(node => onJoinedNeedsCard(node.id))
+      }
+      }
+    )->ignore
+  }
+
   let doJoin = () => {
-    let proceed = () => {
-      let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
-        event.__id,
-        "PkRSVPSection_event_rsvps",
-        (),
-      )
-      joinEvent(~variables={eventId: event.id, connections: [connectionId]}, ~onCompleted=(
-        response,
-        _,
-      ) =>
-        if (
-          response.joinEvent.errors
-          ->Option.getOr([])
-          ->Array.some(e => e.message == "DUPR_LINK_REQUIRED")
-        ) {
-          // The page's copy of the viewer was stale: the server knows best.
-          setShowDuprGate(_ => true)
-        } else if (
-          cardRequiredOnJoin && response.joinEvent.errors->Option.getOr([])->Array.length == 0
-        ) {
-          // Only an RSVP the gate held back needs the form. One the server
-          // confirmed outright (an exemption the client didn't mirror)
-          // does not.
-          response.joinEvent.edge
-          ->Option.flatMap(e => e.node)
-          ->Option.filter(node =>
-            switch node.listType {
-            | None | Some(0) | Some(2) => false
-            | Some(_) => true
-            }
-          )
-          ->Option.forEach(node => onJoinedNeedsCard(node.id))
-        }
-      )->ignore
-    }
+    let proceed = submitJoin
     if requiresDupr && !viewerHasDupr && duprQuery->Option.isSome {
-      setShowDuprGate(_ => true)
+      setDuprGate(_ => Some(DuprJoinGate.LinkRequired))
     } else {
       profileGate.require(proceed)
     }
@@ -733,22 +739,16 @@ let make = (
           {switch duprQuery {
           | Some(query) =>
             <DuprJoinGate
-                isOpen=showDuprGate
-                onClose={() => setShowDuprGate(_ => false)}
+                isOpen={duprGate->Option.isSome}
+                reason=?duprGate
+                onClose={() => setDuprGate(_ => None)}
                 query
                 onLinked={() => {
-                  setShowDuprGate(_ => false)
-                  // Linked just now: the join the player asked for goes ahead.
-                  profileGate.require(() => {
-                    let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
-                      event.__id,
-                      "PkRSVPSection_event_rsvps",
-                      (),
-                    )
-                    joinEvent(
-                      ~variables={eventId: event.id, connections: [connectionId]},
-                    )->ignore
-                  })
+                  setDuprGate(_ => None)
+                  // Linked just now, or asking DUPR afresh: the join the
+                  // player asked for goes ahead, and a refusal opens the gate
+                  // again with its reason.
+                  profileGate.require(submitJoin)
                 }}
               />
           | None => React.null

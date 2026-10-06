@@ -731,3 +731,23 @@ msgstr ""
 #~ "あなたのレーティング{0}は低すぎます。レーティングの上限が下がるまでウェイ"
 #~ "ティングリストに登録されます。レーティングを上げるためにJPLのオープンイベ"
 #~ "ントに参加してください。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信されます。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"

@@ -636,3 +636,11 @@ msgstr "Stripe 계정이 연결되었습니다."
 #: src/components/organisms/SettingsProfileForm.re.mjs:350
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr "Stripe 계정이 연결되었지만 등록이 아직 완료되지 않았습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR에서 이 계정의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR에서 지난 하루 동안 이 계정을 확인하지 않았습니다. DUPR 이벤트에 참여할 때 다시 확인합니다."

@@ -327,3 +327,7 @@ msgstr "이 이벤트에 참가하기 전에 몇 가지 정보가 필요합니�
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "다른 사람들에게 이렇게 보입니다"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+ 회원만 참여할 수 있습니다. 경기 결과는 DUPR에 제출됩니다."

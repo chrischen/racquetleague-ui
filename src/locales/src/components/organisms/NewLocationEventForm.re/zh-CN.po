@@ -409,3 +409,7 @@ msgstr "通过 Stripe"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:820
 msgid "Without Stripe"
 msgstr "不使用 Stripe"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "仅限 DUPR+"

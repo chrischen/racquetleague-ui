@@ -40,7 +40,13 @@ function useOpt(fRef) {
   return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, DuprConnectCard_query_graphql.node, convertFragment);
 }
 
+var CardFragment_duprAccess_decode = DuprConnectCard_query_graphql.Utils.duprAccess_decode;
+
+var CardFragment_duprAccess_fromString = DuprConnectCard_query_graphql.Utils.duprAccess_fromString;
+
 var CardFragment = {
+  duprAccess_decode: CardFragment_duprAccess_decode,
+  duprAccess_fromString: CardFragment_duprAccess_fromString,
   Types: undefined,
   Operation: undefined,
   convertFragment: convertFragment,
@@ -58,7 +64,13 @@ var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables, Dup
 
 var use$1 = RescriptRelay_Mutation.useMutation(convertVariables, DuprConnectCardConnectMutation_graphql.node, convertResponse, convertWrapRawResponse);
 
+var ConnectMutation_duprAccess_decode = DuprConnectCardConnectMutation_graphql.Utils.duprAccess_decode;
+
+var ConnectMutation_duprAccess_fromString = DuprConnectCardConnectMutation_graphql.Utils.duprAccess_fromString;
+
 var ConnectMutation = {
+  duprAccess_decode: ConnectMutation_duprAccess_decode,
+  duprAccess_fromString: ConnectMutation_duprAccess_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables,
@@ -78,7 +90,13 @@ var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$1,
 
 var use$2 = RescriptRelay_Mutation.useMutation(convertVariables$1, DuprConnectCardDisconnectMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
 
+var DisconnectMutation_duprAccess_decode = DuprConnectCardDisconnectMutation_graphql.Utils.duprAccess_decode;
+
+var DisconnectMutation_duprAccess_fromString = DuprConnectCardDisconnectMutation_graphql.Utils.duprAccess_fromString;
+
 var DisconnectMutation = {
+  duprAccess_decode: DisconnectMutation_duprAccess_decode,
+  duprAccess_fromString: DisconnectMutation_duprAccess_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$1,
@@ -308,27 +326,57 @@ function DuprConnectCard(props) {
       });
   return JsxRuntime.jsx(WaitForMessages.make, {
               children: (function () {
+                  var match = Core__Option.map(link, (function (l) {
+                          return l.access;
+                        }));
                   var tmp;
+                  tmp = match !== undefined && (match === "restricted" || match === "plus" || match === "basic" || match === "unverified") && match === "plus" ? JsxRuntime.jsx("span", {
+                          children: "DUPR+",
+                          className: "mt-0.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300"
+                        }) : null;
+                  var tmp$1;
                   if (link !== undefined) {
                     var syncedAt = link.syncedAt;
-                    var tmp$1;
+                    var tmp$2;
                     if (syncedAt !== undefined) {
-                      var match = relativeSince(Caml_option.valFromOption(syncedAt));
-                      tmp$1 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                      var match$1 = relativeSince(Caml_option.valFromOption(syncedAt));
+                      tmp$2 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
                             children: [
                               " · ",
                               t`Last synced`,
                               " ",
                               JsxRuntime.jsx(ReactIntl.FormattedRelativeTime, {
-                                    value: match[0],
-                                    unit: match[1]
+                                    value: match$1[0],
+                                    unit: match$1[1]
                                   })
                             ]
                           });
                     } else {
-                      tmp$1 = null;
+                      tmp$2 = null;
                     }
-                    tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                    var match$2 = link.access;
+                    var tmp$3;
+                    if (match$2 === "restricted" || match$2 === "plus" || match$2 === "basic" || match$2 === "unverified") {
+                      switch (match$2) {
+                        case "restricted" :
+                            tmp$3 = JsxRuntime.jsx("p", {
+                                  children: t`DUPR restricts this account from rated play, so it can't join DUPR events.`,
+                                  className: "text-sm text-red-600 dark:text-red-400"
+                                });
+                            break;
+                        case "unverified" :
+                            tmp$3 = JsxRuntime.jsx("p", {
+                                  children: t`DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event.`,
+                                  className: "text-xs text-gray-500 dark:text-gray-400"
+                                });
+                            break;
+                        default:
+                          tmp$3 = null;
+                      }
+                    } else {
+                      tmp$3 = null;
+                    }
+                    tmp$1 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
                           children: [
                             JsxRuntime.jsx("div", {
                                   children: JsxRuntime.jsx(DuprRatingBadge.make, {
@@ -346,29 +394,30 @@ function DuprConnectCard(props) {
                                           children: link.duprId,
                                           className: "font-mono"
                                         }),
-                                    tmp$1
+                                    tmp$2
                                   ],
                                   className: "text-xs text-gray-500 dark:text-gray-400"
-                                })
+                                }),
+                            tmp$3
                           ]
                         });
                   } else {
-                    tmp = JsxRuntime.jsx("p", {
+                    tmp$1 = JsxRuntime.jsx("p", {
                           children: t`Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating.`,
                           className: "text-sm text-gray-700 dark:text-gray-300"
                         });
                   }
-                  var tmp$2;
-                  tmp$2 = typeof phase !== "object" ? null : JsxRuntime.jsx("p", {
+                  var tmp$4;
+                  tmp$4 = typeof phase !== "object" ? null : JsxRuntime.jsx("p", {
                           children: phase._0,
                           className: "text-sm text-red-600 dark:text-red-400"
                         });
-                  var tmp$3;
+                  var tmp$5;
                   var exit = 0;
                   if (typeof phase !== "object") {
                     switch (phase) {
                       case "Idle" :
-                          tmp$3 = null;
+                          tmp$5 = null;
                           break;
                       case "AwaitingLogin" :
                       case "Linking" :
@@ -377,16 +426,16 @@ function DuprConnectCard(props) {
                       
                     }
                   } else {
-                    tmp$3 = null;
+                    tmp$5 = null;
                   }
                   if (exit === 1) {
                     if (ssoUrl !== undefined) {
-                      var tmp$4;
-                      tmp$4 = typeof phase !== "object" && phase === "Linking" ? JsxRuntime.jsx("div", {
+                      var tmp$6;
+                      tmp$6 = typeof phase !== "object" && phase === "Linking" ? JsxRuntime.jsx("div", {
                               children: t`Linking your account…`,
                               className: "absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-black/60 text-sm font-medium"
                             }) : null;
-                      tmp$3 = JsxRuntime.jsxs(Dialog.Dialog.make, {
+                      tmp$5 = JsxRuntime.jsxs(Dialog.Dialog.make, {
                             open: true,
                             onClose: (function (param) {
                                 if (typeof phase !== "object" && phase === "Linking") {
@@ -423,7 +472,7 @@ function DuprConnectCard(props) {
                                                       }), {
                                                     allow: "payment"
                                                   }),
-                                              tmp$4
+                                              tmp$6
                                             ],
                                             className: "relative h-[70vh] min-h-[480px] w-full"
                                           }),
@@ -446,7 +495,7 @@ function DuprConnectCard(props) {
                             ]
                           });
                     } else {
-                      tmp$3 = null;
+                      tmp$5 = null;
                     }
                   }
                   return JsxRuntime.jsxs("div", {
@@ -463,14 +512,15 @@ function DuprConnectCard(props) {
                                         JsxRuntime.jsxs("div", {
                                               children: [
                                                 statusPill,
+                                                tmp,
                                                 JsxRuntime.jsx("div", {
-                                                      children: tmp,
+                                                      children: tmp$1,
                                                       className: "space-y-1"
                                                     })
                                               ],
                                               className: "flex items-start gap-3"
                                             }),
-                                        tmp$2,
+                                        tmp$4,
                                         link !== undefined ? JsxRuntime.jsx("div", {
                                                 children: JsxRuntime.jsx("button", {
                                                       children: t`Disconnect DUPR`,
@@ -530,7 +580,7 @@ function DuprConnectCard(props) {
                                       setIsOpen: setConfirmOpen,
                                       isOpen: confirmOpen
                                     }),
-                                tmp$3
+                                tmp$5
                               ],
                               className: "mt-8 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden bg-white dark:bg-[#1a1a1a] transition-colors"
                             });

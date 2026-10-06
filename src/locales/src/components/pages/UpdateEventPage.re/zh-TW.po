@@ -1183,3 +1183,11 @@ msgstr "沒有 Stripe 帳戶"
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr "手指羽毛球"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "僅限 DUPR+"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"

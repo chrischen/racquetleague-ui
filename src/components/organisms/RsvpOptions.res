@@ -110,8 +110,9 @@ let make = (
   let (commitRefundPayment, _) = RsvpOptionsRefundPaymentMutation.use()
   let rsvp = Fragment.use(rsvp)
   let nav = LangProvider.Router.useNavigate()
-  // The last removal, charge or refund failure for this RSVP, shown under the
-  // trigger.
+  let ts = Lingui.UtilString.t
+  // The last failed action on this RSVP (a removal, a charge, a refund, a move
+  // between lists), shown under the trigger.
   let (actionError, setActionError) = React.useState(() => None)
 
   let onDeleteRsvp = (userId, ~refund) => {
@@ -138,6 +139,7 @@ let make = (
   }
 
   let onUpdateListType = (rsvpId, listType) => {
+    setActionError(_ => None)
     commitMutationUpdateListType(
       ~variables={
         input: {
@@ -145,6 +147,23 @@ let make = (
           listType,
         },
       },
+      ~onCompleted=(response, _) =>
+        setActionError(_ =>
+          response.updateRsvpListType.errors
+          ->Option.flatMap(errors => errors->Array.get(0))
+          ->Option.map(e =>
+            switch e.message {
+            | "DUPR_LINK_REQUIRED" =>
+              ts`This player hasn't linked DUPR, so they can't join a DUPR event.`
+            | "DUPR_UNVERIFIED" =>
+              ts`DUPR couldn't confirm this player just now, so they can't join a DUPR event yet.`
+            | "DUPR_RESTRICTED" =>
+              ts`DUPR restricts this player from rated play, so they can't join a DUPR event.`
+            | "DUPR_PLUS_REQUIRED" => ts`This player isn't DUPR+, so they can't join a DUPR+ event.`
+            | other => other
+            }
+          )
+        ),
     )->RescriptRelay.Disposable.ignore
   }
 

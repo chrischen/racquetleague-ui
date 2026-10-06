@@ -16,6 +16,7 @@ export default {
   pages: [
     { label: "Link DUPR from settings", path: "/settings/profile" },
     { label: "Join Aki's DUPR event: asks you to link first", path: "/events/Event_dupr-ladder" },
+    { label: "Aki's DUPR+ event: link first, then asks for DUPR+", path: "/events/Event_dupr-plus-showcase" },
   ],
   mocks: world.mocks,
   reset: world.reset,

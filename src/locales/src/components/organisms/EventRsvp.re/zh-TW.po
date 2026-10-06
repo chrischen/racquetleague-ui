@@ -114,6 +114,22 @@ msgstr "查看訊息對話"
 msgid "View Profile"
 msgstr "查看個人資料"
 
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "這位球員尚未連結 DUPR，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR 目前無法確認這位球員，因此暫時無法參加 DUPR 活動。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR 已限制這位球員參加計分比賽，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "這位球員不是 DUPR+ 會員，因此無法參加 DUPR+ 活動。"
+
 #: src/components/organisms/RsvpOptions.re.mjs:290
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "等待球員完成付款驗證（3-D Secure）"

@@ -2701,3 +2701,67 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 #~ "Xếp hạng của bạn {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} "
 #~ "~ {viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách "
 #~ "chờ."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "Người chơi này chưa liên kết DUPR nên không thể tham gia sự kiện DUPR."
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi lên DUPR."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr "Thử lại"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:32
+msgid "Close"
+msgstr "Đóng"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr "Không thể xác nhận tài khoản DUPR của bạn"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR chưa xác nhận được tài khoản của bạn lúc này. Hãy thử lại sau ít phút, hoặc liên kết lại DUPR trong phần cài đặt."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "Cài đặt DUPR"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPR đã hạn chế tài khoản của bạn"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR đã hạn chế tài khoản của bạn tham gia các trận có tính điểm, nên bạn không thể tham gia sự kiện DUPR. Hãy liên hệ bộ phận hỗ trợ của DUPR để được giúp đỡ."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "Đây là sự kiện DUPR+"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia sự kiện này. Hãy đăng ký DUPR+ trong ứng dụng DUPR rồi thử lại."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR chưa xác nhận được người chơi này lúc này, nên họ chưa thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR hạn chế người chơi này tham gia các trận có tính điểm, nên họ không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện DUPR+."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."

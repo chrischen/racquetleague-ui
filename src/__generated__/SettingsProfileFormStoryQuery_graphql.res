@@ -188,6 +188,13 @@ return {
                     "kind": "ScalarField",
                     "name": "syncedAt",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "access",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -294,12 +301,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "fd5e6d82183e6577aabf2e006234b80b",
+    "cacheID": "4dd92de637d39bee42566c46a5b4e516",
     "id": null,
     "metadata": {},
     "name": "SettingsProfileFormStoryQuery",
     "operationKind": "query",
-    "text": "query SettingsProfileFormStoryQuery {\n  ...SettingsProfileForm_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n      }\n    }\n  }\n}\n\nfragment ReceivingEmailsCard_user on User {\n  id\n  email\n  alternateEmails {\n    address\n    verified\n  }\n}\n\nfragment SettingsProfileForm_query on Query {\n  ...DuprConnectCard_query\n  viewer {\n    user {\n      stripeAccountId\n      stripeChargesEnabled\n      id\n    }\n    profile {\n      id\n      fullName\n      biography\n      lineUsername\n      gender\n      email\n      selfRating\n      ...ReceivingEmailsCard_user\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n"
+    "text": "query SettingsProfileFormStoryQuery {\n  ...SettingsProfileForm_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n      }\n    }\n  }\n}\n\nfragment ReceivingEmailsCard_user on User {\n  id\n  email\n  alternateEmails {\n    address\n    verified\n  }\n}\n\nfragment SettingsProfileForm_query on Query {\n  ...DuprConnectCard_query\n  viewer {\n    user {\n      stripeAccountId\n      stripeChargesEnabled\n      id\n    }\n    profile {\n      id\n      fullName\n      biography\n      lineUsername\n      gender\n      email\n      selfRating\n      ...ReceivingEmailsCard_user\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

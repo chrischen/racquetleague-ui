@@ -142,3 +142,11 @@ msgstr ""
 #: src/components/organisms/DuprConnectCard.re.mjs:528
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr ""

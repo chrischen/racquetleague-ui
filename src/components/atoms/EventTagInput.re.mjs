@@ -30,6 +30,7 @@ function getTagType(tag) {
     case "drill" :
         return "drill";
     case "dupr" :
+    case "duprplus" :
         return "dupr";
     case "rec" :
         return "recreational";
@@ -169,6 +170,7 @@ function isTagHighlighted(tag, selectedTags) {
         return selectedTags.includes("comp");
     case "drill" :
     case "dupr" :
+    case "duprplus" :
         return selectedTags.includes(tag);
     case "rec" :
         return !selectedTags.includes("comp");
@@ -262,6 +264,7 @@ function toggleTag(tag, selectedTags, category) {
         return filteredTags.concat(["comp"]);
     case "drill" :
     case "dupr" :
+    case "duprplus" :
         break;
     case "rec" :
         var validRecSubTags$1 = ["drill"];
@@ -285,8 +288,17 @@ function toggleTag(tag, selectedTags, category) {
   }
   if (selectedTags.includes(tag)) {
     return selectedTags.filter(function (t) {
-                return t !== tag;
+                if (t !== tag) {
+                  return !(tag === "dupr" && t === "duprplus");
+                } else {
+                  return false;
+                }
               });
+  } else if (tag === "duprplus" && !selectedTags.includes("dupr")) {
+    return selectedTags.concat([
+                "dupr",
+                "duprplus"
+              ]);
   } else {
     return selectedTags.concat([tag]);
   }

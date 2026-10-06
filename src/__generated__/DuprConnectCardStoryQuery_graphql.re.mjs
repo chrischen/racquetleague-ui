@@ -155,6 +155,13 @@ var node = {
                     "kind": "ScalarField",
                     "name": "syncedAt",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "access",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -168,12 +175,12 @@ var node = {
     ]
   },
   "params": {
-    "cacheID": "bd6464dbfd5298dbc982acd87eff2ab9",
+    "cacheID": "75f54c174a8a1ff052a98a6d9d47de42",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardStoryQuery",
     "operationKind": "query",
-    "text": "query DuprConnectCardStoryQuery {\n  ...DuprConnectCard_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n      }\n    }\n  }\n}\n"
+    "text": "query DuprConnectCardStoryQuery {\n  ...DuprConnectCard_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n      }\n    }\n  }\n}\n"
   }
 };
 

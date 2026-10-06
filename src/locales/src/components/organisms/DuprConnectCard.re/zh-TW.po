@@ -159,3 +159,11 @@ msgstr "此處將不再使用你的 DUPR 評分，並恢復自評分數選擇。
 #: src/components/organisms/DuprConnectCard.re.mjs:187
 #~ msgid "DUPR sent something we couldn't read. Please try again."
 #~ msgstr "DUPR 回傳的資料無法解讀，請再試一次。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活動。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR 在過去一天內未確認此帳號。參加 DUPR 活動時會再次確認。"

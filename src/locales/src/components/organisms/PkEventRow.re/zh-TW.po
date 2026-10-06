@@ -323,3 +323,7 @@ msgstr "在您參加此活動之前，我們需要一些資訊"
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "這是其他人會看到的名字"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"

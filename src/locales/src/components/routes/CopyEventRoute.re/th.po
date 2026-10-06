@@ -963,3 +963,7 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "ไม่ผ่าน Stripe"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "เฉพาะ DUPR+"

@@ -162,3 +162,11 @@ msgstr ""
 #: src/components/organisms/DuprConnectCard.re.mjs:187
 #~ msgid "DUPR sent something we couldn't read. Please try again."
 #~ msgstr "DUPR gửi dữ liệu không đọc được. Vui lòng thử lại."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."

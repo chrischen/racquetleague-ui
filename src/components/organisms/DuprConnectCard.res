@@ -19,6 +19,7 @@ module CardFragment = %relay(`
           singlesReliable
           doublesReliability
           syncedAt
+          access
         }
       }
     }
@@ -37,6 +38,7 @@ module ConnectMutation = %relay(`
           doublesReliable
           singlesReliable
           syncedAt
+          access
         }
       }
       errors {
@@ -58,6 +60,7 @@ module DisconnectMutation = %relay(`
           doublesReliable
           singlesReliable
           syncedAt
+          access
         }
       }
       errors {
@@ -225,6 +228,15 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
         <div className="px-4 pb-6 space-y-4">
           <div className="flex items-start gap-3">
             {statusPill}
+            // DUPR+ is DUPR's own name for its membership, never translated.
+            {switch link->Option.map(l => l.access) {
+            | Some(Plus) =>
+              <span
+                className="mt-0.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300">
+                {"DUPR+"->React.string}
+              </span>
+            | _ => React.null
+            }}
             <div className="space-y-1">
               {switch link {
               | Some(link) =>
@@ -255,6 +267,17 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
                     | None => React.null
                     }}
                   </p>
+                  {switch link.access {
+                  | Restricted =>
+                    <p className="text-sm text-red-600 dark:text-red-400">
+                      {t`DUPR restricts this account from rated play, so it can't join DUPR events.`}
+                    </p>
+                  | Unverified =>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {t`DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event.`}
+                    </p>
+                  | _ => React.null
+                  }}
                 </>
               | None =>
                 <p className="text-sm text-gray-700 dark:text-gray-300">

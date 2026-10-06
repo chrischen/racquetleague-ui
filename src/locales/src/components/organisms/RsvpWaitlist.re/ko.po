@@ -122,3 +122,19 @@ msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 #: src/components/organisms/RsvpWaitlist.re.mjs:61
 msgid "Waitlist"
 msgstr "대기자 명단"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "이 플레이어는 DUPR을 연결하지 않아 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:287
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR에서 지금 이 플레이어를 확인하지 못해 아직 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:285
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR에서 이 플레이어의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:283
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "이 플레이어는 DUPR+ 회원이 아니어서 DUPR+ 이벤트에 참여할 수 없습니다."

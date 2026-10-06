@@ -143,3 +143,7 @@ msgstr "Trung cấp cao trở lên"
 #: src/components/organisms/EventHeader.re.mjs:56
 #~ msgid "{0} hours and {1} minutes"
 #~ msgstr "{0} giờ {1} phút"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi lên DUPR."

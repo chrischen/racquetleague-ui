@@ -917,3 +917,11 @@ msgstr "Stripe 계정이 없는 경우"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "DUPR+ 전용"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "DUPR+ 회원만 참여할 수 있습니다. 경기 결과는 DUPR에 제출됩니다."

@@ -414,3 +414,7 @@ msgstr "Với Stripe"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:820
 msgid "Without Stripe"
 msgstr "Không có Stripe"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+msgid "DUPR+ only"
+msgstr "Chỉ dành cho DUPR+"

@@ -9895,3 +9895,52 @@ msgstr "沒有等待收款的已儲存信用卡。"
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:317
 msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
 msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "這位球員尚未連結 DUPR，因此無法參加 DUPR 活動。"
+
+msgid "DUPR+ only"
+msgstr "僅限 DUPR+"
+
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"
+
+msgid "Try again"
+msgstr "再試一次"
+
+msgid "We couldn't confirm your DUPR account"
+msgstr "無法確認你的 DUPR 帳號"
+
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR 目前無法確認你的帳號。請稍後再試，或在設定中重新連結 DUPR。"
+
+msgid "DUPR settings"
+msgstr "DUPR 設定"
+
+msgid "DUPR has restricted your account"
+msgstr "DUPR 已限制你的帳號"
+
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR 已限制你的帳號參加計分比賽，因此你無法參加 DUPR 活動。如需協助，請聯絡 DUPR 客服。"
+
+msgid "This is a DUPR+ event"
+msgstr "這是 DUPR+ 活動"
+
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "僅限 DUPR+ 會員參加此活動。請在 DUPR App 中加入 DUPR+ 後再試一次。"
+
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR 目前無法確認這位球員，因此暫時無法參加 DUPR 活動。"
+
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR 已限制這位球員參加計分比賽，因此無法參加 DUPR 活動。"
+
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "這位球員不是 DUPR+ 會員，因此無法參加 DUPR+ 活動。"
+
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活動。"
+
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR 在過去一天內未確認此帳號。參加 DUPR 活動時會再次確認。"

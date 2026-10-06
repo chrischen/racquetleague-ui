@@ -15,6 +15,7 @@ export default {
   pages: [
     { label: "Your DUPR link and rating in settings", path: "/settings/profile" },
     { label: "Join Aki's DUPR event", path: "/events/Event_dupr-ladder" },
+    { label: "Join Aki's DUPR+ event: asks for DUPR+", path: "/events/Event_dupr-plus-showcase" },
   ],
   mocks: world.mocks,
   reset: world.reset,

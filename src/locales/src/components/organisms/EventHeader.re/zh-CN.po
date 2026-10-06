@@ -141,3 +141,7 @@ msgstr "中高级及以上"
 #: src/components/organisms/EventHeader.re.mjs:56
 #~ msgid "{0} hours and {1} minutes"
 #~ msgstr "{0} 小时 {1} 分钟"
+
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "仅限 DUPR+ 会员参加。比赛结果将提交至 DUPR。"

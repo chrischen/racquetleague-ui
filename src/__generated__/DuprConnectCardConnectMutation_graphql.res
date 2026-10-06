@@ -11,6 +11,7 @@ module Types = {
   }
   @live
   and response_connectDupr_viewer_dupr = {
+    access: RelaySchemaAssets_graphql.enum_DuprAccess,
     doubles: option<float>,
     doublesReliable: bool,
     duprId: string,
@@ -95,6 +96,21 @@ module Internal = {
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external duprAccess_toString: RelaySchemaAssets_graphql.enum_DuprAccess => string = "%identity"
+  @live
+  external duprAccess_input_toString: RelaySchemaAssets_graphql.enum_DuprAccess_input => string = "%identity"
+  @live
+  let duprAccess_decode = (enum: RelaySchemaAssets_graphql.enum_DuprAccess): option<RelaySchemaAssets_graphql.enum_DuprAccess_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let duprAccess_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_DuprAccess_input> => {
+    duprAccess_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -188,6 +204,13 @@ v1 = [
                 "kind": "ScalarField",
                 "name": "syncedAt",
                 "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "access",
+                "storageKey": null
               }
             ],
             "storageKey": null
@@ -235,12 +258,12 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "e95293bcca2f229f7a6b88bb309617bc",
+    "cacheID": "bc774502da29d99110caf498163091a0",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardConnectMutation",
     "operationKind": "mutation",
-    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })() `)
