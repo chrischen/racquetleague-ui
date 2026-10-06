@@ -179,7 +179,8 @@ export const SavedCardError: Story = {
 };
 
 /** The organizer charged the saved card and the issuer asked for the player
-    (3-D Secure): the amount, why, and one "Confirm payment" button. */
+    (3-D Secure): the amount, why, "Confirm payment", and the way out of
+    saving a different card instead. */
 export const NeedsAuthentication: Story = {
   args: { state: "needsAuthentication" },
   play: async ({ canvasElement, args }) => {
@@ -188,6 +189,21 @@ export const NeedsAuthentication: Story = {
     await expect(canvas.getByText(/tried to charge ¥1500/)).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Confirm payment" }));
     await expect(args.onAuthenticateClick).toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("button", { name: "Use a different card" }));
+    await expect(args.onPayClick).toHaveBeenCalled();
+  },
+};
+
+/** The organizer's charge was declined: the player keeps the spot and is
+    sent to the card form for another card. */
+export const CardDeclined: Story = {
+  args: { state: "cardDeclined" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Your card was declined")).toBeVisible();
+    await expect(canvas.getByText(/could not charge ¥1500/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Save a different card" }));
+    await expect(args.onPayClick).toHaveBeenCalled();
   },
 };
 

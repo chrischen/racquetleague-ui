@@ -18,10 +18,11 @@ module Stripe = {
 
   @send external confirmSetup: (t, confirmParams) => promise<confirmResult> = "confirmSetup"
   @send external confirmPayment: (t, confirmParams) => promise<confirmResult> = "confirmPayment"
-  // Confirms a PaymentIntent that already carries its card (no Elements):
-  // Stripe.js opens the issuer's 3-D Secure step in a modal and resolves
-  // once the intent has succeeded or the player gave up.
+  // Confirm an intent that already carries its card (no Elements): Stripe.js
+  // opens the issuer's 3-D Secure step in a modal and resolves once the
+  // intent has succeeded or the player gave up.
   @send external confirmCardPayment: (t, string) => promise<confirmResult> = "confirmCardPayment"
+  @send external confirmCardSetup: (t, string) => promise<confirmResult> = "confirmCardSetup"
 
   // Null until Stripe.js has loaded inside <Elements>.
   @module("@stripe/react-stripe-js")
@@ -240,18 +241,21 @@ let make = (
 }
 
 // The player's side of a charge the card issuer refused off-session with
-// authentication_required: the organizer's charge is re-created on their
-// connected account with the player's saved card attached, and the player
-// confirms it here. No card fields: the card is known, only the issuer's
-// 3-D Secure step is missing, and Stripe.js runs that itself.
+// authentication_required. No card fields: the card is known, only the
+// issuer's 3-D Secure step is missing, and Stripe.js runs that itself.
+// The step is a `mode`: Setup re-authenticates the card on file (a platform
+// SetupIntent with the card attached), after which the server retries the
+// organizer's charge; Payment confirms the one charge on the organizer's
+// account, the fallback when the issuer refuses the re-authenticated card too.
 module Authenticate = {
   @react.component
   let make = (
+    ~step: mode,
     ~clientSecret: string,
-    // The organizer's connected account, which the intent lives on.
+    // The organizer's connected account, which a Payment intent lives on.
     ~stripeAccountId: option<string>=?,
     ~amountLabel: option<string>=?,
-    // Receives the PaymentIntent id once Stripe reports it succeeded.
+    // Receives the intent id once Stripe reports it succeeded.
     ~onSuccess: string => unit,
     ~onClose: unit => unit,
   ) => {
@@ -278,9 +282,12 @@ module Authenticate = {
         ))
         setProcessing(_ => false)
       | Some(stripe) =>
-        let result = await stripe->Stripe.confirmCardPayment(clientSecret)
-        switch (result.error, result.paymentIntent) {
-        | (Some(error), _) =>
+        let result = switch step {
+        | Setup => await stripe->Stripe.confirmCardSetup(clientSecret)
+        | Payment => await stripe->Stripe.confirmCardPayment(clientSecret)
+        }
+        switch (result.error, result.setupIntent, result.paymentIntent) {
+        | (Some(error), _, _) =>
           setError(_ => Some(
             switch error.message {
             | Some(message) => message->React.string
@@ -288,8 +295,8 @@ module Authenticate = {
             },
           ))
           setProcessing(_ => false)
-        | (None, Some({id})) => onSuccess(id)
-        | (None, None) => setProcessing(_ => false)
+        | (None, Some({id}), _) | (None, _, Some({id})) => onSuccess(id)
+        | (None, None, None) => setProcessing(_ => false)
         }
       }
     }
@@ -310,11 +317,15 @@ module Authenticate = {
           className="mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start">
           <span className="text-amber-500 text-lg leading-none mt-0.5"> {"🔐"->React.string} </span>
           <p className="text-sm text-amber-800 dark:text-amber-200 leading-snug">
-            {switch amountLabel {
-            | Some(amountLabel) =>
-              Lingui.Util.t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
-            | None =>
-              Lingui.Util.t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
+            {switch (step, amountLabel) {
+            | (Setup, Some(amountLabel)) =>
+              Lingui.Util.t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
+            | (Setup, None) =>
+              Lingui.Util.t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
+            | (Payment, Some(amountLabel)) =>
+              Lingui.Util.t`Your bank asks once more before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
+            | (Payment, None) =>
+              Lingui.Util.t`Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
             }}
           </p>
         </div>

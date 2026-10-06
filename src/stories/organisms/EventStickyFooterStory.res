@@ -39,6 +39,7 @@ type state = [
   | #savedCardError
   | #needsAuthentication
   | #authenticationError
+  | #cardDeclined
   | #deadlinePassed
   | #gracePeriod
   | #cancelled
@@ -58,6 +59,8 @@ type preset = {
   // The organizer's charge was refused pending the player's 3-D Secure step.
   needsAuthentication: bool,
   authenticationError: option<string>,
+  // The organizer's charge was declined.
+  cardDeclined: bool,
   // How long ago the viewer joined; the leave button stays live for the
   // first 30 minutes even past the cancellation deadline.
   joinedMinutesAgo: option<float>,
@@ -91,6 +94,7 @@ let base = {
   savedCardError: None,
   needsAuthentication: false,
   authenticationError: None,
+  cardDeclined: false,
   joinedMinutesAgo: None,
   price: None,
   isFull: false,
@@ -153,6 +157,9 @@ let presetOf = (state: state) =>
       needsAuthentication: true,
       authenticationError: Some("The payment could not be confirmed"),
     }
+  // The organizer's charge was declined; the player keeps the spot and is
+  // asked for another card.
+  | #cardDeclined => {...joined, price: Some(1500), savedCard: Some(visa), cardDeclined: true}
   // The deadline was four days before the start, so it has passed.
   | #deadlinePassed => {...joined, cancelDeadlineHours: Some(96)}
   | #gracePeriod => {...joined, cancelDeadlineHours: Some(96), joinedMinutesAgo: Some(12.)}
@@ -237,6 +244,7 @@ let make = (
         needsAuthentication=p.needsAuthentication
         authenticationError=?p.authenticationError
         onAuthenticateClick
+        cardDeclined=p.cardDeclined
         chat={p.chat
           ? <PkEventMessages.FooterChat
               queryRef=data.fragmentRefs eventId=StoryFixturesEventPage.eventId

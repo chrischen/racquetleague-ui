@@ -183,7 +183,13 @@ var commitMutation$4 = RescriptRelay_Mutation.commitMutation(convertVariables$5,
 
 var use$5 = RescriptRelay_Mutation.useMutation(convertVariables$5, PkEventPageAuthenticatePaymentMutation_graphql.node, convertResponse$5, convertWrapRawResponse$5);
 
+var AuthenticatePaymentMutation_authenticationStep_decode = PkEventPageAuthenticatePaymentMutation_graphql.Utils.authenticationStep_decode;
+
+var AuthenticatePaymentMutation_authenticationStep_fromString = PkEventPageAuthenticatePaymentMutation_graphql.Utils.authenticationStep_fromString;
+
 var AuthenticatePaymentMutation = {
+  authenticationStep_decode: AuthenticatePaymentMutation_authenticationStep_decode,
+  authenticationStep_fromString: AuthenticatePaymentMutation_authenticationStep_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$5,
@@ -203,7 +209,13 @@ var commitMutation$5 = RescriptRelay_Mutation.commitMutation(convertVariables$6,
 
 var use$6 = RescriptRelay_Mutation.useMutation(convertVariables$6, PkEventPageConfirmAuthenticationMutation_graphql.node, convertResponse$6, convertWrapRawResponse$6);
 
+var ConfirmAuthenticationMutation_authenticationStep_decode = PkEventPageConfirmAuthenticationMutation_graphql.Utils.authenticationStep_decode;
+
+var ConfirmAuthenticationMutation_authenticationStep_fromString = PkEventPageConfirmAuthenticationMutation_graphql.Utils.authenticationStep_fromString;
+
 var ConfirmAuthenticationMutation = {
+  authenticationStep_decode: ConfirmAuthenticationMutation_authenticationStep_decode,
+  authenticationStep_fromString: ConfirmAuthenticationMutation_authenticationStep_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$6,
@@ -864,14 +876,21 @@ function PkEventPage$Inner(props) {
   } else {
     viewerNeedsAuthentication = false;
   }
+  var viewerCardDeclined;
+  if (viewerRsvpNode !== undefined) {
+    var match$21 = viewerRsvpNode.payment;
+    viewerCardDeclined = match$21 !== undefined ? match$21.status === 3 : false;
+  } else {
+    viewerCardDeclined = false;
+  }
   var chargesEnabled = $$event.chargesEnabled;
-  var match$21 = Core__Option.flatMap($$event.club, (function (c) {
+  var match$22 = Core__Option.flatMap($$event.club, (function (c) {
           return c.viewerMembership;
         }));
   var viewerIsClubMember;
-  if (match$21 !== undefined) {
-    var match$22 = match$21.status;
-    viewerIsClubMember = match$22 !== undefined && (match$22 === "Pending" || match$22 === "Active" || match$22 === "Rejected") && match$22 === "Active" ? true : false;
+  if (match$22 !== undefined) {
+    var match$23 = match$22.status;
+    viewerIsClubMember = match$23 !== undefined && (match$23 === "Pending" || match$23 === "Active" || match$23 === "Rejected") && match$23 === "Active" ? true : false;
   } else {
     viewerIsClubMember = false;
   }
@@ -924,6 +943,36 @@ function PkEventPage$Inner(props) {
             }
           }), undefined, undefined);
   };
+  var openAuthenticationStep = function (rsvpId, step, clientSecret, connectedAccountId) {
+    if (step !== undefined && (step === "payment" || step === "setup")) {
+      if (step === "payment") {
+        if (clientSecret !== undefined) {
+          return setAuthenticationSecret(function (param) {
+                      return [
+                              "Payment",
+                              clientSecret,
+                              connectedAccountId,
+                              rsvpId
+                            ];
+                    });
+        } else {
+          return ;
+        }
+      } else if (clientSecret !== undefined) {
+        return setAuthenticationSecret(function (param) {
+                    return [
+                            "Setup",
+                            clientSecret,
+                            connectedAccountId,
+                            rsvpId
+                          ];
+                  });
+      } else {
+        return ;
+      }
+    }
+    
+  };
   var footerShown = Core__Option.isNone($$event.deleted) && Core__Option.isSome(viewerUser) && Caml_obj.notequal($$event.shadow, true);
   var chatInFooter = isJoined && footerShown;
   var isSponsored = Caml_obj.equal(Core__Option.flatMap($$event.activity, (function (a) {
@@ -937,10 +986,10 @@ function PkEventPage$Inner(props) {
                 className: "p-6 text-center text-gray-500"
               });
   }
-  var match$23 = $$event.viewerIsAdmin;
+  var match$24 = $$event.viewerIsAdmin;
   var tmp;
-  if (match$23 && viewerUser !== undefined) {
-    var match$24 = $$event.deleted;
+  if (match$24 && viewerUser !== undefined) {
+    var match$25 = $$event.deleted;
     tmp = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsxs("div", {
@@ -957,7 +1006,7 @@ function PkEventPage$Inner(props) {
                                             href: "/events/copy/" + $$event.id + "/" + loc.id
                                           });
                               })), null),
-                    match$24 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
+                    match$25 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
                             children: t`uncancel event`,
                             onClick: (function (param) {
                                 if (!uncanceling) {
@@ -1010,17 +1059,17 @@ function PkEventPage$Inner(props) {
     tmp = null;
   }
   var loc = $$event.location;
-  var match$25 = $$event.details;
+  var match$26 = $$event.details;
   var tmp$1;
   var exit = 0;
-  if (match$25 !== undefined || canEditInPlace) {
+  if (match$26 !== undefined || canEditInPlace) {
     exit = 1;
   } else {
     tmp$1 = null;
   }
   if (exit === 1) {
     tmp$1 = JsxRuntime.jsx(PkEventPage$HostNotesSection, {
-          notes: Core__Option.getOr(match$25, ""),
+          notes: Core__Option.getOr(match$26, ""),
           editable: editable,
           onEdited: saveNotes
         });
@@ -1085,28 +1134,37 @@ function PkEventPage$Inner(props) {
   }
   var tmp$4;
   if (authenticationSecret !== undefined) {
-    var rsvpId$1 = authenticationSecret[2];
+    var rsvpId$1 = authenticationSecret[3];
+    var step = authenticationSecret[0];
     tmp$4 = JsxRuntime.jsx(StripePaymentEmbed.Authenticate.make, {
-          clientSecret: authenticationSecret[0],
-          stripeAccountId: authenticationSecret[1],
+          step: step,
+          clientSecret: authenticationSecret[1],
+          stripeAccountId: authenticationSecret[2],
           amountLabel: amountLabel,
           onSuccess: (function (intentId) {
               setAuthenticationSecret(function (param) {
                     
                   });
-              confirmAuthentication({
+              var variables;
+              variables = step === "Setup" ? ({
+                    rsvpId: rsvpId$1,
+                    setupIntentId: intentId
+                  }) : ({
                     paymentIntentId: intentId,
                     rsvpId: rsvpId$1
-                  }, undefined, undefined, undefined, (function (response, param) {
-                      var errors = response.confirmRsvpPaymentAuthentication.errors;
+                  });
+              confirmAuthentication(variables, undefined, undefined, undefined, (function (response, param) {
+                      var r = response.confirmRsvpPaymentAuthentication;
+                      var errors = r.errors;
                       if (errors !== undefined) {
                         return Core__Option.forEach(errors[0], (function (e) {
                                       setAuthenticationError(function (param) {
                                             return e.message;
                                           });
                                     }));
+                      } else {
+                        return openAuthenticationStep(rsvpId$1, r.step, r.clientSecret, r.connectedAccountId);
                       }
-                      
                     }), undefined, undefined);
             }),
           onClose: (function () {
@@ -1308,28 +1366,21 @@ function PkEventPage$Inner(props) {
                                   authenticatePayment({
                                         rsvpId: rsvpId
                                       }, undefined, undefined, undefined, (function (response, param) {
-                                          var match = response.authenticateRsvpPayment.errors;
-                                          var match$1 = response.authenticateRsvpPayment.clientSecret;
-                                          if (match !== undefined) {
-                                            return Core__Option.forEach(match[0], (function (e) {
+                                          var r = response.authenticateRsvpPayment;
+                                          var errors = r.errors;
+                                          if (errors !== undefined) {
+                                            return Core__Option.forEach(errors[0], (function (e) {
                                                           setAuthenticationError(function (param) {
                                                                 return e.message;
                                                               });
                                                         }));
-                                          } else if (match$1 !== undefined) {
-                                            return setAuthenticationSecret(function (param) {
-                                                        return [
-                                                                match$1,
-                                                                response.authenticateRsvpPayment.connectedAccountId,
-                                                                rsvpId
-                                                              ];
-                                                      });
                                           } else {
-                                            return ;
+                                            return openAuthenticationStep(rsvpId, r.step, r.clientSecret, r.connectedAccountId);
                                           }
                                         }), undefined, undefined);
                                 }));
                         }),
+                      cardDeclined: viewerCardDeclined,
                       chat: Caml_option.some(chatInFooter ? JsxRuntime.jsx(PkEventMessages.FooterChat.make, {
                                   queryRef: queryFragmentRefs,
                                   eventId: $$event.id

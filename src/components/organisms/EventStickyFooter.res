@@ -120,11 +120,16 @@ let make = (
   ~onJoinedNeedsCard: string => unit=_ => (),
   // The organizer's charge was refused by the card issuer pending the
   // player's authentication (3-D Secure; payment status 6). The spot is
-  // still held; the footer asks the player to finish the payment.
+  // still held; the footer asks the player to finish the payment, or to
+  // save a different card instead (onPayClick).
   ~needsAuthentication: bool=false,
   ~authenticating: bool=false,
   ~authenticationError: option<string>=?,
   ~onAuthenticateClick: unit => unit=() => (),
+  // The organizer's charge was declined (payment status 3). The spot is
+  // still held; the footer asks for another card (onPayClick), which
+  // supersedes the declined one.
+  ~cardDeclined: bool=false,
   // Chat preview + expandable activity feed for joined viewers, rendered at
   // the top of the footer.
   ~chat: React.element=React.null,
@@ -273,6 +278,9 @@ let make = (
               // else about the RSVP changes.
               let currencyStr =
                 event.currency->Option.map(PaymentIndicator.getCurrencySymbol)->Option.getOr("¥")
+              // Named apart from the other branches' amounts: ReScript
+              // renames a repeated let to `priceStr$1`, which Lingui then
+              // writes into the message as a placeholder ICU cannot parse.
               let priceStr = event.price->Option.map(p => currencyStr ++ Int.toString(p))
               <>
                 <Row
@@ -292,8 +300,8 @@ let make = (
                   <span
                     className="font-mono text-[10px] text-amber-600 dark:text-amber-400 leading-tight">
                     {switch priceStr {
-                    | Some(priceStr) =>
-                      t`The organizer tried to charge ${priceStr} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile.`
+                    | Some(amount) =>
+                      t`The organizer tried to charge ${amount} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile.`
                     | None =>
                       t`The organizer tried to charge your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile.`
                     }}
@@ -301,9 +309,15 @@ let make = (
                 </Row>
                 <Row
                   className="bg-white dark:bg-[#1e1f23]"
-                  inner="px-5 py-3 flex items-center justify-end gap-2">
+                  inner="px-5 py-3 flex items-center justify-end gap-3">
                   <button
-                    disabled=authenticating
+                    disabled={charging || authenticating}
+                    onClick={_ => onPayClick()}
+                    className="font-mono text-[11px] text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed">
+                    {(charging ? ts`Loading...` : ts`Use a different card`)->React.string}
+                  </button>
+                  <button
+                    disabled={charging || authenticating}
                     onClick={_ => onAuthenticateClick()}
                     className="px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60">
                     <Lucide.ShieldCheck className="w-3 h-3" />
@@ -324,6 +338,54 @@ let make = (
                   </Row>
                 | None => React.null
                 }}
+              </>
+            } else if cardDeclined {
+              // State: the organizer's charge was declined. The spot is kept
+              // (the organizer decides otherwise), and the card form opens
+              // on the RSVP so a new card supersedes the declined one.
+              let currencyStr =
+                event.currency->Option.map(PaymentIndicator.getCurrencySymbol)->Option.getOr("¥")
+              let declinedAmount = event.price->Option.map(p => currencyStr ++ Int.toString(p))
+              <>
+                <Row
+                  className="bg-red-50 dark:bg-red-900/20 border-b border-red-200/60 dark:border-red-800/30"
+                  inner="px-5 py-2.5 flex items-center gap-2">
+                  <Lucide.CreditCard
+                    className="w-3 h-3 text-red-600 dark:text-red-400 flex-shrink-0"
+                  />
+                  <span
+                    className="font-mono text-[11px] font-medium text-red-700 dark:text-red-300 leading-tight">
+                    {t`Your card was declined`}
+                  </span>
+                </Row>
+                <Row
+                  className="bg-red-50/50 dark:bg-red-900/10 border-b border-red-200/40 dark:border-red-800/20"
+                  inner="px-5 py-2">
+                  <span
+                    className="font-mono text-[10px] text-red-600 dark:text-red-400 leading-tight">
+                    {switch declinedAmount {
+                    | Some(amount) =>
+                      t`The organizer could not charge ${amount} to your saved card. Save a different card so they can collect the fee; your spot is held meanwhile.`
+                    | None =>
+                      t`The organizer could not charge your saved card. Save a different card so they can collect the fee; your spot is held meanwhile.`
+                    }}
+                  </span>
+                </Row>
+                <Row
+                  className="bg-white dark:bg-[#1e1f23]"
+                  inner="px-5 py-3 flex items-center justify-end gap-2">
+                  <button
+                    disabled=charging
+                    onClick={_ => onPayClick()}
+                    className="px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60">
+                    <Lucide.CreditCard className="w-3 h-3" />
+                    {if charging {
+                      (ts`Loading...`)->React.string
+                    } else {
+                      t`Save a different card`
+                    }}
+                  </button>
+                </Row>
               </>
             } else if isUnpaid {
               // State 2: Unpaid — a card (or payment) is required to confirm
@@ -410,11 +472,11 @@ let make = (
                           event.currency
                           ->Option.map(PaymentIndicator.getCurrencySymbol)
                           ->Option.getOr("¥")
-                        let priceStr =
+                        let payAmount =
                           event.price
                           ->Option.map(p => currencyStr ++ Int.toString(p))
                           ->Option.getOr("")
-                        (ts`Pay ${priceStr}`)->React.string
+                        (ts`Pay ${payAmount}`)->React.string
                       }}
                     </button>
                   </div>

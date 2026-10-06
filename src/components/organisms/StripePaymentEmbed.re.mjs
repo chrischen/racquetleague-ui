@@ -249,6 +249,7 @@ function StripePaymentEmbed$Authenticate(props) {
   var amountLabel = props.amountLabel;
   var stripeAccountId = props.stripeAccountId;
   var clientSecret = props.clientSecret;
+  var step = props.step;
   var stripePromise = React.useMemo((function () {
           return Core__Promise.$$catch(StripeJs.loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY, Caml_option.option_get(Core__Option.map(stripeAccountId, (function (stripeAccount) {
                                     return {
@@ -284,9 +285,11 @@ function StripePaymentEmbed$Authenticate(props) {
                   return false;
                 });
     }
-    var result = await stripe.confirmCardPayment(clientSecret);
+    var result;
+    result = step === "Setup" ? await stripe.confirmCardSetup(clientSecret) : await stripe.confirmCardPayment(clientSecret);
     var match = result.error;
-    var match$1 = result.paymentIntent;
+    var match$1 = result.setupIntent;
+    var match$2 = result.paymentIntent;
     if (match !== undefined) {
       setError(function (param) {
             var message = match.message;
@@ -297,12 +300,20 @@ function StripePaymentEmbed$Authenticate(props) {
                 });
     } else if (match$1 !== undefined) {
       return onSuccess(match$1.id);
+    } else if (match$2 !== undefined) {
+      return onSuccess(match$2.id);
     } else {
       return setProcessing(function (param) {
                   return false;
                 });
     }
   };
+  var tmp;
+  tmp = step === "Setup" ? (
+      amountLabel !== undefined ? t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.` : t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
+    ) : (
+      amountLabel !== undefined ? t`Your bank asks once more before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.` : t`Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
+    );
   return JsxRuntime.jsx("div", {
               children: JsxRuntime.jsxs("div", {
                     children: [
@@ -317,7 +328,7 @@ function StripePaymentEmbed$Authenticate(props) {
                                     className: "text-amber-500 text-lg leading-none mt-0.5"
                                   }),
                               JsxRuntime.jsx("p", {
-                                    children: amountLabel !== undefined ? t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.` : t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`,
+                                    children: tmp,
                                     className: "text-sm text-amber-800 dark:text-amber-200 leading-snug"
                                   })
                             ],

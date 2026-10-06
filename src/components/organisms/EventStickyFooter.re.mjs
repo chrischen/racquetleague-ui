@@ -101,6 +101,7 @@ var Row = {
 function EventStickyFooter(props) {
   var __fullWidth = props.fullWidth;
   var __chat = props.chat;
+  var __cardDeclined = props.cardDeclined;
   var __onAuthenticateClick = props.onAuthenticateClick;
   var authenticationError = props.authenticationError;
   var __authenticating = props.authenticating;
@@ -134,6 +135,7 @@ function EventStickyFooter(props) {
   var onAuthenticateClick = __onAuthenticateClick !== undefined ? __onAuthenticateClick : (function () {
         
       });
+  var cardDeclined = __cardDeclined !== undefined ? __cardDeclined : false;
   var chat = __chat !== undefined ? Caml_option.valFromOption(__chat) : null;
   var fullWidth = __fullWidth !== undefined ? __fullWidth : false;
   var match = ReactRouterDom.useLocation();
@@ -292,22 +294,32 @@ function EventStickyFooter(props) {
                           className: "font-mono text-[10px] text-amber-600 dark:text-amber-400 leading-tight"
                         })
                   }),
-              JsxRuntime.jsx(EventStickyFooter$Row, {
+              JsxRuntime.jsxs(EventStickyFooter$Row, {
                     className: "bg-white dark:bg-[#1e1f23]",
-                    inner: "px-5 py-3 flex items-center justify-end gap-2",
-                    children: JsxRuntime.jsxs("button", {
-                          children: [
-                            JsxRuntime.jsx(LucideReact.ShieldCheck, {
-                                  className: "w-3 h-3"
-                                }),
-                            authenticating ? t`Loading...` : t`Confirm payment`
-                          ],
-                          className: "px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60",
-                          disabled: authenticating,
-                          onClick: (function (param) {
-                              onAuthenticateClick();
-                            })
-                        })
+                    inner: "px-5 py-3 flex items-center justify-end gap-3",
+                    children: [
+                      JsxRuntime.jsx("button", {
+                            children: charging ? t`Loading...` : t`Use a different card`,
+                            className: "font-mono text-[11px] text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed",
+                            disabled: charging || authenticating,
+                            onClick: (function (param) {
+                                onPayClick();
+                              })
+                          }),
+                      JsxRuntime.jsxs("button", {
+                            children: [
+                              JsxRuntime.jsx(LucideReact.ShieldCheck, {
+                                    className: "w-3 h-3"
+                                  }),
+                              authenticating ? t`Loading...` : t`Confirm payment`
+                            ],
+                            className: "px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60",
+                            disabled: charging || authenticating,
+                            onClick: (function (param) {
+                                onAuthenticateClick();
+                              })
+                          })
+                    ]
                   }),
               authenticationError !== undefined ? JsxRuntime.jsx(EventStickyFooter$Row, {
                       className: "bg-white dark:bg-[#1e1f23]",
@@ -317,6 +329,53 @@ function EventStickyFooter(props) {
                             className: "font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight"
                           })
                     }) : null
+            ]
+          });
+    } else if (cardDeclined) {
+      var currencyStr$1 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
+      var declinedAmount = Core__Option.map($$event.price, (function (p) {
+              return currencyStr$1 + p.toString();
+            }));
+      tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+            children: [
+              JsxRuntime.jsxs(EventStickyFooter$Row, {
+                    className: "bg-red-50 dark:bg-red-900/20 border-b border-red-200/60 dark:border-red-800/30",
+                    inner: "px-5 py-2.5 flex items-center gap-2",
+                    children: [
+                      JsxRuntime.jsx(LucideReact.CreditCard, {
+                            className: "w-3 h-3 text-red-600 dark:text-red-400 flex-shrink-0"
+                          }),
+                      JsxRuntime.jsx("span", {
+                            children: t`Your card was declined`,
+                            className: "font-mono text-[11px] font-medium text-red-700 dark:text-red-300 leading-tight"
+                          })
+                    ]
+                  }),
+              JsxRuntime.jsx(EventStickyFooter$Row, {
+                    className: "bg-red-50/50 dark:bg-red-900/10 border-b border-red-200/40 dark:border-red-800/20",
+                    inner: "px-5 py-2",
+                    children: JsxRuntime.jsx("span", {
+                          children: declinedAmount !== undefined ? t`The organizer could not charge ${declinedAmount} to your saved card. Save a different card so they can collect the fee; your spot is held meanwhile.` : t`The organizer could not charge your saved card. Save a different card so they can collect the fee; your spot is held meanwhile.`,
+                          className: "font-mono text-[10px] text-red-600 dark:text-red-400 leading-tight"
+                        })
+                  }),
+              JsxRuntime.jsx(EventStickyFooter$Row, {
+                    className: "bg-white dark:bg-[#1e1f23]",
+                    inner: "px-5 py-3 flex items-center justify-end gap-2",
+                    children: JsxRuntime.jsxs("button", {
+                          children: [
+                            JsxRuntime.jsx(LucideReact.CreditCard, {
+                                  className: "w-3 h-3"
+                                }),
+                            charging ? t`Loading...` : t`Save a different card`
+                          ],
+                          className: "px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60",
+                          disabled: charging,
+                          onClick: (function (param) {
+                              onPayClick();
+                            })
+                        })
+                  })
             ]
           });
     } else if (props.isUnpaid) {
@@ -351,11 +410,11 @@ function EventStickyFooter(props) {
       } else if (savedCardFlow) {
         tmp$3 = t`Save card`;
       } else {
-        var currencyStr$1 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
-        var priceStr$1 = Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
-                    return currencyStr$1 + p.toString();
+        var currencyStr$2 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
+        var payAmount = Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
+                    return currencyStr$2 + p.toString();
                   })), "");
-        tmp$3 = t`Pay ${priceStr$1}`;
+        tmp$3 = t`Pay ${payAmount}`;
       }
       tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
             children: [
@@ -641,9 +700,9 @@ function EventStickyFooter(props) {
       if (isFull) {
         tmp$7 = t`Join waitlist (#${(waitlistCount + 1 | 0).toString()})`;
       } else if (props.isPaidEvent) {
-        var currencyStr$2 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
+        var currencyStr$3 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
         tmp$7 = t`Claim spot · ${Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
-                    return currencyStr$2 + p.toString();
+                    return currencyStr$3 + p.toString();
                   })), "")}`;
       } else {
         tmp$7 = t`Claim spot`;

@@ -184,13 +184,16 @@ module ConfirmPaymentMethodMutation = %relay(`
 
 // The card issuer refused the organizer's off-session charge with
 // authentication_required (payment status 6): the player finishes it here.
-// The server puts the saved card on a fresh intent on the organizer's account
-// and hands back its client secret for stripe.confirmCardPayment (3-D Secure
-// runs in the browser). No client secret means the intent had already
-// succeeded and the payment is now charged.
+// The server hands back a step for Stripe.js (StripePaymentEmbed.Authenticate):
+// normally `setup`, a SetupIntent re-authenticating the card on file, after
+// which the confirm retries the organizer's charge off-session — and comes
+// back with a `payment` step, an on-session intent on the organizer's
+// account, only if the issuer refuses the card again. No step means the
+// charge is done.
 module AuthenticatePaymentMutation = %relay(`
   mutation PkEventPageAuthenticatePaymentMutation($rsvpId: ID!) {
     authenticateRsvpPayment(rsvpId: $rsvpId) {
+      step
       clientSecret
       connectedAccountId
       payment {
@@ -205,8 +208,19 @@ module AuthenticatePaymentMutation = %relay(`
 `)
 
 module ConfirmAuthenticationMutation = %relay(`
-  mutation PkEventPageConfirmAuthenticationMutation($rsvpId: ID!, $paymentIntentId: String!) {
-    confirmRsvpPaymentAuthentication(rsvpId: $rsvpId, paymentIntentId: $paymentIntentId) {
+  mutation PkEventPageConfirmAuthenticationMutation(
+    $rsvpId: ID!
+    $setupIntentId: String
+    $paymentIntentId: String
+  ) {
+    confirmRsvpPaymentAuthentication(
+      rsvpId: $rsvpId
+      setupIntentId: $setupIntentId
+      paymentIntentId: $paymentIntentId
+    ) {
+      step
+      clientSecret
+      connectedAccountId
       payment {
         id
         status
@@ -660,7 +674,7 @@ module Inner = {
     let (authenticatePayment, authenticating) = AuthenticatePaymentMutation.use()
     let (confirmAuthentication, confirmingAuthentication) = ConfirmAuthenticationMutation.use()
     // The intent waiting for the player's 3-D Secure step, once the server
-    // has handed it out: (client secret, connected account, RSVP id).
+    // has handed it out: (step, client secret, connected account, RSVP id).
     let (authenticationSecret, setAuthenticationSecret) = React.useState(() => None)
     let (authenticationError, setAuthenticationError) = React.useState(() => None)
     let (updateEvent, _updatingEvent) = UpdateEventMutation.use()
@@ -757,6 +771,12 @@ module Inner = {
     | Some({payment: Some({status: 6})}) => true
     | _ => false
     }
+    // The organizer's charge was declined. The player keeps their spot but
+    // the footer asks for another card, which supersedes the declined one.
+    let viewerCardDeclined = switch viewerRsvpNode {
+    | Some({payment: Some({status: 3})}) => true
+    | _ => false
+    }
     // Whether fees are charged to a connected Stripe account: the club
     // owner's for a club event, the creator's otherwise. False = platform
     // mode (cards are kept on file only).
@@ -834,27 +854,50 @@ module Inner = {
         )->RescriptRelay.Disposable.ignore
       }
 
-    // Asks the server for the intent the player must authenticate and opens
-    // the 3-D Secure step on it. No secret back means the payment had already
-    // gone through: the mutation's payment selection updates the row.
+    // Opens the 3-D Secure step the server handed out, if any. No step means
+    // the payment went through: the mutation's payment selection updates
+    // the row and the footer follows.
+    let openAuthenticationStep = (
+      ~rsvpId,
+      ~step: option<RelaySchemaAssets_graphql.enum_AuthenticationStep>,
+      ~clientSecret,
+      ~connectedAccountId,
+    ) =>
+      switch (step, clientSecret) {
+      | (Some(RelaySchemaAssets_graphql.Setup), Some(secret)) =>
+        setAuthenticationSecret(_ => Some((
+          StripePaymentEmbed.Setup,
+          secret,
+          connectedAccountId,
+          rsvpId,
+        )))
+      | (Some(RelaySchemaAssets_graphql.Payment), Some(secret)) =>
+        setAuthenticationSecret(_ => Some((
+          StripePaymentEmbed.Payment,
+          secret,
+          connectedAccountId,
+          rsvpId,
+        )))
+      | _ => ()
+      }
+
+    // Asks the server what the player must authenticate and opens it.
     let startAuthentication = (rsvpId: string) => {
       setAuthenticationError(_ => None)
-      authenticatePayment(~variables={rsvpId: rsvpId}, ~onCompleted=(response, _) =>
-        switch (
-          response.authenticateRsvpPayment.errors,
-          response.authenticateRsvpPayment.clientSecret,
-        ) {
-        | (Some(errors), _) =>
+      authenticatePayment(~variables={rsvpId: rsvpId}, ~onCompleted=(response, _) => {
+        let r = response.authenticateRsvpPayment
+        switch r.errors {
+        | Some(errors) =>
           errors->Array.get(0)->Option.forEach(e => setAuthenticationError(_ => Some(e.message)))
-        | (None, Some(secret)) =>
-          setAuthenticationSecret(_ => Some((
-            secret,
-            response.authenticateRsvpPayment.connectedAccountId,
-            rsvpId,
-          )))
-        | (None, None) => ()
+        | None =>
+          openAuthenticationStep(
+            ~rsvpId,
+            ~step=r.step,
+            ~clientSecret=r.clientSecret,
+            ~connectedAccountId=r.connectedAccountId,
+          )
         }
-      )->RescriptRelay.Disposable.ignore
+      })->RescriptRelay.Disposable.ignore
     }
 
     // Joined viewers get the activity feed in the sticky footer. When the
@@ -1092,6 +1135,7 @@ module Inner = {
           onJoinedNeedsCard=startPayment
           onPayClick={() => viewerRsvpNode->Option.forEach(rsvp => startPayment(rsvp.id))}
           needsAuthentication=viewerNeedsAuthentication
+          cardDeclined=viewerCardDeclined
           authenticating={authenticating || confirmingAuthentication}
           ?authenticationError
           onAuthenticateClick={() =>
@@ -1121,24 +1165,36 @@ module Inner = {
         | None => React.null
         }}
         {switch authenticationSecret {
-        | Some((secret, accountId, rsvpId)) =>
+        | Some((step, secret, accountId, rsvpId)) =>
           <StripePaymentEmbed.Authenticate
+            step
             clientSecret=secret
             stripeAccountId=?accountId
             ?amountLabel
             onSuccess={intentId => {
               setAuthenticationSecret(_ => None)
-              confirmAuthentication(
-                ~variables={rsvpId, paymentIntentId: intentId},
-                ~onCompleted=(response, _) =>
-                  switch response.confirmRsvpPaymentAuthentication.errors {
-                  | Some(errors) =>
-                    errors
-                    ->Array.get(0)
-                    ->Option.forEach(e => setAuthenticationError(_ => Some(e.message)))
-                  | None => ()
-                  },
-              )->RescriptRelay.Disposable.ignore
+              let variables: PkEventPageConfirmAuthenticationMutation_graphql.Types.variables = switch step {
+              | StripePaymentEmbed.Setup => {rsvpId, setupIntentId: intentId}
+              | StripePaymentEmbed.Payment => {rsvpId, paymentIntentId: intentId}
+              }
+              confirmAuthentication(~variables, ~onCompleted=(response, _) => {
+                let r = response.confirmRsvpPaymentAuthentication
+                switch r.errors {
+                | Some(errors) =>
+                  errors
+                  ->Array.get(0)
+                  ->Option.forEach(e => setAuthenticationError(_ => Some(e.message)))
+                | None =>
+                  // The issuer refused the re-authenticated card too: one
+                  // more step, on the organizer's account.
+                  openAuthenticationStep(
+                    ~rsvpId,
+                    ~step=r.step,
+                    ~clientSecret=r.clientSecret,
+                    ~connectedAccountId=r.connectedAccountId,
+                  )
+                }
+              })->RescriptRelay.Disposable.ignore
             }}
             onClose={() => setAuthenticationSecret(_ => None)}
           />

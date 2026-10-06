@@ -2,6 +2,19 @@
 @@warning("-30")
 
 @live @unboxed
+type enum_AuthenticationStep = 
+  | @as("payment") Payment
+  | @as("setup") Setup
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_AuthenticationStep_input = 
+  | @as("payment") Payment
+  | @as("setup") Setup
+
+
+@live @unboxed
 type enum_CourtType = 
   | @as("indoor") Indoor
   | @as("outdoor") Outdoor

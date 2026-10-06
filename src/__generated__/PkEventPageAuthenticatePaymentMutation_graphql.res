@@ -21,6 +21,7 @@ module Types = {
     connectedAccountId: option<string>,
     errors: option<array<response_authenticateRsvpPayment_errors>>,
     payment: option<response_authenticateRsvpPayment_payment>,
+    step: option<RelaySchemaAssets_graphql.enum_AuthenticationStep>,
   }
   @live
   type response = {
@@ -85,6 +86,21 @@ module Internal = {
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external authenticationStep_toString: RelaySchemaAssets_graphql.enum_AuthenticationStep => string = "%identity"
+  @live
+  external authenticationStep_input_toString: RelaySchemaAssets_graphql.enum_AuthenticationStep_input => string = "%identity"
+  @live
+  let authenticationStep_decode = (enum: RelaySchemaAssets_graphql.enum_AuthenticationStep): option<RelaySchemaAssets_graphql.enum_AuthenticationStep_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let authenticationStep_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_AuthenticationStep_input> => {
+    authenticationStep_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -110,38 +126,45 @@ v2 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "clientSecret",
+  "name": "step",
   "storageKey": null
 },
 v3 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "connectedAccountId",
+  "name": "clientSecret",
   "storageKey": null
 },
 v4 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "id",
+  "name": "connectedAccountId",
   "storageKey": null
 },
 v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "status",
+  "name": "id",
   "storageKey": null
 },
 v6 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "chargeable",
+  "name": "status",
   "storageKey": null
 },
 v7 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "chargeable",
+  "storageKey": null
+},
+v8 = {
   "alias": null,
   "args": null,
   "concreteType": "Error",
@@ -169,13 +192,14 @@ return {
       {
         "alias": null,
         "args": (v1/*: any*/),
-        "concreteType": "AuthorizePaymentResult",
+        "concreteType": "AuthenticatePaymentResult",
         "kind": "LinkedField",
         "name": "authenticateRsvpPayment",
         "plural": false,
         "selections": [
           (v2/*: any*/),
           (v3/*: any*/),
+          (v4/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -184,9 +208,9 @@ return {
             "name": "payment",
             "plural": false,
             "selections": [
-              (v4/*: any*/),
               (v5/*: any*/),
               (v6/*: any*/),
+              (v7/*: any*/),
               {
                 "args": null,
                 "kind": "FragmentSpread",
@@ -195,7 +219,7 @@ return {
             ],
             "storageKey": null
           },
-          (v7/*: any*/)
+          (v8/*: any*/)
         ],
         "storageKey": null
       }
@@ -212,13 +236,14 @@ return {
       {
         "alias": null,
         "args": (v1/*: any*/),
-        "concreteType": "AuthorizePaymentResult",
+        "concreteType": "AuthenticatePaymentResult",
         "kind": "LinkedField",
         "name": "authenticateRsvpPayment",
         "plural": false,
         "selections": [
           (v2/*: any*/),
           (v3/*: any*/),
+          (v4/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -227,9 +252,9 @@ return {
             "name": "payment",
             "plural": false,
             "selections": [
-              (v4/*: any*/),
               (v5/*: any*/),
               (v6/*: any*/),
+              (v7/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -240,19 +265,19 @@ return {
             ],
             "storageKey": null
           },
-          (v7/*: any*/)
+          (v8/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "6491a1319a81c5c6914074b4133d148f",
+    "cacheID": "674274fc87795d2a07c38c6c29172894",
     "id": null,
     "metadata": {},
     "name": "PkEventPageAuthenticatePaymentMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventPageAuthenticatePaymentMutation(\n  $rsvpId: ID!\n) {\n  authenticateRsvpPayment(rsvpId: $rsvpId) {\n    clientSecret\n    connectedAccountId\n    payment {\n      id\n      status\n      chargeable\n      ...PaymentIndicator_payment\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n"
+    "text": "mutation PkEventPageAuthenticatePaymentMutation(\n  $rsvpId: ID!\n) {\n  authenticateRsvpPayment(rsvpId: $rsvpId) {\n    step\n    clientSecret\n    connectedAccountId\n    payment {\n      id\n      status\n      chargeable\n      ...PaymentIndicator_payment\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n"
   }
 };
 })() `)

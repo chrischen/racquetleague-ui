@@ -24,6 +24,7 @@ export type state =
   | "savedCardError"
   | "needsAuthentication"
   | "authenticationError"
+  | "cardDeclined"
   | "deadlinePassed"
   | "gracePeriod"
   | "cancelled"

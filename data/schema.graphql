@@ -93,6 +93,27 @@ type AlternateEmailResult implements HasErrors {
   viewer: User
 }
 
+type AuthenticatePaymentResult implements HasErrors {
+  clientSecret: String
+  connectedAccountId: String
+  errors: [Error!]
+  payment: Payment
+
+  """Absent with a payment: the charge is done, nothing more to confirm."""
+  step: AuthenticationStep
+}
+
+"""
+What the player's browser does next with `clientSecret`: `setup` is a
+   SetupIntent on the platform re-authenticating the card on file
+   (stripe.confirmCardSetup); `payment` is a PaymentIntent on the organizer's
+   account (`connectedAccountId`) for the one charge (stripe.confirmCardPayment).
+"""
+enum AuthenticationStep {
+  payment
+  setup
+}
+
 type AuthorizePaymentResult implements HasErrors {
   clientSecret: String
   connectedAccountId: String
@@ -1223,15 +1244,17 @@ type Mutation {
 
   """
   * Finish a charge the card issuer refused off-session with
-     * authentication_required (payment status 6): the viewer's saved card is
-     * put on a fresh PaymentIntent on the event's connected account, and
-     * `clientSecret` plus `connectedAccountId` come back for
-     * stripe.confirmCardPayment() in the browser (3-D Secure runs there).
-     * Only the RSVP's own player may call this. If the intent already
-     * succeeded, the payment is recorded charged (status 1) and returned with
-     * no client secret.
+     * authentication_required (payment status 6). Only the RSVP's own player
+     * may call this. Normally returns a `setup` step: a SetupIntent
+     * re-authenticating the viewer's card on file, which their browser
+     * confirms with stripe.confirmCardSetup() (3-D Secure, no card re-entry);
+     * confirmRsvpPaymentAuthentication then retries the organizer's charge
+     * off-session. A `payment` step is an on-session PaymentIntent for the one
+     * charge, handed out when the issuer refused the re-authenticated card too
+     * (or left over from an earlier visit). No step with a payment means the
+     * charge had already gone through and is now recorded (status 1).
   """
-  authenticateRsvpPayment(rsvpId: ID!): AuthorizePaymentResult!
+  authenticateRsvpPayment(rsvpId: ID!): AuthenticatePaymentResult!
   autocompleteLocation(input: AutocompleteLocationInput!): MutationResult!
   banUserFromClub(input: BanUserFromClubInput!): BanUserFromClubResult!
   cancelEvent(eventId: ID!): MutationResult2!
@@ -1269,12 +1292,16 @@ type Mutation {
   confirmRsvpPayment(paymentIntentId: String!, rsvpId: ID!): CreatePaymentResult!
 
   """
-  * Record the charge after stripe.confirmCardPayment() completed the intent
-     * authenticateRsvpPayment handed out. Verifies on Stripe's side that the
-     * intent is the RSVP's and has succeeded, then marks the payment charged
-     * (status 1). Only the RSVP's own player may call this.
+  * Record the outcome of the step authenticateRsvpPayment handed out, with
+     * that intent's id. After a `setup` step (setupIntentId): the card is
+     * verified re-authenticated and the organizer's charge is retried
+     * off-session — charged (status 1), or, if the issuer refuses the card
+     * again, a `payment` step comes back for the browser to run next; a
+     * decline is recorded (status 3) and returned as an error. After a
+     * `payment` step (paymentIntentId): the intent is verified succeeded and
+     * the payment marked charged. Only the RSVP's own player may call this.
   """
-  confirmRsvpPaymentAuthentication(paymentIntentId: String!, rsvpId: ID!): AuthorizePaymentResult!
+  confirmRsvpPaymentAuthentication(paymentIntentId: String, rsvpId: ID!, setupIntentId: String): AuthenticatePaymentResult!
 
   """
   * Confirm that a card was saved for an RSVP. Call this from the frontend

@@ -37,7 +37,21 @@ var Internal = {
   convertRawResponse: convertResponse
 };
 
-var Utils = {};
+function authenticationStep_decode($$enum) {
+  if ($$enum === "payment" || $$enum === "setup") {
+    return $$enum;
+  }
+  
+}
+
+function authenticationStep_fromString(str) {
+  return authenticationStep_decode(str);
+}
+
+var Utils = {
+  authenticationStep_decode: authenticationStep_decode,
+  authenticationStep_fromString: authenticationStep_fromString
+};
 
 var node = ((function(){
 var v0 = {
@@ -50,7 +64,12 @@ v1 = {
   "kind": "LocalArgument",
   "name": "rsvpId"
 },
-v2 = [
+v2 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "setupIntentId"
+},
+v3 = [
   {
     "kind": "Variable",
     "name": "paymentIntentId",
@@ -60,30 +79,56 @@ v2 = [
     "kind": "Variable",
     "name": "rsvpId",
     "variableName": "rsvpId"
+  },
+  {
+    "kind": "Variable",
+    "name": "setupIntentId",
+    "variableName": "setupIntentId"
   }
 ],
-v3 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
-},
 v4 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "status",
+  "name": "step",
   "storageKey": null
 },
 v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "chargeable",
+  "name": "clientSecret",
   "storageKey": null
 },
 v6 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "connectedAccountId",
+  "storageKey": null
+},
+v7 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "id",
+  "storageKey": null
+},
+v8 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "status",
+  "storageKey": null
+},
+v9 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "chargeable",
+  "storageKey": null
+},
+v10 = {
   "alias": null,
   "args": null,
   "concreteType": "Error",
@@ -105,7 +150,8 @@ return {
   "fragment": {
     "argumentDefinitions": [
       (v0/*: any*/),
-      (v1/*: any*/)
+      (v1/*: any*/),
+      (v2/*: any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -113,12 +159,15 @@ return {
     "selections": [
       {
         "alias": null,
-        "args": (v2/*: any*/),
-        "concreteType": "AuthorizePaymentResult",
+        "args": (v3/*: any*/),
+        "concreteType": "AuthenticatePaymentResult",
         "kind": "LinkedField",
         "name": "confirmRsvpPaymentAuthentication",
         "plural": false,
         "selections": [
+          (v4/*: any*/),
+          (v5/*: any*/),
+          (v6/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -127,9 +176,9 @@ return {
             "name": "payment",
             "plural": false,
             "selections": [
-              (v3/*: any*/),
-              (v4/*: any*/),
-              (v5/*: any*/),
+              (v7/*: any*/),
+              (v8/*: any*/),
+              (v9/*: any*/),
               {
                 "args": null,
                 "kind": "FragmentSpread",
@@ -138,7 +187,7 @@ return {
             ],
             "storageKey": null
           },
-          (v6/*: any*/)
+          (v10/*: any*/)
         ],
         "storageKey": null
       }
@@ -150,6 +199,7 @@ return {
   "operation": {
     "argumentDefinitions": [
       (v1/*: any*/),
+      (v2/*: any*/),
       (v0/*: any*/)
     ],
     "kind": "Operation",
@@ -157,12 +207,15 @@ return {
     "selections": [
       {
         "alias": null,
-        "args": (v2/*: any*/),
-        "concreteType": "AuthorizePaymentResult",
+        "args": (v3/*: any*/),
+        "concreteType": "AuthenticatePaymentResult",
         "kind": "LinkedField",
         "name": "confirmRsvpPaymentAuthentication",
         "plural": false,
         "selections": [
+          (v4/*: any*/),
+          (v5/*: any*/),
+          (v6/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -171,9 +224,9 @@ return {
             "name": "payment",
             "plural": false,
             "selections": [
-              (v3/*: any*/),
-              (v4/*: any*/),
-              (v5/*: any*/),
+              (v7/*: any*/),
+              (v8/*: any*/),
+              (v9/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -184,19 +237,19 @@ return {
             ],
             "storageKey": null
           },
-          (v6/*: any*/)
+          (v10/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "af7f2dbb6151409ca5330538ec68fdc2",
+    "cacheID": "ec86b03d665756d80335c63b1ec41a6f",
     "id": null,
     "metadata": {},
     "name": "PkEventPageConfirmAuthenticationMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventPageConfirmAuthenticationMutation(\n  $rsvpId: ID!\n  $paymentIntentId: String!\n) {\n  confirmRsvpPaymentAuthentication(rsvpId: $rsvpId, paymentIntentId: $paymentIntentId) {\n    payment {\n      id\n      status\n      chargeable\n      ...PaymentIndicator_payment\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n"
+    "text": "mutation PkEventPageConfirmAuthenticationMutation(\n  $rsvpId: ID!\n  $setupIntentId: String\n  $paymentIntentId: String\n) {\n  confirmRsvpPaymentAuthentication(rsvpId: $rsvpId, setupIntentId: $setupIntentId, paymentIntentId: $paymentIntentId) {\n    step\n    clientSecret\n    connectedAccountId\n    payment {\n      id\n      status\n      chargeable\n      ...PaymentIndicator_payment\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n"
   }
 };
 })());
