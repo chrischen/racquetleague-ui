@@ -302,6 +302,20 @@ return {
                             "alias": null,
                             "args": null,
                             "kind": "ScalarField",
+                            "name": "amount",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
+                            "name": "currency",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
                             "name": "status",
                             "storageKey": null
                           },
@@ -344,12 +358,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "1f834cd71b38605f6c7746d317d76187",
+    "cacheID": "13e172ff81db3e7d4e3cb47f6993e49b",
     "id": null,
     "metadata": {},
     "name": "EventRsvpStoryQuery",
     "operationKind": "query",
-    "text": "query EventRsvpStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 20) {\n      edges {\n        node {\n          id\n          rating {\n            mu\n            id\n          }\n          ...EventRsvp_rsvp\n        }\n      }\n    }\n  }\n}\n\nfragment EventRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvp_rsvp on Rsvp {\n  user {\n    id\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n    ...EventRsvpUser_user\n  }\n  ...RsvpOptions_rsvp\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n  }\n  payment {\n    id\n    status\n    chargeable\n  }\n}\n"
+    "text": "query EventRsvpStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 20) {\n      edges {\n        node {\n          id\n          rating {\n            mu\n            id\n          }\n          ...EventRsvp_rsvp\n        }\n      }\n    }\n  }\n}\n\nfragment EventRsvpUser_user on User {\n  picture\n  lineUsername\n}\n\nfragment EventRsvp_rsvp on Rsvp {\n  user {\n    id\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n    ...EventRsvpUser_user\n  }\n  ...RsvpOptions_rsvp\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n    lineUsername\n  }\n  payment {\n    id\n    amount\n    currency\n    status\n    chargeable\n  }\n}\n"
   }
 };
 })());

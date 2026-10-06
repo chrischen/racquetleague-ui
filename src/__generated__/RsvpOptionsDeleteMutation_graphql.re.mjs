@@ -40,24 +40,27 @@ var Internal = {
 var Utils = {};
 
 var node = ((function(){
-var v0 = [
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "connections"
-  },
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "id"
-  },
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "userId"
-  }
-],
-v1 = [
+var v0 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "connections"
+},
+v1 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "id"
+},
+v2 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "refund"
+},
+v3 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "userId"
+},
+v4 = [
   {
     "kind": "Variable",
     "name": "eventId",
@@ -65,18 +68,23 @@ v1 = [
   },
   {
     "kind": "Variable",
+    "name": "refund",
+    "variableName": "refund"
+  },
+  {
+    "kind": "Variable",
     "name": "userId",
     "variableName": "userId"
   }
 ],
-v2 = {
+v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "eventIds",
   "storageKey": null
 },
-v3 = {
+v6 = {
   "alias": null,
   "args": null,
   "concreteType": "Error",
@@ -96,21 +104,26 @@ v3 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": [
+      (v0/*: any*/),
+      (v1/*: any*/),
+      (v2/*: any*/),
+      (v3/*: any*/)
+    ],
     "kind": "Fragment",
     "metadata": null,
     "name": "RsvpOptionsDeleteMutation",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v4/*: any*/),
         "concreteType": "LeaveEventResult",
         "kind": "LinkedField",
         "name": "deleteRsvpFromEvent",
         "plural": false,
         "selections": [
-          (v2/*: any*/),
-          (v3/*: any*/)
+          (v5/*: any*/),
+          (v6/*: any*/)
         ],
         "storageKey": null
       }
@@ -120,19 +133,24 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": [
+      (v0/*: any*/),
+      (v1/*: any*/),
+      (v3/*: any*/),
+      (v2/*: any*/)
+    ],
     "kind": "Operation",
     "name": "RsvpOptionsDeleteMutation",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v4/*: any*/),
         "concreteType": "LeaveEventResult",
         "kind": "LinkedField",
         "name": "deleteRsvpFromEvent",
         "plural": false,
         "selections": [
-          (v2/*: any*/),
+          (v5/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -149,19 +167,19 @@ return {
               }
             ]
           },
-          (v3/*: any*/)
+          (v6/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "770f6fd6a412911262f1ec636f8c9217",
+    "cacheID": "7f63d2d076b392a19f3448ab3c1c04e8",
     "id": null,
     "metadata": {},
     "name": "RsvpOptionsDeleteMutation",
     "operationKind": "mutation",
-    "text": "mutation RsvpOptionsDeleteMutation(\n  $id: ID!\n  $userId: ID!\n) {\n  deleteRsvpFromEvent(eventId: $id, userId: $userId) {\n    eventIds\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation RsvpOptionsDeleteMutation(\n  $id: ID!\n  $userId: ID!\n  $refund: Boolean\n) {\n  deleteRsvpFromEvent(eventId: $id, userId: $userId, refund: $refund) {\n    eventIds\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

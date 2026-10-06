@@ -7,9 +7,12 @@ module Fragment = %relay(`
     listType
     user {
       id
+      lineUsername
     }
     payment {
       id
+      amount
+      currency
       # Status values: 0 = Authorized (legacy hold), 1 = Charged, 2 = Refunded,
       # 3 = Charge failed (card still on file), 4 = Pending, 5 = Card on file
       status
@@ -20,9 +23,11 @@ module Fragment = %relay(`
   }
 `)
 
+// refund: false keeps a collected payment; the RSVP is still removed from the
+// event's lists (stored as cancelled on the server).
 module RsvpOptionsDeleteMutation = %relay(`
- mutation RsvpOptionsDeleteMutation($connections: [ID!]!, $id: ID!, $userId: ID!) {
-   deleteRsvpFromEvent(eventId: $id, userId: $userId) {
+ mutation RsvpOptionsDeleteMutation($connections: [ID!]!, $id: ID!, $userId: ID!, $refund: Boolean) {
+   deleteRsvpFromEvent(eventId: $id, userId: $userId, refund: $refund) {
      eventIds @deleteEdge(connections: $connections)
      errors {
        message
@@ -105,19 +110,30 @@ let make = (
   let (commitRefundPayment, _) = RsvpOptionsRefundPaymentMutation.use()
   let rsvp = Fragment.use(rsvp)
   let nav = LangProvider.Router.useNavigate()
+  // The last removal, charge or refund failure for this RSVP, shown under the
+  // trigger.
+  let (actionError, setActionError) = React.useState(() => None)
 
-  let onDeleteRsvp = userId => {
+  let onDeleteRsvp = (userId, ~refund) => {
     let connectionId = RescriptRelay.ConnectionHandler.getConnectionID(
       eventId->RescriptRelay.makeDataId,
       connectionKey,
       (),
     )
+    setActionError(_ => None)
     commitMutationDeleteRsvp(
       ~variables={
         id: eventId,
         userId,
         connections: [connectionId],
+        refund,
       },
+      ~onCompleted=(response, _) =>
+        setActionError(_ =>
+          response.deleteRsvpFromEvent.errors
+          ->Option.flatMap(errors => errors->Array.get(0))
+          ->Option.map(e => e.message)
+        ),
     )->RescriptRelay.Disposable.ignore
   }
 
@@ -134,15 +150,15 @@ let make = (
 
   let (isOpen, setIsOpen) = React.useState(() => false)
   let (isUpdateDialogOpen, setIsUpdateDialogOpen) = React.useState(() => false)
-  // The last charge/refund failure for this RSVP, shown under the trigger.
-  let (paymentError, setPaymentError) = React.useState(() => None)
+  // Removing a player whose payment was collected asks whether to refund it.
+  let (refundPromptOpen, setRefundPromptOpen) = React.useState(() => false)
 
   let onChargePayment = paymentId => {
-    setPaymentError(_ => None)
+    setActionError(_ => None)
     commitCapturePayment(
       ~variables={paymentId: paymentId},
       ~onCompleted=(response, _) =>
-        setPaymentError(_ =>
+        setActionError(_ =>
           response.captureRsvpPayment.errors
           ->Option.flatMap(errors => errors->Array.get(0))
           ->Option.map(e => e.message)
@@ -151,11 +167,11 @@ let make = (
   }
 
   let onRefundPayment = paymentId => {
-    setPaymentError(_ => None)
+    setActionError(_ => None)
     commitRefundPayment(
       ~variables={paymentId: paymentId},
       ~onCompleted=(response, _) =>
-        setPaymentError(_ =>
+        setActionError(_ =>
           response.refundRsvpPayment.errors
           ->Option.flatMap(errors => errors->Array.get(0))
           ->Option.map(e => e.message)
@@ -211,7 +227,10 @@ let make = (
               <DropdownItem
                 onClick={e => {
                   e->JsxEventU.Mouse.stopPropagation
-                  setIsOpen(_ => true)
+                  switch rsvp.payment {
+                  | Some({status: 1}) => setRefundPromptOpen(_ => true)
+                  | _ => setIsOpen(_ => true)
+                  }
                 }}>
                 {t`Remove from event`}
               </DropdownItem>
@@ -238,7 +257,7 @@ let make = (
           : React.null}
       </DropdownMenu>
     </Dropdown>
-    {switch paymentError {
+    {switch actionError {
     | Some(message) =>
       <span className="block font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight">
         {message->React.string}
@@ -255,7 +274,7 @@ let make = (
         setIsOpen
         isOpen
         onConfirmed={_ => {
-          onDeleteRsvp(user.id)
+          onDeleteRsvp(user.id, ~refund=true)
         }}
 
         // Optional: specify confirm button color if default red is not desired
@@ -263,6 +282,31 @@ let make = (
       />
     )
     ->Option.getOr(React.null)}
+    {switch (rsvp.user, rsvp.payment) {
+    | (Some(user), Some({status: 1, amount, currency})) =>
+      open Alert
+      open Button
+      let name = user.lineUsername->Option.getOr(Lingui.UtilString.t`This player`)
+      let paid = PaymentIndicator.getCurrencySymbol(currency) ++ Int.toString(amount)
+      let choose = refund => {
+        setRefundPromptOpen(_ => false)
+        onDeleteRsvp(user.id, ~refund)
+      }
+      // Either way the player leaves the event's lists. Keeping the payment
+      // stores their RSVP as cancelled; rejoining brings them back with it.
+      <Alert open_=refundPromptOpen onClose=setRefundPromptOpen>
+        <AlertTitle> {t`Refund ${name}?`} </AlertTitle>
+        <AlertDescription>
+          {t`${name} paid ${paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund.`}
+        </AlertDescription>
+        <AlertActions>
+          <Button plain=true onClick={_ => setRefundPromptOpen(_ => false)}> {t`Cancel`} </Button>
+          <Button outline=true onClick={_ => choose(false)}> {t`Keep payment`} </Button>
+          <Button color=#red onClick={_ => choose(true)}> {t`Refund and remove`} </Button>
+        </AlertActions>
+      </Alert>
+    | _ => React.null
+    }}
     <ConfirmDialog
       title={t`Move to Pending List`}
       description={t`This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?`}

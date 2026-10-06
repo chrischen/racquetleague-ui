@@ -5,12 +5,15 @@ module Types = {
   @@warning("-30")
 
   type rec fragment_payment = {
+    amount: int,
     chargeable: bool,
+    currency: string,
     @live id: string,
     status: int,
   }
   and fragment_user = {
     @live id: string,
+    lineUsername: option<string>,
   }
   type fragment = {
     @live id: string,
@@ -81,7 +84,14 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v0/*: any*/)
+        (v0/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "lineUsername",
+          "storageKey": null
+        }
       ],
       "storageKey": null
     },
@@ -94,6 +104,20 @@ return {
       "plural": false,
       "selections": [
         (v0/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "amount",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "currency",
+          "storageKey": null
+        },
         {
           "alias": null,
           "args": null,

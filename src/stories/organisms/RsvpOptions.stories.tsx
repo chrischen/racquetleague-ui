@@ -7,7 +7,8 @@ import { make as RsvpOptionsStory, query } from "./RsvpOptionsStory.gen";
 // player's profile; an organizer can also move them between the going and
 // pending lists, remove them, and act on their payment: charge a saved card
 // (or retry a declined one, or capture a legacy hold) when the club collects
-// payments, and refund a charge. Each story opens the menu.
+// payments, and refund a charge. Removing a player who paid asks whether to
+// refund them. Each story opens the menu.
 const [kenji] = rsvps(2).slice(1);
 const withPayment = (status: number) => ({ Event: { rsvps: connection([{ ...kenji, payment: payment(kenji.id, status) }]) } });
 
@@ -143,6 +144,74 @@ export const ChargeDeclined: Story = {
     await userEvent.click(body.getByRole("menuitem", { name: "Charge payment" }));
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Your card was declined.")).toBeVisible());
+  },
+};
+
+/** Removing a player who paid asks whether to refund them. */
+export const RemoveCharged: Story = {
+  args: { isAdmin: true, chargesEnabled: true },
+  parameters: { relay: { mocks: withPayment(1) } },
+  play: async ({ canvasElement }) => {
+    const body = await openMenu(canvasElement);
+    await userEvent.click(body.getByRole("menuitem", { name: "Remove from event" }));
+    const title = await body.findByText("Refund Kenji W.?");
+    await waitFor(() => expect(title).toBeVisible());
+    await expect(body.getByText(/Kenji W\. paid ¥1500\./)).toBeVisible();
+    await expect(body.getByRole("button", { name: "Keep payment" })).toBeVisible();
+    await expect(body.getByRole("button", { name: "Refund and remove" })).toBeVisible();
+    await expect(body.queryByText("Remove this RSVP")).toBeNull();
+  },
+};
+
+// The refund choice each removal sent, newest last.
+const refundChoices: (boolean | null)[] = [];
+
+/** "Keep payment" removes the player without a refund. */
+export const RemoveChargedKeepPayment: Story = {
+  args: { isAdmin: true, chargesEnabled: true },
+  parameters: {
+    relay: {
+      mocks: {
+        ...withPayment(1),
+        Mutation: {
+          deleteRsvpFromEvent: (_source: unknown, args: { refund?: boolean | null }) => {
+            refundChoices.push(args.refund ?? null);
+            return { eventIds: [kenji.id], errors: null };
+          },
+        },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    refundChoices.length = 0;
+    const body = await openMenu(canvasElement);
+    await userEvent.click(body.getByRole("menuitem", { name: "Remove from event" }));
+    await userEvent.click(await body.findByRole("button", { name: "Keep payment" }));
+    await waitFor(() => expect(refundChoices).toEqual([false]));
+    // Gone from the list, as after any removal.
+    await waitFor(() => expect(within(canvasElement).queryByText("Kenji W.")).toBeNull());
+  },
+};
+
+/** A removal the server refuses: the reason shows under the chip. */
+export const RemoveFailed: Story = {
+  args: { isAdmin: true, chargesEnabled: true },
+  parameters: {
+    relay: {
+      mocks: {
+        ...withPayment(1),
+        LeaveEventResult: { eventIds: [], errors: [{ message: "Could not refund payment: the charge has expired." }] },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const body = await openMenu(canvasElement);
+    await userEvent.click(body.getByRole("menuitem", { name: "Remove from event" }));
+    await userEvent.click(await body.findByRole("button", { name: "Refund and remove" }));
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(canvas.getByText("Could not refund payment: the charge has expired.")).toBeVisible(),
+    );
   },
 };
 

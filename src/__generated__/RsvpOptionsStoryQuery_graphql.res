@@ -88,9 +88,24 @@ module Internal = {
   type rawPreloadToken<'response> = {source: Js.Nullable.t<RescriptRelay.Observable.t<'response>>}
   external tokenToRaw: queryRef => rawPreloadToken<Types.response> = "%identity"
 }
+@live
+@inline
+let connectionKey = "RsvpOptionsStory_rsvps"
+
+%%private(
+  @live @module("relay-runtime") @scope("ConnectionHandler")
+  external internal_makeConnectionId: (RescriptRelay.dataId, @as("RsvpOptionsStory_rsvps") _, 'arguments) => RescriptRelay.dataId = "getConnectionID"
+)
+
+@live
+let makeConnectionId = (connectionParentDataId: RescriptRelay.dataId, ) => {
+  let args = ()
+  internal_makeConnectionId(connectionParentDataId, args)
+}
 module Utils = {
   @@warning("-33")
   open Types
+
 }
 
 type relayOperationNode
@@ -112,27 +127,66 @@ v1 = {
   "name": "id",
   "storageKey": null
 },
-v2 = [
-  {
-    "kind": "Literal",
-    "name": "first",
-    "value": 1
-  }
-],
-v3 = {
+v2 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "lineUsername",
   "storageKey": null
 },
-v4 = {
+v3 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "picture",
   "storageKey": null
-};
+},
+v4 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "__typename",
+  "storageKey": null
+},
+v5 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "cursor",
+  "storageKey": null
+},
+v6 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "PageInfo",
+  "kind": "LinkedField",
+  "name": "pageInfo",
+  "plural": false,
+  "selections": [
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "endCursor",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "hasNextPage",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
+},
+v7 = [
+  {
+    "kind": "Literal",
+    "name": "first",
+    "value": 1
+  }
+];
 return {
   "fragment": {
     "argumentDefinitions": [],
@@ -150,11 +204,11 @@ return {
         "selections": [
           (v1/*: any*/),
           {
-            "alias": null,
-            "args": (v2/*: any*/),
+            "alias": "rsvps",
+            "args": null,
             "concreteType": "EventRsvpConnection",
             "kind": "LinkedField",
-            "name": "rsvps",
+            "name": "__RsvpOptionsStory_rsvps_connection",
             "plural": false,
             "selections": [
               {
@@ -182,8 +236,8 @@ return {
                         "name": "user",
                         "plural": false,
                         "selections": [
-                          (v3/*: any*/),
-                          (v4/*: any*/)
+                          (v2/*: any*/),
+                          (v3/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -191,15 +245,18 @@ return {
                         "args": null,
                         "kind": "FragmentSpread",
                         "name": "RsvpOptions_rsvp"
-                      }
+                      },
+                      (v4/*: any*/)
                     ],
                     "storageKey": null
-                  }
+                  },
+                  (v5/*: any*/)
                 ],
                 "storageKey": null
-              }
+              },
+              (v6/*: any*/)
             ],
-            "storageKey": "rsvps(first:1)"
+            "storageKey": null
           }
         ],
         "storageKey": "event(id:\"evt-story-1\")"
@@ -225,7 +282,7 @@ return {
           (v1/*: any*/),
           {
             "alias": null,
-            "args": (v2/*: any*/),
+            "args": (v7/*: any*/),
             "concreteType": "EventRsvpConnection",
             "kind": "LinkedField",
             "name": "rsvps",
@@ -256,8 +313,8 @@ return {
                         "name": "user",
                         "plural": false,
                         "selections": [
+                          (v2/*: any*/),
                           (v3/*: any*/),
-                          (v4/*: any*/),
                           (v1/*: any*/)
                         ],
                         "storageKey": null
@@ -282,6 +339,20 @@ return {
                             "alias": null,
                             "args": null,
                             "kind": "ScalarField",
+                            "name": "amount",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
+                            "name": "currency",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
                             "name": "status",
                             "storageKey": null
                           },
@@ -294,15 +365,27 @@ return {
                           }
                         ],
                         "storageKey": null
-                      }
+                      },
+                      (v4/*: any*/)
                     ],
                     "storageKey": null
-                  }
+                  },
+                  (v5/*: any*/)
                 ],
                 "storageKey": null
-              }
+              },
+              (v6/*: any*/)
             ],
             "storageKey": "rsvps(first:1)"
+          },
+          {
+            "alias": null,
+            "args": (v7/*: any*/),
+            "filters": null,
+            "handle": "connection",
+            "key": "RsvpOptionsStory_rsvps",
+            "kind": "LinkedHandle",
+            "name": "rsvps"
           }
         ],
         "storageKey": "event(id:\"evt-story-1\")"
@@ -310,12 +393,24 @@ return {
     ]
   },
   "params": {
-    "cacheID": "1dce49beeb641f279bb92563b88bcd6e",
+    "cacheID": "b205deed06c7ab8565726b4a28f2bba7",
     "id": null,
-    "metadata": {},
+    "metadata": {
+      "connection": [
+        {
+          "count": null,
+          "cursor": null,
+          "direction": "forward",
+          "path": [
+            "event",
+            "rsvps"
+          ]
+        }
+      ]
+    },
     "name": "RsvpOptionsStoryQuery",
     "operationKind": "query",
-    "text": "query RsvpOptionsStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 1) {\n      edges {\n        node {\n          id\n          user {\n            lineUsername\n            picture\n            id\n          }\n          ...RsvpOptions_rsvp\n        }\n      }\n    }\n  }\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n  }\n  payment {\n    id\n    status\n    chargeable\n  }\n}\n"
+    "text": "query RsvpOptionsStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 1) {\n      edges {\n        node {\n          id\n          user {\n            lineUsername\n            picture\n            id\n          }\n          ...RsvpOptions_rsvp\n          __typename\n        }\n        cursor\n      }\n      pageInfo {\n        endCursor\n        hasNextPage\n      }\n    }\n  }\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n    lineUsername\n  }\n  payment {\n    id\n    amount\n    currency\n    status\n    chargeable\n  }\n}\n"
   }
 };
 })() `)

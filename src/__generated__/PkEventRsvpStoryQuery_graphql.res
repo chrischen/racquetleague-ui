@@ -409,6 +409,13 @@ return {
                             "alias": null,
                             "args": null,
                             "kind": "ScalarField",
+                            "name": "amount",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
                             "name": "chargeable",
                             "storageKey": null
                           }
@@ -437,12 +444,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "e047b54c21f35ec3afdeca7b12ebc626",
+    "cacheID": "cfaac8651469ba862a6ae4c6198cdecc",
     "id": null,
     "metadata": {},
     "name": "PkEventRsvpStoryQuery",
     "operationKind": "query",
-    "text": "query PkEventRsvpStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 20) {\n      edges {\n        node {\n          id\n          user {\n            id\n            selfRating\n            dupr {\n              doubles\n              doublesReliable\n              doublesReliability\n            }\n          }\n          rating {\n            mu\n            sigma\n            id\n          }\n          ...PkEventRsvp_rsvp\n        }\n      }\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n\nfragment PkEventRsvp_rsvp on Rsvp {\n  id\n  user {\n    id\n    picture\n    lineUsername\n    gender\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n  payment {\n    id\n    ...PaymentIndicator_payment\n  }\n  ...RsvpOptions_rsvp\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n  }\n  payment {\n    id\n    status\n    chargeable\n  }\n}\n"
+    "text": "query PkEventRsvpStoryQuery {\n  event(id: \"evt-story-1\") {\n    id\n    rsvps(first: 20) {\n      edges {\n        node {\n          id\n          user {\n            id\n            selfRating\n            dupr {\n              doubles\n              doublesReliable\n              doublesReliability\n            }\n          }\n          rating {\n            mu\n            sigma\n            id\n          }\n          ...PkEventRsvp_rsvp\n        }\n      }\n    }\n  }\n}\n\nfragment PaymentIndicator_payment on Payment {\n  status\n  currency\n}\n\nfragment PkEventRsvp_rsvp on Rsvp {\n  id\n  user {\n    id\n    picture\n    lineUsername\n    gender\n    selfRating\n    dupr {\n      doubles\n      doublesReliable\n      doublesReliability\n    }\n  }\n  rating {\n    ordinal\n    mu\n    sigma\n    id\n  }\n  message\n  paid\n  payment {\n    id\n    ...PaymentIndicator_payment\n  }\n  ...RsvpOptions_rsvp\n}\n\nfragment RsvpOptions_rsvp on Rsvp {\n  id\n  listType\n  user {\n    id\n    lineUsername\n  }\n  payment {\n    id\n    amount\n    currency\n    status\n    chargeable\n  }\n}\n"
   }
 };
 })() `)

@@ -2,12 +2,13 @@
 // RsvpOptions is the menu behind every RSVP chip: View Profile for anyone,
 // and for an organizer the list moves, removal and the payment actions its
 // payment's status allows. The wrapper renders the event's first RSVP with a
-// chip like PkEventRsvp's as the trigger.
+// chip like PkEventRsvp's as the trigger, from a connection the removal takes
+// the chip out of, as the event page's is.
 module Query = %relay(`
   query RsvpOptionsStoryQuery {
     event(id: "evt-story-1") {
       id
-      rsvps(first: 1) {
+      rsvps(first: 1) @connection(key: "RsvpOptionsStory_rsvps") {
         edges {
           node {
             id
@@ -54,11 +55,11 @@ let make = (
             rsvp=node.fragmentRefs
             eventId=event.id
             eventActivitySlug="pickleball"
+            connectionKey="RsvpOptionsStory_rsvps"
             isAdmin
             chargesEnabled
             canMessage
             ?threadPath
-            connectionKey="PkRSVPSection_event_rsvps"
             triggerClassName="relative inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full cursor-pointer transition-colors border border-gray-200 dark:border-[#3a3b40] hover:bg-gray-50 dark:hover:bg-[#26272b]">
             <AvatarWithProgress
               src={node.user->Option.flatMap(u => u.picture)->Option.getOr("")}

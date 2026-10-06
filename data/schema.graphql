@@ -1297,7 +1297,14 @@ type Mutation {
   deleteActivitySubscription(input: DeleteActivitySubscriptionInput!): ActivitySubscriptionMutationResult!
   deleteAvailabilityForTimeWindow(input: DeleteAvailabilityForTimeWindowInput!): DeleteAvailabilityForTimeWindowResult!
   deleteClub(input: DeleteClubInput!): DeleteClubResult!
-  deleteRsvpFromEvent(eventId: ID!, userId: ID!): LeaveEventResult!
+
+  """
+  Removes a player's RSVP. A collected payment is refunded unless `refund`
+    is false (an organizer only): the RSVP is then kept, Cancelled, holding the
+    payment, and reads as removed everywhere. Rejoining moves the player back
+    in with the payment as it is.
+  """
+  deleteRsvpFromEvent(eventId: ID!, refund: Boolean, userId: ID!): LeaveEventResult!
 
   """
   Unlink the signed-in player's DUPR account: the ratings go, the tokens
