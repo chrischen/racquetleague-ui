@@ -66,6 +66,9 @@ until it has an effect.
 | `invite-host` | mock | You host Saturday Morning Drills with three seats open and Ken and Yui invited. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
 | `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one you started as a host, one waiting for the other person to write back, one too old to answer. You host Saturday Morning Drills, so you can write first to its players. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
 | `merge-events` | mock | You're a full member of Shibaura Pickleball Club. Its schedule, `/clubs/shibaura-pc/events`, has events to merge in every combination the merge bar and dialog handle; `/events/Event_doubles-night` shows an earlier merge. Merges are kept until you activate the scenario again. |
+| `payment-declined` | mock | Aki charged your saved card for Sunday Open Play and the bank declined it: `/events/Event_sunday-open-play` says so in the footer and offers "Save a different card". |
+| `payment-confirm` | mock | Aki's charge of your saved card needs your authentication (3-D Secure): the footer offers "Confirm payment", which opens the modal, and "Use a different card". |
+| `payment-host` | mock | You host Sunday Open Play with a player in every payment state; charge, retry, capture and refund one at a time, or "Charge all" and read the banks' answers under each name. |
 
 #### Invites and private messages
 
@@ -137,6 +140,47 @@ list refreshes without them and the merged event's page shows what it took
 in. They live in the dev server's memory, shared by every browser using the
 scenario, until it is activated again, the server restarts, or the file
 changes.
+
+#### Payments
+
+The three `payment-*` scenarios share one world, `_payments-world.mjs`: Aki
+Tanaka hosts Sunday Open Play next Sunday at Shibaura, ¥1,500 a head,
+collected to his Stripe account. Every player has a card on file; what
+Aki's charges did to each of them is the point. The marks on the chips:
+
+| Player | Payment status | Mark | Organizer's menu |
+| --- | --- | --- | --- |
+| Lena, Rina, Emma, Jun | 5 · card on file | grey ¥ | Charge payment |
+| Takeshi | 1 · charged | green ¥ | Refund payment |
+| Noah | 3 · declined | red ¥ | Retry charge |
+| Saki | 6 · the issuer wants the player (3-D Secure) | amber ¥ | "Waiting for the player…", no retry |
+| Ken | 0 · a hold from the old flow | grey ¥ | Capture payment |
+
+| To check | Scenario | Open |
+| --- | --- | --- |
+| The declined player's footer: "Your card was declined", "Save a different card" (you keep your spot) | `payment-declined` | `/__dev/scenario/payment-declined?to=/events/Event_sunday-open-play` |
+| The 3-D Secure player's footer: "Confirm payment" opens the modal; "Use a different card" | `payment-confirm` | `/__dev/scenario/payment-confirm?to=/events/Event_sunday-open-play` |
+| The organizer: every mark, each chip's menu, and **Charge all payments** | `payment-host` | `/__dev/scenario/payment-host?to=/events/Event_sunday-open-play` |
+
+The mutations answer the way the server does, as far as a mock can without
+Stripe, and the world is kept in memory until the scenario is activated
+again (like merges). As the host, Charge all charges the saved cards and the
+hold one at a time in join order: Lena and Ken are charged, Rina's issuer
+asks for her (amber), Emma's card is declined and Jun's Diners is not
+accepted by your account (both red), each error under the player's name.
+Retry charge on Noah succeeds; Refund on Takeshi refunds; a charge on Saki
+is refused with "Payment needs the player's authentication".
+
+Two steps need Stripe.js and stop short in a mock. "Save a different card"
+(and "Use a different card") would open Stripe's card form; the mock records
+the card as saved instead (the server's "setup Stripe had already completed"
+answer, with no client secret) and the page refreshes into the joined state
+with a grey mark. "Confirm payment" opens the modal with the setup step, but
+there is no Stripe intent behind the mock's secret, so pressing Confirm shows
+Stripe's "No such setupintent" under the buttons: the modal and its error
+state, not the bank's challenge. For the real thing use `me-no-saved-card` on
+a priced event (Stripe test mode), or an organizer's charge against a card
+saved from Stripe's `4000 0027 6000 3184` (asks for authentication every time).
 
 ### Writing one
 

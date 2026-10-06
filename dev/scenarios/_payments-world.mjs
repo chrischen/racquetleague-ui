@@ -1,0 +1,310 @@
+// Shared world for the payment scenarios (payment-declined.mjs,
+// payment-confirm.mjs, payment-host.mjs). Not a scenario itself (leading
+// underscore); editing it needs a dev server restart.
+//
+// Aki Tanaka hosts Sunday Open Play next Sunday at Shibaura, ¥1,500 a head,
+// collected to his Stripe account (Event.chargesEnabled). Every player has a
+// card on file; what Aki's charges did to each of them is the point:
+//
+//   status 5  card on file, not charged yet        grey ¥
+//   status 1  charged                              green ¥
+//   status 3  declined by the bank                 red ¥    (organizer: Retry charge)
+//   status 6  the issuer wants the player (3-D     amber ¥  (organizer: waits;
+//             Secure)                                        player: Confirm payment)
+//   status 0  a hold from the old flow             grey ¥   (organizer: Capture payment)
+//
+// The player scenarios make you Mika, with your own payment in one of those
+// states; the host scenario makes you Aki. The mutations answer the way the
+// server does, as far as a mock can without Stripe: charges, refunds and
+// saved cards change the world, which is kept in memory until the scenario is
+// activated again (like merge-events), so the page refreshes into the new
+// state. The two steps that need Stripe.js are documented in the README.
+import { cast, me, tokyoAt } from "./_invites-world.mjs";
+import { emptyConnection, signedInViewer } from "./_shared.mjs";
+
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+const SUNDAY = 0;
+const daysUntil = (weekday) => ((weekday - new Date(Date.now() + 9 * HOUR).getUTCDay() + 6) % 7) + 1;
+
+export const CARD_ON_FILE = 5;
+export const CHARGED = 1;
+export const REFUNDED = 2;
+export const DECLINED = 3;
+export const NEEDS_AUTHENTICATION = 6;
+export const HOLD = 0;
+
+export const sunday = { key: "sunday-open-play", title: "Sunday Open Play" };
+const EVENT_ID = `Event_${sunday.key}`;
+const PRICE = 1500;
+
+const host = cast.aki;
+const directory = Object.fromEntries([me, ...Object.values(cast)].map((p) => [p.id, p]));
+
+// --- The world ---------------------------------------------------------------
+
+// Payment.chargeable as the server computes it: a saved card, a declined
+// charge (the card is still on file) or a hold may be charged or captured.
+const chargeable = (status) => status === CARD_ON_FILE || status === DECLINED || status === HOLD;
+
+let nextPaymentNo = 1;
+function payment(status) {
+  return {
+    id: `Payment_sunday_${nextPaymentNo++}`,
+    status,
+    amount: PRICE,
+    currency: "jpy",
+    chargeable: chargeable(status),
+    stripePaymentIntentId: status === CARD_ON_FILE ? null : `pi_mock_${status}`,
+  };
+}
+
+// A charge, refusal or refund moves the same Payment row, as on the server:
+// the id stays, so the page's record updates in place from the mutation's
+// answer. Only a newly saved card is a new row (setupRsvpPaymentMethod).
+function setStatus(r, status) {
+  r.payment = {
+    ...r.payment,
+    status,
+    chargeable: chargeable(status),
+    stripePaymentIntentId: status === CARD_ON_FILE ? null : `pi_mock_${status}`,
+  };
+  return r.payment;
+}
+
+function rsvp(user, status, { joinedDaysAgo = 2 } = {}) {
+  return {
+    id: `Rsvp_${sunday.key}_${user.id}`,
+    user,
+    listType: 0,
+    joinTime: Date.now() - joinedDaysAgo * DAY,
+    payment: status == null ? null : payment(status),
+  };
+}
+
+// What happens when Aki charges each player: the bank's answer. Anyone not
+// listed is charged fine. `authenticate` is what the issuer answers off
+// session; `decline` a card that is refused, with Stripe's reason.
+const banks = {
+  [cast.rina.id]: { authenticate: true },
+  [cast.emma.id]: { decline: "Your card was declined (generic_decline)" },
+  [cast.jun.id]: {
+    decline: "Your card is not supported. Please use a Visa, MasterCard, or American Express card (card_not_supported)",
+  },
+};
+
+// variant: "player-declined" | "player-confirm" | "host"
+let world = null;
+
+export function resetWorld(variant) {
+  nextPaymentNo = 1;
+  const viewer = variant === "host" ? host : me;
+  const others = [
+    rsvp(host, null, { joinedDaysAgo: 9 }),
+    rsvp(cast.lena, CARD_ON_FILE, { joinedDaysAgo: 8 }),
+    rsvp(cast.takeshi, CHARGED, { joinedDaysAgo: 7 }),
+    rsvp(cast.noah, DECLINED, { joinedDaysAgo: 6 }),
+    rsvp(cast.saki, NEEDS_AUTHENTICATION, { joinedDaysAgo: 5 }),
+    rsvp(cast.ken, HOLD, { joinedDaysAgo: 4 }),
+    rsvp(cast.rina, CARD_ON_FILE, { joinedDaysAgo: 3 }),
+    rsvp(cast.emma, CARD_ON_FILE, { joinedDaysAgo: 3 }),
+    rsvp(cast.jun, CARD_ON_FILE, { joinedDaysAgo: 2 }),
+  ];
+  const mine =
+    variant === "player-declined"
+      ? [rsvp(me, DECLINED, { joinedDaysAgo: 1 })]
+      : variant === "player-confirm"
+        ? [rsvp(me, NEEDS_AUTHENTICATION, { joinedDaysAgo: 1 })]
+        : [];
+  world = { variant, viewer, rsvps: [...others, ...mine] };
+  return world;
+}
+
+const ensure = (variant) => (world && world.variant === variant ? world : resetWorld(variant));
+
+// --- Mocks -------------------------------------------------------------------
+
+const connection = (nodes) => ({ ...emptyConnection, edges: nodes.map((node) => ({ cursor: node.id, node })) });
+
+function sundayEvent(w) {
+  return {
+    id: EVENT_ID,
+    title: sunday.title,
+    details: "Open play, rotating partners, games to 11. Balls provided. ¥1,500 collected after the session.",
+    startDate: tokyoAt(daysUntil(SUNDAY), 10),
+    endDate: tokyoAt(daysUntil(SUNDAY), 12),
+    timezone: "Asia/Tokyo",
+    maxRsvps: 12,
+    price: PRICE,
+    // Aki's Stripe account collects, so charge actions are offered.
+    chargesEnabled: true,
+    listed: true,
+    deleted: null,
+    shadow: false,
+    externalUrl: null,
+    minRating: null,
+    cancelDeadline: null,
+    viewerIsAdmin: w.viewer.id === host.id,
+    viewerIsBanned: false,
+    smartRsvpThreshold: null,
+    club: null,
+    activity: { id: "Activity_pickleball", name: "Pickleball", slug: "pickleball" },
+    tags: ["rec"],
+    owner: { id: host.id },
+    location: {
+      id: "Location_shibaura",
+      name: "Shibaura Sports Court",
+      details: "Indoor, 4 courts on B1. Bring indoor shoes.",
+      address: "3-2-1 Shibaura, Minato-ku, Tokyo",
+      links: [],
+      coords: { lat: 35.641, lng: 139.748 },
+    },
+    rsvps: connection(
+      w.rsvps.map((r) => ({
+        id: r.id,
+        listType: r.listType,
+        joinTime: r.joinTime,
+        message: null,
+        user: { id: r.user.id },
+        payment: r.payment,
+        rating: { id: `Rating_${r.user.id}_sunday`, mu: 22, sigma: 4, ordinal: 10 },
+      })),
+    ),
+  };
+}
+
+const byPaymentId = (w, paymentId) => w.rsvps.find((r) => r.payment?.id === paymentId);
+const byRsvpId = (w, rsvpId) => w.rsvps.find((r) => r.id === rsvpId);
+const viewerRsvp = (w) => w.rsvps.find((r) => r.user.id === w.viewer.id);
+const requireAdmin = (w) => (w.viewer.id === host.id ? null : [{ message: "Only event admins can do that" }]);
+
+// The organizer's charge of one saved card (or capture of a hold), as the
+// bank answers it: charged, refused pending the player (6) or declined (3).
+function charge(r) {
+  const bank = banks[r.user.id] ?? {};
+  if (bank.authenticate) {
+    setStatus(r, NEEDS_AUTHENTICATION);
+    return {
+      error: `The card issuer asks the player to authenticate this payment (3-D Secure); they can complete it from the event page.`,
+    };
+  }
+  if (bank.decline) {
+    setStatus(r, DECLINED);
+    return { error: `Stripe error: ${bank.decline}` };
+  }
+  setStatus(r, CHARGED);
+  return { error: null };
+}
+
+/** Builds a scenario's mocks for one variant; the world is created on first use. */
+export function worldMocks(variant) {
+  const w = () => ensure(variant);
+  return {
+    Query: {
+      viewer: {},
+      event: (_source, args) => (args.id === EVENT_ID ? sundayEvent(w()) : null),
+      user: (_source, args) => (directory[args.id] ? { id: args.id } : null),
+    },
+    Viewer: () =>
+      signedInViewer({
+        userId: w().viewer.id,
+        // Everyone in this world has a card on file.
+        savedCard: { brand: "visa", last4: "4242", expMonth: 12, expYear: 2031 },
+      }),
+    User: (source) =>
+      directory[source.id]
+        ? { ...directory[source.id], stripeAccountId: source.id === host.id ? "acct_mock" : null, stripeChargesEnabled: source.id === host.id }
+        : {},
+    Mutation: {
+      // --- The player's side ---------------------------------------------
+      // Saving a different card supersedes the old payment: the server would
+      // open Stripe's card form; without Stripe the mock records the card as
+      // saved (the "setup Stripe had already completed" answer, no client
+      // secret), and the page refreshes into the card-on-file state.
+      setupRsvpPaymentMethod: (_source, args) => {
+        const r = byRsvpId(w(), args.rsvpId);
+        if (!r) return { errors: [{ message: "RSVP not found" }], payment: null, clientSecret: null, connectedAccountId: null };
+        r.payment = payment(CARD_ON_FILE);
+        return { errors: null, payment: r.payment, clientSecret: null, connectedAccountId: null };
+      },
+      useSavedPaymentMethod: (_source, args) => {
+        const r = byRsvpId(w(), args.rsvpId);
+        if (r) r.payment = payment(CARD_ON_FILE);
+        return { errors: null, rsvp: r && { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
+      },
+      // The 3-D Secure step. The server hands out a SetupIntent re-authenticating
+      // the card on file; the mock's secret has no intent behind it, so the
+      // modal opens but Stripe.js refuses Confirm. A payment that no longer
+      // needs it is answered as the server would.
+      authenticateRsvpPayment: (_source, args) => {
+        const r = byRsvpId(w(), args.rsvpId);
+        if (!r || r.user.id !== w().viewer.id) return { errors: [{ message: "Not your RSVP" }] };
+        if (r.payment?.status === CHARGED) return { errors: [{ message: "Payment has already been charged" }] };
+        if (r.payment?.status !== NEEDS_AUTHENTICATION) return { errors: [{ message: "Payment does not need authentication" }] };
+        return { errors: null, step: "setup", clientSecret: "seti_mock_secret_mock", connectedAccountId: null, payment: r.payment };
+      },
+      confirmRsvpPaymentAuthentication: (_source, args) => {
+        const r = byRsvpId(w(), args.rsvpId);
+        if (!r) return { errors: [{ message: "RSVP not found" }] };
+        setStatus(r, CHARGED);
+        return { errors: null, step: null, clientSecret: null, connectedAccountId: null, payment: r.payment };
+      },
+      leaveEvent: () => {
+        const r = viewerRsvp(w());
+        if (r) w().rsvps = w().rsvps.filter((x) => x !== r);
+        return { errors: null, eventIds: r ? [r.id] : [] };
+      },
+      joinEvent: () => {
+        const existing = viewerRsvp(w());
+        const r = existing ?? rsvp(w().viewer, null, { joinedDaysAgo: 0 });
+        if (!existing) w().rsvps.push(r);
+        return { errors: null, edge: { cursor: r.id, node: { id: r.id, listType: 0, user: { id: r.user.id }, rating: null, payment: r.payment } } };
+      },
+      // --- The organizer's side ------------------------------------------
+      captureRsvpPayment: (_source, args) => {
+        const errors = requireAdmin(w());
+        if (errors) return { errors, payment: null };
+        const r = byPaymentId(w(), args.paymentId);
+        if (!r) return { errors: [{ message: "Payment not found" }], payment: null };
+        if (r.payment.status === NEEDS_AUTHENTICATION) return { errors: [{ message: "Payment needs the player's authentication" }], payment: r.payment };
+        if (!r.payment.chargeable) return { errors: [{ message: "Payment is not in a chargeable state" }], payment: r.payment };
+        const { error } = charge(r);
+        return { errors: error ? [{ message: error }] : null, payment: r.payment };
+      },
+      refundRsvpPayment: (_source, args) => {
+        const errors = requireAdmin(w());
+        if (errors) return { errors, payment: null };
+        const r = byPaymentId(w(), args.paymentId);
+        if (!r || r.payment.status !== CHARGED) return { errors: [{ message: "Payment must be captured before it can be refunded" }], payment: null };
+        setStatus(r, REFUNDED);
+        return { errors: null, payment: r.payment };
+      },
+      // Charge all: one card at a time in join order, saved cards and holds
+      // only (a declined card or one waiting on its player is skipped), each
+      // error under the player's name.
+      captureEventRsvpPayments: () => {
+        const errors = requireAdmin(w());
+        if (errors) return { errors, payments: null };
+        const touched = [];
+        const messages = [];
+        for (const r of [...w().rsvps].sort((a, b) => a.joinTime - b.joinTime)) {
+          if (!r.payment || !(r.payment.status === CARD_ON_FILE || r.payment.status === HOLD)) continue;
+          const { error } = charge(r);
+          touched.push(r.payment);
+          if (error) messages.push({ message: `${r.user.lineUsername}: ${error}` });
+        }
+        return { errors: messages.length ? messages : null, payments: touched };
+      },
+      deleteRsvpFromEvent: (_source, args) => {
+        const r = w().rsvps.find((x) => x.user.id === args.userId);
+        if (r) w().rsvps = w().rsvps.filter((x) => x !== r);
+        return { errors: null, eventIds: r ? [r.id] : [] };
+      },
+      updateRsvpListType: (_source, { input }) => {
+        const r = byRsvpId(w(), input.rsvpId ?? input.id);
+        if (r) r.listType = input.listType;
+        return { errors: null, rsvp: r && { id: r.id, listType: r.listType } };
+      },
+    },
+  };
+}
