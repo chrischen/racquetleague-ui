@@ -245,11 +245,15 @@ function StripePaymentEmbed(props) {
 
 function StripePaymentEmbed$Authenticate(props) {
   var onClose = props.onClose;
+  var __onFailed = props.onFailed;
   var onSuccess = props.onSuccess;
   var amountLabel = props.amountLabel;
   var stripeAccountId = props.stripeAccountId;
   var clientSecret = props.clientSecret;
   var step = props.step;
+  var onFailed = __onFailed !== undefined ? __onFailed : (function () {
+        
+      });
   var stripePromise = React.useMemo((function () {
           return Core__Promise.$$catch(StripeJs.loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY, Caml_option.option_get(Core__Option.map(stripeAccountId, (function (stripeAccount) {
                                     return {
@@ -295,9 +299,10 @@ function StripePaymentEmbed$Authenticate(props) {
             var message = match.message;
             return Caml_option.some(message !== undefined ? message : t`The payment could not be confirmed`);
           });
-      return setProcessing(function (param) {
-                  return false;
-                });
+      setProcessing(function (param) {
+            return false;
+          });
+      return onFailed();
     } else if (match$1 !== undefined) {
       return onSuccess(match$1.id);
     } else if (match$2 !== undefined) {

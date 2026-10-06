@@ -172,16 +172,29 @@ accepted by your account (both red), each error under the player's name.
 Retry charge on Noah succeeds; Refund on Takeshi refunds; a charge on Saki
 is refused with "Payment needs the player's authentication".
 
-Two steps need Stripe.js and stop short in a mock. "Save a different card"
-(and "Use a different card") would open Stripe's card form; the mock records
-the card as saved instead (the server's "setup Stripe had already completed"
-answer, with no client secret) and the page refreshes into the joined state
-with a grey mark. "Confirm payment" opens the modal with the setup step, but
-there is no Stripe intent behind the mock's secret, so pressing Confirm shows
-Stripe's "No such setupintent" under the buttons: the modal and its error
-state, not the bank's challenge. For the real thing use `me-no-saved-card` on
-a priced event (Stripe test mode), or an organizer's charge against a card
-saved from Stripe's `4000 0027 6000 3184` (asks for authentication every time).
+Two steps run in Stripe.js and need a real intent behind them: the card form
+("Save a different card", "Use a different card") and the 3-D Secure step
+("Confirm payment"). Give the dev server a Stripe **test** secret key and the
+world makes those intents on Stripe test mode:
+
+```sh
+STRIPE_SECRET_KEY=sk_test_… yarn start   # the backend's .env has one
+```
+
+The card form then takes `4242 4242 4242 4242` (any future date, any CVC)
+and, since cards are saved with 3-D Secure asked for, shows Stripe's test
+challenge; "Confirm payment" opens the modal and Confirm shows the same
+challenge for a "3-D Secure 2 required" test card. **Complete** charges the
+payment (the footer goes back to the joined state, the mark turns green);
+**Fail** shows the bank's refusal under the buttons, and the next Confirm runs
+a fresh challenge — a failed intent is spent, exactly as on the server. A key
+that is not `sk_test_…` is ignored.
+
+Without a key the mock stops short: "Save a different card" records the card
+as saved at once (the server's "setup Stripe had already completed" answer)
+and the page refreshes into the joined state; "Confirm payment" opens the
+modal, but there is no intent behind the mock's secret, so Confirm shows
+Stripe's "No such setupintent".
 
 ### Writing one
 

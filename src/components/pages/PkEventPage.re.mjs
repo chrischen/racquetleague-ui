@@ -955,9 +955,8 @@ function PkEventPage$Inner(props) {
                               rsvpId
                             ];
                     });
-        } else {
-          return ;
         }
+        
       } else if (clientSecret !== undefined) {
         return setAuthenticationSecret(function (param) {
                     return [
@@ -967,11 +966,32 @@ function PkEventPage$Inner(props) {
                             rsvpId
                           ];
                   });
-      } else {
-        return ;
       }
+      
     }
-    
+    setAuthenticationSecret(function (param) {
+          
+        });
+  };
+  var startAuthentication = function (rsvpId) {
+    setAuthenticationError(function (param) {
+          
+        });
+    authenticatePayment({
+          rsvpId: rsvpId
+        }, undefined, undefined, undefined, (function (response, param) {
+            var r = response.authenticateRsvpPayment;
+            var errors = r.errors;
+            if (errors !== undefined) {
+              return Core__Option.forEach(errors[0], (function (e) {
+                            setAuthenticationError(function (param) {
+                                  return e.message;
+                                });
+                          }));
+            } else {
+              return openAuthenticationStep(rsvpId, r.step, r.clientSecret, r.connectedAccountId);
+            }
+          }), undefined, undefined);
   };
   var footerShown = Core__Option.isNone($$event.deleted) && Core__Option.isSome(viewerUser) && Caml_obj.notequal($$event.shadow, true);
   var chatInFooter = isJoined && footerShown;
@@ -1167,6 +1187,9 @@ function PkEventPage$Inner(props) {
                       }
                     }), undefined, undefined);
             }),
+          onFailed: (function () {
+              startAuthentication(rsvpId$1);
+            }),
           onClose: (function () {
               setAuthenticationSecret(function (param) {
                     
@@ -1359,25 +1382,7 @@ function PkEventPage$Inner(props) {
                       authenticationError: match$13[0],
                       onAuthenticateClick: (function () {
                           Core__Option.forEach(viewerRsvpNode, (function (rsvp) {
-                                  var rsvpId = rsvp.id;
-                                  setAuthenticationError(function (param) {
-                                        
-                                      });
-                                  authenticatePayment({
-                                        rsvpId: rsvpId
-                                      }, undefined, undefined, undefined, (function (response, param) {
-                                          var r = response.authenticateRsvpPayment;
-                                          var errors = r.errors;
-                                          if (errors !== undefined) {
-                                            return Core__Option.forEach(errors[0], (function (e) {
-                                                          setAuthenticationError(function (param) {
-                                                                return e.message;
-                                                              });
-                                                        }));
-                                          } else {
-                                            return openAuthenticationStep(rsvpId, r.step, r.clientSecret, r.connectedAccountId);
-                                          }
-                                        }), undefined, undefined);
+                                  startAuthentication(rsvp.id);
                                 }));
                         }),
                       cardDeclined: viewerCardDeclined,

@@ -854,9 +854,10 @@ module Inner = {
         )->RescriptRelay.Disposable.ignore
       }
 
-    // Opens the 3-D Secure step the server handed out, if any. No step means
-    // the payment went through: the mutation's payment selection updates
-    // the row and the footer follows.
+    // Opens the 3-D Secure step the server handed out, if any — or moves an
+    // open modal onto it. No step means the payment went through: the
+    // mutation's payment selection updates the row, the footer follows and
+    // the modal, if open, closes.
     let openAuthenticationStep = (
       ~rsvpId,
       ~step: option<RelaySchemaAssets_graphql.enum_AuthenticationStep>,
@@ -878,7 +879,7 @@ module Inner = {
           connectedAccountId,
           rsvpId,
         )))
-      | _ => ()
+      | _ => setAuthenticationSecret(_ => None)
       }
 
     // Asks the server what the player must authenticate and opens it.
@@ -1196,6 +1197,9 @@ module Inner = {
                 }
               })->RescriptRelay.Disposable.ignore
             }}
+            // A failed challenge spends the intent: ask for the next one,
+            // which replaces the secret under the open modal.
+            onFailed={() => startAuthentication(rsvpId)}
             onClose={() => setAuthenticationSecret(_ => None)}
           />
         | None => React.null

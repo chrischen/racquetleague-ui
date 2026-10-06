@@ -257,6 +257,10 @@ module Authenticate = {
     ~amountLabel: option<string>=?,
     // Receives the intent id once Stripe reports it succeeded.
     ~onSuccess: string => unit,
+    // The challenge failed or was abandoned. A failed intent is spent (its
+    // card is detached), so the page asks the server for the next step and
+    // hands the new secret down; the error stays on screen meanwhile.
+    ~onFailed: unit => unit=() => (),
     ~onClose: unit => unit,
   ) => {
     let stripePromise = React.useMemo1(
@@ -295,6 +299,7 @@ module Authenticate = {
             },
           ))
           setProcessing(_ => false)
+          onFailed()
         | (None, Some({id}), _) | (None, _, Some({id})) => onSuccess(id)
         | (None, None, None) => setProcessing(_ => false)
         }

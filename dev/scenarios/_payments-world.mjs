@@ -15,12 +15,52 @@
 //
 // The player scenarios make you Mika, with your own payment in one of those
 // states; the host scenario makes you Aki. The mutations answer the way the
-// server does, as far as a mock can without Stripe: charges, refunds and
-// saved cards change the world, which is kept in memory until the scenario is
-// activated again (like merge-events), so the page refreshes into the new
-// state. The two steps that need Stripe.js are documented in the README.
+// server does: charges, refunds and saved cards change the world, which is
+// kept in memory until the scenario is activated again (like merge-events),
+// so the page refreshes into the new state.
+//
+// Two steps run in Stripe.js, in the browser, and need a real intent behind
+// them: saving a card (the card form) and the 3-D Secure step. With a Stripe
+// *test* secret key in the dev server's environment (STRIPE_SECRET_KEY,
+// sk_test_…) the world makes those intents on Stripe test mode, so the form
+// takes 4242 4242 4242 4242 and the challenge shows Stripe's test dialog.
+// Without one, the mock records the outcome as if the step had succeeded.
 import { cast, me, tokyoAt } from "./_invites-world.mjs";
 import { emptyConnection, signedInViewer } from "./_shared.mjs";
+
+// --- Stripe test mode --------------------------------------------------------
+
+const stripeTestKey = (process.env.STRIPE_SECRET_KEY ?? "").startsWith("sk_test_")
+  ? process.env.STRIPE_SECRET_KEY
+  : null;
+
+async function stripeRequest(method, path, params) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method,
+    headers: {
+      authorization: `Basic ${Buffer.from(`${stripeTestKey}:`).toString("base64")}`,
+      ...(params ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+    },
+    body: params ? new URLSearchParams(params) : undefined,
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error?.message ?? `Stripe answered ${res.status}`);
+  return json;
+}
+
+// A SetupIntent as the server makes one: off-session usage with 3-D Secure
+// asked for outright. `paymentMethod` attaches a card up front for the
+// re-authentication step, where the player confirms without re-entering it.
+const createSetupIntent = (metadata, { paymentMethod } = {}) =>
+  stripeRequest("POST", "setup_intents", {
+    usage: "off_session",
+    "payment_method_types[]": "card",
+    "payment_method_options[card][request_three_d_secure]": "any",
+    ...(paymentMethod ? { payment_method: paymentMethod } : {}),
+    ...Object.fromEntries(Object.entries(metadata).map(([k, v]) => [`metadata[${k}]`, v])),
+  });
+
+const retrieveSetupIntent = (id) => stripeRequest("GET", `setup_intents/${id}`);
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -217,15 +257,42 @@ export function worldMocks(variant) {
         : {},
     Mutation: {
       // --- The player's side ---------------------------------------------
-      // Saving a different card supersedes the old payment: the server would
-      // open Stripe's card form; without Stripe the mock records the card as
-      // saved (the "setup Stripe had already completed" answer, no client
-      // secret), and the page refreshes into the card-on-file state.
-      setupRsvpPaymentMethod: (_source, args) => {
+      // Saving a different card supersedes the old payment. With a Stripe
+      // test key the card form opens on a real SetupIntent and the confirm
+      // below records it; without one the mock records the card as saved at
+      // once (the server's "setup Stripe had already completed" answer, no
+      // client secret) and the page refreshes into the card-on-file state.
+      setupRsvpPaymentMethod: async (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
         if (!r) return { errors: [{ message: "RSVP not found" }], payment: null, clientSecret: null, connectedAccountId: null };
+        if (stripeTestKey) {
+          try {
+            const intent = await createSetupIntent({ rsvpId: r.id, scenario: w().variant });
+            r.pendingSetup = { id: intent.id, payment: payment(4) };
+            return { errors: null, payment: r.pendingSetup.payment, clientSecret: intent.client_secret, connectedAccountId: null };
+          } catch (e) {
+            return { errors: [{ message: `Stripe error: ${e.message}` }], payment: null, clientSecret: null, connectedAccountId: null };
+          }
+        }
         r.payment = payment(CARD_ON_FILE);
         return { errors: null, payment: r.payment, clientSecret: null, connectedAccountId: null };
+      },
+      // After Stripe.js confirmed the card form's SetupIntent: the new card
+      // becomes the RSVP's payment, superseding the old row.
+      confirmRsvpPaymentMethod: async (_source, args) => {
+        const r = byRsvpId(w(), args.rsvpId);
+        if (!r || r.pendingSetup?.id !== args.setupIntentId) {
+          return { errors: [{ message: "Setup intent ID does not match" }], rsvp: null, clientSecret: null, connectedAccountId: null };
+        }
+        if (stripeTestKey) {
+          const intent = await retrieveSetupIntent(args.setupIntentId);
+          if (intent.status !== "succeeded") {
+            return { errors: [{ message: `Card has not been saved: ${intent.status}` }], rsvp: null, clientSecret: null, connectedAccountId: null };
+          }
+        }
+        r.payment = { ...r.pendingSetup.payment, status: CARD_ON_FILE, chargeable: true };
+        delete r.pendingSetup;
+        return { errors: null, rsvp: { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
       },
       useSavedPaymentMethod: (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
@@ -233,19 +300,56 @@ export function worldMocks(variant) {
         return { errors: null, rsvp: r && { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
       },
       // The 3-D Secure step. The server hands out a SetupIntent re-authenticating
-      // the card on file; the mock's secret has no intent behind it, so the
-      // modal opens but Stripe.js refuses Confirm. A payment that no longer
-      // needs it is answered as the server would.
-      authenticateRsvpPayment: (_source, args) => {
+      // the card on file. With a Stripe test key that is a real one, carrying
+      // Stripe's "3-D Secure 2 required" test card, so Confirm shows the test
+      // challenge; without one the secret has no intent behind it and Stripe.js
+      // refuses Confirm. A payment that no longer needs it is answered as the
+      // server would.
+      authenticateRsvpPayment: async (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
         if (!r || r.user.id !== w().viewer.id) return { errors: [{ message: "Not your RSVP" }] };
         if (r.payment?.status === CHARGED) return { errors: [{ message: "Payment has already been charged" }] };
         if (r.payment?.status !== NEEDS_AUTHENTICATION) return { errors: [{ message: "Payment does not need authentication" }] };
+        if (stripeTestKey) {
+          try {
+            // As the server decides from the intent on the row: one the
+            // player passed is charged now (a reload after the challenge),
+            // one still open is handed back, one they failed is replaced —
+            // Stripe detaches its card, so it cannot be confirmed again.
+            if (r.reauth) {
+              const status = (await retrieveSetupIntent(r.reauth.id)).status;
+              if (status === "succeeded") {
+                delete r.reauth;
+                setStatus(r, CHARGED);
+                return { errors: null, step: null, clientSecret: null, connectedAccountId: null, payment: r.payment };
+              }
+              if (status !== "requires_confirmation" && status !== "requires_action") delete r.reauth;
+            }
+            if (!r.reauth) {
+              const intent = await createSetupIntent(
+                { rsvpId: r.id, paymentId: r.payment.id, scenario: w().variant },
+                { paymentMethod: "pm_card_threeDSecure2Required" },
+              );
+              r.reauth = { id: intent.id, clientSecret: intent.client_secret };
+            }
+          } catch (e) {
+            return { errors: [{ message: `Stripe error: ${e.message}` }] };
+          }
+          return { errors: null, step: "setup", clientSecret: r.reauth.clientSecret, connectedAccountId: null, payment: r.payment };
+        }
         return { errors: null, step: "setup", clientSecret: "seti_mock_secret_mock", connectedAccountId: null, payment: r.payment };
       },
-      confirmRsvpPaymentAuthentication: (_source, args) => {
+      // After the challenge: the card is authenticated, so the organizer's
+      // charge goes through off-session and the payment is charged.
+      confirmRsvpPaymentAuthentication: async (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
         if (!r) return { errors: [{ message: "RSVP not found" }] };
+        if (stripeTestKey && args.setupIntentId) {
+          if (r.reauth?.id !== args.setupIntentId) return { errors: [{ message: "Setup intent ID does not match" }] };
+          const intent = await retrieveSetupIntent(args.setupIntentId);
+          if (intent.status !== "succeeded") return { errors: [{ message: `Card has not been authenticated: ${intent.status}` }] };
+          delete r.reauth;
+        }
         setStatus(r, CHARGED);
         return { errors: null, step: null, clientSecret: null, connectedAccountId: null, payment: r.payment };
       },
