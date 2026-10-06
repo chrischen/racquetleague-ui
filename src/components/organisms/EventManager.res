@@ -1028,6 +1028,14 @@ let make = (
   let (historyRevision, setHistoryRevision) = React.useState(() => 0)
   let bumpHistoryRevision = () => setHistoryRevision(prev => prev + 1)
 
+  // Bumped whenever the *roster* changes — a player checked in or out, a
+  // guest added or removed. The rounds ahead were drawn for a different set of
+  // players, so they are stale for every strategy, not only the
+  // skill-sensitive ones. Separate from `historyRevision` so each can carry
+  // its own rule; a counter so two check-ins in a row both count.
+  let (rosterRevision, setRosterRevision) = React.useState(() => 0)
+  let bumpRosterRevision = () => setRosterRevision(prev => prev + 1)
+
   // Only the newest generation request may write to `rounds`. Without this a
   // slow first solve — the one that also waits on the ~3 MB wasm download — can
   // land after a later request and overwrite it with a stale draw.
@@ -1642,9 +1650,11 @@ let make = (
     })
   }
 
-  // Toggle player check-in
+  // Toggle player check-in. The rounds ahead are redrawn for the new roster
+  // (see rosterRevision); `isDirty` keeps the button lit meanwhile.
   let handleToggleCheckin = (playerId: string) => {
     setIsDirty(_ => true)
+    bumpRosterRevision()
     setCheckedInPlayerIds(prev => {
       let newSet = Set.fromArray(prev->Set.values->Array.fromIterator)
       if prev->Set.has(playerId) {
@@ -1945,6 +1955,53 @@ let make = (
     ->ignore
   }
 
+  // Redraws the rounds after the current one for the state as it is now,
+  // keeping what has been played. Shared by the two triggers below; never
+  // clobbers scores someone has already entered for a future round (the
+  // button stays lit for a manual decision instead).
+  //
+  // Declared here rather than with the other effects because it needs the async
+  // generator above.
+  let autoRegenerateFutureRounds = (~reason: string) =>
+    if !futureRoundsHaveScores {
+      Js.log("Auto-regenerating future rounds: " ++ reason)
+      let token = beginGeneration()
+      let pastAndCurrentRounds = rounds->Array.filterWithIndex((_, i) => i + 1 <= currentRoundInt)
+
+      // On the solver path this is seconds of real work, so show the same
+      // pending state a manual generation does rather than doing it silently.
+      setIsGenerating(_ => true)
+
+      // Wait for the frame carrying the click that caused this to be drawn.
+      // Otherwise the click appears to do nothing until the whole
+      // regeneration finishes.
+      SolverRounds.afterPaint()
+      ->Promise.then(() =>
+        generateRoundBlock(
+          ~startRoundIndex=currentRoundInt,
+          ~completedRounds=pastAndCurrentRounds,
+          ~numberOfRounds=10,
+        )
+      )
+      ->Promise.thenResolve(newRounds =>
+        if isLatestGeneration(token) {
+          updateRounds(_ => Array.concat(pastAndCurrentRounds, newRounds))
+        }
+      )
+      ->Promise.catch(err => {
+        Js.Console.error2("[EventManager] auto-regeneration failed:", err)
+        Promise.resolve()
+      })
+      ->Promise.finally(() =>
+        if isLatestGeneration(token) {
+          setIsGenerating(_ => false)
+        }
+      )
+      ->ignore
+
+      setIsDirty(_ => false)
+    }
+
   // Auto-regenerate future rounds when recorded history changes — a score
   // entered, a match deleted, a seed adjusted.
   //
@@ -1952,9 +2009,6 @@ let make = (
   // fires on settings changes, and regenerating there applied a newly picked
   // strategy before the user pressed "Update Rounds Below", leaving that button
   // with nothing left to do.
-  //
-  // Declared here rather than with the other effects because it needs the async
-  // generator above.
   React.useEffect1(() => {
     if historyRevision > 0 && currentRoundInt > -1 {
       let shouldAutoRegenerate = switch strategy {
@@ -1975,48 +2029,31 @@ let make = (
       | RoundRobin | Random | DUPR | NoveltyRoundRobin => false
       }
 
-      // Never clobber scores someone has already entered for a future round.
-      if shouldAutoRegenerate && !futureRoundsHaveScores {
-        Js.log("Auto-regenerating future rounds after current round changes")
-        let token = beginGeneration()
-        let pastAndCurrentRounds = rounds->Array.filterWithIndex((_, i) => i + 1 <= currentRoundInt)
-
-        // On the solver path this is seconds of real work, so show the same
-        // pending state a manual generation does rather than doing it silently.
-        setIsGenerating(_ => true)
-
-        // Wait for the frame carrying the score the user just picked to be
-        // drawn. Otherwise their click appears to do nothing until the whole
-        // regeneration finishes.
-        SolverRounds.afterPaint()
-        ->Promise.then(() =>
-          generateRoundBlock(
-            ~startRoundIndex=currentRoundInt,
-            ~completedRounds=pastAndCurrentRounds,
-            ~numberOfRounds=10,
-          )
-        )
-        ->Promise.thenResolve(newRounds =>
-          if isLatestGeneration(token) {
-            updateRounds(_ => Array.concat(pastAndCurrentRounds, newRounds))
-          }
-        )
-        ->Promise.catch(err => {
-          Js.Console.error2("[EventManager] auto-regeneration failed:", err)
-          Promise.resolve()
-        })
-        ->Promise.finally(() =>
-          if isLatestGeneration(token) {
-            setIsGenerating(_ => false)
-          }
-        )
-        ->ignore
-
-        setIsDirty(_ => false)
+      if shouldAutoRegenerate {
+        autoRegenerateFutureRounds(~reason="current round changed")
       }
     }
     None
   }, [historyRevision])
+
+  // Auto-regenerate future rounds when the roster changes — a player checked
+  // in or out, a guest added or removed. Every strategy qualifies: a player
+  // who has left is still drawn into the rounds ahead, and one who has just
+  // arrived is not in them, whatever the strategy. Only once rounds exist;
+  // before the first Generate, check-ins just assemble the pool. The arrivals
+  // at the start of a night come in bursts, so a short wait coalesces them
+  // into one redraw rather than a solver run per tap.
+  React.useEffect1(() => {
+    if rosterRevision > 0 && rounds->Array.length > 0 {
+      let timer = Js.Global.setTimeout(
+        () => autoRegenerateFutureRounds(~reason="roster changed"),
+        600,
+      )
+      Some(() => Js.Global.clearTimeout(timer))
+    } else {
+      None
+    }
+  }, [rosterRevision])
 
   // Handle court count change
   let handleCourtCountChange = (count: int) => {
@@ -2424,6 +2461,11 @@ let make = (
       updatedCheckedInIds->Array.concat(newGuestIds),
     )
 
+    // They are checked in, so the rounds ahead are redrawn with them.
+    if newGuests->Array.length > 0 {
+      bumpRosterRevision()
+    }
+
     // Close modal
     setShowAddGuestsModal(_ => false)
   }
@@ -2476,8 +2518,9 @@ let make = (
       checkedInPlayerIds->Set.values->Array.fromIterator->Array.filter(id => id != playerId),
     )
 
-    // Mark as dirty to trigger regeneration
+    // The rounds ahead are redrawn without them (see rosterRevision).
     setIsDirty(_ => true)
+    bumpRosterRevision()
   }
 
   // Convert teams from NonEmptyArray to TeamManagementModal.teamData format

@@ -1136,21 +1136,31 @@ function EventManager(props) {
           return prev + 1 | 0;
         });
   };
+  var match$28 = React.useState(function () {
+        return 0;
+      });
+  var setRosterRevision = match$28[1];
+  var rosterRevision = match$28[0];
+  var bumpRosterRevision = function () {
+    setRosterRevision(function (prev) {
+          return prev + 1 | 0;
+        });
+  };
   var generationRequestRef = React.useRef(0);
   var beginGeneration = function () {
     generationRequestRef.current = generationRequestRef.current + 1 | 0;
     return generationRequestRef.current;
   };
-  var match$28 = React.useState(function () {
-        return {};
-      });
-  var setSolverMatchViolations = match$28[1];
-  var solverMatchViolations = match$28[0];
   var match$29 = React.useState(function () {
         return {};
       });
-  var setSolverRoundViolations = match$29[1];
-  var solverRoundViolations = match$29[0];
+  var setSolverMatchViolations = match$29[1];
+  var solverMatchViolations = match$29[0];
+  var match$30 = React.useState(function () {
+        return {};
+      });
+  var setSolverRoundViolations = match$30[1];
+  var solverRoundViolations = match$30[0];
   var setAndSaveSolverMatchViolations = function (updater) {
     setSolverMatchViolations(function (prev) {
           var next = updater(prev);
@@ -1165,61 +1175,61 @@ function EventManager(props) {
           return next;
         });
   };
-  var match$30 = React.useState(function () {
+  var match$31 = React.useState(function () {
         return true;
       });
-  var setSolverNoticeDismissed = match$30[1];
-  var match$31 = React.useState(function () {
+  var setSolverNoticeDismissed = match$31[1];
+  var match$32 = React.useState(function () {
         return [];
       });
-  var setRatingAdjustmentHistory = match$31[1];
-  var ratingAdjustmentHistory = match$31[0];
-  var match$32 = React.useState(function () {
+  var setRatingAdjustmentHistory = match$32[1];
+  var ratingAdjustmentHistory = match$32[0];
+  var match$33 = React.useState(function () {
         return {};
       });
-  var setRatingBaseline = match$32[1];
-  var ratingBaseline = match$32[0];
-  var match$33 = React.useState(function () {
+  var setRatingBaseline = match$33[1];
+  var ratingBaseline = match$33[0];
+  var match$34 = React.useState(function () {
         return false;
       });
-  var setHydrated = match$33[1];
-  var hydrated = match$33[0];
-  var match$34 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
-      });
-  var setTeams = match$34[1];
-  var teams = match$34[0];
+  var setHydrated = match$34[1];
+  var hydrated = match$34[0];
   var match$35 = React.useState(function () {
         return Util.NonEmptyArray.empty;
       });
-  var setAntiTeams = match$35[1];
-  var antiTeams = match$35[0];
+  var setTeams = match$35[1];
+  var teams = match$35[0];
   var match$36 = React.useState(function () {
-        return [];
+        return Util.NonEmptyArray.empty;
       });
-  var setTeamNames = match$36[1];
-  var teamNames = match$36[0];
+  var setAntiTeams = match$36[1];
+  var antiTeams = match$36[0];
   var match$37 = React.useState(function () {
         return [];
       });
-  var setAntiTeamNames = match$37[1];
-  var antiTeamNames = match$37[0];
+  var setTeamNames = match$37[1];
+  var teamNames = match$37[0];
   var match$38 = React.useState(function () {
+        return [];
+      });
+  var setAntiTeamNames = match$38[1];
+  var antiTeamNames = match$38[0];
+  var match$39 = React.useState(function () {
         return false;
       });
-  var setTeamManagementOpen = match$38[1];
-  var match$39 = React.useState(function () {
+  var setTeamManagementOpen = match$39[1];
+  var match$40 = React.useState(function () {
         
       });
-  var setPlayerSettingsOpen = match$39[1];
-  var match$40 = React.useState(function () {
-        return false;
-      });
-  var setShowFullScreenRound = match$40[1];
+  var setPlayerSettingsOpen = match$40[1];
   var match$41 = React.useState(function () {
         return false;
       });
-  var setShowPrintableDraws = match$41[1];
+  var setShowFullScreenRound = match$41[1];
+  var match$42 = React.useState(function () {
+        return false;
+      });
+  var setShowPrintableDraws = match$42[1];
   var teamConstraints = React.useMemo((function () {
           var teamsArray = Util.NonEmptyArray.toArray(teams);
           if (teamsArray.length > 0) {
@@ -1687,6 +1697,7 @@ function EventManager(props) {
     setIsDirty(function (param) {
           return true;
         });
+    bumpRosterRevision();
     setCheckedInPlayerIds(function (prev) {
           var newSet = new Set(Array.from(prev.values()));
           if (prev.has(playerId)) {
@@ -1897,6 +1908,42 @@ function EventManager(props) {
           
         });
   };
+  var autoRegenerateFutureRounds = function (reason) {
+    if (futureRoundsHaveScores) {
+      return ;
+    }
+    console.log("Auto-regenerating future rounds: " + reason);
+    var token = beginGeneration();
+    var pastAndCurrentRounds = rounds.filter(function (param, i) {
+          return (i + 1 | 0) <= currentRoundInt;
+        });
+    setIsGenerating(function (param) {
+          return true;
+        });
+    Core__Promise.$$catch(SolverRounds.afterPaint().then(function () {
+                  return generateRoundBlock(currentRoundInt, pastAndCurrentRounds, 10);
+                }).then(function (newRounds) {
+                if (generationRequestRef.current === token) {
+                  return updateRounds(function (param) {
+                              return pastAndCurrentRounds.concat(newRounds);
+                            });
+                }
+                
+              }), (function (err) {
+              console.error("[EventManager] auto-regeneration failed:", err);
+              return Promise.resolve();
+            })).finally(function () {
+          if (generationRequestRef.current === token) {
+            return setIsGenerating(function (param) {
+                        return false;
+                      });
+          }
+          
+        });
+    setIsDirty(function (param) {
+          return false;
+        });
+  };
   React.useEffect((function () {
           if (historyRevision > 0 && currentRoundInt > -1) {
             var shouldAutoRegenerate;
@@ -1910,43 +1957,24 @@ function EventManager(props) {
               default:
                 shouldAutoRegenerate = true;
             }
-            if (shouldAutoRegenerate && !futureRoundsHaveScores) {
-              console.log("Auto-regenerating future rounds after current round changes");
-              var token = beginGeneration();
-              var pastAndCurrentRounds = rounds.filter(function (param, i) {
-                    return (i + 1 | 0) <= currentRoundInt;
-                  });
-              setIsGenerating(function (param) {
-                    return true;
-                  });
-              Core__Promise.$$catch(SolverRounds.afterPaint().then(function () {
-                            return generateRoundBlock(currentRoundInt, pastAndCurrentRounds, 10);
-                          }).then(function (newRounds) {
-                          if (generationRequestRef.current === token) {
-                            return updateRounds(function (param) {
-                                        return pastAndCurrentRounds.concat(newRounds);
-                                      });
-                          }
-                          
-                        }), (function (err) {
-                        console.error("[EventManager] auto-regeneration failed:", err);
-                        return Promise.resolve();
-                      })).finally(function () {
-                    if (generationRequestRef.current === token) {
-                      return setIsGenerating(function (param) {
-                                  return false;
-                                });
-                    }
-                    
-                  });
-              setIsDirty(function (param) {
-                    return false;
-                  });
+            if (shouldAutoRegenerate) {
+              autoRegenerateFutureRounds("current round changed");
             }
             
           }
           
         }), [historyRevision]);
+  React.useEffect((function () {
+          if (!(rosterRevision > 0 && rounds.length > 0)) {
+            return ;
+          }
+          var timer = setTimeout((function () {
+                  autoRegenerateFutureRounds("roster changed");
+                }), 600);
+          return (function () {
+                    clearTimeout(timer);
+                  });
+        }), [rosterRevision]);
   var handleCourtCountChange = function (count) {
     setCourtCount(function (param) {
           return count;
@@ -2347,6 +2375,9 @@ function EventManager(props) {
           return g.id;
         });
     EventManagerPersistence.saveCheckedInPlayerIds(data.id, updatedCheckedInIds.concat(newGuestIds));
+    if (newGuests.length > 0) {
+      bumpRosterRevision();
+    }
     setShowAddGuestsModal(function (param) {
           return false;
         });
@@ -2363,7 +2394,7 @@ function EventManager(props) {
               };
       });
   var tmp;
-  if (match$40[0]) {
+  if (match$41[0]) {
     var currentRoundMatches = Core__Option.getOr(displayRounds[currentRoundInt - 1 | 0], []);
     tmp = JsxRuntime.jsx(FullScreenRoundView.make, {
           matches: currentRoundMatches,
@@ -2589,7 +2620,7 @@ function EventManager(props) {
                                       }));
                               })
                           }) : null,
-                    match$30[0] ? null : JsxRuntime.jsxs("div", {
+                    match$31[0] ? null : JsxRuntime.jsxs("div", {
                             children: [
                               JsxRuntime.jsx(LucideReact.AlertTriangle, {
                                     className: "w-4 h-4 mt-0.5 shrink-0"
@@ -2800,7 +2831,7 @@ function EventManager(props) {
   }
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
-                match$38[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
+                match$39[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
                         teams: teamsAsData,
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
@@ -2882,7 +2913,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                Core__Option.getOr(Core__Option.map(match$39[0], (function (player) {
+                Core__Option.getOr(Core__Option.map(match$40[0], (function (player) {
                             var isGuest = Core__Option.isNone(player.data);
                             if (isGuest) {
                               return JsxRuntime.jsx(PlayerSettingsModal.make, {
@@ -2953,6 +2984,7 @@ function EventManager(props) {
                                               setIsDirty(function (param) {
                                                     return true;
                                                   });
+                                              bumpRosterRevision();
                                             })
                                         });
                             } else {
@@ -3190,7 +3222,7 @@ function EventManager(props) {
                       ],
                       className: "min-h-screen bg-slate-50 flex flex-col"
                     }),
-                match$41[0] ? JsxRuntime.jsx(PrintableDraws.make, {
+                match$42[0] ? JsxRuntime.jsx(PrintableDraws.make, {
                         rounds: displayRounds.map(function (roundMatches, roundIdx) {
                               return {
                                       roundNumber: roundIdx + 1 | 0,

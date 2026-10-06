@@ -100,6 +100,30 @@ export const RoundInProgress: Story = {
   },
 };
 
+/** Checking a player out mid-evening redraws the rounds ahead without them;
+    the round in play is left alone. Daniel sits on court 2 of round 3 and
+    played round 1; after he leaves he is still in round 1, no longer in any
+    round after the current one. */
+export const CheckOutRedrawsAhead: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("ACTIVE ROUND", {}, mounted)).toBeVisible();
+    // Round 1 is folded and the check-in panel closed, so Daniel shows once:
+    // court 2 of round 3.
+    await waitFor(() => expect(canvas.getAllByText(/Daniel Kim/)).toHaveLength(1));
+    await userEvent.click(canvas.getByRole("button", { name: /Player Check-in/ }));
+    const daniel = await canvas.findByRole("button", { name: /Daniel Kim/ });
+    await expect(canvas.getAllByText(/Daniel Kim/)).toHaveLength(2);
+    await userEvent.click(daniel);
+    await expect(await canvas.findByText("17 of 22 checked in")).toBeVisible();
+    // The redraw waits a moment to coalesce a burst of check-ins, then runs:
+    // only his check-in row is left, no round ahead lists him.
+    await waitFor(() => expect(canvas.getAllByText(/Daniel Kim/)).toHaveLength(1), { timeout: 5000 });
+    await expect(canvas.getByRole("button", { name: /Daniel Kim/ })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: /Advance to Round 3/ })).toBeVisible();
+  },
+};
+
 /** The last round is in: every court scored, three results still to sync. */
 export const NightFinished: Story = {
   args: { state: "nightFinished" },
