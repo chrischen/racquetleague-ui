@@ -251,6 +251,14 @@ let make = (
                 <DropdownItem onClick={_ => onRefundPayment(paymentId)}>
                   {t`Refund payment`}
                 </DropdownItem>
+              // 6: the issuer wants the player (3-D Secure). Nothing the
+              // organizer can do but wait; say so instead of offering a retry
+              // the issuer would refuse again.
+              | Some({status: 6}) =>
+                <DropdownHeader
+                  className="text-xs/5 text-amber-600 dark:text-amber-400 max-w-56">
+                  {t`Waiting for the player to authenticate the payment (3-D Secure)`}
+                </DropdownHeader>
               | _ => React.null
               }}
             </>

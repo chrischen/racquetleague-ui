@@ -61,6 +61,8 @@ var base = {
   isUnpaid: false,
   savedCard: undefined,
   savedCardError: undefined,
+  needsAuthentication: false,
+  authenticationError: undefined,
   joinedMinutesAgo: undefined,
   price: undefined,
   isFull: false,
@@ -118,34 +120,49 @@ function presetOf(state) {
     newrecord$5.signedIn = false;
     return newrecord$5;
   }
-  if (state === "gracePeriod") {
+  if (state === "authenticationError") {
     var newrecord$6 = Caml_obj.obj_dup(newrecord);
-    newrecord$6.cancelDeadlineHours = 96;
-    newrecord$6.joinedMinutesAgo = 12;
+    newrecord$6.price = 1500;
+    newrecord$6.authenticationError = "The payment could not be confirmed";
+    newrecord$6.needsAuthentication = true;
+    newrecord$6.savedCard = visa;
     return newrecord$6;
+  }
+  if (state === "gracePeriod") {
+    var newrecord$7 = Caml_obj.obj_dup(newrecord);
+    newrecord$7.cancelDeadlineHours = 96;
+    newrecord$7.joinedMinutesAgo = 12;
+    return newrecord$7;
   }
   if (state === "unpaidNoCard") {
     return newrecord$2;
   }
-  if (state === "unpaidSavedCard") {
-    var newrecord$7 = Caml_obj.obj_dup(newrecord$2);
-    newrecord$7.savedCard = visa;
-    return newrecord$7;
-  }
-  if (state === "savedCardError") {
-    var newrecord$8 = Caml_obj.obj_dup(newrecord$2);
-    newrecord$8.savedCardError = "Your card was declined. Use a different card to hold your spot.";
+  if (state === "needsAuthentication") {
+    var newrecord$8 = Caml_obj.obj_dup(newrecord);
+    newrecord$8.price = 1500;
+    newrecord$8.needsAuthentication = true;
     newrecord$8.savedCard = visa;
     return newrecord$8;
   }
-  if (state === "waitlisted") {
-    var newrecord$9 = Caml_obj.obj_dup(newrecord$1);
-    newrecord$9.waitlistPosition = 2;
-    newrecord$9.waitlistCount = 3;
-    newrecord$9.joinedMinutesAgo = 90;
-    newrecord$9.isWaitlisted = true;
-    newrecord$9.isJoined = true;
+  if (state === "unpaidSavedCard") {
+    var newrecord$9 = Caml_obj.obj_dup(newrecord$2);
+    newrecord$9.savedCard = visa;
     return newrecord$9;
+  }
+  if (state === "savedCardError") {
+    var newrecord$10 = Caml_obj.obj_dup(newrecord$2);
+    newrecord$10.savedCardError = "Your card was declined. Use a different card to hold your spot.";
+    newrecord$10.savedCard = visa;
+    return newrecord$10;
+  }
+  if (state === "waitlisted") {
+    var newrecord$11 = Caml_obj.obj_dup(newrecord$1);
+    newrecord$11.waitlistPosition = 2;
+    newrecord$11.waitlistCount = 3;
+    newrecord$11.joinedMinutesAgo = 90;
+    newrecord$11.isWaitlisted = true;
+    newrecord$11.isJoined = true;
+    return newrecord$11;
   }
   if (state === "notJoined") {
     return base;
@@ -154,44 +171,45 @@ function presetOf(state) {
     return newrecord;
   }
   if (state === "deadlinePassed") {
-    var newrecord$10 = Caml_obj.obj_dup(newrecord);
-    newrecord$10.cancelDeadlineHours = 96;
-    return newrecord$10;
-  }
-  if (state === "externalEvent") {
-    var newrecord$11 = Caml_obj.obj_dup(base);
-    newrecord$11.externalUrl = "https://labola.jp/r/event/4821/";
-    newrecord$11.shadow = true;
-    newrecord$11.cancelDeadlineHours = undefined;
-    newrecord$11.maxRsvps = 16;
-    newrecord$11.confirmedCount = 8;
-    return newrecord$11;
-  }
-  if (state === "notJoinedPriced") {
-    var newrecord$12 = Caml_obj.obj_dup(base);
-    newrecord$12.cardRequiredOnJoin = true;
-    newrecord$12.price = 1500;
+    var newrecord$12 = Caml_obj.obj_dup(newrecord);
+    newrecord$12.cancelDeadlineHours = 96;
     return newrecord$12;
   }
-  if (state === "cancelled") {
-    var newrecord$13 = Caml_obj.obj_dup(newrecord);
-    newrecord$13.cancelled = true;
+  if (state === "externalEvent") {
+    var newrecord$13 = Caml_obj.obj_dup(base);
+    newrecord$13.externalUrl = "https://labola.jp/r/event/4821/";
+    newrecord$13.shadow = true;
+    newrecord$13.cancelDeadlineHours = undefined;
+    newrecord$13.maxRsvps = 16;
+    newrecord$13.confirmedCount = 8;
     return newrecord$13;
   }
-  if (state === "pending") {
+  if (state === "notJoinedPriced") {
     var newrecord$14 = Caml_obj.obj_dup(base);
-    newrecord$14.joinedMinutesAgo = 45;
-    newrecord$14.isPending = true;
-    newrecord$14.isJoined = true;
+    newrecord$14.cardRequiredOnJoin = true;
+    newrecord$14.price = 1500;
     return newrecord$14;
   }
-  var newrecord$15 = Caml_obj.obj_dup(base);
-  newrecord$15.price = 1500;
-  newrecord$15.savedCard = visa;
-  return newrecord$15;
+  if (state === "cancelled") {
+    var newrecord$15 = Caml_obj.obj_dup(newrecord);
+    newrecord$15.cancelled = true;
+    return newrecord$15;
+  }
+  if (state === "pending") {
+    var newrecord$16 = Caml_obj.obj_dup(base);
+    newrecord$16.joinedMinutesAgo = 45;
+    newrecord$16.isPending = true;
+    newrecord$16.isJoined = true;
+    return newrecord$16;
+  }
+  var newrecord$17 = Caml_obj.obj_dup(base);
+  newrecord$17.price = 1500;
+  newrecord$17.savedCard = visa;
+  return newrecord$17;
 }
 
 function EventStickyFooterStory(props) {
+  var __onAuthenticateClick = props.onAuthenticateClick;
   var __onJoinedNeedsCard = props.onJoinedNeedsCard;
   var __onUseSavedCard = props.onUseSavedCard;
   var __onPayClick = props.onPayClick;
@@ -206,6 +224,9 @@ function EventStickyFooterStory(props) {
         
       });
   var onJoinedNeedsCard = __onJoinedNeedsCard !== undefined ? __onJoinedNeedsCard : (function (param) {
+        
+      });
+  var onAuthenticateClick = __onAuthenticateClick !== undefined ? __onAuthenticateClick : (function () {
         
       });
   var data = use(undefined, undefined, undefined, undefined);
@@ -266,6 +287,9 @@ function EventStickyFooterStory(props) {
                     onPayClick: onPayClick,
                     cardRequiredOnJoin: p.cardRequiredOnJoin,
                     onJoinedNeedsCard: onJoinedNeedsCard,
+                    needsAuthentication: p.needsAuthentication,
+                    authenticationError: p.authenticationError,
+                    onAuthenticateClick: onAuthenticateClick,
                     chat: Caml_option.some(p.chat ? JsxRuntime.jsx(PkEventMessages.FooterChat.make, {
                                 queryRef: data.fragmentRefs,
                                 eventId: StoryFixturesEventPage.eventId

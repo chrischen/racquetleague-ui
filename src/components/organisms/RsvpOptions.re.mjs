@@ -282,11 +282,14 @@ function RsvpOptions(props) {
         exit$1 = 1;
       }
       if (exit$1 === 1) {
-        if (match$10.status !== 1) {
-          tmp$2 = null;
-        } else {
-          var paymentId$1 = match$10.id;
-          tmp$2 = JsxRuntime.jsx(Dropdown.DropdownItem.make, {
+        var match$12 = match$10.status;
+        var paymentId$1 = match$10.id;
+        tmp$2 = match$12 !== 1 ? (
+            match$12 !== 6 ? null : JsxRuntime.jsx(Dropdown.DropdownHeader.make, {
+                    className: "text-xs/5 text-amber-600 dark:text-amber-400 max-w-56",
+                    children: t`Waiting for the player to authenticate the payment (3-D Secure)`
+                  })
+          ) : JsxRuntime.jsx(Dropdown.DropdownItem.make, {
                 children: t`Refund payment`,
                 onClick: (function (param) {
                     setActionError(function (param) {
@@ -305,7 +308,6 @@ function RsvpOptions(props) {
                           }), undefined, undefined);
                   })
               });
-        }
       }
       
     } else {
@@ -335,17 +337,17 @@ function RsvpOptions(props) {
   } else {
     tmp = null;
   }
-  var match$12 = rsvp.user;
-  var match$13 = rsvp.payment;
+  var match$13 = rsvp.user;
+  var match$14 = rsvp.payment;
   var tmp$3;
-  if (match$12 !== undefined && match$13 !== undefined && match$13.status === 1) {
-    var name = Core__Option.getOr(match$12.lineUsername, t`This player`);
-    var paid = PaymentIndicator.getCurrencySymbol(match$13.currency) + match$13.amount.toString();
+  if (match$13 !== undefined && match$14 !== undefined && match$14.status === 1) {
+    var name = Core__Option.getOr(match$13.lineUsername, t`This player`);
+    var paid = PaymentIndicator.getCurrencySymbol(match$14.currency) + match$14.amount.toString();
     var choose = function (refund) {
       setRefundPromptOpen(function (param) {
             return false;
           });
-      onDeleteRsvp(match$12.id, refund);
+      onDeleteRsvp(match$13.id, refund);
     };
     tmp$3 = JsxRuntime.jsxs(Alert.Alert.make, {
           open: match$7[0],

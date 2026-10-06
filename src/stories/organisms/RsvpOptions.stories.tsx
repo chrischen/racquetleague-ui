@@ -110,6 +110,20 @@ export const ChargeFailed: Story = {
   },
 };
 
+/** The card issuer wants the player (3-D Secure): no retry to offer, the menu
+ * says what it is waiting for. */
+export const AwaitingAuthentication: Story = {
+  args: { isAdmin: true, chargesEnabled: true },
+  parameters: { relay: { mocks: withPayment(6) } },
+  play: async ({ canvasElement }) => {
+    const body = await openMenu(canvasElement);
+    await expect(body.getByText(/Waiting for the player to authenticate/)).toBeVisible();
+    const names = body.getAllByRole("menuitem").map((item) => item.textContent);
+    await expect(names).not.toContain("Retry charge");
+    await expect(names).not.toContain("Charge payment");
+  },
+};
+
 /** A hold from the old flow, ready to capture. */
 export const LegacyHold: Story = {
   args: { isAdmin: true, chargesEnabled: true },

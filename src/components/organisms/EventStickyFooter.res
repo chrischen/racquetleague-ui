@@ -118,6 +118,13 @@ let make = (
   // the player can also switch cards.
   ~cardRequiredOnJoin: bool=false,
   ~onJoinedNeedsCard: string => unit=_ => (),
+  // The organizer's charge was refused by the card issuer pending the
+  // player's authentication (3-D Secure; payment status 6). The spot is
+  // still held; the footer asks the player to finish the payment.
+  ~needsAuthentication: bool=false,
+  ~authenticating: bool=false,
+  ~authenticationError: option<string>=?,
+  ~onAuthenticateClick: unit => unit=() => (),
   // Chat preview + expandable activity feed for joined viewers, rendered at
   // the top of the footer.
   ~chat: React.element=React.null,
@@ -260,7 +267,65 @@ let make = (
               fullWidth ? "" : "rounded-t-xl",
             ])}>
             chat
-            {if isUnpaid {
+            {if needsAuthentication {
+              // State: the issuer wants the player. One button, which opens
+              // Stripe's 3-D Secure step on the organizer's charge; nothing
+              // else about the RSVP changes.
+              let currencyStr =
+                event.currency->Option.map(PaymentIndicator.getCurrencySymbol)->Option.getOr("¥")
+              let priceStr = event.price->Option.map(p => currencyStr ++ Int.toString(p))
+              <>
+                <Row
+                  className="bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200/60 dark:border-amber-800/30"
+                  inner="px-5 py-2.5 flex items-center gap-2">
+                  <Lucide.ShieldCheck
+                    className="w-3 h-3 text-amber-600 dark:text-amber-400 flex-shrink-0"
+                  />
+                  <span
+                    className="font-mono text-[11px] font-medium text-amber-700 dark:text-amber-300 leading-tight">
+                    {t`Your card issuer needs you to confirm this payment`}
+                  </span>
+                </Row>
+                <Row
+                  className="bg-amber-50/50 dark:bg-amber-900/10 border-b border-amber-200/40 dark:border-amber-800/20"
+                  inner="px-5 py-2">
+                  <span
+                    className="font-mono text-[10px] text-amber-600 dark:text-amber-400 leading-tight">
+                    {switch priceStr {
+                    | Some(priceStr) =>
+                      t`The organizer tried to charge ${priceStr} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile.`
+                    | None =>
+                      t`The organizer tried to charge your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile.`
+                    }}
+                  </span>
+                </Row>
+                <Row
+                  className="bg-white dark:bg-[#1e1f23]"
+                  inner="px-5 py-3 flex items-center justify-end gap-2">
+                  <button
+                    disabled=authenticating
+                    onClick={_ => onAuthenticateClick()}
+                    className="px-4 py-2 text-sm font-semibold rounded-md transition-colors flex-shrink-0 bg-amber-500 text-white hover:bg-amber-600 inline-flex items-center justify-center gap-1.5 disabled:opacity-60">
+                    <Lucide.ShieldCheck className="w-3 h-3" />
+                    {if authenticating {
+                      (ts`Loading...`)->React.string
+                    } else {
+                      t`Confirm payment`
+                    }}
+                  </button>
+                </Row>
+                {switch authenticationError {
+                | Some(message) =>
+                  <Row className="bg-white dark:bg-[#1e1f23]" inner="px-5 pb-2">
+                    <span
+                      className="font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight">
+                      {message->React.string}
+                    </span>
+                  </Row>
+                | None => React.null
+                }}
+              </>
+            } else if isUnpaid {
               // State 2: Unpaid — a card (or payment) is required to confirm
               // the spot. A player with a card on file joins with one click;
               // anyone else is sent to the Stripe form. Those players usually

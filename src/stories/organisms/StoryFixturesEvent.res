@@ -212,7 +212,8 @@ let payment = (rsvpId: string, status: int) => {
   id: "payment-" ++ rsvpId,
   status,
   // What the server would charge or capture: a saved card, a failed charge
-  // (the card is still on file), or a legacy hold.
+  // (the card is still on file), or a legacy hold. Not a charge waiting on
+  // the player's authentication (6).
   chargeable: status == 5 || status == 3 || status == 0,
   currency: "jpy",
   amount: 1500,

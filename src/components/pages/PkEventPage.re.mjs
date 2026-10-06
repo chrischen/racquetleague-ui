@@ -43,7 +43,9 @@ import * as PkEventPageUpdateEventMutation_graphql from "../../__generated__/PkE
 import * as PkEventPageChargePaymentMutation_graphql from "../../__generated__/PkEventPageChargePaymentMutation_graphql.re.mjs";
 import * as PkEventPageConfirmPaymentMutation_graphql from "../../__generated__/PkEventPageConfirmPaymentMutation_graphql.re.mjs";
 import * as PkEventPageSetupPaymentMethodMutation_graphql from "../../__generated__/PkEventPageSetupPaymentMethodMutation_graphql.re.mjs";
+import * as PkEventPageAuthenticatePaymentMutation_graphql from "../../__generated__/PkEventPageAuthenticatePaymentMutation_graphql.re.mjs";
 import * as PkEventPageConfirmPaymentMethodMutation_graphql from "../../__generated__/PkEventPageConfirmPaymentMethodMutation_graphql.re.mjs";
+import * as PkEventPageConfirmAuthenticationMutation_graphql from "../../__generated__/PkEventPageConfirmAuthenticationMutation_graphql.re.mjs";
 import * as PkEventPageUseSavedPaymentMethodMutation_graphql from "../../__generated__/PkEventPageUseSavedPaymentMethodMutation_graphql.re.mjs";
 
 import { t } from '@lingui/macro'
@@ -171,17 +173,17 @@ var ConfirmPaymentMethodMutation = {
   use: use$4
 };
 
-var convertVariables$5 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertVariables;
+var convertVariables$5 = PkEventPageAuthenticatePaymentMutation_graphql.Internal.convertVariables;
 
-var convertResponse$5 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertResponse;
+var convertResponse$5 = PkEventPageAuthenticatePaymentMutation_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$5 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$5 = PkEventPageAuthenticatePaymentMutation_graphql.Internal.convertWrapRawResponse;
 
-var commitMutation$4 = RescriptRelay_Mutation.commitMutation(convertVariables$5, PkEventPageConfirmPaymentMutation_graphql.node, convertResponse$5, convertWrapRawResponse$5);
+var commitMutation$4 = RescriptRelay_Mutation.commitMutation(convertVariables$5, PkEventPageAuthenticatePaymentMutation_graphql.node, convertResponse$5, convertWrapRawResponse$5);
 
-var use$5 = RescriptRelay_Mutation.useMutation(convertVariables$5, PkEventPageConfirmPaymentMutation_graphql.node, convertResponse$5, convertWrapRawResponse$5);
+var use$5 = RescriptRelay_Mutation.useMutation(convertVariables$5, PkEventPageAuthenticatePaymentMutation_graphql.node, convertResponse$5, convertWrapRawResponse$5);
 
-var ConfirmPaymentMutation = {
+var AuthenticatePaymentMutation = {
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$5,
@@ -191,17 +193,17 @@ var ConfirmPaymentMutation = {
   use: use$5
 };
 
-var convertVariables$6 = PkEventPageCancelMutation_graphql.Internal.convertVariables;
+var convertVariables$6 = PkEventPageConfirmAuthenticationMutation_graphql.Internal.convertVariables;
 
-var convertResponse$6 = PkEventPageCancelMutation_graphql.Internal.convertResponse;
+var convertResponse$6 = PkEventPageConfirmAuthenticationMutation_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$6 = PkEventPageCancelMutation_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$6 = PkEventPageConfirmAuthenticationMutation_graphql.Internal.convertWrapRawResponse;
 
-var commitMutation$5 = RescriptRelay_Mutation.commitMutation(convertVariables$6, PkEventPageCancelMutation_graphql.node, convertResponse$6, convertWrapRawResponse$6);
+var commitMutation$5 = RescriptRelay_Mutation.commitMutation(convertVariables$6, PkEventPageConfirmAuthenticationMutation_graphql.node, convertResponse$6, convertWrapRawResponse$6);
 
-var use$6 = RescriptRelay_Mutation.useMutation(convertVariables$6, PkEventPageCancelMutation_graphql.node, convertResponse$6, convertWrapRawResponse$6);
+var use$6 = RescriptRelay_Mutation.useMutation(convertVariables$6, PkEventPageConfirmAuthenticationMutation_graphql.node, convertResponse$6, convertWrapRawResponse$6);
 
-var EventCancelMutation = {
+var ConfirmAuthenticationMutation = {
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$6,
@@ -211,17 +213,17 @@ var EventCancelMutation = {
   use: use$6
 };
 
-var convertVariables$7 = PkEventPageUncancelMutation_graphql.Internal.convertVariables;
+var convertVariables$7 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertVariables;
 
-var convertResponse$7 = PkEventPageUncancelMutation_graphql.Internal.convertResponse;
+var convertResponse$7 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$7 = PkEventPageUncancelMutation_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$7 = PkEventPageConfirmPaymentMutation_graphql.Internal.convertWrapRawResponse;
 
-var commitMutation$6 = RescriptRelay_Mutation.commitMutation(convertVariables$7, PkEventPageUncancelMutation_graphql.node, convertResponse$7, convertWrapRawResponse$7);
+var commitMutation$6 = RescriptRelay_Mutation.commitMutation(convertVariables$7, PkEventPageConfirmPaymentMutation_graphql.node, convertResponse$7, convertWrapRawResponse$7);
 
-var use$7 = RescriptRelay_Mutation.useMutation(convertVariables$7, PkEventPageUncancelMutation_graphql.node, convertResponse$7, convertWrapRawResponse$7);
+var use$7 = RescriptRelay_Mutation.useMutation(convertVariables$7, PkEventPageConfirmPaymentMutation_graphql.node, convertResponse$7, convertWrapRawResponse$7);
 
-var EventUncancelMutation = {
+var ConfirmPaymentMutation = {
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$7,
@@ -231,17 +233,17 @@ var EventUncancelMutation = {
   use: use$7
 };
 
-var convertVariables$8 = PkEventPageUpdateEventMutation_graphql.Internal.convertVariables;
+var convertVariables$8 = PkEventPageCancelMutation_graphql.Internal.convertVariables;
 
-var convertResponse$8 = PkEventPageUpdateEventMutation_graphql.Internal.convertResponse;
+var convertResponse$8 = PkEventPageCancelMutation_graphql.Internal.convertResponse;
 
-var convertWrapRawResponse$8 = PkEventPageUpdateEventMutation_graphql.Internal.convertWrapRawResponse;
+var convertWrapRawResponse$8 = PkEventPageCancelMutation_graphql.Internal.convertWrapRawResponse;
 
-var commitMutation$7 = RescriptRelay_Mutation.commitMutation(convertVariables$8, PkEventPageUpdateEventMutation_graphql.node, convertResponse$8, convertWrapRawResponse$8);
+var commitMutation$7 = RescriptRelay_Mutation.commitMutation(convertVariables$8, PkEventPageCancelMutation_graphql.node, convertResponse$8, convertWrapRawResponse$8);
 
-var use$8 = RescriptRelay_Mutation.useMutation(convertVariables$8, PkEventPageUpdateEventMutation_graphql.node, convertResponse$8, convertWrapRawResponse$8);
+var use$8 = RescriptRelay_Mutation.useMutation(convertVariables$8, PkEventPageCancelMutation_graphql.node, convertResponse$8, convertWrapRawResponse$8);
 
-var UpdateEventMutation = {
+var EventCancelMutation = {
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$8,
@@ -249,6 +251,46 @@ var UpdateEventMutation = {
   convertWrapRawResponse: convertWrapRawResponse$8,
   commitMutation: commitMutation$7,
   use: use$8
+};
+
+var convertVariables$9 = PkEventPageUncancelMutation_graphql.Internal.convertVariables;
+
+var convertResponse$9 = PkEventPageUncancelMutation_graphql.Internal.convertResponse;
+
+var convertWrapRawResponse$9 = PkEventPageUncancelMutation_graphql.Internal.convertWrapRawResponse;
+
+var commitMutation$8 = RescriptRelay_Mutation.commitMutation(convertVariables$9, PkEventPageUncancelMutation_graphql.node, convertResponse$9, convertWrapRawResponse$9);
+
+var use$9 = RescriptRelay_Mutation.useMutation(convertVariables$9, PkEventPageUncancelMutation_graphql.node, convertResponse$9, convertWrapRawResponse$9);
+
+var EventUncancelMutation = {
+  Operation: undefined,
+  Types: undefined,
+  convertVariables: convertVariables$9,
+  convertResponse: convertResponse$9,
+  convertWrapRawResponse: convertWrapRawResponse$9,
+  commitMutation: commitMutation$8,
+  use: use$9
+};
+
+var convertVariables$10 = PkEventPageUpdateEventMutation_graphql.Internal.convertVariables;
+
+var convertResponse$10 = PkEventPageUpdateEventMutation_graphql.Internal.convertResponse;
+
+var convertWrapRawResponse$10 = PkEventPageUpdateEventMutation_graphql.Internal.convertWrapRawResponse;
+
+var commitMutation$9 = RescriptRelay_Mutation.commitMutation(convertVariables$10, PkEventPageUpdateEventMutation_graphql.node, convertResponse$10, convertWrapRawResponse$10);
+
+var use$10 = RescriptRelay_Mutation.useMutation(convertVariables$10, PkEventPageUpdateEventMutation_graphql.node, convertResponse$10, convertWrapRawResponse$10);
+
+var UpdateEventMutation = {
+  Operation: undefined,
+  Types: undefined,
+  convertVariables: convertVariables$10,
+  convertResponse: convertResponse$10,
+  convertWrapRawResponse: convertWrapRawResponse$10,
+  commitMutation: commitMutation$9,
+  use: use$10
 };
 
 var cardClass = "mx-3 mt-3 rounded-xl border border-gray-200 bg-white dark:border-[#2a2b30] dark:bg-[#1e1f23]";
@@ -683,10 +725,10 @@ function PkEventPage$Inner(props) {
                 return true;
               });
         }), []);
-  var match$2 = use$6();
+  var match$2 = use$8();
   var canceling = match$2[1];
   var cancelEvent = match$2[0];
-  var match$3 = use$7();
+  var match$3 = use$9();
   var uncanceling = match$3[1];
   var uncancelEvent = match$3[0];
   var match$4 = use$1();
@@ -700,19 +742,32 @@ function PkEventPage$Inner(props) {
   var setSavedCardError = match$7[1];
   var match$8 = use$4();
   var confirmPaymentMethod = match$8[0];
-  use$5();
+  use$7();
   var match$9 = React.useState(function () {
         
       });
   var setPaymentClientSecret = match$9[1];
   var paymentClientSecret = match$9[0];
-  var match$10 = use$8();
-  var updateEvent = match$10[0];
-  var match$11 = React.useState(function () {
+  var match$10 = use$5();
+  var authenticatePayment = match$10[0];
+  var match$11 = use$6();
+  var confirmAuthentication = match$11[0];
+  var match$12 = React.useState(function () {
+        
+      });
+  var setAuthenticationSecret = match$12[1];
+  var authenticationSecret = match$12[0];
+  var match$13 = React.useState(function () {
+        
+      });
+  var setAuthenticationError = match$13[1];
+  var match$14 = use$10();
+  var updateEvent = match$14[0];
+  var match$15 = React.useState(function () {
         return false;
       });
-  var setEditModeActive = match$11[1];
-  var editModeActive = match$11[0];
+  var setEditModeActive = match$15[1];
+  var editModeActive = match$15[0];
   var availabilityData = EventLocationAvailability.Fragment.use($$event.fragmentRefs);
   var genericCourtName = Core__Option.getOr(Core__Option.flatMap($$event.location, (function (l) {
               return l.name;
@@ -772,8 +827,8 @@ function PkEventPage$Inner(props) {
             })), false);
   var isViewerInvited;
   if (viewerRsvpNode !== undefined) {
-    var match$12 = viewerRsvpNode.listType;
-    isViewerInvited = match$12 !== undefined ? match$12 === 2 : false;
+    var match$16 = viewerRsvpNode.listType;
+    isViewerInvited = match$16 !== undefined ? match$16 === 2 : false;
   } else {
     isViewerInvited = false;
   }
@@ -785,31 +840,38 @@ function PkEventPage$Inner(props) {
             })), false);
   var viewerIsInGoingList;
   if (viewerRsvpNode !== undefined) {
-    var match$13 = viewerRsvpNode.listType;
-    viewerIsInGoingList = match$13 !== undefined ? match$13 === 0 : true;
+    var match$17 = viewerRsvpNode.listType;
+    viewerIsInGoingList = match$17 !== undefined ? match$17 === 0 : true;
   } else {
     viewerIsInGoingList = false;
   }
   var viewerHasPayment;
   if (viewerRsvpNode !== undefined) {
-    var match$14 = viewerRsvpNode.payment;
-    if (match$14 !== undefined) {
-      var match$15 = match$14.status;
-      viewerHasPayment = match$15 >= 2 ? match$15 === 5 : match$15 >= 0;
+    var match$18 = viewerRsvpNode.payment;
+    if (match$18 !== undefined) {
+      var match$19 = match$18.status;
+      viewerHasPayment = match$19 >= 2 ? match$19 === 6 || match$19 === 5 : match$19 >= 0;
     } else {
       viewerHasPayment = false;
     }
   } else {
     viewerHasPayment = false;
   }
+  var viewerNeedsAuthentication;
+  if (viewerRsvpNode !== undefined) {
+    var match$20 = viewerRsvpNode.payment;
+    viewerNeedsAuthentication = match$20 !== undefined ? match$20.status === 6 : false;
+  } else {
+    viewerNeedsAuthentication = false;
+  }
   var chargesEnabled = $$event.chargesEnabled;
-  var match$16 = Core__Option.flatMap($$event.club, (function (c) {
+  var match$21 = Core__Option.flatMap($$event.club, (function (c) {
           return c.viewerMembership;
         }));
   var viewerIsClubMember;
-  if (match$16 !== undefined) {
-    var match$17 = match$16.status;
-    viewerIsClubMember = match$17 !== undefined && (match$17 === "Pending" || match$17 === "Active" || match$17 === "Rejected") && match$17 === "Active" ? true : false;
+  if (match$21 !== undefined) {
+    var match$22 = match$21.status;
+    viewerIsClubMember = match$22 !== undefined && (match$22 === "Pending" || match$22 === "Active" || match$22 === "Rejected") && match$22 === "Active" ? true : false;
   } else {
     viewerIsClubMember = false;
   }
@@ -875,10 +937,10 @@ function PkEventPage$Inner(props) {
                 className: "p-6 text-center text-gray-500"
               });
   }
-  var match$18 = $$event.viewerIsAdmin;
+  var match$23 = $$event.viewerIsAdmin;
   var tmp;
-  if (match$18 && viewerUser !== undefined) {
-    var match$19 = $$event.deleted;
+  if (match$23 && viewerUser !== undefined) {
+    var match$24 = $$event.deleted;
     tmp = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsxs("div", {
@@ -895,7 +957,7 @@ function PkEventPage$Inner(props) {
                                             href: "/events/copy/" + $$event.id + "/" + loc.id
                                           });
                               })), null),
-                    match$19 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
+                    match$24 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
                             children: t`uncancel event`,
                             onClick: (function (param) {
                                 if (!uncanceling) {
@@ -948,17 +1010,17 @@ function PkEventPage$Inner(props) {
     tmp = null;
   }
   var loc = $$event.location;
-  var match$20 = $$event.details;
+  var match$25 = $$event.details;
   var tmp$1;
   var exit = 0;
-  if (match$20 !== undefined || canEditInPlace) {
+  if (match$25 !== undefined || canEditInPlace) {
     exit = 1;
   } else {
     tmp$1 = null;
   }
   if (exit === 1) {
     tmp$1 = JsxRuntime.jsx(PkEventPage$HostNotesSection, {
-          notes: Core__Option.getOr(match$20, ""),
+          notes: Core__Option.getOr(match$25, ""),
           editable: editable,
           onEdited: saveNotes
         });
@@ -1020,6 +1082,41 @@ function PkEventPage$Inner(props) {
         });
   } else {
     tmp$3 = null;
+  }
+  var tmp$4;
+  if (authenticationSecret !== undefined) {
+    var rsvpId$1 = authenticationSecret[2];
+    tmp$4 = JsxRuntime.jsx(StripePaymentEmbed.Authenticate.make, {
+          clientSecret: authenticationSecret[0],
+          stripeAccountId: authenticationSecret[1],
+          amountLabel: amountLabel,
+          onSuccess: (function (intentId) {
+              setAuthenticationSecret(function (param) {
+                    
+                  });
+              confirmAuthentication({
+                    paymentIntentId: intentId,
+                    rsvpId: rsvpId$1
+                  }, undefined, undefined, undefined, (function (response, param) {
+                      var errors = response.confirmRsvpPaymentAuthentication.errors;
+                      if (errors !== undefined) {
+                        return Core__Option.forEach(errors[0], (function (e) {
+                                      setAuthenticationError(function (param) {
+                                            return e.message;
+                                          });
+                                    }));
+                      }
+                      
+                    }), undefined, undefined);
+            }),
+          onClose: (function () {
+              setAuthenticationSecret(function (param) {
+                    
+                  });
+            })
+        });
+  } else {
+    tmp$4 = null;
   }
   return JsxRuntime.jsxs("div", {
               children: [
@@ -1199,13 +1296,48 @@ function PkEventPage$Inner(props) {
                         }),
                       cardRequiredOnJoin: cardRequiredOnJoin,
                       onJoinedNeedsCard: startPayment,
+                      needsAuthentication: viewerNeedsAuthentication,
+                      authenticating: match$10[1] || match$11[1],
+                      authenticationError: match$13[0],
+                      onAuthenticateClick: (function () {
+                          Core__Option.forEach(viewerRsvpNode, (function (rsvp) {
+                                  var rsvpId = rsvp.id;
+                                  setAuthenticationError(function (param) {
+                                        
+                                      });
+                                  authenticatePayment({
+                                        rsvpId: rsvpId
+                                      }, undefined, undefined, undefined, (function (response, param) {
+                                          var match = response.authenticateRsvpPayment.errors;
+                                          var match$1 = response.authenticateRsvpPayment.clientSecret;
+                                          if (match !== undefined) {
+                                            return Core__Option.forEach(match[0], (function (e) {
+                                                          setAuthenticationError(function (param) {
+                                                                return e.message;
+                                                              });
+                                                        }));
+                                          } else if (match$1 !== undefined) {
+                                            return setAuthenticationSecret(function (param) {
+                                                        return [
+                                                                match$1,
+                                                                response.authenticateRsvpPayment.connectedAccountId,
+                                                                rsvpId
+                                                              ];
+                                                      });
+                                          } else {
+                                            return ;
+                                          }
+                                        }), undefined, undefined);
+                                }));
+                        }),
                       chat: Caml_option.some(chatInFooter ? JsxRuntime.jsx(PkEventMessages.FooterChat.make, {
                                   queryRef: queryFragmentRefs,
                                   eventId: $$event.id
                                 }) : null),
                       fullWidth: asPage
                     }),
-                tmp$3
+                tmp$3,
+                tmp$4
               ],
               ref: Caml_option.some(containerRef),
               className: "relative w-full min-h-full bg-gray-50 dark:bg-[#18191c]"
@@ -1321,6 +1453,8 @@ export {
   SetupPaymentMethodMutation ,
   UseSavedPaymentMethodMutation ,
   ConfirmPaymentMethodMutation ,
+  AuthenticatePaymentMutation ,
+  ConfirmAuthenticationMutation ,
   ConfirmPaymentMutation ,
   EventCancelMutation ,
   EventUncancelMutation ,

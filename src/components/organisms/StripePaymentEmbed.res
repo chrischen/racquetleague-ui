@@ -18,6 +18,10 @@ module Stripe = {
 
   @send external confirmSetup: (t, confirmParams) => promise<confirmResult> = "confirmSetup"
   @send external confirmPayment: (t, confirmParams) => promise<confirmResult> = "confirmPayment"
+  // Confirms a PaymentIntent that already carries its card (no Elements):
+  // Stripe.js opens the issuer's 3-D Secure step in a modal and resolves
+  // once the intent has succeeded or the player gave up.
+  @send external confirmCardPayment: (t, string) => promise<confirmResult> = "confirmCardPayment"
 
   // Null until Stripe.js has loaded inside <Elements>.
   @module("@stripe/react-stripe-js")
@@ -233,4 +237,113 @@ let make = (
       </Stripe.Elements>
     </div>
   </div>
+}
+
+// The player's side of a charge the card issuer refused off-session with
+// authentication_required: the organizer's charge is re-created on their
+// connected account with the player's saved card attached, and the player
+// confirms it here. No card fields: the card is known, only the issuer's
+// 3-D Secure step is missing, and Stripe.js runs that itself.
+module Authenticate = {
+  @react.component
+  let make = (
+    ~clientSecret: string,
+    // The organizer's connected account, which the intent lives on.
+    ~stripeAccountId: option<string>=?,
+    ~amountLabel: option<string>=?,
+    // Receives the PaymentIntent id once Stripe reports it succeeded.
+    ~onSuccess: string => unit,
+    ~onClose: unit => unit,
+  ) => {
+    let stripePromise = React.useMemo1(
+      () =>
+        Stripe.load(
+          publishableKey,
+          ~options=?stripeAccountId->Option.map(stripeAccount => {
+            Stripe.stripeAccount: stripeAccount,
+          }),
+        )->Promise.catch(_ => Promise.resolve(Js.Nullable.null)),
+      [stripeAccountId],
+    )
+    let (error, setError) = React.useState(() => None)
+    let (processing, setProcessing) = React.useState(() => false)
+
+    let confirm = async () => {
+      setProcessing(_ => true)
+      setError(_ => None)
+      switch (await stripePromise)->Js.Nullable.toOption {
+      | None =>
+        setError(_ => Some(
+          Lingui.Util.t`Stripe could not be loaded. Check your connection or turn off any content blocker, then try again.`,
+        ))
+        setProcessing(_ => false)
+      | Some(stripe) =>
+        let result = await stripe->Stripe.confirmCardPayment(clientSecret)
+        switch (result.error, result.paymentIntent) {
+        | (Some(error), _) =>
+          setError(_ => Some(
+            switch error.message {
+            | Some(message) => message->React.string
+            | None => Lingui.Util.t`The payment could not be confirmed`
+            },
+          ))
+          setProcessing(_ => false)
+        | (None, Some({id})) => onSuccess(id)
+        | (None, None) => setProcessing(_ => false)
+        }
+      }
+    }
+
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 sm:p-4"
+      onClick={e => {
+        if ReactEvent.Mouse.target(e) === ReactEvent.Mouse.currentTarget(e) {
+          onClose()
+        }
+      }}>
+      <div
+        className="w-full max-w-md max-h-full overflow-y-auto overscroll-contain bg-white dark:bg-[#1e1f23] rounded-t-2xl sm:rounded-2xl p-6 shadow-xl">
+        <h2 className="text-base font-semibold text-gray-900 dark:text-white mb-4">
+          {Lingui.Util.t`Confirm your payment`}
+        </h2>
+        <div
+          className="mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start">
+          <span className="text-amber-500 text-lg leading-none mt-0.5"> {"🔐"->React.string} </span>
+          <p className="text-sm text-amber-800 dark:text-amber-200 leading-snug">
+            {switch amountLabel {
+            | Some(amountLabel) =>
+              Lingui.Util.t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
+            | None =>
+              Lingui.Util.t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
+            }}
+          </p>
+        </div>
+        {switch error {
+        | Some(error) =>
+          <p role="alert" className="mb-4 text-sm text-red-500 dark:text-red-400"> {error} </p>
+        | None => React.null
+        }}
+        <div className="flex gap-3 justify-end pt-2">
+          <button
+            type_="button"
+            onClick={_ => onClose()}
+            disabled=processing
+            className="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-50 transition-colors">
+            {Lingui.Util.t`Not now`}
+          </button>
+          <button
+            type_="button"
+            onClick={_ => confirm()->ignore}
+            disabled=processing
+            className="px-4 py-2 text-sm font-semibold rounded-md bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 inline-flex items-center gap-1.5 transition-colors">
+            {if processing {
+              Lingui.Util.t`Waiting for your bank…`
+            } else {
+              Lingui.Util.t`Confirm`
+            }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 }

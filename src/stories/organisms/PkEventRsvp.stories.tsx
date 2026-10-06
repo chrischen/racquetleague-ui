@@ -9,7 +9,8 @@ import { make as PkEventRsvpStory, query } from "./PkEventRsvpStory.gen";
 // ring, the LINE name, a gender mark, the rating on the DUPR scale (competitive
 // events only; pkuru, else a linked DUPR, else the player's own estimate), the
 // payment mark and, for the organizer, a star. The currency sign is grey for a
-// card on file or a hold, green once charged, red when the charge failed; a
+// card on file or a hold, green once charged, red when the charge failed,
+// amber while the card issuer waits for the player to authenticate it; a
 // legacy paid flag without a payment is a green check. Clicking opens
 // RsvpOptions. The wrapper lays out every RSVP on the event as that list does.
 const going = rsvps(11).map((r, i) => {
@@ -24,6 +25,8 @@ const going = rsvps(11).map((r, i) => {
       return { ...r, payment: payment(r.id, 3) }; // the charge was declined
     case 5:
       return { ...r, payment: payment(r.id, 0) }; // legacy hold
+    case 6:
+      return { ...r, payment: payment(r.id, 6) }; // the issuer wants the player (3-D Secure)
     default:
       return r;
   }
@@ -48,6 +51,7 @@ export const Confirmed: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("★")).toBeVisible();
     await expect(canvas.getByTitle("Charge failed")).toBeVisible();
+    await expect(canvas.getByTitle(/Waiting for the player to authenticate/)).toBeVisible();
   },
 };
 

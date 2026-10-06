@@ -243,11 +243,137 @@ function StripePaymentEmbed(props) {
             });
 }
 
+function StripePaymentEmbed$Authenticate(props) {
+  var onClose = props.onClose;
+  var onSuccess = props.onSuccess;
+  var amountLabel = props.amountLabel;
+  var stripeAccountId = props.stripeAccountId;
+  var clientSecret = props.clientSecret;
+  var stripePromise = React.useMemo((function () {
+          return Core__Promise.$$catch(StripeJs.loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY, Caml_option.option_get(Core__Option.map(stripeAccountId, (function (stripeAccount) {
+                                    return {
+                                            stripeAccount: stripeAccount
+                                          };
+                                  })))), (function (param) {
+                        return Promise.resolve(null);
+                      }));
+        }), [stripeAccountId]);
+  var match = React.useState(function () {
+        
+      });
+  var setError = match[1];
+  var error = match[0];
+  var match$1 = React.useState(function () {
+        return false;
+      });
+  var setProcessing = match$1[1];
+  var processing = match$1[0];
+  var confirm = async function () {
+    setProcessing(function (param) {
+          return true;
+        });
+    setError(function (param) {
+          
+        });
+    var stripe = await stripePromise;
+    if (stripe == null) {
+      setError(function (param) {
+            return Caml_option.some(t`Stripe could not be loaded. Check your connection or turn off any content blocker, then try again.`);
+          });
+      return setProcessing(function (param) {
+                  return false;
+                });
+    }
+    var result = await stripe.confirmCardPayment(clientSecret);
+    var match = result.error;
+    var match$1 = result.paymentIntent;
+    if (match !== undefined) {
+      setError(function (param) {
+            var message = match.message;
+            return Caml_option.some(message !== undefined ? message : t`The payment could not be confirmed`);
+          });
+      return setProcessing(function (param) {
+                  return false;
+                });
+    } else if (match$1 !== undefined) {
+      return onSuccess(match$1.id);
+    } else {
+      return setProcessing(function (param) {
+                  return false;
+                });
+    }
+  };
+  return JsxRuntime.jsx("div", {
+              children: JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsx("h2", {
+                            children: t`Confirm your payment`,
+                            className: "text-base font-semibold text-gray-900 dark:text-white mb-4"
+                          }),
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("span", {
+                                    children: "🔐",
+                                    className: "text-amber-500 text-lg leading-none mt-0.5"
+                                  }),
+                              JsxRuntime.jsx("p", {
+                                    children: amountLabel !== undefined ? t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.` : t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`,
+                                    className: "text-sm text-amber-800 dark:text-amber-200 leading-snug"
+                                  })
+                            ],
+                            className: "mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start"
+                          }),
+                      error !== undefined ? JsxRuntime.jsx("p", {
+                              children: Caml_option.valFromOption(error),
+                              className: "mb-4 text-sm text-red-500 dark:text-red-400",
+                              role: "alert"
+                            }) : null,
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("button", {
+                                    children: t`Not now`,
+                                    className: "px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-50 transition-colors",
+                                    disabled: processing,
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        onClose();
+                                      })
+                                  }),
+                              JsxRuntime.jsx("button", {
+                                    children: processing ? t`Waiting for your bank…` : t`Confirm`,
+                                    className: "px-4 py-2 text-sm font-semibold rounded-md bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 inline-flex items-center gap-1.5 transition-colors",
+                                    disabled: processing,
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        confirm();
+                                      })
+                                  })
+                            ],
+                            className: "flex gap-3 justify-end pt-2"
+                          })
+                    ],
+                    className: "w-full max-w-md max-h-full overflow-y-auto overscroll-contain bg-white dark:bg-[#1e1f23] rounded-t-2xl sm:rounded-2xl p-6 shadow-xl"
+                  }),
+              className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 sm:p-4",
+              onClick: (function (e) {
+                  if (e.target === e.currentTarget) {
+                    return onClose();
+                  }
+                  
+                })
+            });
+}
+
+var Authenticate = {
+  make: StripePaymentEmbed$Authenticate
+};
+
 var make = StripePaymentEmbed;
 
 export {
   Stripe ,
   CheckoutForm ,
   make ,
+  Authenticate ,
 }
 /*  Not a pure module */

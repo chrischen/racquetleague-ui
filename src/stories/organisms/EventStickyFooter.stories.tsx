@@ -46,6 +46,7 @@ const meta = {
     onPayClick: fn(),
     onUseSavedCard: fn(),
     onJoinedNeedsCard: fn(),
+    onAuthenticateClick: fn(),
   },
 } satisfies Meta<typeof EventStickyFooterStory>;
 
@@ -174,6 +175,29 @@ export const SavedCardError: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(/Your card was declined/)).toBeVisible();
+  },
+};
+
+/** The organizer charged the saved card and the issuer asked for the player
+    (3-D Secure): the amount, why, and one "Confirm payment" button. */
+export const NeedsAuthentication: Story = {
+  args: { state: "needsAuthentication" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/needs you to confirm this payment/)).toBeVisible();
+    await expect(canvas.getByText(/tried to charge ¥1500/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Confirm payment" }));
+    await expect(args.onAuthenticateClick).toHaveBeenCalled();
+  },
+};
+
+/** The 3-D Secure step failed or was abandoned: the error sits under the button. */
+export const AuthenticationError: Story = {
+  args: { state: "authenticationError" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("The payment could not be confirmed")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Confirm payment" })).toBeEnabled();
   },
 };
 

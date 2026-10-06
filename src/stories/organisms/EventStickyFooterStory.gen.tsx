@@ -22,18 +22,21 @@ export type state =
   | "unpaidNoCard"
   | "unpaidSavedCard"
   | "savedCardError"
+  | "needsAuthentication"
+  | "authenticationError"
   | "deadlinePassed"
   | "gracePeriod"
   | "cancelled"
   | "externalEvent"
   | "chat";
 
-export type props<state,fullWidth,onPayClick,onUseSavedCard,onJoinedNeedsCard> = {
+export type props<state,fullWidth,onPayClick,onUseSavedCard,onJoinedNeedsCard,onAuthenticateClick> = {
   readonly state?: state; 
   readonly fullWidth?: fullWidth; 
   readonly onPayClick?: onPayClick; 
   readonly onUseSavedCard?: onUseSavedCard; 
-  readonly onJoinedNeedsCard?: onJoinedNeedsCard
+  readonly onJoinedNeedsCard?: onJoinedNeedsCard; 
+  readonly onAuthenticateClick?: onAuthenticateClick
 };
 
 /** The operation for the story's `parameters.relay.query`. */
@@ -44,5 +47,6 @@ export const make: React.ComponentType<{
   readonly fullWidth?: boolean; 
   readonly onPayClick?: () => void; 
   readonly onUseSavedCard?: () => void; 
-  readonly onJoinedNeedsCard?: (_1:string) => void
+  readonly onJoinedNeedsCard?: (_1:string) => void; 
+  readonly onAuthenticateClick?: () => void
 }> = EventStickyFooterStoryJS.make as any;

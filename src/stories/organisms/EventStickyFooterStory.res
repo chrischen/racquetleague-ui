@@ -37,6 +37,8 @@ type state = [
   | #unpaidNoCard
   | #unpaidSavedCard
   | #savedCardError
+  | #needsAuthentication
+  | #authenticationError
   | #deadlinePassed
   | #gracePeriod
   | #cancelled
@@ -53,6 +55,9 @@ type preset = {
   isUnpaid: bool,
   savedCard: option<EventStickyFooter.savedCardShape>,
   savedCardError: option<string>,
+  // The organizer's charge was refused pending the player's 3-D Secure step.
+  needsAuthentication: bool,
+  authenticationError: option<string>,
   // How long ago the viewer joined; the leave button stays live for the
   // first 30 minutes even past the cancellation deadline.
   joinedMinutesAgo: option<float>,
@@ -84,6 +89,8 @@ let base = {
   isUnpaid: false,
   savedCard: None,
   savedCardError: None,
+  needsAuthentication: false,
+  authenticationError: None,
   joinedMinutesAgo: None,
   price: None,
   isFull: false,
@@ -131,6 +138,21 @@ let presetOf = (state: state) =>
       savedCard: Some(visa),
       savedCardError: Some("Your card was declined. Use a different card to hold your spot."),
     }
+  // The organizer charged the saved card; the issuer wants the player to
+  // confirm it (3-D Secure). The spot is held meanwhile.
+  | #needsAuthentication => {
+      ...joined,
+      price: Some(1500),
+      savedCard: Some(visa),
+      needsAuthentication: true,
+    }
+  | #authenticationError => {
+      ...joined,
+      price: Some(1500),
+      savedCard: Some(visa),
+      needsAuthentication: true,
+      authenticationError: Some("The payment could not be confirmed"),
+    }
   // The deadline was four days before the start, so it has passed.
   | #deadlinePassed => {...joined, cancelDeadlineHours: Some(96)}
   | #gracePeriod => {...joined, cancelDeadlineHours: Some(96), joinedMinutesAgo: Some(12.)}
@@ -155,6 +177,7 @@ let make = (
   ~onPayClick=() => (),
   ~onUseSavedCard=() => (),
   ~onJoinedNeedsCard=(_: string) => (),
+  ~onAuthenticateClick=() => (),
 ) => {
   let data = Query.use(~variables=())
   // Read once per mount, so the countdown and grace period stay put while the
@@ -211,6 +234,9 @@ let make = (
         onPayClick
         cardRequiredOnJoin=p.cardRequiredOnJoin
         onJoinedNeedsCard
+        needsAuthentication=p.needsAuthentication
+        authenticationError=?p.authenticationError
+        onAuthenticateClick
         chat={p.chat
           ? <PkEventMessages.FooterChat
               queryRef=data.fragmentRefs eventId=StoryFixturesEventPage.eventId

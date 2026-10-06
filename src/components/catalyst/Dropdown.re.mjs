@@ -29,10 +29,16 @@ var DropdownItem = {
   make: make$4
 };
 
-var make$5 = DropdownTsx.DropdownLabel;
+var make$5 = DropdownTsx.DropdownHeader;
+
+var DropdownHeader = {
+  make: make$5
+};
+
+var make$6 = DropdownTsx.DropdownLabel;
 
 var DropdownLabel = {
-  make: make$5
+  make: make$6
 };
 
 var Dropdown;
@@ -44,6 +50,7 @@ export {
   DropdownMenu ,
   DropdownDivider ,
   DropdownItem ,
+  DropdownHeader ,
   DropdownLabel ,
 }
 /* make Not a pure module */

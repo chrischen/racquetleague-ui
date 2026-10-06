@@ -652,6 +652,11 @@ module CreditCard = {
   external make: (~className: string=?, ~\"aria-hidden": string=?) => React.element = "CreditCard"
 }
 
+module ShieldCheck = {
+  @module("lucide-react") @react.component
+  external make: (~className: string=?, ~\"aria-hidden": string=?) => React.element = "ShieldCheck"
+}
+
 module Printer = {
   @module("lucide-react") @react.component
   external make: (~className: string=?, ~\"aria-hidden": string=?) => React.element = "Printer"

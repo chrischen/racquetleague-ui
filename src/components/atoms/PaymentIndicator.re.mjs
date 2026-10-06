@@ -82,6 +82,12 @@ function PaymentIndicator(props) {
                     case 0 :
                     case 5 :
                         break;
+                    case 6 :
+                        return JsxRuntime.jsx("span", {
+                                    children: getCurrencySymbol(currency),
+                                    className: "text-[10px] font-semibold text-amber-500 dark:text-amber-400 leading-none",
+                                    title: t`Waiting for the player to authenticate the payment`
+                                  });
                     default:
                       return null;
                   }

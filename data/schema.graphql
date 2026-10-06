@@ -1220,6 +1220,18 @@ type Mutation {
   addAlternateEmail(email: String!): AlternateEmailResult!
   addRsvpToEvent(eventId: ID!, userId: ID!): JoinEventResult!
   addUserToClub(input: AddUserToClubInput!): AddUserToClubResult!
+
+  """
+  * Finish a charge the card issuer refused off-session with
+     * authentication_required (payment status 6): the viewer's saved card is
+     * put on a fresh PaymentIntent on the event's connected account, and
+     * `clientSecret` plus `connectedAccountId` come back for
+     * stripe.confirmCardPayment() in the browser (3-D Secure runs there).
+     * Only the RSVP's own player may call this. If the intent already
+     * succeeded, the payment is recorded charged (status 1) and returned with
+     * no client secret.
+  """
+  authenticateRsvpPayment(rsvpId: ID!): AuthorizePaymentResult!
   autocompleteLocation(input: AutocompleteLocationInput!): MutationResult!
   banUserFromClub(input: BanUserFromClubInput!): BanUserFromClubResult!
   cancelEvent(eventId: ID!): MutationResult2!
@@ -1255,6 +1267,14 @@ type Mutation {
      * Verifies the PaymentIntent succeeded server-side, then marks the payment Captured.
   """
   confirmRsvpPayment(paymentIntentId: String!, rsvpId: ID!): CreatePaymentResult!
+
+  """
+  * Record the charge after stripe.confirmCardPayment() completed the intent
+     * authenticateRsvpPayment handed out. Verifies on Stripe's side that the
+     * intent is the RSVP's and has succeeded, then marks the payment charged
+     * (status 1). Only the RSVP's own player may call this.
+  """
+  confirmRsvpPaymentAuthentication(paymentIntentId: String!, rsvpId: ID!): AuthorizePaymentResult!
 
   """
   * Confirm that a card was saved for an RSVP. Call this from the frontend
@@ -1542,9 +1562,11 @@ type PageInfo {
 """
 * An RSVP's payment. `status`: 0 = authorized (legacy card hold),
  * 1 = charged, 2 = refunded, 3 = charge failed (card still on file, retryable),
- * 4 = pending, 5 = payment method saved. `chargeable` says whether the row is
- * in a state an event admin may charge (or capture); whether the event can
- * take the money at all is `Event.chargesEnabled`.
+ * 4 = pending, 5 = payment method saved, 6 = the card issuer wants the player
+ * to authenticate the charge (3-D Secure; the player finishes it with
+ * authenticateRsvpPayment, the organizer cannot). `chargeable` says whether
+ * the row is in a state an event admin may charge (or capture); whether the
+ * event can take the money at all is `Event.chargesEnabled`.
 """
 type Payment {
   amount: Int!

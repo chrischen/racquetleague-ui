@@ -191,6 +191,8 @@ var XCircle = {};
 
 var CreditCard = {};
 
+var ShieldCheck = {};
+
 var Printer = {};
 
 var CalendarRange = {};
@@ -333,6 +335,7 @@ export {
   CheckCircle2 ,
   XCircle ,
   CreditCard ,
+  ShieldCheck ,
   Printer ,
   CalendarRange ,
   Moon ,

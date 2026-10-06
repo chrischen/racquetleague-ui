@@ -35,7 +35,9 @@ let make = (~payment) => {
       // The currency symbol says the spot is secured; its colour says whether
       // money has moved. Neutral: 0 = legacy hold, 5 = card on file (nothing
       // collected yet). Green: 1 = charged. Red: 3 = the organizer's charge
-      // was declined (the card is still on file).
+      // was declined (the card is still on file). Amber: 6 = the card issuer
+      // wants the player to authenticate the charge (3-D Secure) before it
+      // goes through.
       switch status {
       | 1 =>
         <span
@@ -53,6 +55,12 @@ let make = (~payment) => {
         <span
           title={t`Charge failed`}
           className="text-[10px] font-semibold text-red-500 dark:text-red-400 leading-none">
+          {getCurrencySymbol(currency)->React.string}
+        </span>
+      | 6 =>
+        <span
+          title={t`Waiting for the player to authenticate the payment`}
+          className="text-[10px] font-semibold text-amber-500 dark:text-amber-400 leading-none">
           {getCurrencySymbol(currency)->React.string}
         </span>
       | _ => React.null

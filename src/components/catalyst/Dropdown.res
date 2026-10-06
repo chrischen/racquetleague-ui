@@ -35,6 +35,11 @@ module DropdownItem = {
   ) => React.element = "DropdownItem"
 }
 
+module DropdownHeader = {
+  @module("./dropdown.tsx") @react.component
+  external make: (~className: string=?, ~children: React.element) => React.element = "DropdownHeader"
+}
+
 module DropdownLabel = {
   @module("./dropdown.tsx") @react.component
   external make: (~className: string=?, ~children: React.element) => React.element = "DropdownLabel"
