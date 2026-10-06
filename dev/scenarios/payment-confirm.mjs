@@ -14,6 +14,7 @@ import { resetWorld, worldMocks } from "./_payments-world.mjs";
 export default {
   description:
     "Your bank wants you to confirm Aki's charge (3-D Secure): on Sunday Open Play (/events/Event_sunday-open-play) the footer offers Confirm payment, which opens the modal, and Use a different card.",
+  start: "/events/Event_sunday-open-play",
   reset: () => resetWorld("player-confirm"),
   mocks: worldMocks("player-confirm"),
 };

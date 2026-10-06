@@ -23,8 +23,9 @@ Start the dev server as usual (`yarn start`, or `NODE_ENV=development node serve
 
 | URL | Effect |
 | --- | --- |
-| `/__dev/scenario` | Lists the scenarios and shows the active one. |
-| `/__dev/scenario/new-user?to=/availability` | Activates `new-user` for this browser, then goes to `/availability`. |
+| `/__dev/scenario` | Lists the scenarios and shows the active one; each link lands on the page the scenario is about. |
+| `/__dev/scenario/payment-confirm` | Activates `payment-confirm` for this browser, then goes to its page (`start` in the scenario file; `/` when it has none). |
+| `/__dev/scenario/new-user?to=/availability` | Activates `new-user`, then goes to `/availability` instead. |
 | `/__dev/scenario/off?to=/` | Back to the real backend. |
 
 While a scenario is active a red badge sits in the bottom-left corner, with an
@@ -192,6 +193,9 @@ import { signedInViewer } from "./_shared.mjs";
 
 export default {
   description: "One line for the index page.",
+  // Optional. The page the scenario is about: where the index page's link
+  // and /__dev/scenario/<name> land when no ?to= is given. Default "/".
+  start: "/events/Event_thursday-doubles",
   mode: "mock", // "mock" (default) or "overlay"
   mocks: {
     Query: { viewer: {} },

@@ -17,6 +17,7 @@ import { resetWorld, worldMocks } from "./_payments-world.mjs";
 export default {
   description:
     "You host Sunday Open Play (/events/Event_sunday-open-play) with a player in every payment state: charge, retry, capture, refund one at a time, or Charge all and read the banks' answers under each name.",
+  start: "/events/Event_sunday-open-play",
   reset: () => resetWorld("host"),
   mocks: worldMocks("host"),
 };

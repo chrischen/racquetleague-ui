@@ -488,6 +488,7 @@ const club = {
 export default {
   description:
     "You're a full member of Shibaura Pickleball Club: merge its events at /clubs/shibaura-pc/events (back to back, overlapping, a gap, another venue or sport, a payment conflict, a 4.0+ event that puts movers on its pending list) and undo the merge, and see a merge from before undo existed at /events/Event_doubles-night. Merges are kept until you activate the scenario again.",
+  start: "/clubs/shibaura-pc/events",
   reset,
   mocks: {
     Query: {

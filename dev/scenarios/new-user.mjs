@@ -7,6 +7,7 @@ import { signedInViewer } from "./_shared.mjs";
 export default {
   description:
     "Signed in, profile incomplete: no display name, email, biography or rating. Gated actions open the profile modal.",
+  start: "/availability",
   mocks: {
     Query: { viewer: {} },
     Viewer: signedInViewer(),

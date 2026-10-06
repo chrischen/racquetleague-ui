@@ -49,6 +49,8 @@ function operationTypeOf(request) {
 }
 
 const safeRedirect = (to) => (typeof to === "string" && to.startsWith("/") && !to.startsWith("//") ? to : "/");
+// Where a scenario is best looked at: its `start` path, else the home page.
+const landingOf = (scenario) => safeRedirect(scenario.start);
 
 const escapeHtml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -159,8 +161,9 @@ export function createScenarioMiddleware({ scenariosDir, schemaPath, upstream })
       const rows = scenarios
         .map(
           (s) => `<tr${s.name === active ? ' class="active"' : ""}>
-  <td><a href="/__dev/scenario/${encodeURIComponent(s.name)}?to=/">${escapeHtml(s.name)}</a></td>
+  <td><a href="/__dev/scenario/${encodeURIComponent(s.name)}?to=${encodeURIComponent(landingOf(s))}">${escapeHtml(s.name)}</a></td>
   <td>${escapeHtml(s.mode)}</td>
+  <td><code>${escapeHtml(landingOf(s))}</code></td>
   <td>${escapeHtml(s.description)}</td>
 </tr>`,
         )
@@ -177,9 +180,9 @@ export function createScenarioMiddleware({ scenariosDir, schemaPath, upstream })
 </style>
 <h1>Dev scenarios</h1>
 <p>Active: <strong>${active ? escapeHtml(active) : "none (real backend)"}</strong>${active ? ' · <a href="/__dev/scenario/off?to=/">turn off</a>' : ""}</p>
-<p>A scenario answers <code>/graphql</code> for this browser only (cookie <code>${COOKIE}</code>). Add <code>?to=/some/path</code> to a link to land somewhere else. Scenario files live in <code>dev/scenarios/</code>.</p>
+<p>A scenario answers <code>/graphql</code> for this browser only (cookie <code>${COOKIE}</code>). Each link lands on the page the scenario is about; add <code>?to=/some/path</code> to land somewhere else. Scenario files live in <code>dev/scenarios/</code>.</p>
 <table>
-<tr><th>Scenario</th><th>Mode</th><th>Description</th></tr>
+<tr><th>Scenario</th><th>Mode</th><th>Opens</th><th>Description</th></tr>
 ${rows}
 </table>`);
     } catch (e) {
@@ -200,7 +203,8 @@ ${rows}
       scenario.reset?.();
       // Not HttpOnly: the badge server.js injects reads it from document.cookie.
       res.setHeader("Set-Cookie", `${COOKIE}=${encodeURIComponent(scenario.name)}; Path=/; SameSite=Lax`);
-      res.redirect(302, safeRedirect(req.query.to));
+      // `to` wins; otherwise the page the scenario is about.
+      res.redirect(302, req.query.to != null ? safeRedirect(req.query.to) : landingOf(scenario));
     } catch (e) {
       next(e);
     }

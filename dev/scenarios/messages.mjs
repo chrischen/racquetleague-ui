@@ -34,6 +34,7 @@ import { cast, directMessage, eventNotice, expired, me, saturday, thursday, worl
 export default {
   description:
     "Private conversations in every state: unread replies, a long message, one you started as a host, one awaiting their reply, and one too old to answer. You host Saturday Morning Drills, so you can write first to its players (Rina has no conversation yet). Their rows are on /notifications; each opens /messages/<person>.",
+  start: "/notifications",
   mocks: worldMocks({
     // You took Aki up on his invite, so you're going (and may invite others).
     thursdayInvite: 0,

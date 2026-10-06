@@ -13,6 +13,7 @@ import { resetWorld, worldMocks } from "./_payments-world.mjs";
 export default {
   description:
     "Aki's charge of your saved card was declined: on Sunday Open Play (/events/Event_sunday-open-play) the footer says so and offers Save a different card. Saving skips Stripe and puts a card on file.",
+  start: "/events/Event_sunday-open-play",
   reset: () => resetWorld("player-declined"),
   mocks: worldMocks("player-declined"),
 };

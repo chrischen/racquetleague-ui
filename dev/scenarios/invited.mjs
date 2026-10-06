@@ -10,6 +10,7 @@ import { cast, directMessage, me, thursday, worldMocks } from "./_invites-world.
 export default {
   description:
     "You've been invited: Aki's note is unread in your inbox and opens your conversation with him (/messages/User_aki), and on Thursday Night Doubles you're under Invites with Claim spot to accept (/events/Event_thursday-doubles).",
+  start: "/notifications",
   mocks: worldMocks({
     thursdayInvite: 2,
     inbox: [

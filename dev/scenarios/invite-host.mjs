@@ -10,6 +10,7 @@ import { cast, directMessage, eventNotice, me, saturday, worldMocks } from "./_i
 export default {
   description:
     "You host Saturday Morning Drills with open seats: invited chips, available and recommended players, the swipe deck and note composer (/events/Event_saturday-drills).",
+  start: "/events/Event_saturday-drills",
   mocks: worldMocks({
     thursdayInvite: null,
     inbox: [
