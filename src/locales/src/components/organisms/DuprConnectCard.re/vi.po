@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:440
+#: src/components/organisms/DuprConnectCard.re.mjs:489
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -22,25 +22,25 @@ msgstr "Hủy"
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:162
-#: src/components/organisms/DuprConnectCard.re.mjs:246
-#: src/components/organisms/DuprConnectCard.re.mjs:283
+#: src/components/organisms/DuprConnectCard.re.mjs:180
+#: src/components/organisms/DuprConnectCard.re.mjs:264
+#: src/components/organisms/DuprConnectCard.re.mjs:301
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "Không kết nối được DUPR. Vui lòng thử lại sau giây lát."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:507
+#: src/components/organisms/DuprConnectCard.re.mjs:557
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "Tạo tài khoản tại mydupr.com hoặc trong ứng dụng DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:476
+#: src/components/organisms/DuprConnectCard.re.mjs:526
 msgid "Disconnect DUPR"
 msgstr "Ngắt liên kết DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:527
+#: src/components/organisms/DuprConnectCard.re.mjs:577
 msgid "Disconnect DUPR?"
 msgstr "Ngắt liên kết DUPR?"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:504
+#: src/components/organisms/DuprConnectCard.re.mjs:554
 msgid "Don't have a DUPR account?"
 msgstr "Chưa có tài khoản DUPR?"
 
@@ -48,70 +48,74 @@ msgstr "Chưa có tài khoản DUPR?"
 msgid "doubles"
 msgstr "đôi"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:456
+#: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:172
+#: src/components/organisms/DuprConnectCard.re.mjs:190
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR không thể hoàn tất việc đăng nhập."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:344
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:392
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:158
-#: src/components/organisms/DuprConnectCard.re.mjs:519
+#: src/components/organisms/DuprConnectCard.re.mjs:176
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 msgid "DUPR linking isn't available right now."
 msgstr "Hiện chưa thể liên kết DUPR."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:416
+#: src/components/organisms/DuprConnectCard.re.mjs:465
 msgid "DUPR login"
 msgstr "Đăng nhập DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:168
-msgid ""
-"DUPR needs you to finish setting up your account before it can be linked. "
-"Follow the steps in the DUPR panel, then sign in again."
-msgstr ""
-"DUPR yêu cầu bạn hoàn tất thiết lập tài khoản trước khi có thể liên kết. Hãy "
-"làm theo các bước trong bảng DUPR, sau đó đăng nhập lại."
+#: src/components/organisms/DuprConnectCard.re.mjs:186
+msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
+msgstr "DUPR yêu cầu bạn hoàn tất thiết lập tài khoản trước khi có thể liên kết. Hãy làm theo các bước trong bảng DUPR, sau đó đăng nhập lại."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:187
+#~ msgid "DUPR sent something we couldn't read. Please try again."
+#~ msgstr "DUPR gửi dữ liệu không đọc được. Vui lòng thử lại."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:346
 msgid "Last synced"
 msgstr "Đồng bộ lần cuối"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:357
-msgid ""
-"Link your DUPR account to use your verified DUPR rating here. While it's "
-"linked, it replaces your self-rating."
-msgstr ""
-"Liên kết tài khoản DUPR để dùng điểm DUPR đã xác minh tại đây. Khi đã liên "
-"kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
+#: src/components/organisms/DuprConnectCard.re.mjs:406
+msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
+msgstr "Liên kết tài khoản DUPR để dùng điểm DUPR đã xác minh tại đây. Khi đã liên kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:289
+#: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
 msgstr "Đã liên kết"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:294
+#: src/components/organisms/DuprConnectCard.re.mjs:312
 msgid "Linking"
 msgstr "Đang liên kết"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:386
+#: src/components/organisms/DuprConnectCard.re.mjs:435
 msgid "Linking your account…"
 msgstr "Đang liên kết tài khoản của bạn…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:411
+#: src/components/organisms/DuprConnectCard.re.mjs:460
 msgid "Loading DUPR…"
 msgstr "Đang tải DUPR…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:401
-#: src/components/organisms/DuprConnectCard.re.mjs:490
+#: src/components/organisms/DuprConnectCard.re.mjs:450
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Log in with DUPR"
 msgstr "Đăng nhập bằng DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:297
-#: src/components/organisms/DuprConnectCard.re.mjs:301
+#: src/components/organisms/DuprConnectCard.re.mjs:315
+#: src/components/organisms/DuprConnectCard.re.mjs:319
 msgid "Not linked"
 msgstr "Chưa liên kết"
 
@@ -123,50 +127,26 @@ msgstr "NR"
 msgid "provisional"
 msgstr "tạm thời"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:404
-msgid ""
-"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
-"never your DUPR password."
-msgstr ""
-"Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của "
-"bạn — không bao giờ lưu mật khẩu DUPR."
+#: src/components/organisms/DuprConnectCard.re.mjs:453
+msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
+msgstr "Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của bạn — không bao giờ lưu mật khẩu DUPR."
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
 msgstr "đơn"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:156
+#: src/components/organisms/DuprConnectCard.re.mjs:174
 msgid "That DUPR account is already linked to another player."
 msgstr "Tài khoản DUPR đó đã được liên kết với người chơi khác."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:160
+#: src/components/organisms/DuprConnectCard.re.mjs:178
 msgid "That DUPR sign-in has expired. Please try again."
 msgstr "Phiên đăng nhập DUPR đã hết hạn. Vui lòng thử lại."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:170
-msgid ""
-"You declined to share your DUPR data, so nothing was linked. Sign in again "
-"and choose Authorize to link."
-msgstr ""
-"Bạn đã từ chối chia sẻ dữ liệu DUPR nên không có gì được liên kết. Hãy đăng "
-"nhập lại và chọn Ủy quyền để liên kết."
+#: src/components/organisms/DuprConnectCard.re.mjs:188
+msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
+msgstr "Bạn đã từ chối chia sẻ dữ liệu DUPR nên không có gì được liên kết. Hãy đăng nhập lại và chọn Ủy quyền để liên kết."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:528
-msgid ""
-"Your DUPR rating will stop being used here and your self-rating picker comes "
-"back."
-msgstr ""
-"Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
-"lại."
-
-#: src/components/organisms/DuprConnectCard.re.mjs:187
-#~ msgid "DUPR sent something we couldn't read. Please try again."
-#~ msgstr "DUPR gửi dữ liệu không đọc được. Vui lòng thử lại."
-
-#: src/components/organisms/DuprConnectCard.re.mjs:363
-msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
-msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
-
-#: src/components/organisms/DuprConnectCard.re.mjs:369
-msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
-msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."
+#: src/components/organisms/DuprConnectCard.re.mjs:578
+msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
+msgstr "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở lại."

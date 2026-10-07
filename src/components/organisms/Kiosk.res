@@ -1837,6 +1837,138 @@ module LiveActionControls = {
   }
 }
 
+// The actions on a saved rally clip. Save downloads the clip AND its court
+// calibration as `<name>.court.pkl` beside it — the confirmed kiosk anchors
+// solved for the clip's own frame (DinkHunt.kioskCourtFile) — so offline tools
+// (tools/ball_trails.py, shotfinder.py) find the calibration next to the
+// video. The calibration is prepared when the panel opens: a download started
+// after an await falls outside the tap, and Safari blocks it.
+module RallyClipActions = {
+  type sidecar = Preparing | Ready(string) | NotSaved(string)
+
+  let blobUrlOfBase64: string => string = %raw(`(b64) => {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  }`)
+  // Revoked late: revoking right after a.click() can cancel the download.
+  let revokeLater: string => unit = %raw(`(url) => { setTimeout(() => URL.revokeObjectURL(url), 60000); }`)
+  let downloadUrl: (string, string) => unit = %raw(`(url, filename) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }`)
+
+  let prepare = async (clip: clipState): sidecar => {
+    let (width, height) = await DinkHunt.urlVideoSize(clip.url)
+    if width <= 0 || height <= 0 {
+      NotSaved("the clip's frame size is unreadable")
+    } else {
+      switch KioskCourtCalib.loadStoredPlaced(~width, ~height) {
+      | None =>
+        NotSaved(
+          "no confirmed court for " ++
+          width->Int.toString ++
+          "x" ++
+          height->Int.toString ++ " frames — confirm the court first",
+        )
+      | Some(placed) =>
+        let corners = placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y})
+        switch await DinkHunt.kioskCourtFile(~width, ~height, ~corners) {
+        | Ok({ok: true, pklBase64}) =>
+          switch pklBase64->Nullable.toOption {
+          | Some(b64) => Ready(blobUrlOfBase64(b64))
+          | None => NotSaved("the analysis server sent no file")
+          }
+        | Ok(result) => NotSaved(result.message)
+        | Error(message) =>
+          NotSaved(
+            String.includes(message, "Cannot query field")
+              ? "restart the analysis server to enable it"
+              : message,
+          )
+        }
+      }
+    }
+  }
+
+  @react.component
+  let make = (~clip: clipState, ~onDelete: unit => unit, ~onSaved: unit => unit, ~onDone: unit => unit) => {
+    let (sidecar, setSidecar) = React.useState(() => Preparing)
+    React.useEffect1(() => {
+      let cancelled = ref(false)
+      let made = ref(None)
+      setSidecar(_ => Preparing)
+      let run = async () => {
+        let outcome = await prepare(clip)
+        switch outcome {
+        | Ready(url) => made := Some(url)
+        | _ => ()
+        }
+        if cancelled.contents {
+          made.contents->Option.forEach(revokeLater)
+        } else {
+          setSidecar(_ => outcome)
+        }
+      }
+      run()->ignore
+      Some(
+        () => {
+          cancelled := true
+          made.contents->Option.forEach(revokeLater)
+        },
+      )
+    }, [clip.url])
+    // One name for both files, so the tools pair them (<name>.mp4, <name>.court.pkl).
+    let name = "courtside-rally-" ++ Date.now()->Float.toString
+    <>
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <button
+          type_="button"
+          onClick={_ => onDelete()}
+          className="flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-border bg-kiosk-raised px-5 text-lg font-extrabold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-red-500/15">
+          <Lucide.Trash2 \"aria-hidden"="true" size=23 />
+          {t`Delete clip`}
+        </button>
+        // TODO(kiosk): upload the clip to the server (instead of or as
+        // well as this local download) once a backend endpoint exists.
+        <a
+          href=clip.url
+          download={name ++ ".mp4"}
+          onClick={_ => {
+            switch sidecar {
+            | Ready(url) => downloadUrl(url, name ++ ".court.pkl")
+            | Preparing | NotSaved(_) => ()
+            }
+            onSaved()
+          }}
+          className="flex min-h-20 items-center justify-center gap-3 border-2 border-white bg-white px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/80">
+          <Lucide.Download \"aria-hidden"="true" size=23 />
+          {t`Save clip`}
+        </a>
+        <button
+          type_="button"
+          onClick={_ => onDone()}
+          className="flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-accent bg-kiosk-accent px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark">
+          <Lucide.Check \"aria-hidden"="true" size=23 />
+          {t`Done`}
+        </button>
+      </div>
+      <p className="mt-3 text-sm text-kiosk-muted">
+        {switch sidecar {
+        | Preparing => t`Preparing the court calibration to save with the clip…`
+        | Ready(_) => t`Save also keeps the court calibration beside the clip (.court.pkl).`
+        | NotSaved(reason) => t`The court calibration won't be saved with the clip: ${reason}.`
+        }}
+      </p>
+    </>
+  }
+}
+
 module ResultPanel = {
   @react.component
   let make = (
@@ -1869,32 +2001,7 @@ module ResultPanel = {
           | Some(debug) => <AutoClipReplay clip debug />
           | None => <ClipPlayer clip />
           }}
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <button
-              type_="button"
-              onClick={_ => onDelete()}
-              className="flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-border bg-kiosk-raised px-5 text-lg font-extrabold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-red-500/15">
-              <Lucide.Trash2 \"aria-hidden"="true" size=23 />
-              {t`Delete clip`}
-            </button>
-            // TODO(kiosk): upload the clip to the server (instead of or as
-            // well as this local download) once a backend endpoint exists.
-            <a
-              href=clip.url
-              download={"courtside-rally-" ++ Date.now()->Float.toString ++ ".mp4"}
-              onClick={_ => onSaved()}
-              className="flex min-h-20 items-center justify-center gap-3 border-2 border-white bg-white px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/80">
-              <Lucide.Download \"aria-hidden"="true" size=23 />
-              {t`Save clip`}
-            </a>
-            <button
-              type_="button"
-              onClick={_ => onDone()}
-              className="flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-accent bg-kiosk-accent px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark">
-              <Lucide.Check \"aria-hidden"="true" size=23 />
-              {t`Done`}
-            </button>
-          </div>
+          <RallyClipActions clip onDelete onSaved onDone />
         </ResultShell>
       | None =>
         // Defensive fallback: the review screen is only reachable from a

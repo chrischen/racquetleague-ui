@@ -81,6 +81,10 @@ msgstr "메시지가 너무 깁니다."
 msgid "View"
 msgstr "보기"
 
+#: src/components/organisms/MessageThread.re.mjs:608
+#~ msgid "View event"
+#~ msgstr "이벤트 보기"
+
 #: src/components/organisms/MessageThread.re.mjs:573
 #: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a message"
@@ -109,7 +113,3 @@ msgstr "내가 초대함"
 #: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "답장을 보내지 못했습니다. 다시 시도해 주세요."
-
-#: src/components/organisms/MessageThread.re.mjs:608
-#~ msgid "View event"
-#~ msgstr "이벤트 보기"

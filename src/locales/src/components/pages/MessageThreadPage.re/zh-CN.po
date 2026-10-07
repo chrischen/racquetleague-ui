@@ -81,6 +81,10 @@ msgstr "消息太长了。"
 msgid "View"
 msgstr "查看"
 
+#: src/components/organisms/MessageThread.re.mjs:608
+#~ msgid "View event"
+#~ msgstr "查看活动"
+
 #: src/components/organisms/MessageThread.re.mjs:573
 #: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a message"
@@ -109,7 +113,3 @@ msgstr "你邀请了对方"
 #: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "回复发送失败，请重试。"
-
-#: src/components/organisms/MessageThread.re.mjs:608
-#~ msgid "View event"
-#~ msgstr "查看活动"

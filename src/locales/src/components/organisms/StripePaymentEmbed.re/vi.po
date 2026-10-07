@@ -21,11 +21,11 @@ msgstr "Hủy"
 msgid "Complete payment"
 msgstr "Hoàn tất thanh toán"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+#: src/components/organisms/StripePaymentEmbed.re.mjs:359
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+#: src/components/organisms/StripePaymentEmbed.re.mjs:326
 msgid "Confirm your payment"
 msgstr "Xác nhận thanh toán của bạn"
 
@@ -33,7 +33,7 @@ msgstr "Xác nhận thanh toán của bạn"
 msgid "Could not save your card"
 msgstr "Không thể lưu thẻ của bạn"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+#: src/components/organisms/StripePaymentEmbed.re.mjs:350
 msgid "Not now"
 msgstr "Không phải bây giờ"
 
@@ -57,101 +57,54 @@ msgstr "Lưu thẻ"
 msgid "Save your card"
 msgstr "Lưu thẻ của bạn"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:282
-msgid ""
-"Stripe could not be loaded. Check your connection or turn off any content "
-"blocker, then try again."
-msgstr ""
-"Không tải được Stripe. Hãy kiểm tra kết nối hoặc tắt trình chặn nội dung, "
-"rồi thử lại."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:286
+msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgstr "Không tải được Stripe. Hãy kiểm tra kết nối hoặc tắt trình chặn nội dung, rồi thử lại."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
-msgid ""
-"The card form could not be loaded. Check your connection or turn off any "
-"content blocker, then try again."
-msgstr ""
-"Không thể tải biểu mẫu thẻ. Hãy kiểm tra kết nối hoặc tắt trình chặn nội "
-"dung, rồi thử lại."
+msgid "The card form could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgstr "Không thể tải biểu mẫu thẻ. Hãy kiểm tra kết nối hoặc tắt trình chặn nội dung, rồi thử lại."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "Không thể tải biểu mẫu thẻ. Hãy đóng cửa sổ này và thử lại."
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+#: src/components/organisms/StripePaymentEmbed.re.mjs:300
 msgid "The payment could not be confirmed"
 msgstr "Không thể xác nhận khoản thanh toán"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+#: src/components/organisms/StripePaymentEmbed.re.mjs:359
 msgid "Waiting for your bank…"
 msgstr "Đang chờ ngân hàng của bạn…"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:315
-msgid ""
-"Your bank asks once more before {amountLabel} is charged to your saved card. "
-"Press Confirm and follow your bank's steps; nothing else about your card "
-"changes."
-msgstr ""
-"Ngân hàng của bạn yêu cầu xác nhận thêm một lần trước khi thu {amountLabel} "
-"từ thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; không có "
-"gì khác về thẻ của bạn thay đổi."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr "Ngân hàng của bạn yêu cầu xác nhận thêm một lần trước khi thu {amountLabel} từ thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; không có gì khác về thẻ của bạn thay đổi."
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:315
-msgid ""
-"Your bank asks once more before the fee is charged to your saved card. Press "
-"Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr ""
-"Ngân hàng của bạn yêu cầu xác nhận thêm một lần trước khi thu phí từ thẻ đã "
-"lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; không có gì khác về "
-"thẻ của bạn thay đổi."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr "Ngân hàng của bạn yêu cầu xác nhận thêm một lần trước khi thu phí từ thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; không có gì khác về thẻ của bạn thay đổi."
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:313
-msgid ""
-"Your bank wants to check it is really you before {amountLabel} is charged to "
-"your saved card. Press Confirm and follow your bank's steps; your card is "
-"then charged and stays on file, verified, for your next events."
-msgstr ""
-"Ngân hàng của bạn muốn kiểm tra đúng là bạn trước khi thu {amountLabel} từ "
-"thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; sau đó thẻ sẽ "
-"bị trừ tiền và vẫn được lưu, đã xác minh, cho các sự kiện tiếp theo."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+msgstr "Ngân hàng của bạn muốn kiểm tra đúng là bạn trước khi thu {amountLabel} từ thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; sau đó thẻ sẽ bị trừ tiền và vẫn được lưu, đã xác minh, cho các sự kiện tiếp theo."
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:313
-msgid ""
-"Your bank wants to check it is really you before the fee is charged to your "
-"saved card. Press Confirm and follow your bank's steps; your card is then "
-"charged and stays on file, verified, for your next events."
-msgstr ""
-"Ngân hàng của bạn muốn kiểm tra đúng là bạn trước khi thu phí từ thẻ đã lưu. "
-"Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; sau đó thẻ sẽ bị trừ tiền "
-"và vẫn được lưu, đã xác minh, cho các sự kiện tiếp theo."
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid ""
-"Your card is saved now, not charged. The organizer will charge {amountLabel} "
-"later."
-msgstr ""
-"Thẻ của bạn được lưu ngay bây giờ, chưa bị trừ tiền. Người tổ chức sẽ thu "
-"{amountLabel} sau."
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid ""
-"Your card is saved now, not charged. The organizer will charge the "
-"participation fee later."
-msgstr ""
-"Thẻ của bạn được lưu ngay bây giờ, chưa bị trừ tiền. Người tổ chức sẽ thu "
-"phí tham gia sau."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+msgstr "Ngân hàng của bạn muốn kiểm tra đúng là bạn trước khi thu phí từ thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; sau đó thẻ sẽ bị trừ tiền và vẫn được lưu, đã xác minh, cho các sự kiện tiếp theo."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid ""
-#~ "Your card is saved now, not charged. The organizer will charge "
-#~ "{amountLabel} after the event."
-#~ msgstr ""
-#~ "Thẻ của bạn chỉ được lưu, chưa bị trừ tiền. Người tổ chức sẽ thu "
-#~ "{amountLabel}sau sự kiện."
+#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} after the event."
+#~ msgstr "Thẻ của bạn chỉ được lưu, chưa bị trừ tiền. Người tổ chức sẽ thu {amountLabel}sau sự kiện."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
+msgstr "Thẻ của bạn được lưu ngay bây giờ, chưa bị trừ tiền. Người tổ chức sẽ thu {amountLabel} sau."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid ""
-#~ "Your card is saved now, not charged. The organizer will charge the "
-#~ "participation fee after the event."
-#~ msgstr ""
-#~ "Thẻ của bạn chỉ được lưu, chưa bị trừ tiền. Người tổ chức sẽ thu phí tham "
-#~ "gia sau sự kiện."
+#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee after the event."
+#~ msgstr "Thẻ của bạn chỉ được lưu, chưa bị trừ tiền. Người tổ chức sẽ thu phí tham gia sau sự kiện."
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
+msgstr "Thẻ của bạn được lưu ngay bây giờ, chưa bị trừ tiền. Người tổ chức sẽ thu phí tham gia sau."

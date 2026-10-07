@@ -21,7 +21,7 @@ msgstr "キャンセル"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/MatchCard.re.mjs:399
+#: src/components/organisms/MatchCard.re.mjs:421
 msgid "Court {0}"
 msgstr "コート{0}"
 
@@ -34,16 +34,16 @@ msgid "Courts:"
 msgstr "コート数："
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
-#: src/components/organisms/MatchCard.re.mjs:440
+#: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
 msgstr "試合を削除"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:67
-#: src/components/organisms/MatchCard.re.mjs:444
+#: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr "この試合を削除しますか？"
 
-#: src/components/organisms/MatchCard.re.mjs:453
+#: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "試合を編集"
 
@@ -55,7 +55,7 @@ msgstr "試合のスコアを入力"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "同点 — 引き分けとして記録されます"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Last Round"
 msgstr "前回のラウンド"
 
@@ -67,11 +67,11 @@ msgstr "敗北チーム（チーム{0}）"
 msgid "No Score"
 msgstr "スコアなし"
 
-#: src/components/organisms/MatchCard.re.mjs:407
+#: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
 msgstr "試合を再調整"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Repeat"
 msgstr "繰り返し"
 
@@ -91,6 +91,11 @@ msgstr "保存"
 msgid "Save Score"
 msgstr "スコアを保存"
 
+#: src/components/organisms/MatchCardEdit.re.mjs:184
+#: src/components/organisms/MatchCardEdit.re.mjs:221
+#~ msgid "Score"
+#~ msgstr "スコア"
+
 #: src/components/organisms/ScoreModal.re.mjs:78
 msgid "Team {0}"
 msgstr "チーム {0}"
@@ -104,29 +109,20 @@ msgid "TEAM 2"
 msgstr "チーム2"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
-#: src/components/organisms/MatchCard.re.mjs:445
-msgid ""
-"The match will be removed from this round. You can restore the originally "
-"scheduled matches using the round reset icon."
-msgstr ""
-"この試合はこのラウンドから削除されます。ラウンドリセットアイコンを使用して、"
-"元々予定されていた試合を復元できます。"
+#: src/components/organisms/MatchCard.re.mjs:467
+msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
+msgstr "この試合はこのラウンドから削除されます。ラウンドリセットアイコンを使用して、元々予定されていた試合を復元できます。"
 
 #: src/components/organisms/RoundRobinDrawsPreview.re.mjs:307
 msgid "View Full Draws"
 msgstr "組み合わせを見る"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
-#: src/components/organisms/MatchCard.re.mjs:582
-#: src/components/organisms/MatchCard.re.mjs:589
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
 msgid "VS"
 msgstr "VS"
 
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "勝利チーム（チーム{0}）"
-
-#: src/components/organisms/MatchCardEdit.re.mjs:184
-#: src/components/organisms/MatchCardEdit.re.mjs:221
-#~ msgid "Score"
-#~ msgstr "スコア"

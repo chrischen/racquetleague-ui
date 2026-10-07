@@ -2111,9 +2111,191 @@ var LiveActionControls = {
   make: Kiosk$LiveActionControls
 };
 
-function Kiosk$ResultPanel(props) {
-  var onDelete = props.onDelete;
+var blobUrlOfBase64 = ((b64) => {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  });
+
+var revokeLater = ((url) => { setTimeout(() => URL.revokeObjectURL(url), 60000); });
+
+var downloadUrl = ((url, filename) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+async function prepare(clip) {
+  var match = await DinkHunt.urlVideoSize(clip.url);
+  var height = match[1];
+  var width = match[0];
+  if (width <= 0 || height <= 0) {
+    return {
+            TAG: "NotSaved",
+            _0: "the clip's frame size is unreadable"
+          };
+  }
+  var placed = KioskCourtCalib.loadStoredPlaced(width, height);
+  if (placed === undefined) {
+    return {
+            TAG: "NotSaved",
+            _0: "no confirmed court for " + width.toString() + "x" + height.toString() + " frames — confirm the court first"
+          };
+  }
+  var corners = placed.map(function (a) {
+        return {
+                name: a.name,
+                x: a.x,
+                y: a.y
+              };
+      });
+  var result = await DinkHunt.kioskCourtFile(width, height, corners);
+  if (result.TAG === "Ok") {
+    var result$1 = result._0;
+    if (!result$1.ok) {
+      return {
+              TAG: "NotSaved",
+              _0: result$1.message
+            };
+    }
+    var pklBase64 = result$1.pklBase64;
+    if (pklBase64 == null) {
+      return {
+              TAG: "NotSaved",
+              _0: "the analysis server sent no file"
+            };
+    } else {
+      return {
+              TAG: "Ready",
+              _0: blobUrlOfBase64(pklBase64)
+            };
+    }
+  }
+  var message = result._0;
+  return {
+          TAG: "NotSaved",
+          _0: message.includes("Cannot query field") ? "restart the analysis server to enable it" : message
+        };
+}
+
+function Kiosk$RallyClipActions(props) {
+  var onDone = props.onDone;
   var onSaved = props.onSaved;
+  var onDelete = props.onDelete;
+  var clip = props.clip;
+  var match = React.useState(function () {
+        return "Preparing";
+      });
+  var setSidecar = match[1];
+  var sidecar = match[0];
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
+          var made = {
+            contents: undefined
+          };
+          setSidecar(function (param) {
+                return "Preparing";
+              });
+          var run = async function () {
+            var outcome = await prepare(clip);
+            if (typeof outcome === "object" && outcome.TAG === "Ready") {
+              made.contents = outcome._0;
+            }
+            if (cancelled.contents) {
+              return Core__Option.forEach(made.contents, revokeLater);
+            } else {
+              return setSidecar(function (param) {
+                          return outcome;
+                        });
+            }
+          };
+          run();
+          return (function () {
+                    cancelled.contents = true;
+                    Core__Option.forEach(made.contents, revokeLater);
+                  });
+        }), [clip.url]);
+  var name = "courtside-rally-" + Date.now().toString();
+  var tmp;
+  tmp = typeof sidecar !== "object" ? t`Preparing the court calibration to save with the clip…` : (
+      sidecar.TAG === "Ready" ? t`Save also keeps the court calibration beside the clip (.court.pkl).` : t`The court calibration won't be saved with the clip: ${sidecar._0}.`
+    );
+  return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+              children: [
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsxs("button", {
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Trash2, {
+                                      size: 23,
+                                      "aria-hidden": "true"
+                                    }),
+                                t`Delete clip`
+                              ],
+                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-border bg-kiosk-raised px-5 text-lg font-extrabold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-red-500/15",
+                              type: "button",
+                              onClick: (function (param) {
+                                  onDelete();
+                                })
+                            }),
+                        JsxRuntime.jsxs("a", {
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Download, {
+                                      size: 23,
+                                      "aria-hidden": "true"
+                                    }),
+                                t`Save clip`
+                              ],
+                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-white bg-white px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/80",
+                              download: name + ".mp4",
+                              href: clip.url,
+                              onClick: (function (param) {
+                                  if (typeof sidecar === "object" && sidecar.TAG === "Ready") {
+                                    downloadUrl(sidecar._0, name + ".court.pkl");
+                                  }
+                                  onSaved();
+                                })
+                            }),
+                        JsxRuntime.jsxs("button", {
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Check, {
+                                      size: 23,
+                                      "aria-hidden": "true"
+                                    }),
+                                t`Done`
+                              ],
+                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-accent bg-kiosk-accent px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark",
+                              type: "button",
+                              onClick: (function (param) {
+                                  onDone();
+                                })
+                            })
+                      ],
+                      className: "mt-5 grid gap-3 sm:grid-cols-3"
+                    }),
+                JsxRuntime.jsx("p", {
+                      children: tmp,
+                      className: "mt-3 text-sm text-kiosk-muted"
+                    })
+              ]
+            });
+}
+
+var RallyClipActions = {
+  blobUrlOfBase64: blobUrlOfBase64,
+  revokeLater: revokeLater,
+  downloadUrl: downloadUrl,
+  prepare: prepare,
+  make: Kiosk$RallyClipActions
+};
+
+function Kiosk$ResultPanel(props) {
   var onDone = props.onDone;
   var challenge = props.challenge;
   var clip = props.clip;
@@ -2288,53 +2470,11 @@ function Kiosk$ResultPanel(props) {
                       }) : JsxRuntime.jsx(Kiosk$ClipPlayer, {
                         clip: clip
                       }),
-                JsxRuntime.jsxs("div", {
-                      children: [
-                        JsxRuntime.jsxs("button", {
-                              children: [
-                                JsxRuntime.jsx(LucideReact.Trash2, {
-                                      size: 23,
-                                      "aria-hidden": "true"
-                                    }),
-                                t`Delete clip`
-                              ],
-                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-border bg-kiosk-raised px-5 text-lg font-extrabold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-red-500/15",
-                              type: "button",
-                              onClick: (function (param) {
-                                  onDelete();
-                                })
-                            }),
-                        JsxRuntime.jsxs("a", {
-                              children: [
-                                JsxRuntime.jsx(LucideReact.Download, {
-                                      size: 23,
-                                      "aria-hidden": "true"
-                                    }),
-                                t`Save clip`
-                              ],
-                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-white bg-white px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/80",
-                              download: "courtside-rally-" + Date.now().toString() + ".mp4",
-                              href: clip.url,
-                              onClick: (function (param) {
-                                  onSaved();
-                                })
-                            }),
-                        JsxRuntime.jsxs("button", {
-                              children: [
-                                JsxRuntime.jsx(LucideReact.Check, {
-                                      size: 23,
-                                      "aria-hidden": "true"
-                                    }),
-                                t`Done`
-                              ],
-                              className: "flex min-h-20 items-center justify-center gap-3 border-2 border-kiosk-accent bg-kiosk-accent px-5 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark",
-                              type: "button",
-                              onClick: (function (param) {
-                                  onDone();
-                                })
-                            })
-                      ],
-                      className: "mt-5 grid gap-3 sm:grid-cols-3"
+                JsxRuntime.jsx(Kiosk$RallyClipActions, {
+                      clip: clip,
+                      onDelete: props.onDelete,
+                      onSaved: props.onSaved,
+                      onDone: onDone
                     })
               ]
             });
@@ -4243,6 +4383,7 @@ export {
   FelicaCardModal ,
   SettingsPanel ,
   LiveActionControls ,
+  RallyClipActions ,
   ResultPanel ,
   SessionWorkspace ,
   make ,

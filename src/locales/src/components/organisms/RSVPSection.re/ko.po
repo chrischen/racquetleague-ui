@@ -13,13 +13,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RsvpOptions.re.mjs:360
-msgid ""
-"{name} paid {paid}. Refund it and remove them from the event, or keep the "
-"payment and cancel their RSVP without a refund."
-msgstr ""
-"{name}님이 {paid}을(를) 결제했습니다. 환불 후 이벤트에서 제외하거나, 결제를 "
-"유지한 채 환불 없이 참가 신청만 취소하세요."
+#: src/components/organisms/RsvpOptions.re.mjs:383
+msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
+msgstr "{name}님이 {paid}을(를) 결제했습니다. 환불 후 이벤트에서 제외하거나, 결제를 유지한 채 환불 없이 참가 신청만 취소하세요."
 
 #: src/components/organisms/GoingRsvps.re.mjs:105
 msgid "+{0} more"
@@ -30,24 +26,24 @@ msgstr "+{0}명 더"
 msgid "Add Member"
 msgstr "멤버 추가"
 
-#: src/components/organisms/RsvpOptions.re.mjs:219
+#: src/components/organisms/RsvpOptions.re.mjs:242
 msgid "Approve RSVP"
 msgstr "참가 승인"
 
-#: src/components/organisms/RsvpOptions.re.mjs:438
+#: src/components/organisms/RsvpOptions.re.mjs:461
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "이 사람을 이벤트에서 제거하시겠습니까?"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:366
+#: src/components/organisms/RsvpOptions.re.mjs:389
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/organisms/RsvpOptions.re.mjs:251
+#: src/components/organisms/RsvpOptions.re.mjs:274
 msgid "Capture payment"
 msgstr "결제 승인"
 
-#: src/components/organisms/RsvpOptions.re.mjs:272
+#: src/components/organisms/RsvpOptions.re.mjs:295
 msgid "Charge payment"
 msgstr "결제 청구"
 
@@ -62,6 +58,14 @@ msgstr "접기"
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
 msgstr "확인"
+
+#: src/components/organisms/RsvpOptions.re.mjs:197
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPR에서 지금 이 플레이어를 확인하지 못해 아직 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "DUPR에서 이 플레이어의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니다."
 
 #: src/components/organisms/RSVPSection.re.mjs:277
 msgid "Evaluating pending requests…"
@@ -79,7 +83,7 @@ msgstr "이벤트 참가"
 msgid "Join Waitlist"
 msgstr "대기자 명단 등록"
 
-#: src/components/organisms/RsvpOptions.re.mjs:375
+#: src/components/organisms/RsvpOptions.re.mjs:398
 msgid "Keep payment"
 msgstr "결제 유지"
 
@@ -95,12 +99,12 @@ msgstr "로딩 중..."
 msgid "Login to Join"
 msgstr "로그인하여 참가"
 
-#: src/components/organisms/RsvpOptions.re.mjs:420
+#: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr "메시지"
 
-#: src/components/organisms/RsvpOptions.re.mjs:229
-#: src/components/organisms/RsvpOptions.re.mjs:448
+#: src/components/organisms/RsvpOptions.re.mjs:252
+#: src/components/organisms/RsvpOptions.re.mjs:471
 msgid "Move to Pending List"
 msgstr "대기 목록으로 이동"
 
@@ -137,23 +141,23 @@ msgstr "스마트 RSVP 미리보기"
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:357
+#: src/components/organisms/RsvpOptions.re.mjs:380
 msgid "Refund {name}?"
 msgstr "{name}님을 환불할까요?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:382
+#: src/components/organisms/RsvpOptions.re.mjs:405
 msgid "Refund and remove"
 msgstr "환불 후 제외"
 
-#: src/components/organisms/RsvpOptions.re.mjs:293
+#: src/components/organisms/RsvpOptions.re.mjs:316
 msgid "Refund payment"
 msgstr "결제 환불"
 
-#: src/components/organisms/RsvpOptions.re.mjs:320
+#: src/components/organisms/RsvpOptions.re.mjs:343
 msgid "Remove from event"
 msgstr "이벤트에서 제거"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:460
 msgid "Remove this RSVP"
 msgstr "이 RSVP 제거"
 
@@ -161,7 +165,7 @@ msgstr "이 RSVP 제거"
 msgid "Required rating: {0} (DUPR {1})"
 msgstr "필요 레이팅: {0} (DUPR {1})"
 
-#: src/components/organisms/RsvpOptions.re.mjs:259
+#: src/components/organisms/RsvpOptions.re.mjs:282
 msgid "Retry charge"
 msgstr "결제 재시도"
 
@@ -175,6 +179,10 @@ msgstr "RSVP"
 msgid "RSVP Pending..."
 msgstr "RSVP 처리 중..."
 
+#: src/components/organisms/RSVPSection.re.mjs:310
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "스마트 RSVP 실행(최적 매칭, 테스트)"
+
 #: src/components/organisms/RSVPSection.re.mjs:277
 msgid "Run Smart RSVP now"
 msgstr "지금 스마트 RSVP 실행"
@@ -183,65 +191,60 @@ msgstr "지금 스마트 RSVP 실행"
 msgid "Save"
 msgstr "저장"
 
+#: src/components/organisms/GoingRsvps.re.mjs:123
+#~ msgid "See all"
+#~ msgstr "전체 보기"
+
 #: src/components/organisms/GoingRsvps.re.mjs:122
 msgid "Show less"
 msgstr "간략히 보기"
 
 #: src/components/organisms/RSVPSection.re.mjs:307
-msgid ""
-"Smart RSVP would admit {0} of {1} pending requests: they are marked above."
-msgstr ""
-"스마트 RSVP가 대기 중인 요청 {1}건 중 {0}건을 수락합니다. 위에 표시되어 있습"
-"니다."
+msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked above."
+msgstr "스마트 RSVP가 대기 중인 요청 {1}건 중 {0}건을 수락합니다. 위에 표시되어 있습니다."
 
 #: src/components/organisms/RSVPSection.re.mjs:294
 msgid "Smart Waitlist"
 msgstr "스마트 대기자 명단"
 
 #: src/components/organisms/RSVPSection.re.mjs:653
-msgid ""
-"This event admits players automatically. Your request will be reviewed and "
-"you will be notified once a spot is confirmed."
-msgstr ""
-"이 이벤트는 참가자를 자동으로 승인합니다. 요청이 검토되며 자리가 확정되면 알"
-"려드립니다."
+msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
+msgstr "이 이벤트는 참가자를 자동으로 승인합니다. 요청이 검토되며 자리가 확정되면 알려드립니다."
 
 #: src/components/atoms/EventSignupButton.re.mjs:91
-msgid ""
-"This event is full, so leaving the event will give your spot to someone on "
-"the waitlist. If you rejoin, you will join the waitlist. Are you sure you "
-"want to leave this event?"
-msgstr ""
-"이벤트가 꽉 찼습니다. 나가면 대기자에게 자리가 넘어갑니다. 다시 참가하면 대기"
-"자 명단에 들어갑니다. 정말 나가시겠습니까?"
+msgid "This event is full, so leaving the event will give your spot to someone on the waitlist. If you rejoin, you will join the waitlist. Are you sure you want to leave this event?"
+msgstr "이벤트가 꽉 찼습니다. 나가면 대기자에게 자리가 넘어갑니다. 다시 참가하면 대기자 명단에 들어갑니다. 정말 나가시겠습니까?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:344
+#: src/components/organisms/RsvpOptions.re.mjs:367
 msgid "This player"
 msgstr "이 참가자"
 
-#: src/components/organisms/RsvpOptions.re.mjs:449
-msgid ""
-"This user will be removed from the Going/Waitlist. Their position will be "
-"lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr ""
-"이 사용자는 참가/대기 목록에서 제거됩니다. 다시 추가하면 순서가 초기화됩니"
-"다. RSVP를 제한하시겠습니까?"
+#: src/components/organisms/RsvpOptions.re.mjs:191
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "이 플레이어는 DUPR을 연결하지 않아 DUPR 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/RsvpOptions.re.mjs:193
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "이 플레이어는 DUPR+ 회원이 아니어서 DUPR+ 이벤트에 참여할 수 없습니다."
+
+#: src/components/organisms/RsvpOptions.re.mjs:472
+msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr "이 사용자는 참가/대기 목록에서 제거됩니다. 다시 추가하면 순서가 초기화됩니다. RSVP를 제한하시겠습니까?"
 
 #: src/components/organisms/RSVPSection.re.mjs:433
 #: src/components/organisms/RSVPSection.re.mjs:434
-msgid ""
-"Type a status message for people to see... such as 'I will arrive at 19:00.'"
+msgid "Type a status message for people to see... such as 'I will arrive at 19:00.'"
 msgstr "상태 메시지를 입력하세요... 예: '19:00에 도착할 예정입니다.'"
 
-#: src/components/organisms/RsvpOptions.re.mjs:414
+#: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "View message thread"
 msgstr "메시지 스레드 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:407
+#: src/components/organisms/RsvpOptions.re.mjs:430
 msgid "View Profile"
 msgstr "프로필 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:290
+#: src/components/organisms/RsvpOptions.re.mjs:313
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 
@@ -266,35 +269,5 @@ msgid "You're Waitlisted"
 msgstr "대기 중"
 
 #: src/components/organisms/RSVPSection.re.mjs:667
-msgid ""
-"Your rating {0} ~ {1} (DUPR {2} ~ {3}) is too low. You will be placed in the "
-"pending list until the rating limit is lowered. Please join another JPL "
-"rated event to boost your rating."
-msgstr ""
-"레이팅 {0} ~ {1} (DUPR {2} ~ {3})이(가) 너무 낮습니다. 레이팅 제한이 낮아질 "
-"때까지 대기 목록에 배치됩니다. JPL 레이팅 이벤트에 참가하여 레이팅을 높이세"
-"요."
-
-#: src/components/organisms/RSVPSection.re.mjs:310
-#~ msgid "Run Smart RSVP (best-fit, test)"
-#~ msgstr "스마트 RSVP 실행(최적 매칭, 테스트)"
-
-#: src/components/organisms/GoingRsvps.re.mjs:123
-#~ msgid "See all"
-#~ msgstr "전체 보기"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
-msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
-msgstr "이 플레이어는 DUPR을 연결하지 않아 DUPR 이벤트에 참여할 수 없습니다."
-
-#: src/components/organisms/PkRSVPSection.re.mjs:287
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
-msgstr "DUPR에서 지금 이 플레이어를 확인하지 못해 아직 DUPR 이벤트에 참여할 수 없습니다."
-
-#: src/components/organisms/PkRSVPSection.re.mjs:285
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
-msgstr "DUPR에서 이 플레이어의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니다."
-
-#: src/components/organisms/PkRSVPSection.re.mjs:283
-msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
-msgstr "이 플레이어는 DUPR+ 회원이 아니어서 DUPR+ 이벤트에 참여할 수 없습니다."
+msgid "Your rating {0} ~ {1} (DUPR {2} ~ {3}) is too low. You will be placed in the pending list until the rating limit is lowered. Please join another JPL rated event to boost your rating."
+msgstr "레이팅 {0} ~ {1} (DUPR {2} ~ {3})이(가) 너무 낮습니다. 레이팅 제한이 낮아질 때까지 대기 목록에 배치됩니다. JPL 레이팅 이벤트에 참가하여 레이팅을 높이세요."

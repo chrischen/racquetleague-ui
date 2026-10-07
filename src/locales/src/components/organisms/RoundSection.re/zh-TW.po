@@ -13,16 +13,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/RoundSection.re.mjs:544
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:548
+#: src/components/organisms/RoundSection.re.mjs:658
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
-#: src/components/organisms/RoundSection.re.mjs:175
+#: src/components/organisms/RoundSection.re.mjs:177
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:531
 msgid "ACTIVE ROUND"
 msgstr "進行中的回合"
 
@@ -38,7 +38,7 @@ msgstr "取消"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/MatchCard.re.mjs:399
+#: src/components/organisms/MatchCard.re.mjs:421
 msgid "Court {0}"
 msgstr "場地 {0}"
 
@@ -47,16 +47,16 @@ msgid "Court {0} - Editing"
 msgstr "場地 {0} - 編輯中"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
-#: src/components/organisms/MatchCard.re.mjs:440
+#: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
 msgstr "刪除比賽"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:67
-#: src/components/organisms/MatchCard.re.mjs:444
+#: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr "刪除這場比賽？"
 
-#: src/components/organisms/MatchCard.re.mjs:453
+#: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "編輯比賽"
 
@@ -68,11 +68,11 @@ msgstr "輸入比賽比分"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
-#: src/components/organisms/RoundSection.re.mjs:535
+#: src/components/organisms/RoundSection.re.mjs:539
 msgid "Full Screen View"
 msgstr "全螢幕檢視"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Last Round"
 msgstr "上一輪"
 
@@ -80,11 +80,11 @@ msgstr "上一輪"
 msgid "Losing Team (Team {0})"
 msgstr "輸球隊（隊伍 {0}）"
 
-#: src/components/organisms/RoundSection.re.mjs:176
+#: src/components/organisms/RoundSection.re.mjs:178
 msgid "match"
 msgstr "場比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "matches"
 msgstr "場比賽"
 
@@ -96,15 +96,15 @@ msgstr "沒有可用的球員"
 msgid "No Score"
 msgstr "無比分"
 
-#: src/components/organisms/MatchCard.re.mjs:407
+#: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
 msgstr "重新平衡比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:567
 msgid "Rebalance this round with current players"
 msgstr "用當前球員重新平衡這個回合"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Repeat"
 msgstr "重複"
 
@@ -116,16 +116,16 @@ msgstr "替換球員"
 msgid "Replacing:"
 msgstr "替換："
 
-#: src/components/organisms/RoundSection.re.mjs:620
+#: src/components/organisms/RoundSection.re.mjs:624
 msgid "Reset this round with all checked-in players"
 msgstr "用所有已報到的球員重置這個回合"
 
-#: src/components/organisms/RoundSection.re.mjs:595
+#: src/components/organisms/RoundSection.re.mjs:599
 msgid "Reset this round with mixed gender pairs"
 msgstr "使用混合性別配對重置此輪"
 
-#: src/components/organisms/RoundSection.re.mjs:523
-#: src/components/organisms/RoundSection.re.mjs:650
+#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:654
 msgid "Round {0}"
 msgstr "第 {0} 回合"
 
@@ -136,6 +136,11 @@ msgstr "儲存"
 #: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "保存比分"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:184
+#: src/components/organisms/MatchCardEdit.re.mjs:221
+#~ msgid "Score"
+#~ msgstr "比分"
 
 #: src/components/molecules/PlayerReplaceModal.re.mjs:174
 msgid "Skill: {0}"
@@ -154,23 +159,16 @@ msgid "TEAM 2"
 msgstr "隊伍 2"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
-#: src/components/organisms/MatchCard.re.mjs:445
-msgid ""
-"The match will be removed from this round. You can restore the originally "
-"scheduled matches using the round reset icon."
+#: src/components/organisms/MatchCard.re.mjs:467
+msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr "該比賽將從此輪次中移除。您可以使用輪次重置圖示恢復原定比賽。"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
-#: src/components/organisms/MatchCard.re.mjs:582
-#: src/components/organisms/MatchCard.re.mjs:589
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
 msgid "VS"
 msgstr "VS"
 
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
-
-#: src/components/organisms/MatchCardEdit.re.mjs:184
-#: src/components/organisms/MatchCardEdit.re.mjs:221
-#~ msgid "Score"
-#~ msgstr "比分"

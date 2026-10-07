@@ -259,7 +259,71 @@ function previewKioskCourt(width, height, corners, frame) {
   return courtRequest("query", "previewKioskCourt", courtFieldsWithCamera, width, height, corners, frame);
 }
 
+async function kioskCourtFile(width, height, corners) {
+  try {
+    var response = await fetch(base + "/graphql", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+                query: "query($w: Int!, $h: Int!, $c: [CornerInput!]!) { kioskCourtFile(width: $w, height: $h, corners: $c) { ok message pklBase64 } }",
+                variables: {
+                  w: width,
+                  h: height,
+                  c: corners
+                }
+              })
+        });
+    var payload = await response.json();
+    var errors = payload.errors;
+    var exit = 0;
+    if (errors == null) {
+      exit = 1;
+    } else {
+      if (errors.length > 0) {
+        return {
+                TAG: "Error",
+                _0: errors[0].message
+              };
+      }
+      exit = 1;
+    }
+    if (exit === 1) {
+      var result = Core__Option.flatMap(Caml_option.nullable_to_opt(payload.data), (function (data) {
+              return data["kioskCourtFile"];
+            }));
+      if (result !== undefined) {
+        return {
+                TAG: "Ok",
+                _0: result
+              };
+      } else {
+        return {
+                TAG: "Error",
+                _0: "empty GraphQL response"
+              };
+      }
+    }
+    
+  }
+  catch (exn){
+    return {
+            TAG: "Error",
+            _0: "dinkhunt server unreachable at " + base
+          };
+  }
+}
+
 var testClipName = "test_challenge.mov";
+
+var urlVideoSize = ((url) => new Promise((resolve) => {
+  const v = document.createElement('video');
+  v.preload = 'metadata';
+  v.onloadedmetadata = () => resolve([v.videoWidth | 0, v.videoHeight | 0]);
+  v.onerror = () => resolve([0, 0]);
+  v.src = url;
+}));
 
 var urlDuration = ((url) => new Promise((resolve) => {
   const v = document.createElement('video');
@@ -401,7 +465,9 @@ export {
   courtRequest ,
   setKioskCourt ,
   previewKioskCourt ,
+  kioskCourtFile ,
   testClipName ,
+  urlVideoSize ,
   urlDuration ,
   fetchTestClip ,
   testChallengeAnalysis ,

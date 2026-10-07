@@ -13,13 +13,9 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/RsvpOptions.re.mjs:360
-msgid ""
-"{name} paid {paid}. Refund it and remove them from the event, or keep the "
-"payment and cancel their RSVP without a refund."
-msgstr ""
-"{name}さんは{paid}を支払い済みです。返金してイベントから削除するか、支払いは"
-"そのままにして返金せずに参加申込をキャンセルします。"
+#: src/components/organisms/RsvpOptions.re.mjs:383
+msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
+msgstr "{name}さんは{paid}を支払い済みです。返金してイベントから削除するか、支払いはそのままにして返金せずに参加申込をキャンセルします。"
 
 #: src/components/organisms/GoingRsvps.re.mjs:105
 msgid "+{0} more"
@@ -30,24 +26,24 @@ msgstr "+{0}人他"
 msgid "Add Member"
 msgstr "メンバーを追加"
 
-#: src/components/organisms/RsvpOptions.re.mjs:219
+#: src/components/organisms/RsvpOptions.re.mjs:242
 msgid "Approve RSVP"
 msgstr "参加申込を承認"
 
-#: src/components/organisms/RsvpOptions.re.mjs:438
+#: src/components/organisms/RsvpOptions.re.mjs:461
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "この人をイベントから削除してもよろしいですか？"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:366
+#: src/components/organisms/RsvpOptions.re.mjs:389
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/organisms/RsvpOptions.re.mjs:251
+#: src/components/organisms/RsvpOptions.re.mjs:274
 msgid "Capture payment"
 msgstr "支払いを確定"
 
-#: src/components/organisms/RsvpOptions.re.mjs:272
+#: src/components/organisms/RsvpOptions.re.mjs:295
 msgid "Charge payment"
 msgstr "支払いを請求"
 
@@ -63,6 +59,14 @@ msgstr "折りたたむ"
 msgid "Confirm"
 msgstr "確認"
 
+#: src/components/organisms/RsvpOptions.re.mjs:197
+msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+
 #: src/components/organisms/RSVPSection.re.mjs:277
 msgid "Evaluating pending requests…"
 msgstr "保留中のリクエストを評価しています…"
@@ -70,6 +74,10 @@ msgstr "保留中のリクエストを評価しています…"
 #: src/components/organisms/GoingRsvps.re.mjs:83
 msgid "Going"
 msgstr "参加"
+
+#: src/components/organisms/RSVPSection.re.mjs:424
+#~ msgid "Join"
+#~ msgstr "参加"
 
 #: src/components/atoms/EventSignupButton.re.mjs:65
 msgid "Join Event"
@@ -79,7 +87,7 @@ msgstr "イベントに参加"
 msgid "Join Waitlist"
 msgstr "ウェイトリストに参加"
 
-#: src/components/organisms/RsvpOptions.re.mjs:375
+#: src/components/organisms/RsvpOptions.re.mjs:398
 msgid "Keep payment"
 msgstr "支払いを保持"
 
@@ -95,12 +103,12 @@ msgstr "読み込み中..."
 msgid "Login to Join"
 msgstr "ログインして参加"
 
-#: src/components/organisms/RsvpOptions.re.mjs:420
+#: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr "メッセージ"
 
-#: src/components/organisms/RsvpOptions.re.mjs:229
-#: src/components/organisms/RsvpOptions.re.mjs:448
+#: src/components/organisms/RsvpOptions.re.mjs:252
+#: src/components/organisms/RsvpOptions.re.mjs:471
 msgid "Move to Pending List"
 msgstr "保留リストに移動"
 
@@ -137,23 +145,23 @@ msgstr "スマートRSVPをプレビュー"
 msgid "Previewing…"
 msgstr "プレビュー中…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:357
+#: src/components/organisms/RsvpOptions.re.mjs:380
 msgid "Refund {name}?"
 msgstr "{name}さんに返金しますか？"
 
-#: src/components/organisms/RsvpOptions.re.mjs:382
+#: src/components/organisms/RsvpOptions.re.mjs:405
 msgid "Refund and remove"
 msgstr "返金して削除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:293
+#: src/components/organisms/RsvpOptions.re.mjs:316
 msgid "Refund payment"
 msgstr "返金処理"
 
-#: src/components/organisms/RsvpOptions.re.mjs:320
+#: src/components/organisms/RsvpOptions.re.mjs:343
 msgid "Remove from event"
 msgstr "イベントから削除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:460
 msgid "Remove this RSVP"
 msgstr "このRSVPを削除"
 
@@ -161,7 +169,7 @@ msgstr "このRSVPを削除"
 msgid "Required rating: {0} (DUPR {1})"
 msgstr "必要レーティング: {0} (DUPR {1})"
 
-#: src/components/organisms/RsvpOptions.re.mjs:259
+#: src/components/organisms/RsvpOptions.re.mjs:282
 msgid "Retry charge"
 msgstr "請求を再試行"
 
@@ -175,6 +183,10 @@ msgstr "参加申込"
 msgid "RSVP Pending..."
 msgstr "参加申込 保留中..."
 
+#: src/components/organisms/RSVPSection.re.mjs:310
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "スマートRSVPを実行（最適マッチ、テスト）"
+
 #: src/components/organisms/RSVPSection.re.mjs:277
 msgid "Run Smart RSVP now"
 msgstr "今すぐスマートRSVPを実行"
@@ -183,68 +195,64 @@ msgstr "今すぐスマートRSVPを実行"
 msgid "Save"
 msgstr "保存"
 
+#: src/components/organisms/GoingRsvps.re.mjs:123
+#~ msgid "See all"
+#~ msgstr "すべて見る"
+
+#: src/components/organisms/RSVPSection.re.mjs:516
+#~ msgid "Show all"
+#~ msgstr "全て表示"
+
 #: src/components/organisms/GoingRsvps.re.mjs:122
 msgid "Show less"
 msgstr "折りたたむ"
 
 #: src/components/organisms/RSVPSection.re.mjs:307
-msgid ""
-"Smart RSVP would admit {0} of {1} pending requests: they are marked above."
-msgstr ""
-"スマートRSVPは保留中のリクエスト{1}件のうち{0}件を承認します（上にマーク表"
-"示）。"
+msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked above."
+msgstr "スマートRSVPは保留中のリクエスト{1}件のうち{0}件を承認します（上にマーク表示）。"
 
 #: src/components/organisms/RSVPSection.re.mjs:294
 msgid "Smart Waitlist"
 msgstr "スマートキャンセル待ち"
 
 #: src/components/organisms/RSVPSection.re.mjs:653
-msgid ""
-"This event admits players automatically. Your request will be reviewed and "
-"you will be notified once a spot is confirmed."
-msgstr ""
-"このイベントは自動で参加者を承認します。リクエストは審査され、参加枠が確定し"
-"たら通知されます。"
+msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
+msgstr "このイベントは自動で参加者を承認します。リクエストは審査され、参加枠が確定したら通知されます。"
 
 #: src/components/atoms/EventSignupButton.re.mjs:91
-msgid ""
-"This event is full, so leaving the event will give your spot to someone on "
-"the waitlist. If you rejoin, you will join the waitlist. Are you sure you "
-"want to leave this event?"
-msgstr ""
-"このイベントは満員です。イベントを離れると、あなたのスポットはウェイトリスト"
-"の誰かに譲られます。再参加する場合、ウェイトリストに参加することになります。"
-"本当にこのイベントを離れますか？"
+msgid "This event is full, so leaving the event will give your spot to someone on the waitlist. If you rejoin, you will join the waitlist. Are you sure you want to leave this event?"
+msgstr "このイベントは満員です。イベントを離れると、あなたのスポットはウェイトリストの誰かに譲られます。再参加する場合、ウェイトリストに参加することになります。本当にこのイベントを離れますか？"
 
-#: src/components/organisms/RsvpOptions.re.mjs:344
+#: src/components/organisms/RsvpOptions.re.mjs:367
 msgid "This player"
 msgstr "このプレーヤー"
 
-#: src/components/organisms/RsvpOptions.re.mjs:449
-msgid ""
-"This user will be removed from the Going/Waitlist. Their position will be "
-"lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr ""
-"このユーザーは参加中/キャンセル待ちから削除されます。再度戻す場合、元の位置は"
-"失われます。本当にこのユーザーの参加申込を制限しますか？"
+#: src/components/organisms/RsvpOptions.re.mjs:191
+msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:193
+msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:472
+msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr "このユーザーは参加中/キャンセル待ちから削除されます。再度戻す場合、元の位置は失われます。本当にこのユーザーの参加申込を制限しますか？"
 
 #: src/components/organisms/RSVPSection.re.mjs:433
 #: src/components/organisms/RSVPSection.re.mjs:434
-msgid ""
-"Type a status message for people to see... such as 'I will arrive at 19:00.'"
-msgstr ""
-"「19:00に到着します」など、他の人が見るためのステータスメッセージを入力してく"
-"ださい。"
+msgid "Type a status message for people to see... such as 'I will arrive at 19:00.'"
+msgstr "「19:00に到着します」など、他の人が見るためのステータスメッセージを入力してください。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:414
+#: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "View message thread"
 msgstr "メッセージのスレッドを見る"
 
-#: src/components/organisms/RsvpOptions.re.mjs:407
+#: src/components/organisms/RsvpOptions.re.mjs:430
 msgid "View Profile"
 msgstr "プロフィールを表示"
 
-#: src/components/organisms/RsvpOptions.re.mjs:290
+#: src/components/organisms/RsvpOptions.re.mjs:313
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "プレーヤーの支払い認証（3Dセキュア）を待っています"
 
@@ -269,43 +277,5 @@ msgid "You're Waitlisted"
 msgstr "キャンセル待ち中です"
 
 #: src/components/organisms/RSVPSection.re.mjs:667
-msgid ""
-"Your rating {0} ~ {1} (DUPR {2} ~ {3}) is too low. You will be placed in the "
-"pending list until the rating limit is lowered. Please join another JPL "
-"rated event to boost your rating."
-msgstr ""
-"あなたのレーティング{0} ~ {1} (DUPR {2} ~ {3})は低すぎます。レーティングの上"
-"限が下がるまで保留リストに登録されます。レーティングを上げるために別のJPL評価"
-"イベントに参加してください。"
-
-#: src/components/organisms/RSVPSection.re.mjs:424
-#~ msgid "Join"
-#~ msgstr "参加"
-
-#: src/components/organisms/RSVPSection.re.mjs:310
-#~ msgid "Run Smart RSVP (best-fit, test)"
-#~ msgstr "スマートRSVPを実行（最適マッチ、テスト）"
-
-#: src/components/organisms/GoingRsvps.re.mjs:123
-#~ msgid "See all"
-#~ msgstr "すべて見る"
-
-#: src/components/organisms/RSVPSection.re.mjs:516
-#~ msgid "Show all"
-#~ msgstr "全て表示"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:280 src/components/organisms/RsvpOptions.re.mjs:166
-msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
-msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:287
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
-msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:285
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
-msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:283
-msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
-msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
+msgid "Your rating {0} ~ {1} (DUPR {2} ~ {3}) is too low. You will be placed in the pending list until the rating limit is lowered. Please join another JPL rated event to boost your rating."
+msgstr "あなたのレーティング{0} ~ {1} (DUPR {2} ~ {3})は低すぎます。レーティングの上限が下がるまで保留リストに登録されます。レーティングを上げるために別のJPL評価イベントに参加してください。"

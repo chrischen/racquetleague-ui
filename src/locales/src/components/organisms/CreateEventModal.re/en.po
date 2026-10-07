@@ -14,68 +14,68 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1834
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1859
 msgid "Badminton"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1838
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1863
 msgid "Table Tennis"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1842
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1867
 msgid "Pickleball"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1846
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1871
 msgid "Futsal"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1850
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1875
 msgid "Basketball"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1854
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1879
 msgid "Volleyball"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1858
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1883
 msgid "Crossminton"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1862
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1887
 msgid "Padel"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1866
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1891
 msgid "drill"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1870
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1895
 msgid "comp"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1874
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1899
 msgid "rec"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1878
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1903
 msgid "all level"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1098
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1390
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1439
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1102
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1415
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1464
 msgid "(optional)"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgstr ""
 msgid "{0} courts"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:982
+#: src/components/organisms/CreateLocationEventForm.re.mjs:983
 msgid "{0} event"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgstr ""
 #~ msgid "{0} event(s) couldn't be created (they may already exist)."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:983
+#: src/components/organisms/CreateLocationEventForm.re.mjs:984
 msgid "{0} events"
 msgstr ""
 
@@ -103,11 +103,11 @@ msgstr ""
 #~ msgid "{0} events created!"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1019
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1020
 msgid "{0} without a venue"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:981
+#: src/components/organisms/CreateLocationEventForm.re.mjs:982
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -127,35 +127,35 @@ msgstr ""
 #~ msgid "⌘+Enter to send"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1465
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1490
 msgid "1 hour before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1493
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
 msgid "1 week before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1477
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1502
 msgid "12 hours before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1469
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1494
 msgid "2 hours before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1506
 msgid "24 hours before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1485
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1510
 msgid "48 hours before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1473
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
 msgid "6 hours before"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1489
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1514
 msgid "72 hours before"
 msgstr ""
 
@@ -171,8 +171,8 @@ msgstr ""
 msgid "Action proposal"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1163
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1185
 msgid "Active"
 msgstr ""
 
@@ -212,11 +212,11 @@ msgstr ""
 #~ msgid "Answer the questions or provide more details..."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1210
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1214
 msgid "Anyone held as pending can be moved into the event from the RSVP list, which bypasses the payment requirement for them."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1104
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1108
 msgid "Anything players should know before joining or arriving."
 msgstr ""
 
@@ -252,11 +252,11 @@ msgstr ""
 #~ msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1166
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1170
 msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event. Club members are exempted from this."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1523
 msgid "Attendees cannot cancel their RSVP after this deadline."
 msgstr ""
 
@@ -264,11 +264,11 @@ msgstr ""
 #~ msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1189
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1193
 msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account. Club members can be exempted or not, which you can toggle from the Club home page."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1774
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1799
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr ""
 
@@ -288,7 +288,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1456
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
 msgid "Cancel deadline"
 msgstr ""
 
@@ -304,8 +304,8 @@ msgstr ""
 msgid "Central Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:940
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1605
+#: src/components/organisms/CreateLocationEventForm.re.mjs:941
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1630
 msgid "Change"
 msgstr ""
 
@@ -313,19 +313,19 @@ msgstr ""
 msgid "China Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#: src/components/organisms/CreateLocationEventForm.re.mjs:786
 msgid "Choose a location for this event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:695
+#: src/components/organisms/CreateLocationEventForm.re.mjs:696
 msgid "Choose a venue for every event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:903
+#: src/components/organisms/CreateLocationEventForm.re.mjs:904
 msgid "Choose a venue for this event."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1700
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1725
 msgid "Choose an event time"
 msgstr ""
 
@@ -353,8 +353,8 @@ msgstr ""
 msgid "club-name"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1251
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1255
 msgid "Competitive"
 msgstr ""
 
@@ -362,7 +362,7 @@ msgstr ""
 #~ msgid "Connect a Stripe account to activate"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1194
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"
 msgstr ""
 
@@ -392,7 +392,7 @@ msgstr ""
 #~ msgid "Couldn't determine the activity. Please try again."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:904
+#: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr ""
 
@@ -400,7 +400,7 @@ msgstr ""
 #~ msgid "Couldn't find this location — pick it:"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgstr ""
 msgid "Create Club"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 #: src/components/organisms/CreateEventModal.re.mjs:79
 msgid "Create event"
 msgstr ""
@@ -425,11 +425,11 @@ msgstr ""
 #~ msgid "Create This Event"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:832
+#: src/components/organisms/CreateLocationEventForm.re.mjs:833
 msgid "Created"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Creating events…"
 msgstr ""
 
@@ -437,7 +437,7 @@ msgstr ""
 #~ msgid "Creating..."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1650
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1675
 msgid "Date"
 msgstr ""
 
@@ -490,7 +490,7 @@ msgstr ""
 msgid "Description:"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1522
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
 msgid "Discard"
 msgstr ""
 
@@ -499,7 +499,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1536
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1561
 msgid "Draft filled in. Review the details before creating the event."
 msgstr ""
 
@@ -515,18 +515,23 @@ msgstr ""
 #~ msgid "Drag start time"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1705
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1730
 msgid "Drag the window to move it, or drag either edge to resize."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1037
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1294
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1319
 msgid "Drill session"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1034
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1277
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1035
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1281
 msgid "DUPR rated"
+msgstr ""
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1302
+msgid "DUPR+ only"
 msgstr ""
 
 #: src/components/molecules/ClockRangePicker.re.mjs:397
@@ -577,7 +582,7 @@ msgstr ""
 msgid "end time is required"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1140
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1144
 msgid "Enter price"
 msgstr ""
 
@@ -585,7 +590,7 @@ msgstr ""
 msgid "event date is required"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1739
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1764
 msgid "Event details"
 msgstr ""
 
@@ -593,7 +598,7 @@ msgstr ""
 msgid "Event Details"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1095
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1099
 msgid "Event notes"
 msgstr ""
 
@@ -601,23 +606,23 @@ msgstr ""
 #~ msgid "Event time range"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1081
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1085
 msgid "Event title"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1228
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1232
 msgid "Event type"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:872
+#: src/components/organisms/CreateLocationEventForm.re.mjs:873
 msgid "Events"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events can be up to 12 hours long."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events must be at least 15 minutes long."
 msgstr ""
 
@@ -629,7 +634,7 @@ msgstr ""
 msgid "Execution failed"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:826
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
 msgid "Failed"
 msgstr ""
 
@@ -641,27 +646,27 @@ msgstr ""
 msgid "Fill form"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1349
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1374
 msgid "Find players for your event?"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:894
+#: src/components/organisms/CreateLocationEventForm.re.mjs:895
 msgid "Finding {address}…"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:893
+#: src/components/organisms/CreateLocationEventForm.re.mjs:894
 msgid "Finding the venue…"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1793
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
 msgid "Format"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1271
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1275
 msgid "Format options"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1084
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1088
 msgid "Friday night pickleball"
 msgstr ""
 
@@ -677,7 +682,7 @@ msgstr ""
 msgid "Hide AI chat history"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1424
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1449
 msgid "Hold new joins  in the pending list and admit players either manually or automatically with the Smart RSVPs algorithm that maximizes skill level and session quality."
 msgstr ""
 
@@ -685,7 +690,7 @@ msgstr ""
 #~ msgid "Hold new joins and admit players automatically based on match quality."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1420
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
 msgid "Hold RSVPs"
 msgstr ""
 
@@ -701,7 +706,7 @@ msgstr ""
 msgid "Japan Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1577
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1602
 msgid "Keep current location"
 msgstr ""
 
@@ -713,7 +718,7 @@ msgstr ""
 msgid "Line Islands Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1353
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1378
 msgid "List your event publicly to help fill open spots."
 msgstr ""
 
@@ -730,11 +735,11 @@ msgstr ""
 msgid "Local time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1556
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1581
 msgid "Location"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1572
 msgid "Location & time"
 msgstr ""
 
@@ -747,11 +752,11 @@ msgstr ""
 msgid "Location:"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1436
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1387
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1412
 msgid "Minimum rating"
 msgstr ""
 
@@ -791,15 +796,15 @@ msgstr ""
 msgid "No club / Independent event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1486
 msgid "No deadline"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1470
 msgid "No limit"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1396
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1421
 msgid "No minimum"
 msgstr ""
 
@@ -811,11 +816,11 @@ msgstr ""
 msgid "Pacific Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1770
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1795
 msgid "Paid event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1131
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1135
 msgid "Participation fee"
 msgstr ""
 
@@ -823,19 +828,19 @@ msgstr ""
 msgid "Player availability heatmap"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1806
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1831
 msgid "Players"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1042
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
 msgid "Public"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
 msgid "Public · Up to {maxRsvpsStr} players"
 msgstr ""
 
@@ -843,12 +848,12 @@ msgstr ""
 msgid "Queensland Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
 msgid "Read more..."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1234
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1238
 msgid "Recreational"
 msgstr ""
 
@@ -880,7 +885,7 @@ msgstr ""
 msgid "Show AI chat history"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
 msgid "Show less"
 msgstr ""
 
@@ -888,7 +893,7 @@ msgstr ""
 msgid "Singapore Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1381
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1406
 msgid "Skill level"
 msgstr ""
 
@@ -900,7 +905,7 @@ msgstr ""
 msgid "Solomon Islands Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:765
+#: src/components/organisms/CreateLocationEventForm.re.mjs:766
 msgid "Some events could not be created. Try again to create the rest."
 msgstr ""
 
@@ -908,7 +913,7 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1693
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1718
 msgid "Start and end time"
 msgstr ""
 
@@ -932,11 +937,11 @@ msgstr ""
 msgid "The action completed with GraphQL errors."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1543
 msgid "The assistant proposed {0}. Each keeps its own venue, date and time; the rest of this form applies to all of them."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1684
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1709
 msgid "The date and times on this form are in this zone."
 msgstr ""
 
@@ -944,11 +949,11 @@ msgstr ""
 #~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:863
+#: src/components/organisms/CreateLocationEventForm.re.mjs:864
 msgid "The times below are shown in this zone, and every event is created in it."
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1369
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1394
 msgid "This event is public"
 msgstr ""
 
@@ -957,7 +962,7 @@ msgstr ""
 msgid "Time zone"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1031
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
 msgid "Title and optional notes"
 msgstr ""
 
@@ -977,11 +982,11 @@ msgstr ""
 msgid "United Kingdom Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 msgid "Update event"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1029
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1030
 msgid "Venue, date, start and end time"
 msgstr ""
 
@@ -997,7 +1002,7 @@ msgstr ""
 msgid "Western Australia Time"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1177
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
 msgid "With a Stripe account"
 msgstr ""
 
@@ -1005,14 +1010,10 @@ msgstr ""
 #~ msgid "With Stripe"
 #~ msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1155
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
 msgid "Without a Stripe account"
 msgstr ""
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr ""
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
-msgid "DUPR+ only"
-msgstr ""

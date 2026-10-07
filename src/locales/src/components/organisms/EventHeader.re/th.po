@@ -21,6 +21,10 @@ msgstr "{0} ชั่วโมง"
 msgid "{0} hours"
 msgstr "{0} ชั่วโมง"
 
+#: src/components/organisms/EventHeader.re.mjs:56
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0} ชั่วโมง {1} นาที"
+
 #: src/components/organisms/EventHeader.re.mjs:58
 msgid "{0} minute"
 msgstr "{0} นาที"
@@ -57,7 +61,7 @@ msgstr "ยกเลิก"
 msgid "Date TBD"
 msgstr "วันที่ยังไม่กำหนด"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:58
 msgid "Event tag: {tag}"
 msgstr "แท็กกิจกรรม: {tag}"
 
@@ -81,8 +85,12 @@ msgstr "การแข่งขันจะถูกส่งไปยัง DU
 msgid "No restriction on skill level. Open to all players."
 msgstr "ไม่จำกัดระดับทักษะ เปิดให้ผู้เล่นทุกคน"
 
-#: src/components/atoms/EventTag.re.mjs:153
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมได้ ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/atoms/EventTag.re.mjs:167
+#: src/components/atoms/EventTag.re.mjs:169
 msgid "Private"
 msgstr "ไม่เปิดเผย"
 
@@ -90,18 +98,17 @@ msgstr "ไม่เปิดเผย"
 msgid "Professional players"
 msgstr "ผู้เล่นมืออาชีพ"
 
-#: src/components/atoms/EventTag.re.mjs:132
-#: src/components/atoms/EventTag.re.mjs:134
+#: src/components/atoms/EventTag.re.mjs:140
+#: src/components/atoms/EventTag.re.mjs:142
 msgid "Rated"
 msgstr "มีการจัดอันดับ"
 
-#: src/components/atoms/EventTag.re.mjs:141
+#: src/components/atoms/EventTag.re.mjs:155
 msgid "Recreational"
 msgstr "นันทนาการ"
 
-#: src/components/atoms/EventTag.re.mjs:52
-msgid ""
-"Recreational play that will not be submitted to competitive ratings nor DUPR."
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
 
 #: src/components/atoms/EventTag.re.mjs:46
@@ -116,10 +123,8 @@ msgstr "การฝึกฝนทักษะและการซ้อมเ
 msgid "sync calendar"
 msgstr "ซิงค์ปฏิทิน"
 
-#: src/components/atoms/EventTag.re.mjs:54
-msgid ""
-"This event is private. Please do not share this event without permission "
-"from the organizer."
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "This event is private. Please do not share this event without permission from the organizer."
 msgstr "กิจกรรมนี้เป็นกิจกรรมส่วนตัว กรุณาอย่าแชร์กิจกรรมนี้โดยไม่ได้รับอนุญาต จากผู้จัดงาน"
 
 #: src/components/organisms/EventHeader.re.mjs:221
@@ -137,11 +142,3 @@ msgstr "สถานที่ที่ไม่ทราบ"
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
 msgstr "ระดับกลางขั้นบนขึ้นไป"
-
-#: src/components/organisms/EventHeader.re.mjs:56
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0} ชั่วโมง {1} นาที"
-
-#: src/components/atoms/EventTag.re.mjs:52
-msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
-msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมได้ ผลการแข่งขันจะถูกส่งไปยัง DUPR"

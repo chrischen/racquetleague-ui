@@ -14,33 +14,37 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:440
+#: src/components/organisms/DuprConnectCard.re.mjs:489
 msgid "Cancel"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:109
+msgid "Close"
 msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:162
-#: src/components/organisms/DuprConnectCard.re.mjs:246
-#: src/components/organisms/DuprConnectCard.re.mjs:283
+#: src/components/organisms/DuprConnectCard.re.mjs:180
+#: src/components/organisms/DuprConnectCard.re.mjs:264
+#: src/components/organisms/DuprConnectCard.re.mjs:301
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:507
+#: src/components/organisms/DuprConnectCard.re.mjs:557
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:476
+#: src/components/organisms/DuprConnectCard.re.mjs:526
 msgid "Disconnect DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:527
+#: src/components/organisms/DuprConnectCard.re.mjs:577
 msgid "Disconnect DUPR?"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:504
+#: src/components/organisms/DuprConnectCard.re.mjs:554
 msgid "Don't have a DUPR account?"
 msgstr ""
 
@@ -48,127 +52,16 @@ msgstr ""
 msgid "doubles"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:456
+#: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:172
+#: src/components/organisms/DuprConnectCard.re.mjs:190
 msgid "DUPR couldn't complete the sign-in."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:344
-msgid "DUPR ID"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:158
-#: src/components/organisms/DuprConnectCard.re.mjs:519
-msgid "DUPR linking isn't available right now."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:416
-msgid "DUPR login"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:168
-msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:320
-msgid "Last synced"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:357
-msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:289
-msgid "Linked"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:294
-msgid "Linking"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:386
-msgid "Linking your account…"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:411
-msgid "Loading DUPR…"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:401
-#: src/components/organisms/DuprConnectCard.re.mjs:490
-msgid "Log in with DUPR"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:297
-#: src/components/organisms/DuprConnectCard.re.mjs:301
-msgid "Not linked"
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:41
-msgid "Not now"
-msgstr ""
-
-#: src/components/molecules/DuprRatingBadge.re.mjs:26
-msgid "NR"
-msgstr ""
-
-#: src/components/molecules/DuprRatingBadge.re.mjs:37
-msgid "provisional"
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:30
-msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:404
-msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
-msgstr ""
-
-#: src/components/molecules/DuprRatingBadge.re.mjs:69
-msgid "singles"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:156
-msgid "That DUPR account is already linked to another player."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:160
-msgid "That DUPR sign-in has expired. Please try again."
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:27
-msgid "This is a DUPR event"
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:170
-msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
-msgstr ""
-
-#: src/components/organisms/DuprConnectCard.re.mjs:528
-msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:44
-msgid "Try again"
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:32
-msgid "Close"
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:78
-msgid "We couldn't confirm your DUPR account"
 msgstr ""
 
 #: src/components/organisms/DuprJoinGate.re.mjs:81
 msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
-msgstr ""
-
-#: src/components/organisms/DuprJoinGate.re.mjs:87
-msgid "DUPR settings"
 msgstr ""
 
 #: src/components/organisms/DuprJoinGate.re.mjs:101
@@ -179,18 +72,125 @@ msgstr ""
 msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
-msgid "This is a DUPR+ event"
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
-msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+#: src/components/organisms/DuprConnectCard.re.mjs:392
+msgid "DUPR ID"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:176
+#: src/components/organisms/DuprConnectCard.re.mjs:569
+msgid "DUPR linking isn't available right now."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:465
+msgid "DUPR login"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:186
+msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:363
 msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
-msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:346
+msgid "Last synced"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:406
+msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:307
+msgid "Linked"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:312
+msgid "Linking"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:435
+msgid "Linking your account…"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:460
+msgid "Loading DUPR…"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:450
+#: src/components/organisms/DuprConnectCard.re.mjs:540
+msgid "Log in with DUPR"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:315
+#: src/components/organisms/DuprConnectCard.re.mjs:319
+msgid "Not linked"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:37
+msgid "Not now"
+msgstr ""
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:26
+msgid "NR"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr ""
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:37
+msgid "provisional"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:60
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:453
+msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
+msgstr ""
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:69
+msgid "singles"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:174
+msgid "That DUPR account is already linked to another player."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:178
+msgid "That DUPR sign-in has expired. Please try again."
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:57
+msgid "This is a DUPR event"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+msgid "Try again"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+msgid "We couldn't confirm your DUPR account"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:188
+msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:578
+msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""

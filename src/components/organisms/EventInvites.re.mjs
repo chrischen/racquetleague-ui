@@ -250,10 +250,11 @@ var ThreadsLoader = {
 
 function EventInvites$RecommendationsLoader(props) {
   var onLoaded = props.onLoaded;
+  var fetchKey = props.fetchKey;
   var data = use$2({
         eventId: props.eventId,
         first: props.first
-      }, "store-or-network", undefined, undefined);
+      }, fetchKey === 0 ? "store-or-network" : "network-only", fetchKey.toString(), undefined);
   React.useEffect((function () {
           var recommended = Core__Option.getOr(data.inviteRecommendations.recommendations, []).map(function (r) {
                 var match = r.availability;
@@ -323,34 +324,38 @@ function EventInvites(props) {
   var setSentIds = match$3[1];
   var sentIds = match$3[0];
   var match$4 = React.useState(function () {
-        
+        return 0;
       });
-  var setLoadedThreadIds = match$4[1];
-  var threadUserIds = Belt_SetString.union(match$4[0], sentIds);
+  var setInvitesTaken = match$4[1];
   var match$5 = React.useState(function () {
         
       });
-  var setLastMessage = match$5[1];
-  var lastMessage = match$5[0];
+  var setLoadedThreadIds = match$5[1];
+  var threadUserIds = Belt_SetString.union(match$5[0], sentIds);
   var match$6 = React.useState(function () {
         
       });
-  var setActiveMenuId = match$6[1];
-  var activeMenuId = match$6[0];
+  var setLastMessage = match$6[1];
+  var lastMessage = match$6[0];
   var match$7 = React.useState(function () {
         
       });
-  var setComposeFor = match$7[1];
-  var composeFor = match$7[0];
+  var setActiveMenuId = match$7[1];
+  var activeMenuId = match$7[0];
   var match$8 = React.useState(function () {
-        return false;
+        
       });
-  var setSwipeOpen = match$8[1];
+  var setComposeFor = match$8[1];
+  var composeFor = match$8[0];
   var match$9 = React.useState(function () {
         return false;
       });
-  var setMounted = match$9[1];
-  var mounted = match$9[0];
+  var setSwipeOpen = match$9[1];
+  var match$10 = React.useState(function () {
+        return false;
+      });
+  var setMounted = match$10[1];
+  var mounted = match$10[0];
   React.useEffect((function () {
           setMounted(function (param) {
                 return true;
@@ -436,7 +441,9 @@ function EventInvites(props) {
                   });
               return restoreLastMessage();
             }
-            
+            setInvitesTaken(function (n) {
+                  return n + 1 | 0;
+                });
           }), (function (param) {
             setSentIds(function (s) {
                   return Belt_SetString.remove(s, userId);
@@ -638,7 +645,7 @@ function EventInvites(props) {
                   "aria-label": t`Invited and potential players`,
                   className: "flex flex-wrap gap-1.5 list-none p-0 m-0"
                 }),
-            match$8[0] && $$window !== undefined ? JsxRuntime.jsx(PlayerInviteSwipeDeck.make, {
+            match$9[0] && $$window !== undefined ? JsxRuntime.jsx(PlayerInviteSwipeDeck.make, {
                     players: visibleCandidates.map(function (c) {
                           return {
                                   id: c.id,
@@ -703,6 +710,7 @@ function EventInvites(props) {
                         children: Caml_option.some(JsxRuntime.jsx(EventInvites$RecommendationsLoader, {
                                   eventId: eventId,
                                   first: 12,
+                                  fetchKey: match$4[0],
                                   onLoaded: (function (r) {
                                       setRecommendations(function (param) {
                                             return r;

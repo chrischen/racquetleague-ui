@@ -14,68 +14,68 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1834
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1859
 msgid "Badminton"
 msgstr "배드민턴"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1838
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1863
 msgid "Table Tennis"
 msgstr "탁구"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1842
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1867
 msgid "Pickleball"
 msgstr "피클볼"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1846
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1871
 msgid "Futsal"
 msgstr "풋살"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1850
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1875
 msgid "Basketball"
 msgstr "농구"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1854
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1879
 msgid "Volleyball"
 msgstr "배구"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1858
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1883
 msgid "Crossminton"
 msgstr "크로스민턴"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1862
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1887
 msgid "Padel"
 msgstr "파델"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1866
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1891
 msgid "drill"
 msgstr "훈련"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1870
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1895
 msgid "comp"
 msgstr "경쟁"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1874
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1899
 msgid "rec"
 msgstr "친선"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1878
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1903
 msgid "all level"
 msgstr "모든 레벨"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1098
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1390
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1439
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1102
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1415
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1464
 msgid "(optional)"
 msgstr "(선택)"
 
@@ -87,19 +87,31 @@ msgstr "{0}코트"
 msgid "{0} courts"
 msgstr "{0}코트"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:982
+#: src/components/organisms/CreateLocationEventForm.re.mjs:983
 msgid "{0} event"
 msgstr "{0}개 이벤트"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:983
+#: src/components/organisms/CreateLocationEventForm.re.mjs:984
 msgid "{0} events"
 msgstr "{0}개 이벤트"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1019
+#: src/components/organisms/CreateLocationEventForm.re.mjs:536
+#~ msgid "{0} hours"
+#~ msgstr "{0}시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:536
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0}시간 {1}분"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:538
+#~ msgid "{0} minutes"
+#~ msgstr "{0}분"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1020
 msgid "{0} without a venue"
 msgstr "장소가 없는 {0}"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:981
+#: src/components/organisms/CreateLocationEventForm.re.mjs:982
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
@@ -115,40 +127,52 @@ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 msgid "+ Add new club..."
 msgstr "+ 새 클럽 추가..."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1465
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1490
 msgid "1 hour before"
 msgstr "1시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1493
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
 msgid "1 week before"
 msgstr "1주일 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1477
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1502
 msgid "12 hours before"
 msgstr "12시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1469
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1494
 msgid "2 hours before"
 msgstr "2시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1506
 msgid "24 hours before"
 msgstr "24시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1485
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1510
 msgid "48 hours before"
 msgstr "48시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1473
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
 msgid "6 hours before"
 msgstr "6시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1489
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1514
 msgid "72 hours before"
 msgstr "72시간 전"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
+#~ msgid "A deposit authorization is collected when someone joins. No money is actually charged and the authorization is removed automatically after your event. You should collect any participation fees manually in person. You can also manually approve attendees by clicking their name in the RSVP list."
+#~ msgstr "참가자가 등록할 때 보증금 승인이 수집됩니다. 실제로 금액이 청구되지 않으며, 이벤트 종료 후 승인이 자동으로 취소됩니다. 참가비는 현장에서 직접 수령하시기 바랍니다. 또한 RSVP 목록에서 참가자 이름을 클릭하여 수동으로 승인할 수도 있습니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid "A deposit authorization is made. This is not a charge and it automatically disappears from the person's account. You can manually approve attendees who do not authorize payment by clicking their name in the RSVP list."
+#~ msgstr "보증금 승인이 이루어집니다. 이는 실제 청구가 아니며 해당 사용자의 계정에서 자동으로 사라집니다. RSVP 목록에서 이름을 클릭하여 결제 승인을 하지 않은 참가자를 수동으로 승인할 수 있습니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:851
+#~ msgid "A refundable deposit is collected when someone joins. You can manually approve attendees by clicking their name in the RSVP list."
+#~ msgstr "참가자가 등록할 때 환불 가능한 보증금이 청구됩니다. RSVP 목록에서 참가자 이름을 클릭하여 수동으로 승인할 수 있습니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1163
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1185
 msgid "Active"
 msgstr "활성"
 
@@ -159,6 +183,10 @@ msgstr "종목"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:75
 msgid "activity is required"
 msgstr "종목이 필요합니다"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:817
+#~ msgid "Add any additional information about the event..."
+#~ msgstr "이벤트에 대한 추가 정보를 입력하세요..."
 
 #: src/components/molecules/TimeZoneField.re.mjs:70
 msgid "Alaska Time"
@@ -172,15 +200,11 @@ msgstr "모든 레벨"
 msgid "American Samoa Time"
 msgstr "아메리칸사모아 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1210
-msgid ""
-"Anyone held as pending can be moved into the event from the RSVP list, which "
-"bypasses the payment requirement for them."
-msgstr ""
-"대기 상태인 참가자는 RSVP 목록에서 행사로 이동시킬 수 있으며, 이 경우 결제 요"
-"건이 면제됩니다."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1214
+msgid "Anyone held as pending can be moved into the event from the RSVP list, which bypasses the payment requirement for them."
+msgstr "대기 상태인 참가자는 RSVP 목록에서 행사로 이동시킬 수 있으며, 이 경우 결제 요건이 면제됩니다."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1104
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1108
 msgid "Anything players should know before joining or arriving."
 msgstr "참가 또는 도착 전에 알아야 할 사항."
 
@@ -188,37 +212,39 @@ msgstr "참가 또는 도착 전에 알아야 할 사항."
 msgid "Arizona Time"
 msgstr "애리조나 시간"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:460
+#~ msgid "at"
+#~ msgstr "에"
+
 #: src/components/molecules/TimeZoneField.re.mjs:76
 msgid "Atlantic Time"
 msgstr "대서양 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1166
-msgid ""
-"Attendees are asked to save a card when they RSVP, but nothing is authorized "
-"or charged, and you can't charge it from here. Collect the fee at the event. "
-"Club members are exempted from this."
-msgstr ""
-"참가자는 RSVP 시 카드를 저장하도록 요청받지만, 승인이나 결제는 이루어지지 않"
-"으며 여기서 결제할 수도 없습니다. 참가비는 이벤트 현장에서 받으세요. 클럽 회"
-"원은 면제됩니다."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:798
+#~ msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event."
+#~ msgstr "참가자는 RSVP 시 카드 저장을 요청받지만, 승인이나 청구는 이루어지지 않으며 여기서 청구할 수 없습니다. 참가비는 행사 현장에서 받으세요."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1170
+msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event. Club members are exempted from this."
+msgstr "참가자는 RSVP 시 카드를 저장하도록 요청받지만, 승인이나 결제는 이루어지지 않으며 여기서 결제할 수도 없습니다. 참가비는 이벤트 현장에서 받으세요. 클럽 회원은 면제됩니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:805
+#~ msgid "Attendees cannot cancel their RSVP after this deadline"
+#~ msgstr "이 마감 시간 이후에는 참석자가 RSVP를 취소할 수 없습니다"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1523
 msgid "Attendees cannot cancel their RSVP after this deadline."
 msgstr "이 기한 이후에는 참가자가 참가 신청을 취소할 수 없습니다."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1189
-msgid ""
-"Attendees save a card when they RSVP and nothing is charged or held up "
-"front. From the RSVP list you can charge one attendee or everyone whenever "
-"you choose, and the money goes to your Stripe account. Club members can be "
-"exempted or not, which you can toggle from the Club home page."
-msgstr ""
-"참가자는 RSVP 시 카드를 저장하며, 사전에 결제하거나 보류되는 금액은 없습니"
-"다. RSVP 목록에서 원하는 때에 참가자 한 명 또는 전원에게 결제를 청구할 수 있"
-"고, 금액은 내 Stripe 계정으로 입금됩니다. 클럽 회원 면제 여부는 클럽 홈 페이"
-"지에서 설정할 수 있습니다."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:821
+#~ msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account."
+#~ msgstr "참가자는 RSVP 시 카드를 저장하며, 사전에 청구되거나 보류되는 금액은 없습니다. RSVP 목록에서 원하는 때에 참가자 한 명 또는 전원에게 청구할 수 있고, 금액은 Stripe 계정으로 입금됩니다."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1774
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1193
+msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account. Club members can be exempted or not, which you can toggle from the Club home page."
+msgstr "참가자는 RSVP 시 카드를 저장하며, 사전에 결제하거나 보류되는 금액은 없습니다. RSVP 목록에서 원하는 때에 참가자 한 명 또는 전원에게 결제를 청구할 수 있고, 금액은 내 Stripe 계정으로 입금됩니다. 클럽 회원 면제 여부는 클럽 홈 페이지에서 설정할 수 있습니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1799
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "참가자는 RSVP 시 카드를 저장합니다. 자동으로 청구되지 않습니다."
 
@@ -230,9 +256,17 @@ msgstr "클럽에 대한 간단한 설명..."
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1456
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
 msgid "Cancel deadline"
 msgstr "취소 기한"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid "Cancel deadline (optional)"
+#~ msgstr "취소 마감 시간 (선택사항)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1309
+#~ msgid "Casual play focused on fun and social interaction. Perfect for all skill levels."
+#~ msgstr "즐거움과 사교에 집중한 캐주얼 플레이. 모든 실력 수준에 적합합니다."
 
 #: src/components/molecules/TimeZoneField.re.mjs:96
 msgid "Central Australia Time"
@@ -246,8 +280,8 @@ msgstr "중앙유럽 시간"
 msgid "Central Time"
 msgstr "중부 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:940
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1605
+#: src/components/organisms/CreateLocationEventForm.re.mjs:941
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1630
 msgid "Change"
 msgstr "변경"
 
@@ -255,19 +289,19 @@ msgstr "변경"
 msgid "China Time"
 msgstr "중국 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#: src/components/organisms/CreateLocationEventForm.re.mjs:786
 msgid "Choose a location for this event"
 msgstr "이 이벤트의 장소를 선택하세요"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:695
+#: src/components/organisms/CreateLocationEventForm.re.mjs:696
 msgid "Choose a venue for every event"
 msgstr "모든 이벤트의 장소를 선택하세요"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:903
+#: src/components/organisms/CreateLocationEventForm.re.mjs:904
 msgid "Choose a venue for this event."
 msgstr "이 이벤트의 장소를 선택하세요."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1700
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1725
 msgid "Choose an event time"
 msgstr "이벤트 시간 선택"
 
@@ -291,12 +325,20 @@ msgstr "클럽 URL"
 msgid "club-name"
 msgstr "클럽명"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1251
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1255
 msgid "Competitive"
 msgstr "경쟁"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1194
+#: src/components/organisms/CreateLocationEventForm.re.mjs:879
+#~ msgid "Connect a Stripe account"
+#~ msgstr "Stripe 계정 연결"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:790
+#~ msgid "Connect a Stripe account to activate"
+#~ msgstr "활성화하려면 Stripe 계정을 연결하세요"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"
 msgstr "이 기능을 사용하려면 Stripe 계정을 연결하세요"
 
@@ -314,11 +356,11 @@ msgstr "해당 장소를 불러올 수 없습니다"
 msgid "Could not save that location"
 msgstr "해당 위치를 저장할 수 없습니다"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:904
+#: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "\\\"{address}\\\"을(를) 찾을 수 없습니다. 장소를 선택하세요:"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
 msgstr "{0} 만들기"
 
@@ -326,21 +368,29 @@ msgstr "{0} 만들기"
 msgid "Create Club"
 msgstr "클럽 만들기"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 msgid "Create event"
 msgstr "이벤트 만들기"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:832
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1453
+#~ msgid "Create Event"
+#~ msgstr "이벤트 만들기"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:833
 msgid "Created"
 msgstr "생성됨"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Creating events…"
 msgstr "이벤트 생성 중…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1650
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1675
 msgid "Date"
 msgstr "날짜"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "daytime"
+#~ msgstr "낮 시간"
 
 #: src/components/organisms/CreateClubForm.re.mjs:225
 msgid "Default club activity"
@@ -350,7 +400,7 @@ msgstr "기본 클럽 종목"
 msgid "Description"
 msgstr "설명"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1522
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
 msgid "Discard"
 msgstr "삭제"
 
@@ -359,24 +409,44 @@ msgstr "삭제"
 msgid "Done"
 msgstr "완료"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1536
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1561
 msgid "Draft filled in. Review the details before creating the event."
 msgstr "초안이 작성되었습니다. 이벤트를 만들기 전에 세부 정보를 확인하세요."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1705
-msgid "Drag the window to move it, or drag either edge to resize."
-msgstr ""
-"창을 드래그하여 이동하거나 양쪽 가장자리를 드래그하여 크기를 조절하세요."
+#: src/components/molecules/ClockRangePicker.re.mjs:524
+#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
+#~ msgstr "시계를 드래그하세요 · 방향키로 15분 단위 이동"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1037
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1294
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag end time"
+#~ msgstr "종료 시간 드래그"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag start time"
+#~ msgstr "시작 시간 드래그"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1730
+msgid "Drag the window to move it, or drag either edge to resize."
+msgstr "창을 드래그하여 이동하거나 양쪽 가장자리를 드래그하여 크기를 조절하세요."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1319
 msgid "Drill session"
 msgstr "드릴 세션"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1034
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1277
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1035
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1281
 msgid "DUPR rated"
 msgstr "DUPR 레이팅"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1302
+msgid "DUPR+ only"
+msgstr "DUPR+ 전용"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:397
+#~ msgid "duration"
+#~ msgstr "소요 시간"
 
 #: src/components/organisms/CreateClubForm.re.mjs:164
 msgid "e.g., City Ballers Club"
@@ -398,9 +468,21 @@ msgstr "동부 시간"
 msgid "Edit"
 msgstr "편집"
 
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing end"
+#~ msgstr "종료 시간 편집 중"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing start"
+#~ msgstr "시작 시간 편집 중"
+
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:128
 msgid "End"
 msgstr "종료"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "end time"
+#~ msgstr "종료 시간"
 
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:129
 msgid "End time"
@@ -410,7 +492,7 @@ msgstr "종료 시간"
 msgid "end time is required"
 msgstr "종료 시간이 필요합니다"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1140
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1144
 msgid "Enter price"
 msgstr "가격 입력"
 
@@ -418,76 +500,99 @@ msgstr "가격 입력"
 msgid "event date is required"
 msgstr "이벤트 날짜가 필요합니다"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1739
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1764
 msgid "Event details"
 msgstr "이벤트 상세"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1095
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1121
+#~ msgid "Event Details"
+#~ msgstr "이벤트 세부 정보"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:813
+#~ msgid "Event details (optional)"
+#~ msgstr "이벤트 세부 정보 (선택 사항)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1099
 msgid "Event notes"
 msgstr "이벤트 메모"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1081
+#: src/components/organisms/CreateLocationEventForm.re.mjs:607
+#~ msgid "Event schedule"
+#~ msgstr "이벤트 일정"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:299
+#~ msgid "Event time range"
+#~ msgstr "이벤트 시간 범위"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1085
 msgid "Event title"
 msgstr "이벤트 제목"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1228
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1232
 msgid "Event type"
 msgstr "이벤트 유형"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:872
+#: src/components/organisms/CreateLocationEventForm.re.mjs:873
 msgid "Events"
 msgstr "이벤트"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events can be up to 12 hours long."
 msgstr "이벤트는 최대 12시간까지 가능합니다."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events must be at least 15 minutes long."
 msgstr "이벤트는 최소 15분 이상이어야 합니다."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:826
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
 msgid "Failed"
 msgstr "실패"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1349
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1414
+#~ msgid "Find Players"
+#~ msgstr "플레이어 찾기"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1374
 msgid "Find players for your event?"
 msgstr "이벤트를 위한 플레이어를 찾으시겠습니까?"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:894
+#: src/components/organisms/CreateLocationEventForm.re.mjs:895
 msgid "Finding {address}…"
 msgstr "{address} 검색 중…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:893
+#: src/components/organisms/CreateLocationEventForm.re.mjs:894
 msgid "Finding the venue…"
 msgstr "장소 검색 중…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1793
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
 msgid "Format"
 msgstr "형식"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1271
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1275
 msgid "Format options"
 msgstr "형식 옵션"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1084
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1088
 msgid "Friday night pickleball"
 msgstr "금요일 밤 피클볼"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:741
+#~ msgid "Friday Night Pickleball"
+#~ msgstr "금요일 밤 피클볼"
 
 #: src/components/molecules/TimeZoneField.re.mjs:116
 msgid "Hawaii Time"
 msgstr "하와이 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1424
-msgid ""
-"Hold new joins  in the pending list and admit players either manually or "
-"automatically with the Smart RSVPs algorithm that maximizes skill level and "
-"session quality."
-msgstr ""
-"새로운 참가 신청을 대기 목록에 보류하고, 수동으로 또는 실력 수준과 세션 품질"
-"을 극대화하는 스마트 RSVP 알고리즘으로 자동 승인하세요."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1449
+msgid "Hold new joins  in the pending list and admit players either manually or automatically with the Smart RSVPs algorithm that maximizes skill level and session quality."
+msgstr "새로운 참가 신청을 대기 목록에 보류하고, 수동으로 또는 실력 수준과 세션 품질을 극대화하는 스마트 RSVP 알고리즘으로 자동 승인하세요."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1420
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
+#~ msgid "Hold new joins and admit players automatically based on match quality."
+#~ msgstr "새 참가 신청을 보류하고 경기 수준에 따라 자동으로 승인합니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
 msgid "Hold RSVPs"
 msgstr "RSVP 보류"
 
@@ -499,7 +604,7 @@ msgstr "인도 시간"
 msgid "Japan Time"
 msgstr "일본 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1577
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1602
 msgid "Keep current location"
 msgstr "현재 위치 유지"
 
@@ -511,7 +616,11 @@ msgstr "한국 시간"
 msgid "Line Islands Time"
 msgstr "라인 제도 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1353
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1026
+#~ msgid "List your event publicly to help fill open spots"
+#~ msgstr "빈 자리를 채우기 위해 이벤트를 공개로 나열하세요"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1378
 msgid "List your event publicly to help fill open spots."
 msgstr "이벤트를 공개로 등록해 남은 자리를 채워보세요."
 
@@ -520,11 +629,11 @@ msgstr "이벤트를 공개로 등록해 남은 자리를 채워보세요."
 msgid "Local time"
 msgstr "현지 시간"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1556
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1581
 msgid "Location"
 msgstr "장소"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1572
 msgid "Location & time"
 msgstr "장소 및 시간"
 
@@ -532,371 +641,25 @@ msgstr "장소 및 시간"
 msgid "Location search is unavailable right now"
 msgstr "현재 위치 검색을 사용할 수 없습니다"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1436
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
 msgstr "최대 인원"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1387
-msgid "Minimum rating"
-msgstr "최소 레이팅"
-
-#: src/components/molecules/TimeZoneField.re.mjs:74
-msgid "Mountain Time"
-msgstr "산악 표준시"
-
-#: src/components/molecules/TimeZoneField.re.mjs:112
-msgid "New Zealand Time"
-msgstr "뉴질랜드 시간"
-
-#: src/components/molecules/TimeZoneField.re.mjs:84
-msgid "Newfoundland Time"
-msgstr "뉴펀들랜드 시간"
-
-#: src/components/organisms/ClubActivitySelector.re.mjs:336
-msgid "No club"
-msgstr "클럽 없음"
-
-#: src/components/organisms/ClubActivitySelector.re.mjs:193
-msgid "No club / Independent event"
-msgstr "클럽 없음 / 독립 이벤트"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
-msgid "No deadline"
-msgstr "마감 시간 없음"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
-msgid "No limit"
-msgstr "제한 없음"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1396
-msgid "No minimum"
-msgstr "최소값 없음"
-
-#: src/components/molecules/TimeZoneField.re.mjs:78
-msgid "Pacific Time"
-msgstr "태평양 표준시"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1770
-msgid "Paid event"
-msgstr "유료 이벤트"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1131
-msgid "Participation fee"
-msgstr "참가비"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:431
-msgid "Player availability heatmap"
-msgstr "플레이어 가용성 히트맵"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1806
-msgid "Players"
-msgstr "플레이어"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1042
-msgid "Private event"
-msgstr "비공개 이벤트"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
-msgid "Public"
-msgstr "공개"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
-msgid "Public · Up to {maxRsvpsStr} players"
-msgstr "공개 · 최대 {maxRsvpsStr}명"
-
-#: src/components/molecules/TimeZoneField.re.mjs:98
-msgid "Queensland Time"
-msgstr "퀸즐랜드 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
-msgid "Read more..."
-msgstr "더 읽기..."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1234
-msgid "Recreational"
-msgstr "레크리에이션"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:249
-msgid "Remove"
-msgstr "제거"
-
-#: src/components/molecules/TimeZoneField.re.mjs:110
-msgid "Samoa Time"
-msgstr "사모아 시간"
-
-#: src/components/organisms/AutocompleteLocation.re.mjs:361
-msgid "Search for a venue or address"
-msgstr "장소 또는 주소 검색"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
-msgid "Show less"
-msgstr "간략히 보기"
-
-#: src/components/molecules/TimeZoneField.re.mjs:92
-msgid "Singapore Time"
-msgstr "싱가포르 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1381
-msgid "Skill level"
-msgstr "실력 수준"
-
-#: src/components/molecules/TimeZoneField.re.mjs:114
-msgid "Solomon Islands Time"
-msgstr "솔로몬 제도 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:765
-msgid "Some events could not be created. Try again to create the rest."
-msgstr "일부 이벤트를 생성하지 못했습니다. 다시 시도해 나머지를 생성하세요."
-
-#: src/components/molecules/EventTimeRangeInputs.re.mjs:122
-msgid "Start"
-msgstr "시작"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1693
-msgid "Start and end time"
-msgstr "시작 및 종료 시간"
-
-#: src/components/molecules/EventTimeRangeInputs.re.mjs:123
-msgid "Start time"
-msgstr "시작 시간"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:508
-msgid "Tap to add your time"
-msgstr "탭하여 시간 추가"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
-msgid ""
-"The assistant proposed {0}. Each keeps its own venue, date and time; the "
-"rest of this form applies to all of them."
-msgstr ""
-"어시스턴트가 {0}을(를) 제안했습니다. 각 이벤트는 고유한 장소, 날짜, 시간을 유"
-"지하며, 이 양식의 나머지 설정은 모두에게 적용됩니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1684
-msgid "The date and times on this form are in this zone."
-msgstr "이 양식의 날짜와 시간은 해당 시간대를 기준으로 합니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:863
-msgid ""
-"The times below are shown in this zone, and every event is created in it."
-msgstr ""
-"아래 시간은 이 시간대로 표시되며, 모든 이벤트가 이 시간대로 생성됩니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1369
-msgid "This event is public"
-msgstr "공개 이벤트입니다"
-
-#: src/components/molecules/TimeZoneField.re.mjs:163
-#: src/components/molecules/TimeZoneField.re.mjs:195
-msgid "Time zone"
-msgstr "시간대"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1031
-msgid "Title and optional notes"
-msgstr "제목 및 메모(선택)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:72
-msgid "title is required"
-msgstr "제목이 필요합니다"
-
-#: src/components/molecules/TimeZoneField.re.mjs:108
-msgid "United Kingdom Time"
-msgstr "영국 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
-msgid "Update event"
-msgstr "이벤트 업데이트"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1029
-msgid "Venue, date, start and end time"
-msgstr "장소, 날짜, 시작 및 종료 시간"
-
-#: src/components/molecules/TimeZoneField.re.mjs:68
-msgid "West Africa Time"
-msgstr "서아프리카 시간"
-
-#: src/components/molecules/TimeZoneField.re.mjs:100
-msgid "Western Australia Time"
-msgstr "서호주 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1177
-msgid "With a Stripe account"
-msgstr "Stripe 계정이 있는 경우"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1155
-msgid "Without a Stripe account"
-msgstr "Stripe 계정이 없는 경우"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:536
-#~ msgid "{0} hours"
-#~ msgstr "{0}시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:536
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0}시간 {1}분"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:538
-#~ msgid "{0} minutes"
-#~ msgstr "{0}분"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:827
-#~ msgid ""
-#~ "A deposit authorization is collected when someone joins. No money is "
-#~ "actually charged and the authorization is removed automatically after "
-#~ "your event. You should collect any participation fees manually in person. "
-#~ "You can also manually approve attendees by clicking their name in the "
-#~ "RSVP list."
-#~ msgstr ""
-#~ "참가자가 등록할 때 보증금 승인이 수집됩니다. 실제로 금액이 청구되지 않으"
-#~ "며, 이벤트 종료 후 승인이 자동으로 취소됩니다. 참가비는 현장에서 직접 수령"
-#~ "하시기 바랍니다. 또한 RSVP 목록에서 참가자 이름을 클릭하여 수동으로 승인"
-#~ "할 수도 있습니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid ""
-#~ "A deposit authorization is made. This is not a charge and it "
-#~ "automatically disappears from the person's account. You can manually "
-#~ "approve attendees who do not authorize payment by clicking their name in "
-#~ "the RSVP list."
-#~ msgstr ""
-#~ "보증금 승인이 이루어집니다. 이는 실제 청구가 아니며 해당 사용자의 계정에"
-#~ "서 자동으로 사라집니다. RSVP 목록에서 이름을 클릭하여 결제 승인을 하지 않"
-#~ "은 참가자를 수동으로 승인할 수 있습니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:851
-#~ msgid ""
-#~ "A refundable deposit is collected when someone joins. You can manually "
-#~ "approve attendees by clicking their name in the RSVP list."
-#~ msgstr ""
-#~ "참가자가 등록할 때 환불 가능한 보증금이 청구됩니다. RSVP 목록에서 참가자 "
-#~ "이름을 클릭하여 수동으로 승인할 수 있습니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:817
-#~ msgid "Add any additional information about the event..."
-#~ msgstr "이벤트에 대한 추가 정보를 입력하세요..."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:460
-#~ msgid "at"
-#~ msgstr "에"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:798
-#~ msgid ""
-#~ "Attendees are asked to save a card when they RSVP, but nothing is "
-#~ "authorized or charged, and you can't charge it from here. Collect the fee "
-#~ "at the event."
-#~ msgstr ""
-#~ "참가자는 RSVP 시 카드 저장을 요청받지만, 승인이나 청구는 이루어지지 않으"
-#~ "며 여기서 청구할 수 없습니다. 참가비는 행사 현장에서 받으세요."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:805
-#~ msgid "Attendees cannot cancel their RSVP after this deadline"
-#~ msgstr "이 마감 시간 이후에는 참석자가 RSVP를 취소할 수 없습니다"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:821
-#~ msgid ""
-#~ "Attendees save a card when they RSVP and nothing is charged or held up "
-#~ "front. From the RSVP list you can charge one attendee or everyone "
-#~ "whenever you choose, and the money goes to your Stripe account."
-#~ msgstr ""
-#~ "참가자는 RSVP 시 카드를 저장하며, 사전에 청구되거나 보류되는 금액은 없습니"
-#~ "다. RSVP 목록에서 원하는 때에 참가자 한 명 또는 전원에게 청구할 수 있고, "
-#~ "금액은 Stripe 계정으로 입금됩니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid "Cancel deadline (optional)"
-#~ msgstr "취소 마감 시간 (선택사항)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1309
-#~ msgid ""
-#~ "Casual play focused on fun and social interaction. Perfect for all skill "
-#~ "levels."
-#~ msgstr "즐거움과 사교에 집중한 캐주얼 플레이. 모든 실력 수준에 적합합니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:879
-#~ msgid "Connect a Stripe account"
-#~ msgstr "Stripe 계정 연결"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:790
-#~ msgid "Connect a Stripe account to activate"
-#~ msgstr "활성화하려면 Stripe 계정을 연결하세요"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1453
-#~ msgid "Create Event"
-#~ msgstr "이벤트 만들기"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "daytime"
-#~ msgstr "낮 시간"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:524
-#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
-#~ msgstr "시계를 드래그하세요 · 방향키로 15분 단위 이동"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag end time"
-#~ msgstr "종료 시간 드래그"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag start time"
-#~ msgstr "시작 시간 드래그"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:397
-#~ msgid "duration"
-#~ msgstr "소요 시간"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing end"
-#~ msgstr "종료 시간 편집 중"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing start"
-#~ msgstr "시작 시간 편집 중"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "end time"
-#~ msgstr "종료 시간"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1121
-#~ msgid "Event Details"
-#~ msgstr "이벤트 세부 정보"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:813
-#~ msgid "Event details (optional)"
-#~ msgstr "이벤트 세부 정보 (선택 사항)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:607
-#~ msgid "Event schedule"
-#~ msgstr "이벤트 일정"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:299
-#~ msgid "Event time range"
-#~ msgstr "이벤트 시간 범위"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1414
-#~ msgid "Find Players"
-#~ msgstr "플레이어 찾기"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:741
-#~ msgid "Friday Night Pickleball"
-#~ msgstr "금요일 밤 피클볼"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
-#~ msgid ""
-#~ "Hold new joins and admit players automatically based on match quality."
-#~ msgstr "새 참가 신청을 보류하고 경기 수준에 따라 자동으로 승인합니다."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1026
-#~ msgid "List your event publicly to help fill open spots"
-#~ msgstr "빈 자리를 채우기 위해 이벤트를 공개로 나열하세요"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:749
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "최대 RSVP (선택 사항)"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1412
+msgid "Minimum rating"
+msgstr "최소 레이팅"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "최소 레이팅 (선택 사항)"
+
+#: src/components/molecules/TimeZoneField.re.mjs:74
+msgid "Mountain Time"
+msgstr "산악 표준시"
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -910,38 +673,147 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "New joins are held and admitted automatically based on match quality"
 #~ msgstr "새로운 참가 신청은 보류된 후 매치 적합도에 따라 자동으로 승인됩니다"
 
+#: src/components/molecules/TimeZoneField.re.mjs:112
+msgid "New Zealand Time"
+msgstr "뉴질랜드 시간"
+
+#: src/components/molecules/TimeZoneField.re.mjs:84
+msgid "Newfoundland Time"
+msgstr "뉴펀들랜드 시간"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "nighttime"
 #~ msgstr "야간"
+
+#: src/components/organisms/ClubActivitySelector.re.mjs:336
+msgid "No club"
+msgstr "클럽 없음"
+
+#: src/components/organisms/ClubActivitySelector.re.mjs:193
+msgid "No club / Independent event"
+msgstr "클럽 없음 / 독립 이벤트"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1486
+msgid "No deadline"
+msgstr "마감 시간 없음"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1470
+msgid "No limit"
+msgstr "제한 없음"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1421
+msgid "No minimum"
+msgstr "최소값 없음"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:465
 #: src/components/organisms/CreateLocationEventForm.re.mjs:484
 #~ msgid "Not set"
 #~ msgstr "설정 안 됨"
 
+#: src/components/molecules/TimeZoneField.re.mjs:78
+msgid "Pacific Time"
+msgstr "태평양 표준시"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1795
+msgid "Paid event"
+msgstr "유료 이벤트"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1135
+msgid "Participation fee"
+msgstr "참가비"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "플레이어 가용성 히트맵"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1831
+msgid "Players"
+msgstr "플레이어"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
 #~ msgstr "가격"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1046
+msgid "Private event"
+msgstr "비공개 이벤트"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
+msgid "Public"
+msgstr "공개"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
+msgid "Public · Up to {maxRsvpsStr} players"
+msgstr "공개 · 최대 {maxRsvpsStr}명"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:505
 #~ msgid "Public event"
 #~ msgstr "공개 이벤트"
 
+#: src/components/molecules/TimeZoneField.re.mjs:98
+msgid "Queensland Time"
+msgstr "퀸즐랜드 시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
+msgid "Read more..."
+msgstr "더 읽기..."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1238
+msgid "Recreational"
+msgstr "레크리에이션"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+msgid "Remove"
+msgstr "제거"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1391
 #~ msgid "Require payment from attendees"
 #~ msgstr "참가자에게 결제 요구"
 
+#: src/components/molecules/TimeZoneField.re.mjs:110
+msgid "Samoa Time"
+msgstr "사모아 시간"
+
+#: src/components/organisms/AutocompleteLocation.re.mjs:361
+msgid "Search for a venue or address"
+msgstr "장소 또는 주소 검색"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1309
-#~ msgid ""
-#~ "Serious play with rankings and ratings. Games may affect your player "
-#~ "rating."
-#~ msgstr ""
-#~ "순위와 레이팅이 있는 진지한 경기. 게임이 플레이어 레이팅에 영향을 줄 수 있"
-#~ "습니다."
+#~ msgid "Serious play with rankings and ratings. Games may affect your player rating."
+#~ msgstr "순위와 레이팅이 있는 진지한 경기. 게임이 플레이어 레이팅에 영향을 줄 수 있습니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
+msgid "Show less"
+msgstr "간략히 보기"
+
+#: src/components/molecules/TimeZoneField.re.mjs:92
+msgid "Singapore Time"
+msgstr "싱가포르 시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1406
+msgid "Skill level"
+msgstr "실력 수준"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1096
 #~ msgid "Smart RSVP"
 #~ msgstr "스마트 RSVP"
+
+#: src/components/molecules/TimeZoneField.re.mjs:114
+msgid "Solomon Islands Time"
+msgstr "솔로몬 제도 시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:766
+msgid "Some events could not be created. Try again to create the rest."
+msgstr "일부 이벤트를 생성하지 못했습니다. 다시 시도해 나머지를 생성하세요."
+
+#: src/components/molecules/EventTimeRangeInputs.re.mjs:122
+msgid "Start"
+msgstr "시작"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1718
+msgid "Start and end time"
+msgstr "시작 및 종료 시간"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:703
 #~ msgid "Start date and time"
@@ -951,34 +823,91 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "start time"
 #~ msgstr "시작 시간"
 
+#: src/components/molecules/EventTimeRangeInputs.re.mjs:123
+msgid "Start time"
+msgstr "시작 시간"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "탭하여 시간 추가"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1543
+msgid "The assistant proposed {0}. Each keeps its own venue, date and time; the rest of this form applies to all of them."
+msgstr "어시스턴트가 {0}을(를) 제안했습니다. 각 이벤트는 고유한 장소, 날짜, 시간을 유지하며, 이 양식의 나머지 설정은 모두에게 적용됩니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1709
+msgid "The date and times on this form are in this zone."
+msgstr "이 양식의 날짜와 시간은 해당 시간대를 기준으로 합니다."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
-#~ msgid ""
-#~ "The participation fee is charged automatically and transferred to your "
-#~ "Stripe account."
+#~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
 #~ msgstr "참가비는 자동으로 청구되어 회원님의 Stripe 계정으로 이체됩니다."
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:850
-#~ msgid ""
-#~ "The participation fee is charged immediately and transferred to your "
-#~ "Stripe account."
+#~ msgid "The participation fee is charged immediately and transferred to your Stripe account."
 #~ msgstr "참가비는 즉시 청구되어 귀하의 Stripe 계정으로 이체됩니다."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:864
+msgid "The times below are shown in this zone, and every event is created in it."
+msgstr "아래 시간은 이 시간대로 표시되며, 모든 이벤트가 이 시간대로 생성됩니다."
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1030
 #~ msgid "This event is private"
 #~ msgstr "비공개 이벤트입니다"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1394
+msgid "This event is public"
+msgstr "공개 이벤트입니다"
+
+#: src/components/molecules/TimeZoneField.re.mjs:163
+#: src/components/molecules/TimeZoneField.re.mjs:195
+msgid "Time zone"
+msgstr "시간대"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
+msgid "Title and optional notes"
+msgstr "제목 및 메모(선택)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:72
+msgid "title is required"
+msgstr "제목이 필요합니다"
+
+#: src/components/molecules/TimeZoneField.re.mjs:108
+msgid "United Kingdom Time"
+msgstr "영국 시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
+msgid "Update event"
+msgstr "이벤트 업데이트"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1453
 #~ msgid "Update Event"
 #~ msgstr "이벤트 업데이트"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1030
+msgid "Venue, date, start and end time"
+msgstr "장소, 날짜, 시작 및 종료 시간"
+
+#: src/components/molecules/TimeZoneField.re.mjs:68
+msgid "West Africa Time"
+msgstr "서아프리카 시간"
+
+#: src/components/molecules/TimeZoneField.re.mjs:100
+msgid "Western Australia Time"
+msgstr "서호주 시간"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+msgid "With a Stripe account"
+msgstr "Stripe 계정이 있는 경우"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:773
 #~ msgid "With Stripe"
 #~ msgstr "Stripe 사용"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
+msgid "Without a Stripe account"
+msgstr "Stripe 계정이 없는 경우"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
-msgid "DUPR+ only"
-msgstr "DUPR+ 전용"

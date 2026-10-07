@@ -21,11 +21,11 @@ msgstr "キャンセル"
 msgid "Complete payment"
 msgstr "支払いを完了する"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+#: src/components/organisms/StripePaymentEmbed.re.mjs:359
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:321
+#: src/components/organisms/StripePaymentEmbed.re.mjs:326
 msgid "Confirm your payment"
 msgstr "支払いを確認してください"
 
@@ -33,7 +33,7 @@ msgstr "支払いを確認してください"
 msgid "Could not save your card"
 msgstr "カードを保存できませんでした"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:345
+#: src/components/organisms/StripePaymentEmbed.re.mjs:350
 msgid "Not now"
 msgstr "後で"
 
@@ -57,102 +57,54 @@ msgstr "カードを保存"
 msgid "Save your card"
 msgstr "カードを保存する"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:282
-msgid ""
-"Stripe could not be loaded. Check your connection or turn off any content "
-"blocker, then try again."
-msgstr ""
-"Stripeを読み込めませんでした。接続を確認するか、コンテンツブロッカーをオフに"
-"してもう一度お試しください。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:286
+msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgstr "Stripeを読み込めませんでした。接続を確認するか、コンテンツブロッカーをオフにしてもう一度お試しください。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
-msgid ""
-"The card form could not be loaded. Check your connection or turn off any "
-"content blocker, then try again."
-msgstr ""
-"カードフォームを読み込めませんでした。接続を確認するか、コンテンツブロッカー"
-"をオフにして、もう一度お試しください。"
+msgid "The card form could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgstr "カードフォームを読み込めませんでした。接続を確認するか、コンテンツブロッカーをオフにして、もう一度お試しください。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
-msgstr ""
-"カードフォームを読み込めませんでした。これを閉じて、もう一度お試しください。"
+msgstr "カードフォームを読み込めませんでした。これを閉じて、もう一度お試しください。"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:296
+#: src/components/organisms/StripePaymentEmbed.re.mjs:300
 msgid "The payment could not be confirmed"
 msgstr "支払いを確認できませんでした"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:354
+#: src/components/organisms/StripePaymentEmbed.re.mjs:359
 msgid "Waiting for your bank…"
 msgstr "銀行の応答を待っています…"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:315
-msgid ""
-"Your bank asks once more before {amountLabel} is charged to your saved card. "
-"Press Confirm and follow your bank's steps; nothing else about your card "
-"changes."
-msgstr ""
-"保存されたカードに{amountLabel}を請求する前に、銀行がもう一度確認を求めていま"
-"す。「確認」を押して銀行の手順に従ってください。カードに関するその他の変更は"
-"ありません。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr "保存されたカードに{amountLabel}を請求する前に、銀行がもう一度確認を求めています。「確認」を押して銀行の手順に従ってください。カードに関するその他の変更はありません。"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:315
-msgid ""
-"Your bank asks once more before the fee is charged to your saved card. Press "
-"Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr ""
-"保存されたカードに料金を請求する前に、銀行がもう一度確認を求めています。「確"
-"認」を押して銀行の手順に従ってください。カードに関するその他の変更はありませ"
-"ん。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+msgstr "保存されたカードに料金を請求する前に、銀行がもう一度確認を求めています。「確認」を押して銀行の手順に従ってください。カードに関するその他の変更はありません。"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:313
-msgid ""
-"Your bank wants to check it is really you before {amountLabel} is charged to "
-"your saved card. Press Confirm and follow your bank's steps; your card is "
-"then charged and stays on file, verified, for your next events."
-msgstr ""
-"保存されたカードに{amountLabel}を請求する前に、銀行が本人確認を求めています。"
-"「確認」を押して銀行の手順に従ってください。その後カードに請求され、認証済み"
-"のカードとして次回のイベントでも使用できます。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+msgstr "保存されたカードに{amountLabel}を請求する前に、銀行が本人確認を求めています。「確認」を押して銀行の手順に従ってください。その後カードに請求され、認証済みのカードとして次回のイベントでも使用できます。"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:313
-msgid ""
-"Your bank wants to check it is really you before the fee is charged to your "
-"saved card. Press Confirm and follow your bank's steps; your card is then "
-"charged and stays on file, verified, for your next events."
-msgstr ""
-"保存されたカードに料金を請求する前に、銀行が本人確認を求めています。「確認」"
-"を押して銀行の手順に従ってください。その後カードに請求され、認証済みのカード"
-"として次回のイベントでも使用できます。"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid ""
-"Your card is saved now, not charged. The organizer will charge {amountLabel} "
-"later."
-msgstr ""
-"カードは今登録されるだけで、請求はされません。主催者が後で{amountLabel}を請求"
-"します。"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid ""
-"Your card is saved now, not charged. The organizer will charge the "
-"participation fee later."
-msgstr ""
-"カードは今登録されるだけで、請求はされません。主催者が後で参加費を請求しま"
-"す。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+msgstr "保存されたカードに料金を請求する前に、銀行が本人確認を求めています。「確認」を押して銀行の手順に従ってください。その後カードに請求され、認証済みのカードとして次回のイベントでも使用できます。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid ""
-#~ "Your card is saved now, not charged. The organizer will charge "
-#~ "{amountLabel} after the event."
-#~ msgstr ""
-#~ "カードは保存されるだけで、請求はされません。主催者がイベント後に"
-#~ "{amountLabel}を請求します。"
+#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} after the event."
+#~ msgstr "カードは保存されるだけで、請求はされません。主催者がイベント後に{amountLabel}を請求します。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
+msgstr "カードは今登録されるだけで、請求はされません。主催者が後で{amountLabel}を請求します。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid ""
-#~ "Your card is saved now, not charged. The organizer will charge the "
-#~ "participation fee after the event."
-#~ msgstr ""
-#~ "カードは保存されるだけで、請求はされません。主催者がイベント後に参加費を請"
-#~ "求します。"
+#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee after the event."
+#~ msgstr "カードは保存されるだけで、請求はされません。主催者がイベント後に参加費を請求します。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
+msgstr "カードは今登録されるだけで、請求はされません。主催者が後で参加費を請求します。"

@@ -13,12 +13,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
+#: src/components/organisms/EventManager.re.mjs:851
+#~ msgid "({0} players per round)"
+#~ msgstr "(每回合 {0} 名球員)"
+
 #: src/components/organisms/EventStateImportModal.re.mjs:111
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 
-#: src/components/organisms/RoundSection.re.mjs:544
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:548
+#: src/components/organisms/RoundSection.re.mjs:658
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -26,26 +30,23 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} 無法被分配到場地"
 
-#: src/components/organisms/EventManager.re.mjs:2111
-msgid ""
-"{0} deleted matches are more than 7 days old, so they stay on the server and "
-"in ratings."
+#: src/components/organisms/EventManager.re.mjs:2187
+msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
 msgstr "有 {0} 場已刪除的比賽超過 7 天，因此仍會保留在伺服器上並計入評分。"
 
-#: src/components/organisms/EventManager.re.mjs:2116
-msgid ""
-"{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
-"there. Only the event's owner can do that; this device tries again at its "
-"next sync."
-msgstr ""
-"有 {0} 場已刪除的比賽仍存在於 DUPR 中，必須在該處撤回後才會移除。只有活動擁有"
-"者才能執行此操作；本裝置將於下次同步時再試一次。"
+#: src/components/organisms/EventManager.re.mjs:2192
+msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
+msgstr "有 {0} 場已刪除的比賽仍存在於 DUPR 中，必須在該處撤回後才會移除。只有活動擁有者才能執行此操作；本裝置將於下次同步時再試一次。"
 
-#: src/components/organisms/EventManager.re.mjs:2651
+#: src/components/organisms/EventManager.re.mjs:2745
 msgid "{0} deleted matches to remove from the server"
 msgstr "{0} 筆已刪除的比賽待從伺服器移除"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+#: src/components/organisms/EventManager.re.mjs:2113
+#~ msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
+#~ msgstr "{0} 筆已刪除的比賽在 pkuru 開始記錄評分變動前就已同步，因此評分仍包含這些比賽。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
 msgid "{0} not sent"
 msgstr "{0} 未傳送"
 
@@ -67,7 +68,7 @@ msgstr "{0} 位球員"
 msgid "{0} ratings"
 msgstr "{0} 個評分"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
 msgid "{0} refused by DUPR"
 msgstr "{0} 被 DUPR 拒絕"
 
@@ -88,7 +89,7 @@ msgstr "{0} 被標記為必要但沒有空位"
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:175
+#: src/components/organisms/RoundSection.re.mjs:177
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -101,15 +102,15 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "$"
 
-#: src/components/organisms/EventManager.re.mjs:2651
+#: src/components/organisms/EventManager.re.mjs:2745
 msgid "1 deleted match to remove from the server"
 msgstr "1 筆已刪除的比賽待從伺服器移除"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "A deleted match"
 msgstr "已刪除的比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:531
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "進行中的回合"
@@ -125,6 +126,10 @@ msgstr "新增 {0} 位訪客"
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:140
 msgid "Add {0} Guests"
 msgstr "新增 {0} 位訪客"
+
+#: src/components/organisms/AddGuestPlayersModal.re.mjs:135
+#~ msgid "Add {0}Guest{1}"
+#~ msgstr "新增{0}訪客{1}"
 
 #: src/components/organisms/PlayerCheckin.re.mjs:357
 msgid "Add guest"
@@ -154,7 +159,7 @@ msgstr "調整球員種子"
 msgid "Advance to Next Round"
 msgstr "前進至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2730
+#: src/components/organisms/EventManager.re.mjs:2937
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 輪"
 
@@ -170,7 +175,7 @@ msgstr "亞歷克斯·約翰遜"
 msgid "All checked-in players are already in this round"
 msgstr "所有已報到的球員都已在這個回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2561
+#: src/components/organisms/EventManager.re.mjs:2766
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -178,17 +183,46 @@ msgstr "全部已更新"
 msgid "Alternate favourite/underdog roles"
 msgstr "交替強弱隊角色"
 
+#: src/components/molecules/DrawGenerator.re.mjs:109
+#~ msgid "and generate new matches for {0} players"
+#~ msgstr "並為 {0} 名球員生成新比賽"
+
+#: src/components/organisms/EventManager.re.mjs:2761
+#~ msgid "Anti-Team {0}"
+#~ msgstr "反對隊 {0}"
+
 #: src/components/organisms/TeamManagementModal.re.mjs:384
 msgid "Anti-Teams"
 msgstr "反對隊"
+
+#: src/components/molecules/SolverWeightsPanel.re.mjs:208
+#~ msgid "Any mix"
+#~ msgstr "任意混合"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:375
 msgid "Any mix is fine"
 msgstr "任意組合皆可"
 
+#: src/components/molecules/SolverWeightsPanel.re.mjs:266
+#: src/components/molecules/DrawGenerator.re.mjs:98
+#~ msgid "Auto"
+#~ msgstr "自動"
+
+#: src/components/molecules/SolverWeightsPanel.re.mjs:290
+#~ msgid "Auto is adjusting these values — freeze the current mix to adjust them manually. Auto stops adapting for this event."
+#~ msgstr "自動正在調整這些數值 — 凍結目前的組合以手動調整。自動將停止為此活動自適應。"
+
+#: src/components/organisms/EventManager.re.mjs:824
+#~ msgid "Available Courts:"
+#~ msgstr "可用場地數："
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "避免近期重複對陣"
+
+#: src/components/molecules/SolverWeightsPanel.re.mjs:212
+#~ msgid "Balance teams"
+#~ msgstr "平衡隊伍"
 
 #: src/components/molecules/DrawGenerator.re.mjs:88
 msgid "Balanced Round Robin"
@@ -210,6 +244,10 @@ msgstr "級距容差"
 msgid "Bands break together"
 msgstr "級距一同輪換"
 
+#: src/components/molecules/DrawGenerator.re.mjs:192
+#~ msgid "Beta"
+#~ msgstr "測試版"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:223
 msgid "Calibrating"
 msgstr "校準中"
@@ -220,13 +258,17 @@ msgstr "校準中"
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:461
+#: src/components/organisms/EventManager.re.mjs:486
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/EventManager.re.mjs:515
+#: src/components/organisms/EventManager.re.mjs:540
 msgid "Changes aren't being saved"
 msgstr "變更未儲存"
+
+#: src/components/molecules/DrawGenerator.re.mjs:68
+#~ msgid "Classic random round-robin draws"
+#~ msgstr "經典隨機循環賽"
 
 #: src/components/molecules/DrawGenerator.re.mjs:110
 msgid "Classic round-robin draws"
@@ -264,7 +306,7 @@ msgstr "競技+"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/EventManager.re.mjs:341
+#: src/components/organisms/EventManager.re.mjs:366
 msgid "Connecting…"
 msgstr "連線中…"
 
@@ -276,11 +318,11 @@ msgstr "已複製"
 msgid "Copy"
 msgstr "複製"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
 msgid "Couldn't reach the server. Try again."
 msgstr "無法連線至伺服器，請重試。"
 
-#: src/components/organisms/MatchCard.re.mjs:399
+#: src/components/organisms/MatchCard.re.mjs:421
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
 msgstr "場地 {0}"
@@ -321,6 +363,11 @@ msgstr "建立您的第一支隊伍開始"
 msgid "Current Round:"
 msgstr "當前回合："
 
+#: src/components/organisms/EventManager.re.mjs:204
+#, fuzzy
+#~ msgid "Current Round: {0}"
+#~ msgstr "當前回合："
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:277
 msgid "Custom"
 msgstr "自訂"
@@ -329,19 +376,23 @@ msgstr "自訂"
 msgid "Customize from here"
 msgstr "從此處自訂"
 
-#: src/components/organisms/EventManager.re.mjs:3120
+#: src/components/organisms/EventManager.re.mjs:3329
 msgid "Debug: OFF"
 msgstr "調試：關閉"
 
-#: src/components/organisms/EventManager.re.mjs:3120
+#: src/components/organisms/EventManager.re.mjs:3329
 msgid "Debug: ON"
 msgstr "調試：開啟"
 
-#: src/components/organisms/EventManager.re.mjs:468
+#: src/components/organisms/EventManager.re.mjs:493
 msgid "Delete all data"
 msgstr "刪除所有資料"
 
-#: src/components/organisms/EventManager.re.mjs:397
+#: src/components/molecules/DrawGenerator.re.mjs:107
+#~ msgid "delete all rounds below"
+#~ msgstr "刪除以下所有回合"
+
+#: src/components/organisms/EventManager.re.mjs:422
 msgid "Delete all saved event data?"
 msgstr "刪除所有已儲存的賽事資料？"
 
@@ -350,7 +401,7 @@ msgid "Delete Guest"
 msgstr "刪除訪客"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
-#: src/components/organisms/MatchCard.re.mjs:440
+#: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
 msgstr "刪除比賽"
 
@@ -363,7 +414,7 @@ msgid "Delete team"
 msgstr "刪除隊伍"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:67
-#: src/components/organisms/MatchCard.re.mjs:444
+#: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr "刪除這場比賽？"
 
@@ -371,9 +422,9 @@ msgstr "刪除這場比賽？"
 msgid "Deterministic"
 msgstr "確定性"
 
-#: src/components/organisms/EventManager.re.mjs:280
-#: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2633
+#: src/components/organisms/EventManager.re.mjs:305
+#: src/components/organisms/EventManager.re.mjs:578
+#: src/components/organisms/EventManager.re.mjs:2839
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -381,24 +432,28 @@ msgstr "關閉"
 msgid "Drag players in order of strongest to weakest."
 msgstr "依強至弱的順序拖曳排列球員。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+#: src/components/organisms/SeedAdjustModal.re.mjs:133
+#~ msgid "Drag players to reorder their initial seeding"
+#~ msgstr "拖曳球員以重新排序他們的初始種子"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
 msgid "DUPR is up to date."
 msgstr "DUPR 已是最新狀態。"
 
-#: src/components/molecules/SolverWeightsPanel.re.mjs:543
-msgid ""
-"Each strategy uses a tuned profile; adjusting any value switches this event "
-"to a custom mix. Fair play time and rotation are always enforced and can't "
-"be turned down."
-msgstr ""
-"每種策略使用調整好的設定檔；調整任何數值將使此活動切換為自訂組合。公平上場時"
-"間與輪換始終強制執行，無法降低。"
+#: src/components/molecules/SolverWeightsPanel.re.mjs:268
+#~ msgid "Each strategy uses a tuned profile; adjusting any slider switches this event to a custom mix. Fair play time and rotation are always enforced and can't be turned down."
+#~ msgstr "每種策略使用調校好的配置；調整任何滑桿將使此賽事切換為自訂混合模式。公平上場時間與輪換機制始終強制執行，無法調低。"
 
-#: src/components/organisms/MatchCard.re.mjs:453
+#: src/components/molecules/SolverWeightsPanel.re.mjs:543
+msgid "Each strategy uses a tuned profile; adjusting any value switches this event to a custom mix. Fair play time and rotation are always enforced and can't be turned down."
+msgstr "每種策略使用調整好的設定檔；調整任何數值將使此活動切換為自訂組合。公平上場時間與輪換始終強制執行，無法降低。"
+
+#: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "編輯比賽"
 
@@ -427,31 +482,34 @@ msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
 #: src/components/molecules/DrawGenerator.re.mjs:94
-msgid ""
-"Evenly matched games within a skill band. While ratings are still new it "
-"mixes players to learn them first, then bands as the rankings settle."
-msgstr ""
-"在技術區間內進行均衡對局。評分初期會混合所有玩家以學習其水準，待排名穩定後再"
-"進行分組。"
+msgid "Evenly matched games within a skill band. While ratings are still new it mixes players to learn them first, then bands as the rankings settle."
+msgstr "在技術區間內進行均衡對局。評分初期會混合所有玩家以學習其水準，待排名穩定後再進行分組。"
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:34
 msgid "Event check-in"
 msgstr "活動報到"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
-msgid ""
-"Everyone rotates: fresh partners and opponents every round, taking the most "
-"competitive matchups first until variety forces mixing."
-msgstr ""
-"全員輪換：每輪皆有全新搭檔與對手，優先安排最具競爭性的對陣，直到多樣性需求促"
-"使混合分配。"
+#: src/components/organisms/EventManager.re.mjs:198
+#, fuzzy
+#~ msgid "Event Manager"
+#~ msgstr "賽事管理器圖示"
 
-#: src/components/organisms/EventManager.re.mjs:455
+#: src/components/molecules/DrawGenerator.re.mjs:84
+msgid "Everyone rotates: fresh partners and opponents every round, taking the most competitive matchups first until variety forces mixing."
+msgstr "全員輪換：每輪皆有全新搭檔與對手，優先安排最具競爭性的對陣，直到多樣性需求促使混合分配。"
+
+#: src/components/organisms/EventManager.re.mjs:394
+#, fuzzy
+#~ msgid "Everything stored for those events is already synced to the server."
+#~ msgstr "此裝置上儲存的所有內容已同步至伺服器。"
+
+#: src/components/organisms/EventManager.re.mjs:480
 msgid "Everything stored on this device is already synced to the server."
 msgstr "此裝置上儲存的所有內容已同步至伺服器。"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3072
+#: src/components/organisms/EventManager.re.mjs:3281
 msgid "Export History"
 msgstr "匯出紀錄"
 
@@ -475,11 +533,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "免費"
 
-#: src/components/organisms/EventManager.re.mjs:533
+#: src/components/organisms/EventManager.re.mjs:558
 msgid "Free up space"
 msgstr "釋放空間"
 
-#: src/components/organisms/EventManager.re.mjs:289
+#: src/components/organisms/EventManager.re.mjs:314
 msgid "Free Up Space"
 msgstr "釋放空間"
 
@@ -488,19 +546,15 @@ msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "以新對陣決定隊伍分配；分配可能不均"
 
 #: src/components/molecules/DrawGenerator.re.mjs:89
-msgid ""
-"Fresh, varied matchups every round, with each match's teams balanced by "
-"skill."
+msgid "Fresh, varied matchups every round, with each match's teams balanced by skill."
 msgstr "每輪全新多樣化對陣，每場比賽均依技術水準平衡分隊。"
 
-#: src/components/organisms/RoundSection.re.mjs:535
+#: src/components/organisms/RoundSection.re.mjs:539
 msgid "Full Screen View"
 msgstr "全螢幕檢視"
 
 #: src/components/molecules/DrawGenerator.re.mjs:287
-msgid ""
-"Future rounds have scores entered. Regenerating will delete these scores. "
-"Are you sure?"
+msgid "Future rounds have scores entered. Regenerating will delete these scores. Are you sure?"
 msgstr "未來輪次已輸入分數。重新生成將會刪除這些分數。您確定嗎？"
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:120
@@ -515,8 +569,16 @@ msgstr "生成"
 msgid "Generate Draws"
 msgstr "生成對戰表"
 
+#: src/components/molecules/DrawGenerator.re.mjs:62
+#~ msgid "Generate Initial Draws"
+#~ msgstr "生成初始對戰表"
+
+#: src/components/molecules/DrawGenerator.re.mjs:111
+#~ msgid "Generate matches for {0} players across {1} {courtText}"
+#~ msgstr "為 {0} 名球員在 {1} 個{courtText}生成比賽"
+
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2023
+#: src/components/organisms/EventManager.re.mjs:2126
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -536,7 +598,7 @@ msgstr "訪客姓名（每行一個）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "掃描有問題嗎？請嘗試從俱樂部頁面尋找活動。"
 
-#: src/components/organisms/EventManager.re.mjs:3108
+#: src/components/organisms/EventManager.re.mjs:3317
 msgid "Help"
 msgstr "說明"
 
@@ -544,18 +606,15 @@ msgstr "說明"
 msgid "Import"
 msgstr "匯入"
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3082
+#: src/components/organisms/EventManager.re.mjs:3291
 msgid "Import History"
 msgstr "匯入紀錄"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:48
-msgid ""
-"Imported matches count as already synced, and keep their original ids so "
-"syncing again cannot duplicate them on the server."
-msgstr ""
-"匯入的比賽會視為已同步，並保留原始 ID，因此再次同步時不會在伺服器上產生重複資"
-"料。"
+msgid "Imported matches count as already synced, and keep their original ids so syncing again cannot duplicate them on the server."
+msgstr "匯入的比賽會視為已同步，並保留原始 ID，因此再次同步時不會在伺服器上產生重複資料。"
 
 #: src/components/organisms/PlayerCheckin.re.mjs:376
 msgid "Invite player"
@@ -565,13 +624,9 @@ msgstr "邀請球員"
 msgid "Invite player with QR code"
 msgstr "使用 QR 碼邀請球員"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
-msgid ""
-"It is deleted from DUPR and will not be sent again, even if you edit the "
-"score here. DUPR does not accept a withdrawn match back."
-msgstr ""
-"該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比"
-"賽重新提交。"
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比賽重新提交。"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:76
 msgid "Jane Doe"
@@ -581,7 +636,7 @@ msgstr "簡·多伊"
 msgid "John Smith"
 msgstr "約翰·史密斯"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Last Round"
 msgstr "上一輪"
 
@@ -601,7 +656,7 @@ msgstr "男性"
 msgid "Manage teams"
 msgstr "管理隊伍"
 
-#: src/components/organisms/RoundSection.re.mjs:176
+#: src/components/organisms/RoundSection.re.mjs:178
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr "場比賽"
@@ -610,12 +665,12 @@ msgstr "場比賽"
 msgid "Match style"
 msgstr "比賽模式"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "場比賽"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
 msgid "Matches DUPR has"
 msgstr "DUPR 已有的比賽"
 
@@ -626,6 +681,10 @@ msgstr "要匯入的比賽"
 #: src/components/molecules/SolverWeightsPanel.re.mjs:245
 msgid "Mix players"
 msgstr "混合球員"
+
+#: src/components/molecules/DrawGenerator.re.mjs:63
+#~ msgid "Mix players of different levels in matches but still split stronger players to balance teams."
+#~ msgstr "混合不同水平的球員，但仍然分散強隊以平衡隊伍。"
 
 #: src/components/molecules/DrawGenerator.re.mjs:104
 msgid "Mixed"
@@ -687,15 +746,19 @@ msgstr "還沒有隊伍"
 msgid "Not paid"
 msgstr "未付款"
 
-#: src/components/organisms/EventManager.re.mjs:320
+#: src/components/organisms/FullScreenRoundView.re.mjs:151
+#~ msgid "Not Playing This Round"
+#~ msgstr "本輪不上場"
+
+#: src/components/organisms/EventManager.re.mjs:345
 msgid "Not saved"
 msgstr "未儲存"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 msgid "not sent"
 msgstr "未傳送"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
 msgid "Not sent"
 msgstr "未傳送"
 
@@ -703,14 +766,25 @@ msgstr "未傳送"
 msgid "Off"
 msgstr "關閉"
 
-#: src/components/organisms/EventManager.re.mjs:865
-msgid ""
-"Only the event's owner and its club's full members can sync its results."
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "只有賽事主辦者才能將成績傳送至 DUPR。"
+
+#: src/components/organisms/EventManager.re.mjs:866
+msgid "Only the event's owner and its club's full members can sync its results."
 msgstr "只有活動的擁有者及其俱樂部的正式會員才能同步賽果。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#: src/components/organisms/EventManager.re.mjs:865
+#~ msgid "Only the event's owner can sync its results."
+#~ msgstr "只有活動的擁有者才能同步其結果。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
 msgid "Only the event's owner or its club's owner can send its results to DUPR."
 msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -720,11 +794,15 @@ msgstr "開啟手機相機，掃描此碼並加入活動。"
 msgid "Opponent variety"
 msgstr "對手多樣性"
 
-#: src/components/organisms/EventManager.re.mjs:2629
+#: src/components/molecules/DrawGenerator.re.mjs:94
+#~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
+#~ msgstr "在技術區間內優先安排均衡對戰的最佳化籤表。"
+
+#: src/components/organisms/EventManager.re.mjs:2835
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "最佳化工具無法使用——此籤表改用標準配對機制。"
 
-#: src/components/organisms/EventManager.re.mjs:425
+#: src/components/organisms/EventManager.re.mjs:450
 msgid "Other events on this device"
 msgstr "此裝置上的其他賽事"
 
@@ -760,32 +838,37 @@ msgstr "球員設定"
 msgid "Player Settings"
 msgstr "球員設定"
 
+#: src/components/organisms/EventManager.re.mjs:223
+#~ msgid "Players"
+#~ msgstr "尋找球員"
+
 #: src/components/organisms/SeedAdjustModal.re.mjs:190
-msgid ""
-"Players start on the rating they earned inside this club; those with none "
-"start from the default rating. Changes during the event are measured from "
-"there."
-msgstr ""
-"球員以其在本俱樂部獲得的評分作為起始分；若無評分則從預設評分開始。賽事期間的"
-"變動將以此為基準計算。"
+msgid "Players start on the rating they earned inside this club; those with none start from the default rating. Changes during the event are measured from there."
+msgstr "球員以其在本俱樂部獲得的評分作為起始分；若無評分則從預設評分開始。賽事期間的變動將以此為基準計算。"
 
 #: src/components/organisms/SeedAdjustModal.re.mjs:190
 msgid "Players start on their global rating across all clubs."
 msgstr "球員以其跨所有俱樂部的全域評分作為起始分。"
 
 #: src/components/molecules/DrawGenerator.re.mjs:100
-msgid ""
-"Players will be divided into similar skill level groups that round-robin "
-"with teams balanced by skill."
+msgid "Players will be divided into similar skill level groups that round-robin with teams balanced by skill."
 msgstr "球員將被分為技能水平相似的組別，以技能平衡的隊伍進行循環賽。"
 
-#: src/components/organisms/EventManager.re.mjs:2023
+#: src/components/molecules/DrawGenerator.re.mjs:58
+#~ msgid "Players will be divided into similar skill level groups that round-robin."
+#~ msgstr "球員將按相似的技能水平分組進行循環賽。"
+
+#: src/components/organisms/EventManager.re.mjs:2126
 msgid "Preparing optimizer…"
 msgstr "正在準備最佳化工具…"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:98
 msgid "Preview ({0} guest)"
 msgstr "預覽（{0} 位訪客）"
+
+#: src/components/organisms/AddGuestPlayersModal.re.mjs:97
+#~ msgid "Preview ({0} guest{1})"
+#~ msgstr "預覽（{0}位訪客{1}）"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:99
 msgid "Preview ({0} guests)"
@@ -799,7 +882,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "列印"
 
-#: src/components/organisms/EventManager.re.mjs:2528
+#: src/components/organisms/EventManager.re.mjs:2723
 msgid "Print Draws"
 msgstr "列印賽程"
 
@@ -819,21 +902,23 @@ msgstr "優先考慮新夥伴與對手組合，而非實力均衡的對局。"
 msgid "Random"
 msgstr "隨機"
 
+#: src/components/molecules/DrawGenerator.re.mjs:88
+#~ msgid "Random Balanced"
+#~ msgstr "隨機均衡"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:232
-msgid ""
-"Ratings are {percent}% settled — the mix adjusts automatically as scores "
-"come in."
+msgid "Ratings are {percent}% settled — the mix adjusts automatically as scores come in."
 msgstr "評分已穩定 {percent}% — 組合將隨比分更新自動調整。"
 
-#: src/components/organisms/MatchCard.re.mjs:407
+#: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
 msgstr "重新平衡比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:567
 msgid "Rebalance this round with current players"
 msgstr "用當前球員重新平衡這個回合"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
 msgid "refused"
 msgstr "已拒絕"
 
@@ -841,27 +926,35 @@ msgstr "已拒絕"
 msgid "Regenerate Rounds?"
 msgstr "重新生成輪次？"
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Repeat"
 msgstr "重複"
+
+#: src/components/molecules/DrawGenerator.re.mjs:62
+#~ msgid "Replace Future Rounds"
+#~ msgstr "取代未來回合"
 
 #: src/components/molecules/PlayerReplaceModal.re.mjs:61
 msgid "Replace Player"
 msgstr "替換球員"
 
+#: src/components/molecules/DrawGenerator.re.mjs:162
+#~ msgid "Replace Rounds Below"
+#~ msgstr "取代以下回合"
+
 #: src/components/molecules/PlayerReplaceModal.re.mjs:66
 msgid "Replacing:"
 msgstr "替換："
 
-#: src/components/organisms/EventManager.re.mjs:3091
+#: src/components/organisms/EventManager.re.mjs:3300
 msgid "Reset Storage"
 msgstr "重置儲存空間"
 
-#: src/components/organisms/RoundSection.re.mjs:620
+#: src/components/organisms/RoundSection.re.mjs:624
 msgid "Reset this round with all checked-in players"
 msgstr "用所有已報到的球員重置這個回合"
 
-#: src/components/organisms/RoundSection.re.mjs:595
+#: src/components/organisms/RoundSection.re.mjs:599
 msgid "Reset this round with mixed gender pairs"
 msgstr "使用混合性別配對重置此輪"
 
@@ -869,7 +962,11 @@ msgstr "使用混合性別配對重置此輪"
 msgid "Reset to preset"
 msgstr "重設為預設"
 
-#: src/components/organisms/EventManager.re.mjs:545
+#: src/components/molecules/SolverWeightsPanel.re.mjs:255
+#~ msgid "Reset to slider"
+#~ msgstr "重設為滑桿"
+
+#: src/components/organisms/EventManager.re.mjs:570
 msgid "Retry"
 msgstr "重試"
 
@@ -877,8 +974,8 @@ msgstr "重試"
 msgid "Rotate skill bands together"
 msgstr "技術級距一同輪換"
 
-#: src/components/organisms/RoundSection.re.mjs:523
-#: src/components/organisms/RoundSection.re.mjs:650
+#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:654
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
@@ -897,11 +994,8 @@ msgid "Round-Robin with teams balanced by skill."
 msgstr "技能平衡隊伍的循環賽。"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:119
-msgid ""
-"Rounds are placed in the timeline by their timestamps, so importing can add "
-"rounds before the ones already here."
-msgstr ""
-"各輪次會依時間戳記排入時間軸，因此匯入時可能會在現有輪次之前插入新的輪次。"
+msgid "Rounds are placed in the timeline by their timestamps, so importing can add rounds before the ones already here."
+msgstr "各輪次會依時間戳記排入時間軸，因此匯入時可能會在現有輪次之前插入新的輪次。"
 
 #: src/components/organisms/EventStateImportModal.re.mjs:42
 msgid "Rounds to import"
@@ -931,11 +1025,11 @@ msgstr "儲存種子調整"
 msgid "Save Team"
 msgstr "儲存隊伍"
 
-#: src/components/organisms/EventManager.re.mjs:334
+#: src/components/organisms/EventManager.re.mjs:359
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/components/organisms/EventManager.re.mjs:328
+#: src/components/organisms/EventManager.re.mjs:353
 msgid "Saving…"
 msgstr "儲存中…"
 
@@ -943,45 +1037,58 @@ msgstr "儲存中…"
 msgid "Scan to check in"
 msgstr "掃描以報到"
 
+#: src/components/organisms/MatchCardEdit.re.mjs:184
+#: src/components/organisms/MatchCardEdit.re.mjs:221
+#~ msgid "Score"
+#~ msgstr "比分"
+
 #: src/components/organisms/EventStateExportModal.re.mjs:86
-msgid ""
-"Scored matches and rating adjustments only. Paste this into Import History "
-"on another device."
+msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr "僅包含已計分的比賽與評分調整。請將此內容貼到另一部裝置的「匯入紀錄」。"
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2678
 msgid "Scores Synced!"
 msgstr "比分已同步！"
+
+#: src/components/organisms/SeedAdjustModal.re.mjs:289
+#, fuzzy
+#~ msgid "Seed from {0} ratings"
+#~ msgstr "{0} 個評分"
 
 #: src/components/molecules/DrawGenerator.re.mjs:205
 msgid "Seed:"
 msgstr "種子："
 
 #: src/components/organisms/SeedAdjustModal.re.mjs:271
-msgid "Seeded {0} players · {1} with no club rating reset to the default seed"
-msgstr ""
+#, fuzzy
+#~ msgid "Seeded {0} players"
+#~ msgstr "{0} 位球員"
+
+#: src/components/organisms/SeedAdjustModal.re.mjs:271
+#~ msgid "Seeded {0} players · {1} with no club rating reset to the default seed"
+#~ msgstr ""
 
 #: src/components/organisms/SeedAdjustmentTimeline.re.mjs:121
 msgid "Seeds Adjusted"
 msgstr "種子已調整"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
 msgid "Send to DUPR"
 msgstr "傳送至 DUPR"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
 msgid "Sending results to DUPR isn't set up yet."
 msgstr "尚未設定將成績傳送至 DUPR。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
 msgid "Sending…"
 msgstr "傳送中…"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
 msgid "sent"
 msgstr "已發送"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
 msgid "sent {0} new"
 msgstr "已傳送 {0} 筆新比賽"
 
@@ -992,6 +1099,10 @@ msgstr "發球中"
 #: src/components/molecules/SolverWeightsPanel.re.mjs:488
 msgid "Shake-up"
 msgstr "大洗牌"
+
+#: src/components/molecules/SolverWeightsPanel.re.mjs:196
+#~ msgid "Similar-skill matches"
+#~ msgstr "相近實力對局"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:337
 msgid "Skill banding"
@@ -1013,25 +1124,36 @@ msgstr "已略過，這裡已存在"
 msgid "Skipped, players not in this event"
 msgstr "已略過，球員不在此活動中"
 
-#: src/components/organisms/EventManager.re.mjs:2225
-msgid ""
-"Some edited matches are more than 7 days old and can no longer be changed, "
-"so the server keeps their original result."
+#: src/components/organisms/EventManager.re.mjs:2301
+msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
 msgstr "部分已編輯的比賽超過 7 天，無法再變更，因此伺服器會保留其原始結果。"
 
 #: src/components/molecules/SolverWarnings.re.mjs:71
 msgid "Some rules had to be bent to fill the courts"
 msgstr "為填滿球場，部分規則須彈性調整"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
 msgid "Something changed. Reload and try again."
 msgstr "資料已變更，請重新載入後再試。"
 
-#: src/components/organisms/EventManager.re.mjs:3055
+#: src/components/molecules/SolverWeightsPanel.re.mjs:224
+#~ msgid "Split each match into its most even teams"
+#~ msgstr "將每場對局分為最均衡的隊伍"
+
+#: src/components/organisms/EventManager.re.mjs:3264
 msgid "Sports Event Draws"
 msgstr "運動賽事籤表"
 
-#: src/components/organisms/EventManager.re.mjs:258
+#: src/components/organisms/EventManager.re.mjs:208
+#, fuzzy
+#~ msgid "Start Next Round"
+#~ msgstr "前進至下一回合"
+
+#: src/components/molecules/DrawGenerator.re.mjs:99
+#~ msgid "Starts with varied, balanced matchups to calibrate ratings, then shifts to competitive skill-banded play as rankings settle."
+#~ msgstr "從多樣均衡的對陣開始以校準評分，隨著排名穩定後逐漸轉為競技性技術級距賽制。"
+
+#: src/components/organisms/EventManager.re.mjs:283
 msgid "Storage Almost Full"
 msgstr "儲存空間即將滿"
 
@@ -1043,23 +1165,23 @@ msgstr "策略"
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2495
+#: src/components/organisms/EventManager.re.mjs:2690
 msgid "Sync Failed"
 msgstr "同步失敗"
 
-#: src/components/organisms/EventManager.re.mjs:2459
+#: src/components/organisms/EventManager.re.mjs:2654
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:2760
 msgid "synced"
 msgstr "已同步"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
 msgid "Synced scores from this event are sent to DUPR."
 msgstr "本賽事已同步的比分會傳送至 DUPR。"
 
-#: src/components/organisms/EventManager.re.mjs:2471
+#: src/components/organisms/EventManager.re.mjs:2666
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
@@ -1096,10 +1218,8 @@ msgid "Teams"
 msgstr "隊伍"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
-#: src/components/organisms/MatchCard.re.mjs:445
-msgid ""
-"The match will be removed from this round. You can restore the originally "
-"scheduled matches using the round reset icon."
+#: src/components/organisms/MatchCard.re.mjs:467
+msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr "該比賽將從此輪次中移除。您可以使用輪次重置圖示恢復原定比賽。"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:439
@@ -1111,53 +1231,52 @@ msgid "The most even split, even if a partnership repeats"
 msgstr "最均衡的分配，即使重複搭檔亦然"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:290
-msgid ""
-"These values are following the ratings automatically. Freeze the current mix "
-"to adjust them by hand — it will stop adapting for this event."
-msgstr ""
-"這些數值正在自動跟隨評分調整。凍結目前的配置以手動調整——凍結後將停止為此賽事"
-"自動適應。"
+msgid "These values are following the ratings automatically. Freeze the current mix to adjust them by hand — it will stop adapting for this event."
+msgstr "這些數值正在自動跟隨評分調整。凍結目前的配置以手動調整——凍結後將停止為此賽事自動適應。"
 
-#: src/components/organisms/EventManager.re.mjs:751
+#: src/components/organisms/EventManager.re.mjs:778
 msgid "this club"
 msgstr "本俱樂部"
 
-#: src/components/organisms/EventManager.re.mjs:404
-msgid ""
-"This deletes the saved data for every event on this device, including this "
-"one. Events already synced to the server can be reopened; anything unsynced "
-"cannot be recovered."
-msgstr ""
-"此操作將刪除此裝置上所有賽事的已儲存資料，包含本賽事。已同步至伺服器的賽事可"
-"重新開啟；未同步的資料將無法復原。"
+#: src/components/organisms/EventManager.re.mjs:429
+msgid "This deletes the saved data for every event on this device, including this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
+msgstr "此操作將刪除此裝置上所有賽事的已儲存資料，包含本賽事。已同步至伺服器的賽事可重新開啟；未同步的資料將無法復原。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
 msgid "This event isn't marked as a DUPR event."
 msgstr "此賽事未標記為 DUPR 賽事。"
+
+#: src/components/organisms/EventManager.re.mjs:356
+#, fuzzy
+#~ msgid "This frees up space by deleting saved data for every event on this device — not just this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
+#~ msgstr "此操作將刪除此裝置上所有賽事的已儲存資料，包含本賽事。已同步至伺服器的賽事可重新開啟；未同步的資料將無法復原。"
+
+#: src/components/molecules/DrawGenerator.re.mjs:105
+#~ msgid "This will"
+#~ msgstr "這將會"
 
 #: src/components/molecules/DrawGenerator.re.mjs:310
 msgid "This will delete all future rounds and generate new matches"
 msgstr "這將刪除所有未來回合並生成新比賽"
 
-#: src/components/organisms/EventManager.re.mjs:452
-msgid ""
-"Those scores have not reached the server. Sync this event before deleting, "
-"or they will be lost."
+#: src/components/organisms/EventManager.re.mjs:391
+#, fuzzy
+#~ msgid "Those scores have not reached the server. Open each event and sync it before deleting, or they will be lost."
+#~ msgstr "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
+
+#: src/components/organisms/EventManager.re.mjs:477
+msgid "Those scores have not reached the server. Sync this event before deleting, or they will be lost."
 msgstr "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
 
-#: src/components/organisms/EventManager.re.mjs:452
-msgid ""
-"Those scores have not reached the server. Sync this event, and open each "
-"other event and sync it, before deleting — otherwise they are lost."
-msgstr ""
-"這些比分尚未上傳至伺服器。請先同步本賽事，並開啟每個其他賽事逐一同步後，再執"
-"行刪除，否則資料將會遺失。"
+#: src/components/organisms/EventManager.re.mjs:477
+msgid "Those scores have not reached the server. Sync this event, and open each other event and sync it, before deleting — otherwise they are lost."
+msgstr "這些比分尚未上傳至伺服器。請先同步本賽事，並開啟每個其他賽事逐一同步後，再執行刪除，否則資料將會遺失。"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:374
 msgid "Tight bands"
 msgstr "緊密分組"
 
-#: src/components/organisms/EventManager.re.mjs:2557
+#: src/components/organisms/EventManager.re.mjs:2762
 msgid "to sync"
 msgstr "待同步"
 
@@ -1165,11 +1284,11 @@ msgstr "待同步"
 msgid "Tournament Draws"
 msgstr "錦標賽賽程"
 
-#: src/components/organisms/EventManager.re.mjs:412
+#: src/components/organisms/EventManager.re.mjs:437
 msgid "Unsynced scores in this event"
 msgstr "本賽事中未同步的比分"
 
-#: src/components/organisms/EventManager.re.mjs:438
+#: src/components/organisms/EventManager.re.mjs:463
 msgid "Unsynced scores in those events"
 msgstr "那些賽事中未同步的比分"
 
@@ -1182,19 +1301,17 @@ msgstr "更新未來回合"
 msgid "Update Rounds Below"
 msgstr "更新以下回合"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
 msgid "updated {0}"
 msgstr "已更新 {0} 筆"
 
 #: src/components/organisms/SeedAdjustModal.re.mjs:276
-msgid ""
-"Uses ratings earned inside this club. Players with none are reset to the "
-"default seed."
-msgstr ""
+#~ msgid "Uses ratings earned inside this club. Players with none are reset to the default seed."
+#~ msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
-#: src/components/organisms/MatchCard.re.mjs:582
-#: src/components/organisms/MatchCard.re.mjs:589
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
 #: src/components/organisms/FullScreenRoundView.re.mjs:129
 msgid "VS"
 msgstr "VS"
@@ -1207,263 +1324,38 @@ msgstr "請等待目前正在產生的賽程表完成。"
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
 msgid "Withdraw"
 msgstr "撤回"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
 msgid "Withdraw this match from DUPR?"
 msgstr "要將這場比賽從 DUPR 撤回嗎？"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
 msgid "withdrawn"
 msgstr "已撤回"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
 msgid "Withdrawn from DUPR."
 msgstr "已從 DUPR 撤回。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
 msgid "withdrew {0}"
 msgstr "已撤回 {0} 筆"
 
-#: src/components/organisms/EventManager.re.mjs:497
-msgid ""
-"Your browser is blocking storage for this site. If you're in a private "
-"window, switch to a normal one; otherwise allow site data and reload."
-msgstr ""
-"您的瀏覽器封鎖了此網站的儲存空間。若您使用的是無痕視窗，請切換至一般視窗；否"
-"則請允許網站資料存取並重新載入。"
+#: src/components/organisms/EventManager.re.mjs:522
+msgid "Your browser is blocking storage for this site. If you're in a private window, switch to a normal one; otherwise allow site data and reload."
+msgstr "您的瀏覽器封鎖了此網站的儲存空間。若您使用的是無痕視窗，請切換至一般視窗；否則請允許網站資料存取並重新載入。"
 
-#: src/components/organisms/EventManager.re.mjs:500
-msgid ""
-"Your browser is out of storage space. Clear old event data to free up space, "
-"then retry."
+#: src/components/organisms/EventManager.re.mjs:525
+msgid "Your browser is out of storage space. Clear old event data to free up space, then retry."
 msgstr "您的瀏覽器儲存空間不足。請清除舊的賽事資料以釋放空間，然後重試。"
 
-#: src/components/organisms/EventManager.re.mjs:503
-msgid ""
-"Your browser refused to save this event. Reload the page or retry — if it "
-"keeps failing, avoid refreshing until scores are synced."
-msgstr ""
-"您的瀏覽器拒絕儲存本賽事。請重新載入頁面或重試——若持續失敗，請避免重新整理，"
-"直到比分同步完成。"
+#: src/components/organisms/EventManager.re.mjs:528
+msgid "Your browser refused to save this event. Reload the page or retry — if it keeps failing, avoid refreshing until scores are synced."
+msgstr "您的瀏覽器拒絕儲存本賽事。請重新載入頁面或重試——若持續失敗，請避免重新整理，直到比分同步完成。"
 
-#: src/components/organisms/EventManager.re.mjs:265
-msgid ""
-"Your browser storage is {0}% full. The app may lose data if storage runs "
-"out. Freeing space clears saved data for every event on this device — you'll "
-"get a chance to review what that removes."
-msgstr ""
-"您的瀏覽器儲存空間已使用 {0}%。若空間耗盡，應用程式可能會遺失資料。釋放空間將"
-"清除此裝置上所有賽事的已儲存資料——您將有機會確認將被移除的內容。"
-
-#: src/components/organisms/EventManager.re.mjs:851
-#~ msgid "({0} players per round)"
-#~ msgstr "(每回合 {0} 名球員)"
-
-#: src/components/organisms/EventManager.re.mjs:2113
-#~ msgid ""
-#~ "{0} deleted matches were synced before pkuru kept a record of their "
-#~ "rating changes, so ratings still include them."
-#~ msgstr ""
-#~ "{0} 筆已刪除的比賽在 pkuru 開始記錄評分變動前就已同步，因此評分仍包含這些"
-#~ "比賽。"
-
-#: src/components/organisms/AddGuestPlayersModal.re.mjs:135
-#~ msgid "Add {0}Guest{1}"
-#~ msgstr "新增{0}訪客{1}"
-
-#: src/components/molecules/DrawGenerator.re.mjs:109
-#~ msgid "and generate new matches for {0} players"
-#~ msgstr "並為 {0} 名球員生成新比賽"
-
-#: src/components/organisms/EventManager.re.mjs:2761
-#~ msgid "Anti-Team {0}"
-#~ msgstr "反對隊 {0}"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:208
-#~ msgid "Any mix"
-#~ msgstr "任意混合"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:266
-#: src/components/molecules/DrawGenerator.re.mjs:98
-#~ msgid "Auto"
-#~ msgstr "自動"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:290
-#~ msgid ""
-#~ "Auto is adjusting these values — freeze the current mix to adjust them "
-#~ "manually. Auto stops adapting for this event."
-#~ msgstr ""
-#~ "自動正在調整這些數值 — 凍結目前的組合以手動調整。自動將停止為此活動自適"
-#~ "應。"
-
-#: src/components/organisms/EventManager.re.mjs:824
-#~ msgid "Available Courts:"
-#~ msgstr "可用場地數："
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:212
-#~ msgid "Balance teams"
-#~ msgstr "平衡隊伍"
-
-#: src/components/molecules/DrawGenerator.re.mjs:192
-#~ msgid "Beta"
-#~ msgstr "測試版"
-
-#: src/components/molecules/DrawGenerator.re.mjs:68
-#~ msgid "Classic random round-robin draws"
-#~ msgstr "經典隨機循環賽"
-
-#: src/components/organisms/EventManager.re.mjs:204
-#, fuzzy
-#~ msgid "Current Round: {0}"
-#~ msgstr "當前回合："
-
-#: src/components/molecules/DrawGenerator.re.mjs:107
-#~ msgid "delete all rounds below"
-#~ msgstr "刪除以下所有回合"
-
-#: src/components/organisms/SeedAdjustModal.re.mjs:133
-#~ msgid "Drag players to reorder their initial seeding"
-#~ msgstr "拖曳球員以重新排序他們的初始種子"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:268
-#~ msgid ""
-#~ "Each strategy uses a tuned profile; adjusting any slider switches this "
-#~ "event to a custom mix. Fair play time and rotation are always enforced "
-#~ "and can't be turned down."
-#~ msgstr ""
-#~ "每種策略使用調校好的配置；調整任何滑桿將使此賽事切換為自訂混合模式。公平上"
-#~ "場時間與輪換機制始終強制執行，無法調低。"
-
-#: src/components/organisms/EventManager.re.mjs:198
-#, fuzzy
-#~ msgid "Event Manager"
-#~ msgstr "賽事管理器圖示"
-
-#: src/components/organisms/EventManager.re.mjs:394
-#, fuzzy
-#~ msgid "Everything stored for those events is already synced to the server."
-#~ msgstr "此裝置上儲存的所有內容已同步至伺服器。"
-
-#: src/components/molecules/DrawGenerator.re.mjs:62
-#~ msgid "Generate Initial Draws"
-#~ msgstr "生成初始對戰表"
-
-#: src/components/molecules/DrawGenerator.re.mjs:111
-#~ msgid "Generate matches for {0} players across {1} {courtText}"
-#~ msgstr "為 {0} 名球員在 {1} 個{courtText}生成比賽"
-
-#: src/components/molecules/DrawGenerator.re.mjs:63
-#~ msgid ""
-#~ "Mix players of different levels in matches but still split stronger "
-#~ "players to balance teams."
-#~ msgstr "混合不同水平的球員，但仍然分散強隊以平衡隊伍。"
-
-#: src/components/organisms/FullScreenRoundView.re.mjs:151
-#~ msgid "Not Playing This Round"
-#~ msgstr "本輪不上場"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-#~ msgid "Only the event's organizers can send results to DUPR."
-#~ msgstr "只有賽事主辦者才能將成績傳送至 DUPR。"
-
-#: src/components/organisms/EventManager.re.mjs:865
-#~ msgid "Only the event's owner can sync its results."
-#~ msgstr "只有活動的擁有者才能同步其結果。"
-
-#: src/components/molecules/DrawGenerator.re.mjs:94
-#~ msgid ""
-#~ "Optimised draws that prioritise evenly matched games within a skill band."
-#~ msgstr "在技術區間內優先安排均衡對戰的最佳化籤表。"
-
-#: src/components/organisms/EventManager.re.mjs:223
-#~ msgid "Players"
-#~ msgstr "尋找球員"
-
-#: src/components/molecules/DrawGenerator.re.mjs:58
-#~ msgid ""
-#~ "Players will be divided into similar skill level groups that round-robin."
-#~ msgstr "球員將按相似的技能水平分組進行循環賽。"
-
-#: src/components/organisms/AddGuestPlayersModal.re.mjs:97
-#~ msgid "Preview ({0} guest{1})"
-#~ msgstr "預覽（{0}位訪客{1}）"
-
-#: src/components/molecules/DrawGenerator.re.mjs:88
-#~ msgid "Random Balanced"
-#~ msgstr "隨機均衡"
-
-#: src/components/molecules/DrawGenerator.re.mjs:62
-#~ msgid "Replace Future Rounds"
-#~ msgstr "取代未來回合"
-
-#: src/components/molecules/DrawGenerator.re.mjs:162
-#~ msgid "Replace Rounds Below"
-#~ msgstr "取代以下回合"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:255
-#~ msgid "Reset to slider"
-#~ msgstr "重設為滑桿"
-
-#: src/components/organisms/MatchCardEdit.re.mjs:184
-#: src/components/organisms/MatchCardEdit.re.mjs:221
-#~ msgid "Score"
-#~ msgstr "比分"
-
-#: src/components/organisms/SeedAdjustModal.re.mjs:289
-#, fuzzy
-#~ msgid "Seed from {0} ratings"
-#~ msgstr "{0} 個評分"
-
-#: src/components/organisms/SeedAdjustModal.re.mjs:271
-#, fuzzy
-#~ msgid "Seeded {0} players"
-#~ msgstr "{0} 位球員"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:196
-#~ msgid "Similar-skill matches"
-#~ msgstr "相近實力對局"
-
-#: src/components/molecules/SolverWeightsPanel.re.mjs:224
-#~ msgid "Split each match into its most even teams"
-#~ msgstr "將每場對局分為最均衡的隊伍"
-
-#: src/components/organisms/EventManager.re.mjs:208
-#, fuzzy
-#~ msgid "Start Next Round"
-#~ msgstr "前進至下一回合"
-
-#: src/components/molecules/DrawGenerator.re.mjs:99
-#~ msgid ""
-#~ "Starts with varied, balanced matchups to calibrate ratings, then shifts "
-#~ "to competitive skill-banded play as rankings settle."
-#~ msgstr ""
-#~ "從多樣均衡的對陣開始以校準評分，隨著排名穩定後逐漸轉為競技性技術級距賽制。"
-
-#: src/components/organisms/EventManager.re.mjs:356
-#, fuzzy
-#~ msgid ""
-#~ "This frees up space by deleting saved data for every event on this device "
-#~ "— not just this one. Events already synced to the server can be reopened; "
-#~ "anything unsynced cannot be recovered."
-#~ msgstr ""
-#~ "此操作將刪除此裝置上所有賽事的已儲存資料，包含本賽事。已同步至伺服器的賽事"
-#~ "可重新開啟；未同步的資料將無法復原。"
-
-#: src/components/molecules/DrawGenerator.re.mjs:105
-#~ msgid "This will"
-#~ msgstr "這將會"
-
-#: src/components/organisms/EventManager.re.mjs:391
-#, fuzzy
-#~ msgid ""
-#~ "Those scores have not reached the server. Open each event and sync it "
-#~ "before deleting, or they will be lost."
-#~ msgstr ""
-#~ "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
-msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
-msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"
+#: src/components/organisms/EventManager.re.mjs:290
+msgid "Your browser storage is {0}% full. The app may lose data if storage runs out. Freeing space clears saved data for every event on this device — you'll get a chance to review what that removes."
+msgstr "您的瀏覽器儲存空間已使用 {0}%。若空間耗盡，應用程式可能會遺失資料。釋放空間將清除此裝置上所有賽事的已儲存資料——您將有機會確認將被移除的內容。"

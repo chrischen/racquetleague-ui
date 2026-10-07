@@ -270,9 +270,55 @@ let previewKioskCourt = (~width, ~height, ~corners, ~frame=?) =>
     ~frame,
   )
 
+// The court calibration for a clip the kiosk SAVES locally: the confirmed
+// anchors in that clip's own pixels, solved on the analysis server and returned
+// as the `<clip>.court.pkl` the offline tools (tools/ball_trails.py,
+// shotfinder.py) look for beside a video. `pklBase64` is null on failure.
+type courtFile = {ok: bool, message: string, pklBase64: Js.Nullable.t<string>}
+
+let kioskCourtFile = async (~width: int, ~height: int, ~corners: array<courtCorner>): result<
+  courtFile,
+  string,
+> =>
+  try {
+    let response = await fetch(
+      base ++ "/graphql",
+      {
+        "method": "POST",
+        "headers": {"Content-Type": "application/json"},
+        "body": Js.Json.stringifyAny({
+          "query": "query($w: Int!, $h: Int!, $c: [CornerInput!]!) { kioskCourtFile(width: $w, height: $h, corners: $c) { ok message pklBase64 } }",
+          "variables": {"w": width, "h": height, "c": corners},
+        }),
+      },
+    )
+    let payload: gqlEnvelope = unsafeFromJson(await response->json)
+    switch payload.errors->Js.Nullable.toOption {
+    | Some(errors) if errors->Array.length > 0 => Error((errors->Array.getUnsafe(0)).message)
+    | _ =>
+      switch payload.data
+      ->Js.Nullable.toOption
+      ->Option.flatMap(data => data->Dict.get("kioskCourtFile")) {
+      | Some(result) => Ok(unsafeFromJson(result))
+      | None => Error("empty GraphQL response")
+      }
+    }
+  } catch {
+  | _ => Error("dinkhunt server unreachable at " ++ base)
+  }
+
 // ── Test mode (fixed clip, no camera needed) ─────────────────────────────────
 
 let testClipName = "test_challenge.mov"
+
+// Pixel size of a blob-backed video, probed off-DOM; (0, 0) when unreadable.
+let urlVideoSize: string => promise<(int, int)> = %raw(`(url) => new Promise((resolve) => {
+  const v = document.createElement('video');
+  v.preload = 'metadata';
+  v.onloadedmetadata = () => resolve([v.videoWidth | 0, v.videoHeight | 0]);
+  v.onerror = () => resolve([0, 0]);
+  v.src = url;
+})`)
 
 // Duration of a blob-backed video, probed off-DOM.
 let urlDuration: string => promise<float> = %raw(`(url) => new Promise((resolve) => {

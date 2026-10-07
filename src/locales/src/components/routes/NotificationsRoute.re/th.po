@@ -26,6 +26,10 @@ msgstr "กิจกรรมถูกยกเลิก"
 msgid "Event Uncanceled"
 msgstr "กิจกรรมได้รับการกู้คืน"
 
+#: src/components/pages/NotificationsPage.re.mjs:264
+#~ msgid "Event Update"
+#~ msgstr "อัปเดตอีเวนต์"
+
 #: src/components/molecules/NotificationRow.re.mjs:129
 msgid "Event Updated"
 msgstr "อัปเดตกิจกรรม"
@@ -86,14 +90,10 @@ msgstr "ออกจากรายการรอ"
 msgid "Removed from Event"
 msgstr "ถูกนำออกจากอีเวนต์"
 
-#: src/components/pages/NotificationsPage.re.mjs:124
-msgid "You're all caught up"
-msgstr "คุณอ่านทุกอย่างครบแล้ว"
-
-#: src/components/pages/NotificationsPage.re.mjs:264
-#~ msgid "Event Update"
-#~ msgstr "อัปเดตอีเวนต์"
-
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "อัปเดตสถานะ"
+
+#: src/components/pages/NotificationsPage.re.mjs:124
+msgid "You're all caught up"
+msgstr "คุณอ่านทุกอย่างครบแล้ว"

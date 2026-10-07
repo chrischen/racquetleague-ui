@@ -13,13 +13,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:581
+#: src/components/organisms/EventStickyFooter.re.mjs:606
 msgid "{position} in queue"
 msgstr "Vị trí {position} trong hàng chờ"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid "A small hold will be placed on your card and fully refunded after the event."
+#~ msgstr "Một khoản tạm giữ nhỏ sẽ được thực hiện trên thẻ của bạn và hoàn trả đầy đủ sau sự kiện."
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
 msgstr "Nâng cao"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:162
+#~ msgid "Authorize deposit"
+#~ msgstr "Ủy quyền đặt cọc"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -34,52 +42,51 @@ msgid "Biography is required"
 msgstr "Tiểu sử là bắt buộc"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:440
+#: src/components/organisms/DuprConnectCard.re.mjs:489
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:440
+#: src/components/organisms/EventStickyFooter.re.mjs:465
 msgid "Cancel RSVP"
 msgstr "Hủy đăng ký"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:560
-#: src/components/organisms/EventStickyFooter.re.mjs:683
+#: src/components/organisms/EventStickyFooter.re.mjs:585
+#: src/components/organisms/EventStickyFooter.re.mjs:708
 msgid "Cancellation deadline"
 msgstr "Hạn hủy"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:691
+#: src/components/organisms/EventStickyFooter.re.mjs:716
 msgid "Cancellation deadline passed."
 msgstr "Đã quá hạn hủy."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:568
-msgid ""
-"Cancellation deadline passed. Contact the organizer on this page to cancel."
+#: src/components/organisms/EventStickyFooter.re.mjs:593
+msgid "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "Đã quá hạn hủy. Liên hệ ban tổ chức trên trang này để hủy."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:440
+#: src/components/organisms/EventStickyFooter.re.mjs:465
 msgid "Cancelling..."
 msgstr "Đang hủy..."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:388
-msgid ""
-"Card on file: {cardLabel}. Nothing is charged now — the organizer charges "
-"the fee after the event."
-msgstr ""
-"Thẻ đã lưu: {cardLabel}. Hiện chưa trừ tiền — người tổ chức sẽ thu phí sau "
-"sự kiện."
+#: src/components/organisms/EventStickyFooter.re.mjs:413
+msgid "Card on file: {cardLabel}. Nothing is charged now — the organizer charges the fee after the event."
+msgstr "Thẻ đã lưu: {cardLabel}. Hiện chưa trừ tiền — người tổ chức sẽ thu phí sau sự kiện."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:454
 msgid "Card required to confirm your spot"
 msgstr "Cần có thẻ để xác nhận chỗ của bạn"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:708
-#: src/components/organisms/EventStickyFooter.re.mjs:816
+#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:857
 msgid "Claim spot"
 msgstr "Đặt chỗ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:704
+#: src/components/organisms/EventStickyFooter.re.mjs:729
 msgid "Claim spot · {0}"
 msgstr "Đăng ký chỗ · {0}"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:109
+msgid "Close"
+msgstr "Đóng"
 
 #: src/components/organisms/ProfileModal.re.mjs:483
 msgid "Close profile form"
@@ -93,18 +100,19 @@ msgstr "Hoàn toàn mới bắt đầu"
 msgid "Complete your player profile"
 msgstr "Hoàn thiện hồ sơ cầu thủ của bạn"
 
+#: src/components/organisms/ProfileModal.re.mjs:335
+#~ msgid "Complete your profile"
+#~ msgstr "Hoàn thiện hồ sơ của bạn"
+
 #: src/components/organisms/ProfileModal.re.mjs:329
-msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr ""
-"Hoàn thiện hồ sơ của bạn trước khi chia sẻ lịch rảnh với người chơi và người "
-"tổ chức."
+msgid "Complete your profile before sharing availability with players and hosts."
+msgstr "Hoàn thiện hồ sơ của bạn trước khi chia sẻ lịch rảnh với người chơi và người tổ chức."
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:314
+#: src/components/organisms/EventStickyFooter.re.mjs:339
 msgid "Confirm payment"
 msgstr "Xác nhận thanh toán"
 
@@ -115,21 +123,25 @@ msgstr "Xác nhận thanh toán"
 msgid "Could not save your profile. Please try again."
 msgstr "Không thể lưu hồ sơ của bạn. Vui lòng thử lại."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:162
-#: src/components/organisms/DuprConnectCard.re.mjs:246
-#: src/components/organisms/DuprConnectCard.re.mjs:283
+#: src/components/organisms/DuprConnectCard.re.mjs:180
+#: src/components/organisms/DuprConnectCard.re.mjs:264
+#: src/components/organisms/DuprConnectCard.re.mjs:301
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "Không kết nối được DUPR. Vui lòng thử lại sau giây lát."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:507
+#: src/components/organisms/DuprConnectCard.re.mjs:557
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "Tạo tài khoản tại mydupr.com hoặc trong ứng dụng DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:476
+#: src/components/organisms/EventStickyFooter.re.mjs:180
+#~ msgid "Deposit required to confirm your spot"
+#~ msgstr "Yêu cầu đặt cọc để xác nhận chỗ của bạn"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:526
 msgid "Disconnect DUPR"
 msgstr "Ngắt liên kết DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:527
+#: src/components/organisms/DuprConnectCard.re.mjs:577
 msgid "Disconnect DUPR?"
 msgstr "Ngắt liên kết DUPR?"
 
@@ -141,7 +153,7 @@ msgstr "Tên hiển thị"
 msgid "Display name is required"
 msgstr "Cần có tên hiển thị"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:504
+#: src/components/organisms/DuprConnectCard.re.mjs:554
 msgid "Don't have a DUPR account?"
 msgstr "Chưa có tài khoản DUPR?"
 
@@ -149,52 +161,72 @@ msgstr "Chưa có tài khoản DUPR?"
 msgid "doubles"
 msgstr "đôi"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:456
+#: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:172
+#: src/components/organisms/DuprConnectCard.re.mjs:190
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR không thể hoàn tất việc đăng nhập."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:344
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
+msgstr "DUPR chưa xác nhận được tài khoản của bạn lúc này. Hãy thử lại sau ít phút, hoặc liên kết lại DUPR trong phần cài đặt."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+msgid "DUPR has restricted your account"
+msgstr "DUPR đã hạn chế tài khoản của bạn"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
+msgstr "DUPR đã hạn chế tài khoản của bạn tham gia các trận có tính điểm, nên bạn không thể tham gia sự kiện DUPR. Hãy liên hệ bộ phận hỗ trợ của DUPR để được giúp đỡ."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:392
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:158
-#: src/components/organisms/DuprConnectCard.re.mjs:519
+#: src/components/organisms/DuprConnectCard.re.mjs:176
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 msgid "DUPR linking isn't available right now."
 msgstr "Hiện chưa thể liên kết DUPR."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:416
+#: src/components/organisms/DuprConnectCard.re.mjs:465
 msgid "DUPR login"
 msgstr "Đăng nhập DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:168
-msgid ""
-"DUPR needs you to finish setting up your account before it can be linked. "
-"Follow the steps in the DUPR panel, then sign in again."
-msgstr ""
-"DUPR yêu cầu bạn hoàn tất thiết lập tài khoản trước khi có thể liên kết. Hãy "
-"làm theo các bước trong bảng DUPR, sau đó đăng nhập lại."
+#: src/components/organisms/DuprConnectCard.re.mjs:186
+msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
+msgstr "DUPR yêu cầu bạn hoàn tất thiết lập tài khoản trước khi có thể liên kết. Hãy làm theo các bước trong bảng DUPR, sau đó đăng nhập lại."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+msgid "DUPR settings"
+msgstr "Cài đặt DUPR"
 
 #: src/components/organisms/ProfileModal.re.mjs:387
 msgid "Email address"
 msgstr "Địa chỉ email"
 
 #: src/components/organisms/ProfileModal.re.mjs:304
-msgid ""
-"Email address is unavailable. Please use a different email or login with the "
-"email you are trying to use here."
-msgstr ""
-"Địa chỉ email không khả dụng. Vui lòng sử dụng email khác hoặc đăng nhập "
-"bằng email bạn đang cố dùng ở đây."
+msgid "Email address is unavailable. Please use a different email or login with the email you are trying to use here."
+msgstr "Địa chỉ email không khả dụng. Vui lòng sử dụng email khác hoặc đăng nhập bằng email bạn đang cố dùng ở đây."
+
+#: src/components/organisms/ProfileModal.re.mjs:303
+#~ msgid "Email cannot be changed"
+#~ msgstr "Không thể thay đổi email"
 
 #: src/components/organisms/ProfileModal.re.mjs:115
 msgid "Email is required"
 msgstr "Cần có email"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:212
+#: src/components/organisms/EventStickyFooter.re.mjs:237
 msgid "External event"
 msgstr "Sự kiện bên ngoài"
 
@@ -202,12 +234,13 @@ msgstr "Sự kiện bên ngoài"
 msgid "Female"
 msgstr "Nữ"
 
+#: src/components/organisms/ProfileModal.re.mjs:363
+#~ msgid "For event updates and notifications"
+#~ msgstr "Để nhận cập nhật và thông báo về sự kiện"
+
 #: src/components/organisms/ProfileModal.re.mjs:380
-msgid ""
-"For event updates and notifications. We'll email you a link to confirm it."
-msgstr ""
-"Dùng cho cập nhật sự kiện và thông báo. Chúng tôi sẽ gửi email liên kết để "
-"xác nhận."
+msgid "For event updates and notifications. We'll email you a link to confirm it."
+msgstr "Dùng cho cập nhật sự kiện và thông báo. Chúng tôi sẽ gửi email liên kết để xác nhận."
 
 #: src/components/organisms/ProfileModal.re.mjs:514
 msgid "Gender"
@@ -225,23 +258,27 @@ msgstr "Trung cấp"
 msgid "Intermediate+"
 msgstr "Trung cấp+"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:217
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid "Join on {externalSource}"
+#~ msgstr "Tham gia trên {externalSource}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:242
 msgid "Join on {externalSource2}"
 msgstr "Tham gia trên {externalSource2}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:816
+#: src/components/organisms/EventStickyFooter.re.mjs:857
 msgid "Join waitlist"
 msgstr "Vào danh sách chờ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:701
+#: src/components/organisms/EventStickyFooter.re.mjs:726
 msgid "Join waitlist (#{0})"
 msgstr "Vào danh sách chờ (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:407
+#: src/components/organisms/EventStickyFooter.re.mjs:432
 msgid "Join with saved card"
 msgstr "Tham gia bằng thẻ đã lưu"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:405
+#: src/components/organisms/EventStickyFooter.re.mjs:430
 msgid "Joining..."
 msgstr "Đang tham gia..."
 
@@ -249,20 +286,20 @@ msgstr "Đang tham gia..."
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "Giữ hồ sơ cầu thủ của bạn chính xác và hữu ích cho cộng đồng."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:346
 msgid "Last synced"
 msgstr "Đồng bộ lần cuối"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:655
-#: src/components/organisms/EventStickyFooter.re.mjs:767
+#: src/components/organisms/EventStickyFooter.re.mjs:680
+#: src/components/organisms/EventStickyFooter.re.mjs:808
 msgid "Leave event"
 msgstr "Rời sự kiện"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:655
+#: src/components/organisms/EventStickyFooter.re.mjs:680
 msgid "Leave waitlist"
 msgstr "Rời danh sách chờ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:654
+#: src/components/organisms/EventStickyFooter.re.mjs:679
 msgid "Leaving..."
 msgstr "Đang rời..."
 
@@ -270,40 +307,36 @@ msgstr "Đang rời..."
 msgid "Level"
 msgstr "Trình độ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:357
-msgid ""
-"Link your DUPR account to use your verified DUPR rating here. While it's "
-"linked, it replaces your self-rating."
-msgstr ""
-"Liên kết tài khoản DUPR để dùng điểm DUPR đã xác minh tại đây. Khi đã liên "
-"kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
+#: src/components/organisms/DuprConnectCard.re.mjs:406
+msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
+msgstr "Liên kết tài khoản DUPR để dùng điểm DUPR đã xác minh tại đây. Khi đã liên kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:289
+#: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
 msgstr "Đã liên kết"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:294
+#: src/components/organisms/DuprConnectCard.re.mjs:312
 msgid "Linking"
 msgstr "Đang liên kết"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:386
+#: src/components/organisms/DuprConnectCard.re.mjs:435
 msgid "Linking your account…"
 msgstr "Đang liên kết tài khoản của bạn…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:411
+#: src/components/organisms/DuprConnectCard.re.mjs:460
 msgid "Loading DUPR…"
 msgstr "Đang tải DUPR…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:302
-#: src/components/organisms/EventStickyFooter.re.mjs:314
-#: src/components/organisms/EventStickyFooter.re.mjs:370
-#: src/components/organisms/EventStickyFooter.re.mjs:409
-#: src/components/organisms/EventStickyFooter.re.mjs:450
+#: src/components/organisms/EventStickyFooter.re.mjs:327
+#: src/components/organisms/EventStickyFooter.re.mjs:339
+#: src/components/organisms/EventStickyFooter.re.mjs:395
+#: src/components/organisms/EventStickyFooter.re.mjs:434
+#: src/components/organisms/EventStickyFooter.re.mjs:475
 msgid "Loading..."
 msgstr "Đang tải..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:401
-#: src/components/organisms/DuprConnectCard.re.mjs:490
+#: src/components/organisms/DuprConnectCard.re.mjs:450
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Log in with DUPR"
 msgstr "Đăng nhập bằng DUPR"
 
@@ -311,12 +344,12 @@ msgstr "Đăng nhập bằng DUPR"
 msgid "Male"
 msgstr "Nam"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:297
-#: src/components/organisms/DuprConnectCard.re.mjs:301
+#: src/components/organisms/DuprConnectCard.re.mjs:315
+#: src/components/organisms/DuprConnectCard.re.mjs:319
 msgid "Not linked"
 msgstr "Chưa liên kết"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:41
+#: src/components/organisms/DuprJoinGate.re.mjs:37
 #: src/components/organisms/ProfileModal.re.mjs:601
 msgid "Not now"
 msgstr "Không phải bây giờ"
@@ -325,29 +358,49 @@ msgstr "Không phải bây giờ"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:643
+#: src/components/organisms/EventStickyFooter.re.mjs:668
 msgid "On waitlist"
 msgstr "Đang trong danh sách chờ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:225
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
+msgstr "Chỉ thành viên DUPR+ mới có thể tham gia sự kiện này. Hãy đăng ký DUPR+ trong ứng dụng DUPR rồi thử lại."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:203
+#~ msgid "Open {externalSource}"
+#~ msgstr "Mở {externalSource}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:250
 msgid "Open {externalSource2}"
 msgstr "Mở {externalSource2}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:442
 msgid "Pay {payAmount}"
 msgstr "Thanh toán {payAmount}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:294
+#~ msgid "Pay {priceStr}"
+#~ msgstr "Thanh toán {priceStr}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:454
 msgid "Payment required to confirm your spot"
 msgstr "Cần thanh toán để xác nhận chỗ của bạn"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:521
+#: src/components/organisms/EventStickyFooter.re.mjs:546
 msgid "Pending approval"
 msgstr "Chờ phê duyệt"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "pkuru"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Please save your card again"
+#~ msgstr "Vui lòng lưu lại thẻ của bạn"
+
+#: src/components/organisms/ProfileModal.re.mjs:397
+#~ msgid "Prefer not to say"
+#~ msgstr "Không muốn tiết lộ"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -358,20 +411,19 @@ msgstr "Chuyên nghiệp"
 msgid "provisional"
 msgstr "tạm thời"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:30
-msgid ""
-"Results from this event are sent to DUPR, so only players with a linked DUPR "
-"account can join. Link yours below, then you're in."
-msgstr ""
-"Kết quả của sự kiện này được gửi tới DUPR, nên chỉ người chơi đã liên kết "
-"tài khoản DUPR mới có thể tham gia. Hãy liên kết tài khoản của bạn bên dưới "
-"là xong."
+#: src/components/organisms/DuprJoinGate.re.mjs:60
+msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
+msgstr "Kết quả của sự kiện này được gửi tới DUPR, nên chỉ người chơi đã liên kết tài khoản DUPR mới có thể tham gia. Hãy liên kết tài khoản của bạn bên dưới là xong."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:370
+#: src/components/organisms/ProfileModal.re.mjs:429
+#~ msgid "Save & Join Event"
+#~ msgstr "Lưu & Tham gia sự kiện"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:395
 msgid "Save a different card"
 msgstr "Lưu thẻ khác"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:411
+#: src/components/organisms/EventStickyFooter.re.mjs:436
 msgid "Save card"
 msgstr "Lưu thẻ"
 
@@ -384,20 +436,12 @@ msgid "Self-rated"
 msgstr "Tự đánh giá"
 
 #: src/components/organisms/ProfileModal.re.mjs:553
-msgid ""
-"Share a little about yourself so organizers or other players can see why "
-"they should invite you."
-msgstr ""
-"Chia sẻ một chút về bản thân để ban tổ chức hoặc người chơi khác biết lý do "
-"họ nên mời bạn."
+msgid "Share a little about yourself so organizers or other players can see why they should invite you."
+msgstr "Chia sẻ một chút về bản thân để ban tổ chức hoặc người chơi khác biết lý do họ nên mời bạn."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:404
-msgid ""
-"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
-"never your DUPR password."
-msgstr ""
-"Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của "
-"bạn — không bao giờ lưu mật khẩu DUPR."
+#: src/components/organisms/DuprConnectCard.re.mjs:453
+msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
+msgstr "Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của bạn — không bao giờ lưu mật khẩu DUPR."
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
@@ -407,184 +451,49 @@ msgstr "đơn"
 msgid "That doesn't look like an email address."
 msgstr "Đây có vẻ không phải là địa chỉ email."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:156
+#: src/components/organisms/DuprConnectCard.re.mjs:174
 msgid "That DUPR account is already linked to another player."
 msgstr "Tài khoản DUPR đó đã được liên kết với người chơi khác."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:160
+#: src/components/organisms/DuprConnectCard.re.mjs:178
 msgid "That DUPR sign-in has expired. Please try again."
 msgstr "Phiên đăng nhập DUPR đã hết hạn. Vui lòng thử lại."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:358
-msgid ""
-"The organizer could not charge {declinedAmount} to your saved card. Save a "
-"different card so they can collect the fee; your spot is held meanwhile."
-msgstr ""
-"Người tổ chức không thể thu {declinedAmount} từ thẻ đã lưu của bạn. Hãy lưu "
-"một thẻ khác để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
+#: src/components/organisms/EventStickyFooter.re.mjs:383
+msgid "The organizer could not charge {declinedAmount} to your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
+msgstr "Người tổ chức không thể thu {declinedAmount} từ thẻ đã lưu của bạn. Hãy lưu một thẻ khác để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:358
-msgid ""
-"The organizer could not charge your saved card. Save a different card so "
-"they can collect the fee; your spot is held meanwhile."
-msgstr ""
-"Người tổ chức không thể thu tiền từ thẻ đã lưu của bạn. Hãy lưu một thẻ khác "
-"để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
+#: src/components/organisms/EventStickyFooter.re.mjs:383
+msgid "The organizer could not charge your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
+msgstr "Người tổ chức không thể thu tiền từ thẻ đã lưu của bạn. Hãy lưu một thẻ khác để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:293
-msgid ""
-"The organizer tried to charge {priceStr} to your saved card, but your bank "
-"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
-msgstr ""
-"Người tổ chức đã thử thu {priceStr} từ thẻ đã lưu của bạn, nhưng ngân hàng "
-"yêu cầu xác minh đúng là bạn (3-D Secure). Trong lúc đó chỗ của bạn vẫn được "
-"giữ."
+#: src/components/organisms/EventStickyFooter.re.mjs:193
+#~ msgid "The organizer now takes card payments directly. Your card was saved before that, so please save it again — your spot is kept."
+#~ msgstr "Người tổ chức hiện nhận thanh toán bằng thẻ trực tiếp. Thẻ của bạn đã được lưu trước đó, nên hãy lưu lại — chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:293
-msgid ""
-"The organizer tried to charge your saved card, but your bank asked to verify "
-"it was you (3-D Secure). Your spot is held meanwhile."
-msgstr ""
-"Người tổ chức đã thử thu tiền từ thẻ đã lưu của bạn, nhưng ngân hàng yêu cầu "
-"xác minh đúng là bạn (3-D Secure). Trong lúc đó chỗ của bạn vẫn được giữ."
+#: src/components/organisms/EventStickyFooter.re.mjs:318
+msgid "The organizer tried to charge {priceStr} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr "Người tổ chức đã thử thu {priceStr} từ thẻ đã lưu của bạn, nhưng ngân hàng yêu cầu xác minh đúng là bạn (3-D Secure). Trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:768
-msgid ""
-"There are players on the waitlist. If you leave, your spot will be given to "
-"the next person. Are you sure?"
-msgstr ""
-"Có người trong danh sách chờ. Nếu bạn rời đi, chỗ của bạn sẽ được nhường cho "
-"người tiếp theo. Bạn có chắc không?"
+#: src/components/organisms/EventStickyFooter.re.mjs:318
+msgid "The organizer tried to charge your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr "Người tổ chức đã thử thu tiền từ thẻ đã lưu của bạn, nhưng ngân hàng yêu cầu xác minh đúng là bạn (3-D Secure). Trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:27
+#: src/components/organisms/EventStickyFooter.re.mjs:809
+msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
+msgstr "Có người trong danh sách chờ. Nếu bạn rời đi, chỗ của bạn sẽ được nhường cho người tiếp theo. Bạn có chắc không?"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:189
+#~ msgid "This is a deposit hold only — payment is due to the organizer at the event. The hold will be released after the event."
+#~ msgstr "Đây chỉ là khoản giữ chỗ đặt cọc — thanh toán sẽ được thực hiện cho ban tổ chức tại sự kiện. Khoản giữ chỗ sẽ được hoàn trả sau sự kiện."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:57
 msgid "This is a DUPR event"
 msgstr "Đây là sự kiện DUPR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:302
-#: src/components/organisms/EventStickyFooter.re.mjs:450
-msgid "Use a different card"
-msgstr "Dùng thẻ khác"
-
-#: src/components/organisms/ProfileModal.re.mjs:326
-msgid "We need a few details before you can join this event"
-msgstr ""
-"Chúng tôi cần một vài thông tin trước khi bạn có thể tham gia sự kiện này"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:535
-msgid "Withdraw RSVP"
-msgstr "Hủy RSVP"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:535
-msgid "Withdrawing..."
-msgstr "Đang hủy..."
-
-#: src/components/organisms/DuprConnectCard.re.mjs:170
-msgid ""
-"You declined to share your DUPR data, so nothing was linked. Sign in again "
-"and choose Authorize to link."
-msgstr ""
-"Bạn đã từ chối chia sẻ dữ liệu DUPR nên không có gì được liên kết. Hãy đăng "
-"nhập lại và chọn Ủy quyền để liên kết."
-
-#: src/components/organisms/EventStickyFooter.re.mjs:643
-msgid "You're in"
-msgstr "Bạn đã tham gia"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:390
-msgid ""
-"Your card is saved now, not charged — the organizer charges the fee after "
-"the event."
-msgstr ""
-"Thẻ của bạn chỉ được lưu, chưa bị trừ tiền — người tổ chức sẽ thu phí sau sự "
-"kiện."
-
-#: src/components/organisms/DuprConnectCard.re.mjs:528
-msgid ""
-"Your DUPR rating will stop being used here and your self-rating picker comes "
-"back."
-msgstr ""
-"Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
-"lại."
-
-#: src/components/organisms/EventStickyFooter.re.mjs:284
-msgid "Your card issuer needs you to confirm this payment"
-msgstr "Đơn vị phát hành thẻ cần bạn xác nhận khoản thanh toán này"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:349
-msgid "Your card was declined"
-msgstr "Thẻ của bạn bị từ chối"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:525
-msgid "Your RSVP is awaiting admin approval"
-msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:195
-#~ msgid ""
-#~ "A small hold will be placed on your card and fully refunded after the "
-#~ "event."
-#~ msgstr ""
-#~ "Một khoản tạm giữ nhỏ sẽ được thực hiện trên thẻ của bạn và hoàn trả đầy "
-#~ "đủ sau sự kiện."
-
-#: src/components/organisms/EventStickyFooter.re.mjs:162
-#~ msgid "Authorize deposit"
-#~ msgstr "Ủy quyền đặt cọc"
-
-#: src/components/organisms/ProfileModal.re.mjs:335
-#~ msgid "Complete your profile"
-#~ msgstr "Hoàn thiện hồ sơ của bạn"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:180
-#~ msgid "Deposit required to confirm your spot"
-#~ msgstr "Yêu cầu đặt cọc để xác nhận chỗ của bạn"
-
-#: src/components/organisms/ProfileModal.re.mjs:303
-#~ msgid "Email cannot be changed"
-#~ msgstr "Không thể thay đổi email"
-
-#: src/components/organisms/ProfileModal.re.mjs:363
-#~ msgid "For event updates and notifications"
-#~ msgstr "Để nhận cập nhật và thông báo về sự kiện"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:195
-#~ msgid "Join on {externalSource}"
-#~ msgstr "Tham gia trên {externalSource}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:203
-#~ msgid "Open {externalSource}"
-#~ msgstr "Mở {externalSource}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:294
-#~ msgid "Pay {priceStr}"
-#~ msgstr "Thanh toán {priceStr}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:182
-#~ msgid "Please save your card again"
-#~ msgstr "Vui lòng lưu lại thẻ của bạn"
-
-#: src/components/organisms/ProfileModal.re.mjs:397
-#~ msgid "Prefer not to say"
-#~ msgstr "Không muốn tiết lộ"
-
-#: src/components/organisms/ProfileModal.re.mjs:429
-#~ msgid "Save & Join Event"
-#~ msgstr "Lưu & Tham gia sự kiện"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:193
-#~ msgid ""
-#~ "The organizer now takes card payments directly. Your card was saved "
-#~ "before that, so please save it again — your spot is kept."
-#~ msgstr ""
-#~ "Người tổ chức hiện nhận thanh toán bằng thẻ trực tiếp. Thẻ của bạn đã "
-#~ "được lưu trước đó, nên hãy lưu lại — chỗ của bạn vẫn được giữ."
-
-#: src/components/organisms/EventStickyFooter.re.mjs:189
-#~ msgid ""
-#~ "This is a deposit hold only — payment is due to the organizer at the "
-#~ "event. The hold will be released after the event."
-#~ msgstr ""
-#~ "Đây chỉ là khoản giữ chỗ đặt cọc — thanh toán sẽ được thực hiện cho ban "
-#~ "tổ chức tại sự kiện. Khoản giữ chỗ sẽ được hoàn trả sau sự kiện."
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+msgid "This is a DUPR+ event"
+msgstr "Đây là sự kiện DUPR+"
 
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
@@ -594,42 +503,51 @@ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
 msgid "Try again"
 msgstr "Thử lại"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:32
-msgid "Close"
-msgstr "Đóng"
+#: src/components/organisms/EventStickyFooter.re.mjs:327
+#: src/components/organisms/EventStickyFooter.re.mjs:475
+msgid "Use a different card"
+msgstr "Dùng thẻ khác"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:78
 msgid "We couldn't confirm your DUPR account"
 msgstr "Không thể xác nhận tài khoản DUPR của bạn"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
-msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
-msgstr "DUPR chưa xác nhận được tài khoản của bạn lúc này. Hãy thử lại sau ít phút, hoặc liên kết lại DUPR trong phần cài đặt."
+#: src/components/organisms/ProfileModal.re.mjs:326
+msgid "We need a few details before you can join this event"
+msgstr "Chúng tôi cần một vài thông tin trước khi bạn có thể tham gia sự kiện này"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
-msgid "DUPR settings"
-msgstr "Cài đặt DUPR"
+#: src/components/organisms/EventStickyFooter.re.mjs:560
+msgid "Withdraw RSVP"
+msgstr "Hủy RSVP"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
-msgid "DUPR has restricted your account"
-msgstr "DUPR đã hạn chế tài khoản của bạn"
+#: src/components/organisms/EventStickyFooter.re.mjs:560
+msgid "Withdrawing..."
+msgstr "Đang hủy..."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
-msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
-msgstr "DUPR đã hạn chế tài khoản của bạn tham gia các trận có tính điểm, nên bạn không thể tham gia sự kiện DUPR. Hãy liên hệ bộ phận hỗ trợ của DUPR để được giúp đỡ."
+#: src/components/organisms/DuprConnectCard.re.mjs:188
+msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
+msgstr "Bạn đã từ chối chia sẻ dữ liệu DUPR nên không có gì được liên kết. Hãy đăng nhập lại và chọn Ủy quyền để liên kết."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
-msgid "This is a DUPR+ event"
-msgstr "Đây là sự kiện DUPR+"
+#: src/components/organisms/EventStickyFooter.re.mjs:668
+msgid "You're in"
+msgstr "Bạn đã tham gia"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
-msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
-msgstr "Chỉ thành viên DUPR+ mới có thể tham gia sự kiện này. Hãy đăng ký DUPR+ trong ứng dụng DUPR rồi thử lại."
+#: src/components/organisms/EventStickyFooter.re.mjs:415
+msgid "Your card is saved now, not charged — the organizer charges the fee after the event."
+msgstr "Thẻ của bạn chỉ được lưu, chưa bị trừ tiền — người tổ chức sẽ thu phí sau sự kiện."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
-msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
-msgstr "DUPR hạn chế tài khoản này tham gia các trận có tính điểm, nên tài khoản không thể tham gia sự kiện DUPR."
+#: src/components/organisms/EventStickyFooter.re.mjs:309
+msgid "Your card issuer needs you to confirm this payment"
+msgstr "Đơn vị phát hành thẻ cần bạn xác nhận khoản thanh toán này"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
-msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
-msgstr "DUPR chưa xác nhận tài khoản này trong ngày qua. Tài khoản sẽ được kiểm tra lại khi bạn tham gia một sự kiện DUPR."
+#: src/components/organisms/EventStickyFooter.re.mjs:374
+msgid "Your card was declined"
+msgstr "Thẻ của bạn bị từ chối"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:578
+msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
+msgstr "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở lại."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:550
+msgid "Your RSVP is awaiting admin approval"
+msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"

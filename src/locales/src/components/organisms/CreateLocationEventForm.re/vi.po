@@ -14,68 +14,68 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1834
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1859
 msgid "Badminton"
 msgstr "Cầu lông"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1838
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1863
 msgid "Table Tennis"
 msgstr "Bóng bàn"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1842
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1867
 msgid "Pickleball"
 msgstr "Pickleball"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1846
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1871
 msgid "Futsal"
 msgstr "Futsal"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1850
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1875
 msgid "Basketball"
 msgstr "Bóng rổ"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1854
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1879
 msgid "Volleyball"
 msgstr "Bóng chuyền"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1858
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1883
 msgid "Crossminton"
 msgstr "Crossminton"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1862
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1887
 msgid "Padel"
 msgstr "Padel"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1866
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1891
 msgid "drill"
 msgstr "luyện tập"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1870
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1895
 msgid "comp"
 msgstr "thi đấu"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1874
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1899
 msgid "rec"
 msgstr "giải trí"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1878
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1903
 msgid "all level"
 msgstr "mọi trình độ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1098
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1390
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1439
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1102
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1415
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1464
 msgid "(optional)"
 msgstr "(không bắt buộc)"
 
@@ -87,19 +87,31 @@ msgstr "{0} sân"
 msgid "{0} courts"
 msgstr "{0} sân"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:982
+#: src/components/organisms/CreateLocationEventForm.re.mjs:983
 msgid "{0} event"
 msgstr "{0} sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:983
+#: src/components/organisms/CreateLocationEventForm.re.mjs:984
 msgid "{0} events"
 msgstr "{0} sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1019
+#: src/components/organisms/CreateLocationEventForm.re.mjs:536
+#~ msgid "{0} hours"
+#~ msgstr "{0} giờ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:536
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0} giờ {1} phút"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:538
+#~ msgid "{0} minutes"
+#~ msgstr "{0} phút"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1020
 msgid "{0} without a venue"
 msgstr "{0} chưa có địa điểm"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:981
+#: src/components/organisms/CreateLocationEventForm.re.mjs:982
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
@@ -111,46 +123,62 @@ msgstr "Giờ {place}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1465
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1490
 msgid "1 hour before"
 msgstr "1 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1493
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
 msgid "1 week before"
 msgstr "1 tuần trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1477
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1502
 msgid "12 hours before"
 msgstr "12 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1469
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1494
 msgid "2 hours before"
 msgstr "2 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1506
 msgid "24 hours before"
 msgstr "24 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1485
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1510
 msgid "48 hours before"
 msgstr "48 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1473
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
 msgid "6 hours before"
 msgstr "6 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1489
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1514
 msgid "72 hours before"
 msgstr "72 giờ trước"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
+#~ msgid "A deposit authorization is collected when someone joins. No money is actually charged and the authorization is removed automatically after your event. You should collect any participation fees manually in person. You can also manually approve attendees by clicking their name in the RSVP list."
+#~ msgstr "Một khoản ủy quyền đặt cọc sẽ được thu khi có người tham gia. Không có tiền thực sự bị trừ và ủy quyền sẽ tự động được hủy sau sự kiện của bạn. Bạn nên thu phí tham gia trực tiếp bằng tiền mặt. Bạn cũng có thể phê duyệt người tham dự thủ công bằng cách nhấp vào tên của họ trong danh sách RSVP."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid "A deposit authorization is made. This is not a charge and it automatically disappears from the person's account. You can manually approve attendees who do not authorize payment by clicking their name in the RSVP list."
+#~ msgstr "Một khoản ủy quyền đặt cọc được thực hiện. Đây không phải là khoản thu phí và sẽ tự động biến mất khỏi tài khoản của người đó. Bạn có thể duyệt thủ công những người tham dự không ủy quyền thanh toán bằng cách nhấp vào tên của họ trong danh sách RSVP."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:851
+#~ msgid "A refundable deposit is collected when someone joins. You can manually approve attendees by clicking their name in the RSVP list."
+#~ msgstr "Một khoản đặt cọc hoàn lại được thu khi có người tham gia. Bạn có thể chấp thuận người tham dự thủ công bằng cách nhấp vào tên của họ trong danh sách RSVP."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1163
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1185
 msgid "Active"
 msgstr "Đang hoạt động"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:75
 msgid "activity is required"
 msgstr "cần có môn thể thao"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:817
+#~ msgid "Add any additional information about the event..."
+#~ msgstr "Thêm bất kỳ thông tin bổ sung nào về sự kiện..."
 
 #: src/components/molecules/TimeZoneField.re.mjs:70
 msgid "Alaska Time"
@@ -164,15 +192,11 @@ msgstr "Tất cả cấp độ"
 msgid "American Samoa Time"
 msgstr "Giờ Samoa thuộc Mỹ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1210
-msgid ""
-"Anyone held as pending can be moved into the event from the RSVP list, which "
-"bypasses the payment requirement for them."
-msgstr ""
-"Bất kỳ ai đang ở trạng thái chờ đều có thể được chuyển vào sự kiện từ danh "
-"sách RSVP, khi đó họ không cần đáp ứng yêu cầu thanh toán."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1214
+msgid "Anyone held as pending can be moved into the event from the RSVP list, which bypasses the payment requirement for them."
+msgstr "Bất kỳ ai đang ở trạng thái chờ đều có thể được chuyển vào sự kiện từ danh sách RSVP, khi đó họ không cần đáp ứng yêu cầu thanh toán."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1104
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1108
 msgid "Anything players should know before joining or arriving."
 msgstr "Bất cứ điều gì người chơi cần biết trước khi tham gia hoặc đến."
 
@@ -180,44 +204,53 @@ msgstr "Bất cứ điều gì người chơi cần biết trước khi tham gia
 msgid "Arizona Time"
 msgstr "Giờ Arizona"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:460
+#~ msgid "at"
+#~ msgstr "lúc"
+
 #: src/components/molecules/TimeZoneField.re.mjs:76
 msgid "Atlantic Time"
 msgstr "Giờ Đại Tây Dương"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1166
-msgid ""
-"Attendees are asked to save a card when they RSVP, but nothing is authorized "
-"or charged, and you can't charge it from here. Collect the fee at the event. "
-"Club members are exempted from this."
-msgstr ""
-"Người tham gia được yêu cầu lưu thẻ khi xác nhận tham gia, nhưng không có "
-"khoản nào được xác thực hay trừ tiền, và bạn cũng không thể trừ tiền từ đây. "
-"Hãy thu phí tại sự kiện. Thành viên câu lạc bộ được miễn điều này."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:798
+#~ msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event."
+#~ msgstr "Người tham gia được yêu cầu lưu thẻ khi RSVP, nhưng không có khoản nào bị tạm giữ hay bị trừ, và bạn không thể thu tiền từ đây. Hãy thu phí tại sự kiện."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1170
+msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event. Club members are exempted from this."
+msgstr "Người tham gia được yêu cầu lưu thẻ khi xác nhận tham gia, nhưng không có khoản nào được xác thực hay trừ tiền, và bạn cũng không thể trừ tiền từ đây. Hãy thu phí tại sự kiện. Thành viên câu lạc bộ được miễn điều này."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:805
+#~ msgid "Attendees cannot cancel their RSVP after this deadline"
+#~ msgstr "Người tham gia không thể hủy RSVP sau thời hạn này"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1523
 msgid "Attendees cannot cancel their RSVP after this deadline."
 msgstr "Người tham gia không thể hủy đăng ký sau thời hạn này."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1189
-msgid ""
-"Attendees save a card when they RSVP and nothing is charged or held up "
-"front. From the RSVP list you can charge one attendee or everyone whenever "
-"you choose, and the money goes to your Stripe account. Club members can be "
-"exempted or not, which you can toggle from the Club home page."
-msgstr ""
-"Người tham gia lưu thẻ khi xác nhận tham gia và không có khoản nào bị trừ "
-"hay tạm giữ trước. Từ danh sách xác nhận tham gia, bạn có thể thu tiền một "
-"người hoặc tất cả bất cứ lúc nào bạn muốn, và tiền sẽ vào tài khoản Stripe "
-"của bạn. Thành viên câu lạc bộ có thể được miễn hoặc không, bạn có thể bật/"
-"tắt tại trang chủ Câu lạc bộ."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:821
+#~ msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account."
+#~ msgstr "Người tham gia lưu thẻ khi RSVP và không có khoản nào bị trừ hay tạm giữ trước. Từ danh sách RSVP, bạn có thể thu tiền một người hoặc tất cả bất cứ lúc nào, và tiền sẽ vào tài khoản Stripe của bạn."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1774
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1193
+msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account. Club members can be exempted or not, which you can toggle from the Club home page."
+msgstr "Người tham gia lưu thẻ khi xác nhận tham gia và không có khoản nào bị trừ hay tạm giữ trước. Từ danh sách xác nhận tham gia, bạn có thể thu tiền một người hoặc tất cả bất cứ lúc nào bạn muốn, và tiền sẽ vào tài khoản Stripe của bạn. Thành viên câu lạc bộ có thể được miễn hoặc không, bạn có thể bật/tắt tại trang chủ Câu lạc bộ."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1799
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "Người tham gia lưu thẻ khi RSVP. Không có khoản nào bị trừ tự động."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1456
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
 msgid "Cancel deadline"
 msgstr "Thời hạn hủy"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid "Cancel deadline (optional)"
+#~ msgstr "Hạn hủy (tùy chọn)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1309
+#~ msgid "Casual play focused on fun and social interaction. Perfect for all skill levels."
+#~ msgstr "Chơi giải trí tập trung vào vui vẻ và giao lưu xã hội. Phù hợp với tất cả trình độ."
 
 #: src/components/molecules/TimeZoneField.re.mjs:96
 msgid "Central Australia Time"
@@ -231,8 +264,8 @@ msgstr "Giờ Trung Âu"
 msgid "Central Time"
 msgstr "Giờ Miền Trung"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:940
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1605
+#: src/components/organisms/CreateLocationEventForm.re.mjs:941
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1630
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -240,28 +273,36 @@ msgstr "Thay đổi"
 msgid "China Time"
 msgstr "Giờ Trung Quốc"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#: src/components/organisms/CreateLocationEventForm.re.mjs:786
 msgid "Choose a location for this event"
 msgstr "Chọn vị trí cho sự kiện này"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:695
+#: src/components/organisms/CreateLocationEventForm.re.mjs:696
 msgid "Choose a venue for every event"
 msgstr "Chọn địa điểm cho từng sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:903
+#: src/components/organisms/CreateLocationEventForm.re.mjs:904
 msgid "Choose a venue for this event."
 msgstr "Chọn địa điểm cho sự kiện này."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1700
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1725
 msgid "Choose an event time"
 msgstr "Chọn giờ cho sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1251
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1255
 msgid "Competitive"
 msgstr "Thi đấu"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1194
+#: src/components/organisms/CreateLocationEventForm.re.mjs:879
+#~ msgid "Connect a Stripe account"
+#~ msgstr "Kết nối tài khoản Stripe"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:790
+#~ msgid "Connect a Stripe account to activate"
+#~ msgstr "Kết nối tài khoản Stripe để kích hoạt"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"
 msgstr "Kết nối tài khoản Stripe để bật tính năng này"
 
@@ -279,31 +320,39 @@ msgstr "Không thể tải địa điểm đó"
 msgid "Could not save that location"
 msgstr "Không thể lưu vị trí đó"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:904
+#: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "Không tìm thấy \\\"{address}\\\". Hãy chọn địa điểm:"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
 msgstr "Tạo {0}"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 msgid "Create event"
 msgstr "Tạo sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:832
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1453
+#~ msgid "Create Event"
+#~ msgstr "Tạo sự kiện"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:833
 msgid "Created"
 msgstr "Đã tạo"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Creating events…"
 msgstr "Đang tạo sự kiện…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1650
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1675
 msgid "Date"
 msgstr "Ngày"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1522
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "daytime"
+#~ msgstr "ban ngày"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
 msgid "Discard"
 msgstr "Hủy bỏ"
 
@@ -311,24 +360,44 @@ msgstr "Hủy bỏ"
 msgid "Done"
 msgstr "Xong"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1536
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1561
 msgid "Draft filled in. Review the details before creating the event."
 msgstr "Đã điền bản nháp. Hãy xem lại chi tiết trước khi tạo sự kiện."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1705
-msgid "Drag the window to move it, or drag either edge to resize."
-msgstr ""
-"Kéo khung để di chuyển, hoặc kéo một trong hai cạnh để thay đổi kích thước."
+#: src/components/molecules/ClockRangePicker.re.mjs:524
+#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
+#~ msgstr "Kéo quanh mặt đồng hồ · Phím mũi tên dịch 15 phút"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1037
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1294
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag end time"
+#~ msgstr "Kéo giờ kết thúc"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag start time"
+#~ msgstr "Kéo giờ bắt đầu"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1730
+msgid "Drag the window to move it, or drag either edge to resize."
+msgstr "Kéo khung để di chuyển, hoặc kéo một trong hai cạnh để thay đổi kích thước."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1319
 msgid "Drill session"
 msgstr "Buổi luyện tập"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1034
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1277
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1035
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1281
 msgid "DUPR rated"
 msgstr "Có xếp hạng DUPR"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1302
+msgid "DUPR+ only"
+msgstr "Chỉ dành cho DUPR+"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:397
+#~ msgid "duration"
+#~ msgstr "thời lượng"
 
 #: src/components/molecules/TimeZoneField.re.mjs:102
 msgid "Eastern Australia Time"
@@ -346,9 +415,21 @@ msgstr "Giờ Miền Đông"
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing end"
+#~ msgstr "Đang chỉnh giờ kết thúc"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing start"
+#~ msgstr "Đang chỉnh giờ bắt đầu"
+
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:128
 msgid "End"
 msgstr "Kết thúc"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "end time"
+#~ msgstr "giờ kết thúc"
 
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:129
 msgid "End time"
@@ -358,7 +439,7 @@ msgstr "Giờ kết thúc"
 msgid "end time is required"
 msgstr "cần có giờ kết thúc"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1140
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1144
 msgid "Enter price"
 msgstr "Nhập giá"
 
@@ -366,77 +447,99 @@ msgstr "Nhập giá"
 msgid "event date is required"
 msgstr "cần có ngày sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1739
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1764
 msgid "Event details"
 msgstr "Chi tiết sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1095
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1121
+#~ msgid "Event Details"
+#~ msgstr "Chi tiết sự kiện"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:813
+#~ msgid "Event details (optional)"
+#~ msgstr "Chi tiết sự kiện (tùy chọn)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1099
 msgid "Event notes"
 msgstr "Ghi chú sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1081
+#: src/components/organisms/CreateLocationEventForm.re.mjs:607
+#~ msgid "Event schedule"
+#~ msgstr "Lịch trình sự kiện"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:299
+#~ msgid "Event time range"
+#~ msgstr "Khoảng thời gian sự kiện"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1085
 msgid "Event title"
 msgstr "Tiêu đề sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1228
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1232
 msgid "Event type"
 msgstr "Loại sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:872
+#: src/components/organisms/CreateLocationEventForm.re.mjs:873
 msgid "Events"
 msgstr "Các sự kiện"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events can be up to 12 hours long."
 msgstr "Sự kiện có thể kéo dài tối đa 12 giờ."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events must be at least 15 minutes long."
 msgstr "Sự kiện phải kéo dài ít nhất 15 phút."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:826
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
 msgid "Failed"
 msgstr "Thất bại"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1349
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1414
+#~ msgid "Find Players"
+#~ msgstr "Tìm người chơi"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1374
 msgid "Find players for your event?"
 msgstr "Tìm người chơi cho sự kiện của bạn?"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:894
+#: src/components/organisms/CreateLocationEventForm.re.mjs:895
 msgid "Finding {address}…"
 msgstr "Đang tìm {address}…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:893
+#: src/components/organisms/CreateLocationEventForm.re.mjs:894
 msgid "Finding the venue…"
 msgstr "Đang tìm địa điểm…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1793
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
 msgid "Format"
 msgstr "Định dạng"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1271
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1275
 msgid "Format options"
 msgstr "Tùy chọn định dạng"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1084
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1088
 msgid "Friday night pickleball"
 msgstr "Pickleball tối thứ Sáu"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:741
+#~ msgid "Friday Night Pickleball"
+#~ msgstr "Pickleball tối thứ Sáu"
 
 #: src/components/molecules/TimeZoneField.re.mjs:116
 msgid "Hawaii Time"
 msgstr "Giờ Hawaii"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1424
-msgid ""
-"Hold new joins  in the pending list and admit players either manually or "
-"automatically with the Smart RSVPs algorithm that maximizes skill level and "
-"session quality."
-msgstr ""
-"Giữ người mới tham gia trong danh sách chờ và nhận người chơi thủ công hoặc "
-"tự động bằng thuật toán Smart RSVPs giúp tối ưu trình độ và chất lượng buổi "
-"chơi."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1449
+msgid "Hold new joins  in the pending list and admit players either manually or automatically with the Smart RSVPs algorithm that maximizes skill level and session quality."
+msgstr "Giữ người mới tham gia trong danh sách chờ và nhận người chơi thủ công hoặc tự động bằng thuật toán Smart RSVPs giúp tối ưu trình độ và chất lượng buổi chơi."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1420
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
+#~ msgid "Hold new joins and admit players automatically based on match quality."
+#~ msgstr "Giữ lại người mới tham gia và tự động duyệt người chơi dựa trên chất lượng trận đấu."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
 msgid "Hold RSVPs"
 msgstr "Giữ xác nhận tham gia"
 
@@ -448,7 +551,7 @@ msgstr "Giờ Ấn Độ"
 msgid "Japan Time"
 msgstr "Giờ Nhật Bản"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1577
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1602
 msgid "Keep current location"
 msgstr "Giữ địa điểm hiện tại"
 
@@ -460,7 +563,11 @@ msgstr "Giờ Hàn Quốc"
 msgid "Line Islands Time"
 msgstr "Giờ Quần đảo Line"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1353
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1026
+#~ msgid "List your event publicly to help fill open spots"
+#~ msgstr "Liệt kê sự kiện của bạn công khai để giúp lấp đầy chỗ trống"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1378
 msgid "List your event publicly to help fill open spots."
 msgstr "Đăng công khai sự kiện để lấp đầy các chỗ trống."
 
@@ -469,11 +576,11 @@ msgstr "Đăng công khai sự kiện để lấp đầy các chỗ trống."
 msgid "Local time"
 msgstr "Giờ địa phương"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1556
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1581
 msgid "Location"
 msgstr "Địa điểm"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1572
 msgid "Location & time"
 msgstr "Địa điểm & thời gian"
 
@@ -481,373 +588,25 @@ msgstr "Địa điểm & thời gian"
 msgid "Location search is unavailable right now"
 msgstr "Tìm kiếm vị trí hiện không khả dụng"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1436
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
 msgstr "Số người chơi tối đa"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1387
-msgid "Minimum rating"
-msgstr "Trình độ tối thiểu"
-
-#: src/components/molecules/TimeZoneField.re.mjs:74
-msgid "Mountain Time"
-msgstr "Giờ miền núi (Mountain Time)"
-
-#: src/components/molecules/TimeZoneField.re.mjs:112
-msgid "New Zealand Time"
-msgstr "Giờ New Zealand"
-
-#: src/components/molecules/TimeZoneField.re.mjs:84
-msgid "Newfoundland Time"
-msgstr "Giờ Newfoundland"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
-msgid "No deadline"
-msgstr "Không có hạn"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
-msgid "No limit"
-msgstr "Không giới hạn"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1396
-msgid "No minimum"
-msgstr "Không có tối thiểu"
-
-#: src/components/molecules/TimeZoneField.re.mjs:78
-msgid "Pacific Time"
-msgstr "Giờ Thái Bình Dương"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1770
-msgid "Paid event"
-msgstr "Sự kiện có phí"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1131
-msgid "Participation fee"
-msgstr "Phí tham gia"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:431
-msgid "Player availability heatmap"
-msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1806
-msgid "Players"
-msgstr "Người chơi"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1042
-msgid "Private event"
-msgstr "Sự kiện riêng tư"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
-msgid "Public"
-msgstr "Công khai"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
-msgid "Public · Up to {maxRsvpsStr} players"
-msgstr "Công khai · Tối đa {maxRsvpsStr} người chơi"
-
-#: src/components/molecules/TimeZoneField.re.mjs:98
-msgid "Queensland Time"
-msgstr "Giờ Queensland"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
-msgid "Read more..."
-msgstr "Đọc thêm..."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1234
-msgid "Recreational"
-msgstr "Giải trí"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:249
-msgid "Remove"
-msgstr "Xóa"
-
-#: src/components/molecules/TimeZoneField.re.mjs:110
-msgid "Samoa Time"
-msgstr "Giờ Samoa"
-
-#: src/components/organisms/AutocompleteLocation.re.mjs:361
-msgid "Search for a venue or address"
-msgstr "Tìm sân hoặc địa chỉ"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
-msgid "Show less"
-msgstr "Thu gọn"
-
-#: src/components/molecules/TimeZoneField.re.mjs:92
-msgid "Singapore Time"
-msgstr "Giờ Singapore"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1381
-msgid "Skill level"
-msgstr "Trình độ kỹ năng"
-
-#: src/components/molecules/TimeZoneField.re.mjs:114
-msgid "Solomon Islands Time"
-msgstr "Giờ Quần đảo Solomon"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:765
-msgid "Some events could not be created. Try again to create the rest."
-msgstr ""
-"Một số sự kiện không thể tạo được. Hãy thử lại để tạo những sự kiện còn lại."
-
-#: src/components/molecules/EventTimeRangeInputs.re.mjs:122
-msgid "Start"
-msgstr "Bắt đầu"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1693
-msgid "Start and end time"
-msgstr "Giờ bắt đầu và kết thúc"
-
-#: src/components/molecules/EventTimeRangeInputs.re.mjs:123
-msgid "Start time"
-msgstr "Giờ bắt đầu"
-
-#: src/components/molecules/TimeWindowPicker.re.mjs:508
-msgid "Tap to add your time"
-msgstr "Nhấn để thêm thời gian của bạn"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
-msgid ""
-"The assistant proposed {0}. Each keeps its own venue, date and time; the "
-"rest of this form applies to all of them."
-msgstr ""
-"Trợ lý đề xuất {0}. Mỗi sự kiện giữ địa điểm, ngày và giờ riêng; phần còn "
-"lại của biểu mẫu này áp dụng cho tất cả."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1684
-msgid "The date and times on this form are in this zone."
-msgstr "Ngày và giờ trong biểu mẫu này theo múi giờ này."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:863
-msgid ""
-"The times below are shown in this zone, and every event is created in it."
-msgstr ""
-"Thời gian bên dưới hiển thị theo múi giờ này, và mọi sự kiện đều được tạo "
-"theo múi giờ đó."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1369
-msgid "This event is public"
-msgstr "Sự kiện này ở chế độ công khai"
-
-#: src/components/molecules/TimeZoneField.re.mjs:163
-#: src/components/molecules/TimeZoneField.re.mjs:195
-msgid "Time zone"
-msgstr "Múi giờ"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1031
-msgid "Title and optional notes"
-msgstr "Tiêu đề và ghi chú (tùy chọn)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:72
-msgid "title is required"
-msgstr "cần có tiêu đề"
-
-#: src/components/molecules/TimeZoneField.re.mjs:108
-msgid "United Kingdom Time"
-msgstr "Giờ Vương quốc Anh"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
-msgid "Update event"
-msgstr "Cập nhật sự kiện"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1029
-msgid "Venue, date, start and end time"
-msgstr "Địa điểm, ngày, giờ bắt đầu và kết thúc"
-
-#: src/components/molecules/TimeZoneField.re.mjs:68
-msgid "West Africa Time"
-msgstr "Giờ Tây Phi"
-
-#: src/components/molecules/TimeZoneField.re.mjs:100
-msgid "Western Australia Time"
-msgstr "Giờ Tây Úc"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1177
-msgid "With a Stripe account"
-msgstr "Có tài khoản Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1155
-msgid "Without a Stripe account"
-msgstr "Không có tài khoản Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:536
-#~ msgid "{0} hours"
-#~ msgstr "{0} giờ"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:536
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0} giờ {1} phút"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:538
-#~ msgid "{0} minutes"
-#~ msgstr "{0} phút"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:827
-#~ msgid ""
-#~ "A deposit authorization is collected when someone joins. No money is "
-#~ "actually charged and the authorization is removed automatically after "
-#~ "your event. You should collect any participation fees manually in person. "
-#~ "You can also manually approve attendees by clicking their name in the "
-#~ "RSVP list."
-#~ msgstr ""
-#~ "Một khoản ủy quyền đặt cọc sẽ được thu khi có người tham gia. Không có "
-#~ "tiền thực sự bị trừ và ủy quyền sẽ tự động được hủy sau sự kiện của bạn. "
-#~ "Bạn nên thu phí tham gia trực tiếp bằng tiền mặt. Bạn cũng có thể phê "
-#~ "duyệt người tham dự thủ công bằng cách nhấp vào tên của họ trong danh "
-#~ "sách RSVP."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid ""
-#~ "A deposit authorization is made. This is not a charge and it "
-#~ "automatically disappears from the person's account. You can manually "
-#~ "approve attendees who do not authorize payment by clicking their name in "
-#~ "the RSVP list."
-#~ msgstr ""
-#~ "Một khoản ủy quyền đặt cọc được thực hiện. Đây không phải là khoản thu "
-#~ "phí và sẽ tự động biến mất khỏi tài khoản của người đó. Bạn có thể duyệt "
-#~ "thủ công những người tham dự không ủy quyền thanh toán bằng cách nhấp vào "
-#~ "tên của họ trong danh sách RSVP."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:851
-#~ msgid ""
-#~ "A refundable deposit is collected when someone joins. You can manually "
-#~ "approve attendees by clicking their name in the RSVP list."
-#~ msgstr ""
-#~ "Một khoản đặt cọc hoàn lại được thu khi có người tham gia. Bạn có thể "
-#~ "chấp thuận người tham dự thủ công bằng cách nhấp vào tên của họ trong "
-#~ "danh sách RSVP."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:817
-#~ msgid "Add any additional information about the event..."
-#~ msgstr "Thêm bất kỳ thông tin bổ sung nào về sự kiện..."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:460
-#~ msgid "at"
-#~ msgstr "lúc"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:798
-#~ msgid ""
-#~ "Attendees are asked to save a card when they RSVP, but nothing is "
-#~ "authorized or charged, and you can't charge it from here. Collect the fee "
-#~ "at the event."
-#~ msgstr ""
-#~ "Người tham gia được yêu cầu lưu thẻ khi RSVP, nhưng không có khoản nào bị "
-#~ "tạm giữ hay bị trừ, và bạn không thể thu tiền từ đây. Hãy thu phí tại sự "
-#~ "kiện."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:805
-#~ msgid "Attendees cannot cancel their RSVP after this deadline"
-#~ msgstr "Người tham gia không thể hủy RSVP sau thời hạn này"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:821
-#~ msgid ""
-#~ "Attendees save a card when they RSVP and nothing is charged or held up "
-#~ "front. From the RSVP list you can charge one attendee or everyone "
-#~ "whenever you choose, and the money goes to your Stripe account."
-#~ msgstr ""
-#~ "Người tham gia lưu thẻ khi RSVP và không có khoản nào bị trừ hay tạm giữ "
-#~ "trước. Từ danh sách RSVP, bạn có thể thu tiền một người hoặc tất cả bất "
-#~ "cứ lúc nào, và tiền sẽ vào tài khoản Stripe của bạn."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid "Cancel deadline (optional)"
-#~ msgstr "Hạn hủy (tùy chọn)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1309
-#~ msgid ""
-#~ "Casual play focused on fun and social interaction. Perfect for all skill "
-#~ "levels."
-#~ msgstr ""
-#~ "Chơi giải trí tập trung vào vui vẻ và giao lưu xã hội. Phù hợp với tất cả "
-#~ "trình độ."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:879
-#~ msgid "Connect a Stripe account"
-#~ msgstr "Kết nối tài khoản Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:790
-#~ msgid "Connect a Stripe account to activate"
-#~ msgstr "Kết nối tài khoản Stripe để kích hoạt"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1453
-#~ msgid "Create Event"
-#~ msgstr "Tạo sự kiện"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "daytime"
-#~ msgstr "ban ngày"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:524
-#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
-#~ msgstr "Kéo quanh mặt đồng hồ · Phím mũi tên dịch 15 phút"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag end time"
-#~ msgstr "Kéo giờ kết thúc"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag start time"
-#~ msgstr "Kéo giờ bắt đầu"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:397
-#~ msgid "duration"
-#~ msgstr "thời lượng"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing end"
-#~ msgstr "Đang chỉnh giờ kết thúc"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing start"
-#~ msgstr "Đang chỉnh giờ bắt đầu"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "end time"
-#~ msgstr "giờ kết thúc"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1121
-#~ msgid "Event Details"
-#~ msgstr "Chi tiết sự kiện"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:813
-#~ msgid "Event details (optional)"
-#~ msgstr "Chi tiết sự kiện (tùy chọn)"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:607
-#~ msgid "Event schedule"
-#~ msgstr "Lịch trình sự kiện"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:299
-#~ msgid "Event time range"
-#~ msgstr "Khoảng thời gian sự kiện"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1414
-#~ msgid "Find Players"
-#~ msgstr "Tìm người chơi"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:741
-#~ msgid "Friday Night Pickleball"
-#~ msgstr "Pickleball tối thứ Sáu"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
-#~ msgid ""
-#~ "Hold new joins and admit players automatically based on match quality."
-#~ msgstr ""
-#~ "Giữ lại người mới tham gia và tự động duyệt người chơi dựa trên chất "
-#~ "lượng trận đấu."
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1026
-#~ msgid "List your event publicly to help fill open spots"
-#~ msgstr "Liệt kê sự kiện của bạn công khai để giúp lấp đầy chỗ trống"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:749
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "RSVP tối đa (tùy chọn)"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1412
+msgid "Minimum rating"
+msgstr "Trình độ tối thiểu"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "Xếp hạng tối thiểu (tùy chọn)"
+
+#: src/components/molecules/TimeZoneField.re.mjs:74
+msgid "Mountain Time"
+msgstr "Giờ miền núi (Mountain Time)"
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -859,42 +618,145 @@ msgstr "Không có tài khoản Stripe"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1060
 #~ msgid "New joins are held and admitted automatically based on match quality"
-#~ msgstr ""
-#~ "Người tham gia mới sẽ được giữ lại và duyệt tự động dựa trên độ phù hợp "
-#~ "của trận đấu"
+#~ msgstr "Người tham gia mới sẽ được giữ lại và duyệt tự động dựa trên độ phù hợp của trận đấu"
+
+#: src/components/molecules/TimeZoneField.re.mjs:112
+msgid "New Zealand Time"
+msgstr "Giờ New Zealand"
+
+#: src/components/molecules/TimeZoneField.re.mjs:84
+msgid "Newfoundland Time"
+msgstr "Giờ Newfoundland"
 
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "nighttime"
 #~ msgstr "ban đêm"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1486
+msgid "No deadline"
+msgstr "Không có hạn"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1470
+msgid "No limit"
+msgstr "Không giới hạn"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1421
+msgid "No minimum"
+msgstr "Không có tối thiểu"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:465
 #: src/components/organisms/CreateLocationEventForm.re.mjs:484
 #~ msgid "Not set"
 #~ msgstr "Chưa đặt"
 
+#: src/components/atoms/EventTag.re.mjs:52
+#~ msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+#~ msgstr "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi lên DUPR."
+
+#: src/components/molecules/TimeZoneField.re.mjs:78
+msgid "Pacific Time"
+msgstr "Giờ Thái Bình Dương"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1795
+msgid "Paid event"
+msgstr "Sự kiện có phí"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1135
+msgid "Participation fee"
+msgstr "Phí tham gia"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1831
+msgid "Players"
+msgstr "Người chơi"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
 #~ msgstr "Giá"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1046
+msgid "Private event"
+msgstr "Sự kiện riêng tư"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
+msgid "Public"
+msgstr "Công khai"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
+msgid "Public · Up to {maxRsvpsStr} players"
+msgstr "Công khai · Tối đa {maxRsvpsStr} người chơi"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:505
 #~ msgid "Public event"
 #~ msgstr "Sự kiện công khai"
 
+#: src/components/molecules/TimeZoneField.re.mjs:98
+msgid "Queensland Time"
+msgstr "Giờ Queensland"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
+msgid "Read more..."
+msgstr "Đọc thêm..."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1238
+msgid "Recreational"
+msgstr "Giải trí"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+msgid "Remove"
+msgstr "Xóa"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1391
 #~ msgid "Require payment from attendees"
 #~ msgstr "Yêu cầu thanh toán từ người tham dự"
 
+#: src/components/molecules/TimeZoneField.re.mjs:110
+msgid "Samoa Time"
+msgstr "Giờ Samoa"
+
+#: src/components/organisms/AutocompleteLocation.re.mjs:361
+msgid "Search for a venue or address"
+msgstr "Tìm sân hoặc địa chỉ"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1309
-#~ msgid ""
-#~ "Serious play with rankings and ratings. Games may affect your player "
-#~ "rating."
-#~ msgstr ""
-#~ "Chơi nghiêm túc với bảng xếp hạng và đánh giá. Các trận đấu có thể ảnh "
-#~ "hưởng đến xếp hạng của bạn."
+#~ msgid "Serious play with rankings and ratings. Games may affect your player rating."
+#~ msgstr "Chơi nghiêm túc với bảng xếp hạng và đánh giá. Các trận đấu có thể ảnh hưởng đến xếp hạng của bạn."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
+msgid "Show less"
+msgstr "Thu gọn"
+
+#: src/components/molecules/TimeZoneField.re.mjs:92
+msgid "Singapore Time"
+msgstr "Giờ Singapore"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1406
+msgid "Skill level"
+msgstr "Trình độ kỹ năng"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1096
 #~ msgid "Smart RSVP"
 #~ msgstr "RSVP thông minh"
+
+#: src/components/molecules/TimeZoneField.re.mjs:114
+msgid "Solomon Islands Time"
+msgstr "Giờ Quần đảo Solomon"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:766
+msgid "Some events could not be created. Try again to create the rest."
+msgstr "Một số sự kiện không thể tạo được. Hãy thử lại để tạo những sự kiện còn lại."
+
+#: src/components/molecules/EventTimeRangeInputs.re.mjs:122
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1718
+msgid "Start and end time"
+msgstr "Giờ bắt đầu và kết thúc"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:703
 #~ msgid "Start date and time"
@@ -904,41 +766,91 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "start time"
 #~ msgstr "giờ bắt đầu"
 
+#: src/components/molecules/EventTimeRangeInputs.re.mjs:123
+msgid "Start time"
+msgstr "Giờ bắt đầu"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "Nhấn để thêm thời gian của bạn"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1543
+msgid "The assistant proposed {0}. Each keeps its own venue, date and time; the rest of this form applies to all of them."
+msgstr "Trợ lý đề xuất {0}. Mỗi sự kiện giữ địa điểm, ngày và giờ riêng; phần còn lại của biểu mẫu này áp dụng cho tất cả."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1709
+msgid "The date and times on this form are in this zone."
+msgstr "Ngày và giờ trong biểu mẫu này theo múi giờ này."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
-#~ msgid ""
-#~ "The participation fee is charged automatically and transferred to your "
-#~ "Stripe account."
-#~ msgstr ""
-#~ "Phí tham gia được tính tự động và chuyển vào tài khoản Stripe của bạn."
+#~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
+#~ msgstr "Phí tham gia được tính tự động và chuyển vào tài khoản Stripe của bạn."
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:850
-#~ msgid ""
-#~ "The participation fee is charged immediately and transferred to your "
-#~ "Stripe account."
-#~ msgstr ""
-#~ "Phí tham gia sẽ được tính ngay lập tức và chuyển vào tài khoản Stripe của "
-#~ "bạn."
+#~ msgid "The participation fee is charged immediately and transferred to your Stripe account."
+#~ msgstr "Phí tham gia sẽ được tính ngay lập tức và chuyển vào tài khoản Stripe của bạn."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:864
+msgid "The times below are shown in this zone, and every event is created in it."
+msgstr "Thời gian bên dưới hiển thị theo múi giờ này, và mọi sự kiện đều được tạo theo múi giờ đó."
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1030
 #~ msgid "This event is private"
 #~ msgstr "Sự kiện này ở chế độ riêng tư"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1394
+msgid "This event is public"
+msgstr "Sự kiện này ở chế độ công khai"
+
+#: src/components/molecules/TimeZoneField.re.mjs:163
+#: src/components/molecules/TimeZoneField.re.mjs:195
+msgid "Time zone"
+msgstr "Múi giờ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
+msgid "Title and optional notes"
+msgstr "Tiêu đề và ghi chú (tùy chọn)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:72
+msgid "title is required"
+msgstr "cần có tiêu đề"
+
+#: src/components/molecules/TimeZoneField.re.mjs:108
+msgid "United Kingdom Time"
+msgstr "Giờ Vương quốc Anh"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
+msgid "Update event"
+msgstr "Cập nhật sự kiện"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1453
 #~ msgid "Update Event"
 #~ msgstr "Cập nhật sự kiện"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1030
+msgid "Venue, date, start and end time"
+msgstr "Địa điểm, ngày, giờ bắt đầu và kết thúc"
+
+#: src/components/molecules/TimeZoneField.re.mjs:68
+msgid "West Africa Time"
+msgstr "Giờ Tây Phi"
+
+#: src/components/molecules/TimeZoneField.re.mjs:100
+msgid "Western Australia Time"
+msgstr "Giờ Tây Úc"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+msgid "With a Stripe account"
+msgstr "Có tài khoản Stripe"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:773
 #~ msgid "With Stripe"
 #~ msgstr "Với Stripe"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
+msgid "Without a Stripe account"
+msgstr "Không có tài khoản Stripe"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Không có Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
-msgid "DUPR+ only"
-msgstr "Chỉ dành cho DUPR+"
-
-#: src/components/atoms/EventTag.re.mjs:52
-msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
-msgstr "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi lên DUPR."

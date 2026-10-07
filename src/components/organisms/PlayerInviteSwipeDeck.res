@@ -509,10 +509,24 @@ let make = (
   ~previousMessage: option<string>=?,
 ) => {
   let ts = Lingui.UtilString.t
-  // Snapshot the queue at open so store updates from committed verdicts don't
-  // reshuffle the remaining cards mid-review.
-  let (reviewQueue, _) = React.useState(() => players)
+  // The queue is taken at open, so store updates from committed verdicts don't
+  // reshuffle cards mid-review. Invite mode is the exception for the cards
+  // not reached yet: each invite sent fills a place, and the suggestions after
+  // it are worked out again (EventInvites refetches them), so those cards
+  // follow the latest list. Cards already shown, and the one on screen, stay.
+  let (reviewQueue, setReviewQueue) = React.useState(() => players)
   let (currentIndex, setCurrentIndex) = React.useState(() => 0)
+  let playerIds = players->Array.map(p => p.id)->Array.join(",")
+  React.useEffect1(() => {
+    if mode == Invite {
+      setReviewQueue(queue => {
+        let shown = queue->Array.slice(~start=0, ~end=currentIndex + 1)
+        let seen = shown->Array.map(p => p.id)->Belt.Set.String.fromArray
+        Array.concat(shown, players->Array.filter(p => !(seen->Belt.Set.String.has(p.id))))
+      })
+    }
+    None
+  }, [playerIds])
   let (exitDirection, setExitDirection) = React.useState(() => Right)
   // Invite mode holds the card while the organizer writes their note; the
   // card is only spent once they send, so cancelling returns them to it.

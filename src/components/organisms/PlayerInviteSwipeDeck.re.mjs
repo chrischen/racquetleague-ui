@@ -9,6 +9,7 @@ import * as LevelPicker from "../molecules/LevelPicker.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as FramerMotion from "framer-motion";
+import * as Belt_SetString from "rescript/lib/es6/belt_SetString.js";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
 import * as RatingSourceChip from "../molecules/RatingSourceChip.re.mjs";
@@ -486,12 +487,30 @@ function PlayerInviteSwipeDeck(props) {
   var match = React.useState(function () {
         return players;
       });
+  var setReviewQueue = match[1];
   var reviewQueue = match[0];
   var match$1 = React.useState(function () {
         return 0;
       });
   var setCurrentIndex = match$1[1];
   var currentIndex = match$1[0];
+  var playerIds = players.map(function (p) {
+          return p.id;
+        }).join(",");
+  React.useEffect((function () {
+          if (mode === "Invite") {
+            setReviewQueue(function (queue) {
+                  var shown = queue.slice(0, currentIndex + 1 | 0);
+                  var seen = Belt_SetString.fromArray(shown.map(function (p) {
+                            return p.id;
+                          }));
+                  return shown.concat(players.filter(function (p) {
+                                  return !Belt_SetString.has(seen, p.id);
+                                }));
+                });
+          }
+          
+        }), [playerIds]);
   var match$2 = React.useState(function () {
         return "Right";
       });

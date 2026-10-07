@@ -21,6 +21,10 @@ msgstr "{0} 小时"
 msgid "{0} hours"
 msgstr "{0} 小时"
 
+#: src/components/organisms/EventHeader.re.mjs:56
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0} 小时 {1} 分钟"
+
 #: src/components/organisms/EventHeader.re.mjs:58
 msgid "{0} minute"
 msgstr "{0} 分钟"
@@ -57,7 +61,7 @@ msgstr "已取消"
 msgid "Date TBD"
 msgstr "日期待定"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:58
 msgid "Event tag: {tag}"
 msgstr "活动标签：{tag}"
 
@@ -81,8 +85,12 @@ msgstr "比赛结果将提交至 DUPR。"
 msgid "No restriction on skill level. Open to all players."
 msgstr "没有技能等级限制。对所有球员开放。"
 
-#: src/components/atoms/EventTag.re.mjs:153
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:52
+msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+msgstr "仅限 DUPR+ 会员参加。比赛结果将提交至 DUPR。"
+
+#: src/components/atoms/EventTag.re.mjs:167
+#: src/components/atoms/EventTag.re.mjs:169
 msgid "Private"
 msgstr "非公开"
 
@@ -90,18 +98,17 @@ msgstr "非公开"
 msgid "Professional players"
 msgstr "职业球员"
 
-#: src/components/atoms/EventTag.re.mjs:132
-#: src/components/atoms/EventTag.re.mjs:134
+#: src/components/atoms/EventTag.re.mjs:140
+#: src/components/atoms/EventTag.re.mjs:142
 msgid "Rated"
 msgstr "计分赛"
 
-#: src/components/atoms/EventTag.re.mjs:141
+#: src/components/atoms/EventTag.re.mjs:155
 msgid "Recreational"
 msgstr "休闲"
 
-#: src/components/atoms/EventTag.re.mjs:52
-msgid ""
-"Recreational play that will not be submitted to competitive ratings nor DUPR."
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "休闲比赛，不会提交至竞技评分系统和 DUPR。"
 
 #: src/components/atoms/EventTag.re.mjs:46
@@ -116,10 +123,8 @@ msgstr "技能练习和专注于技术提高的训练"
 msgid "sync calendar"
 msgstr "同步日历"
 
-#: src/components/atoms/EventTag.re.mjs:54
-msgid ""
-"This event is private. Please do not share this event without permission "
-"from the organizer."
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "This event is private. Please do not share this event without permission from the organizer."
 msgstr "这个活动是私人活动。请勿在没有组织者许可的情况下分享这个活动。"
 
 #: src/components/organisms/EventHeader.re.mjs:221
@@ -137,11 +142,3 @@ msgstr "未知地点"
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
 msgstr "中高级及以上"
-
-#: src/components/organisms/EventHeader.re.mjs:56
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0} 小时 {1} 分钟"
-
-#: src/components/atoms/EventTag.re.mjs:52
-msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
-msgstr "仅限 DUPR+ 会员参加。比赛结果将提交至 DUPR。"

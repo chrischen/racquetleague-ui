@@ -14,68 +14,68 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1834
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1859
 msgid "Badminton"
 msgstr "แบดมินตัน"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1838
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1863
 msgid "Table Tennis"
 msgstr "ปิงปอง"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1842
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1867
 msgid "Pickleball"
 msgstr "พิคเคิลบอล"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1846
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1871
 msgid "Futsal"
 msgstr "ฟุตซอล"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1850
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1875
 msgid "Basketball"
 msgstr "บาสเก็ตบอล"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1854
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1879
 msgid "Volleyball"
 msgstr "วอลเลย์บอล"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1858
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1883
 msgid "Crossminton"
 msgstr "ครอสมินตัน"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1862
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1887
 msgid "Padel"
 msgstr "ปาเดล"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1866
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1891
 msgid "drill"
 msgstr "ฝึกซ้อม"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1870
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1895
 msgid "comp"
 msgstr "แข่ง"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1874
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1899
 msgid "rec"
 msgstr "บันเทิง"
 
 #. js-lingui-explicit-id
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1878
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1903
 msgid "all level"
 msgstr "ทุกระดับ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1098
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1390
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1439
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1102
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1415
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1464
 msgid "(optional)"
 msgstr "(ไม่บังคับ)"
 
@@ -87,19 +87,27 @@ msgstr "สนาม {0}"
 msgid "{0} courts"
 msgstr "{0} สนาม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:982
+#: src/components/organisms/CreateLocationEventForm.re.mjs:983
 msgid "{0} event"
 msgstr "{0} กิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:983
+#: src/components/organisms/CreateEventsButton.re.mjs:367
+#~ msgid "{0} event(s) couldn't be created (they may already exist)."
+#~ msgstr "ไม่สามารถสร้าง {0} กิจกรรมได้ (อาจมีอยู่แล้ว)"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:984
 msgid "{0} events"
 msgstr "{0} กิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1019
+#: src/components/organisms/CreateEventsButton.re.mjs:363
+#~ msgid "{0} events created!"
+#~ msgstr "สร้างกิจกรรมแล้ว {0} กิจกรรม!"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1020
 msgid "{0} without a venue"
 msgstr "{0} ที่ไม่มีสถานที่"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:981
+#: src/components/organisms/CreateLocationEventForm.re.mjs:982
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
@@ -115,37 +123,45 @@ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 msgid "+ Add new club..."
 msgstr "+ เพิ่มคลับใหม่..."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1465
+#: src/components/organisms/AIAssistantEmbed.re.mjs:746
+#~ msgid "⌘+Enter to send"
+#~ msgstr "⌘+Enter เพื่อส่ง"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1490
 msgid "1 hour before"
 msgstr "1 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1493
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
 msgid "1 week before"
 msgstr "1 สัปดาห์ก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1477
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1502
 msgid "12 hours before"
 msgstr "12 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1469
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1494
 msgid "2 hours before"
 msgstr "2 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1506
 msgid "24 hours before"
 msgstr "24 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1485
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1510
 msgid "48 hours before"
 msgstr "48 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1473
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
 msgid "6 hours before"
 msgstr "6 ชั่วโมงก่อน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1489
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1514
 msgid "72 hours before"
 msgstr "72 ชั่วโมงก่อน"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid "A deposit authorization is made. This is not a charge and it automatically disappears from the person's account. You can manually approve attendees who do not authorize payment by clicking their name in the RSVP list."
+#~ msgstr "มีการตรวจสอบการชำระเงินมัดจำ ซึ่งไม่ใช่การเรียกเก็บเงินและจะหายไปจากบัญชีของผู้ใช้โดยอัตโนมัติ คุณสามารถอนุมัติผู้เข้าร่วมที่ไม่ได้ยืนยันการชำระเงินด้วยตนเองโดยคลิกชื่อของพวกเขาในรายการ RSVP"
 
 #: src/components/molecules/AIResponseCard.re.mjs:36
 msgid "Accept {0} events"
@@ -155,8 +171,8 @@ msgstr "ยอมรับ {0} กิจกรรม"
 msgid "Action proposal"
 msgstr "ข้อเสนอการดำเนินการ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1163
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1185
 msgid "Active"
 msgstr "ใช้งานอยู่"
 
@@ -188,21 +204,29 @@ msgstr "เวลาอเมริกันซามัว"
 msgid "An error occurred. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1210
-msgid ""
-"Anyone held as pending can be moved into the event from the RSVP list, which "
-"bypasses the payment requirement for them."
-msgstr ""
-"ผู้ที่อยู่ในสถานะรอดำเนินการสามารถย้ายเข้ากิจกรรมได้จากรายการตอบรับ "
-"ซึ่งจะข้ามข้อกำหนดการชำระเงินสำหรับคนนั้น"
+#: src/components/organisms/AIAssistantEmbed.re.mjs:776
+#~ msgid "Answer the questions or add details to refine the draft."
+#~ msgstr "ตอบคำถามหรือเพิ่มรายละเอียดเพื่อปรับปรุงแบบร่าง"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1104
+#: src/components/organisms/AIAssistantEmbed.re.mjs:719
+#~ msgid "Answer the questions or provide more details..."
+#~ msgstr "ตอบคำถามหรือให้รายละเอียดเพิ่มเติม..."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1214
+msgid "Anyone held as pending can be moved into the event from the RSVP list, which bypasses the payment requirement for them."
+msgstr "ผู้ที่อยู่ในสถานะรอดำเนินการสามารถย้ายเข้ากิจกรรมได้จากรายการตอบรับ ซึ่งจะข้ามข้อกำหนดการชำระเงินสำหรับคนนั้น"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1108
 msgid "Anything players should know before joining or arriving."
 msgstr "สิ่งที่ผู้เล่นควรทราบก่อนเข้าร่วมหรือมาถึง"
 
 #: src/components/organisms/AIAssistantEmbed.re.mjs:519
 msgid "Approve"
 msgstr "อนุมัติ"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:424
+#~ msgid "Approve or deny the pending action to continue"
+#~ msgstr "อนุมัติหรือปฏิเสธการดำเนินการที่รออยู่เพื่อดำเนินการต่อ"
 
 #: src/components/organisms/AIAssistantEmbed.re.mjs:706
 msgid "Approve or deny the pending action to continue."
@@ -217,40 +241,34 @@ msgid "Arizona Time"
 msgstr "เวลาแอริโซนา"
 
 #: src/components/organisms/AIAssistantEmbed.re.mjs:435
-msgid ""
-"Ask the assistant to fill in event details. Your conversation will appear "
-"here."
+msgid "Ask the assistant to fill in event details. Your conversation will appear here."
 msgstr "ขอให้ผู้ช่วยกรอกรายละเอียดอีเวนต์ บทสนทนาของคุณจะแสดงที่นี่"
 
 #: src/components/molecules/TimeZoneField.re.mjs:76
 msgid "Atlantic Time"
 msgstr "เวลาแอตแลนติก"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1166
-msgid ""
-"Attendees are asked to save a card when they RSVP, but nothing is authorized "
-"or charged, and you can't charge it from here. Collect the fee at the event. "
-"Club members are exempted from this."
-msgstr ""
-"ผู้เข้าร่วมจะถูกขอให้บันทึกบัตรเมื่อตอบรับ แต่จะไม่มีการอนุมัติหรือเรียกเก็บเงิน "
-"และคุณไม่สามารถเรียกเก็บจากที่นี่ได้ กรุณาเก็บค่าธรรมเนียมที่งาน สมาชิกคลับได้รับการยกเว้น"
+#: src/components/organisms/CreateLocationEventForm.re.mjs:798
+#~ msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event."
+#~ msgstr "ผู้เข้าร่วมจะถูกขอให้บันทึกบัตรเมื่อตอบรับ แต่จะไม่มีการอนุมัติวงเงินหรือเรียกเก็บเงิน และคุณไม่สามารถเรียกเก็บจากที่นี่ได้ ให้เก็บค่าธรรมเนียมที่หน้างาน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1498
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1170
+msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event. Club members are exempted from this."
+msgstr "ผู้เข้าร่วมจะถูกขอให้บันทึกบัตรเมื่อตอบรับ แต่จะไม่มีการอนุมัติหรือเรียกเก็บเงิน และคุณไม่สามารถเรียกเก็บจากที่นี่ได้ กรุณาเก็บค่าธรรมเนียมที่งาน สมาชิกคลับได้รับการยกเว้น"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1523
 msgid "Attendees cannot cancel their RSVP after this deadline."
 msgstr "ผู้เข้าร่วมไม่สามารถยกเลิกการตอบรับได้หลังเลยกำหนดนี้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1189
-msgid ""
-"Attendees save a card when they RSVP and nothing is charged or held up "
-"front. From the RSVP list you can charge one attendee or everyone whenever "
-"you choose, and the money goes to your Stripe account. Club members can be "
-"exempted or not, which you can toggle from the Club home page."
-msgstr ""
-"ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ โดยไม่มีการเรียกเก็บหรือกันวงเงินล่วงหน้า จากรายชื่อผู้ตอบรับ "
-"คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายใดรายหนึ่งหรือทุกคนเมื่อใดก็ได้ และเงินจะเข้าบัญชี Stripe "
-"ของคุณ สมาชิกคลับจะได้รับการยกเว้นหรือไม่ก็ได้ ซึ่งคุณสามารถเปิด/ปิดได้ที่หน้าแรกของคลับ"
+#: src/components/organisms/CreateLocationEventForm.re.mjs:821
+#~ msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account."
+#~ msgstr "ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ และจะไม่มีการเรียกเก็บหรือกันวงเงินล่วงหน้า จากรายการตอบรับ คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายเดียวหรือทุกคนได้เมื่อต้องการ และเงินจะเข้าบัญชี Stripe ของคุณ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1774
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1193
+msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account. Club members can be exempted or not, which you can toggle from the Club home page."
+msgstr "ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ โดยไม่มีการเรียกเก็บหรือกันวงเงินล่วงหน้า จากรายชื่อผู้ตอบรับ คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายใดรายหนึ่งหรือทุกคนเมื่อใดก็ได้ และเงินจะเข้าบัญชี Stripe ของคุณ สมาชิกคลับจะได้รับการยกเว้นหรือไม่ก็ได้ ซึ่งคุณสามารถเปิด/ปิดได้ที่หน้าแรกของคลับ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1799
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ ไม่มีการเรียกเก็บเงินอัตโนมัติ"
 
@@ -270,7 +288,7 @@ msgstr "คำอธิบายสั้นๆ เกี่ยวกับค�
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1456
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1481
 msgid "Cancel deadline"
 msgstr "กำหนดเวลายกเลิก"
 
@@ -286,8 +304,8 @@ msgstr "เวลายุโรปกลาง"
 msgid "Central Time"
 msgstr "เวลากลาง"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:940
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1605
+#: src/components/organisms/CreateLocationEventForm.re.mjs:941
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1630
 msgid "Change"
 msgstr "เปลี่ยน"
 
@@ -295,19 +313,19 @@ msgstr "เปลี่ยน"
 msgid "China Time"
 msgstr "เวลาจีน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#: src/components/organisms/CreateLocationEventForm.re.mjs:786
 msgid "Choose a location for this event"
 msgstr "เลือกสถานที่สำหรับกิจกรรมนี้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:695
+#: src/components/organisms/CreateLocationEventForm.re.mjs:696
 msgid "Choose a venue for every event"
 msgstr "เลือกสถานที่ให้ทุกกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:903
+#: src/components/organisms/CreateLocationEventForm.re.mjs:904
 msgid "Choose a venue for this event."
 msgstr "เลือกสถานที่สำหรับกิจกรรมนี้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1700
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1725
 msgid "Choose an event time"
 msgstr "เลือกเวลาของกิจกรรม"
 
@@ -335,14 +353,22 @@ msgstr "URL คลับ"
 msgid "club-name"
 msgstr "ชื่อคลับ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1251
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1255
 msgid "Competitive"
 msgstr "แข่งขัน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1194
+#: src/components/organisms/CreateLocationEventForm.re.mjs:790
+#~ msgid "Connect a Stripe account to activate"
+#~ msgstr "เชื่อมต่อบัญชี Stripe เพื่อเปิดใช้งาน"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"
 msgstr "เชื่อมต่อบัญชี Stripe เพื่อเปิดใช้งานสิ่งนี้"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:425
+#~ msgid "Continue the conversation"
+#~ msgstr "ดำเนินการสนทนาต่อ"
 
 #: src/components/molecules/TimeZoneField.re.mjs:122
 msgid "Coordinated Universal Time"
@@ -358,32 +384,60 @@ msgstr "ไม่สามารถโหลดสถานที่นั้น
 msgid "Could not save that location"
 msgstr "ไม่สามารถบันทึกตำแหน่งนั้นได้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:904
+#: src/components/organisms/CreateEventsButton.re.mjs:417
+#~ msgid "Couldn't create that event. Please try again."
+#~ msgstr "ไม่สามารถสร้างกิจกรรมนั้นได้ กรุณาลองใหม่อีกครั้ง"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:376
+#~ msgid "Couldn't determine the activity. Please try again."
+#~ msgstr "ไม่สามารถระบุกิจกรรมได้ กรุณาลองใหม่อีกครั้ง"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "ไม่พบ \\\"{address}\\\" กรุณาเลือกสถานที่:"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateEventsButton.re.mjs:393
+#~ msgid "Couldn't find this location — pick it:"
+#~ msgstr "ไม่พบสถานที่นี้ — เลือกสถานที่:"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
 msgstr "สร้าง {0}"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:133
+#~ msgid "Create All Events"
+#~ msgstr "สร้างกิจกรรมทั้งหมด"
 
 #: src/components/organisms/CreateClubForm.re.mjs:300
 msgid "Create Club"
 msgstr "สร้างคลับ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 #: src/components/organisms/CreateEventModal.re.mjs:79
 msgid "Create event"
 msgstr "สร้างอีเวนต์"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:832
+#: src/components/pages/CreateEventPage.re.mjs:280
+#~ msgid "Create multiple events instead"
+#~ msgstr "สร้างหลายกิจกรรมแทน"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:133
+#~ msgid "Create This Event"
+#~ msgstr "สร้างกิจกรรมนี้"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:833
 msgid "Created"
 msgstr "สร้างแล้ว"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1816
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Creating events…"
 msgstr "กำลังสร้างกิจกรรม…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1650
+#: src/components/organisms/CreateEventsButton.re.mjs:381
+#~ msgid "Creating..."
+#~ msgstr "กำลังสร้าง..."
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1675
 msgid "Date"
 msgstr "วันที่"
 
@@ -391,6 +445,10 @@ msgstr "วันที่"
 #: src/components/molecules/AIResponseCard.re.mjs:201
 msgid "Date:"
 msgstr "วันที่:"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "daytime"
+#~ msgstr "ช่วงกลางวัน"
 
 #: src/components/organisms/CreateClubForm.re.mjs:225
 msgid "Default club activity"
@@ -412,9 +470,17 @@ msgstr "อธิบายกิจกรรม"
 msgid "Describe the event to draft it, or fill in the details."
 msgstr "อธิบายกิจกรรมเพื่อสร้างแบบร่าง หรือกรอกรายละเอียดเอง"
 
+#: src/components/organisms/AIAssistantEmbed.re.mjs:425
+#~ msgid "Describe the event to generate a draft"
+#~ msgstr "อธิบายกิจกรรมเพื่อสร้างแบบร่าง"
+
 #: src/components/organisms/AIAssistantEmbed.re.mjs:706
 msgid "Describe your event and I’ll fill out the form…"
 msgstr "อธิบายอีเวนต์ของคุณ แล้วฉันจะกรอกแบบฟอร์มให้…"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:720
+#~ msgid "Describe your event… For example: Tomorrow at 7pm at Central Park, need 3 more players around 3.5, ¥800 each."
+#~ msgstr "อธิบายกิจกรรมของคุณ… ตัวอย่าง: พรุ่งนี้ 19:00 ที่เซ็นทรัลพาร์ค ต้องการผู้เล่นอีก 3 คน ระดับประมาณ 3.5 คนละ ¥800"
 
 #: src/components/organisms/CreateClubForm.re.mjs:198
 msgid "Description"
@@ -424,7 +490,7 @@ msgstr "คำอธิบาย"
 msgid "Description:"
 msgstr "คำอธิบาย:"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1522
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
 msgid "Discard"
 msgstr "ยกเลิก"
 
@@ -433,23 +499,44 @@ msgstr "ยกเลิก"
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1536
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1561
 msgid "Draft filled in. Review the details before creating the event."
 msgstr "กรอกแบบร่างแล้ว ตรวจทานรายละเอียดก่อนสร้างกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1705
+#: src/components/molecules/ClockRangePicker.re.mjs:524
+#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
+#~ msgstr "ลากรอบหน้าปัดนาฬิกา · ปุ่มลูกศรเลื่อนครั้งละ 15 นาที"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag end time"
+#~ msgstr "ลากเวลาสิ้นสุด"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag start time"
+#~ msgstr "ลากเวลาเริ่ม"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1730
 msgid "Drag the window to move it, or drag either edge to resize."
 msgstr "ลากช่วงเวลาเพื่อย้าย หรือลากขอบด้านใดด้านหนึ่งเพื่อปรับขนาด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1037
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1294
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1319
 msgid "Drill session"
 msgstr "เซสชั่นฝึกซ้อม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1034
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1277
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1035
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1281
 msgid "DUPR rated"
 msgstr "ให้คะแนน DUPR"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1302
+msgid "DUPR+ only"
+msgstr "เฉพาะ DUPR+"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:397
+#~ msgid "duration"
+#~ msgstr "ระยะเวลา"
 
 #: src/components/organisms/CreateClubForm.re.mjs:164
 msgid "e.g., City Ballers Club"
@@ -471,9 +558,21 @@ msgstr "เวลาตะวันออก"
 msgid "Edit"
 msgstr "แก้ไข"
 
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing end"
+#~ msgstr "กำลังแก้ไขเวลาสิ้นสุด"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing start"
+#~ msgstr "กำลังแก้ไขเวลาเริ่ม"
+
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:128
 msgid "End"
 msgstr "สิ้นสุด"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "end time"
+#~ msgstr "เวลาสิ้นสุด"
 
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:129
 msgid "End time"
@@ -483,7 +582,7 @@ msgstr "เวลาสิ้นสุด"
 msgid "end time is required"
 msgstr "ต้องระบุเวลาสิ้นสุด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1140
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1144
 msgid "Enter price"
 msgstr "ใส่ราคา"
 
@@ -491,7 +590,7 @@ msgstr "ใส่ราคา"
 msgid "event date is required"
 msgstr "ต้องระบุวันที่กิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1739
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1764
 msgid "Event details"
 msgstr "รายละเอียดกิจกรรม"
 
@@ -499,27 +598,31 @@ msgstr "รายละเอียดกิจกรรม"
 msgid "Event Details"
 msgstr "รายละเอียดกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1095
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1099
 msgid "Event notes"
 msgstr "บันทึกกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1081
+#: src/components/molecules/ClockRangePicker.re.mjs:299
+#~ msgid "Event time range"
+#~ msgstr "ช่วงเวลากิจกรรม"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1085
 msgid "Event title"
 msgstr "ชื่อกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1228
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1232
 msgid "Event type"
 msgstr "ประเภทกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:872
+#: src/components/organisms/CreateLocationEventForm.re.mjs:873
 msgid "Events"
 msgstr "กิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events can be up to 12 hours long."
 msgstr "กิจกรรมมีความยาวได้สูงสุด 12 ชั่วโมง"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1716
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1741
 msgid "Events must be at least 15 minutes long."
 msgstr "กิจกรรมต้องมีความยาวอย่างน้อย 15 นาที"
 
@@ -531,7 +634,7 @@ msgstr "ดำเนินการแล้ว"
 msgid "Execution failed"
 msgstr "การดำเนินการล้มเหลว"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:826
+#: src/components/organisms/CreateLocationEventForm.re.mjs:827
 msgid "Failed"
 msgstr "ล้มเหลว"
 
@@ -543,27 +646,27 @@ msgstr "กรอกแบบฟอร์มกิจกรรมจากคำ
 msgid "Fill form"
 msgstr "กรอกแบบฟอร์ม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1349
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1374
 msgid "Find players for your event?"
 msgstr "หาผู้เล่นสำหรับกิจกรรมของคุณ?"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:894
+#: src/components/organisms/CreateLocationEventForm.re.mjs:895
 msgid "Finding {address}…"
 msgstr "กำลังค้นหา {address}…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:893
+#: src/components/organisms/CreateLocationEventForm.re.mjs:894
 msgid "Finding the venue…"
 msgstr "กำลังค้นหาสถานที่…"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1793
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
 msgid "Format"
 msgstr "รูปแบบ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1271
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1275
 msgid "Format options"
 msgstr "ตัวเลือกรูปแบบ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1084
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1088
 msgid "Friday night pickleball"
 msgstr "พิกเคิลบอลคืนวันศุกร์"
 
@@ -571,22 +674,29 @@ msgstr "พิกเคิลบอลคืนวันศุกร์"
 msgid "Hawaii Time"
 msgstr "เวลาฮาวาย"
 
+#: src/components/organisms/AIAssistantEmbed.re.mjs:420
+#~ msgid "Help me fill this out"
+#~ msgstr "ช่วยฉันกรอกข้อมูลนี้"
+
 #: src/components/organisms/AIAssistantEmbed.re.mjs:777
 msgid "Hide AI chat history"
 msgstr "ซ่อนประวัติแชท AI"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1424
-msgid ""
-"Hold new joins  in the pending list and admit players either manually or "
-"automatically with the Smart RSVPs algorithm that maximizes skill level and "
-"session quality."
-msgstr ""
-"พักผู้เข้าร่วมใหม่ไว้ในรายการรออนุมัติ และรับผู้เล่นด้วยตนเองหรือโดยอัตโนมัติด้วยอัลกอริทึม Smart "
-"RSVPs ที่ช่วยเพิ่มระดับฝีมือและคุณภาพของการเล่นให้สูงสุด"
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1449
+msgid "Hold new joins  in the pending list and admit players either manually or automatically with the Smart RSVPs algorithm that maximizes skill level and session quality."
+msgstr "พักผู้เข้าร่วมใหม่ไว้ในรายการรออนุมัติ และรับผู้เล่นด้วยตนเองหรือโดยอัตโนมัติด้วยอัลกอริทึม Smart RSVPs ที่ช่วยเพิ่มระดับฝีมือและคุณภาพของการเล่นให้สูงสุด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1420
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
+#~ msgid "Hold new joins and admit players automatically based on match quality."
+#~ msgstr "พักการเข้าร่วมใหม่ไว้ และรับผู้เล่นอัตโนมัติตามคุณภาพของแมตช์"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
 msgid "Hold RSVPs"
 msgstr "พักการตอบรับ"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:746
+#~ msgid "Include whatever details you know"
+#~ msgstr "ใส่รายละเอียดเท่าที่คุณทราบ"
 
 #: src/components/molecules/TimeZoneField.re.mjs:86
 msgid "India Time"
@@ -596,7 +706,7 @@ msgstr "เวลาอินเดีย"
 msgid "Japan Time"
 msgstr "เวลาญี่ปุ่น"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1577
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1602
 msgid "Keep current location"
 msgstr "ใช้สถานที่เดิม"
 
@@ -608,7 +718,7 @@ msgstr "เวลาเกาหลี"
 msgid "Line Islands Time"
 msgstr "เวลาหมู่เกาะไลน์"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1353
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1378
 msgid "List your event publicly to help fill open spots."
 msgstr "ประกาศกิจกรรมของคุณแบบสาธารณะเพื่อช่วยเติมที่ว่าง"
 
@@ -625,11 +735,11 @@ msgstr "กำลังโหลด..."
 msgid "Local time"
 msgstr "เวลาท้องถิ่น"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1556
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1581
 msgid "Location"
 msgstr "สถานที่"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1547
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1572
 msgid "Location & time"
 msgstr "สถานที่และเวลา"
 
@@ -642,17 +752,25 @@ msgstr "การค้นหาสถานที่ไม่พร้อมใ
 msgid "Location:"
 msgstr "สถานที่:"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1436
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
 msgstr "ผู้เล่นสูงสุด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1387
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1412
 msgid "Minimum rating"
 msgstr "เรตติ้งขั้นต่ำ"
 
 #: src/components/molecules/TimeZoneField.re.mjs:74
 msgid "Mountain Time"
 msgstr "เวลาเขตเมาน์เทน"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:503
+#~ msgid "Move start and end to daytime hours"
+#~ msgstr "ย้ายเวลาเริ่มและสิ้นสุดไปช่วงกลางวัน"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:503
+#~ msgid "Move start and end to nighttime hours"
+#~ msgstr "ย้ายเวลาเริ่มและสิ้นสุดไปช่วงกลางคืน"
 
 #: src/components/organisms/CreateEventModal.re.mjs:80
 msgid "New plan"
@@ -666,6 +784,10 @@ msgstr "เวลานิวซีแลนด์"
 msgid "Newfoundland Time"
 msgstr "เวลานิวฟันด์แลนด์"
 
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "nighttime"
+#~ msgstr "กลางคืน"
+
 #: src/components/organisms/ClubActivitySelector.re.mjs:336
 msgid "No club"
 msgstr "ไม่มีคลับ"
@@ -674,15 +796,15 @@ msgstr "ไม่มีคลับ"
 msgid "No club / Independent event"
 msgstr "ไม่มีคลับ / กิจกรรมอิสระ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1461
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1486
 msgid "No deadline"
 msgstr "ไม่มีกำหนดเวลา"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1445
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1470
 msgid "No limit"
 msgstr "ไม่จำกัด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1396
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1421
 msgid "No minimum"
 msgstr "ไม่มีขั้นต่ำ"
 
@@ -694,11 +816,11 @@ msgstr "การดำเนินการ:"
 msgid "Pacific Time"
 msgstr "เวลาแปซิฟิก"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1770
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1795
 msgid "Paid event"
 msgstr "กิจกรรมมีค่าใช้จ่าย"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1131
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1135
 msgid "Participation fee"
 msgstr "ค่าเข้าร่วม"
 
@@ -706,19 +828,19 @@ msgstr "ค่าเข้าร่วม"
 msgid "Player availability heatmap"
 msgstr "แผนที่ความพร้อมของผู้เล่น"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1806
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1831
 msgid "Players"
 msgstr "หาผู้เล่น"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1042
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "กิจกรรมส่วนตัว"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
 msgid "Public"
 msgstr "สาธารณะ"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1041
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1045
 msgid "Public · Up to {maxRsvpsStr} players"
 msgstr "สาธารณะ · สูงสุด {maxRsvpsStr} คน"
 
@@ -726,18 +848,26 @@ msgstr "สาธารณะ · สูงสุด {maxRsvpsStr} คน"
 msgid "Queensland Time"
 msgstr "เวลาควีนส์แลนด์"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
 msgid "Read more..."
 msgstr "อ่านเพิ่มเติม..."
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1234
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1033
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1238
 msgid "Recreational"
 msgstr "นันทนาการ"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:249
 msgid "Remove"
 msgstr "ลบ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1391
+#~ msgid "Require payment from attendees"
+#~ msgstr "ต้องการการชำระเงินจากผู้เข้าร่วม"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:780
+#~ msgid "Reset"
+#~ msgstr "รีเซ็ต"
 
 #: src/components/molecules/TimeZoneField.re.mjs:110
 msgid "Samoa Time"
@@ -747,11 +877,15 @@ msgstr "เวลาซามัว"
 msgid "Search for a venue or address"
 msgstr "ค้นหาสนามหรือที่อยู่"
 
+#: src/components/organisms/AIAssistantEmbed.re.mjs:758
+#~ msgid "Send"
+#~ msgstr "ส่ง"
+
 #: src/components/organisms/AIAssistantEmbed.re.mjs:777
 msgid "Show AI chat history"
 msgstr "แสดงประวัติแชท AI"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1624
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1649
 msgid "Show less"
 msgstr "แสดงน้อยลง"
 
@@ -759,15 +893,19 @@ msgstr "แสดงน้อยลง"
 msgid "Singapore Time"
 msgstr "เวลาสิงคโปร์"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1381
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1406
 msgid "Skill level"
 msgstr "ระดับทักษะ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1096
+#~ msgid "Smart RSVP"
+#~ msgstr "Smart RSVP"
 
 #: src/components/molecules/TimeZoneField.re.mjs:114
 msgid "Solomon Islands Time"
 msgstr "เวลาหมู่เกาะโซโลมอน"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:765
+#: src/components/organisms/CreateLocationEventForm.re.mjs:766
 msgid "Some events could not be created. Try again to create the rest."
 msgstr "บางกิจกรรมสร้างไม่สำเร็จ ลองอีกครั้งเพื่อสร้างส่วนที่เหลือ"
 
@@ -775,9 +913,13 @@ msgstr "บางกิจกรรมสร้างไม่สำเร็จ
 msgid "Start"
 msgstr "เริ่ม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1693
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1718
 msgid "Start and end time"
 msgstr "เวลาเริ่มและสิ้นสุด"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "start time"
+#~ msgstr "เวลาเริ่ม"
 
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:123
 msgid "Start time"
@@ -795,24 +937,23 @@ msgstr "แตะเพื่อเพิ่มเวลาของคุณ"
 msgid "The action completed with GraphQL errors."
 msgstr "การดำเนินการเสร็จสิ้นพร้อมข้อผิดพลาด GraphQL"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1518
-msgid ""
-"The assistant proposed {0}. Each keeps its own venue, date and time; the "
-"rest of this form applies to all of them."
-msgstr ""
-"ผู้ช่วยเสนอ {0} โดยแต่ละรายการมีสถานที่ วันและเวลาของตัวเอง "
-"ส่วนที่เหลือของแบบฟอร์มนี้จะใช้กับทั้งหมด"
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1543
+msgid "The assistant proposed {0}. Each keeps its own venue, date and time; the rest of this form applies to all of them."
+msgstr "ผู้ช่วยเสนอ {0} โดยแต่ละรายการมีสถานที่ วันและเวลาของตัวเอง ส่วนที่เหลือของแบบฟอร์มนี้จะใช้กับทั้งหมด"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1684
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1709
 msgid "The date and times on this form are in this zone."
 msgstr "วันที่และเวลาในแบบฟอร์มนี้อยู่ในเขตเวลานี้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:863
-msgid ""
-"The times below are shown in this zone, and every event is created in it."
+#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
+#~ msgstr "ค่าธรรมเนียมการเข้าร่วมจะถูกเรียกเก็บโดยอัตโนมัติและโอนไปยังบัญชี Stripe ของคุณ"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:864
+msgid "The times below are shown in this zone, and every event is created in it."
 msgstr "เวลาด้านล่างแสดงตามเขตเวลานี้ และทุกกิจกรรมจะถูกสร้างในเขตเวลานี้"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1369
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1394
 msgid "This event is public"
 msgstr "กิจกรรมนี้เป็นแบบสาธารณะ"
 
@@ -821,7 +962,7 @@ msgstr "กิจกรรมนี้เป็นแบบสาธารณะ
 msgid "Time zone"
 msgstr "เขตเวลา"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1031
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1032
 msgid "Title and optional notes"
 msgstr "ชื่อเรื่องและบันทึกเพิ่มเติม (ไม่บังคับ)"
 
@@ -841,13 +982,17 @@ msgstr "มีการร้องขอขั้นตอนอัตโนม
 msgid "United Kingdom Time"
 msgstr "เวลาสหราชอาณาจักร"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1818
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1843
 msgid "Update event"
 msgstr "อัปเดตกิจกรรม"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1029
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1030
 msgid "Venue, date, start and end time"
 msgstr "สถานที่ วันที่ เวลาเริ่มและสิ้นสุด"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:776
+#~ msgid "We’ll turn your description into a draft you can review and edit."
+#~ msgstr "เราจะเปลี่ยนคำอธิบายของคุณให้เป็นแบบร่างที่คุณตรวจทานและแก้ไขได้"
 
 #: src/components/molecules/TimeZoneField.re.mjs:68
 msgid "West Africa Time"
@@ -857,216 +1002,18 @@ msgstr "เวลาแอฟริกาตะวันตก"
 msgid "Western Australia Time"
 msgstr "เวลาออสเตรเลียตะวันตก"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1177
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1181
 msgid "With a Stripe account"
 msgstr "เมื่อมีบัญชี Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1155
-msgid "Without a Stripe account"
-msgstr "เมื่อไม่มีบัญชี Stripe"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:367
-#~ msgid "{0} event(s) couldn't be created (they may already exist)."
-#~ msgstr "ไม่สามารถสร้าง {0} กิจกรรมได้ (อาจมีอยู่แล้ว)"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:363
-#~ msgid "{0} events created!"
-#~ msgstr "สร้างกิจกรรมแล้ว {0} กิจกรรม!"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:746
-#~ msgid "⌘+Enter to send"
-#~ msgstr "⌘+Enter เพื่อส่ง"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid ""
-#~ "A deposit authorization is made. This is not a charge and it "
-#~ "automatically disappears from the person's account. You can manually "
-#~ "approve attendees who do not authorize payment by clicking their name in "
-#~ "the RSVP list."
-#~ msgstr ""
-#~ "มีการตรวจสอบการชำระเงินมัดจำ "
-#~ "ซึ่งไม่ใช่การเรียกเก็บเงินและจะหายไปจากบัญชีของผู้ใช้โดยอัตโนมัติ "
-#~ "คุณสามารถอนุมัติผู้เข้าร่วมที่ไม่ได้ยืนยันการชำระเงินด้วยตนเองโดยคลิกชื่อของพวกเขาในรายการ "
-#~ "RSVP"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:776
-#~ msgid "Answer the questions or add details to refine the draft."
-#~ msgstr "ตอบคำถามหรือเพิ่มรายละเอียดเพื่อปรับปรุงแบบร่าง"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:719
-#~ msgid "Answer the questions or provide more details..."
-#~ msgstr "ตอบคำถามหรือให้รายละเอียดเพิ่มเติม..."
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:424
-#~ msgid "Approve or deny the pending action to continue"
-#~ msgstr "อนุมัติหรือปฏิเสธการดำเนินการที่รออยู่เพื่อดำเนินการต่อ"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:798
-#~ msgid ""
-#~ "Attendees are asked to save a card when they RSVP, but nothing is "
-#~ "authorized or charged, and you can't charge it from here. Collect the fee "
-#~ "at the event."
-#~ msgstr ""
-#~ "ผู้เข้าร่วมจะถูกขอให้บันทึกบัตรเมื่อตอบรับ แต่จะไม่มีการอนุมัติวงเงินหรือเรียกเก็บเงิน "
-#~ "และคุณไม่สามารถเรียกเก็บจากที่นี่ได้ ให้เก็บค่าธรรมเนียมที่หน้างาน"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:821
-#~ msgid ""
-#~ "Attendees save a card when they RSVP and nothing is charged or held up "
-#~ "front. From the RSVP list you can charge one attendee or everyone "
-#~ "whenever you choose, and the money goes to your Stripe account."
-#~ msgstr ""
-#~ "ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ และจะไม่มีการเรียกเก็บหรือกันวงเงินล่วงหน้า "
-#~ "จากรายการตอบรับ คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายเดียวหรือทุกคนได้เมื่อต้องการ "
-#~ "และเงินจะเข้าบัญชี Stripe ของคุณ"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:790
-#~ msgid "Connect a Stripe account to activate"
-#~ msgstr "เชื่อมต่อบัญชี Stripe เพื่อเปิดใช้งาน"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:425
-#~ msgid "Continue the conversation"
-#~ msgstr "ดำเนินการสนทนาต่อ"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:417
-#~ msgid "Couldn't create that event. Please try again."
-#~ msgstr "ไม่สามารถสร้างกิจกรรมนั้นได้ กรุณาลองใหม่อีกครั้ง"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:376
-#~ msgid "Couldn't determine the activity. Please try again."
-#~ msgstr "ไม่สามารถระบุกิจกรรมได้ กรุณาลองใหม่อีกครั้ง"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:393
-#~ msgid "Couldn't find this location — pick it:"
-#~ msgstr "ไม่พบสถานที่นี้ — เลือกสถานที่:"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:133
-#~ msgid "Create All Events"
-#~ msgstr "สร้างกิจกรรมทั้งหมด"
-
-#: src/components/pages/CreateEventPage.re.mjs:280
-#~ msgid "Create multiple events instead"
-#~ msgstr "สร้างหลายกิจกรรมแทน"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:133
-#~ msgid "Create This Event"
-#~ msgstr "สร้างกิจกรรมนี้"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:381
-#~ msgid "Creating..."
-#~ msgstr "กำลังสร้าง..."
-
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "daytime"
-#~ msgstr "ช่วงกลางวัน"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:425
-#~ msgid "Describe the event to generate a draft"
-#~ msgstr "อธิบายกิจกรรมเพื่อสร้างแบบร่าง"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:720
-#~ msgid ""
-#~ "Describe your event… For example: Tomorrow at 7pm at Central Park, need 3 "
-#~ "more players around 3.5, ¥800 each."
-#~ msgstr ""
-#~ "อธิบายกิจกรรมของคุณ… ตัวอย่าง: พรุ่งนี้ 19:00 ที่เซ็นทรัลพาร์ค ต้องการผู้เล่นอีก 3 คน "
-#~ "ระดับประมาณ 3.5 คนละ ¥800"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:524
-#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
-#~ msgstr "ลากรอบหน้าปัดนาฬิกา · ปุ่มลูกศรเลื่อนครั้งละ 15 นาที"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag end time"
-#~ msgstr "ลากเวลาสิ้นสุด"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag start time"
-#~ msgstr "ลากเวลาเริ่ม"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:397
-#~ msgid "duration"
-#~ msgstr "ระยะเวลา"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing end"
-#~ msgstr "กำลังแก้ไขเวลาสิ้นสุด"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing start"
-#~ msgstr "กำลังแก้ไขเวลาเริ่ม"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "end time"
-#~ msgstr "เวลาสิ้นสุด"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:299
-#~ msgid "Event time range"
-#~ msgstr "ช่วงเวลากิจกรรม"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:420
-#~ msgid "Help me fill this out"
-#~ msgstr "ช่วยฉันกรอกข้อมูลนี้"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
-#~ msgid ""
-#~ "Hold new joins and admit players automatically based on match quality."
-#~ msgstr "พักการเข้าร่วมใหม่ไว้ และรับผู้เล่นอัตโนมัติตามคุณภาพของแมตช์"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:746
-#~ msgid "Include whatever details you know"
-#~ msgstr "ใส่รายละเอียดเท่าที่คุณทราบ"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:503
-#~ msgid "Move start and end to daytime hours"
-#~ msgstr "ย้ายเวลาเริ่มและสิ้นสุดไปช่วงกลางวัน"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:503
-#~ msgid "Move start and end to nighttime hours"
-#~ msgstr "ย้ายเวลาเริ่มและสิ้นสุดไปช่วงกลางคืน"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "nighttime"
-#~ msgstr "กลางคืน"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1391
-#~ msgid "Require payment from attendees"
-#~ msgstr "ต้องการการชำระเงินจากผู้เข้าร่วม"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:780
-#~ msgid "Reset"
-#~ msgstr "รีเซ็ต"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:758
-#~ msgid "Send"
-#~ msgstr "ส่ง"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1096
-#~ msgid "Smart RSVP"
-#~ msgstr "Smart RSVP"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "start time"
-#~ msgstr "เวลาเริ่ม"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
-#~ msgid ""
-#~ "The participation fee is charged automatically and transferred to your "
-#~ "Stripe account."
-#~ msgstr "ค่าธรรมเนียมการเข้าร่วมจะถูกเรียกเก็บโดยอัตโนมัติและโอนไปยังบัญชี Stripe ของคุณ"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:776
-#~ msgid "We’ll turn your description into a draft you can review and edit."
-#~ msgstr "เราจะเปลี่ยนคำอธิบายของคุณให้เป็นแบบร่างที่คุณตรวจทานและแก้ไขได้"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:773
 #~ msgid "With Stripe"
 #~ msgstr "ผ่าน Stripe"
 
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1159
+msgid "Without a Stripe account"
+msgstr "เมื่อไม่มีบัญชี Stripe"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "ไม่ผ่าน Stripe"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1038
-msgid "DUPR+ only"
-msgstr "เฉพาะ DUPR+"

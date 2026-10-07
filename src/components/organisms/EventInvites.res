@@ -200,12 +200,22 @@ module ThreadsLoader = {
 // Same shape from the ranked source. Kept in its own component (and its own
 // Suspense boundary) so a slow ranking pass doesn't hold up the availability
 // candidates, or vice versa.
+// The server ranks suggestions as though every invite already sent had been
+// accepted, so an invite changes the list: `fetchKey` goes up with each one
+// sent, and the list is fetched again from the network. Until it arrives the
+// previous list stays on screen (it is held by the parent).
 module RecommendationsLoader = {
   @react.component
-  let make = (~eventId: string, ~first: int, ~onLoaded: array<candidate> => unit) => {
+  let make = (
+    ~eventId: string,
+    ~first: int,
+    ~fetchKey: int,
+    ~onLoaded: array<candidate> => unit,
+  ) => {
     let data = RecommendationsQuery.use(
       ~variables={eventId, first},
-      ~fetchPolicy=RescriptRelay.StoreOrNetwork,
+      ~fetchPolicy=fetchKey == 0 ? RescriptRelay.StoreOrNetwork : RescriptRelay.NetworkOnly,
+      ~fetchKey=Int.toString(fetchKey),
     )
     React.useEffect1(() => {
       let recommended =
@@ -261,6 +271,9 @@ let make = (
   // sends until the appended edge lands in the connection (at which point
   // participantUserIds takes over).
   let (sentIds, setSentIds) = React.useState(() => Belt.Set.String.empty)
+  // Invites sent from this page that the server has taken: each one fills its
+  // place in the next suggestions (RecommendationsLoader).
+  let (invitesTaken, setInvitesTaken) = React.useState(() => 0)
   // People with a conversation with the viewer about this event. An invite
   // sent from this page counts at once (its note is that conversation),
   // before the next load would show it.
@@ -317,8 +330,8 @@ let make = (
 
   // Ranked recommendations lead (the server returns them best-first), then any
   // available player it didn't already surface. The server excludes anyone
-  // holding an RSVP, but its result is cached, so invites sent this session
-  // still have to be filtered out here.
+  // holding an RSVP and counts the invited as accepted; until the list sent
+  // for after an invite arrives, that invite is filtered out here.
   let visibleCandidates = {
     let seen = Belt.MutableSet.String.make()
     Belt.Array.concat(recommendations, candidates)->Array.filter(c =>
@@ -361,7 +374,7 @@ let make = (
           | Some(errors) if errors->Array.length > 0 =>
             setSentIds(s => s->Belt.Set.String.remove(userId))
             restoreLastMessage()
-          | _ => ()
+          | _ => setInvitesTaken(n => n + 1)
           },
         ~onError=_ => {
           setSentIds(s => s->Belt.Set.String.remove(userId))
@@ -400,7 +413,7 @@ let make = (
     {canInvite && mounted
       ? <React.Suspense fallback=React.null>
           <RecommendationsLoader
-            eventId first=12 onLoaded={r => setRecommendations(_ => r)}
+            eventId first=12 fetchKey=invitesTaken onLoaded={r => setRecommendations(_ => r)}
           />
         </React.Suspense>
       : React.null}

@@ -21,8 +21,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:544
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:548
+#: src/components/organisms/RoundSection.re.mjs:658
 msgid "{0} {matchText}"
 msgstr ""
 
@@ -30,15 +30,15 @@ msgstr ""
 msgid "{0} could not be given a court"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2111
+#: src/components/organisms/EventManager.re.mjs:2187
 msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2116
+#: src/components/organisms/EventManager.re.mjs:2192
 msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2651
+#: src/components/organisms/EventManager.re.mjs:2745
 msgid "{0} deleted matches to remove from the server"
 msgstr ""
 
@@ -46,7 +46,7 @@ msgstr ""
 #~ msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
 #~ msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
 msgid "{0} not sent"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgstr ""
 msgid "{0} ratings"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
 msgid "{0} refused by DUPR"
 msgstr ""
 
@@ -89,7 +89,7 @@ msgstr ""
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:175
+#: src/components/organisms/RoundSection.re.mjs:177
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -102,15 +102,15 @@ msgstr ""
 msgid "$"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2651
+#: src/components/organisms/EventManager.re.mjs:2745
 msgid "1 deleted match to remove from the server"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "A deleted match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:531
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr ""
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Advance to Next Round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2730
+#: src/components/organisms/EventManager.re.mjs:2937
 msgid "Advance to Round {0}"
 msgstr ""
 
@@ -175,7 +175,7 @@ msgstr ""
 msgid "All checked-in players are already in this round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2561
+#: src/components/organisms/EventManager.re.mjs:2766
 msgid "all up to date"
 msgstr ""
 
@@ -258,11 +258,11 @@ msgstr ""
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:461
+#: src/components/organisms/EventManager.re.mjs:486
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:515
+#: src/components/organisms/EventManager.re.mjs:540
 msgid "Changes aren't being saved"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:341
+#: src/components/organisms/EventManager.re.mjs:366
 msgid "Connecting…"
 msgstr ""
 
@@ -318,11 +318,11 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
 msgid "Couldn't reach the server. Try again."
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:399
+#: src/components/organisms/MatchCard.re.mjs:421
 #: src/components/molecules/SolverWarnings.re.mjs:86
 msgid "Court {0}"
 msgstr ""
@@ -375,15 +375,15 @@ msgstr ""
 msgid "Customize from here"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3120
+#: src/components/organisms/EventManager.re.mjs:3329
 msgid "Debug: OFF"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3120
+#: src/components/organisms/EventManager.re.mjs:3329
 msgid "Debug: ON"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:468
+#: src/components/organisms/EventManager.re.mjs:493
 msgid "Delete all data"
 msgstr ""
 
@@ -391,7 +391,7 @@ msgstr ""
 #~ msgid "delete all rounds below"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:397
+#: src/components/organisms/EventManager.re.mjs:422
 msgid "Delete all saved event data?"
 msgstr ""
 
@@ -400,7 +400,7 @@ msgid "Delete Guest"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
-#: src/components/organisms/MatchCard.re.mjs:440
+#: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
 msgstr ""
 
@@ -413,7 +413,7 @@ msgid "Delete team"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:67
-#: src/components/organisms/MatchCard.re.mjs:444
+#: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr ""
 
@@ -421,9 +421,9 @@ msgstr ""
 msgid "Deterministic"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:280
-#: src/components/organisms/EventManager.re.mjs:553
-#: src/components/organisms/EventManager.re.mjs:2633
+#: src/components/organisms/EventManager.re.mjs:305
+#: src/components/organisms/EventManager.re.mjs:578
+#: src/components/organisms/EventManager.re.mjs:2839
 msgid "Dismiss"
 msgstr ""
 
@@ -435,11 +435,12 @@ msgstr ""
 #~ msgid "Drag players to reorder their initial seeding"
 #~ msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
 msgid "DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
 msgid "DUPR is up to date."
 msgstr ""
 
@@ -451,7 +452,7 @@ msgstr ""
 msgid "Each strategy uses a tuned profile; adjusting any value switches this event to a custom mix. Fair play time and rotation are always enforced and can't be turned down."
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:453
+#: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr ""
 
@@ -499,12 +500,13 @@ msgstr ""
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:455
+#: src/components/organisms/EventManager.re.mjs:480
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3072
+#: src/components/organisms/EventManager.re.mjs:3281
 msgid "Export History"
 msgstr ""
 
@@ -528,11 +530,11 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:533
+#: src/components/organisms/EventManager.re.mjs:558
 msgid "Free up space"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:289
+#: src/components/organisms/EventManager.re.mjs:314
 msgid "Free Up Space"
 msgstr ""
 
@@ -544,7 +546,7 @@ msgstr ""
 msgid "Fresh, varied matchups every round, with each match's teams balanced by skill."
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:535
+#: src/components/organisms/RoundSection.re.mjs:539
 msgid "Full Screen View"
 msgstr ""
 
@@ -573,7 +575,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2023
+#: src/components/organisms/EventManager.re.mjs:2126
 msgid "Generating…"
 msgstr ""
 
@@ -593,7 +595,7 @@ msgstr ""
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3108
+#: src/components/organisms/EventManager.re.mjs:3317
 msgid "Help"
 msgstr ""
 
@@ -601,8 +603,9 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3082
+#: src/components/organisms/EventManager.re.mjs:3291
 msgid "Import History"
 msgstr ""
 
@@ -618,7 +621,7 @@ msgstr ""
 msgid "Invite player with QR code"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
 msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
 msgstr ""
 
@@ -630,7 +633,7 @@ msgstr ""
 msgid "John Smith"
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Last Round"
 msgstr ""
 
@@ -650,7 +653,7 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:176
+#: src/components/organisms/RoundSection.re.mjs:178
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr ""
@@ -659,12 +662,12 @@ msgstr ""
 msgid "Match style"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
 msgid "Matches DUPR has"
 msgstr ""
 
@@ -744,15 +747,15 @@ msgstr ""
 #~ msgid "Not Playing This Round"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:320
+#: src/components/organisms/EventManager.re.mjs:345
 msgid "Not saved"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 msgid "not sent"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
 msgid "Not sent"
 msgstr ""
 
@@ -764,17 +767,21 @@ msgstr ""
 #~ msgid "Only the event's organizers can send results to DUPR."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:865
+#: src/components/organisms/EventManager.re.mjs:866
 msgid "Only the event's owner and its club's full members can sync its results."
-msgstr ""
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-msgid "Only the event's owner or its club's owner can send its results to DUPR."
 msgstr ""
 
 #: src/components/organisms/EventManager.re.mjs:865
 #~ msgid "Only the event's owner can sync its results."
 #~ msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr ""
 
 #: src/components/organisms/SelfCheckinDisplay.re.mjs:42
 msgid "Open your phone camera, scan this code, and join the event."
@@ -788,11 +795,11 @@ msgstr ""
 #~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2629
+#: src/components/organisms/EventManager.re.mjs:2835
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:425
+#: src/components/organisms/EventManager.re.mjs:450
 msgid "Other events on this device"
 msgstr ""
 
@@ -848,7 +855,7 @@ msgstr ""
 #~ msgid "Players will be divided into similar skill level groups that round-robin."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2023
+#: src/components/organisms/EventManager.re.mjs:2126
 msgid "Preparing optimizer…"
 msgstr ""
 
@@ -872,7 +879,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2528
+#: src/components/organisms/EventManager.re.mjs:2723
 msgid "Print Draws"
 msgstr ""
 
@@ -900,15 +907,15 @@ msgstr ""
 msgid "Ratings are {percent}% settled — the mix adjusts automatically as scores come in."
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:407
+#: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:567
 msgid "Rebalance this round with current players"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
 msgid "refused"
 msgstr ""
 
@@ -916,7 +923,7 @@ msgstr ""
 msgid "Regenerate Rounds?"
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Repeat"
 msgstr ""
 
@@ -936,15 +943,15 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3091
+#: src/components/organisms/EventManager.re.mjs:3300
 msgid "Reset Storage"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:620
+#: src/components/organisms/RoundSection.re.mjs:624
 msgid "Reset this round with all checked-in players"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:595
+#: src/components/organisms/RoundSection.re.mjs:599
 msgid "Reset this round with mixed gender pairs"
 msgstr ""
 
@@ -956,7 +963,7 @@ msgstr ""
 #~ msgid "Reset to slider"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:545
+#: src/components/organisms/EventManager.re.mjs:570
 msgid "Retry"
 msgstr ""
 
@@ -964,8 +971,8 @@ msgstr ""
 msgid "Rotate skill bands together"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:523
-#: src/components/organisms/RoundSection.re.mjs:650
+#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:654
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
@@ -1015,11 +1022,11 @@ msgstr ""
 msgid "Save Team"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:334
+#: src/components/organisms/EventManager.re.mjs:359
 msgid "Saved"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:328
+#: src/components/organisms/EventManager.re.mjs:353
 msgid "Saving…"
 msgstr ""
 
@@ -1036,7 +1043,7 @@ msgstr ""
 msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2483
+#: src/components/organisms/EventManager.re.mjs:2678
 msgid "Scores Synced!"
 msgstr ""
 
@@ -1060,23 +1067,23 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
 msgid "Send to DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
 msgid "Sending results to DUPR isn't set up yet."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
 msgid "Sending…"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
 msgid "sent"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
 msgid "sent {0} new"
 msgstr ""
 
@@ -1112,7 +1119,7 @@ msgstr ""
 msgid "Skipped, players not in this event"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2225
+#: src/components/organisms/EventManager.re.mjs:2301
 msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
 msgstr ""
 
@@ -1120,7 +1127,7 @@ msgstr ""
 msgid "Some rules had to be bent to fill the courts"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
 msgid "Something changed. Reload and try again."
 msgstr ""
 
@@ -1128,7 +1135,7 @@ msgstr ""
 #~ msgid "Split each match into its most even teams"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3055
+#: src/components/organisms/EventManager.re.mjs:3264
 msgid "Sports Event Draws"
 msgstr ""
 
@@ -1140,7 +1147,7 @@ msgstr ""
 #~ msgid "Starts with varied, balanced matchups to calibrate ratings, then shifts to competitive skill-banded play as rankings settle."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:258
+#: src/components/organisms/EventManager.re.mjs:283
 msgid "Storage Almost Full"
 msgstr ""
 
@@ -1152,23 +1159,23 @@ msgstr ""
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2495
+#: src/components/organisms/EventManager.re.mjs:2690
 msgid "Sync Failed"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2459
+#: src/components/organisms/EventManager.re.mjs:2654
 msgid "Sync Scores"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2555
+#: src/components/organisms/EventManager.re.mjs:2760
 msgid "synced"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
 msgid "Synced scores from this event are sent to DUPR."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2471
+#: src/components/organisms/EventManager.re.mjs:2666
 msgid "Syncing... {0}%"
 msgstr ""
 
@@ -1205,7 +1212,7 @@ msgid "Teams"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
-#: src/components/organisms/MatchCard.re.mjs:445
+#: src/components/organisms/MatchCard.re.mjs:467
 msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr ""
 
@@ -1221,15 +1228,15 @@ msgstr ""
 msgid "These values are following the ratings automatically. Freeze the current mix to adjust them by hand — it will stop adapting for this event."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:751
+#: src/components/organisms/EventManager.re.mjs:778
 msgid "this club"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:404
+#: src/components/organisms/EventManager.re.mjs:429
 msgid "This deletes the saved data for every event on this device, including this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
 msgid "This event isn't marked as a DUPR event."
 msgstr ""
 
@@ -1249,11 +1256,11 @@ msgstr ""
 #~ msgid "Those scores have not reached the server. Open each event and sync it before deleting, or they will be lost."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:452
+#: src/components/organisms/EventManager.re.mjs:477
 msgid "Those scores have not reached the server. Sync this event before deleting, or they will be lost."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:452
+#: src/components/organisms/EventManager.re.mjs:477
 msgid "Those scores have not reached the server. Sync this event, and open each other event and sync it, before deleting — otherwise they are lost."
 msgstr ""
 
@@ -1261,7 +1268,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2557
+#: src/components/organisms/EventManager.re.mjs:2762
 msgid "to sync"
 msgstr ""
 
@@ -1269,11 +1276,11 @@ msgstr ""
 msgid "Tournament Draws"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:412
+#: src/components/organisms/EventManager.re.mjs:437
 msgid "Unsynced scores in this event"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:438
+#: src/components/organisms/EventManager.re.mjs:463
 msgid "Unsynced scores in those events"
 msgstr ""
 
@@ -1286,7 +1293,7 @@ msgstr ""
 msgid "Update Rounds Below"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
 msgid "updated {0}"
 msgstr ""
 
@@ -1295,8 +1302,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
-#: src/components/organisms/MatchCard.re.mjs:582
-#: src/components/organisms/MatchCard.re.mjs:589
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
 #: src/components/organisms/FullScreenRoundView.re.mjs:129
 msgid "VS"
 msgstr ""
@@ -1309,42 +1316,38 @@ msgstr ""
 msgid "Winning Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
 msgid "Withdraw"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
 msgid "Withdraw this match from DUPR?"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
 msgid "withdrawn"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
 msgid "Withdrawn from DUPR."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
 msgid "withdrew {0}"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:497
+#: src/components/organisms/EventManager.re.mjs:522
 msgid "Your browser is blocking storage for this site. If you're in a private window, switch to a normal one; otherwise allow site data and reload."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:500
+#: src/components/organisms/EventManager.re.mjs:525
 msgid "Your browser is out of storage space. Clear old event data to free up space, then retry."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:503
+#: src/components/organisms/EventManager.re.mjs:528
 msgid "Your browser refused to save this event. Reload the page or retry — if it keeps failing, avoid refreshing until scores are synced."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:265
+#: src/components/organisms/EventManager.re.mjs:290
 msgid "Your browser storage is {0}% full. The app may lose data if storage runs out. Freeing space clears saved data for every event on this device — you'll get a chance to review what that removes."
-msgstr ""
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
-msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
 msgstr ""

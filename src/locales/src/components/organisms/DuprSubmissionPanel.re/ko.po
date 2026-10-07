@@ -13,15 +13,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:212
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
 msgid "{0} not sent"
 msgstr "{0}개 미전송"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
 msgid "{0} refused by DUPR"
 msgstr "DUPR에서 거부된 {0}개"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:297
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "A deleted match"
 msgstr "삭제된 경기"
 
@@ -33,109 +33,18 @@ msgstr "취소"
 msgid "Confirm"
 msgstr "확인"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:227
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
 msgid "Couldn't reach the server. Try again."
 msgstr "서버에 연결할 수 없습니다. 다시 시도하세요."
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:362
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:220
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
 msgid "DUPR is up to date."
 msgstr "DUPR이 최신 상태입니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:441
-msgid ""
-"It is deleted from DUPR and will not be sent again, even if you edit the "
-"score here. DUPR does not accept a withdrawn match back."
-msgstr ""
-"DUPR에서 삭제되었으며, 여기서 점수를 수정해도 다시 전송되지 않습니다. DUPR은 "
-"철회된 경기를 다시 받지 않습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:405
-msgid "Matches DUPR has"
-msgstr "DUPR에 있는 경기"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:327
-msgid "not sent"
-msgstr "미전송"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:393
-msgid "Not sent"
-msgstr "미전송"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-msgid "Only the event's owner or its club's owner can send its results to DUPR."
-msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:331
-msgid "refused"
-msgstr "거부됨"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
-msgid "Send to DUPR"
-msgstr "DUPR로 전송"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:157
-msgid "Sending results to DUPR isn't set up yet."
-msgstr "DUPR 결과 전송이 아직 설정되지 않았습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:372
-msgid "Sending…"
-msgstr "전송 중…"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:323
-msgid "sent"
-msgstr "전송됨"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:209
-msgid "sent {0} new"
-msgstr "{0}개 새로 전송"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:164
-msgid "Something changed. Reload and try again."
-msgstr "변경 사항이 있습니다. 새로고침 후 다시 시도하세요."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:366
-msgid "Synced scores from this event are sent to DUPR."
-msgstr "이 이벤트의 동기화된 점수는 DUPR로 전송됩니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:159
-msgid "This event isn't marked as a DUPR event."
-msgstr "이 이벤트는 DUPR 이벤트로 지정되지 않았습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:210
-msgid "updated {0}"
-msgstr "{0}개 업데이트"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:417
-msgid "Withdraw"
-msgstr "철회"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
-msgid "Withdraw this match from DUPR?"
-msgstr "이 경기를 DUPR에서 철회할까요?"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:335
-msgid "withdrawn"
-msgstr "철회됨"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:273
-msgid "Withdrawn from DUPR."
-msgstr "DUPR에서 철회되었습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:211
-msgid "withdrew {0}"
-msgstr "{0}개 철회"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-#~ msgid "Only the event's organizers can send results to DUPR."
-#~ msgstr "이벤트 주최자만 DUPR로 결과를 전송할 수 있습니다."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
-msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
-msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다. 점수를 동기화한 뒤 기록을 내보내 그중 한 명에게 보내세요. 받은 사람이 여기서 가져와 DUPR에 전송합니다."
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:322
 msgid "Export History"
@@ -144,3 +53,91 @@ msgstr "기록 내보내기"
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:416
 msgid "Import History"
 msgstr "기록 가져오기"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
+msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
+msgstr "DUPR에서 삭제되었으며, 여기서 점수를 수정해도 다시 전송되지 않습니다. DUPR은 철회된 경기를 다시 받지 않습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
+msgid "Matches DUPR has"
+msgstr "DUPR에 있는 경기"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
+msgid "not sent"
+msgstr "미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+msgid "Not sent"
+msgstr "미전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#~ msgid "Only the event's organizers can send results to DUPR."
+#~ msgstr "이벤트 주최자만 DUPR로 결과를 전송할 수 있습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
+msgid "Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
+msgstr "이벤트 소유자나 클럽 소유자만 결과를 DUPR에 전송할 수 있습니다. 점수를 동기화한 뒤 기록을 내보내 그중 한 명에게 보내세요. 받은 사람이 여기서 가져와 DUPR에 전송합니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
+msgid "refused"
+msgstr "거부됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
+msgid "Send to DUPR"
+msgstr "DUPR로 전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "DUPR 결과 전송이 아직 설정되지 않았습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
+msgid "Sending…"
+msgstr "전송 중…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
+msgid "sent"
+msgstr "전송됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+msgid "sent {0} new"
+msgstr "{0}개 새로 전송"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
+msgid "Something changed. Reload and try again."
+msgstr "변경 사항이 있습니다. 새로고침 후 다시 시도하세요."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "이 이벤트의 동기화된 점수는 DUPR로 전송됩니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
+msgid "This event isn't marked as a DUPR event."
+msgstr "이 이벤트는 DUPR 이벤트로 지정되지 않았습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
+msgid "updated {0}"
+msgstr "{0}개 업데이트"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
+msgid "Withdraw"
+msgstr "철회"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
+msgid "Withdraw this match from DUPR?"
+msgstr "이 경기를 DUPR에서 철회할까요?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
+msgid "withdrawn"
+msgstr "철회됨"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
+msgid "Withdrawn from DUPR."
+msgstr "DUPR에서 철회되었습니다."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
+msgid "withdrew {0}"
+msgstr "{0}개 철회"

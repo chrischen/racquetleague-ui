@@ -77,6 +77,10 @@ msgstr "Tin nhắn quá dài."
 msgid "View"
 msgstr "Xem"
 
+#: src/components/organisms/MessageThread.re.mjs:608
+#~ msgid "View event"
+#~ msgstr "Xem sự kiện"
+
 #: src/components/organisms/MessageThread.re.mjs:573
 #: src/components/organisms/MessageThread.re.mjs:581
 msgid "Write a message"
@@ -105,7 +109,3 @@ msgstr "Bạn đã mời họ"
 #: src/components/organisms/MessageThread.re.mjs:78
 msgid "Your reply couldn't be sent. Please try again."
 msgstr "Không thể gửi trả lời. Vui lòng thử lại."
-
-#: src/components/organisms/MessageThread.re.mjs:608
-#~ msgid "View event"
-#~ msgstr "Xem sự kiện"

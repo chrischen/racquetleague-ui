@@ -17,8 +17,8 @@ msgstr ""
 #~ msgid "{0, plural, one {player} other {players}}"
 #~ msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:544
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:548
+#: src/components/organisms/RoundSection.re.mjs:658
 msgid "{0} {matchText}"
 msgstr ""
 
@@ -45,7 +45,7 @@ msgstr ""
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:175
+#: src/components/organisms/RoundSection.re.mjs:177
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -58,7 +58,7 @@ msgstr ""
 msgid "$"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:531
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr ""
@@ -237,7 +237,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:399
+#: src/components/organisms/MatchCard.re.mjs:421
 msgid "Court {0}"
 msgstr ""
 
@@ -302,7 +302,7 @@ msgid "Delete Guest"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
-#: src/components/organisms/MatchCard.re.mjs:440
+#: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgid "Delete team"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:67
-#: src/components/organisms/MatchCard.re.mjs:444
+#: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Each strategy uses a tuned profile; adjusting any value switches this event to a custom mix. Fair play time and rotation are always enforced and can't be turned down."
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:453
+#: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 msgid "Fresh, varied matchups every round, with each match's teams balanced by skill."
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:535
+#: src/components/organisms/RoundSection.re.mjs:539
 msgid "Full Screen View"
 msgstr ""
 
@@ -459,7 +459,7 @@ msgstr ""
 msgid "John Smith"
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Last Round"
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:176
+#: src/components/organisms/RoundSection.re.mjs:178
 msgid "match"
 msgstr ""
 
@@ -491,7 +491,7 @@ msgstr ""
 msgid "Match style"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "matches"
 msgstr ""
 
@@ -663,11 +663,11 @@ msgstr ""
 msgid "Ratings are {percent}% settled — the mix adjusts automatically as scores come in."
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:407
+#: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:567
 msgid "Rebalance this round with current players"
 msgstr ""
 
@@ -675,7 +675,7 @@ msgstr ""
 msgid "Regenerate Rounds?"
 msgstr ""
 
-#: src/components/organisms/MatchCard.re.mjs:420
+#: src/components/organisms/MatchCard.re.mjs:442
 msgid "Repeat"
 msgstr ""
 
@@ -687,11 +687,11 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:620
+#: src/components/organisms/RoundSection.re.mjs:624
 msgid "Reset this round with all checked-in players"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:595
+#: src/components/organisms/RoundSection.re.mjs:599
 msgid "Reset this round with mixed gender pairs"
 msgstr ""
 
@@ -707,8 +707,8 @@ msgstr ""
 msgid "Rotate skill bands together"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:523
-#: src/components/organisms/RoundSection.re.mjs:650
+#: src/components/organisms/RoundSection.re.mjs:527
+#: src/components/organisms/RoundSection.re.mjs:654
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr ""
@@ -851,7 +851,7 @@ msgid "Teams"
 msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:68
-#: src/components/organisms/MatchCard.re.mjs:445
+#: src/components/organisms/MatchCard.re.mjs:467
 msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr ""
 
@@ -889,8 +889,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
-#: src/components/organisms/MatchCard.re.mjs:582
-#: src/components/organisms/MatchCard.re.mjs:589
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
 #: src/components/organisms/FullScreenRoundView.re.mjs:129
 msgid "VS"
 msgstr ""

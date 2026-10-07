@@ -939,9 +939,13 @@ enum InviteFit {
 
 type InviteRecommendation {
   availability: InviteAvailability!
+  """
+  Against the going players and the invited ones, as though every invite
+     had been accepted.
+  """
   fit: InviteFit!
 
-  """The going player they would pair with, on the DUPR scale."""
+  """The player of those they would pair with, on the DUPR scale."""
   nearestGoingDupr: Float
 
   """Unanswered invites the player holds to other upcoming events."""
@@ -959,8 +963,8 @@ type InviteRecommendation {
   score: Float!
 
   """
-  Rating points beyond the balance gap to the nearest going player (or to
-     the event's level bounds on an empty event); 0 when balanced.
+  Rating points beyond the balance gap to the nearest of those players (or
+     to the event's level bounds when there are none); 0 when balanced.
   """
   shortfall: Float!
 
@@ -977,13 +981,19 @@ type InviteRecommendations implements HasErrors {
   """
   femaleSeatsNeeded: Int!
 
-  """Seats the event still has; absent when it has no capacity."""
+  """
+  Seats the event still has, counting each invited player as having
+     accepted; absent when it has no capacity.
+  """
   freeSeats: Int
 
   """
   Best first: balanced before unbalanced, then available before unknown
-     before unavailable, then score. Female players owed by Smart RSVP's seat
-     share are placed through the list in proportion.
+     before unavailable, then score, each judged as though every invite already
+     sent had been accepted. An invite fills its place, so the list changes
+     with each one: fetch it again after sending one. A suggestion fills
+     nothing until it is sent. Female players owed by Smart RSVP's seat share
+     are placed through the list in proportion.
   """
   recommendations: [InviteRecommendation!]
 
