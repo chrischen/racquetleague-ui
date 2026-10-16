@@ -11280,9 +11280,9 @@ msgid ""
 "back. Edit or cancel it instead."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:499
 msgid "Undo"
-msgstr ""
+msgstr "Undo"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:200
 msgid "Undo merge"
@@ -11550,6 +11550,160 @@ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2227
 msgid "The court calibration won't be saved with the clip: {0}."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:463
+msgid "A card is required to hold your spot"
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:418
+msgid ""
+"Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
+"{unpaidFee} after the event."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:429
+msgid ""
+"If you have paid another way, the organizer can approve your request "
+"manually."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:201
+msgid ""
+"It is saved now, not charged: the organizer charges {amountLabel} after the "
+"event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:201
+msgid ""
+"It is saved now, not charged: the organizer charges the fee after the event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:194
+msgid "Save a card to claim your spot"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:199
+msgid "The new card replaces the one on file for this event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:199
+msgid ""
+"This event has a {amountLabel} fee, so a card is required to hold your spot."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:420
+msgid ""
+"This event has a {unpaidFee} fee. Saving a card does not charge it: the "
+"organizer charges the fee after the event."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:474
+#: src/components/organisms/EventStickyFooter.re.mjs:569
+msgid "Withdraw request"
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:559
+msgid "Your request is waiting for the organizer's approval"
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:1167
+msgid "This organizer can't take {blockedBrandNames} cards."
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:940
+msgid ""
+"This organizer can't take {refusedName} cards. Save a different card to hold "
+"your spot."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:440
+msgid ""
+"Your saved card ({refusedLabel}) can't be used here: this organizer can't "
+"take {refusedBrand} cards. Save a different card to hold your spot; the "
+"organizer charges {unpaidFee} after the event."
+msgstr ""
+
+#: src/components/organisms/PkEventRow.re.mjs:316
+msgid "Invited"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:427
+msgid "Go on without this match?"
+msgstr "Go on without this match?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:509
+msgid "Leave out"
+msgstr "Leave out"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:493
+msgid "Not waited for: the matches after it are sent."
+msgstr "Not waited for: the matches after it are sent."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:431
+msgid ""
+"The matches waiting behind it are sent to DUPR now. This one stays here, and "
+"goes to DUPR once it can be sent, after the ones already there. You can undo "
+"this."
+msgstr ""
+"The matches waiting behind it are sent to DUPR now. This one stays here, and "
+"goes to DUPR once it can be sent, after the ones already there. You can undo "
+"this."
+
+#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/EventStickyFooter.re.mjs:824
+msgid "Decline"
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Decline invitation"
+msgstr ""
+
+#: src/components/organisms/PkEventRsvp.re.mjs:174
+msgid "declined"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1463
+msgid "Declined · {0}"
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Declining..."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+msgid "Sign in to answer this invitation."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+msgid ""
+"The event's organizers will see that you declined. You can still join later "
+"if there's room."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+msgid "The invitation couldn't be declined. Try again."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+msgid "This invitation is no longer open."
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:808
+msgid ""
+"Forward court booking confirmations from your own email to this address, and "
+"each booking becomes an event in this club with you as its booker. Only the "
+"club's owner and full members can add events this way."
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:815
+msgid ""
+"Or give this address to a booking site in place of an email, and its "
+"confirmations become events in this club, credited to the club owner. Anyone "
+"who has it can add events, so share it only with people you trust."
 msgstr ""
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:

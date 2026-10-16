@@ -5,6 +5,7 @@ import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as Core from "@linaria/core";
 import * as FramerMotion from "framer-motion";
@@ -25,10 +26,9 @@ function hasEventOnDate(eventDates, date) {
             });
 }
 
-function getMondayOffsetFromToday() {
-  var dayOfWeek = new Date().getDay() | 0;
-  if (dayOfWeek !== 0) {
-    return -(dayOfWeek - 1 | 0) | 0;
+function getMondayOffsetFromToday(todayWeekday) {
+  if (todayWeekday !== 0) {
+    return -(todayWeekday - 1 | 0) | 0;
   } else {
     return -6;
   }
@@ -66,21 +66,23 @@ function CompactCalendar(props) {
   var setIsExpanded = match[1];
   var isExpanded = match[0];
   var today = new Date();
-  var setup = EventsListUtils.makeBucketSetup();
-  var mondayOffset = getMondayOffsetFromToday();
+  var match$1 = React.useContext(LangProvider.LocaleContext.context);
+  var timezone = match$1.timezone;
+  var setup = EventsListUtils.makeBucketSetup(timezone, undefined);
+  var mondayOffset = getMondayOffsetFromToday(setup.dayIndexOf(today));
   var intl = ReactIntl.useIntl();
   var todayYear = today.getFullYear() | 0;
   var todayMonth = today.getMonth() | 0;
-  var match$1 = React.useState(function () {
+  var match$2 = React.useState(function () {
         return todayYear;
       });
-  var setActiveYear = match$1[1];
-  var activeYear = match$1[0];
-  var match$2 = React.useState(function () {
+  var setActiveYear = match$2[1];
+  var activeYear = match$2[0];
+  var match$3 = React.useState(function () {
         return todayMonth;
       });
-  var setActiveMonth = match$2[1];
-  var activeMonth = match$2[0];
+  var setActiveMonth = match$3[1];
+  var activeMonth = match$3[0];
   var weekDays = [
       0,
       1,
@@ -92,14 +94,17 @@ function CompactCalendar(props) {
     ].map(function (i) {
         var offset = mondayOffset + i | 0;
         var date = setup.dateFromOffset(offset);
-        var dayOfWeek = date.getDay() | 0;
+        var zoned = EventsListUtils.zonedDayOf(date.getTime(), timezone);
+        var dayOfWeek = zoned.weekday;
         var dayAbbrev = intl.formatDate(date, {
               weekday: "short"
             });
-        var dateNum = date.getDate() | 0;
+        var dateNum = zoned.day;
         var isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-        var isToday_ = isSameDay(date, today);
-        var hasEvents = hasEventOnDate(eventDates, date);
+        var isToday_ = zoned.dayStartMs === setup.todayStartMs;
+        var hasEvents = eventDates.some(function (d) {
+              return setup.dayStartOf(d) === zoned.dayStartMs;
+            });
         return [
                 date,
                 dayAbbrev,

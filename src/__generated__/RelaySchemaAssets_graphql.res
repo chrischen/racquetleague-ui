@@ -144,6 +144,23 @@ type enum_ReservationKind_input =
 
 
 @live @unboxed
+type enum_RsvpStatus = 
+  | Invited
+  | Joined
+  | Pending
+  | Waitlist
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_RsvpStatus_input = 
+  | Invited
+  | Joined
+  | Pending
+  | Waitlist
+
+
+@live @unboxed
 type enum_SmartRsvpAlgorithm = 
   | BestFit
   | Ilp

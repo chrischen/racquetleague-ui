@@ -15,7 +15,7 @@ const meta = {
   parameters: { layout: "fullscreen" },
   argTypes: {
     anchors: { control: "inline-radio", options: ["none", "wholeCourt", "kitchenOnly"] },
-    sidecar: { control: "inline-radio", options: ["online", "offline", "rejectsCourt"] },
+    sidecar: { control: "inline-radio", options: ["online", "offline", "rejectsCourt", "suggests"] },
   },
   args: { anchors: "none", sidecar: "online", onDone: fn() },
 } satisfies Meta<typeof KioskCourtCalibStory>;
@@ -33,7 +33,10 @@ const toClient = (svg: Element, x: number, y: number) => {
 // A reticle's invisible touch target, found through its label ("FAR L").
 const reticle = async (root: HTMLElement, label: string) =>
   waitFor(() => {
-    const text = [...root.querySelectorAll("svg text")].find((t) => t.textContent === label);
+    // A label may carry a state suffix ("NET R ?" restored, "NET R HIDDEN").
+    const text = [...root.querySelectorAll("svg text")].find(
+      (t) => t.textContent === label || t.textContent?.startsWith(label + " "),
+    );
     const target = text?.parentElement?.querySelector("circle.cursor-grab");
     if (!target) throw new Error(`no reticle ${label}`);
     return target;
@@ -80,6 +83,102 @@ export const WholeCourtAnchored: Story = {
     await expect(canvas.getByText("ANALYSIS REGION")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Confirm court (6 anchored)" }));
     await waitFor(() => expect(args.onDone).toHaveBeenCalledTimes(1));
+  },
+};
+
+/** Restored corners (the last confirmation) are unverified: each reads " ?"
+ * until it is kept or dragged.  Keep vouches for it where it stands; Hidden
+ * marks a corner a player covers; Confirm sends every corner's state. */
+export const RestoredCorners: Story = {
+  args: { anchors: "wholeCourt" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const labelOf = async (name: string) =>
+      (await reticle(canvasElement, name)).parentElement?.querySelector("text")?.textContent;
+    await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R ?"));
+    await expect(await canvas.findByText(/restored from last time/)).toBeInTheDocument();
+    const sent: string[] = [];
+    const prior = window.fetch;
+    window.fetch = (input, init) => {
+      if (typeof init?.body === "string") sent.push(init.body);
+      return prior(input, init);
+    };
+    try {
+      const surface = must(must(canvasElement.querySelector("svg"), "calibration overlay").parentElement, "overlay surface");
+      fireEvent.pointerDown(await reticle(canvasElement, "NET R"));
+      fireEvent.pointerUp(surface);
+      await userEvent.click(await canvas.findByRole("button", { name: /^Keep/ }));
+      await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R"));
+      await userEvent.click(await canvas.findByRole("button", { name: /^Hidden/ }));
+      await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R HIDDEN"));
+      await userEvent.click(await canvas.findByRole("button", { name: /^Hidden/ }));
+      await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R"));
+      await userEvent.click(await canvas.findByRole("button", { name: /^Hidden/ }));
+      // A drag places a restored corner now.
+      const svg = must(canvasElement.querySelector("svg"), "calibration overlay");
+      const far = await reticle(canvasElement, "FAR L");
+      const box = far.getBoundingClientRect();
+      fireEvent.pointerDown(far, { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 });
+      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 3, clientY: box.y + box.height / 2 + 2 });
+      fireEvent.pointerUp(surface);
+      await waitFor(async () => expect(await labelOf("FAR L")).toBe("FAR L"));
+      void svg;
+      await userEvent.click(canvas.getByRole("button", { name: /^Confirm court/ }));
+      await waitFor(() => expect(args.onDone).toHaveBeenCalledTimes(1));
+    } finally {
+      window.fetch = prior;
+    }
+    const confirm = sent.map((b) => JSON.parse(b)).find((b) => String(b.query).includes("setKioskCourt"));
+    const corners: { name: string; state?: string }[] = must(confirm, "setKioskCourt request").variables.c;
+    const states = Object.fromEntries(corners.map((c) => [c.name, c.state]));
+    await expect(states["net_right"]).toBe("occluded");
+    await expect(states["far_baseline_left"]).toBe("anchored");
+    await expect(Object.values(states).filter((s) => s === "restored").length).toBe(corners.length - 2);
+  },
+};
+
+/** The screen opens with nothing restored and the court detector finds the
+ * court: its points arrive as violet "AI" suggestions that must each be kept
+ * or dragged, exactly like restored ones; Confirm reports the untouched ones
+ * as `auto`. */
+export const SuggestedCorners: Story = {
+  args: { anchors: "none", sidecar: "suggests" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const labelOf = async (name: string) =>
+      (await reticle(canvasElement, name)).parentElement?.querySelector("text")?.textContent;
+    await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R AI"), { timeout: 10000 });
+    await expect(await canvas.findByText(/suggested by the court detector/)).toBeInTheDocument();
+    await expect(await canvas.findByText(/Suggested court: 12 of 14/)).toBeInTheDocument();
+    const sent: string[] = [];
+    const prior = window.fetch;
+    window.fetch = (input, init) => {
+      if (typeof init?.body === "string") sent.push(init.body);
+      return prior(input, init);
+    };
+    try {
+      const surface = must(must(canvasElement.querySelector("svg"), "calibration overlay").parentElement, "overlay surface");
+      fireEvent.pointerDown(await reticle(canvasElement, "NET R"));
+      fireEvent.pointerUp(surface);
+      await userEvent.click(await canvas.findByRole("button", { name: /^Keep/ }));
+      await waitFor(async () => expect(await labelOf("NET R")).toBe("NET R"));
+      const far = await reticle(canvasElement, "FAR L");
+      const box = far.getBoundingClientRect();
+      fireEvent.pointerDown(far, { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 });
+      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 3, clientY: box.y + box.height / 2 + 2 });
+      fireEvent.pointerUp(surface);
+      await waitFor(async () => expect(await labelOf("FAR L")).toBe("FAR L"));
+      await userEvent.click(canvas.getByRole("button", { name: /^Confirm court/ }));
+      await waitFor(() => expect(args.onDone).toHaveBeenCalledTimes(1));
+    } finally {
+      window.fetch = prior;
+    }
+    const confirm = sent.map((b) => JSON.parse(b)).find((b) => String(b.query).includes("setKioskCourt"));
+    const corners: { name: string; state?: string }[] = must(confirm, "setKioskCourt request").variables.c;
+    const states = Object.fromEntries(corners.map((c) => [c.name, c.state]));
+    await expect(states["net_right"]).toBe("anchored");
+    await expect(states["far_baseline_left"]).toBe("anchored");
+    await expect(Object.values(states).filter((s) => s === "auto").length).toBe(corners.length - 2);
   },
 };
 

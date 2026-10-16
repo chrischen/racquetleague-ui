@@ -73,15 +73,15 @@ msgstr "บันเทิง"
 msgid "all level"
 msgstr "ทุกระดับ"
 
-#: src/components/pages/PkEventPage.re.mjs:555
+#: src/components/pages/PkEventPage.re.mjs:556
 msgid "...more"
 msgstr "...เพิ่มเติม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:886
+#: src/components/organisms/PkRSVPSection.re.mjs:885
 msgid "· {0} pending"
 msgstr "· {0} รอดำเนินการ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:884
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "· +{0} waitlist"
 msgstr "· +{0} รายชื่อคอย"
 
@@ -90,8 +90,8 @@ msgstr "· +{0} รายชื่อคอย"
 msgid "· peak {0}–{1}"
 msgstr "· ช่วงพีค {0}–{1}"
 
-#: src/components/organisms/PkEventRow.re.mjs:742
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:748
+#: src/components/organisms/PkEventRow.re.mjs:833
 msgid "[missing title]"
 msgstr "[ไม่มีหัวข้อ]"
 
@@ -103,15 +103,11 @@ msgstr "[ไม่มีหัวข้อ]"
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{1}"
 
-#: src/components/organisms/ClubEventsList.re.mjs:178
-#~ msgid "{0} {hiddenDesc} hidden — show"
-#~ msgstr "{0} {hiddenDesc} ซ่อนอยู่ — แสดง"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:80
 msgid "{0} characters left"
 msgstr "เหลืออีก {0} อักขระ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:788
 msgid "{0} charged"
 msgstr "เรียกเก็บแล้ว {0} รายการ"
 
@@ -153,7 +149,7 @@ msgstr "{0} กิจกรรม"
 msgid "{0} events"
 msgstr "{0} กิจกรรม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:880
 msgid "{0} joined"
 msgstr "{0} เข้าร่วมแล้ว"
 
@@ -193,7 +189,7 @@ msgstr "{0} คน"
 msgid "{0} players"
 msgstr "{0} คน"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:790
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "{0} refused"
 msgstr "ถูกปฏิเสธ {0} รายการ"
 
@@ -206,8 +202,8 @@ msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr "{demandCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PkEventRow.re.mjs:147
-#: src/components/organisms/PkEventRow.re.mjs:218
+#: src/components/organisms/PkEventRow.re.mjs:165
+#: src/components/organisms/PkEventRow.re.mjs:236
 msgid "{filled, plural, one {{0}} other {{1}}}"
 msgstr "{filled, plural, one {{0}} other {{1}}}"
 
@@ -242,14 +238,18 @@ msgid "{n} outdoor"
 msgstr "กลางแจ้ง {n} แห่ง"
 
 #: src/components/organisms/RsvpOptions.re.mjs:383
-msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
-msgstr "{name} ชำระเงินแล้ว {paid} คุณสามารถคืนเงินและนำออกจากอีเวนต์ หรือเก็บเงินไว้แล้วยกเลิกการตอบรับโดยไม่คืนเงิน"
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} ชำระเงินแล้ว {paid} คุณสามารถคืนเงินและนำออกจากอีเวนต์ "
+"หรือเก็บเงินไว้แล้วยกเลิกการตอบรับโดยไม่คืนเงิน"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:101
 msgid "{openingCount, plural, one {{0}} other {{1}}}"
 msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:606
+#: src/components/organisms/EventStickyFooter.re.mjs:659
 msgid "{position} in queue"
 msgstr "อันดับ {position} ในคิว"
 
@@ -261,15 +261,11 @@ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 msgid "{totalEvents, plural, one {{0}} other {{1}}}"
 msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/ClubEventsList.re.mjs:111
-#~ msgid "{totalHiddenCount, plural, one {event} other {events}}"
-#~ msgstr "{totalHiddenCount, plural, one {จกรรม} other {จกรรม}}"
-
 #: src/components/shared/EventsListView.re.mjs:173
 msgid "← previous"
 msgstr "← ก่อนหน้า"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1016
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ ทักษะ"
 
@@ -277,21 +273,21 @@ msgstr "♂/♀ ทักษะ"
 msgid "1 court reservation"
 msgstr "การจองคอร์ท 1 รายการ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:909
-msgid "A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped."
-msgstr "บัตรที่ถูกปฏิเสธจะถูกเรียกเก็บซ้ำเฉพาะเมื่อผู้เล่นได้บันทึกบัตรใบใหม่ไว้แล้ว ส่วนการชำระเงินที่รอธนาคารของผู้เล่นจะถูกข้ามไป"
+#: src/components/organisms/EventStickyFooter.re.mjs:507
+msgid "A card is required to hold your spot"
+msgstr "ต้องมีบัตรเพื่อจองสิทธิ์ของคุณ"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
-#~ msgid "A good availability match for {eventTitle}. Invite them now to reserve a place in the event conversation."
-#~ msgstr "ความพร้อมตรงกับ {eventTitle} เชิญพวกเขาเลยเพื่อจองที่ในการสนทนากิจกรรม"
+#: src/components/organisms/PkRSVPSection.re.mjs:908
+msgid ""
+"A declined card is retried only if its player has saved a new one; a payment "
+"waiting on its player's bank is skipped."
+msgstr ""
+"บัตรที่ถูกปฏิเสธจะถูกเรียกเก็บซ้ำเฉพาะเมื่อผู้เล่นได้บันทึกบัตรใบใหม่ไว้แล้ว "
+"ส่วนการชำระเงินที่รอธนาคารของผู้เล่นจะถูกข้ามไป"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
 msgstr "ต้องระบุข้อความ"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:195
-#~ msgid "A small hold will be placed on your card and fully refunded after the event."
-#~ msgstr "จะมีการระงับเงินชั่วคราวในบัตรของคุณ และจะคืนเงินเต็มจำนวนหลังจากกิจกรรมสิ้นสุด"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
@@ -305,43 +301,35 @@ msgstr "กิจกรรม"
 msgid "activity is required"
 msgstr "ต้องระบุกิจกรรม"
 
-#: src/components/organisms/PkEventMessages.re.mjs:467
-#~ msgid "Add a message..."
-#~ msgstr "เพิ่มข้อความ..."
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:129
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "Add details participants should know before arriving"
 msgstr "เพิ่มรายละเอียดที่ผู้เข้าร่วมควรรู้ก่อนมาถึง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:857
+#: src/components/organisms/PkRSVPSection.re.mjs:856
 msgid "Add player"
 msgstr "เพิ่มผู้เล่น"
 
-#: src/components/organisms/ClubEventsList.re.mjs:209
-#~ msgid "Add to {0}"
-#~ msgstr "เพิ่มไปยัง{0}"
-
-#: src/components/organisms/ClubEventsList.re.mjs:601
+#: src/components/organisms/ClubEventsList.re.mjs:602
 msgid "Add to {dayName}"
 msgstr "เพิ่มใน{dayName}"
 
-#: src/components/organisms/ClubEventsList.re.mjs:598
+#: src/components/organisms/ClubEventsList.re.mjs:599
 msgid "Add to next {dayName}"
 msgstr "เพิ่มใน{dayName}หน้า"
 
-#: src/components/organisms/ClubEventsList.re.mjs:553
+#: src/components/organisms/ClubEventsList.re.mjs:554
 msgid "Add to today"
 msgstr "เพิ่มในวันนี้"
 
-#: src/components/organisms/ClubEventsList.re.mjs:560
+#: src/components/organisms/ClubEventsList.re.mjs:561
 msgid "Add to tomorrow"
 msgstr "เพิ่มในพรุ่งนี้"
 
-#: src/components/organisms/ClubEventsList.re.mjs:594
+#: src/components/organisms/ClubEventsList.re.mjs:595
 msgid "Add to yesterday"
 msgstr "เพิ่มในเมื่อวาน"
 
@@ -364,8 +352,11 @@ msgid "All levels"
 msgstr "ทุกระดับ"
 
 #: src/components/molecules/EventUnmerge.re.mjs:39
-msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
-msgstr "มีการสร้างกิจกรรมที่เหมือนกับกิจกรรมเดิมขึ้นมาแล้ว ให้ยกเลิกกิจกรรมนั้นก่อน แล้วจึงเลิกทำการรวม"
+msgid ""
+"An event just like one of the originals has been made since. Cancel it "
+"first, then undo the merge."
+msgstr ""
+"มีการสร้างกิจกรรมที่เหมือนกับกิจกรรมเดิมขึ้นมาแล้ว ให้ยกเลิกกิจกรรมนั้นก่อน แล้วจึงเลิกทำการรวม"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:249
 msgid "Anytime"
@@ -403,11 +394,6 @@ msgstr "คุณแน่ใจหรือไม่ว่าต้องกา
 msgid "At {venue} now"
 msgstr "ตอนนี้อยู่ที่ {venue}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:162
-#: src/components/organisms/StripePaymentEmbed.tsx:92
-#~ msgid "Authorize deposit"
-#~ msgstr "อนุมัติเงินมัดจำ"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
 msgstr "ไม่ได้แชร์เวลาว่างสำหรับวันนี้"
@@ -428,7 +414,7 @@ msgstr "ว่างตลอดกิจกรรม"
 msgid "Back to event"
 msgstr "กลับสู่กิจกรรม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:567
+#: src/components/organisms/PkRSVPSection.re.mjs:566
 msgid "balanced"
 msgstr "สมดุล"
 
@@ -453,19 +439,8 @@ msgstr "กรุณากรอกประวัติย่อ"
 msgid "booked by"
 msgstr "จองโดย"
 
-#: src/components/pages/PkEventPage.re.mjs:273
-#~ msgid "Booked on {0}"
-#~ msgstr "จองผ่าน {0}"
-
-#: src/components/molecules/EventBookings.re.mjs:
-#~ msgid "Booking"
-#~ msgstr "การจอง"
-
-#: src/components/molecules/EventBookings.re.mjs:
-#~ msgid "Bookings"
-#~ msgstr "การจอง"
-
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableSection.re.mjs:88
@@ -477,7 +452,7 @@ msgstr "จองโดย"
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/pages/PkEventPage.re.mjs:1041
+#: src/components/pages/PkEventPage.re.mjs:1074
 msgid "cancel event"
 msgstr "ยกเลิกกิจกรรม"
 
@@ -485,36 +460,29 @@ msgstr "ยกเลิกกิจกรรม"
 msgid "Cancel invite"
 msgstr "ยกเลิกคำเชิญ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:465
-msgid "Cancel RSVP"
-msgstr "ยกเลิก RSVP"
-
-#: src/components/organisms/PkEventRow.re.mjs:746
+#: src/components/organisms/PkEventRow.re.mjs:752
 msgid "Canceled"
 msgstr "ยกเลิกแล้ว"
 
-#: src/components/pages/PkEventPage.re.mjs:358
+#: src/components/pages/PkEventPage.re.mjs:359
 msgid "CANCELED"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:585
-#: src/components/organisms/EventStickyFooter.re.mjs:708
+#: src/components/organisms/EventStickyFooter.re.mjs:638
+#: src/components/organisms/EventStickyFooter.re.mjs:761
 msgid "Cancellation deadline"
 msgstr "กำหนดเวลายกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:716
+#: src/components/organisms/EventStickyFooter.re.mjs:769
 msgid "Cancellation deadline passed."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:593
-msgid "Cancellation deadline passed. Contact the organizer on this page to cancel."
+#: src/components/organisms/EventStickyFooter.re.mjs:646
+msgid ""
+"Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว ติดต่อผู้จัดงานที่หน้านี้เพื่อยกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:465
-msgid "Cancelling..."
-msgstr "กำลังยกเลิก..."
-
-#: src/components/pages/PkEventPage.re.mjs:1005
+#: src/components/pages/PkEventPage.re.mjs:1038
 msgid "Cannot access variable \\\"title\\\""
 msgstr "ไม่สามารถเข้าถึงตัวแปร \\\"title\\\""
 
@@ -530,32 +498,28 @@ msgstr "รับชำระเงิน"
 msgid "Card on file"
 msgstr "บัตรที่บันทึกไว้"
 
-#: src/components/atoms/PaymentIndicator.re.mjs:93
-#~ msgid "Card on file (platform account)"
-#~ msgstr "บัตรที่บันทึกไว้ (บัญชีแพลตฟอร์ม)"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:413
-msgid "Card on file: {cardLabel}. Nothing is charged now — the organizer charges the fee after the event."
-msgstr "บัตรที่บันทึกไว้: {cardLabel} ยังไม่มีการเรียกเก็บเงินในขณะนี้ — ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:454
-msgid "Card required to confirm your spot"
-msgstr "ต้องมีบัตรเพื่อยืนยันที่นั่งของคุณ"
+#: src/components/organisms/EventStickyFooter.re.mjs:456
+msgid ""
+"Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
+"{unpaidFee} after the event."
+msgstr ""
+"บัตรที่บันทึกไว้: {cardLabel} ยังไม่มีการเรียกเก็บเงินตอนนี้ ผู้จัดจะเรียกเก็บ {unpaidFee} "
+"หลังจบกิจกรรม"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:659
 msgid "Change times"
 msgstr "เปลี่ยนเวลา"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "เรียกเก็บเงินจากบัตรที่บันทึกไว้ {cardCount} ใบ รวม {chargeAmountLabel} ใช่ไหม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:801
+#: src/components/organisms/PkRSVPSection.re.mjs:800
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "เรียกเก็บเงินจากบัตรที่บันทึกไว้ 1 ใบ รวม {chargeAmountLabel} ใช่ไหม"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:869
-#: src/components/organisms/PkRSVPSection.re.mjs:904
+#: src/components/organisms/PkRSVPSection.re.mjs:868
+#: src/components/organisms/PkRSVPSection.re.mjs:903
 msgid "Charge all payments"
 msgstr "เรียกเก็บเงินทั้งหมด"
 
@@ -567,16 +531,16 @@ msgstr "เรียกเก็บเงินไม่สำเร็จ"
 msgid "Charge payment"
 msgstr "เรียกเก็บเงิน"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:783
+#: src/components/organisms/PkRSVPSection.re.mjs:782
 msgid "Charging…"
 msgstr "กำลังเรียกเก็บเงิน…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:857
+#: src/components/organisms/EventStickyFooter.re.mjs:786
+#: src/components/organisms/EventStickyFooter.re.mjs:931
 msgid "Claim spot"
 msgstr "จองที่"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:729
+#: src/components/organisms/EventStickyFooter.re.mjs:782
 msgid "Claim spot · {0}"
 msgstr "จองสปอต · {0}"
 
@@ -584,7 +548,7 @@ msgstr "จองสปอต · {0}"
 msgid "Clear"
 msgstr "ล้าง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1306
+#: src/components/organisms/PkRSVPSection.re.mjs:1305
 msgid "Clear preview"
 msgstr "ล้างตัวอย่าง"
 
@@ -624,7 +588,7 @@ msgstr "มาเล่นกับเราสิ!"
 msgid "Complete Beginner"
 msgstr "ผู้เริ่มต้นสมบูรณ์"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#: src/components/organisms/StripePaymentEmbed.re.mjs:196
 msgid "Complete payment"
 msgstr "ชำระเงินให้เสร็จสิ้น"
 
@@ -632,12 +596,9 @@ msgstr "ชำระเงินให้เสร็จสิ้น"
 msgid "Complete your player profile"
 msgstr "กรอกข้อมูลโปรไฟล์นักกีฬาของคุณ"
 
-#: src/components/organisms/ProfileModal.re.mjs:335
-#~ msgid "Complete your profile"
-#~ msgstr "เติมข้อมูลโปรไฟล์ของคุณ"
-
 #: src/components/organisms/ProfileModal.re.mjs:329
-msgid "Complete your profile before sharing availability with players and hosts."
+msgid ""
+"Complete your profile before sharing availability with players and hosts."
 msgstr "กรอกข้อมูลโปรไฟล์ให้ครบก่อนแชร์ตารางว่างกับผู้เล่นและเจ้าภาพ"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
@@ -645,7 +606,7 @@ msgid "Computed rating"
 msgstr "เรตติ้งที่คำนวณแล้ว"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
 msgstr "ยืนยัน"
 
@@ -654,11 +615,11 @@ msgstr "ยืนยัน"
 msgid "Confirm move"
 msgstr "ยืนยันการย้าย"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:339
+#: src/components/organisms/EventStickyFooter.re.mjs:365
 msgid "Confirm payment"
 msgstr "ยืนยันการชำระเงิน"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:326
+#: src/components/organisms/StripePaymentEmbed.re.mjs:347
 msgid "Confirm your payment"
 msgstr "ยืนยันการชำระเงินของคุณ"
 
@@ -666,15 +627,15 @@ msgstr "ยืนยันการชำระเงินของคุณ"
 msgid "Confirmed"
 msgstr "ยืนยันแล้ว"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1104
+#: src/components/organisms/PkRSVPSection.re.mjs:1103
 msgid "Confirmed · {0}"
 msgstr "⊡ยืนยันแล้ว · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:391
+#: src/components/pages/PkEventPage.re.mjs:392
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/PkEventPage.re.mjs:1025
+#: src/components/pages/PkEventPage.re.mjs:1058
 msgid "copy event"
 msgstr "คัดลอกกิจกรรม"
 
@@ -696,7 +657,7 @@ msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "เชื่อมต่อ DUPR ไม่ได้ กรุณาลองใหม่อีกครั้งในอีกสักครู่"
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1413
+#: src/components/organisms/PkRSVPSection.re.mjs:1412
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 msgid "Court"
 msgstr "คอร์ท"
@@ -718,11 +679,11 @@ msgid "Court reservations"
 msgstr "การจองคอร์ท"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:786
+#: src/components/pages/PkEventPage.re.mjs:787
 msgid "Courts"
 msgstr "สนาม"
 
-#: src/components/pages/PkEventPage.re.mjs:478
+#: src/components/pages/PkEventPage.re.mjs:479
 msgid "Courts available"
 msgstr "คอร์ตที่ว่าง"
 
@@ -742,17 +703,27 @@ msgstr "สร้างอีเวนต์"
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "สร้างบัญชีได้ที่ mydupr.com หรือในแอป DUPR"
 
-#: src/components/pages/PkEventPage.re.mjs:410
-#~ msgid "Dallas Flash"
-#~ msgstr "ดัลลาส แฟลช"
+#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/EventStickyFooter.re.mjs:824
+msgid "Decline"
+msgstr "ปฏิเสธ"
 
-#: src/components/pages/PkEventPage.re.mjs:424
-#~ msgid "Dallas Flash Swag"
-#~ msgstr "สินค้าดัลลาส แฟลช"
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Decline invitation"
+msgstr "ปฏิเสธคำเชิญ"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "เรตติ้งที่แจ้งเอง"
+#: src/components/organisms/PkEventRsvp.re.mjs:174
+msgid "declined"
+msgstr "ปฏิเสธแล้ว"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1463
+msgid "Declined · {0}"
+msgstr "ปฏิเสธแล้ว · {0}"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Declining..."
+msgstr "กำลังปฏิเสธ..."
 
 #: src/components/organisms/MatchCardEdit.re.mjs:63
 #: src/components/organisms/MatchCard.re.mjs:462
@@ -763,10 +734,6 @@ msgstr "ลบการแข่งขัน"
 #: src/components/organisms/MatchCard.re.mjs:466
 msgid "Delete this match?"
 msgstr "ลบการแข่งขันนี้หรือไม่?"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:180
-#~ msgid "Deposit required to confirm your spot"
-#~ msgstr "ต้องวางเงินมัดจำเพื่อยืนยันที่นั่งของคุณ"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:526
 msgid "Disconnect DUPR"
@@ -796,7 +763,7 @@ msgstr "ยังไม่มีบัญชี DUPR?"
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1092
 msgid "Done editing"
 msgstr "แก้ไขเสร็จแล้ว"
 
@@ -804,8 +771,8 @@ msgstr "แก้ไขเสร็จแล้ว"
 msgid "doubles"
 msgstr "คู่"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:991
-#: src/components/organisms/PkRSVPSection.re.mjs:1008
+#: src/components/organisms/PkRSVPSection.re.mjs:990
+#: src/components/organisms/PkRSVPSection.re.mjs:1007
 #: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
@@ -816,24 +783,36 @@ msgstr "DUPR ไม่สามารถลงชื่อเข้าใช้�
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
 #: src/components/organisms/PkRSVPSection.re.mjs:299
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgid ""
+"DUPR couldn't confirm this player just now, so they can't join a DUPR event "
+"yet."
 msgstr "DUPR ยังยืนยันผู้เล่นคนนี้ไม่ได้ในขณะนี้ จึงยังเข้าร่วมอีเวนต์ DUPR ไม่ได้"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:81
-msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
-msgstr "DUPR ยังไม่ยืนยันบัญชีของคุณในขณะนี้ ลองอีกครั้งในอีกสักครู่ หรือเชื่อมต่อ DUPR ใหม่ในการตั้งค่า"
+msgid ""
+"DUPR didn't confirm your account just now. Try again in a moment, or "
+"reconnect DUPR in your settings."
+msgstr ""
+"DUPR ยังไม่ยืนยันบัญชีของคุณในขณะนี้ ลองอีกครั้งในอีกสักครู่ หรือเชื่อมต่อ DUPR ใหม่ในการตั้งค่า"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:101
 msgid "DUPR has restricted your account"
 msgstr "DUPR ได้จำกัดบัญชีของคุณ"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:104
-msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
-msgstr "DUPR ได้จำกัดบัญชีของคุณจากการเล่นที่นับคะแนน คุณจึงเข้าร่วมอีเวนต์ DUPR ไม่ได้ ติดต่อฝ่ายสนับสนุนของ DUPR เพื่อขอความช่วยเหลือ"
+msgid ""
+"DUPR has restricted your account from rated play, so you can't join DUPR "
+"events. Contact DUPR support for help."
+msgstr ""
+"DUPR ได้จำกัดบัญชีของคุณจากการเล่นที่นับคะแนน คุณจึงเข้าร่วมอีเวนต์ DUPR ไม่ได้ "
+"ติดต่อฝ่ายสนับสนุนของ DUPR เพื่อขอความช่วยเหลือ"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:369
-msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
-msgstr "DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"
+msgid ""
+"DUPR hasn't confirmed this account in the last day. It's checked again when "
+"you join a DUPR event."
+msgstr ""
+"DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:392
 msgid "DUPR ID"
@@ -853,16 +832,22 @@ msgid "DUPR login"
 msgstr "เข้าสู่ระบบ DUPR"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:186
-msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
-msgstr "DUPR ต้องการให้คุณตั้งค่าบัญชีให้เสร็จก่อนจึงจะเชื่อมโยงได้ ทำตามขั้นตอนในแผง DUPR แล้วลงชื่อเข้าใช้อีกครั้ง"
+msgid ""
+"DUPR needs you to finish setting up your account before it can be linked. "
+"Follow the steps in the DUPR panel, then sign in again."
+msgstr ""
+"DUPR ต้องการให้คุณตั้งค่าบัญชีให้เสร็จก่อนจึงจะเชื่อมโยงได้ ทำตามขั้นตอนในแผง DUPR "
+"แล้วลงชื่อเข้าใช้อีกครั้ง"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:363
-msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
+msgid ""
+"DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr "DUPR จำกัดบัญชีนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
 #: src/components/organisms/PkRSVPSection.re.mjs:297
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgid ""
+"DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr "DUPR จำกัดผู้เล่นคนนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:87
@@ -873,11 +858,11 @@ msgstr "การตั้งค่า DUPR"
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: src/components/pages/PkEventPage.re.mjs:1018
+#: src/components/pages/PkEventPage.re.mjs:1051
 msgid "edit event"
 msgstr "แก้ไขกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1092
 msgid "Edit in place"
 msgstr "แก้ไขในหน้านี้"
 
@@ -885,11 +870,11 @@ msgstr "แก้ไขในหน้านี้"
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/pages/PkEventPage.re.mjs:668
+#: src/components/pages/PkEventPage.re.mjs:669
 msgid "Edit notes from the host"
 msgstr "แก้ไขหมายเหตุจากผู้จัด"
 
-#: src/components/pages/PkEventPage.re.mjs:1072
+#: src/components/pages/PkEventPage.re.mjs:1105
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr "ช่องที่แก้ไขได้จะไฮไลต์ไว้ด้านล่าง คลิกเพื่อแก้ไข"
 
@@ -902,12 +887,10 @@ msgid "Email address"
 msgstr "ที่อยู่อีเมล"
 
 #: src/components/organisms/ProfileModal.re.mjs:304
-msgid "Email address is unavailable. Please use a different email or login with the email you are trying to use here."
+msgid ""
+"Email address is unavailable. Please use a different email or login with the "
+"email you are trying to use here."
 msgstr "ที่อยู่อีเมลนี้ไม่ว่าง กรุณาใช้อีเมลอื่นหรือเข้าสู่ระบบด้วยอีเมลที่คุณกำลังพยายามใช้ที่นี่"
-
-#: src/components/organisms/ProfileModal.re.mjs:303
-#~ msgid "Email cannot be changed"
-#~ msgstr "ไม่สามารถเปลี่ยนอีเมลได้"
 
 #: src/components/organisms/ProfileModal.re.mjs:115
 msgid "Email is required"
@@ -925,12 +908,12 @@ msgstr "ป้อนคะแนนแมตช์"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "คะแนนเท่ากัน — จะถูกบันทึกเป็นเสมอ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1274
+#: src/components/organisms/PkRSVPSection.re.mjs:1273
 msgid "Evaluating pending requests…"
 msgstr "กำลังประเมินคำขอที่รอดำเนินการ…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:563
-#: src/components/organisms/PkRSVPSection.re.mjs:657
+#: src/components/organisms/PkRSVPSection.re.mjs:562
+#: src/components/organisms/PkRSVPSection.re.mjs:656
 msgid "even"
 msgstr "เท่าเทียม"
 
@@ -956,7 +939,7 @@ msgstr "ต้องระบุวันที่กิจกรรม"
 msgid "Event filters"
 msgstr "ตัวกรองกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:1446
+#: src/components/pages/PkEventPage.re.mjs:1499
 msgid "Event not found"
 msgstr "ไม่พบกิจกรรม"
 
@@ -977,8 +960,8 @@ msgstr "กิจกรรม"
 msgid "Everyone reviewed"
 msgstr "ตรวจสอบครบทุกคนแล้ว"
 
-#: src/components/organisms/PkEventRow.re.mjs:129
-#: src/components/organisms/EventStickyFooter.re.mjs:237
+#: src/components/organisms/PkEventRow.re.mjs:147
+#: src/components/organisms/EventStickyFooter.re.mjs:263
 msgid "External event"
 msgstr "กิจกรรมภายนอก"
 
@@ -991,19 +974,16 @@ msgstr "หญิง"
 msgid "Filtered by date"
 msgstr "กรองตามวันที่"
 
-#: src/components/organisms/ProfileModal.re.mjs:363
-#~ msgid "For event updates and notifications"
-#~ msgstr "สำหรับการอัปเดตและการแจ้งเตือนกิจกรรม"
-
 #: src/components/organisms/ProfileModal.re.mjs:380
-msgid "For event updates and notifications. We'll email you a link to confirm it."
+msgid ""
+"For event updates and notifications. We'll email you a link to confirm it."
 msgstr "สำหรับการอัปเดตกิจกรรมและการแจ้งเตือน เราจะส่งลิงก์ยืนยันไปทางอีเมล"
 
-#: src/components/pages/PkEventPage.re.mjs:412
+#: src/components/pages/PkEventPage.re.mjs:413
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/organisms/ClubEventsList.re.mjs:584
+#: src/components/organisms/ClubEventsList.re.mjs:585
 msgid "Friday"
 msgstr "วันศุกร์"
 
@@ -1020,18 +1000,13 @@ msgstr "ไม่ได้ระบุเพศ"
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:481
 msgid "Hide location details"
 msgstr "ซ่อนรายละเอียดสถานที่"
 
 #: src/components/atoms/EventTag.re.mjs:40
 msgid "Highly skilled players"
 msgstr "ผู้เล่นที่มีทักษะสูงมาก"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:432
-#: src/components/pages/PkEventPage.re.mjs:691
-#~ msgid "Host"
-#~ msgstr "ผู้จัด"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:558
 msgid "Host an event at this time"
@@ -1041,13 +1016,19 @@ msgstr "จัดกิจกรรมในช่วงเวลานี้"
 msgid "Host event"
 msgstr "จัดกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:336
+#: src/components/pages/PkEventPage.re.mjs:337
 msgid "Hosted by"
 msgstr "จัดโดย"
 
 #: src/components/organisms/ProfileModal.re.mjs:503
 msgid "How other players will see you"
 msgstr "สิ่งที่ผู้เล่นคนอื่นจะเห็น"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:471
+msgid ""
+"If you have paid another way, the organizer can approve your request "
+"manually."
+msgstr "หากคุณชำระเงินด้วยวิธีอื่นแล้ว ผู้จัดสามารถอนุมัติคำขอของคุณด้วยตนเองได้"
 
 #: src/components/molecules/LevelPicker.re.mjs:32
 #: src/components/molecules/SkillDistributionChart.re.mjs:35
@@ -1075,13 +1056,13 @@ msgstr "เชิญ {0}"
 msgid "Invite players"
 msgstr "เชิญผู้เล่น"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "เชิญเข้าร่วม {0}"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:269
 msgid "Invite to {eventTitle}"
 msgstr "เชิญเข้า {eventTitle}"
+
+#: src/components/organisms/PkEventRow.re.mjs:317
+msgid "Invited"
+msgstr "เชิญแล้ว"
 
 #: src/components/organisms/EventInvites.re.mjs:645
 msgid "Invited and potential players"
@@ -1091,27 +1072,33 @@ msgstr "ผู้เล่นที่ได้รับเชิญและผ
 msgid "Invited players have moved into the event's invited list."
 msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายชื่อผู้รับเชิญของกิจกรรมแล้ว"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
-#~ msgid "Invited players have moved into the event’s invited list."
-#~ msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายการผู้รับเชิญของกิจกรรมแล้ว"
-
 #: src/components/organisms/EventInvites.re.mjs:495
 msgid "Invites · {0}"
 msgstr "คำเชิญ · {0}"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
-msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
-msgstr "ผู้จัดมีกิจกรรมที่เหมือนกับกิจกรรมที่จะรวมอยู่แล้ว ให้ใช้ชื่อของกิจกรรมอื่น หรือยกเลิกกิจกรรมนั้นก่อน"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid ""
+"It is saved now, not charged: the organizer charges {amountLabel} after the "
+"event."
+msgstr "ระบบบันทึกไว้เท่านั้น ยังไม่เรียกเก็บเงิน ผู้จัดจะเรียกเก็บ {amountLabel} หลังจบกิจกรรม"
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid ""
+"It is saved now, not charged: the organizer charges the fee after the event."
+msgstr "ระบบบันทึกไว้เท่านั้น ยังไม่เรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
+
+#: src/components/organisms/ClubEventsMerge.re.mjs:232
+msgid ""
+"Its host already has an event just like the merged one would be. Take "
+"another event's title, or cancel that one first."
+msgstr ""
+"ผู้จัดมีกิจกรรมที่เหมือนกับกิจกรรมที่จะรวมอยู่แล้ว ให้ใช้ชื่อของกิจกรรมอื่น หรือยกเลิกกิจกรรมนั้นก่อน"
+
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Join"
 msgstr "เข้าร่วม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:195
-#~ msgid "Join on {externalSource}"
-#~ msgstr "เข้าร่วมผ่าน {externalSource}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:242
+#: src/components/organisms/EventStickyFooter.re.mjs:268
 msgid "Join on {externalSource2}"
 msgstr "เข้าร่วมผ่าน {externalSource2}"
 
@@ -1119,19 +1106,19 @@ msgstr "เข้าร่วมผ่าน {externalSource2}"
 msgid "Join this event to take part in the chat"
 msgstr "เข้าร่วมอีเวนต์นี้เพื่อร่วมแชท"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:857
+#: src/components/organisms/EventStickyFooter.re.mjs:931
 msgid "Join waitlist"
 msgstr "เข้าร่วมรายการรอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:726
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Join waitlist (#{0})"
 msgstr "เข้าร่วมรายชื่อคอย (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:432
+#: src/components/organisms/EventStickyFooter.re.mjs:483
 msgid "Join with saved card"
 msgstr "เข้าร่วมด้วยบัตรที่บันทึกไว้"
 
-#: src/components/organisms/PkEventRow.re.mjs:255
+#: src/components/organisms/PkEventRow.re.mjs:273
 msgid "Joined"
 msgstr "เข้าร่วมแล้ว"
 
@@ -1143,7 +1130,7 @@ msgstr "เข้าร่วมจากรายชื่อคอย"
 msgid "joined the event"
 msgstr "เข้าร่วมกิจกรรม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:481
 msgid "Joining..."
 msgstr "กำลังเข้าร่วม..."
 
@@ -1171,21 +1158,21 @@ msgstr "รอบที่แล้ว"
 msgid "Last synced"
 msgstr "ซิงค์ล่าสุด"
 
-#: src/components/organisms/PkEventRow.re.mjs:621
+#: src/components/organisms/PkEventRow.re.mjs:626
 msgid "Leave"
 msgstr "ออก"
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
-#: src/components/organisms/EventStickyFooter.re.mjs:680
-#: src/components/organisms/EventStickyFooter.re.mjs:808
+#: src/components/organisms/PkEventRow.re.mjs:1018
+#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:882
 msgid "Leave event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:680
+#: src/components/organisms/EventStickyFooter.re.mjs:733
 msgid "Leave waitlist"
 msgstr "ออกจากรายชื่อรอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:679
+#: src/components/organisms/EventStickyFooter.re.mjs:732
 msgid "Leaving..."
 msgstr "กำลังออก..."
 
@@ -1193,7 +1180,7 @@ msgstr "กำลังออก..."
 msgid "left the event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:555
+#: src/components/pages/PkEventPage.re.mjs:556
 msgid "less"
 msgstr "ย่อ"
 
@@ -1201,14 +1188,18 @@ msgstr "ย่อ"
 msgid "Level"
 msgstr "ระดับ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:743
-#: src/components/organisms/PkRSVPSection.re.mjs:764
+#: src/components/organisms/PkRSVPSection.re.mjs:742
+#: src/components/organisms/PkRSVPSection.re.mjs:763
 msgid "LEVEL RESTRICTION"
 msgstr "ข้อจำกัดระดับ"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
-msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
-msgstr "เชื่อมต่อบัญชี DUPR เพื่อใช้เรตติ้ง DUPR ที่ยืนยันแล้วที่นี่ ระหว่างที่เชื่อมต่ออยู่ ระบบจะใช้แทนเรตติ้งที่คุณประเมินเอง"
+msgid ""
+"Link your DUPR account to use your verified DUPR rating here. While it's "
+"linked, it replaces your self-rating."
+msgstr ""
+"เชื่อมต่อบัญชี DUPR เพื่อใช้เรตติ้ง DUPR ที่ยืนยันแล้วที่นี่ ระหว่างที่เชื่อมต่ออยู่ "
+"ระบบจะใช้แทนเรตติ้งที่คุณประเมินเอง"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1226,15 +1217,15 @@ msgstr "กำลังเชื่อมต่อบัญชีของคุ
 msgid "Loading DUPR…"
 msgstr "กำลังโหลด DUPR…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:327
-#: src/components/organisms/EventStickyFooter.re.mjs:339
-#: src/components/organisms/EventStickyFooter.re.mjs:395
-#: src/components/organisms/EventStickyFooter.re.mjs:434
-#: src/components/organisms/EventStickyFooter.re.mjs:475
+#: src/components/organisms/EventStickyFooter.re.mjs:353
+#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:485
+#: src/components/organisms/EventStickyFooter.re.mjs:528
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
-#: src/components/pages/PkEventPage.re.mjs:510
+#: src/components/pages/PkEventPage.re.mjs:511
 msgid "Location"
 msgstr "สถานที่"
 
@@ -1264,7 +1255,7 @@ msgstr "ระบุว่าว่าง"
 msgid "Matches will be submitted to DUPR."
 msgstr "การแข่งขันจะถูกส่งไปยัง DUPR"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1000
+#: src/components/organisms/PkRSVPSection.re.mjs:999
 msgid "MEDIAN"
 msgstr "มัธยฐาน"
 
@@ -1301,11 +1292,11 @@ msgstr "ส่งข้อความถึงทุกคนในอีเว
 msgid "Minimum event level"
 msgstr "ระดับกิจกรรมขั้นต่ำ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:570
+#: src/components/organisms/PkRSVPSection.re.mjs:569
 msgid "mixed"
 msgstr "หลากหลาย"
 
-#: src/components/organisms/ClubEventsList.re.mjs:572
+#: src/components/organisms/ClubEventsList.re.mjs:573
 msgid "Monday"
 msgstr "วันจันทร์"
 
@@ -1322,7 +1313,7 @@ msgstr "เช้า"
 msgid "Move to Pending List"
 msgstr "ย้ายไปรายชื่อรอ"
 
-#: src/components/organisms/ClubEventsList.re.mjs:597
+#: src/components/organisms/ClubEventsList.re.mjs:598
 msgid "Next {dayName}"
 msgstr "สัปดาห์หน้า{dayName}"
 
@@ -1338,7 +1329,7 @@ msgstr "ไม่มีคอร์ทที่ {venue} ที่ครอบค
 msgid "No court is currently available for an entire selected window."
 msgstr "ขณะนี้ไม่มีคอร์ตว่างตลอดช่วงเวลาที่เลือก"
 
-#: src/components/pages/PkEventPage.re.mjs:478
+#: src/components/pages/PkEventPage.re.mjs:479
 msgid "No courts available"
 msgstr "ไม่มีคอร์ทว่าง"
 
@@ -1371,7 +1362,7 @@ msgstr "ไม่พบผู้เล่น"
 msgid "No restriction on skill level. Open to all players."
 msgstr "ไม่จำกัดระดับทักษะ เปิดให้ผู้เล่นทุกคน"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:807
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "No saved cards are waiting to be charged."
 msgstr "ไม่มีบัตรที่บันทึกไว้รอการเรียกเก็บเงิน"
 
@@ -1390,7 +1381,7 @@ msgstr "ยังไม่ได้เชื่อมต่อ"
 
 #: src/components/organisms/ProfileModal.re.mjs:601
 #: src/components/organisms/DuprJoinGate.re.mjs:37
-#: src/components/organisms/StripePaymentEmbed.re.mjs:350
+#: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr "ไม่ใช่ตอนนี้"
 
@@ -1402,8 +1393,8 @@ msgstr "ไม่ได้ระบุ"
 msgid "Not yet rated"
 msgstr "ยังไม่มีเรตติ้ง"
 
-#: src/components/pages/PkEventPage.re.mjs:667
-#: src/components/pages/PkEventPage.re.mjs:676
+#: src/components/pages/PkEventPage.re.mjs:668
+#: src/components/pages/PkEventPage.re.mjs:677
 msgid "Notes from the host"
 msgstr "หมายเหตุจากผู้จัด"
 
@@ -1411,21 +1402,21 @@ msgstr "หมายเหตุจากผู้จัด"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
-#~ msgid "Official Dallash Flash T-Shirts and Ball Caps — awarded to the top 4 men and top 4 women players"
-#~ msgstr "เสื้อยืดและหมวก Dallash Flash อย่างเป็นทางการ — มอบให้แก่นักกีฬาชายและหญิง 4 อันดับแรก"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:668
+#: src/components/organisms/EventStickyFooter.re.mjs:721
 msgid "On waitlist"
 msgstr "อยู่ในรายชื่อรอ"
 
 #: src/components/organisms/ClubEventsMerge.re.mjs:234
-msgid "One of these events was cancelled or already merged. Refresh and try again."
+msgid ""
+"One of these events was cancelled or already merged. Refresh and try again."
 msgstr "มีกิจกรรมที่ถูกยกเลิกหรือรวมไปแล้ว กรุณารีเฟรชแล้วลองอีกครั้ง"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:125
-msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
-msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมอีเวนต์นี้ได้ สมัคร DUPR+ ในแอป DUPR แล้วลองอีกครั้ง"
+msgid ""
+"Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try "
+"again."
+msgstr ""
+"เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมอีเวนต์นี้ได้ สมัคร DUPR+ ในแอป DUPR แล้วลองอีกครั้ง"
 
 #: src/components/atoms/EventTag.re.mjs:52
 msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
@@ -1439,11 +1430,7 @@ msgstr "เฉพาะผู้จัดและสมาชิกเต็ม
 msgid "Only the club's owner and full members can merge its events."
 msgstr "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่รวมกิจกรรมได้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:203
-#~ msgid "Open {externalSource}"
-#~ msgstr "เปิด {externalSource}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:250
+#: src/components/organisms/EventStickyFooter.re.mjs:276
 msgid "Open {externalSource2}"
 msgstr "เปิด {externalSource2}"
 
@@ -1476,21 +1463,13 @@ msgstr "สถานที่อื่นในเวลานี้"
 msgid "Other times at {venue}"
 msgstr "เวลาอื่นที่ {venue}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:851
+#: src/components/organisms/PkRSVPSection.re.mjs:850
 msgid "Participants"
 msgstr "ผู้เข้าร่วม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:194
-#~ msgid "Pay {0}"
-#~ msgstr "ชำระ {0}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:442
+#: src/components/organisms/EventStickyFooter.re.mjs:495
 msgid "Pay {payAmount}"
 msgstr "ชำระ {payAmount}"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:294
-#~ msgid "Pay {priceStr}"
-#~ msgstr "ชำระเงิน {priceStr}"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Pay now"
@@ -1500,10 +1479,6 @@ msgstr "ชำระเงินตอนนี้"
 msgid "Payment authorized"
 msgstr "ชำระเงินได้รับอนุมัติแล้ว"
 
-#: src/components/atoms/PaymentIndicator.re.mjs:73
-#~ msgid "Payment captured"
-#~ msgstr "ชำระเงินสำเร็จแล้ว"
-
 #: src/components/atoms/PaymentIndicator.re.mjs:74
 msgid "Payment charged"
 msgstr "เรียกเก็บเงินแล้ว"
@@ -1512,19 +1487,19 @@ msgstr "เรียกเก็บเงินแล้ว"
 msgid "Payment failed"
 msgstr "การชำระเงินล้มเหลว"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:454
+#: src/components/organisms/EventStickyFooter.re.mjs:507
 msgid "Payment required to confirm your spot"
 msgstr "ต้องชำระเงินเพื่อยืนยันที่นั่งของคุณ"
 
-#: src/components/organisms/PkEventRow.re.mjs:294
+#: src/components/organisms/PkEventRow.re.mjs:312
 msgid "Pending"
 msgstr "รอการอนุมัติ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1241
+#: src/components/organisms/PkRSVPSection.re.mjs:1240
 msgid "Pending · {0}"
 msgstr "รอดำเนินการ · {0}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:546
+#: src/components/organisms/EventStickyFooter.re.mjs:599
 msgid "Pending approval"
 msgstr "รอการอนุมัติ"
 
@@ -1536,7 +1511,7 @@ msgstr "เลือกช่วงเวลาเพื่อจัดกิจ
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1291
+#: src/components/organisms/PkRSVPSection.re.mjs:1290
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
 
@@ -1544,14 +1519,10 @@ msgstr "กำลังเพิ่มในรายชื่อรอ…"
 msgid "Play today"
 msgstr "เล่นวันนี้"
 
-#: src/components/organisms/PkEventRow.re.mjs:148
-#: src/components/organisms/PkEventRow.re.mjs:219
+#: src/components/organisms/PkEventRow.re.mjs:166
+#: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
 msgstr "ผู้เล่น"
-
-#: src/components/organisms/MiniEventRsvp.re.mjs:57
-#~ msgid "Player"
-#~ msgstr "ผู้เล่น"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:431
 msgid "Player availability heatmap"
@@ -1561,36 +1532,24 @@ msgstr "แผนที่ความพร้อมของผู้เล่
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
 msgstr "การกระจายระดับผู้เล่นตั้งแต่ DUPR 2.0 ถึง 8.0 DUPR สูงสุดของคอร์ตคือ {0}"
 
-#: src/components/molecules/SkillDistributionChart.re.mjs:153
-#~ msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {topSkill}."
-#~ msgstr "การกระจายระดับผู้เล่นจาก DUPR 2.0 ถึง 8.0 คอร์ทระดับสูงสุดมี DUPR {topSkill}"
-
-#: src/components/organisms/PkEventRow.re.mjs:149
-#: src/components/organisms/PkEventRow.re.mjs:220
+#: src/components/organisms/PkEventRow.re.mjs:167
+#: src/components/organisms/PkEventRow.re.mjs:238
 msgid "players"
 msgstr "ผู้เล่น"
 
-#: src/components/pages/PkEventPage.re.mjs:639
+#: src/components/pages/PkEventPage.re.mjs:640
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:182
-#~ msgid "Please save your card again"
-#~ msgstr "กรุณาบันทึกบัตรของคุณอีกครั้ง"
-
-#: src/components/organisms/ProfileModal.re.mjs:397
-#~ msgid "Prefer not to say"
-#~ msgstr "ไม่ต้องการระบุ"
-
-#: src/components/pages/PkEventPage.re.mjs:614
+#: src/components/pages/PkEventPage.re.mjs:615
 msgid "Presented by"
 msgstr "นำเสนอโดย"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1282
+#: src/components/organisms/PkRSVPSection.re.mjs:1281
 msgid "Preview Smart RSVP"
 msgstr "ดูตัวอย่าง Smart RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1282
+#: src/components/organisms/PkRSVPSection.re.mjs:1281
 msgid "Previewing…"
 msgstr "กำลังแสดงตัวอย่าง…"
 
@@ -1639,19 +1598,20 @@ msgid "Recreational"
 msgstr "นันทนาการ"
 
 #: src/components/atoms/EventTag.re.mjs:54
-msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
+msgid ""
+"Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
 
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: src/components/pages/PkEventPage.re.mjs:1249
+#: src/components/pages/PkEventPage.re.mjs:1297
 msgid "Refresh event details"
 msgstr "รีเฟรชรายละเอียดกิจกรรม"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1249
+#: src/components/pages/PkEventPage.re.mjs:1297
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
@@ -1668,17 +1628,9 @@ msgstr "คืนเงินและนำออก"
 msgid "Refund payment"
 msgstr "คืนเงิน"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:182
-#~ msgid "Release spot"
-#~ msgstr "ปล่อยสปอต"
-
 #: src/components/shared/PullToRefresh.re.mjs:244
 msgid "Release to refresh"
 msgstr "ปล่อยเพื่อรีเฟรช"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:182
-#~ msgid "Releasing..."
-#~ msgstr "กำลังปล่อย..."
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:249
 msgid "Remove"
@@ -1701,11 +1653,11 @@ msgstr "ลบการยืนยันนี้"
 msgid "Repeat"
 msgstr "ซ้ำ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:747
+#: src/components/organisms/PkRSVPSection.re.mjs:746
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "ต้องการ: DUPR {minDuprStr} ขึ้นไป"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:767
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "ต้องมี DUPR {minDuprStr} ขึ้นไปจึงเข้าร่วมได้"
 
@@ -1714,8 +1666,12 @@ msgid "Reserve"
 msgstr "จอง"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:60
-msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
-msgstr "ผลการแข่งขันจากอีเวนต์นี้จะถูกส่งไปยัง DUPR ดังนั้นเฉพาะผู้เล่นที่เชื่อมต่อบัญชี DUPR แล้วจึงจะเข้าร่วมได้ เชื่อมต่อบัญชีของคุณด้านล่าง แล้วคุณก็พร้อมเข้าร่วม"
+msgid ""
+"Results from this event are sent to DUPR, so only players with a linked DUPR "
+"account can join. Link yours below, then you're in."
+msgstr ""
+"ผลการแข่งขันจากอีเวนต์นี้จะถูกส่งไปยัง DUPR ดังนั้นเฉพาะผู้เล่นที่เชื่อมต่อบัญชี DUPR "
+"แล้วจึงจะเข้าร่วมได้ เชื่อมต่อบัญชีของคุณด้านล่าง แล้วคุณก็พร้อมเข้าร่วม"
 
 #: src/components/atoms/EventTag.re.mjs:46
 msgid "Results will be submitted to competitive ratings."
@@ -1725,7 +1681,7 @@ msgstr "ผลการแข่งขันจะถูกส่งไปยั
 msgid "Retry charge"
 msgstr "ลองเรียกเก็บเงินอีกครั้ง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1257
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Review {0} pending requests with swipe cards"
 msgstr "ตรวจสอบ {0} คำขอที่รอดำเนินการด้วยการสไวป์การ์ด"
 
@@ -1750,11 +1706,7 @@ msgstr "จับคู่แบบพบกันหมด"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1095
-#~ msgid "Run Smart RSVP (best-fit, test)"
-#~ msgstr "เรียกใช้ Smart RSVP (จับคู่ดีที่สุด, ทดสอบ)"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:1274
+#: src/components/organisms/PkRSVPSection.re.mjs:1273
 msgid "Run Smart RSVP now"
 msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 
@@ -1762,7 +1714,7 @@ msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 msgid "Same as your last invite. Write this one for them."
 msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
-#: src/components/organisms/ClubEventsList.re.mjs:587
+#: src/components/organisms/ClubEventsList.re.mjs:588
 msgid "Saturday"
 msgstr "วันเสาร์"
 
@@ -1770,20 +1722,22 @@ msgstr "วันเสาร์"
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/components/organisms/ProfileModal.re.mjs:429
-#~ msgid "Save & Join Event"
-#~ msgstr "บันทึกและเข้าร่วมกิจกรรม"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a card to claim your spot"
+msgstr "บันทึกบัตรเพื่อรับสิทธิ์ของคุณ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:395
+#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
 msgid "Save a different card"
 msgstr "บันทึกบัตรใบอื่น"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:436
+#: src/components/organisms/EventStickyFooter.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr "บันทึกบัตร"
 
-#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:670
 msgid "Save notes"
 msgstr "บันทึกหมายเหตุ"
 
@@ -1794,15 +1748,6 @@ msgstr "บันทึกโปรไฟล์"
 #: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "บันทึกคะแนน"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
-msgid "Save your card"
-msgstr "บันทึกบัตรของคุณ"
-
-#: src/components/organisms/MatchCardEdit.re.mjs:184
-#: src/components/organisms/MatchCardEdit.re.mjs:221
-#~ msgid "Score"
-#~ msgstr "คะแนน"
 
 #: src/components/organisms/ClubEventsList.re.mjs:259
 msgid "Select {0}"
@@ -1825,10 +1770,6 @@ msgstr "เลือกแล้ว: {0}"
 msgid "Self-rated"
 msgstr "ประเมินตนเอง"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "ให้คะแนนตัวเอง"
-
 #: src/components/molecules/SkillDistributionChart.re.mjs:47
 msgid "Semi-Pro"
 msgstr "กึ่งอาชีพ"
@@ -1846,7 +1787,7 @@ msgstr "ส่งข้อความ"
 msgid "Sending…"
 msgstr "กำลังส่ง…"
 
-#: src/components/organisms/PkEventRsvp.re.mjs:168
+#: src/components/organisms/PkEventRsvp.re.mjs:170
 msgid "sent"
 msgstr "ส่งแล้ว"
 
@@ -1854,29 +1795,35 @@ msgstr "ส่งแล้ว"
 msgid "Set your time"
 msgstr "ตั้งเวลาของคุณ"
 
-#: src/components/pages/PkEventPage.re.mjs:391
+#: src/components/pages/PkEventPage.re.mjs:392
 msgid "Share"
 msgstr "แชร์"
 
 #: src/components/organisms/ProfileModal.re.mjs:553
-msgid "Share a little about yourself so organizers or other players can see why they should invite you."
+msgid ""
+"Share a little about yourself so organizers or other players can see why "
+"they should invite you."
 msgstr "แนะนำตัวเองเล็กน้อยเพื่อให้ผู้จัดหรือผู้เล่นคนอื่นรู้ว่าทำไมควรเชิญคุณ"
-
-#: src/components/organisms/PkEventMessages.re.mjs:455
-#~ msgid "Show all {0} items"
-#~ msgstr "แสดงทั้งหมด {0} รายการ"
 
 #: src/components/organisms/PkEventMessages.re.mjs:360
 msgid "Show less"
 msgstr "แสดงน้อยลง"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:481
 msgid "Show location details"
 msgstr "แสดงรายละเอียดสถานที่"
 
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+msgid "Sign in to answer this invitation."
+msgstr "ลงชื่อเข้าใช้เพื่อตอบรับคำเชิญนี้"
+
 #: src/components/organisms/DuprConnectCard.re.mjs:453
-msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
-msgstr "ลงชื่อเข้าใช้ DUPR เพื่อเชื่อมต่อบัญชีของคุณ เราจัดเก็บเฉพาะ DUPR ID และเรตติ้งของคุณ — ไม่เก็บรหัสผ่าน DUPR"
+msgid ""
+"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+"never your DUPR password."
+msgstr ""
+"ลงชื่อเข้าใช้ DUPR เพื่อเชื่อมต่อบัญชีของคุณ เราจัดเก็บเฉพาะ DUPR ID และเรตติ้งของคุณ — "
+"ไม่เก็บรหัสผ่าน DUPR"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
@@ -1898,20 +1845,23 @@ msgstr "ข้าม"
 msgid "Skip {0}"
 msgstr "ข้าม {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:718
+#: src/components/organisms/PkRSVPSection.re.mjs:717
 msgid "SMART RSVP"
 msgstr "SMART RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1304
-msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
+#: src/components/organisms/PkRSVPSection.re.mjs:1303
+msgid ""
+"Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "Smart RSVP จะรับ {0} จาก {1} คำขอที่รอดำเนินการ โดยทำเครื่องหมายไว้ด้านล่าง"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1291
+#: src/components/organisms/PkRSVPSection.re.mjs:1290
 msgid "Smart Waitlist"
 msgstr "รายชื่อรอแบบสมาร์ท"
 
 #: src/components/organisms/ClubEventsMerge.re.mjs:218
-msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
+msgid ""
+"Someone has been charged for one of these events. Refund the charge first, "
+"then merge."
 msgstr "มีคนถูกเรียกเก็บเงินในกิจกรรมหนึ่งแล้ว ให้คืนเงินก่อน แล้วจึงรวม"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
@@ -1923,23 +1873,17 @@ msgstr "เกิดข้อผิดพลาด โปรดลองอี�
 msgid "SORTED BY START TIME"
 msgstr "เรียงตามเวลาเริ่มต้น"
 
-#: src/components/pages/TopPlayerAwardsBanner.re.mjs:175
-#~ msgid "Sponsor logo"
-#~ msgstr "โลโก้สปอนเซอร์"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:173
-#~ msgid "Spot held — pay to confirm"
-#~ msgstr "จองสปอตแล้ว — ชำระเงินเพื่อยืนยัน"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:1061
+#: src/components/organisms/PkRSVPSection.re.mjs:1060
 msgid "SPREAD"
 msgstr "การกระจาย"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:286
-msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:311
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
 msgstr "ไม่สามารถโหลด Stripe ได้ ตรวจสอบการเชื่อมต่อหรือปิดตัวบล็อกเนื้อหา แล้วลองใหม่อีกครั้ง"
 
-#: src/components/organisms/ClubEventsList.re.mjs:569
+#: src/components/organisms/ClubEventsList.re.mjs:570
 msgid "Sunday"
 msgstr "วันอาทิตย์"
 
@@ -1955,7 +1899,7 @@ msgstr "สไวป์ซ้ายเพื่อเก็บไว้ · ข�
 msgid "Swipe left to skip · right to invite"
 msgstr "สไลด์ซ้ายเพื่อข้าม · ขวาเพื่อเชิญ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1255
+#: src/components/organisms/PkRSVPSection.re.mjs:1254
 msgid "Swipe review"
 msgstr "ตรวจสอบด้วยการสไวป์"
 
@@ -1996,54 +1940,94 @@ msgid "That DUPR sign-in has expired. Please try again."
 msgstr "การลงชื่อเข้าใช้ DUPR หมดอายุแล้ว กรุณาลองใหม่อีกครั้ง"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
-msgid "The card form could not be loaded. Check your connection or turn off any content blocker, then try again."
-msgstr "ไม่สามารถโหลดแบบฟอร์มบัตรได้ ตรวจสอบการเชื่อมต่อหรือปิดตัวบล็อกเนื้อหา แล้วลองใหม่อีกครั้ง"
+msgid ""
+"The card form could not be loaded. Check your connection or turn off any "
+"content blocker, then try again."
+msgstr ""
+"ไม่สามารถโหลดแบบฟอร์มบัตรได้ ตรวจสอบการเชื่อมต่อหรือปิดตัวบล็อกเนื้อหา แล้วลองใหม่อีกครั้ง"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "ไม่สามารถโหลดแบบฟอร์มบัตรได้ ปิดหน้านี้แล้วลองใหม่อีกครั้ง"
 
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+msgid ""
+"The event's organizers will see that you declined. You can still join later "
+"if there's room."
+msgstr "ผู้จัดงานจะเห็นว่าคุณปฏิเสธ คุณยังเข้าร่วมภายหลังได้หากยังมีที่ว่าง"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+msgid "The invitation couldn't be declined. Try again."
+msgstr "ไม่สามารถปฏิเสธคำเชิญนี้ได้ ลองอีกครั้ง"
+
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:467
-msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
-msgstr "การแข่งขันนี้จะถูกลบออกจากรอบนี้ คุณสามารถกู้คืนการแข่งขันที่กำหนดไว้เดิมได้โดยใช้ไอคอนรีเซ็ตรอบ"
+msgid ""
+"The match will be removed from this round. You can restore the originally "
+"scheduled matches using the round reset icon."
+msgstr ""
+"การแข่งขันนี้จะถูกลบออกจากรอบนี้ คุณสามารถกู้คืนการแข่งขันที่กำหนดไว้เดิมได้โดยใช้ไอคอนรีเซ็ตรอบ"
 
 #: src/components/organisms/ClubEventsMerge.re.mjs:374
-msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
-msgstr "กิจกรรมที่รวมแล้วจะใช้ชื่อ ผู้จัด และการตั้งค่าของกิจกรรมหนึ่ง ทุกคนจะย้ายไปที่นั่น และเลิกทำได้ภายหลัง"
+msgid ""
+"The merged event takes one event's title, host and settings; everyone moves "
+"onto it. You can undo it afterwards."
+msgstr ""
+"กิจกรรมที่รวมแล้วจะใช้ชื่อ ผู้จัด และการตั้งค่าของกิจกรรมหนึ่ง ทุกคนจะย้ายไปที่นั่น "
+"และเลิกทำได้ภายหลัง"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:383
-msgid "The organizer could not charge {declinedAmount} to your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
-msgstr "ผู้จัดไม่สามารถเรียกเก็บ {declinedAmount} จากบัตรที่คุณบันทึกไว้ได้ กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "The new card replaces the one on file for this event."
+msgstr "บัตรใหม่จะแทนที่บัตรที่บันทึกไว้สำหรับกิจกรรมนี้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:383
-msgid "The organizer could not charge your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
-msgstr "ผู้จัดไม่สามารถเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ได้ กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid ""
+"The organizer could not charge {declinedAmount} to your saved card. Save a "
+"different card so they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"ผู้จัดไม่สามารถเรียกเก็บ {declinedAmount} จากบัตรที่คุณบันทึกไว้ได้ "
+"กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:193
-#~ msgid "The organizer now takes card payments directly. Your card was saved before that, so please save it again — your spot is kept."
-#~ msgstr "ผู้จัดตอนนี้รับชำระด้วยบัตรโดยตรง บัตรของคุณถูกบันทึกไว้ก่อนหน้านั้น กรุณาบันทึกอีกครั้ง — ที่นั่งของคุณยังถูกเก็บไว้"
+#: src/components/organisms/EventStickyFooter.re.mjs:417
+msgid ""
+"The organizer could not charge your saved card. Save a different card so "
+"they can collect the fee; your spot is held meanwhile."
+msgstr ""
+"ผู้จัดไม่สามารถเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ได้ "
+"กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:318
-msgid "The organizer tried to charge {priceStr} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
-msgstr "ผู้จัดพยายามเรียกเก็บ {priceStr} จากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D Secure) ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
+#: src/components/organisms/EventStickyFooter.re.mjs:344
+msgid ""
+"The organizer tried to charge {priceStr} to your saved card, but your bank "
+"asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"ผู้จัดพยายามเรียกเก็บ {priceStr} จากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D "
+"Secure) ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:318
-msgid "The organizer tried to charge your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
-msgstr "ผู้จัดพยายามเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D Secure) ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
+#: src/components/organisms/EventStickyFooter.re.mjs:344
+msgid ""
+"The organizer tried to charge your saved card, but your bank asked to verify "
+"it was you (3-D Secure). Your spot is held meanwhile."
+msgstr ""
+"ผู้จัดพยายามเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D Secure) "
+"ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:300
+#: src/components/organisms/StripePaymentEmbed.re.mjs:325
 msgid "The payment could not be confirmed"
 msgstr "ไม่สามารถยืนยันการชำระเงินได้"
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
-#: src/components/organisms/EventStickyFooter.re.mjs:809
-msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
+#: src/components/organisms/PkEventRow.re.mjs:1019
+#: src/components/organisms/EventStickyFooter.re.mjs:883
+msgid ""
+"There are players on the waitlist. If you leave, your spot will be given to "
+"the next person. Are you sure?"
 msgstr "มีผู้เล่นในรายชื่อคอย ถ้าคุณออก ที่ของคุณจะถูกให้กับคนถัดไป คุณแน่ใจหรือไม่?"
 
 #: src/components/organisms/ClubEventsMerge.re.mjs:211
 #: src/components/organisms/ClubEventsMerge.re.mjs:228
-msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
+msgid ""
+"There's a gap between these events. Only events that overlap or follow on "
+"directly can be merged."
 msgstr "มีช่วงว่างระหว่างกิจกรรมเหล่านี้ รวมได้เฉพาะกิจกรรมที่เวลาซ้อนกันหรือต่อเนื่องกันเท่านั้น"
 
 #: src/components/organisms/ClubEventsMerge.re.mjs:207
@@ -2060,29 +2044,40 @@ msgstr "กิจกรรมเหล่านี้เป็นกีฬาต
 msgid "These events don't all belong to this club."
 msgstr "มีบางกิจกรรมที่ไม่ใช่ของคลับนี้"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:570
-#~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
-#~ msgstr "กิจกรรมนี้รับผู้เล่นโดยอัตโนมัติ คำขอของคุณจะได้รับการตรวจสอบ และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
+#: src/components/organisms/PkRSVPSection.re.mjs:721
+msgid ""
+"This event admits players by level rather than by the time of RSVP. Your "
+"request will be reviewed and you will be notified once a spot is confirmed."
+msgstr ""
+"อีเวนต์นี้รับผู้เล่นตามระดับฝีมือ ไม่ใช่ตามลำดับการตอบรับ คำขอของคุณจะได้รับการพิจารณา "
+"และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:722
-msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
-msgstr "อีเวนต์นี้รับผู้เล่นตามระดับฝีมือ ไม่ใช่ตามลำดับการตอบรับ คำขอของคุณจะได้รับการพิจารณา และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid ""
+"This event has a {amountLabel} fee, so a card is required to hold your spot."
+msgstr "กิจกรรมนี้มีค่าธรรมเนียม {amountLabel} จึงต้องมีบัตรเพื่อจองสิทธิ์ของคุณ"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:462
+msgid ""
+"This event has a {unpaidFee} fee. Saving a card does not charge it: the "
+"organizer charges the fee after the event."
+msgstr ""
+"กิจกรรมนี้มีค่าธรรมเนียม {unpaidFee} การบันทึกบัตรไม่ใช่การเรียกเก็บเงิน "
+"ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
 
 #: src/components/atoms/EventTag.re.mjs:56
-msgid "This event is private. Please do not share this event without permission from the organizer."
+msgid ""
+"This event is private. Please do not share this event without permission "
+"from the organizer."
 msgstr "กิจกรรมนี้เป็นกิจกรรมส่วนตัว กรุณาอย่าแชร์กิจกรรมนี้โดยไม่ได้รับอนุญาต จากผู้จัดงาน"
 
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "กิจกรรมนี้ถูกรวมก่อนที่จะเลิกทำการรวมได้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:189
-#~ msgid "This is a deposit hold only — payment is due to the organizer at the event. The hold will be released after the event."
-#~ msgstr "นี่คือการระงับเงินมัดจำเท่านั้น — ชำระเงินให้กับผู้จัดในวันงาน การระงับจะถูกปล่อยหลังจากงานสิ้นสุด"
-
-#: src/components/organisms/StripePaymentEmbed.tsx:98
-#~ msgid "This is a deposit hold only. You still need to pay the organizer in full at the event. The hold will be released after the event."
-#~ msgstr "นี่คือการระงับเงินมัดจำเท่านั้น คุณยังต้องชำระเงินเต็มจำนวนให้กับผู้จัดในวันงาน การระงับจะถูกปล่อยหลังจากงานสิ้นสุด"
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+msgid "This invitation is no longer open."
+msgstr "คำเชิญนี้ปิดรับแล้ว"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:57
 msgid "This is a DUPR event"
@@ -2092,17 +2087,32 @@ msgstr "นี่คืออีเวนต์ DUPR"
 msgid "This is a DUPR+ event"
 msgstr "นี่คืออีเวนต์ DUPR+"
 
-#: src/components/organisms/ProfileModal.re.mjs:278
-#~ msgid "This is how others will see you"
-#~ msgstr "นี่คือสิ่งที่คนอื่นจะเห็นคุณ"
-
 #: src/components/molecules/EventUnmerge.re.mjs:33
-msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
-msgstr "กิจกรรมที่รวมนี้ถูกใช้งานไปแล้ว — มีคนเข้าร่วมหรือออก มีการเรียกเก็บเงิน บันทึกผลแล้ว หรือคอร์ทเปลี่ยน — จึงแยกกลับไม่ได้ ให้แก้ไขหรือยกเลิกแทน"
+msgid ""
+"This merged event has been used since — people joined or left, someone was "
+"charged, results were entered or its courts changed — so it can't be split "
+"back. Edit or cancel it instead."
+msgstr ""
+"กิจกรรมที่รวมนี้ถูกใช้งานไปแล้ว — มีคนเข้าร่วมหรือออก มีการเรียกเก็บเงิน บันทึกผลแล้ว "
+"หรือคอร์ทเปลี่ยน — จึงแยกกลับไม่ได้ ให้แก้ไขหรือยกเลิกแทน"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:513
-msgid "This moves the event to another venue and reschedules everyone who already RSVP'd. Tap again to confirm."
-msgstr "การดำเนินการนี้จะย้ายกิจกรรมไปยังสถานที่อื่นและเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว แตะอีกครั้งเพื่อยืนยัน"
+msgid ""
+"This moves the event to another venue and reschedules everyone who already "
+"RSVP'd. Tap again to confirm."
+msgstr ""
+"การดำเนินการนี้จะย้ายกิจกรรมไปยังสถานที่อื่นและเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว "
+"แตะอีกครั้งเพื่อยืนยัน"
+
+#: src/components/pages/PkEventPage.re.mjs:1171
+msgid "This organizer can't take {blockedBrandNames} cards."
+msgstr "ผู้จัดงานรายนี้ไม่รับบัตร {blockedBrandNames}"
+
+#: src/components/pages/PkEventPage.re.mjs:944
+msgid ""
+"This organizer can't take {refusedName} cards. Save a different card to hold "
+"your spot."
+msgstr "ผู้จัดงานรายนี้ไม่รับบัตร {refusedName} กรุณาบันทึกบัตรใบอื่นเพื่อจองที่ของคุณ"
 
 #: src/components/organisms/RsvpOptions.re.mjs:367
 msgid "This player"
@@ -2123,14 +2133,18 @@ msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr "การดำเนินการนี้จะเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว แตะอีกครั้งเพื่อยืนยัน"
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "ผู้ใช้คนนี้จะถูกลบออกจากรายชื่อไป/รายชื่อคอย ตำแหน่งของพวกเขาจะหายไป หากคุณย้ายพวกเขากลับมา คุณแน่ใจหรือไม่ว่าต้องการจำกัด RSVP ของพวกเขา?"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"ผู้ใช้คนนี้จะถูกลบออกจากรายชื่อไป/รายชื่อคอย ตำแหน่งของพวกเขาจะหายไป "
+"หากคุณย้ายพวกเขากลับมา คุณแน่ใจหรือไม่ว่าต้องการจำกัด RSVP ของพวกเขา?"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:38
 msgid "Thought you'd be a good fit for this one."
 msgstr "คิดว่าคุณน่าจะเหมาะกับเกมนี้"
 
-#: src/components/organisms/ClubEventsList.re.mjs:581
+#: src/components/organisms/ClubEventsList.re.mjs:582
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
 
@@ -2143,36 +2157,32 @@ msgid "title is required"
 msgstr "ต้องระบุหัวข้อ"
 
 #: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/ClubEventsList.re.mjs:550
+#: src/components/organisms/ClubEventsList.re.mjs:551
 msgid "Today"
 msgstr "วันนี้"
 
 #: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/ClubEventsList.re.mjs:557
+#: src/components/organisms/ClubEventsList.re.mjs:558
 msgid "Tomorrow"
 msgstr "พรุ่งนี้"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:983
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid "TOP 6 AVG"
 msgstr "ค่าเฉลี่ย 6 อันดับ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:946
+#: src/components/organisms/PkRSVPSection.re.mjs:945
 msgid "Top court DUPR"
 msgstr "DUPR คอร์ทสูงสุด"
-
-#: src/components/pages/TopPlayerAwardsBanner.re.mjs:189
-#~ msgid "Top Player Awards"
-#~ msgstr "รางวัลผู้เล่นยอดเยี่ยม"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:44
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: src/components/organisms/ClubEventsList.re.mjs:575
+#: src/components/organisms/ClubEventsList.re.mjs:576
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
-#: src/components/pages/PkEventPage.re.mjs:1030
+#: src/components/pages/PkEventPage.re.mjs:1063
 msgid "uncancel event"
 msgstr "เลิกยกเลิกกิจกรรม"
 
@@ -2192,8 +2202,8 @@ msgstr "อัปเดตรายละเอียดกิจกรรมแ
 msgid "Upper intermediate and above"
 msgstr "ระดับกลางขั้นบนขึ้นไป"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:327
-#: src/components/organisms/EventStickyFooter.re.mjs:475
+#: src/components/organisms/EventStickyFooter.re.mjs:353
+#: src/components/organisms/EventStickyFooter.re.mjs:528
 msgid "Use a different card"
 msgstr "ใช้บัตรอื่น"
 
@@ -2213,7 +2223,7 @@ msgstr "ใช้เวลานี้"
 msgid "View all {totalCountStr} updates"
 msgstr "ดูอัปเดตทั้งหมด {totalCountStr} รายการ"
 
-#: src/components/pages/PkEventPage.re.mjs:586
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "View all events at this location"
 msgstr "ดูอีเวนต์ทั้งหมดที่สถานที่นี้"
 
@@ -2225,7 +2235,7 @@ msgstr "ดูกิจกรรม"
 msgid "View Full Draws"
 msgstr "ดูการจับคู่ทั้งหมด"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:957
+#: src/components/organisms/PkRSVPSection.re.mjs:956
 msgid "View less"
 msgstr "ดูน้อยลง"
 
@@ -2233,11 +2243,11 @@ msgstr "ดูน้อยลง"
 msgid "View message thread"
 msgstr "ดูเธรดข้อความ"
 
-#: src/components/organisms/PkEventRsvp.re.mjs:227
+#: src/components/organisms/PkEventRsvp.re.mjs:240
 msgid "View message thread with {name}"
 msgstr "ดูเธรดข้อความกับ {name}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:957
+#: src/components/organisms/PkRSVPSection.re.mjs:956
 msgid "View more"
 msgstr "ดูเพิ่มเติม"
 
@@ -2245,10 +2255,6 @@ msgstr "ดูเพิ่มเติม"
 #: src/components/organisms/EventInvites.re.mjs:592
 msgid "View Profile"
 msgstr "ดูโปรไฟล์"
-
-#: src/components/pages/PkEventPage.re.mjs:480
-#~ msgid "View venue"
-#~ msgstr "ดูสถานที่"
 
 #: src/components/organisms/MatchCardEdit.re.mjs:113
 #: src/components/organisms/MatchCard.re.mjs:604
@@ -2268,19 +2274,19 @@ msgstr "กำลังรอให้ผู้เล่นยืนยันต
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "กำลังรอให้ผู้เล่นยืนยันตัวตนการชำระเงิน (3-D Secure)"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Waiting for your bank…"
 msgstr "กำลังรอธนาคาร…"
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Waitlist"
 msgstr "รายชื่อคอย"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1173
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Waitlist · {0}"
 msgstr "รายชื่อคอย · {0}"
 
-#: src/components/organisms/PkEventRow.re.mjs:287
+#: src/components/organisms/PkEventRow.re.mjs:305
 msgid "Waitlisted"
 msgstr "อยู่ในรายชื่อคอย"
 
@@ -2304,7 +2310,7 @@ msgstr "เราต้องการข้อมูลบางอย่าง
 msgid "We're short a player — can you make it?"
 msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง — มาร่วมได้ไหม?"
 
-#: src/components/organisms/ClubEventsList.re.mjs:578
+#: src/components/organisms/ClubEventsList.re.mjs:579
 msgid "Wednesday"
 msgstr "วันพุธ"
 
@@ -2324,90 +2330,402 @@ msgstr "ใช้ชื่อและการตั้งค่าใด?"
 msgid "Winning Team (Team {0})"
 msgstr "ทีมชนะ (ทีม {0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:560
-msgid "Withdraw RSVP"
-msgstr "ยกเลิก RSVP"
+#: src/components/organisms/EventStickyFooter.re.mjs:518
+#: src/components/organisms/EventStickyFooter.re.mjs:613
+msgid "Withdraw request"
+msgstr "ยกเลิกคำขอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:560
+#: src/components/organisms/EventStickyFooter.re.mjs:518
+#: src/components/organisms/EventStickyFooter.re.mjs:613
 msgid "Withdrawing..."
 msgstr "กำลังยกเลิก..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1349
+#: src/components/organisms/PkRSVPSection.re.mjs:1348
 msgid "Would be admitted"
 msgstr "จะได้รับการตอบรับ"
 
-#: src/components/organisms/ClubEventsList.re.mjs:593
+#: src/components/organisms/ClubEventsList.re.mjs:594
 msgid "Yesterday"
 msgstr "เมื่อวาน"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:188
-msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
-msgstr "คุณปฏิเสธการแชร์ข้อมูล DUPR ของคุณ จึงไม่มีการเชื่อมโยงใดๆ ลงชื่อเข้าใช้อีกครั้งและเลือก \"อนุญาต\" เพื่อเชื่อมโยง"
+msgid ""
+"You declined to share your DUPR data, so nothing was linked. Sign in again "
+"and choose Authorize to link."
+msgstr ""
+"คุณปฏิเสธการแชร์ข้อมูล DUPR ของคุณ จึงไม่มีการเชื่อมโยงใดๆ ลงชื่อเข้าใช้อีกครั้งและเลือก "
+"\"อนุญาต\" เพื่อเชื่อมโยง"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:613
 msgid "You want to play {dayWord}"
 msgstr "คุณอยากเล่น{dayWord}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:668
+#: src/components/organisms/EventStickyFooter.re.mjs:721
 msgid "You're in"
 msgstr "คุณเข้าร่วมแล้ว"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr "ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr "ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ "
+"กดยืนยันแล้วทำตามขั้นตอนของธนาคาร "
+"จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr "ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บ {amountLabel} จากบัตรที่คุณบันทึกไว้ กดยืนยันแล้วทำตามขั้นตอนของธนาคาร จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr "ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ กดยืนยันแล้วทำตามขั้นตอนของธนาคาร จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:415
-msgid "Your card is saved now, not charged — the organizer charges the fee after the event."
-msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน — ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
-msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บ {amountLabel} ในภายหลัง"
-
-#: src/components/organisms/StripePaymentEmbed.tsx:140
-#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel}after the event."
-#~ msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บ {amountLabel}หลังจบกิจกรรม"
-
-#: src/components/organisms/StripePaymentEmbed.tsx:142
-#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee after the event."
-#~ msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมหลังจบกิจกรรม"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
-msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมในภายหลัง"
-
-#: src/components/organisms/EventStickyFooter.re.mjs:309
+#: src/components/organisms/EventStickyFooter.re.mjs:335
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "ผู้ออกบัตรของคุณต้องการให้คุณยืนยันการชำระเงินนี้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:374
+#: src/components/organisms/EventStickyFooter.re.mjs:408
 msgid "Your card was declined"
 msgstr "บัตรของคุณถูกปฏิเสธ"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:578
-msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
+msgid ""
+"Your DUPR rating will stop being used here and your self-rating picker comes "
+"back."
 msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ของคุณที่นี่ และตัวเลือกประเมินเรตติ้งด้วยตนเองจะกลับมา"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:751
-msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-msgstr "เรตติ้งของคุณ {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) ต่ำกว่าขั้นต่ำ คุณจะถูกใส่ในรายชื่อรอดำเนินการ"
+#: src/components/organisms/PkRSVPSection.re.mjs:750
+msgid ""
+"Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
+msgstr ""
+"เรตติ้งของคุณ {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+"{viewerDuprHi}) ต่ำกว่าขั้นต่ำ คุณจะถูกใส่ในรายชื่อรอดำเนินการ"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:603
+msgid "Your request is waiting for the organizer's approval"
+msgstr "คำขอของคุณกำลังรอการอนุมัติจากผู้จัด"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:460
+msgid ""
+"Your saved card ({refusedLabel}) can't be used here: this organizer can't "
+"take {refusedBrand} cards. Save a different card to hold your spot; the "
+"organizer charges {unpaidFee} after the event."
+msgstr ""
+"ไม่สามารถใช้บัตรที่บันทึกไว้ ({refusedLabel}) ที่นี่ได้ เนื่องจากผู้จัดงานรายนี้ไม่รับบัตร "
+"{refusedBrand} กรุณาบันทึกบัตรใบอื่นเพื่อจองที่ของคุณ โดยผู้จัดงานจะเรียกเก็บเงิน {unpaidFee} "
+"หลังจบกิจกรรม"
+
+#: src/components/organisms/ClubEventsList.re.mjs:178
+#~ msgid "{0} {hiddenDesc} hidden — show"
+#~ msgstr "{0} {hiddenDesc} ซ่อนอยู่ — แสดง"
+
+#: src/components/organisms/ClubEventsList.re.mjs:111
+#~ msgid "{totalHiddenCount, plural, one {event} other {events}}"
+#~ msgstr "{totalHiddenCount, plural, one {จกรรม} other {จกรรม}}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
+#~ msgid ""
+#~ "A good availability match for {eventTitle}. Invite them now to reserve a "
+#~ "place in the event conversation."
+#~ msgstr "ความพร้อมตรงกับ {eventTitle} เชิญพวกเขาเลยเพื่อจองที่ในการสนทนากิจกรรม"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid ""
+#~ "A small hold will be placed on your card and fully refunded after the "
+#~ "event."
+#~ msgstr "จะมีการระงับเงินชั่วคราวในบัตรของคุณ และจะคืนเงินเต็มจำนวนหลังจากกิจกรรมสิ้นสุด"
+
+#: src/components/organisms/PkEventMessages.re.mjs:467
+#~ msgid "Add a message..."
+#~ msgstr "เพิ่มข้อความ..."
+
+#: src/components/organisms/ClubEventsList.re.mjs:209
+#~ msgid "Add to {0}"
+#~ msgstr "เพิ่มไปยัง{0}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:162
+#: src/components/organisms/StripePaymentEmbed.tsx:92
+#~ msgid "Authorize deposit"
+#~ msgstr "อนุมัติเงินมัดจำ"
+
+#: src/components/pages/PkEventPage.re.mjs:273
+#~ msgid "Booked on {0}"
+#~ msgstr "จองผ่าน {0}"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Booking"
+#~ msgstr "การจอง"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Bookings"
+#~ msgstr "การจอง"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:465
+#~ msgid "Cancel RSVP"
+#~ msgstr "ยกเลิก RSVP"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:465
+#~ msgid "Cancelling..."
+#~ msgstr "กำลังยกเลิก..."
+
+#: src/components/atoms/PaymentIndicator.re.mjs:93
+#~ msgid "Card on file (platform account)"
+#~ msgstr "บัตรที่บันทึกไว้ (บัญชีแพลตฟอร์ม)"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:413
+#~ msgid ""
+#~ "Card on file: {cardLabel}. Nothing is charged now — the organizer charges "
+#~ "the fee after the event."
+#~ msgstr ""
+#~ "บัตรที่บันทึกไว้: {cardLabel} ยังไม่มีการเรียกเก็บเงินในขณะนี้ — "
+#~ "ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:454
+#~ msgid "Card required to confirm your spot"
+#~ msgstr "ต้องมีบัตรเพื่อยืนยันที่นั่งของคุณ"
+
+#: src/components/organisms/ProfileModal.re.mjs:335
+#~ msgid "Complete your profile"
+#~ msgstr "เติมข้อมูลโปรไฟล์ของคุณ"
+
+#: src/components/pages/PkEventPage.re.mjs:410
+#~ msgid "Dallas Flash"
+#~ msgstr "ดัลลาส แฟลช"
+
+#: src/components/pages/PkEventPage.re.mjs:424
+#~ msgid "Dallas Flash Swag"
+#~ msgstr "สินค้าดัลลาส แฟลช"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "เรตติ้งที่แจ้งเอง"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:180
+#~ msgid "Deposit required to confirm your spot"
+#~ msgstr "ต้องวางเงินมัดจำเพื่อยืนยันที่นั่งของคุณ"
+
+#: src/components/organisms/ProfileModal.re.mjs:303
+#~ msgid "Email cannot be changed"
+#~ msgstr "ไม่สามารถเปลี่ยนอีเมลได้"
+
+#: src/components/organisms/ProfileModal.re.mjs:363
+#~ msgid "For event updates and notifications"
+#~ msgstr "สำหรับการอัปเดตและการแจ้งเตือนกิจกรรม"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:691
+#~ msgid "Host"
+#~ msgstr "ผู้จัด"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "เชิญเข้าร่วม {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
+#~ msgid "Invited players have moved into the event’s invited list."
+#~ msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายการผู้รับเชิญของกิจกรรมแล้ว"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid "Join on {externalSource}"
+#~ msgstr "เข้าร่วมผ่าน {externalSource}"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
+#~ msgid ""
+#~ "Official Dallash Flash T-Shirts and Ball Caps — awarded to the top 4 men "
+#~ "and top 4 women players"
+#~ msgstr ""
+#~ "เสื้อยืดและหมวก Dallash Flash อย่างเป็นทางการ — มอบให้แก่นักกีฬาชายและหญิง 4 อันดับแรก"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:203
+#~ msgid "Open {externalSource}"
+#~ msgstr "เปิด {externalSource}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:194
+#~ msgid "Pay {0}"
+#~ msgstr "ชำระ {0}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:294
+#~ msgid "Pay {priceStr}"
+#~ msgstr "ชำระเงิน {priceStr}"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:73
+#~ msgid "Payment captured"
+#~ msgstr "ชำระเงินสำเร็จแล้ว"
+
+#: src/components/organisms/MiniEventRsvp.re.mjs:57
+#~ msgid "Player"
+#~ msgstr "ผู้เล่น"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:153
+#~ msgid ""
+#~ "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is "
+#~ "{topSkill}."
+#~ msgstr "การกระจายระดับผู้เล่นจาก DUPR 2.0 ถึง 8.0 คอร์ทระดับสูงสุดมี DUPR {topSkill}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Please save your card again"
+#~ msgstr "กรุณาบันทึกบัตรของคุณอีกครั้ง"
+
+#: src/components/organisms/ProfileModal.re.mjs:397
+#~ msgid "Prefer not to say"
+#~ msgstr "ไม่ต้องการระบุ"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Release spot"
+#~ msgstr "ปล่อยสปอต"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Releasing..."
+#~ msgstr "กำลังปล่อย..."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1095
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "เรียกใช้ Smart RSVP (จับคู่ดีที่สุด, ทดสอบ)"
+
+#: src/components/organisms/ProfileModal.re.mjs:429
+#~ msgid "Save & Join Event"
+#~ msgstr "บันทึกและเข้าร่วมกิจกรรม"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#~ msgid "Save your card"
+#~ msgstr "บันทึกบัตรของคุณ"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:184
+#: src/components/organisms/MatchCardEdit.re.mjs:221
+#~ msgid "Score"
+#~ msgstr "คะแนน"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "ให้คะแนนตัวเอง"
+
+#: src/components/organisms/PkEventMessages.re.mjs:455
+#~ msgid "Show all {0} items"
+#~ msgstr "แสดงทั้งหมด {0} รายการ"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:175
+#~ msgid "Sponsor logo"
+#~ msgstr "โลโก้สปอนเซอร์"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:173
+#~ msgid "Spot held — pay to confirm"
+#~ msgstr "จองสปอตแล้ว — ชำระเงินเพื่อยืนยัน"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:193
+#~ msgid ""
+#~ "The organizer now takes card payments directly. Your card was saved "
+#~ "before that, so please save it again — your spot is kept."
+#~ msgstr ""
+#~ "ผู้จัดตอนนี้รับชำระด้วยบัตรโดยตรง บัตรของคุณถูกบันทึกไว้ก่อนหน้านั้น กรุณาบันทึกอีกครั้ง — "
+#~ "ที่นั่งของคุณยังถูกเก็บไว้"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:570
+#~ msgid ""
+#~ "This event admits players automatically. Your request will be reviewed "
+#~ "and you will be notified once a spot is confirmed."
+#~ msgstr ""
+#~ "กิจกรรมนี้รับผู้เล่นโดยอัตโนมัติ คำขอของคุณจะได้รับการตรวจสอบ "
+#~ "และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:189
+#~ msgid ""
+#~ "This is a deposit hold only — payment is due to the organizer at the "
+#~ "event. The hold will be released after the event."
+#~ msgstr ""
+#~ "นี่คือการระงับเงินมัดจำเท่านั้น — ชำระเงินให้กับผู้จัดในวันงาน "
+#~ "การระงับจะถูกปล่อยหลังจากงานสิ้นสุด"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:98
+#~ msgid ""
+#~ "This is a deposit hold only. You still need to pay the organizer in full "
+#~ "at the event. The hold will be released after the event."
+#~ msgstr ""
+#~ "นี่คือการระงับเงินมัดจำเท่านั้น คุณยังต้องชำระเงินเต็มจำนวนให้กับผู้จัดในวันงาน "
+#~ "การระงับจะถูกปล่อยหลังจากงานสิ้นสุด"
+
+#: src/components/organisms/ProfileModal.re.mjs:278
+#~ msgid "This is how others will see you"
+#~ msgstr "นี่คือสิ่งที่คนอื่นจะเห็นคุณ"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:189
+#~ msgid "Top Player Awards"
+#~ msgstr "รางวัลผู้เล่นยอดเยี่ยม"
+
+#: src/components/pages/PkEventPage.re.mjs:480
+#~ msgid "View venue"
+#~ msgstr "ดูสถานที่"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:560
+#~ msgid "Withdraw RSVP"
+#~ msgstr "ยกเลิก RSVP"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+#~ msgid ""
+#~ "Your bank asks once more before the fee is charged to your saved card. "
+#~ "Press Confirm and follow your bank's steps; nothing else about your card "
+#~ "changes."
+#~ msgstr ""
+#~ "ธนาคารของคุณขอให้ยืนยันอีกครั้งก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ "
+#~ "กดยืนยันแล้วทำตามขั้นตอนของธนาคาร ข้อมูลบัตรอื่น ๆ จะไม่เปลี่ยนแปลง"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+#~ msgid ""
+#~ "Your bank wants to check it is really you before the fee is charged to "
+#~ "your saved card. Press Confirm and follow your bank's steps; your card is "
+#~ "then charged and stays on file, verified, for your next events."
+#~ msgstr ""
+#~ "ธนาคารของคุณต้องการตรวจสอบว่าเป็นคุณจริงก่อนเรียกเก็บค่าธรรมเนียมจากบัตรที่คุณบันทึกไว้ "
+#~ "กดยืนยันแล้วทำตามขั้นตอนของธนาคาร "
+#~ "จากนั้นบัตรจะถูกเรียกเก็บเงินและบันทึกไว้แบบยืนยันแล้วสำหรับอีเวนต์ครั้งถัดไป"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:415
+#~ msgid ""
+#~ "Your card is saved now, not charged — the organizer charges the fee after "
+#~ "the event."
+#~ msgstr ""
+#~ "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน — ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel} later."
+#~ msgstr ""
+#~ "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บ {amountLabel} ในภายหลัง"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:140
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel}after the event."
+#~ msgstr ""
+#~ "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บ {amountLabel}"
+#~ "หลังจบกิจกรรม"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:142
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee after the event."
+#~ msgstr ""
+#~ "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมหลังจบกิจกรรม"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee later."
+#~ msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมในภายหลัง"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:315
-#~ msgid "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
-#~ msgstr "คะแนนของคุณ {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) ต่ำกว่าเกณฑ์ขั้นต่ำสุด คุณจะถูกเพิ่มในรายชื่อรอดำเนินการ"
+#~ msgid ""
+#~ "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) is below the minimum. You will be placed in the pending "
+#~ "list."
+#~ msgstr ""
+#~ "คะแนนของคุณ {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) ต่ำกว่าเกณฑ์ขั้นต่ำสุด คุณจะถูกเพิ่มในรายชื่อรอดำเนินการ"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:550
-msgid "Your RSVP is awaiting admin approval"
-msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
+#~ msgid "Your RSVP is awaiting admin approval"
+#~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"

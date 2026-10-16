@@ -5,7 +5,7 @@ import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 
 function isListed(listType) {
   if (listType !== undefined) {
-    return !(listType === 3 || listType === 2);
+    return listType > 4 || listType < 2;
   } else {
     return true;
   }

@@ -2150,7 +2150,8 @@ async function prepare(clip) {
         return {
                 name: a.name,
                 x: a.x,
-                y: a.y
+                y: a.y,
+                state: a.state
               };
       });
   var result = await DinkHunt.kioskCourtFile(width, height, corners);

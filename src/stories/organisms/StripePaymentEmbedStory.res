@@ -120,8 +120,12 @@ let connectedAccount = "acct_1StoryFixture0000"
 @genType @react.component
 let make = (
   ~mode: [#setup | #payment]=#setup,
+  // Why the sheet opened: claiming a spot on a priced event, or replacing
+  // the card on file for a spot already held.
+  ~purpose: [#claimSpot | #replaceCard]=#claimSpot,
   ~outcome: outcome=#saves,
-  ~amountLabel: option<string>=?,
+  ~amountLabel: string="¥1,500",
+  ~brandNote: option<string>=?,
   ~onSuccess=(_: string) => (),
   ~onClose=() => (),
   // The app's dark mode (PkuruLayout provides it; Storybook's theme toolbar
@@ -133,14 +137,25 @@ let make = (
   <DarkMode.Provider value=dark>
     {switch mode {
     | #setup =>
-      <StripePaymentEmbed clientSecret=setupSecret mode=Setup ?amountLabel onSuccess onClose />
+      <StripePaymentEmbed
+        clientSecret=setupSecret
+        mode=Setup
+        purpose={switch purpose {
+        | #claimSpot => StripePaymentEmbed.ClaimSpot
+        | #replaceCard => StripePaymentEmbed.ReplaceCard
+        }}
+        amountLabel
+        ?brandNote
+        onSuccess
+        onClose
+      />
     | #payment =>
       // Payments live on the organizer's connected account.
       <StripePaymentEmbed
         clientSecret=paymentSecret
         stripeAccountId=connectedAccount
         mode=Payment
-        ?amountLabel
+        amountLabel
         onSuccess
         onClose
       />

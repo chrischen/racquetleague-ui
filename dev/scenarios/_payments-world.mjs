@@ -1,10 +1,15 @@
 // Shared world for the payment scenarios (payment-declined.mjs,
-// payment-confirm.mjs, payment-host.mjs). Not a scenario itself (leading
-// underscore); editing it needs a dev server restart.
+// payment-confirm.mjs, payment-host.mjs, payment-card-refused.mjs,
+// payment-card-accepted.mjs). Not a scenario itself (leading underscore);
+// editing it needs a dev server restart.
 //
 // Aki Tanaka hosts Sunday Open Play next Sunday at Shibaura, ¥1,500 a head,
-// collected to his Stripe account (Event.chargesEnabled). Every player has a
-// card on file; what Aki's charges did to each of them is the point:
+// collected to his Stripe account (Event.chargesEnabled). It is a Japanese
+// account JCB has not approved, so it cannot be charged on JCB, Diners Club,
+// Discover or UnionPay cards (Event.blockedCardBrands): a card of one of those
+// does not hold a spot, whether it is the card on file or one typed into the
+// card form. Every player has a card on file; what Aki's charges did to each
+// of them is the point:
 //
 //   status 5  card on file, not charged yet        grey ¥
 //   status 1  charged                              green ¥
@@ -13,8 +18,10 @@
 //             Secure)                                        player: Confirm payment)
 //   status 0  a hold from the old flow             grey ¥   (organizer: Capture payment)
 //
-// The player scenarios make you Mika, with your own payment in one of those
-// states; the host scenario makes you Aki. The mutations answer the way the
+// The player scenarios make you Mika: with your own payment in one of those
+// states (declined, waiting on 3-D Secure), or with a request waiting on a
+// card and a card on file Aki's account refuses (a Diners Club card) or takes
+// (a Visa). The host scenario makes you Aki. The mutations answer the way the
 // server does: charges, refunds and saved cards change the world, which is
 // kept in memory until the scenario is activated again (like merge-events),
 // so the page refreshes into the new state.
@@ -61,6 +68,7 @@ const createSetupIntent = (metadata, { paymentMethod } = {}) =>
   });
 
 const retrieveSetupIntent = (id) => stripeRequest("GET", `setup_intents/${id}`);
+const retrievePaymentMethod = (id) => stripeRequest("GET", `payment_methods/${id}`);
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -80,6 +88,13 @@ const PRICE = 1500;
 
 const host = cast.aki;
 const directory = Object.fromEntries([me, ...Object.values(cast)].map((p) => [p.id, p]));
+
+// What Aki's account cannot be charged on (Payment.Domain.CardBrands on the
+// server: Japan, no jcb_payments).
+const BLOCKED_BRANDS = ["jcb", "diners", "discover", "unionpay"];
+const refusalCode = (brand) => `CARD_BRAND_NOT_ACCEPTED:${brand}`;
+const VISA = { brand: "visa", last4: "4242", expMonth: 12, expYear: 2031 };
+const DINERS = { brand: "diners", last4: "0004", expMonth: 12, expYear: 2031 };
 
 // --- The world ---------------------------------------------------------------
 
@@ -112,11 +127,12 @@ function setStatus(r, status) {
   return r.payment;
 }
 
-function rsvp(user, status, { joinedDaysAgo = 2 } = {}) {
+// listType 0 holds a spot; 1 is a request waiting (here, on a card).
+function rsvp(user, status, { joinedDaysAgo = 2, listType = 0 } = {}) {
   return {
     id: `Rsvp_${sunday.key}_${user.id}`,
     user,
-    listType: 0,
+    listType,
     joinTime: Date.now() - joinedDaysAgo * DAY,
     payment: status == null ? null : payment(status),
   };
@@ -133,7 +149,8 @@ const banks = {
   },
 };
 
-// variant: "player-declined" | "player-confirm" | "host"
+// variant: "player-declined" | "player-confirm" | "player-card-refused" |
+// "player-card-accepted" | "host"
 let world = null;
 
 export function resetWorld(variant) {
@@ -150,13 +167,18 @@ export function resetWorld(variant) {
     rsvp(cast.emma, CARD_ON_FILE, { joinedDaysAgo: 3 }),
     rsvp(cast.jun, CARD_ON_FILE, { joinedDaysAgo: 2 }),
   ];
+  const waitingOnCard = { joinedDaysAgo: 0, listType: 1 };
   const mine =
     variant === "player-declined"
       ? [rsvp(me, DECLINED, { joinedDaysAgo: 1 })]
       : variant === "player-confirm"
         ? [rsvp(me, NEEDS_AUTHENTICATION, { joinedDaysAgo: 1 })]
-        : [];
-  world = { variant, viewer, rsvps: [...others, ...mine] };
+        : variant === "player-card-refused" || variant === "player-card-accepted"
+          ? [rsvp(me, null, waitingOnCard)]
+          : [];
+  // The viewer's card on file (Viewer.savedCard); saving a card replaces it.
+  const cardOnFile = variant === "player-card-refused" ? DINERS : VISA;
+  world = { variant, viewer, cardOnFile, rsvps: [...others, ...mine] };
   return world;
 }
 
@@ -176,8 +198,10 @@ function sundayEvent(w) {
     timezone: "Asia/Tokyo",
     maxRsvps: 12,
     price: PRICE,
-    // Aki's Stripe account collects, so charge actions are offered.
+    // Aki's Stripe account collects, so charge actions are offered; it is a
+    // Japanese account JCB has not approved.
     chargesEnabled: true,
+    blockedCardBrands: BLOCKED_BRANDS,
     listed: true,
     deleted: null,
     shadow: false,
@@ -248,8 +272,9 @@ export function worldMocks(variant) {
     Viewer: () =>
       signedInViewer({
         userId: w().viewer.id,
-        // Everyone in this world has a card on file.
-        savedCard: { brand: "visa", last4: "4242", expMonth: 12, expYear: 2031 },
+        // Everyone in this world has a card on file: a Visa, or a Diners Club
+        // card in payment-card-refused.
+        savedCard: w().cardOnFile,
       }),
     User: (source) =>
       directory[source.id]
@@ -274,30 +299,59 @@ export function worldMocks(variant) {
             return { errors: [{ message: `Stripe error: ${e.message}` }], payment: null, clientSecret: null, connectedAccountId: null };
           }
         }
+        // Without Stripe the "saved" card is a Visa, a brand Aki takes.
         r.payment = payment(CARD_ON_FILE);
+        r.listType = 0;
+        w().cardOnFile = VISA;
         return { errors: null, payment: r.payment, clientSecret: null, connectedAccountId: null };
       },
       // After Stripe.js confirmed the card form's SetupIntent: the new card
-      // becomes the RSVP's payment, superseding the old row.
+      // becomes the RSVP's payment, superseding the old row, and the card on
+      // file. A brand Aki's account cannot take is refused the way the server
+      // refuses it: nothing kept, and the next "Save card" starts afresh.
       confirmRsvpPaymentMethod: async (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
+        const none = { rsvp: null, clientSecret: null, connectedAccountId: null };
         if (!r || r.pendingSetup?.id !== args.setupIntentId) {
-          return { errors: [{ message: "Setup intent ID does not match" }], rsvp: null, clientSecret: null, connectedAccountId: null };
+          return { errors: [{ message: "Setup intent ID does not match" }], ...none };
         }
+        let card = VISA;
         if (stripeTestKey) {
           const intent = await retrieveSetupIntent(args.setupIntentId);
           if (intent.status !== "succeeded") {
-            return { errors: [{ message: `Card has not been saved: ${intent.status}` }], rsvp: null, clientSecret: null, connectedAccountId: null };
+            return { errors: [{ message: `Card has not been saved: ${intent.status}` }], ...none };
           }
+          const method = await retrievePaymentMethod(intent.payment_method);
+          card = {
+            brand: method.card.brand,
+            last4: method.card.last4,
+            expMonth: method.card.exp_month,
+            expYear: method.card.exp_year,
+          };
+        }
+        if (BLOCKED_BRANDS.includes(card.brand)) {
+          delete r.pendingSetup;
+          return { errors: [{ message: refusalCode(card.brand) }], ...none };
         }
         r.payment = { ...r.pendingSetup.payment, status: CARD_ON_FILE, chargeable: true };
+        r.listType = 0;
+        w().cardOnFile = card;
         delete r.pendingSetup;
         return { errors: null, rsvp: { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
       },
+      // "Join with saved card": the card on file holds the spot, unless it is
+      // a brand Aki's account cannot take (the page does not offer it then;
+      // this is the server's word on it).
       useSavedPaymentMethod: (_source, args) => {
         const r = byRsvpId(w(), args.rsvpId);
-        if (r) r.payment = payment(CARD_ON_FILE);
-        return { errors: null, rsvp: r && { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
+        const none = { rsvp: null, clientSecret: null, connectedAccountId: null };
+        if (!r) return { errors: [{ message: "RSVP not found" }], ...none };
+        if (BLOCKED_BRANDS.includes(w().cardOnFile.brand)) {
+          return { errors: [{ message: refusalCode(w().cardOnFile.brand) }], ...none };
+        }
+        r.payment = payment(CARD_ON_FILE);
+        r.listType = 0;
+        return { errors: null, rsvp: { id: r.id, listType: 0, payment: r.payment }, clientSecret: null, connectedAccountId: null };
       },
       // The 3-D Secure step. The server hands out a SetupIntent re-authenticating
       // the card on file. With a Stripe test key that is a real one, carrying
@@ -358,11 +412,13 @@ export function worldMocks(variant) {
         if (r) w().rsvps = w().rsvps.filter((x) => x !== r);
         return { errors: null, eventIds: r ? [r.id] : [] };
       },
+      // A priced event holds a new join as a request until a card is on it
+      // (listType 1), as the server's price gate does.
       joinEvent: () => {
         const existing = viewerRsvp(w());
-        const r = existing ?? rsvp(w().viewer, null, { joinedDaysAgo: 0 });
+        const r = existing ?? rsvp(w().viewer, null, { joinedDaysAgo: 0, listType: 1 });
         if (!existing) w().rsvps.push(r);
-        return { errors: null, edge: { cursor: r.id, node: { id: r.id, listType: 0, user: { id: r.user.id }, rating: null, payment: r.payment } } };
+        return { errors: null, edge: { cursor: r.id, node: { id: r.id, listType: r.listType, user: { id: r.user.id }, rating: null, payment: r.payment } } };
       },
       // --- The organizer's side ------------------------------------------
       captureRsvpPayment: (_source, args) => {

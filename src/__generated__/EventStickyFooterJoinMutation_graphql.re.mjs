@@ -37,7 +37,21 @@ var Internal = {
   convertRawResponse: convertResponse
 };
 
-var Utils = {};
+function rsvpStatus_decode($$enum) {
+  if ($$enum === "Pending" || $$enum === "Joined" || $$enum === "Invited" || $$enum === "Waitlist") {
+    return $$enum;
+  }
+  
+}
+
+function rsvpStatus_fromString(str) {
+  return rsvpStatus_decode(str);
+}
+
+var Utils = {
+  rsvpStatus_decode: rsvpStatus_decode,
+  rsvpStatus_fromString: rsvpStatus_fromString
+};
 
 var node = ((function(){
 var v0 = [
@@ -116,6 +130,25 @@ v7 = {
 v8 = {
   "alias": null,
   "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
+},
+v9 = {
+  "alias": null,
+  "args": null,
   "concreteType": "Error",
   "kind": "LinkedField",
   "name": "errors",
@@ -185,7 +218,8 @@ return {
             ],
             "storageKey": null
           },
-          (v8/*: any*/)
+          (v8/*: any*/),
+          (v9/*: any*/)
         ],
         "storageKey": null
       }
@@ -263,19 +297,20 @@ return {
               }
             ]
           },
-          (v8/*: any*/)
+          (v8/*: any*/),
+          (v9/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "a1dae465310efdbb8d2e1a9b42c8c3b1",
+    "cacheID": "b347248bea150fbee8be86e08ba8efa9",
     "id": null,
     "metadata": {},
     "name": "EventStickyFooterJoinMutation",
     "operationKind": "mutation",
-    "text": "mutation EventStickyFooterJoinMutation(\n  $eventId: ID!\n) {\n  joinEvent(eventId: $eventId) {\n    edge {\n      node {\n        id\n        listType\n        user {\n          id\n          lineUsername\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation EventStickyFooterJoinMutation(\n  $eventId: ID!\n) {\n  joinEvent(eventId: $eventId) {\n    edge {\n      node {\n        id\n        listType\n        user {\n          id\n          lineUsername\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

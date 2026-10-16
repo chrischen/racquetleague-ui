@@ -7,7 +7,6 @@ import * as Rating from "../../lib/Rating.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as EventTag from "../atoms/EventTag.re.mjs";
 import * as DateFns from "date-fns";
-import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
@@ -23,6 +22,7 @@ import * as UseProfileGate from "../../helpers/UseProfileGate.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
 import * as ResponsiveTooltip from "../molecules/ResponsiveTooltip.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
+import * as DeclineInviteDialog from "./DeclineInviteDialog.re.mjs";
 import * as RescriptRelay_Fragment from "rescript-relay/src/RescriptRelay_Fragment.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as PkEventRow_user_graphql from "../../__generated__/PkEventRow_user_graphql.re.mjs";
@@ -48,8 +48,14 @@ function useOpt(fRef) {
 
 var ItemFragment_getConnectionNodes = PkEventRow_event_graphql.Utils.getConnectionNodes;
 
+var ItemFragment_rsvpStatus_decode = PkEventRow_event_graphql.Utils.rsvpStatus_decode;
+
+var ItemFragment_rsvpStatus_fromString = PkEventRow_event_graphql.Utils.rsvpStatus_fromString;
+
 var ItemFragment = {
   getConnectionNodes: ItemFragment_getConnectionNodes,
+  rsvpStatus_decode: ItemFragment_rsvpStatus_decode,
+  rsvpStatus_fromString: ItemFragment_rsvpStatus_fromString,
   Types: undefined,
   Operation: undefined,
   convertFragment: convertFragment,
@@ -85,7 +91,13 @@ var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables, PkE
 
 var use$2 = RescriptRelay_Mutation.useMutation(convertVariables, PkEventRowJoinEventMutation_graphql.node, convertResponse, convertWrapRawResponse);
 
+var JoinEventMutation_rsvpStatus_decode = PkEventRowJoinEventMutation_graphql.Utils.rsvpStatus_decode;
+
+var JoinEventMutation_rsvpStatus_fromString = PkEventRowJoinEventMutation_graphql.Utils.rsvpStatus_fromString;
+
 var JoinEventMutation = {
+  rsvpStatus_decode: JoinEventMutation_rsvpStatus_decode,
+  rsvpStatus_fromString: JoinEventMutation_rsvpStatus_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables,
@@ -105,7 +117,13 @@ var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$1,
 
 var use$3 = RescriptRelay_Mutation.useMutation(convertVariables$1, PkEventRowLeaveEventMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
 
+var LeaveEventMutation_rsvpStatus_decode = PkEventRowLeaveEventMutation_graphql.Utils.rsvpStatus_decode;
+
+var LeaveEventMutation_rsvpStatus_fromString = PkEventRowLeaveEventMutation_graphql.Utils.rsvpStatus_fromString;
+
 var LeaveEventMutation = {
+  rsvpStatus_decode: LeaveEventMutation_rsvpStatus_decode,
+  rsvpStatus_fromString: LeaveEventMutation_rsvpStatus_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$1,
@@ -294,6 +312,11 @@ function PkEventRow$StatusBadge(props) {
                     children: t`Pending`,
                     className: "flex items-center gap-1 px-2 py-0.5 rounded border border-[#ffb042] bg-[#ffb042]/10 text-xs font-medium text-gray-900 dark:text-[#ffb042] whitespace-nowrap"
                   });
+    case "Invited" :
+        return JsxRuntime.jsx("div", {
+                    children: t`Invited`,
+                    className: "flex items-center gap-1 px-2 py-0.5 rounded border border-violet-400 bg-violet-400/10 text-xs font-medium text-violet-900 dark:text-violet-200 whitespace-nowrap"
+                  });
     
   }
 }
@@ -358,6 +381,7 @@ function PkEventRow(props) {
   var dimmed = __dimmed !== undefined ? __dimmed : false;
   var waitlistCount = __waitlistCount !== undefined ? __waitlistCount : 0;
   var match = use(props.event);
+  var viewerRsvpStatus = match.viewerRsvpStatus;
   var title = match.title;
   var timezone = match.timezone;
   var tags = match.tags;
@@ -390,57 +414,29 @@ function PkEventRow(props) {
   var viewer = Core__Option.map(props.user, (function (user) {
           return use$1(user);
         }));
-  var viewerRsvpStatus = Core__Option.flatMap(viewer, (function (viewer) {
-          var viewerId = viewer.id;
-          var edges = Core__Option.getOr(Core__Option.flatMap(rsvps, (function (r) {
-                      return r.edges;
-                    })), []);
-          var viewerEdge = edges.find(function (edge) {
-                return Core__Option.getOr(Core__Option.flatMap(edge, (function (e) {
-                                  return Core__Option.flatMap(e.node, (function (node) {
-                                                return Core__Option.map(node.user, (function (u) {
-                                                              return u.id === viewerId;
-                                                            }));
-                                              }));
-                                })), false);
-              });
-          return Core__Option.flatMap(viewerEdge, (function (edge) {
-                        return Core__Option.flatMap(edge, (function (e) {
-                                      return Core__Option.flatMap(e.node, (function (node) {
-                                                    var lt = node.listType;
-                                                    if (lt !== undefined && lt !== 0) {
-                                                      return "Pending";
-                                                    }
-                                                    var mainList = Belt_Array.keepMap(edges, (function (edge) {
-                                                            return Core__Option.flatMap(edge, (function (e) {
-                                                                          return Core__Option.flatMap(e.node, (function (node) {
-                                                                                        var match = node.listType;
-                                                                                        if (match !== undefined && match !== 0) {
-                                                                                          return ;
-                                                                                        } else {
-                                                                                          return node;
-                                                                                        }
-                                                                                      }));
-                                                                        }));
-                                                          }));
-                                                    var viewerIndexOpt = Core__Array.findIndexOpt(mainList, (function (n) {
-                                                            return Core__Option.getOr(Core__Option.map(n.user, (function (u) {
-                                                                              return u.id === viewerId;
-                                                                            })), false);
-                                                          }));
-                                                    return Core__Option.map(viewerIndexOpt, (function (idx) {
-                                                                  return Core__Option.getOr(Core__Option.map(maxRsvps, (function (max) {
-                                                                                    if (idx < max) {
-                                                                                      return "Confirmed";
-                                                                                    } else {
-                                                                                      return "Waitlist";
-                                                                                    }
-                                                                                  })), "Confirmed");
-                                                                }));
-                                                  }));
-                                    }));
-                      }));
+  var match$1 = Core__Option.flatMap(viewer, (function (param) {
+          return viewerRsvpStatus;
         }));
+  var viewerRsvpStatus$1;
+  if (match$1 !== undefined && (match$1 === "Pending" || match$1 === "Joined" || match$1 === "Invited" || match$1 === "Waitlist")) {
+    switch (match$1) {
+      case "Invited" :
+          viewerRsvpStatus$1 = "Invited";
+          break;
+      case "Joined" :
+          viewerRsvpStatus$1 = "Confirmed";
+          break;
+      case "Pending" :
+          viewerRsvpStatus$1 = "Pending";
+          break;
+      case "Waitlist" :
+          viewerRsvpStatus$1 = "Waitlist";
+          break;
+      
+    }
+  } else {
+    viewerRsvpStatus$1 = undefined;
+  }
   var duration = Core__Option.flatMap(startDate, (function (startDate) {
           return Core__Option.map(endDate, (function (endDate) {
                         return DifferenceInMinutes.differenceInMinutes(Util.Datetime.toDate(endDate), Util.Datetime.toDate(startDate));
@@ -490,15 +486,15 @@ function PkEventRow(props) {
   };
   var navigate = LangProvider.Router.useNavigate();
   var locale = React.useContext(LangProvider.LocaleContext.context);
-  var match$1 = React.useState(function () {
-        return false;
-      });
-  var setHovered = match$1[1];
   var match$2 = React.useState(function () {
         return false;
       });
-  var setIsTouchDevice = match$2[1];
-  var isTouchDevice = match$2[0];
+  var setHovered = match$2[1];
+  var match$3 = React.useState(function () {
+        return false;
+      });
+  var setIsTouchDevice = match$3[1];
+  var isTouchDevice = match$3[0];
   React.useEffect((function () {
           setIsTouchDevice(function (param) {
                 return window.matchMedia("(pointer: coarse)").matches;
@@ -506,20 +502,24 @@ function PkEventRow(props) {
         }), []);
   var eventPath = "/events/" + id;
   var loginHref = "/oauth-login?return=" + I18n.getLangPath(locale.lang) + eventPath;
-  var match$3 = use$2();
-  var commitJoin = match$3[0];
-  var match$4 = use$3();
-  var commitLeave = match$4[0];
-  var match$5 = React.useState(function () {
-        return false;
-      });
-  var setShowLeaveConfirm = match$5[1];
-  var profileGate = UseProfileGate.use(props.query, "Join", undefined);
+  var match$4 = use$2();
+  var commitJoin = match$4[0];
+  var match$5 = use$3();
+  var commitLeave = match$5[0];
   var match$6 = React.useState(function () {
         return false;
       });
-  var setShowCanceledDetails = match$6[1];
-  var showCanceledDetails = match$6[0];
+  var setShowLeaveConfirm = match$6[1];
+  var match$7 = React.useState(function () {
+        return false;
+      });
+  var setShowDecline = match$7[1];
+  var profileGate = UseProfileGate.use(props.query, "Join", undefined);
+  var match$8 = React.useState(function () {
+        return false;
+      });
+  var setShowCanceledDetails = match$8[1];
+  var showCanceledDetails = match$8[0];
   var proceed = function () {
     commitJoin({
           connections: [RelayRuntime.ConnectionHandler.getConnectionID(__id, "PkEventRow_event_rsvps", undefined)],
@@ -589,8 +589,12 @@ function PkEventRow(props) {
     
   }
   var handleActionClick = function (param) {
-    if (viewerRsvpStatus !== undefined) {
-      if (!deadlinePassed) {
+    if (viewerRsvpStatus$1 !== undefined) {
+      if (viewerRsvpStatus$1 === "Invited") {
+        return setShowDecline(function (param) {
+                    return true;
+                  });
+      } else if (!deadlinePassed) {
         if (waitlistCount > 0) {
           return setShowLeaveConfirm(function (param) {
                       return true;
@@ -607,7 +611,7 @@ function PkEventRow(props) {
       return navigate(loginHref, undefined);
     }
   };
-  var isInEvent = viewerRsvpStatus !== undefined;
+  var isInEvent = viewerRsvpStatus$1 !== undefined;
   var actionBg = isInEvent && deadlinePassed ? "bg-gray-200 dark:bg-[#3a3b40]" : (
       isInEvent ? "bg-[#e8907e]" : (
           isFull ? "bg-gray-200 dark:bg-[#3a3b40]" : "bg-[#bdf25d]"
@@ -618,8 +622,10 @@ function PkEventRow(props) {
           isFull ? "text-gray-600 dark:text-gray-300" : "text-black"
         )
     );
-  var actionLabel = isInEvent ? t`Leave` : (
-      isFull ? t`Waitlist` : t`Join`
+  var actionLabel = Caml_obj.equal(viewerRsvpStatus$1, "Invited") ? t`Decline` : (
+      isInEvent ? t`Leave` : (
+          isFull ? t`Waitlist` : t`Join`
+        )
     );
   var actionButton = isCanceled || isShadow ? null : JsxRuntime.jsx("button", {
           children: actionLabel,
@@ -779,8 +785,12 @@ function PkEventRow(props) {
             JsxRuntime.jsx(SwipeAction.make, {
                   rightActions: Caml_option.some(isTouchDevice ? actionButton : null),
                   onFullSwipeLeft: isTouchDevice && !isShadow ? (function () {
-                        if (viewerRsvpStatus !== undefined) {
-                          if (waitlistCount > 0) {
+                        if (viewerRsvpStatus$1 !== undefined) {
+                          if (viewerRsvpStatus$1 === "Invited") {
+                            return setShowDecline(function (param) {
+                                        return true;
+                                      });
+                          } else if (waitlistCount > 0) {
                             return setShowLeaveConfirm(function (param) {
                                         return true;
                                       });
@@ -877,7 +887,7 @@ function PkEventRow(props) {
                               }),
                           JsxRuntime.jsxs("div", {
                                 children: [
-                                  Core__Option.getOr(Core__Option.map(viewerRsvpStatus, (function (s) {
+                                  Core__Option.getOr(Core__Option.map(viewerRsvpStatus$1, (function (s) {
                                               return JsxRuntime.jsx("div", {
                                                           children: JsxRuntime.jsx(PkEventRow$StatusBadge, {
                                                                 status: s
@@ -887,7 +897,7 @@ function PkEventRow(props) {
                                             })), null),
                                   JsxRuntime.jsxs("div", {
                                         children: [
-                                          Core__Option.getOr(Core__Option.map(viewerRsvpStatus, (function (s) {
+                                          Core__Option.getOr(Core__Option.map(viewerRsvpStatus$1, (function (s) {
                                                       var isJoined = s === "Confirmed";
                                                       var dotBg = isJoined ? "bg-[#bdf25d]/20 border border-[#bdf25d]" : "bg-[#ffb042]/20 border border-[#ffb042]";
                                                       return JsxRuntime.jsx("div", {
@@ -970,7 +980,7 @@ function PkEventRow(props) {
             isTouchDevice || isShadow ? null : JsxRuntime.jsx(FramerMotion.motion.div, {
                     className: "absolute right-0 top-0 bottom-0 w-[120px] flex items-center justify-center z-20 " + actionBg,
                     animate: {
-                      x: match$1[0] ? 0 : 120
+                      x: match$2[0] ? 0 : 120
                     },
                     initial: {
                       x: 120
@@ -1011,8 +1021,14 @@ function PkEventRow(props) {
                           onLeave();
                         }),
                       setIsOpen: setShowLeaveConfirm,
-                      isOpen: match$5[0]
+                      isOpen: match$6[0]
                     }),
+                Caml_obj.equal(viewerRsvpStatus$1, "Invited") ? JsxRuntime.jsx(DeclineInviteDialog.make, {
+                        eventId: id,
+                        connections: [RelayRuntime.ConnectionHandler.getConnectionID(__id, "PkEventRow_event_rsvps", undefined)],
+                        isOpen: match$7[0],
+                        setIsOpen: setShowDecline
+                      }) : null,
                 profileGate.modal
               ],
               className: Core.cx(isLastInGroup ? "relative isolate overflow-hidden" : "relative isolate overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]", dimmed ? "opacity-30" : ""),

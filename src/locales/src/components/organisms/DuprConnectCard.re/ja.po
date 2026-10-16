@@ -57,8 +57,12 @@ msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPRでサインインを完了できませんでした。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:369
-msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
-msgstr "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改めて確認されます。"
+msgid ""
+"DUPR hasn't confirmed this account in the last day. It's checked again when "
+"you join a DUPR event."
+msgstr ""
+"DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改"
+"めて確認されます。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:392
 msgid "DUPR ID"
@@ -74,24 +78,31 @@ msgid "DUPR login"
 msgstr "DUPRログイン"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:186
-msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
-msgstr "連携するには、DUPRでアカウント設定を完了する必要があります。DUPRパネルの手順に従ってから、もう一度サインインしてください。"
+msgid ""
+"DUPR needs you to finish setting up your account before it can be linked. "
+"Follow the steps in the DUPR panel, then sign in again."
+msgstr ""
+"連携するには、DUPRでアカウント設定を完了する必要があります。DUPRパネルの手順"
+"に従ってから、もう一度サインインしてください。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:363
-msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
-msgstr "このアカウントはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
-
-#: src/components/organisms/DuprConnectCard.re.mjs:187
-#~ msgid "DUPR sent something we couldn't read. Please try again."
-#~ msgstr "DUPRから読み取れないデータが返されました。もう一度お試しください。"
+msgid ""
+"DUPR restricts this account from rated play, so it can't join DUPR events."
+msgstr ""
+"このアカウントはDUPRによりレーティング対象のプレーが制限されているため、DUPR"
+"イベントに参加できません。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:346
 msgid "Last synced"
 msgstr "最終同期"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
-msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
-msgstr "DUPRアカウントを連携すると、認証済みのDUPRレーティングをここで使用できます。連携中は自己評価の代わりに適用されます。"
+msgid ""
+"Link your DUPR account to use your verified DUPR rating here. While it's "
+"linked, it replaces your self-rating."
+msgstr ""
+"DUPRアカウントを連携すると、認証済みのDUPRレーティングをここで使用できます。"
+"連携中は自己評価の代わりに適用されます。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -128,8 +139,12 @@ msgid "provisional"
 msgstr "暫定"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:453
-msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
-msgstr "DUPRにサインインしてアカウントを連携してください。保存されるのはDUPR IDとレーティングのみで、DUPRのパスワードは保存されません。"
+msgid ""
+"Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+"never your DUPR password."
+msgstr ""
+"DUPRにサインインしてアカウントを連携してください。保存されるのはDUPR IDとレー"
+"ティングのみで、DUPRのパスワードは保存されません。"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
@@ -144,9 +159,19 @@ msgid "That DUPR sign-in has expired. Please try again."
 msgstr "DUPRのサインインの有効期限が切れました。もう一度お試しください。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:188
-msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
-msgstr "DUPRデータの共有を拒否したため、連携されませんでした。もう一度サインインし、「承認」を選択して連携してください。"
+msgid ""
+"You declined to share your DUPR data, so nothing was linked. Sign in again "
+"and choose Authorize to link."
+msgstr ""
+"DUPRデータの共有を拒否したため、連携されませんでした。もう一度サインインし、"
+"「承認」を選択して連携してください。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:578
-msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
+msgid ""
+"Your DUPR rating will stop being used here and your self-rating picker comes "
+"back."
 msgstr "DUPRレーティングはここで使用されなくなり、自己評価の選択に戻ります。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:187
+#~ msgid "DUPR sent something we couldn't read. Please try again."
+#~ msgstr "DUPRから読み取れないデータが返されました。もう一度お試しください。"

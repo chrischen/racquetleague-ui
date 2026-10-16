@@ -487,7 +487,9 @@ let make = (
     })
   }
 
-  let bucketSetup = EventsListUtils.makeBucketSetup()
+  // The region's zone, as PkEventsList: weekday and date agree.
+  let {timezone} = React.useContext(LangProvider.LocaleContext.context)
+  let bucketSetup = EventsListUtils.makeBucketSetup(~timeZone=timezone)
   let intl = ReactIntl.useIntl()
 
   let formatDate = (date: Js.Date.t): string =>

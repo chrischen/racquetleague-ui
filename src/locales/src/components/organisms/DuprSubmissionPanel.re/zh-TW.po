@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:293
 msgid "{0} not sent"
 msgstr "{0} 未傳送"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:294
 msgid "{0} refused by DUPR"
 msgstr "{0} 被 DUPR 拒絕"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:338
 msgid "A deleted match"
 msgstr "已刪除的比賽"
 
@@ -33,111 +33,148 @@ msgstr "取消"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:308
 msgid "Couldn't reach the server. Try again."
 msgstr "無法連線至伺服器，請重試。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:350
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "DUPR is up to date."
 msgstr "DUPR 已是最新狀態。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 msgid "Export History"
 msgstr "匯出紀錄"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:427
+msgid "Go on without this match?"
+msgstr "不等這場比賽，繼續傳送？"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 msgid "Import History"
 msgstr "匯入紀錄"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
-msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
-msgstr "該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比賽重新提交。"
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"該比賽已從 DUPR 刪除，即使您在此修改比分也不會再次傳送。DUPR 不接受已撤回的比"
+"賽重新提交。"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:509
+msgid "Leave out"
+msgstr "排除"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:534
 msgid "Matches DUPR has"
 msgstr "DUPR 已有的比賽"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:396
 msgid "not sent"
 msgstr "未傳送"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:489
 msgid "Not sent"
 msgstr "未傳送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:493
+msgid "Not waited for: the matches after it are sent."
+msgstr "不再等待：其後的比賽會照常傳送。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:226
+msgid ""
+"Only the event's owner or its club's owner can send its results to DUPR."
+msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:354
+msgid ""
+"Only the event's owner or its club's owner can send results to DUPR. Sync "
+"your scores, then export the history and send it to one of them: they import "
+"it here and send it to DUPR."
+msgstr ""
+"只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄"
+"並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:400
+msgid "refused"
+msgstr "已拒絕"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
+msgid "Send to DUPR"
+msgstr "傳送至 DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:222
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "尚未設定將成績傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
+msgid "Sending…"
+msgstr "傳送中…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "sent"
+msgstr "已發送"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:290
+msgid "sent {0} new"
+msgstr "已傳送 {0} 筆新比賽"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:229
+msgid "Something changed. Reload and try again."
+msgstr "資料已變更，請重新載入後再試。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:443
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "本賽事已同步的比分會傳送至 DUPR。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:431
+msgid ""
+"The matches waiting behind it are sent to DUPR now. This one stays here, and "
+"goes to DUPR once it can be sent, after the ones already there. You can undo "
+"this."
+msgstr ""
+"排在它之後等待的比賽會立即傳送到 DUPR。這場比賽仍保留在這裡，等可以傳送時，會"
+"排在已傳送的比賽之後傳送到 DUPR。此操作可以復原。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
+msgid "This event isn't marked as a DUPR event."
+msgstr "此賽事未標記為 DUPR 賽事。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:499
+msgid "Undo"
+msgstr "復原"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:291
+msgid "updated {0}"
+msgstr "已更新 {0} 筆"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:546
+msgid "Withdraw"
+msgstr "撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+msgid "Withdraw this match from DUPR?"
+msgstr "要將這場比賽從 DUPR 撤回嗎？"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "withdrawn"
+msgstr "已撤回"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:607
+msgid "Withdrawn from DUPR."
+msgstr "已從 DUPR 撤回。"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:292
+msgid "withdrew {0}"
+msgstr "已撤回 {0} 筆"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:161
 #~ msgid "Only the event's organizers can send results to DUPR."
 #~ msgstr "只有賽事主辦者才能將成績傳送至 DUPR。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
-msgid "Only the event's owner or its club's owner can send its results to DUPR."
-msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
-msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
-msgstr "只有活動的擁有者或俱樂部擁有者才能將結果傳送至 DUPR。請先同步比分，再匯出紀錄並傳給其中一位：對方在這裡匯入後即可傳送至 DUPR。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
-msgid "refused"
-msgstr "已拒絕"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
-msgid "Send to DUPR"
-msgstr "傳送至 DUPR"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-msgid "Sending results to DUPR isn't set up yet."
-msgstr "尚未設定將成績傳送至 DUPR。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
-msgid "Sending…"
-msgstr "傳送中…"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
-msgid "sent"
-msgstr "已發送"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
-msgid "sent {0} new"
-msgstr "已傳送 {0} 筆新比賽"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
-msgid "Something changed. Reload and try again."
-msgstr "資料已變更，請重新載入後再試。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
-msgid "Synced scores from this event are sent to DUPR."
-msgstr "本賽事已同步的比分會傳送至 DUPR。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
-msgid "This event isn't marked as a DUPR event."
-msgstr "此賽事未標記為 DUPR 賽事。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
-msgid "updated {0}"
-msgstr "已更新 {0} 筆"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
-msgid "Withdraw"
-msgstr "撤回"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
-msgid "Withdraw this match from DUPR?"
-msgstr "要將這場比賽從 DUPR 撤回嗎？"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
-msgid "withdrawn"
-msgstr "已撤回"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
-msgid "Withdrawn from DUPR."
-msgstr "已從 DUPR 撤回。"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
-msgid "withdrew {0}"
-msgstr "已撤回 {0} 筆"

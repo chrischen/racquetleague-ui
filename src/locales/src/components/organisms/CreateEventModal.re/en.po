@@ -167,7 +167,7 @@ msgstr ""
 msgid "Accept {0} events"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:610
+#: src/components/organisms/AIAssistantEmbed.re.mjs:601
 msgid "Action proposal"
 msgstr ""
 
@@ -200,7 +200,7 @@ msgstr ""
 msgid "American Samoa Time"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:281
+#: src/components/organisms/AIAssistantEmbed.re.mjs:275
 msgid "An error occurred. Please try again."
 msgstr ""
 
@@ -220,7 +220,7 @@ msgstr ""
 msgid "Anything players should know before joining or arriving."
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:519
+#: src/components/organisms/AIAssistantEmbed.re.mjs:510
 msgid "Approve"
 msgstr ""
 
@@ -228,11 +228,11 @@ msgstr ""
 #~ msgid "Approve or deny the pending action to continue"
 #~ msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:706
+#: src/components/organisms/AIAssistantEmbed.re.mjs:695
 msgid "Approve or deny the pending action to continue."
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:477
+#: src/components/organisms/AIAssistantEmbed.re.mjs:468
 msgid "Approved"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Arizona Time"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:435
+#: src/components/organisms/AIAssistantEmbed.re.mjs:426
 msgid "Ask the assistant to fill in event details. Your conversation will appear here."
 msgstr ""
 
@@ -272,7 +272,7 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:471
+#: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr ""
 
@@ -454,15 +454,15 @@ msgstr ""
 msgid "Default club activity"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:483
+#: src/components/organisms/AIAssistantEmbed.re.mjs:474
 msgid "Denied"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:575
+#: src/components/organisms/AIAssistantEmbed.re.mjs:566
 msgid "Deny"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:696
+#: src/components/organisms/AIAssistantEmbed.re.mjs:686
 msgid "Describe the event"
 msgstr ""
 
@@ -474,7 +474,7 @@ msgstr ""
 #~ msgid "Describe the event to generate a draft"
 #~ msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:706
+#: src/components/organisms/AIAssistantEmbed.re.mjs:695
 msgid "Describe your event and I’ll fill out the form…"
 msgstr ""
 
@@ -626,11 +626,11 @@ msgstr ""
 msgid "Events must be at least 15 minutes long."
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:491
+#: src/components/organisms/AIAssistantEmbed.re.mjs:482
 msgid "Executed"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:494
+#: src/components/organisms/AIAssistantEmbed.re.mjs:485
 msgid "Execution failed"
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:742
+#: src/components/organisms/AIAssistantEmbed.re.mjs:696
 msgid "Fill event form from description"
 msgstr ""
 
@@ -678,7 +678,7 @@ msgstr ""
 #~ msgid "Help me fill this out"
 #~ msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:777
+#: src/components/organisms/AIAssistantEmbed.re.mjs:716
 msgid "Hide AI chat history"
 msgstr ""
 
@@ -722,7 +722,7 @@ msgstr ""
 msgid "List your event publicly to help fill open spots."
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:431
+#: src/components/organisms/AIAssistantEmbed.re.mjs:422
 msgid "Loading conversation history..."
 msgstr ""
 
@@ -808,7 +808,7 @@ msgstr ""
 msgid "No minimum"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:627
+#: src/components/organisms/AIAssistantEmbed.re.mjs:618
 msgid "Operation:"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgstr ""
 #~ msgid "Send"
 #~ msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:777
+#: src/components/organisms/AIAssistantEmbed.re.mjs:716
 msgid "Show AI chat history"
 msgstr ""
 
@@ -933,7 +933,7 @@ msgstr ""
 msgid "Tap to add your time"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:547
+#: src/components/organisms/AIAssistantEmbed.re.mjs:538
 msgid "The action completed with GraphQL errors."
 msgstr ""
 
@@ -974,7 +974,7 @@ msgstr ""
 msgid "Title:"
 msgstr ""
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:298
+#: src/components/organisms/AIAssistantEmbed.re.mjs:292
 msgid "Too many automated steps were requested. Please continue manually."
 msgstr ""
 

@@ -22,6 +22,7 @@ export type state =
   | "unpaidNoCard"
   | "unpaidSavedCard"
   | "savedCardError"
+  | "refusedSavedCard"
   | "needsAuthentication"
   | "authenticationError"
   | "cardDeclined"

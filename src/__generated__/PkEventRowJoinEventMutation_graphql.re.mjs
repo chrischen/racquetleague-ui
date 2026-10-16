@@ -37,7 +37,21 @@ var Internal = {
   convertRawResponse: convertResponse
 };
 
-var Utils = {};
+function rsvpStatus_decode($$enum) {
+  if ($$enum === "Pending" || $$enum === "Joined" || $$enum === "Invited" || $$enum === "Waitlist") {
+    return $$enum;
+  }
+  
+}
+
+function rsvpStatus_fromString(str) {
+  return rsvpStatus_decode(str);
+}
+
+var Utils = {
+  rsvpStatus_decode: rsvpStatus_decode,
+  rsvpStatus_fromString: rsvpStatus_fromString
+};
 
 var node = ((function(){
 var v0 = [
@@ -114,6 +128,25 @@ v3 = {
     }
   ],
   "storageKey": null
+},
+v4 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
 };
 return {
   "fragment": {
@@ -130,7 +163,8 @@ return {
         "name": "joinEvent",
         "plural": false,
         "selections": [
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
@@ -168,19 +202,20 @@ return {
                 "variableName": "connections"
               }
             ]
-          }
+          },
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "f7b00716c5fdadc5d00723aa36a3f11d",
+    "cacheID": "c1af9e00454f12212c822b35efec8d13",
     "id": null,
     "metadata": {},
     "name": "PkEventRowJoinEventMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n      }\n    }\n  }\n}\n"
+    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n  }\n}\n"
   }
 };
 })());

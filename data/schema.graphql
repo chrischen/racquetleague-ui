@@ -233,11 +233,21 @@ type Club implements Node {
   events(after: String, afterDate: Datetime, before: String, filters: EventFilters, first: Int, token: String): EventConnection!
 
   """
-  The club's own address for court-booking emails. Anything sent to it is
-   posted to the club as an event, credited to the sender when they have a
-   pkuru account under that email and to the owner otherwise. Shown to the
-   club's owners and admins (full members): null for everyone else, and while
-   the server is not configured for inbound email.
+  The club's address for forwarding court-booking emails from your own
+   email (<slug>@): each booking is posted to the club as an event with you as
+   its booker. Only the club's owner and full members can post this way, so
+   it's shown to them alone: null for everyone else, and for a slug that can't
+   be an address.
+  """
+  eventsForwardingAddress: String
+
+  """
+  The club's own address for booking sites to send court-booking emails to.
+   Anything sent to it is posted to the club as an event, credited to the
+   sender when they have a pkuru account under that email and to the owner
+   otherwise. Signed, so it can't be guessed from the slug. Shown to the club's
+   owner and full members: null for everyone else, and while the server is not
+   configured for inbound email.
   """
   eventsInboxAddress: String
 
@@ -423,6 +433,22 @@ type CreateRatingResponse implements HasErrors {
 
 """A date."""
 scalar Datetime
+
+type DeclineInviteResult implements HasErrors {
+  errors: [Error!]
+
+  """
+  The event as it stands after the decline: the viewer has no standing
+   in it (`viewerRsvpStatus` is null).
+  """
+  event: Event
+
+  """
+  The declined RSVP, which the viewer no longer sees on the event, so a
+   client can drop it from the event's list as it does after leaving.
+  """
+  rsvpIds: [ID!]
+}
 
 input DeleteActivitySubscriptionInput {
   subscriptionId: String!
@@ -625,6 +651,15 @@ type Event implements Node {
   activity: Activity
 
   """
+  * Card brands this event's payment account cannot be charged on, as Stripe
+   * names them on a card (`jcb`, `diners`, `discover`, `unionpay`): a Japanese
+   * organizer whose account JCB has not approved, for one. A saved card of one
+   * of these does not hold a spot here; the player is asked for another card.
+   * Empty while the event cannot charge at all (platform mode).
+  """
+  blockedCardBrands: [String!]!
+
+  """
   The court bookings this event was made from, earliest first: several when
    courts or back-to-back slots were grouped into it, its own and those of the
    events merged into it. Only the event's
@@ -718,6 +753,15 @@ type Event implements Node {
   viewerHasRsvp: Boolean
   viewerIsAdmin: Boolean!
   viewerIsBanned: Boolean
+
+  """
+  The viewer's standing in this event: Joined, Waitlist, Pending (a join
+   request the organizer has not admitted) or Invited (an invitation not yet
+   accepted). Null when signed out or without a live RSVP here, such as an event
+   the viewer only hosts. The calendar feed labels its events by the same rule,
+   so a row of the events list and its calendar entry say the same thing.
+  """
+  viewerRsvpStatus: RsvpStatus
 }
 
 """A court booking an event was made from (an imported booking email)."""
@@ -939,6 +983,7 @@ enum InviteFit {
 
 type InviteRecommendation {
   availability: InviteAvailability!
+
   """
   Against the going players and the invited ones, as though every invite
      had been accepted.
@@ -1014,6 +1059,13 @@ type JoinEventResult implements HasErrors {
   availability: [AvailabilityDay!]
   edge: EventRsvpEdge
   errors: [Error!]
+
+  """
+  The event as it stands after the join, so a client can refresh the
+   viewer's standing in it (`viewerRsvpStatus`) wherever it is shown. Only on
+   the viewer's own join.
+  """
+  event: Event
 }
 
 """Community stats for a club, refreshed by the league stats job."""
@@ -1165,6 +1217,9 @@ type LeagueUserStatEntry {
 type LeaveEventResult implements HasErrors {
   availability: [AvailabilityDay!]
   errors: [Error!]
+
+  """The event as it stands after the leave, as on `JoinEventResult`."""
+  event: Event
   eventIds: [ID!]
 }
 
@@ -1466,6 +1521,16 @@ type Mutation {
      * Returns the onboarding URL to redirect the user to.
   """
   createStripeOnboardingLink(country: String!, refreshUrl: String!, returnUrl: String!): StripeOnboardingLinkResult!
+
+  """
+  Turns down an invitation to an event: the viewer's invited RSVP becomes
+   declined. The event leaves the viewer's events list and calendar feed, and
+   its notifications stop reaching them. Nobody is notified; the event's admins
+   see the decline on the event, and no one else does. The viewer can't be
+   invited to the event again, and can still join it like anyone else. Errors
+   are codes: NOT_LOGGED_IN, NOT_INVITED (no outstanding invitation).
+  """
+  declineInvite(eventId: ID!): DeclineInviteResult!
   deleteActivitySubscription(input: DeleteActivitySubscriptionInput!): ActivitySubscriptionMutationResult!
   deleteAvailabilityForTimeWindow(input: DeleteAvailabilityForTimeWindowInput!): DeleteAvailabilityForTimeWindowResult!
   deleteClub(input: DeleteClubInput!): DeleteClubResult!
@@ -1619,8 +1684,14 @@ type Mutation {
   Send an event's matches to DUPR, or bring DUPR up to date with them.
    Safe to run again at any time: only what changed is sent. The event's owner
    or its club's owner only, and only for an event tagged `dupr`.
+  
+   New matches go in the order they were played, since DUPR files a day's
+   matches in the order they arrive: one held back or refused holds back the
+   new matches after it, unless its identifier is in `passOver` — the caller
+   chose not to wait for it. A passed-over match is still sent once it can
+   be.
   """
-  submitEventMatchesToDupr(eventId: ID!): DuprSubmitResult!
+  submitEventMatchesToDupr(eventId: ID!, passOver: [String!]): DuprSubmitResult!
   unbanUserFromClub(input: UnbanUserFromClubInput!): UnbanUserFromClubResult!
   uncancelEvent(eventId: ID!): MutationResult2!
 
@@ -1992,6 +2063,20 @@ type Rsvp implements Node {
   rating: Rating
   rsvpId: Int
   user: User
+}
+
+"""
+The viewer's standing in an event (Event.Domain.RsvpStatus): the badge on
+ each row of their events list and the label on each event of their calendar
+ feed. Joined and Waitlist split the going RSVPs by join order against the
+ event's capacity; Pending is a join request the organizer has not admitted;
+ Invited is an organizer's invitation the viewer has not accepted.
+"""
+enum RsvpStatus {
+  Invited
+  Joined
+  Pending
+  Waitlist
 }
 
 """

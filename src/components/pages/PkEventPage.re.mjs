@@ -6,6 +6,7 @@ import * as Button from "../catalyst/Button.re.mjs";
 import * as Router from "../shared/Router.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as EventTag from "../atoms/EventTag.re.mjs";
+import * as CardBrand from "../shared/CardBrand.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
@@ -829,9 +830,13 @@ function PkEventPage$Inner(props) {
   var isFull = maxRsvps > 0 && confirmedPlayers.length >= maxRsvps;
   var viewerRsvpNode = Core__Option.flatMap(viewerUser, (function (vu) {
           return allRsvpNodes.find(function (n) {
-                      return Core__Option.getOr(Core__Option.map(n.user, (function (u) {
-                                        return u.id === vu.id;
-                                      })), false);
+                      if (Core__Option.getOr(Core__Option.map(n.user, (function (u) {
+                                    return u.id === vu.id;
+                                  })), false)) {
+                        return Caml_obj.notequal(n.listType, 4);
+                      } else {
+                        return false;
+                      }
                     });
         }));
   var isPaidEvent = Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
@@ -916,14 +921,41 @@ function PkEventPage$Inner(props) {
                       }));
         }));
   var currencyStr = Core__Option.getOr(Core__Option.map(eventCurrency, PaymentIndicator.getCurrencySymbol), "¥");
-  var amountLabel = Core__Option.map($$event.price, (function (p) {
-          return currencyStr + p.toString();
+  var amountLabel = currencyStr + Core__Option.getOr($$event.price, 0).toString();
+  var savedCardOnFile = Core__Option.flatMap(viewer, (function (v) {
+          return v.savedCard;
         }));
-  var hasCardOnFile = true && Core__Option.isSome(Core__Option.flatMap(viewer, (function (v) {
-              return v.savedCard;
-            })));
+  var usableCard = Core__Option.filter(savedCardOnFile, (function (c) {
+          return !$$event.blockedCardBrands.includes(c.brand);
+        }));
+  var refusedCard = Core__Option.filter(savedCardOnFile, (function (c) {
+          return $$event.blockedCardBrands.includes(c.brand);
+        }));
+  var hasCardOnFile = true && Core__Option.isSome(usableCard);
   var cardRequiredOnJoin = isPaidEvent && requiresPaymentGate && !hasCardOnFile;
+  var match$24 = React.useContext(LangProvider.LocaleContext.context);
+  var blockedBrandNames = CardBrand.listNames($$event.blockedCardBrands.map(CardBrand.displayName), match$24.lang);
+  var paymentErrorText = function (message) {
+    var brand = CardBrand.refusedBrandOf(message);
+    if (brand === undefined) {
+      return message;
+    }
+    var refusedName = CardBrand.displayName(brand);
+    return t`This organizer can't take ${refusedName} cards. Save a different card to hold your spot.`;
+  };
   var startPayment = function (rsvpId) {
+    var purpose;
+    if (viewerRsvpNode !== undefined) {
+      var match = viewerRsvpNode.payment;
+      if (match !== undefined) {
+        var match$1 = match.status;
+        purpose = match$1 !== 3 && match$1 !== 6 ? "ClaimSpot" : "ReplaceCard";
+      } else {
+        purpose = "ClaimSpot";
+      }
+    } else {
+      purpose = "ClaimSpot";
+    }
     setupPaymentMethod({
           rsvpId: rsvpId
         }, undefined, undefined, undefined, (function (response, param) {
@@ -933,7 +965,8 @@ function PkEventPage$Inner(props) {
                           return [
                                   secret,
                                   response.setupRsvpPaymentMethod.connectedAccountId,
-                                  rsvpId
+                                  rsvpId,
+                                  purpose
                                 ];
                         });
             } else {
@@ -1006,10 +1039,10 @@ function PkEventPage$Inner(props) {
                 className: "p-6 text-center text-gray-500"
               });
   }
-  var match$24 = $$event.viewerIsAdmin;
+  var match$25 = $$event.viewerIsAdmin;
   var tmp;
-  if (match$24 && viewerUser !== undefined) {
-    var match$25 = $$event.deleted;
+  if (match$25 && viewerUser !== undefined) {
+    var match$26 = $$event.deleted;
     tmp = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsxs("div", {
@@ -1026,7 +1059,7 @@ function PkEventPage$Inner(props) {
                                             href: "/events/copy/" + $$event.id + "/" + loc.id
                                           });
                               })), null),
-                    match$25 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
+                    match$26 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
                             children: t`uncancel event`,
                             onClick: (function (param) {
                                 if (!uncanceling) {
@@ -1079,17 +1112,17 @@ function PkEventPage$Inner(props) {
     tmp = null;
   }
   var loc = $$event.location;
-  var match$26 = $$event.details;
+  var match$27 = $$event.details;
   var tmp$1;
   var exit = 0;
-  if (match$26 !== undefined || canEditInPlace) {
+  if (match$27 !== undefined || canEditInPlace) {
     exit = 1;
   } else {
     tmp$1 = null;
   }
   if (exit === 1) {
     tmp$1 = JsxRuntime.jsx(PkEventPage$HostNotesSection, {
-          notes: Core__Option.getOr(match$26, ""),
+          notes: Core__Option.getOr(match$27, ""),
           editable: editable,
           onEdited: saveNotes
         });
@@ -1133,15 +1166,30 @@ function PkEventPage$Inner(props) {
           clientSecret: paymentClientSecret[0],
           stripeAccountId: paymentClientSecret[1],
           mode: "Setup",
+          purpose: paymentClientSecret[3],
           amountLabel: amountLabel,
+          brandNote: $$event.blockedCardBrands.length > 0 ? t`This organizer can't take ${blockedBrandNames} cards.` : undefined,
           onSuccess: (function (intentId) {
               setPaymentClientSecret(function (param) {
+                    
+                  });
+              setSavedCardError(function (param) {
                     
                   });
               confirmPaymentMethod({
                     rsvpId: rsvpId,
                     setupIntentId: intentId
-                  }, undefined, undefined, undefined, undefined, undefined, undefined);
+                  }, undefined, undefined, undefined, (function (response, param) {
+                      var errors = response.confirmRsvpPaymentMethod.errors;
+                      if (errors !== undefined) {
+                        return Core__Option.forEach(errors[0], (function (e) {
+                                      setSavedCardError(function (param) {
+                                            return paymentErrorText(e.message);
+                                          });
+                                    }));
+                      }
+                      
+                    }), undefined, undefined);
             }),
           onClose: (function () {
               setPaymentClientSecret(function (param) {
@@ -1322,9 +1370,13 @@ function PkEventPage$Inner(props) {
                       isWaitlisted: isViewerWaitlisted,
                       isPending: isViewerPending,
                       isUnpaid: isUnpaid,
-                      savedCard: Core__Option.map(Core__Option.flatMap(viewer, (function (v) {
-                                  return v.savedCard;
-                                })), (function (c) {
+                      savedCard: Core__Option.map(usableCard, (function (c) {
+                              return {
+                                      brand: c.brand,
+                                      last4: c.last4
+                                    };
+                            })),
+                      refusedCard: Core__Option.map(refusedCard, (function (c) {
                               return {
                                       brand: c.brand,
                                       last4: c.last4
@@ -1344,7 +1396,7 @@ function PkEventPage$Inner(props) {
                                           if (errors !== undefined) {
                                             return Core__Option.forEach(errors[0], (function (e) {
                                                           setSavedCardError(function (param) {
-                                                                return e.message;
+                                                                return paymentErrorText(e.message);
                                                               });
                                                         }));
                                           }
@@ -1397,7 +1449,8 @@ function PkEventPage$Inner(props) {
                                   queryRef: queryFragmentRefs,
                                   eventId: $$event.id
                                 }) : null),
-                      fullWidth: asPage
+                      fullWidth: asPage,
+                      isInvited: isViewerInvited
                     }),
                 tmp$3,
                 tmp$4

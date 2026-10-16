@@ -14,8 +14,12 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #: src/components/organisms/RsvpOptions.re.mjs:383
-msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
-msgstr "{name}さんは{paid}を支払い済みです。返金してイベントから削除するか、支払いはそのままにして返金せずに参加申込をキャンセルします。"
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name}さんは{paid}を支払い済みです。返金してイベントから削除するか、支払いは"
+"そのままにして返金せずに参加申込をキャンセルします。"
 
 #: src/components/organisms/GoingRsvps.re.mjs:105
 msgid "+{0} more"
@@ -47,12 +51,19 @@ msgid "Confirm"
 msgstr "確認"
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
-msgstr "DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できません。"
+msgid ""
+"DUPR couldn't confirm this player just now, so they can't join a DUPR event "
+"yet."
+msgstr ""
+"DUPRでこのプレイヤーを確認できなかったため、まだDUPRイベントに参加できませ"
+"ん。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
-msgstr "このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPRイベントに参加できません。"
+msgid ""
+"DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr ""
+"このプレイヤーはDUPRによりレーティング対象のプレーが制限されているため、DUPR"
+"イベントに参加できません。"
 
 #: src/components/organisms/GoingRsvps.re.mjs:83
 msgid "Going"
@@ -107,10 +118,6 @@ msgstr "このRSVPを削除"
 msgid "Retry charge"
 msgstr "請求を再試行"
 
-#: src/components/organisms/GoingRsvps.re.mjs:123
-#~ msgid "See all"
-#~ msgstr "すべて見る"
-
 #: src/components/organisms/GoingRsvps.re.mjs:122
 msgid "Show less"
 msgstr "折りたたむ"
@@ -121,15 +128,20 @@ msgstr "このプレーヤー"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
-msgstr "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
+msgstr ""
+"このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "このユーザーは参加中/キャンセル待ちから削除されます。再度戻す場合、元の位置は失われます。本当にこのユーザーの参加申込を制限しますか？"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"このユーザーは参加中/キャンセル待ちから削除されます。再度戻す場合、元の位置は"
+"失われます。本当にこのユーザーの参加申込を制限しますか？"
 
 #: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "View message thread"
@@ -142,3 +154,7 @@ msgstr "プロフィールを表示"
 #: src/components/organisms/RsvpOptions.re.mjs:313
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "プレーヤーの支払い認証（3Dセキュア）を待っています"
+
+#: src/components/organisms/GoingRsvps.re.mjs:123
+#~ msgid "See all"
+#~ msgstr "すべて見る"

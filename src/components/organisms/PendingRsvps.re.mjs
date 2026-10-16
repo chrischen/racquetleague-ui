@@ -34,8 +34,8 @@ var Fragment = {
 };
 
 function isRestrictedRsvp(listType) {
-  if (Caml_obj.notequal(listType, 0)) {
-    return listType !== undefined;
+  if (Caml_obj.notequal(listType, 0) && listType !== undefined) {
+    return Caml_obj.notequal(listType, 4);
   } else {
     return false;
   }

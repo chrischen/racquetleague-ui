@@ -31,9 +31,15 @@ module Types = {
     message: string,
   }
   @live
+  and response_joinEvent_event = {
+    @live id: string,
+    viewerRsvpStatus: option<RelaySchemaAssets_graphql.enum_RsvpStatus>,
+  }
+  @live
   and response_joinEvent = {
     edge: option<response_joinEvent_edge>,
     errors: option<array<response_joinEvent_errors>>,
+    event: option<response_joinEvent_event>,
   }
   @live
   type response = {
@@ -99,6 +105,21 @@ module Internal = {
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external rsvpStatus_toString: RelaySchemaAssets_graphql.enum_RsvpStatus => string = "%identity"
+  @live
+  external rsvpStatus_input_toString: RelaySchemaAssets_graphql.enum_RsvpStatus_input => string = "%identity"
+  @live
+  let rsvpStatus_decode = (enum: RelaySchemaAssets_graphql.enum_RsvpStatus): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let rsvpStatus_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    rsvpStatus_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -182,6 +203,25 @@ v7 = {
 v8 = {
   "alias": null,
   "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
+},
+v9 = {
+  "alias": null,
+  "args": null,
   "concreteType": "Error",
   "kind": "LinkedField",
   "name": "errors",
@@ -251,7 +291,8 @@ return {
             ],
             "storageKey": null
           },
-          (v8/*: any*/)
+          (v8/*: any*/),
+          (v9/*: any*/)
         ],
         "storageKey": null
       }
@@ -329,19 +370,20 @@ return {
               }
             ]
           },
-          (v8/*: any*/)
+          (v8/*: any*/),
+          (v9/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "a1dae465310efdbb8d2e1a9b42c8c3b1",
+    "cacheID": "b347248bea150fbee8be86e08ba8efa9",
     "id": null,
     "metadata": {},
     "name": "EventStickyFooterJoinMutation",
     "operationKind": "mutation",
-    "text": "mutation EventStickyFooterJoinMutation(\n  $eventId: ID!\n) {\n  joinEvent(eventId: $eventId) {\n    edge {\n      node {\n        id\n        listType\n        user {\n          id\n          lineUsername\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation EventStickyFooterJoinMutation(\n  $eventId: ID!\n) {\n  joinEvent(eventId: $eventId) {\n    edge {\n      node {\n        id\n        listType\n        user {\n          id\n          lineUsername\n        }\n        rating {\n          ordinal\n          mu\n          sigma\n          id\n        }\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })() `)

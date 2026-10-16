@@ -284,7 +284,8 @@ function ClubPage$EventRow(props) {
 function ClubPage$EventList(props) {
   var schedulePath = props.schedulePath;
   var intl = ReactIntl.useIntl();
-  var setup = EventsListUtils.makeBucketSetup();
+  var match = React.useContext(LangProvider.LocaleContext.context);
+  var setup = EventsListUtils.makeBucketSetup(match.timezone, undefined);
   var formatDate = function (date) {
     return intl.formatDate(date, {
                 month: "short",
@@ -553,10 +554,10 @@ function ClubPage(props) {
   var setPaymentsError = match$3[1];
   var paymentsError = match$3[0];
   var match$4 = React.useState(function () {
-        return false;
+        
       });
-  var setInboxCopied = match$4[1];
-  var inboxCopied = match$4[0];
+  var setCopiedAddress = match$4[1];
+  var copiedAddress = match$4[0];
   var handleJoinClub = function () {
     Core__Option.getOr(Core__Option.map(query.club, (function (club) {
                 var membersConnectionId = RelayRuntime.ConnectionHandler.getConnectionID("client:root", "ClubMembersPageMembersQuery_clubMembers", undefined);
@@ -734,7 +735,89 @@ function ClubPage(props) {
                                           });
                                     }
                                     var stats = club.stats;
-                                    var address = club.eventsInboxAddress;
+                                    var addressRow = function (icon, text, address) {
+                                      return JsxRuntime.jsxs("div", {
+                                                  children: [
+                                                    icon,
+                                                    JsxRuntime.jsxs("div", {
+                                                          children: [
+                                                            JsxRuntime.jsx("p", {
+                                                                  children: text,
+                                                                  className: "text-xs leading-relaxed text-gray-500 dark:text-gray-400"
+                                                                }),
+                                                            JsxRuntime.jsxs("div", {
+                                                                  children: [
+                                                                    JsxRuntime.jsx("code", {
+                                                                          children: address,
+                                                                          className: "select-all break-all rounded-lg bg-gray-100 px-3 py-2 font-mono text-sm text-gray-900 dark:bg-[#2a2b30] dark:text-gray-100"
+                                                                        }),
+                                                                    JsxRuntime.jsxs("button", {
+                                                                          children: [
+                                                                            JsxRuntime.jsx(LucideReact.Copy, {
+                                                                                  size: 13,
+                                                                                  "aria-hidden": "true"
+                                                                                }),
+                                                                            Caml_obj.equal(copiedAddress, address) ? t`Copied!` : t`Copy`
+                                                                          ],
+                                                                          className: secondaryAction,
+                                                                          type: "button",
+                                                                          onClick: (function (param) {
+                                                                              navigator.clipboard.writeText(address);
+                                                                              setCopiedAddress(function (param) {
+                                                                                    return address;
+                                                                                  });
+                                                                              setTimeout((function () {
+                                                                                      setCopiedAddress(function (param) {
+                                                                                            
+                                                                                          });
+                                                                                    }), 2000);
+                                                                            })
+                                                                        })
+                                                                  ],
+                                                                  className: "mt-2 flex flex-wrap items-center gap-2"
+                                                                })
+                                                          ],
+                                                          className: "min-w-0 flex-1"
+                                                        })
+                                                  ],
+                                                  className: "mt-3 flex items-start gap-2"
+                                                });
+                                    };
+                                    var iconClass = "mt-0.5 flex-shrink-0 text-gray-400";
+                                    var match$2 = club.eventsForwardingAddress;
+                                    var match$3 = club.eventsInboxAddress;
+                                    var tmp$1;
+                                    var exit$1 = 0;
+                                    if (match$2 !== undefined || match$3 !== undefined) {
+                                      exit$1 = 1;
+                                    } else {
+                                      tmp$1 = null;
+                                    }
+                                    if (exit$1 === 1) {
+                                      tmp$1 = viewerIsAdmin || viewerIsOwner ? JsxRuntime.jsxs("section", {
+                                              children: [
+                                                JsxRuntime.jsx("h2", {
+                                                      children: t`Booking email`,
+                                                      className: "text-base font-semibold text-gray-900 dark:text-gray-100"
+                                                    }),
+                                                Core__Option.getOr(Core__Option.map(match$2, (function (address) {
+                                                            return addressRow(JsxRuntime.jsx(LucideReact.Forward, {
+                                                                            size: 16,
+                                                                            className: iconClass,
+                                                                            "aria-hidden": "true"
+                                                                          }), t`Forward court booking confirmations from your own email to this address, and each booking becomes an event in this club with you as its booker. Only the club's owner and full members can add events this way.`, address);
+                                                          })), null),
+                                                Core__Option.getOr(Core__Option.map(match$3, (function (address) {
+                                                            return addressRow(JsxRuntime.jsx(LucideReact.AtSign, {
+                                                                            size: 16,
+                                                                            className: iconClass,
+                                                                            "aria-hidden": "true"
+                                                                          }), t`Or give this address to a booking site in place of an email, and its confirmations become events in this club, credited to the club owner. Anyone who has it can add events, so share it only with people you trust.`, address);
+                                                          })), null)
+                                              ],
+                                              className: cardClass + " p-4"
+                                            }) : null;
+                                    }
                                     return JsxRuntime.jsxs("div", {
                                                 children: [
                                                   JsxRuntime.jsx("header", {
@@ -809,50 +892,7 @@ function ClubPage(props) {
                                                           stats !== undefined ? JsxRuntime.jsx(ClubPage$StatsGrid, {
                                                                   stats: stats
                                                                 }) : null,
-                                                          address !== undefined && (viewerIsAdmin || viewerIsOwner) ? JsxRuntime.jsxs("section", {
-                                                                  children: [
-                                                                    JsxRuntime.jsx("h2", {
-                                                                          children: t`Booking email`,
-                                                                          className: "text-base font-semibold text-gray-900 dark:text-gray-100"
-                                                                        }),
-                                                                    JsxRuntime.jsx("p", {
-                                                                          children: t`Forward court booking confirmations to this address, or give it to a booking site in place of an email, and each booking becomes an event in this club. Members who forward from their own email are listed as the booker; anything else is credited to the club owner.`,
-                                                                          className: "mt-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400"
-                                                                        }),
-                                                                    JsxRuntime.jsxs("div", {
-                                                                          children: [
-                                                                            JsxRuntime.jsx("code", {
-                                                                                  children: address,
-                                                                                  className: "select-all rounded-lg bg-gray-100 px-3 py-2 font-mono text-sm text-gray-900 dark:bg-[#2a2b30] dark:text-gray-100"
-                                                                                }),
-                                                                            JsxRuntime.jsxs("button", {
-                                                                                  children: [
-                                                                                    JsxRuntime.jsx(LucideReact.Copy, {
-                                                                                          size: 13,
-                                                                                          "aria-hidden": "true"
-                                                                                        }),
-                                                                                    inboxCopied ? t`Copied!` : t`Copy`
-                                                                                  ],
-                                                                                  className: secondaryAction,
-                                                                                  type: "button",
-                                                                                  onClick: (function (param) {
-                                                                                      navigator.clipboard.writeText(address);
-                                                                                      setInboxCopied(function (param) {
-                                                                                            return true;
-                                                                                          });
-                                                                                      setTimeout((function () {
-                                                                                              setInboxCopied(function (param) {
-                                                                                                    return false;
-                                                                                                  });
-                                                                                            }), 2000);
-                                                                                    })
-                                                                                })
-                                                                          ],
-                                                                          className: "mt-3 flex flex-wrap items-center gap-2"
-                                                                        })
-                                                                  ],
-                                                                  className: cardClass + " p-4"
-                                                                }) : null,
+                                                          tmp$1,
                                                           viewerIsOwner ? JsxRuntime.jsxs("section", {
                                                                   children: [
                                                                     JsxRuntime.jsx("h2", {

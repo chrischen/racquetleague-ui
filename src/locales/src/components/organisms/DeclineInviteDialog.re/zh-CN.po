@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-15 00:26+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:128
+msgid "Cancel"
+msgstr "取消"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Decline invitation"
+msgstr "拒绝邀请"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Declining..."
+msgstr "正在拒绝…"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+msgid "Sign in to answer this invitation."
+msgstr "登录后回复此邀请。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+msgid ""
+"The event's organizers will see that you declined. You can still join later "
+"if there's room."
+msgstr "活动组织者将看到你已拒绝。如果仍有名额，你之后还可以加入。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+msgid "The invitation couldn't be declined. Try again."
+msgstr "无法拒绝此邀请，请重试。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+msgid "This invitation is no longer open."
+msgstr "此邀请已失效。"

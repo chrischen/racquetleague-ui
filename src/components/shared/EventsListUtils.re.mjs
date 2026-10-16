@@ -81,26 +81,61 @@ function getFullDayName(i) {
   }
 }
 
-function makeBucketSetup() {
-  var now = new Date();
-  var nowMs = now.getTime();
-  var localOffsetMs = now.getTimezoneOffset() * 60000;
-  var todayStartLocalMs = Math.floor((nowMs - localOffsetMs) / 86400000) * 86400000;
-  var todayStartMs = todayStartLocalMs + localOffsetMs;
+var zonedDayOf = ((() => {
+    const formats = new Map();
+    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return function (ms, timeZone) {
+      let format = formats.get(timeZone);
+      if (!format) {
+        format = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric", month: "numeric", day: "numeric",
+          hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23",
+          weekday: "short",
+        });
+        formats.set(timeZone, format);
+      }
+      const parts = {};
+      for (const p of format.formatToParts(new Date(ms))) parts[p.type] = p.value;
+      const year = +parts.year, month = +parts.month - 1, day = +parts.day;
+      // The zone's offset at this instant: its wall clock read as UTC, minus
+      // the instant (whole seconds; Intl drops the milliseconds).
+      const wallAsUtc = Date.UTC(year, month, day, +parts.hour % 24, +parts.minute, +parts.second);
+      const offsetMs = wallAsUtc - Math.floor(ms / 1000) * 1000;
+      return {
+        year, month, day,
+        weekday: WEEKDAYS.indexOf(parts.weekday),
+        dayStartMs: Date.UTC(year, month, day) - offsetMs,
+      };
+    };
+  })());
+
+function makeBucketSetup(timeZone, now) {
+  var nowMs = Core__Option.getOr(now, Date.now());
+  var today = zonedDayOf(nowMs, timeZone);
+  var todayStartMs = today.dayStartMs;
   var dateFromOffset = function (days) {
-    return new Date(todayStartLocalMs + days * 86400000 + localOffsetMs);
+    return new Date(zonedDayOf(todayStartMs + days * 86400000 + 86400000 / 2, timeZone).dayStartMs);
   };
-  var dayOfWeekF = now.getDay();
-  var nextWeekStartOffset = dayOfWeekF === 0 ? 1 : 8 - (dayOfWeekF | 0) | 0;
+  var dayIndexOf = function (date) {
+    return zonedDayOf(date.getTime(), timeZone).weekday;
+  };
+  var dayStartOf = function (date) {
+    return zonedDayOf(date.getTime(), timeZone).dayStartMs;
+  };
+  var dayOfWeekI = today.weekday;
+  var nextWeekStartOffset = dayOfWeekI === 0 ? 1 : 8 - dayOfWeekI | 0;
   var nextWeekEndOffset = nextWeekStartOffset + 6 | 0;
-  var dayOfWeekI = dayOfWeekF | 0;
   var daysToSat = 6 - dayOfWeekI | 0;
   var weekendBucketKey = dayOfWeekI === 0 || dayOfWeekI === 6 ? "today" : (
       daysToSat === 1 ? "tomorrow" : daysToSat.toString()
     );
   return {
+          timeZone: timeZone,
           todayStartMs: todayStartMs,
           dateFromOffset: dateFromOffset,
+          dayIndexOf: dayIndexOf,
+          dayStartOf: dayStartOf,
           weekendBucketKey: weekendBucketKey,
           nextWeekStartOffset: nextWeekStartOffset,
           nextWeekEndOffset: nextWeekEndOffset
@@ -108,7 +143,7 @@ function makeBucketSetup() {
 }
 
 function getBucketKey(setup, eventMs) {
-  var dayDiff = Math.floor((eventMs - setup.todayStartMs) / 86400000);
+  var dayDiff = Math.round((zonedDayOf(eventMs, setup.timeZone).dayStartMs - setup.todayStartMs) / 86400000);
   if (dayDiff === 0) {
     return "today";
   } else if (dayDiff === 1) {
@@ -121,7 +156,7 @@ function getBucketKey(setup, eventMs) {
 function getBucketDateDetails(setup, key) {
   var n = Core__Option.getOr(Core__Int.fromString(key, undefined), 0);
   var date = setup.dateFromOffset(n);
-  var dayIndex = date.getDay() | 0;
+  var dayIndex = setup.dayIndexOf(date);
   var isNextWeek = n >= setup.nextWeekStartOffset && n <= setup.nextWeekEndOffset;
   return [
           isNextWeek,
@@ -237,6 +272,7 @@ export {
   getDayName ,
   getMonthName ,
   getFullDayName ,
+  zonedDayOf ,
   makeBucketSetup ,
   getBucketKey ,
   getBucketDateDetails ,
@@ -249,4 +285,4 @@ export {
   availabilityFromDate ,
   availabilityToDate ,
 }
-/* Router Not a pure module */
+/* zonedDayOf Not a pure module */

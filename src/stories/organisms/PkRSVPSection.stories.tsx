@@ -38,6 +38,8 @@ const pending = (start: number, count: number) =>
     user: { ...r.user, biography: BIOS[i % BIOS.length] },
   }));
 const invited = (start: number, count: number) => rsvpsFrom(start, count).map((r) => ({ ...r, listType: 2 }));
+// Invitations turned down (listType 4): the server sends these to organizers only.
+const declined = (start: number, count: number) => rsvpsFrom(start, count).map((r) => ({ ...r, listType: 4 }));
 
 // A viewer who isn't on the roster, rated for this event.
 const player = (eventRating: { mu: number; sigma: number } | null) =>
@@ -297,6 +299,19 @@ export const OrganizerWithInvites: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("button", { name: /Swipe invites|Review \d+ potential players/ })).toBeVisible();
     await expect(canvas.getAllByText("sent")).toHaveLength(2);
+  },
+};
+
+/** Two players turned their invitations down: the organizer sees them under
+    Declined, muted, apart from the invites still open, and not as pending. */
+export const OrganizerWithDeclines: Story = {
+  parameters: organizer({ rsvps: connection([...rsvps(8), ...invited(11, 1), ...declined(12, 2)]) }, INVITE_SOURCES),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Declined · 2")).toBeVisible();
+    await expect(canvas.getAllByText("declined")).toHaveLength(2);
+    await expect(canvas.getAllByText("sent")).toHaveLength(1);
+    await expect(canvas.queryByText(/^Pending ·/)).toBeNull();
   },
 };
 

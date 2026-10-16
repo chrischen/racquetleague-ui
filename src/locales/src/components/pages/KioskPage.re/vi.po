@@ -17,17 +17,13 @@ msgstr ""
 msgid "{0} bounces detected · tap one to replay"
 msgstr "Phát hiện {0} lần bóng nảy · chạm vào một lần để xem lại"
 
-#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2418
 msgid "{0}-second buffer · {1}"
 msgstr "Bộ đệm {0} giây · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:2464
+#: src/components/organisms/Kiosk.re.mjs:2465
 msgid "{0}-second clip · {1}"
 msgstr "Clip {0} giây · {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "{0}-second clip from the rolling buffer"
-#~ msgstr "Đoạn clip {0} giây từ bộ đệm liên tục"
 
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER {0}s / {1}s"
@@ -37,11 +33,7 @@ msgstr "● BỘ ĐỆM {0}s / {1}s"
 msgid "● BUFFER READY"
 msgstr "● BỘ ĐỆM SẴN SÀNG"
 
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "18-second clip · Rally 07"
-#~ msgstr "Đoạn clip 18 giây · Hiệp 07"
-
-#: src/components/organisms/Kiosk.re.mjs:2308
+#: src/components/organisms/Kiosk.re.mjs:2309
 msgid "24 shots analyzed · Game session"
 msgstr "24 cú đánh đã phân tích · Phiên thi đấu"
 
@@ -49,11 +41,11 @@ msgstr "24 cú đánh đã phân tích · Phiên thi đấu"
 msgid "ACTIVE SESSION"
 msgstr "PHIÊN ĐANG HOẠT ĐỘNG"
 
-#: src/components/organisms/Kiosk.re.mjs:4191
+#: src/components/organisms/Kiosk.re.mjs:4192
 msgid "Analysis"
 msgstr "Phân Tích"
 
-#: src/components/organisms/Kiosk.re.mjs:2608
+#: src/components/organisms/Kiosk.re.mjs:2609
 msgid "Analysis capture active"
 msgstr "Đang thu thập phân tích"
 
@@ -61,25 +53,17 @@ msgstr "Đang thu thập phân tích"
 msgid "ANALYSIS COMPLETE"
 msgstr "PHÂN TÍCH HOÀN TẤT"
 
-#: src/components/organisms/Kiosk.re.mjs:4271
+#: src/components/organisms/Kiosk.re.mjs:4272
 msgid "Analysis modes"
 msgstr "Chế độ phân tích"
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Analysis setup"
 msgstr "Cài đặt phân tích"
 
-#: src/components/organisms/Kiosk.re.mjs:2653
+#: src/components/organisms/Kiosk.re.mjs:2654
 msgid "Analyzing the play"
 msgstr "Đang phân tích lối chơi"
-
-#: src/components/organisms/Kiosk.re.mjs:1213
-#~ msgid "Angle {0} of {1}"
-#~ msgstr "Góc {0} trong {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:1194
-#~ msgid "Approach"
-#~ msgstr "Tiếp Cận"
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
@@ -93,35 +77,31 @@ msgstr "TẮT CLIP TỰ ĐỘNG"
 msgid "AUTO-CLIP ON"
 msgstr "BẬT CLIP TỰ ĐỘNG"
 
-#: src/components/organisms/Kiosk.re.mjs:4209
+#: src/components/organisms/Kiosk.re.mjs:4210
 msgid "Available while playing"
 msgstr "Khả dụng khi đang thi đấu"
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "Back to modes"
 msgstr "Quay lại chế độ"
 
-#: src/components/organisms/Kiosk.re.mjs:2362
+#: src/components/organisms/Kiosk.re.mjs:2363
 msgid "Backhand"
 msgstr "Trái tay"
 
-#: src/components/organisms/Kiosk.re.mjs:2358
+#: src/components/organisms/Kiosk.re.mjs:2359
 msgid "Best target"
 msgstr "Mục tiêu tốt nhất"
-
-#: src/components/organisms/Kiosk.re.mjs:1212
-#~ msgid "Bounce review"
-#~ msgstr "Xem lại cú nảy"
 
 #: src/components/organisms/Kiosk.re.mjs:1755
 msgid "Camera {0}"
 msgstr "Camera {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:3981
+#: src/components/organisms/Kiosk.re.mjs:3982
 msgid "Camera connected"
 msgstr "Camera đã kết nối"
 
-#: src/components/organisms/Kiosk.re.mjs:4164
+#: src/components/organisms/Kiosk.re.mjs:4165
 msgid "Camera framing and connection look good"
 msgstr "Góc quay và kết nối camera ổn"
 
@@ -129,7 +109,7 @@ msgstr "Góc quay và kết nối camera ổn"
 msgid "Camera source"
 msgstr "Nguồn camera"
 
-#: src/components/organisms/Kiosk.re.mjs:3905
+#: src/components/organisms/Kiosk.re.mjs:3906
 msgid "Camera unavailable — check permissions and try again"
 msgstr "Camera không khả dụng — kiểm tra quyền truy cập và thử lại"
 
@@ -138,29 +118,25 @@ msgid "Capture several serves, then end to view the result."
 msgstr "Thực hiện một vài cú giao bóng, sau đó kết thúc để xem kết quả."
 
 #: src/components/organisms/Kiosk.re.mjs:118
-#: src/components/organisms/Kiosk.re.mjs:2416
-#: src/components/organisms/Kiosk.re.mjs:2430
-#: src/components/organisms/Kiosk.re.mjs:2435
+#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2436
 msgid "Challenge"
 msgstr "Khiếu nại"
-
-#: src/components/organisms/Kiosk.re.mjs:57
-#~ msgid "Check in or out"
-#~ msgstr "Điểm danh vào hoặc ra"
 
 #: src/components/organisms/Kiosk.re.mjs:2022
 msgid "Choose an action"
 msgstr "Chọn một hành động"
 
 #: src/components/organisms/Kiosk.re.mjs:1702
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "Chọn camera đã kết nối mà kiosk sử dụng. Thay đổi áp dụng ngay lập tức, kể cả khi phiên đang chạy."
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"Chọn camera đã kết nối mà kiosk sử dụng. Thay đổi áp dụng ngay lập tức, kể "
+"cả khi phiên đang chạy."
 
-#: src/components/organisms/Kiosk.re.mjs:1218
-#~ msgid "Clip and line-check actions are ready at any time."
-#~ msgstr "Các hành động cắt clip và kiểm tra đường kẻ luôn sẵn sàng."
-
-#: src/components/organisms/Kiosk.re.mjs:3911
+#: src/components/organisms/Kiosk.re.mjs:3912
 msgid "Clip downloaded"
 msgstr "Đã tải clip xuống"
 
@@ -168,7 +144,7 @@ msgstr "Đã tải clip xuống"
 msgid "Clip last rally"
 msgstr "Cắt clip pha bóng vừa rồi"
 
-#: src/components/organisms/Kiosk.re.mjs:3899
+#: src/components/organisms/Kiosk.re.mjs:3900
 msgid "Clip saved · live capture continues"
 msgstr "Clip đã lưu · tiếp tục ghi hình trực tiếp"
 
@@ -200,10 +176,6 @@ msgstr "Kết nối đầu đọc"
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
-#: src/components/organisms/Kiosk.re.mjs:1199
-#~ msgid "Contact"
-#~ msgstr "Liên hệ"
-
 #: src/components/organisms/Kiosk.re.mjs:1489
 msgid "Copied"
 msgstr "Đã sao chép"
@@ -212,11 +184,11 @@ msgstr "Đã sao chép"
 msgid "Copy URL"
 msgstr "Sao chép URL"
 
-#: src/components/organisms/Kiosk.re.mjs:3908
+#: src/components/organisms/Kiosk.re.mjs:3909
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "Không thể tạo clip — bộ đệm vẫn đang ghi"
 
-#: src/components/organisms/Kiosk.re.mjs:2558
+#: src/components/organisms/Kiosk.re.mjs:2559
 msgid "Court setup"
 msgstr "Thiết lập sân"
 
@@ -224,21 +196,13 @@ msgstr "Thiết lập sân"
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "Tạo clip gọn gàng, có thể chia sẻ từ bộ đệm video liên tục."
 
-#: src/components/organisms/Kiosk.re.mjs:2239
+#: src/components/organisms/Kiosk.re.mjs:2240
 msgid "Delete clip"
 msgstr "Xóa clip"
 
-#: src/components/organisms/Kiosk.re.mjs:943
-#~ msgid "Discard"
-#~ msgstr "Hủy bỏ"
-
-#: src/components/organisms/Kiosk.re.mjs:2271
+#: src/components/organisms/Kiosk.re.mjs:2272
 msgid "Done"
 msgstr "Xong"
-
-#: src/components/organisms/Kiosk.re.mjs:1300
-#~ msgid "Done reviewing"
-#~ msgstr "Xem xong"
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
@@ -248,29 +212,25 @@ msgstr "Tải JSON gỡ lỗi"
 msgid "Drop shot analysis"
 msgstr "Phân tích cú đánh thả"
 
-#: src/components/organisms/Kiosk.re.mjs:2307
+#: src/components/organisms/Kiosk.re.mjs:2308
 msgid "Drop shot placement"
 msgstr "Vị trí đánh thả"
 
-#: src/components/organisms/Kiosk.re.mjs:2626
+#: src/components/organisms/Kiosk.re.mjs:2627
 msgid "End & analyze"
 msgstr "Kết thúc & phân tích"
 
-#: src/components/organisms/Kiosk.re.mjs:2572
+#: src/components/organisms/Kiosk.re.mjs:2573
 msgid "End session"
 msgstr "Kết thúc phiên"
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "End session and exit"
 msgstr "Kết thúc phiên và thoát"
 
 #: src/components/organisms/Kiosk.re.mjs:156
 msgid "End the session when you have collected enough shots."
 msgstr "Kết thúc phiên khi bạn đã thu thập đủ cú đánh."
-
-#: src/components/organisms/Kiosk.re.mjs:1204
-#~ msgid "Exit"
-#~ msgstr "Thoát"
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
@@ -280,7 +240,7 @@ msgstr "THẺ FELICA · THỬ NGHIỆM"
 msgid "FELICA READER (TEST)"
 msgstr "ĐẦU ĐỌC FELICA (THỬ NGHIỆM)"
 
-#: src/components/organisms/Kiosk.re.mjs:2657
+#: src/components/organisms/Kiosk.re.mjs:2658
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "Đang tìm khung hình rõ nhất và chuẩn bị kết quả."
 
@@ -288,7 +248,7 @@ msgstr "Đang tìm khung hình rõ nhất và chuẩn bị kết quả."
 msgid "HEAT DEBUG"
 msgstr "GỠ LỖI HEAT"
 
-#: src/components/organisms/Kiosk.re.mjs:3917
+#: src/components/organisms/Kiosk.re.mjs:3918
 msgid "Heated rally auto-clipped"
 msgstr "Đã tự động cắt clip pha bóng gay cấn"
 
@@ -296,15 +256,15 @@ msgstr "Đã tự động cắt clip pha bóng gay cấn"
 msgid "KIOSK SETTINGS"
 msgstr "CÀI ĐẶT KIOSK"
 
-#: src/components/organisms/Kiosk.re.mjs:2345
+#: src/components/organisms/Kiosk.re.mjs:2346
 msgid "Kitchen accuracy"
 msgstr "Độ chính xác vào bếp"
 
-#: src/components/organisms/Kiosk.re.mjs:2334
+#: src/components/organisms/Kiosk.re.mjs:2335
 msgid "LANDING HEATMAP"
 msgstr "BẢN ĐỒ NHIỆT ĐIỂM RƠI"
 
-#: src/components/organisms/Kiosk.re.mjs:2452
+#: src/components/organisms/Kiosk.re.mjs:2453
 msgid "Last rally"
 msgstr "Pha bóng vừa rồi"
 
@@ -312,27 +272,27 @@ msgstr "Pha bóng vừa rồi"
 msgid "Let the browser pick the default device"
 msgstr "Để trình duyệt chọn thiết bị mặc định"
 
-#: src/components/organisms/Kiosk.re.mjs:4179
+#: src/components/organisms/Kiosk.re.mjs:4180
 msgid "Live game"
 msgstr "Trận đấu trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:3888
+#: src/components/organisms/Kiosk.re.mjs:3889
 msgid "Live rolling session"
 msgstr "Phiên quay vòng trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Live session"
 msgstr "Phiên trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:2679
+#: src/components/organisms/Kiosk.re.mjs:2680
 msgid "Live session and rolling buffer are still active"
 msgstr "Phiên trực tiếp và bộ đệm quay vòng vẫn đang hoạt động"
 
-#: src/components/organisms/Kiosk.re.mjs:2644
+#: src/components/organisms/Kiosk.re.mjs:2645
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "PHIÊN TRỰC TIẾP TIẾP TỤC · ĐANG GHI BỘ ĐỆM"
 
-#: src/components/organisms/Kiosk.re.mjs:3902
+#: src/components/organisms/Kiosk.re.mjs:3903
 msgid "Live session ended"
 msgstr "Phiên trực tiếp đã kết thúc"
 
@@ -344,15 +304,7 @@ msgstr "Cục bộ"
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "Đo tốc độ giao bóng và xem lại đoạn clip giao bóng được phát hiện."
 
-#: src/components/organisms/Kiosk.re.mjs:1274
-#~ msgid "Next"
-#~ msgstr "Tiếp theo"
-
-#: src/components/organisms/Kiosk.re.mjs:1282
-#~ msgid "Next bounce clip"
-#~ msgstr "Clip nảy tiếp theo"
-
-#: src/components/organisms/Kiosk.re.mjs:4213
+#: src/components/organisms/Kiosk.re.mjs:4214
 msgid "No action selection is needed before starting."
 msgstr "Không cần chọn hành động trước khi bắt đầu."
 
@@ -362,17 +314,23 @@ msgstr "không có âm thanh"
 
 #: src/components/organisms/Kiosk.re.mjs:1873
 msgid "No camera: Challenge runs on the server's fixed test clip."
-msgstr "Không có camera: Challenge chạy trên đoạn video thử nghiệm cố định của máy chủ."
+msgstr ""
+"Không có camera: Challenge chạy trên đoạn video thử nghiệm cố định của máy "
+"chủ."
 
 #: src/components/organisms/Kiosk.re.mjs:1778
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
-msgstr "Không phát hiện camera nào. Hãy kết nối camera hoặc cấp quyền truy cập camera, sau đó mở lại cài đặt."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
+msgstr ""
+"Không phát hiện camera nào. Hãy kết nối camera hoặc cấp quyền truy cập "
+"camera, sau đó mở lại cài đặt."
 
-#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2449
 msgid "No clip selected"
 msgstr "Chưa chọn clip"
 
-#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2432
 msgid "No footage analyzed"
 msgstr "Chưa phân tích đoạn phim nào"
 
@@ -380,11 +338,11 @@ msgstr "Chưa phân tích đoạn phim nào"
 msgid "No ground bounces were detected in the buffered footage."
 msgstr "Không phát hiện lần bóng nảy đất nào trong đoạn phim đã lưu đệm."
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "OFF"
 msgstr "TẮT"
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "ON"
 msgstr "BẬT"
 
@@ -396,39 +354,38 @@ msgstr "Bộ đệm cuộn và xử lý clip trên thiết bị"
 msgid "Open"
 msgstr "Mở"
 
-#: src/components/organisms/Kiosk.re.mjs:3990
+#: src/components/organisms/Kiosk.re.mjs:3991
 msgid "Open kiosk settings"
 msgstr "Mở cài đặt kiosk"
-
-#: src/components/organisms/Kiosk.re.mjs:1235
-#~ msgid "OUT"
-#~ msgstr "OUT"
 
 #: src/components/organisms/Kiosk.re.mjs:1298
 msgid "Overlay"
 msgstr "Lớp phủ"
 
 #: src/components/organisms/Kiosk.re.mjs:126
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
-msgstr "Hiển thị các lần bóng nảy được phát hiện trên đoạn phim đã lưu đệm và xem lại bất kỳ lần nào."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
+msgstr ""
+"Hiển thị các lần bóng nảy được phát hiện trên đoạn phim đã lưu đệm và xem "
+"lại bất kỳ lần nào."
 
-#: src/components/organisms/Kiosk.re.mjs:2390
+#: src/components/organisms/Kiosk.re.mjs:2391
 msgid "Peak ball speed"
 msgstr "Tốc độ bóng cao nhất"
 
-#: src/components/organisms/Kiosk.re.mjs:3964
+#: src/components/organisms/Kiosk.re.mjs:3965
 msgid "Pickleball camera kiosk"
 msgstr "Kiosk camera Pickleball"
 
-#: src/components/organisms/Kiosk.re.mjs:2436
+#: src/components/organisms/Kiosk.re.mjs:2437
 msgid "Play challenge"
 msgstr "Phát khiếu nại"
 
-#: src/components/organisms/Kiosk.re.mjs:2453
+#: src/components/organisms/Kiosk.re.mjs:2454
 msgid "Play last rally"
 msgstr "Phát lại pha bóng cuối"
 
-#: src/components/organisms/Kiosk.re.mjs:2383
+#: src/components/organisms/Kiosk.re.mjs:2384
 msgid "Play serve replay"
 msgstr "Phát lại giao bóng"
 
@@ -436,30 +393,18 @@ msgstr "Phát lại giao bóng"
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "Hướng camera điện thoại vào mã để xem trực tiếp sân này."
 
-#: src/components/organisms/Kiosk.re.mjs:2226
+#: src/components/organisms/Kiosk.re.mjs:2227
 msgid "Preparing the court calibration to save with the clip…"
 msgstr "Đang chuẩn bị hiệu chỉnh sân để lưu cùng với clip…"
-
-#: src/components/organisms/Kiosk.re.mjs:1250
-#~ msgid "Previous"
-#~ msgstr "Trước"
-
-#: src/components/organisms/Kiosk.re.mjs:1254
-#~ msgid "Previous bounce clip"
-#~ msgstr "Clip nảy trước đó"
 
 #: src/components/organisms/Kiosk.re.mjs:1784
 msgid "PROCESSING MODE"
 msgstr "CHẾ ĐỘ XỬ LÝ"
 
-#: src/components/organisms/Kiosk.re.mjs:2447
-#: src/components/organisms/Kiosk.re.mjs:2463
+#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2464
 msgid "Rally clip"
 msgstr "Clip loạt đánh"
-
-#: src/components/organisms/Kiosk.re.mjs:925
-#~ msgid "Rally clip ready"
-#~ msgstr "Clip pha bóng đã sẵn sàng"
 
 #: src/components/organisms/Kiosk.re.mjs:2105
 msgid "RECENT CLIPS"
@@ -469,31 +414,27 @@ msgstr "CLIP GẦN ĐÂY"
 msgid "Retry"
 msgstr "Thử lại"
 
-#: src/components/organisms/Kiosk.re.mjs:69
-#~ msgid "Review the latest bounce from multiple close-up moments."
-#~ msgstr "Xem lại lần nảy bóng gần nhất từ nhiều khoảnh khắc cận cảnh."
-
-#: src/components/organisms/Kiosk.re.mjs:2501
+#: src/components/organisms/Kiosk.re.mjs:2502
 msgid "Rolling buffer"
 msgstr "Bộ đệm cuộn"
 
-#: src/components/organisms/Kiosk.re.mjs:2551
+#: src/components/organisms/Kiosk.re.mjs:2552
 msgid "Rolling buffer active"
 msgstr "Bộ đệm cuộn đang hoạt động"
 
-#: src/components/organisms/Kiosk.re.mjs:2303
+#: src/components/organisms/Kiosk.re.mjs:2304
 msgid "ROLLING BUFFER CAPTURE"
 msgstr "CHỤP BỘ ĐỆM CUỘN"
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "Quay liên tục với tùy chọn phát trực tiếp YouTube."
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "Save also keeps the court calibration beside the clip (.court.pkl)."
 msgstr "Lưu cũng sẽ giữ phần hiệu chỉnh sân bên cạnh clip (.court.pkl)."
 
-#: src/components/organisms/Kiosk.re.mjs:2253
+#: src/components/organisms/Kiosk.re.mjs:2254
 msgid "Save clip"
 msgstr "Lưu clip"
 
@@ -501,27 +442,27 @@ msgstr "Lưu clip"
 msgid "Scan to watch"
 msgstr "Quét để xem"
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Select a mode, then start capture."
 msgstr "Chọn chế độ, sau đó bắt đầu quay."
 
-#: src/components/organisms/Kiosk.re.mjs:4275
+#: src/components/organisms/Kiosk.re.mjs:4276
 msgid "Select one before starting the camera."
 msgstr "Vui lòng chọn một tùy chọn trước khi khởi động camera."
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SELECTED ANALYSIS"
 msgstr "PHÂN TÍCH ĐÃ CHỌN"
 
-#: src/components/organisms/Kiosk.re.mjs:2379
+#: src/components/organisms/Kiosk.re.mjs:2380
 msgid "Serve 04 · Clean read"
 msgstr "Giao bóng 04 · Đọc rõ"
 
-#: src/components/organisms/Kiosk.re.mjs:2378
+#: src/components/organisms/Kiosk.re.mjs:2379
 msgid "Serve detected"
 msgstr "Đã phát hiện giao bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:2382
+#: src/components/organisms/Kiosk.re.mjs:2383
 msgid "Serve replay"
 msgstr "Phát lại giao bóng"
 
@@ -529,19 +470,23 @@ msgstr "Phát lại giao bóng"
 msgid "Serve speed analysis"
 msgstr "Phân tích tốc độ giao bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SESSION SETUP"
 msgstr "THIẾT LẬP PHIÊN"
 
-#: src/components/organisms/Kiosk.re.mjs:4119
+#: src/components/organisms/Kiosk.re.mjs:4120
 msgid "Show a viewer QR code during the session"
 msgstr "Hiển thị mã QR cho người xem trong phiên"
 
 #: src/components/organisms/Kiosk.re.mjs:1900
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
-msgstr "Sony RC-S300 qua USB. Chạm thẻ IC giao thông (Suica, PASMO, ICOCA, …) hoặc điện thoại đã đặt thẻ Express Transit sẽ hiện ID thẻ."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
+msgstr ""
+"Sony RC-S300 qua USB. Chạm thẻ IC giao thông (Suica, PASMO, ICOCA, …) hoặc "
+"điện thoại đã đặt thẻ Express Transit sẽ hiện ID thẻ."
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start analysis"
 msgstr "Bắt đầu phân tích"
 
@@ -549,7 +494,7 @@ msgstr "Bắt đầu phân tích"
 msgid "Start another session"
 msgstr "Bắt đầu phiên khác"
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start live session"
 msgstr "Bắt đầu phiên trực tiếp"
 
@@ -557,7 +502,7 @@ msgstr "Bắt đầu phiên trực tiếp"
 msgid "STARTING…"
 msgstr "ĐANG KHỞI ĐỘNG…"
 
-#: src/components/organisms/Kiosk.re.mjs:4115
+#: src/components/organisms/Kiosk.re.mjs:4116
 msgid "Stream on YouTube"
 msgstr "Phát trên YouTube"
 
@@ -569,25 +514,26 @@ msgstr "Truyền lên máy chủ để xử lý"
 msgid "System default camera"
 msgstr "Camera mặc định của hệ thống"
 
-#: src/components/organisms/Kiosk.re.mjs:3914
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
-msgstr "Không tìm thấy đoạn video thử nghiệm — hãy đặt test_challenge.mov vào thư mục dinkhunt (không cần khởi động lại gì; hệ thống sẽ nhận ngay)"
+#: src/components/organisms/Kiosk.re.mjs:3915
+msgid ""
+"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"Không tìm thấy đoạn video thử nghiệm — hãy đặt test_challenge.mov vào thư "
+"mục dinkhunt (không cần khởi động lại gì; hệ thống sẽ nhận ngay)"
 
 #: src/components/organisms/Kiosk.re.mjs:1869
 msgid "Test mode"
 msgstr "Chế độ thử nghiệm"
 
-#: src/components/organisms/Kiosk.re.mjs:4261
+#: src/components/organisms/Kiosk.re.mjs:4262
 msgid "The camera continuously keeps recent play ready for either action."
-msgstr "Camera liên tục lưu trữ các pha bóng gần nhất sẵn sàng cho mọi tình huống."
+msgstr ""
+"Camera liên tục lưu trữ các pha bóng gần nhất sẵn sàng cho mọi tình huống."
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "The court calibration won't be saved with the clip: {0}."
 msgstr "Hiệu chỉnh sân sẽ không được lưu cùng với clip: {0}."
-
-#: src/components/organisms/Kiosk.re.mjs:750
-#~ msgid "The rolling buffer continues while you review."
-#~ msgstr "Bộ đệm cuộn tiếp tục hoạt động trong khi bạn xem lại."
 
 #: src/components/organisms/Kiosk.re.mjs:1837
 msgid "Thin client"
@@ -595,7 +541,9 @@ msgstr "Thin client"
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr "Trình duyệt này không hỗ trợ WebUSB — hãy dùng Chrome hoặc Edge trên máy tính này."
+msgstr ""
+"Trình duyệt này không hỗ trợ WebUSB — hãy dùng Chrome hoặc Edge trên máy "
+"tính này."
 
 #: src/components/organisms/Kiosk.re.mjs:148
 msgid "Track drop-shot placement and reveal landing patterns."
@@ -621,3 +569,79 @@ msgstr "đang chờ thẻ"
 #: src/components/organisms/Kiosk.re.mjs:1289
 msgid "Zoom"
 msgstr "Thu phóng"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "{0}-second clip from the rolling buffer"
+#~ msgstr "Đoạn clip {0} giây từ bộ đệm liên tục"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "18-second clip · Rally 07"
+#~ msgstr "Đoạn clip 18 giây · Hiệp 07"
+
+#: src/components/organisms/Kiosk.re.mjs:1213
+#~ msgid "Angle {0} of {1}"
+#~ msgstr "Góc {0} trong {1}"
+
+#: src/components/organisms/Kiosk.re.mjs:1194
+#~ msgid "Approach"
+#~ msgstr "Tiếp Cận"
+
+#: src/components/organisms/Kiosk.re.mjs:1212
+#~ msgid "Bounce review"
+#~ msgstr "Xem lại cú nảy"
+
+#: src/components/organisms/Kiosk.re.mjs:57
+#~ msgid "Check in or out"
+#~ msgstr "Điểm danh vào hoặc ra"
+
+#: src/components/organisms/Kiosk.re.mjs:1218
+#~ msgid "Clip and line-check actions are ready at any time."
+#~ msgstr "Các hành động cắt clip và kiểm tra đường kẻ luôn sẵn sàng."
+
+#: src/components/organisms/Kiosk.re.mjs:1199
+#~ msgid "Contact"
+#~ msgstr "Liên hệ"
+
+#: src/components/organisms/Kiosk.re.mjs:943
+#~ msgid "Discard"
+#~ msgstr "Hủy bỏ"
+
+#: src/components/organisms/Kiosk.re.mjs:1300
+#~ msgid "Done reviewing"
+#~ msgstr "Xem xong"
+
+#: src/components/organisms/Kiosk.re.mjs:1204
+#~ msgid "Exit"
+#~ msgstr "Thoát"
+
+#: src/components/organisms/Kiosk.re.mjs:1274
+#~ msgid "Next"
+#~ msgstr "Tiếp theo"
+
+#: src/components/organisms/Kiosk.re.mjs:1282
+#~ msgid "Next bounce clip"
+#~ msgstr "Clip nảy tiếp theo"
+
+#: src/components/organisms/Kiosk.re.mjs:1235
+#~ msgid "OUT"
+#~ msgstr "OUT"
+
+#: src/components/organisms/Kiosk.re.mjs:1250
+#~ msgid "Previous"
+#~ msgstr "Trước"
+
+#: src/components/organisms/Kiosk.re.mjs:1254
+#~ msgid "Previous bounce clip"
+#~ msgstr "Clip nảy trước đó"
+
+#: src/components/organisms/Kiosk.re.mjs:925
+#~ msgid "Rally clip ready"
+#~ msgstr "Clip pha bóng đã sẵn sàng"
+
+#: src/components/organisms/Kiosk.re.mjs:69
+#~ msgid "Review the latest bounce from multiple close-up moments."
+#~ msgstr "Xem lại lần nảy bóng gần nhất từ nhiều khoảnh khắc cận cảnh."
+
+#: src/components/organisms/Kiosk.re.mjs:750
+#~ msgid "The rolling buffer continues while you review."
+#~ msgstr "Bộ đệm cuộn tiếp tục hoạt động trong khi bạn xem lại."

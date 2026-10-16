@@ -17,11 +17,11 @@ msgstr ""
 msgid "{0} bounces detected · tap one to replay"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2418
 msgid "{0}-second buffer · {1}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2464
+#: src/components/organisms/Kiosk.re.mjs:2465
 msgid "{0}-second clip · {1}"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgstr ""
 #~ msgid "18-second clip · Rally 07"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2308
+#: src/components/organisms/Kiosk.re.mjs:2309
 msgid "24 shots analyzed · Game session"
 msgstr ""
 
@@ -49,11 +49,11 @@ msgstr ""
 msgid "ACTIVE SESSION"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4191
+#: src/components/organisms/Kiosk.re.mjs:4192
 msgid "Analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2608
+#: src/components/organisms/Kiosk.re.mjs:2609
 msgid "Analysis capture active"
 msgstr ""
 
@@ -61,15 +61,15 @@ msgstr ""
 msgid "ANALYSIS COMPLETE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4271
+#: src/components/organisms/Kiosk.re.mjs:4272
 msgid "Analysis modes"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Analysis setup"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2653
+#: src/components/organisms/Kiosk.re.mjs:2654
 msgid "Analyzing the play"
 msgstr ""
 
@@ -93,19 +93,19 @@ msgstr ""
 msgid "AUTO-CLIP ON"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4209
+#: src/components/organisms/Kiosk.re.mjs:4210
 msgid "Available while playing"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "Back to modes"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2362
+#: src/components/organisms/Kiosk.re.mjs:2363
 msgid "Backhand"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2358
+#: src/components/organisms/Kiosk.re.mjs:2359
 msgid "Best target"
 msgstr ""
 
@@ -117,11 +117,11 @@ msgstr ""
 msgid "Camera {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3981
+#: src/components/organisms/Kiosk.re.mjs:3982
 msgid "Camera connected"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4164
+#: src/components/organisms/Kiosk.re.mjs:4165
 msgid "Camera framing and connection look good"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Camera source"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3905
+#: src/components/organisms/Kiosk.re.mjs:3906
 msgid "Camera unavailable — check permissions and try again"
 msgstr ""
 
@@ -138,9 +138,9 @@ msgid "Capture several serves, then end to view the result."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:118
-#: src/components/organisms/Kiosk.re.mjs:2416
-#: src/components/organisms/Kiosk.re.mjs:2430
-#: src/components/organisms/Kiosk.re.mjs:2435
+#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2436
 msgid "Challenge"
 msgstr ""
 
@@ -160,7 +160,7 @@ msgstr ""
 #~ msgid "Clip and line-check actions are ready at any time."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3911
+#: src/components/organisms/Kiosk.re.mjs:3912
 msgid "Clip downloaded"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Clip last rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3899
+#: src/components/organisms/Kiosk.re.mjs:3900
 msgid "Clip saved · live capture continues"
 msgstr ""
 
@@ -212,11 +212,11 @@ msgstr ""
 msgid "Copy URL"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3908
+#: src/components/organisms/Kiosk.re.mjs:3909
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2558
+#: src/components/organisms/Kiosk.re.mjs:2559
 msgid "Court setup"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2239
+#: src/components/organisms/Kiosk.re.mjs:2240
 msgid "Delete clip"
 msgstr ""
 
@@ -232,7 +232,7 @@ msgstr ""
 #~ msgid "Discard"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2271
+#: src/components/organisms/Kiosk.re.mjs:2272
 msgid "Done"
 msgstr ""
 
@@ -248,19 +248,19 @@ msgstr ""
 msgid "Drop shot analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2307
+#: src/components/organisms/Kiosk.re.mjs:2308
 msgid "Drop shot placement"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2626
+#: src/components/organisms/Kiosk.re.mjs:2627
 msgid "End & analyze"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2572
+#: src/components/organisms/Kiosk.re.mjs:2573
 msgid "End session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "End session and exit"
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "FELICA READER (TEST)"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2657
+#: src/components/organisms/Kiosk.re.mjs:2658
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr ""
 
@@ -288,7 +288,7 @@ msgstr ""
 msgid "HEAT DEBUG"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3917
+#: src/components/organisms/Kiosk.re.mjs:3918
 msgid "Heated rally auto-clipped"
 msgstr ""
 
@@ -296,15 +296,15 @@ msgstr ""
 msgid "KIOSK SETTINGS"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2345
+#: src/components/organisms/Kiosk.re.mjs:2346
 msgid "Kitchen accuracy"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2334
+#: src/components/organisms/Kiosk.re.mjs:2335
 msgid "LANDING HEATMAP"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2452
+#: src/components/organisms/Kiosk.re.mjs:2453
 msgid "Last rally"
 msgstr ""
 
@@ -312,27 +312,27 @@ msgstr ""
 msgid "Let the browser pick the default device"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4179
+#: src/components/organisms/Kiosk.re.mjs:4180
 msgid "Live game"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3888
+#: src/components/organisms/Kiosk.re.mjs:3889
 msgid "Live rolling session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Live session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2679
+#: src/components/organisms/Kiosk.re.mjs:2680
 msgid "Live session and rolling buffer are still active"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2644
+#: src/components/organisms/Kiosk.re.mjs:2645
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3902
+#: src/components/organisms/Kiosk.re.mjs:3903
 msgid "Live session ended"
 msgstr ""
 
@@ -352,7 +352,7 @@ msgstr ""
 #~ msgid "Next bounce clip"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4213
+#: src/components/organisms/Kiosk.re.mjs:4214
 msgid "No action selection is needed before starting."
 msgstr ""
 
@@ -368,11 +368,11 @@ msgstr ""
 msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2449
 msgid "No clip selected"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2432
 msgid "No footage analyzed"
 msgstr ""
 
@@ -380,11 +380,11 @@ msgstr ""
 msgid "No ground bounces were detected in the buffered footage."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "OFF"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "ON"
 msgstr ""
 
@@ -396,7 +396,7 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3990
+#: src/components/organisms/Kiosk.re.mjs:3991
 msgid "Open kiosk settings"
 msgstr ""
 
@@ -412,23 +412,23 @@ msgstr ""
 msgid "Overlay detected bounces on the buffered footage and replay any of them."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2390
+#: src/components/organisms/Kiosk.re.mjs:2391
 msgid "Peak ball speed"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3964
+#: src/components/organisms/Kiosk.re.mjs:3965
 msgid "Pickleball camera kiosk"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2436
+#: src/components/organisms/Kiosk.re.mjs:2437
 msgid "Play challenge"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2453
+#: src/components/organisms/Kiosk.re.mjs:2454
 msgid "Play last rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2383
+#: src/components/organisms/Kiosk.re.mjs:2384
 msgid "Play serve replay"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2226
+#: src/components/organisms/Kiosk.re.mjs:2227
 msgid "Preparing the court calibration to save with the clip…"
 msgstr ""
 
@@ -452,8 +452,8 @@ msgstr ""
 msgid "PROCESSING MODE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2447
-#: src/components/organisms/Kiosk.re.mjs:2463
+#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2464
 msgid "Rally clip"
 msgstr ""
 
@@ -473,27 +473,27 @@ msgstr ""
 #~ msgid "Review the latest bounce from multiple close-up moments."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2501
+#: src/components/organisms/Kiosk.re.mjs:2502
 msgid "Rolling buffer"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2551
+#: src/components/organisms/Kiosk.re.mjs:2552
 msgid "Rolling buffer active"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2303
+#: src/components/organisms/Kiosk.re.mjs:2304
 msgid "ROLLING BUFFER CAPTURE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Rolling capture with optional YouTube streaming."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "Save also keeps the court calibration beside the clip (.court.pkl)."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2253
+#: src/components/organisms/Kiosk.re.mjs:2254
 msgid "Save clip"
 msgstr ""
 
@@ -501,27 +501,27 @@ msgstr ""
 msgid "Scan to watch"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Select a mode, then start capture."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4275
+#: src/components/organisms/Kiosk.re.mjs:4276
 msgid "Select one before starting the camera."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SELECTED ANALYSIS"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2379
+#: src/components/organisms/Kiosk.re.mjs:2380
 msgid "Serve 04 · Clean read"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2378
+#: src/components/organisms/Kiosk.re.mjs:2379
 msgid "Serve detected"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2382
+#: src/components/organisms/Kiosk.re.mjs:2383
 msgid "Serve replay"
 msgstr ""
 
@@ -529,11 +529,11 @@ msgstr ""
 msgid "Serve speed analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SESSION SETUP"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4119
+#: src/components/organisms/Kiosk.re.mjs:4120
 msgid "Show a viewer QR code during the session"
 msgstr ""
 
@@ -541,7 +541,7 @@ msgstr ""
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start analysis"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Start another session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start live session"
 msgstr ""
 
@@ -557,7 +557,7 @@ msgstr ""
 msgid "STARTING…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4115
+#: src/components/organisms/Kiosk.re.mjs:4116
 msgid "Stream on YouTube"
 msgstr ""
 
@@ -569,7 +569,7 @@ msgstr ""
 msgid "System default camera"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:3914
+#: src/components/organisms/Kiosk.re.mjs:3915
 msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
 msgstr ""
 
@@ -577,11 +577,11 @@ msgstr ""
 msgid "Test mode"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4261
+#: src/components/organisms/Kiosk.re.mjs:4262
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "The court calibration won't be saved with the clip: {0}."
 msgstr ""
 

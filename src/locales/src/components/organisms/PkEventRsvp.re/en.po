@@ -54,6 +54,10 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
+#: src/components/organisms/PkEventRsvp.re.mjs:174
+msgid "declined"
+msgstr ""
+
 #: src/components/organisms/RsvpOptions.re.mjs:197
 msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
 msgstr ""
@@ -111,7 +115,7 @@ msgstr ""
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:168
+#: src/components/organisms/PkEventRsvp.re.mjs:170
 msgid "sent"
 msgstr ""
 
@@ -135,7 +139,7 @@ msgstr ""
 msgid "View message thread"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:227
+#: src/components/organisms/PkEventRsvp.re.mjs:240
 msgid "View message thread with {name}"
 msgstr ""
 

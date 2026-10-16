@@ -74,9 +74,30 @@ export const NotJoinedPriced: Story = {
 };
 
 /** Invited by the organizer: the invite is accepted by joining, so the bar
-    offers the same call to action. */
+    offers the same call to action, with Decline beside it. Declining asks
+    for confirmation and notifies no one. */
 export const Invited: Story = {
   args: { state: "invited" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: "Claim spot · ¥1500" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Decline" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByRole("dialog", { name: "Decline invitation" })).toBeVisible();
+    await userEvent.click(page.getByRole("button", { name: "Decline invitation" }));
+    await waitFor(() => expect(page.queryByRole("dialog", { name: "Decline invitation" })).toBeNull());
+  },
+};
+
+/** The Decline confirmation, open. */
+export const DeclineInvite: Story = {
+  args: { state: "invited" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Decline" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByRole("dialog", { name: "Decline invitation" })).toBeVisible();
+  },
 };
 
 /** Signed out: "Claim spot" is a link to the login page, which returns here. */
@@ -141,7 +162,7 @@ export const PendingApproval: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Pending approval")).toBeVisible();
-    await expect(canvas.getByRole("button", { name: "Withdraw RSVP" })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Withdraw request" })).toBeVisible();
   },
 };
 
@@ -151,7 +172,12 @@ export const UnpaidNoCard: Story = {
   args: { state: "unpaidNoCard" },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Card required to confirm your spot")).toBeVisible();
+    await expect(canvas.getByText("A card is required to hold your spot")).toBeVisible();
+    await expect(canvas.getByText(/This event has a ¥1500 fee\. Saving a card does not charge it/)).toBeVisible();
+    // A card is one way to settle the fee; cash with the organizer is another.
+    await expect(canvas.getByText(/the organizer can approve your request manually/)).toBeVisible();
+    // Backing out withdraws a request; nothing has been claimed yet.
+    await expect(canvas.getByRole("button", { name: "Withdraw request" })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Save card" }));
     await expect(args.onPayClick).toHaveBeenCalled();
   },
@@ -162,10 +188,24 @@ export const UnpaidSavedCard: Story = {
   args: { state: "unpaidSavedCard" },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(/VISA •••• 4242/)).toBeVisible();
+    await expect(canvas.getByText(/VISA •••• 4242\. Nothing is charged now: the organizer charges ¥1500 after the event/)).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Use a different card" })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Join with saved card" }));
     await expect(args.onUseSavedCard).toHaveBeenCalled();
+  },
+};
+
+/** The card on file is a Diners Club card and this organizer's account can't
+    take Diners: no "Join with saved card"; the footer says why and asks for a
+    different card. */
+export const RefusedSavedCard: Story = {
+  args: { state: "refusedSavedCard" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/Your saved card \(DINERS •••• 0004\) can't be used here/)).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Join with saved card" })).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Save a different card" }));
+    await expect(args.onPayClick).toHaveBeenCalled();
   },
 };
 

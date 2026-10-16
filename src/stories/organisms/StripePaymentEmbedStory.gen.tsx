@@ -13,10 +13,12 @@ export type outcome =
   | "blocked"
   | "loadError";
 
-export type props<mode,outcome,amountLabel,onSuccess,onClose,dark> = {
+export type props<mode,purpose,outcome,amountLabel,brandNote,onSuccess,onClose,dark> = {
   readonly mode?: mode; 
+  readonly purpose?: purpose; 
   readonly outcome?: outcome; 
   readonly amountLabel?: amountLabel; 
+  readonly brandNote?: brandNote; 
   readonly onSuccess?: onSuccess; 
   readonly onClose?: onClose; 
   readonly dark?: dark
@@ -26,8 +28,12 @@ export const make: React.ComponentType<{
   readonly mode?: 
     "payment"
   | "setup"; 
+  readonly purpose?: 
+    "claimSpot"
+  | "replaceCard"; 
   readonly outcome?: outcome; 
   readonly amountLabel?: string; 
+  readonly brandNote?: string; 
   readonly onSuccess?: (_1:string) => void; 
   readonly onClose?: () => void; 
   readonly dark?: boolean

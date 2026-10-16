@@ -105,10 +105,6 @@ msgstr "완전 초급"
 msgid "Computed rating"
 msgstr "산출된 레이팅"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "선언한 실력 등급"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
 msgid "Everyone reviewed"
 msgstr "모두 검토 완료"
@@ -142,10 +138,6 @@ msgstr "{0} 초대"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:584
 msgid "Invite players"
 msgstr "플레이어 초대"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "{0}에 초대"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:269
 msgid "Invite to {eventTitle}"
@@ -207,10 +199,6 @@ msgstr "지난 초대와 동일합니다. 이번엔 새로 작성해 보세요."
 msgid "Self-rated"
 msgstr "자가 평가"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "자가 평가"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Send invite"
 msgstr "초대 보내기"
@@ -246,3 +234,15 @@ msgstr "참가 승인 대기 중"
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
 msgstr "한 명이 부족해요 — 와주실 수 있나요?"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "선언한 실력 등급"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "{0}에 초대"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "자가 평가"

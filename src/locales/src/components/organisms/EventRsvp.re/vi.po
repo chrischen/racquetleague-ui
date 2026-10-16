@@ -14,8 +14,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/components/organisms/RsvpOptions.re.mjs:383
-msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
-msgstr "{name} đã thanh toán {paid}. Hoàn tiền và xóa họ khỏi sự kiện, hoặc giữ khoản thanh toán và hủy đăng ký của họ mà không hoàn tiền."
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} đã thanh toán {paid}. Hoàn tiền và xóa họ khỏi sự kiện, hoặc giữ "
+"khoản thanh toán và hủy đăng ký của họ mà không hoàn tiền."
 
 #: src/components/organisms/RsvpOptions.re.mjs:242
 msgid "Approve RSVP"
@@ -43,12 +47,19 @@ msgid "Confirm"
 msgstr "Xác nhận"
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
-msgstr "DUPR chưa xác nhận được người chơi này lúc này, nên họ chưa thể tham gia sự kiện DUPR."
+msgid ""
+"DUPR couldn't confirm this player just now, so they can't join a DUPR event "
+"yet."
+msgstr ""
+"DUPR chưa xác nhận được người chơi này lúc này, nên họ chưa thể tham gia sự "
+"kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
-msgstr "DUPR hạn chế người chơi này tham gia các trận có tính điểm, nên họ không thể tham gia sự kiện DUPR."
+msgid ""
+"DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgstr ""
+"DUPR hạn chế người chơi này tham gia các trận có tính điểm, nên họ không thể "
+"tham gia sự kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:398
 msgid "Keep payment"
@@ -109,11 +120,17 @@ msgstr "Người chơi này chưa liên kết DUPR nên không thể tham gia s�
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
-msgstr "Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện DUPR+."
+msgstr ""
+"Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện "
+"DUPR+."
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "Người dùng này sẽ bị xóa khỏi danh sách Tham dự/Chờ. Vị trí của họ sẽ mất nếu thêm lại. Bạn có chắc muốn hạn chế RSVP của họ không?"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"Người dùng này sẽ bị xóa khỏi danh sách Tham dự/Chờ. Vị trí của họ sẽ mất "
+"nếu thêm lại. Bạn có chắc muốn hạn chế RSVP của họ không?"
 
 #: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "View message thread"

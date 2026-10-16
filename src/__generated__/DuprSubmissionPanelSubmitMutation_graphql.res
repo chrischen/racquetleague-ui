@@ -41,6 +41,7 @@ module Types = {
   @live
   type variables = {
     eventId: string,
+    passOver?: array<string>,
   }
 }
 
@@ -122,6 +123,11 @@ var v0 = [
     "defaultValue": null,
     "kind": "LocalArgument",
     "name": "eventId"
+  },
+  {
+    "defaultValue": null,
+    "kind": "LocalArgument",
+    "name": "passOver"
   }
 ],
 v1 = [
@@ -132,6 +138,11 @@ v1 = [
         "kind": "Variable",
         "name": "eventId",
         "variableName": "eventId"
+      },
+      {
+        "kind": "Variable",
+        "name": "passOver",
+        "variableName": "passOver"
       }
     ],
     "concreteType": "DuprSubmitResult",
@@ -285,12 +296,12 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "16c494b8a9e5fd6b68b1a70ced0f7de4",
+    "cacheID": "928f3b9d94adfbbeb3139f1f26edc31e",
     "id": null,
     "metadata": {},
     "name": "DuprSubmissionPanelSubmitMutation",
     "operationKind": "mutation",
-    "text": "mutation DuprSubmissionPanelSubmitMutation(\n  $eventId: ID!\n) {\n  submitEventMatchesToDupr(eventId: $eventId) {\n    summary {\n      created\n      updated\n      withdrawn\n      blocked\n      failed\n      unchanged\n    }\n    submissions {\n      identifier\n      status\n      error\n      winners\n      losers\n      score\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation DuprSubmissionPanelSubmitMutation(\n  $eventId: ID!\n  $passOver: [String!]\n) {\n  submitEventMatchesToDupr(eventId: $eventId, passOver: $passOver) {\n    summary {\n      created\n      updated\n      withdrawn\n      blocked\n      failed\n      unchanged\n    }\n    submissions {\n      identifier\n      status\n      error\n      winners\n      losers\n      score\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })() `)

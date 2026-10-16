@@ -17,15 +17,15 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#: src/components/organisms/StripePaymentEmbed.re.mjs:196
 msgid "Complete payment"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:326
+#: src/components/organisms/StripePaymentEmbed.re.mjs:347
 msgid "Confirm your payment"
 msgstr ""
 
@@ -33,7 +33,15 @@ msgstr ""
 msgid "Could not save your card"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:350
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid "It is saved now, not charged: the organizer charges {amountLabel} after the event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid "It is saved now, not charged: the organizer charges the fee after the event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr ""
 
@@ -49,15 +57,23 @@ msgstr ""
 msgid "Processing…"
 msgstr ""
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a card to claim your spot"
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a different card"
+msgstr ""
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:191
-msgid "Save your card"
-msgstr ""
+#~ msgid "Save your card"
+#~ msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:286
+#: src/components/organisms/StripePaymentEmbed.re.mjs:311
 msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
 msgstr ""
 
@@ -69,42 +85,50 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:300
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "The new card replaces the one on file for this event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:325
 msgid "The payment could not be confirmed"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "This event has a {amountLabel} fee, so a card is required to hold your spot."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Waiting for your bank…"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr ""
+#~ msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+#~ msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr ""
+#~ msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+#~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
 #~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} after the event."
 #~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
-msgstr ""
+#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
+#~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
 #~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee after the event."
 #~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
-msgstr ""
+#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
+#~ msgstr ""

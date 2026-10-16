@@ -13,13 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/PkEventRow.re.mjs:742
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:748
+#: src/components/organisms/PkEventRow.re.mjs:833
 msgid "[missing title]"
 msgstr "[標題缺失]"
 
-#: src/components/organisms/PkEventRow.re.mjs:147
-#: src/components/organisms/PkEventRow.re.mjs:218
+#: src/components/organisms/PkEventRow.re.mjs:165
+#: src/components/organisms/PkEventRow.re.mjs:236
 msgid "{filled, plural, one {{0}} other {{1}}}"
 msgstr "{filled, plural, one {{0}} other {{1}}}"
 
@@ -44,10 +44,11 @@ msgid "Biography is required"
 msgstr "簡介為必填項目"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/DeclineInviteDialog.re.mjs:128
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/PkEventRow.re.mjs:746
+#: src/components/organisms/PkEventRow.re.mjs:752
 msgid "Canceled"
 msgstr "已取消"
 
@@ -63,12 +64,9 @@ msgstr "完全初學者"
 msgid "Complete your player profile"
 msgstr "完善您的球員個人資料"
 
-#: src/components/organisms/ProfileModal.re.mjs:335
-#~ msgid "Complete your profile"
-#~ msgstr "完善個人資料"
-
 #: src/components/organisms/ProfileModal.re.mjs:329
-msgid "Complete your profile before sharing availability with players and hosts."
+msgid ""
+"Complete your profile before sharing availability with players and hosts."
 msgstr "在與球員和主辦方分享時間之前，請先完善您的個人資料。"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
@@ -81,6 +79,19 @@ msgstr "確認"
 #: src/components/organisms/ProfileModal.re.mjs:319
 msgid "Could not save your profile. Please try again."
 msgstr "無法儲存您的個人資料，請再試一次。"
+
+#: src/components/organisms/PkEventRow.re.mjs:625
+msgid "Decline"
+msgstr "拒絕"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Decline invitation"
+msgstr "拒絕邀請"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Declining..."
+msgstr "拒絕中…"
 
 #: src/components/organisms/ProfileModal.re.mjs:500
 msgid "Display name"
@@ -99,12 +110,12 @@ msgid "Email address"
 msgstr "電子郵件地址"
 
 #: src/components/organisms/ProfileModal.re.mjs:304
-msgid "Email address is unavailable. Please use a different email or login with the email you are trying to use here."
-msgstr "此電子郵件地址不可用。請使用其他電子郵件地址，或使用您在此處嘗試使用的電子郵件地址登入。"
-
-#: src/components/organisms/ProfileModal.re.mjs:303
-#~ msgid "Email cannot be changed"
-#~ msgstr "電子郵件不能更改"
+msgid ""
+"Email address is unavailable. Please use a different email or login with the "
+"email you are trying to use here."
+msgstr ""
+"此電子郵件地址不可用。請使用其他電子郵件地址，或使用您在此處嘗試使用的電子郵"
+"件地址登入。"
 
 #: src/components/organisms/ProfileModal.re.mjs:115
 msgid "Email is required"
@@ -114,7 +125,7 @@ msgstr "請輸入電子郵件"
 msgid "Event tag: {tag}"
 msgstr "活動標籤：{tag}"
 
-#: src/components/organisms/PkEventRow.re.mjs:129
+#: src/components/organisms/PkEventRow.re.mjs:147
 msgid "External event"
 msgstr "外部活動"
 
@@ -122,12 +133,9 @@ msgstr "外部活動"
 msgid "Female"
 msgstr "女性"
 
-#: src/components/organisms/ProfileModal.re.mjs:363
-#~ msgid "For event updates and notifications"
-#~ msgstr "用於活動更新和通知"
-
 #: src/components/organisms/ProfileModal.re.mjs:380
-msgid "For event updates and notifications. We'll email you a link to confirm it."
+msgid ""
+"For event updates and notifications. We'll email you a link to confirm it."
 msgstr "用於活動更新和通知。我們會寄送確認連結給您。"
 
 #: src/components/organisms/ProfileModal.re.mjs:514
@@ -150,11 +158,15 @@ msgstr "中級"
 msgid "Intermediate+"
 msgstr "中級+"
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/PkEventRow.re.mjs:317
+msgid "Invited"
+msgstr "已邀請"
+
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Join"
 msgstr "加入"
 
-#: src/components/organisms/PkEventRow.re.mjs:255
+#: src/components/organisms/PkEventRow.re.mjs:273
 msgid "Joined"
 msgstr "已加入"
 
@@ -162,11 +174,11 @@ msgstr "已加入"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "保持您的球員個人資料準確且對社群有用。"
 
-#: src/components/organisms/PkEventRow.re.mjs:621
+#: src/components/organisms/PkEventRow.re.mjs:626
 msgid "Leave"
 msgstr "退出"
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/PkEventRow.re.mjs:1018
 msgid "Leave event"
 msgstr "退出活動"
 
@@ -202,7 +214,7 @@ msgstr "NR"
 msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"
 
-#: src/components/organisms/PkEventRow.re.mjs:294
+#: src/components/organisms/PkEventRow.re.mjs:312
 msgid "Pending"
 msgstr "待審核"
 
@@ -210,19 +222,15 @@ msgstr "待審核"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkEventRow.re.mjs:148
-#: src/components/organisms/PkEventRow.re.mjs:219
+#: src/components/organisms/PkEventRow.re.mjs:166
+#: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
 msgstr "玩家"
 
-#: src/components/organisms/PkEventRow.re.mjs:149
-#: src/components/organisms/PkEventRow.re.mjs:220
+#: src/components/organisms/PkEventRow.re.mjs:167
+#: src/components/organisms/PkEventRow.re.mjs:238
 msgid "players"
 msgstr "球員"
-
-#: src/components/organisms/ProfileModal.re.mjs:397
-#~ msgid "Prefer not to say"
-#~ msgstr "不願透露"
 
 #: src/components/atoms/EventTag.re.mjs:103
 #: src/components/atoms/EventTag.re.mjs:105
@@ -252,16 +260,13 @@ msgid "Recreational"
 msgstr "休閒"
 
 #: src/components/atoms/EventTag.re.mjs:54
-msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
+msgid ""
+"Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "休閒比賽，不會提交至競技評分或 DUPR。"
 
 #: src/components/atoms/EventTag.re.mjs:46
 msgid "Results will be submitted to competitive ratings."
 msgstr "結果將提交至競技評分。"
-
-#: src/components/organisms/ProfileModal.re.mjs:429
-#~ msgid "Save & Join Event"
-#~ msgstr "儲存並參加活動"
 
 #: src/components/organisms/ProfileModal.re.mjs:615
 msgid "Save profile"
@@ -272,8 +277,14 @@ msgid "Self-rated"
 msgstr "自評"
 
 #: src/components/organisms/ProfileModal.re.mjs:553
-msgid "Share a little about yourself so organizers or other players can see why they should invite you."
+msgid ""
+"Share a little about yourself so organizers or other players can see why "
+"they should invite you."
 msgstr "分享一些關於您自己的資訊，讓主辦人或其他球員了解為何應該邀請您。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+msgid "Sign in to answer this invitation."
+msgstr "請登入以回覆此邀請。"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
@@ -287,30 +298,68 @@ msgstr "技能練習和訓練，專注於技術改進"
 msgid "That doesn't look like an email address."
 msgstr "這看起來不像電子郵件地址。"
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
-msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+msgid ""
+"The event's organizers will see that you declined. You can still join later "
+"if there's room."
+msgstr "活動主辦者會看到你已拒絕。若仍有名額，你之後還是可以加入。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+msgid "The invitation couldn't be declined. Try again."
+msgstr "無法拒絕此邀請，請再試一次。"
+
+#: src/components/organisms/PkEventRow.re.mjs:1019
+msgid ""
+"There are players on the waitlist. If you leave, your spot will be given to "
+"the next person. Are you sure?"
 msgstr "候補名單中有球員。如果您退出，您的位置將會給下一位。確定嗎？"
 
 #: src/components/atoms/EventTag.re.mjs:56
-msgid "This event is private. Please do not share this event without permission from the organizer."
+msgid ""
+"This event is private. Please do not share this event without permission "
+"from the organizer."
 msgstr "此活動為私人活動。未經主辦單位許可，請勿分享此活動。"
 
-#: src/components/organisms/ProfileModal.re.mjs:278
-#~ msgid "This is how others will see you"
-#~ msgstr "這是其他人會看到的名字"
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+msgid "This invitation is no longer open."
+msgstr "此邀請已結束。"
 
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
 msgstr "中上等級及以上"
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Waitlist"
 msgstr "等待列表"
 
-#: src/components/organisms/PkEventRow.re.mjs:287
+#: src/components/organisms/PkEventRow.re.mjs:305
 msgid "Waitlisted"
 msgstr "已在候補名單"
 
 #: src/components/organisms/ProfileModal.re.mjs:326
 msgid "We need a few details before you can join this event"
 msgstr "在您參加此活動之前，我們需要一些資訊"
+
+#: src/components/organisms/ProfileModal.re.mjs:335
+#~ msgid "Complete your profile"
+#~ msgstr "完善個人資料"
+
+#: src/components/organisms/ProfileModal.re.mjs:303
+#~ msgid "Email cannot be changed"
+#~ msgstr "電子郵件不能更改"
+
+#: src/components/organisms/ProfileModal.re.mjs:363
+#~ msgid "For event updates and notifications"
+#~ msgstr "用於活動更新和通知"
+
+#: src/components/organisms/ProfileModal.re.mjs:397
+#~ msgid "Prefer not to say"
+#~ msgstr "不願透露"
+
+#: src/components/organisms/ProfileModal.re.mjs:429
+#~ msgid "Save & Join Event"
+#~ msgstr "儲存並參加活動"
+
+#: src/components/organisms/ProfileModal.re.mjs:278
+#~ msgid "This is how others will see you"
+#~ msgstr "這是其他人會看到的名字"

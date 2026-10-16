@@ -535,7 +535,8 @@ function ClubEventsList(props) {
           return prevParams;
         });
   };
-  var bucketSetup = EventsListUtils.makeBucketSetup();
+  var match$11 = React.useContext(LangProvider.LocaleContext.context);
+  var bucketSetup = EventsListUtils.makeBucketSetup(match$11.timezone, undefined);
   var intl = ReactIntl.useIntl();
   var formatDate = function (date) {
     return intl.formatDate(date, {

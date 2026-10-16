@@ -5,6 +5,7 @@ import * as Js_dict from "rescript/lib/es6/js_dict.js";
 import * as Js_json from "rescript/lib/es6/js_json.js";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
+import * as ChatComposer from "../molecules/ChatComposer.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as AIChatMessage from "../shared/AIChatMessage.re.mjs";
@@ -97,11 +98,6 @@ var ChatHistoryLoader = {
   make: AIAssistantEmbed$ChatHistoryLoader
 };
 
-var autoGrow = (function (el) {
-  el.style.height = "auto"
-  el.style.height = Math.min(el.scrollHeight, 120) + "px"
-});
-
 function messageId(m) {
   return m.id;
 }
@@ -164,8 +160,6 @@ function AIAssistantEmbed(props) {
   var setIsCollapsed = match$6[1];
   var isCollapsed = match$6[0];
   var chatContainerRef = React.useRef(null);
-  var promptRef = React.useRef(null);
-  var isComposingRef = React.useRef(false);
   var stepCounterRef = React.useRef(0);
   var localIdCounterRef = React.useRef(0);
   var isExecutingRef = React.useRef(false);
@@ -407,9 +401,6 @@ function AIAssistantEmbed(props) {
         }
       });
   var canSend = prompt.trim() !== "" && !isLoading && !hasPendingProposal && !isHydrating;
-  React.useEffect((function () {
-          Core__Option.forEach(Caml_option.nullable_to_opt(promptRef.current), autoGrow);
-        }), [prompt]);
   var avatar = JsxRuntime.jsx("span", {
         children: JsxRuntime.jsx(LucideReact.Sparkles, {
               size: 13,
@@ -689,76 +680,24 @@ function AIAssistantEmbed(props) {
                                   }),
                               className: "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d] text-[#365314]"
                             }),
-                        JsxRuntime.jsx("form", {
-                              children: JsxRuntime.jsxs("label", {
-                                    children: [
-                                      JsxRuntime.jsx("span", {
-                                            children: t`Describe the event`,
-                                            className: "sr-only"
-                                          }),
-                                      JsxRuntime.jsxs("div", {
-                                            children: [
-                                              JsxRuntime.jsx("textarea", {
-                                                    ref: Caml_option.some(promptRef),
-                                                    className: "block max-h-[120px] min-h-9 w-full min-w-0 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-base leading-5 text-gray-900 outline-none placeholder:text-gray-400 disabled:opacity-60 sm:text-sm dark:text-gray-100",
-                                                    id: "event-ai-prompt",
-                                                    disabled: isLoading || hasPendingProposal,
-                                                    placeholder: hasPendingProposal ? t`Approve or deny the pending action to continue.` : t`Describe your event and I’ll fill out the form…`,
-                                                    rows: 1,
-                                                    value: prompt,
-                                                    onCompositionEnd: (function (param) {
-                                                        isComposingRef.current = false;
-                                                      }),
-                                                    onCompositionStart: (function (param) {
-                                                        isComposingRef.current = true;
-                                                      }),
-                                                    onKeyDown: (function (e) {
-                                                        var composing = isComposingRef.current || e.keyCode === 229;
-                                                        if (e.key === "Enter" && !e.shiftKey && !composing) {
-                                                          e.preventDefault();
-                                                          if (canSend) {
-                                                            return handleAsk();
-                                                          } else {
-                                                            return ;
-                                                          }
-                                                        }
-                                                        
-                                                      }),
-                                                    onChange: (function (e) {
-                                                        var value = e.target.value;
-                                                        setPrompt(function (param) {
-                                                              return value;
-                                                            });
-                                                      })
-                                                  }),
-                                              JsxRuntime.jsx("button", {
-                                                    children: isLoading ? JsxRuntime.jsx("span", {
-                                                            className: "h-4 w-4 animate-spin rounded-full border-2 border-gray-500 border-t-transparent"
-                                                          }) : JsxRuntime.jsx(LucideReact.ArrowUp, {
-                                                            size: 16,
-                                                            strokeWidth: 2.5,
-                                                            "aria-hidden": "true"
-                                                          }),
-                                                    "aria-label": t`Fill event form from description`,
-                                                    className: "inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-[#bdf25d] text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 dark:disabled:bg-[#34353a]",
-                                                    disabled: !canSend,
-                                                    type: "submit"
-                                                  })
-                                            ],
-                                            className: "flex min-w-0 items-end gap-2 rounded-lg border border-[#a3d949]/60 bg-white p-1.5 focus-within:border-[#94c93a] focus-within:ring-2 focus-within:ring-[#bdf25d]/40 dark:border-[#bdf25d]/25 dark:bg-[#1e1f23]"
-                                          })
-                                    ],
-                                    className: "block min-w-0",
-                                    htmlFor: "event-ai-prompt"
+                        JsxRuntime.jsx("div", {
+                              children: JsxRuntime.jsx(ChatComposer.make, {
+                                    id: "event-ai-prompt",
+                                    label: t`Describe the event`,
+                                    value: prompt,
+                                    onChange: (function (value) {
+                                        setPrompt(function (param) {
+                                              return value;
+                                            });
+                                      }),
+                                    onSend: handleAsk,
+                                    canSend: canSend,
+                                    placeholder: hasPendingProposal ? t`Approve or deny the pending action to continue.` : t`Describe your event and I’ll fill out the form…`,
+                                    sendLabel: t`Fill event form from description`,
+                                    busy: isLoading,
+                                    disabled: isLoading || hasPendingProposal
                                   }),
-                              className: "min-w-0 flex-1",
-                              onSubmit: (function (e) {
-                                  e.preventDefault();
-                                  if (canSend) {
-                                    return handleAsk();
-                                  }
-                                  
-                                })
+                              className: "min-w-0 flex-1"
                             }),
                         JsxRuntime.jsxs("button", {
                               children: [
@@ -800,7 +739,6 @@ export {
   authClient ,
   ChatHistoryQuery ,
   ChatHistoryLoader ,
-  autoGrow ,
   messageId ,
   keepNonLocal ,
   afterChatTurn ,

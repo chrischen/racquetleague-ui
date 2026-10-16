@@ -87,11 +87,13 @@ describe("numbering by join order", () => {
 });
 
 describe("who is listed", () => {
-  it("lists the going list and pending requests, not invites", () => {
+  it("lists the going list and pending requests, not invites, cancellations or declines", () => {
     expect(Numbers.isListed(undefined)).toBe(true); // going (no list type)
     expect(Numbers.isListed(0)).toBe(true); // going, waitlist overflow included
     expect(Numbers.isListed(1)).toBe(true); // pending
     expect(Numbers.isListed(2)).toBe(false); // invited
+    expect(Numbers.isListed(3)).toBe(false); // cancelled
+    expect(Numbers.isListed(4)).toBe(false); // declined
   });
 });
 

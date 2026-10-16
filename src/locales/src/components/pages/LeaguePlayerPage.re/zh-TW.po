@@ -78,10 +78,6 @@ msgstr "預估 DUPR"
 msgid "Even"
 msgstr "勢均力敵"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:131
-#~ msgid "Female"
-#~ msgstr "女性"
-
 #: src/components/pages/LeaguePlayerPage.re.mjs:1209
 msgid "Gym"
 msgstr "體育館"
@@ -90,21 +86,9 @@ msgstr "體育館"
 msgid "Hard Court"
 msgstr "硬地球場"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1115
-#~ msgid "Indoor Court (Indoor Ball)"
-#~ msgstr "室內球場（室內球）"
-
-#: src/components/pages/LeaguePlayerPage.re.mjs:1100
-#~ msgid "Indoor Court (Outdoor Ball)"
-#~ msgstr "室內球場（室外球）"
-
 #: src/components/organisms/MatchHistoryList.re.mjs:755
 msgid "Load more matches..."
 msgstr "載入更多比賽..."
-
-#: src/components/pages/LeaguePlayerPage.re.mjs:194
-#~ msgid "Loading rankings..."
-#~ msgstr "載入排名中..."
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:1304
 msgid "Loading..."
@@ -113,15 +97,6 @@ msgstr "載入中..."
 #: src/components/organisms/MatchHistoryList.re.mjs:527
 msgid "LOSS"
 msgstr "負"
-
-#: src/components/pages/LeaguePlayerPage.re.mjs:133
-#~ msgid "Male"
-#~ msgstr "男性"
-
-#: src/components/pages/LeaguePlayerPage.re.mjs:177
-#: src/components/pages/LeaguePlayerPage.re.mjs:185
-#~ msgid "Match History"
-#~ msgstr "比賽歷史"
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:1044
 msgid "Men's Doubles"
@@ -158,11 +133,6 @@ msgstr "在硬地球場表現更佳"
 msgid "Performs better with stronger partners"
 msgstr "與較強搭檔配合時表現更佳"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:103
-#: src/components/pages/LeaguePlayerPage.re.mjs:160
-#~ msgid "Player Profile Page"
-#~ msgstr "球員個人資料頁面"
-
 #: src/components/pages/LeaguePlayerPage.re.mjs:518
 #: src/components/pages/LeaguePlayerPage.re.mjs:592
 #: src/components/pages/LeaguePlayerPage.re.mjs:666
@@ -173,11 +143,6 @@ msgstr "預測"
 #: src/components/molecules/DuprRatingBadge.re.mjs:37
 msgid "provisional"
 msgstr "暫定"
-
-#: src/components/pages/LeaguePlayerPage.re.mjs:212
-#: src/components/pages/LeaguePlayerPage.re.mjs:220
-#~ msgid "Rating"
-#~ msgstr "評分"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:176
 msgid "Rating History"
@@ -190,10 +155,6 @@ msgstr "評分："
 #: src/components/pages/LeaguePlayerPage.re.mjs:1295
 msgid "Recent Matches"
 msgstr "最近比賽"
-
-#: src/components/organisms/MatchList.re.mjs:292
-#~ msgid "Score:"
-#~ msgstr "分數："
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:852
 msgid "Showing stats from {selectedClubName} only"
@@ -208,7 +169,9 @@ msgid "Strong Against"
 msgstr "強勢對陣"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:180
-msgid "The shaded area represents rating uncertainty. Narrower bands indicate higher confidence."
+msgid ""
+"The shaded area represents rating uncertainty. Narrower bands indicate "
+"higher confidence."
 msgstr "陰影區域表示評分的不確定性。較窄的帶表示更高的置信度。"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:671
@@ -234,3 +197,42 @@ msgstr "女子評分"
 #: src/components/pages/LeaguePlayerPage.re.mjs:559
 msgid "Worst Doubles Partners"
 msgstr "最差雙打搭檔"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:131
+#~ msgid "Female"
+#~ msgstr "女性"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1115
+#~ msgid "Indoor Court (Indoor Ball)"
+#~ msgstr "室內球場（室內球）"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1100
+#~ msgid "Indoor Court (Outdoor Ball)"
+#~ msgstr "室內球場（室外球）"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:194
+#~ msgid "Loading rankings..."
+#~ msgstr "載入排名中..."
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:133
+#~ msgid "Male"
+#~ msgstr "男性"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:177
+#: src/components/pages/LeaguePlayerPage.re.mjs:185
+#~ msgid "Match History"
+#~ msgstr "比賽歷史"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:103
+#: src/components/pages/LeaguePlayerPage.re.mjs:160
+#~ msgid "Player Profile Page"
+#~ msgstr "球員個人資料頁面"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:212
+#: src/components/pages/LeaguePlayerPage.re.mjs:220
+#~ msgid "Rating"
+#~ msgstr "評分"
+
+#: src/components/organisms/MatchList.re.mjs:292
+#~ msgid "Score:"
+#~ msgstr "分數："

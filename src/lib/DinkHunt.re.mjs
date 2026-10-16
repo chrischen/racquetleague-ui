@@ -34,6 +34,35 @@ async function uploadClip(blob) {
   }
 }
 
+async function suggestCourt(frame) {
+  try {
+    var response = await fetch(base + "/court/suggest", {
+          method: "POST",
+          headers: {
+            "Content-Type": "image/jpeg"
+          },
+          body: frame
+        });
+    if (response.ok) {
+      return {
+              TAG: "Ok",
+              _0: await response.json()
+            };
+    } else {
+      return {
+              TAG: "Error",
+              _0: "court suggestion failed (" + response.status.toString() + ")"
+            };
+    }
+  }
+  catch (exn){
+    return {
+            TAG: "Error",
+            _0: "dinkhunt server unreachable at " + base
+          };
+  }
+}
+
 async function groundBounces(video) {
   try {
     var response = await fetch(base + "/graphql", {
@@ -456,6 +485,7 @@ async function challengeStreamAnalysis(session, start, end_) {
 export {
   base ,
   uploadClip ,
+  suggestCourt ,
   groundBounces ,
   challengeAnalysis ,
   challengeBounces ,

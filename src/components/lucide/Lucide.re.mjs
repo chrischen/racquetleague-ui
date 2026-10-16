@@ -23,6 +23,8 @@ var MoveLeft = {};
 
 var MoveRight = {};
 
+var EyeOff = {};
+
 var X = {};
 
 var QrCode = {};
@@ -251,6 +253,7 @@ export {
   ArrowDownWideNarrow ,
   MoveLeft ,
   MoveRight ,
+  EyeOff ,
   X ,
   QrCode ,
   Lock ,

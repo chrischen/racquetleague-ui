@@ -6,13 +6,18 @@ import { cast, directMessage, eventNotice, me, saturday, worldMocks } from "./_i
 // tools: available players for the day, ranked recommendations, the swipe
 // deck and the note composer. Inviting someone adds them as invited.
 // Yui has replied to her note (unread); Ken hasn't, so his conversation on
-// /notifications waits for him to write back.
+// /notifications waits for him to write back. Daniel declined his
+// invitation: he's under Declined on the event, which only its organizers
+// see, and the invite tools don't offer him again. A decline sends no
+// notification.
 export default {
   description:
-    "You host Saturday Morning Drills with open seats: invited chips, available and recommended players, the swipe deck and note composer (/events/Event_saturday-drills).",
+    "You host Saturday Morning Drills with open seats: invited chips, Daniel under Declined, available and recommended players, the swipe deck and note composer (/events/Event_saturday-drills).",
   start: "/events/Event_saturday-drills",
   mocks: worldMocks({
     thursdayInvite: null,
+    // Daniel turned his invitation down: you see him under Declined.
+    saturdayDeclined: [cast.daniel],
     inbox: [
       directMessage({
         id: "DM_yui_reply",

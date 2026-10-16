@@ -7,9 +7,11 @@ import { cast, directMessage, me, thursday, worldMocks } from "./_invites-world.
 // - /events/Event_thursday-doubles: you're listed under Invites, and the
 //   footer's "Claim spot" accepts the invite (there is no decline control
 //   yet). Leave event afterwards removes you.
+// - /events, your own events list: Aki's game is badged Invited and your
+//   Saturday game Joined, as your calendar feed labels them.
 export default {
   description:
-    "You've been invited: Aki's note is unread in your inbox and opens your conversation with him (/messages/User_aki), and on Thursday Night Doubles you're under Invites with Claim spot to accept (/events/Event_thursday-doubles).",
+    "You've been invited: Aki's note is unread in your inbox and opens your conversation with him (/messages/User_aki), on Thursday Night Doubles you're under Invites with Claim spot to accept (/events/Event_thursday-doubles), and your events list badges it Invited (/events).",
   start: "/notifications",
   mocks: worldMocks({
     thursdayInvite: 2,

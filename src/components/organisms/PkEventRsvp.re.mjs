@@ -44,6 +44,7 @@ function PkEventRsvp(props) {
   var __showRating = props.showRating;
   var __canMessage = props.canMessage;
   var threadPath = props.threadPath;
+  var __isDeclined = props.isDeclined;
   var __isInvited = props.isInvited;
   var __isPending = props.isPending;
   var waitlistPosition = props.waitlistPosition;
@@ -58,6 +59,7 @@ function PkEventRsvp(props) {
   var isHost = __isHost !== undefined ? __isHost : false;
   var isPending = __isPending !== undefined ? __isPending : false;
   var isInvited = __isInvited !== undefined ? __isInvited : false;
+  var isDeclined = __isDeclined !== undefined ? __isDeclined : false;
   var canMessage = __canMessage !== undefined ? __canMessage : false;
   var showRating = __showRating !== undefined ? __showRating : true;
   var connectionKey = __connectionKey !== undefined ? __connectionKey : "RSVPSection_event_rsvps";
@@ -168,6 +170,10 @@ function PkEventRsvp(props) {
                                     children: t`sent`,
                                     className: "font-mono text-[9px] leading-none text-violet-500 dark:text-violet-400"
                                   }) : null,
+                            isDeclined ? JsxRuntime.jsx("span", {
+                                    children: t`declined`,
+                                    className: "font-mono text-[9px] leading-none text-gray-500 dark:text-gray-400"
+                                  }) : null,
                             tmp$1,
                             showRating ? JsxRuntime.jsx("span", {
                                     children: skillStr,
@@ -181,23 +187,30 @@ function PkEventRsvp(props) {
                           ]
                         });
                     var name = Core__Option.getOr(user.lineUsername, "?");
-                    var match$2 = isInvited ? [
-                        "border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20",
-                        "hover:bg-violet-100 dark:hover:bg-violet-900/30",
-                        "border-violet-200 text-violet-500 hover:text-violet-700 dark:border-violet-800/60 dark:text-violet-400 dark:hover:text-violet-200",
-                        "focus-visible:ring-violet-500"
+                    var match$2 = isDeclined ? [
+                        "border border-gray-200 bg-gray-50 opacity-60 hover:opacity-80 dark:border-[#3a3b40] dark:bg-[#26272b]",
+                        "hover:bg-gray-100 dark:hover:bg-[#2a2b30]",
+                        "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+                        "focus-visible:ring-gray-400"
                       ] : (
-                        isPending ? [
-                            "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70",
-                            "hover:bg-gray-50 dark:hover:bg-[#26272b]",
-                            "border-dashed border-gray-300 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
-                            "focus-visible:ring-[#94c93a]"
-                          ] : [
-                            "border border-gray-200 dark:border-[#3a3b40]",
-                            "hover:bg-gray-50 dark:hover:bg-[#26272b]",
-                            "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
-                            "focus-visible:ring-[#94c93a]"
-                          ]
+                        isInvited ? [
+                            "border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20",
+                            "hover:bg-violet-100 dark:hover:bg-violet-900/30",
+                            "border-violet-200 text-violet-500 hover:text-violet-700 dark:border-violet-800/60 dark:text-violet-400 dark:hover:text-violet-200",
+                            "focus-visible:ring-violet-500"
+                          ] : (
+                            isPending ? [
+                                "border border-dashed border-gray-300 dark:border-[#3a3b40] opacity-50 hover:opacity-70",
+                                "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+                                "border-dashed border-gray-300 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+                                "focus-visible:ring-[#94c93a]"
+                              ] : [
+                                "border border-gray-200 dark:border-[#3a3b40]",
+                                "hover:bg-gray-50 dark:hover:bg-[#26272b]",
+                                "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+                                "focus-visible:ring-[#94c93a]"
+                              ]
+                          )
                       );
                     var ring = match$2[3];
                     var hover = match$2[1];

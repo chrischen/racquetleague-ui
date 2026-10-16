@@ -106,6 +106,29 @@ external drawImageCrop: (
 
 let isSelfTarget: ReactEvent.Pointer.t => bool = %raw(`e => e.target === e.currentTarget`)
 
+// One JPEG of the live frame at the video's own size, for the court detector:
+// waits (up to ~2 s of animation frames) for the element to have decoded a
+// frame, then hands back null when it never does or encoding fails.
+let grabFrame: (Dom.element, Nullable.t<DinkHunt.frameBlob> => unit) => unit = %raw(`
+  (video, done) => {
+    let tries = 0;
+    const go = () => {
+      if (video.videoWidth > 0 && video.videoHeight > 0) {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0);
+        canvas.toBlob((blob) => done(blob), "image/jpeg", 0.92);
+      } else if (++tries < 120) {
+        requestAnimationFrame(go);
+      } else {
+        done(null);
+      }
+    };
+    go();
+  }
+`)
+
 // ── Court model (lib/court.py constants; metres, +Y toward the near side) ────
 
 let halfWid = 3.05 // COURT_WIDTH 6.10 / 2
@@ -317,7 +340,22 @@ let projectWith = (h: array<float>, w: (float, float)): (float, float) =>
 
 // ── Persistence ──────────────────────────────────────────────────────────────
 
-type placedAnchor = {name: string, x: float, y: float}
+// ``state`` says what the corner IS (lib.kiosk_court.KIOSK_STATES): dragged
+// onto the paint (anchored), dragged under a player (occluded), or restored
+// from the last confirmation and not re-checked this session (restored — the
+// camera may have moved since; it feeds the solve but never becomes a
+// training label).  Absent (entries stored before states) = anchored.
+type placedAnchor = {name: string, x: float, y: float, state?: string}
+
+let anchoredState = "anchored"
+let occludedState = "occluded"
+let restoredState = "restored"
+// Placed by the court detector's suggestion (DinkHunt.suggestCourt) and not
+// re-checked: feeds the solve, labels as derived, until kept or dragged.
+let autoState = "auto"
+let stateOf = (a: placedAnchor) => a.state->Option.getOr(anchoredState)
+let withState = (placed: array<placedAnchor>, name: string, state: string) =>
+  placed->Array.map(a => a.name == name ? {...a, state} : a)
 
 // Anchors are native pixels, so they are only meaningful on the frame size
 // they were dragged on: the set is stored with that size and ignored on any
@@ -601,7 +639,8 @@ type solvePayload = {
 }
 
 let solvePayload = (placed: array<placedAnchor>, ~nativeW: int, ~nativeH: int): solvePayload => {
-  let corners = placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y})
+  let corners =
+    placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y, state: stateOf(a)})
   switch cropRegion(placed, nativeW, nativeH) {
   | Some(r) => {
       width: r.width,
@@ -787,12 +826,17 @@ let make = (
 
   let (placed, setPlaced) = React.useState(() =>
     switch loadStoredPlaced(~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt) {
-    | Some(stored) => stored
+    // The last confirmation, every corner unverified until dragged or kept.
+    | Some(stored) => stored->Array.map(a => {...a, state: restoredState})
     | None => []
     }
   )
   let (dragging, setDragging) = React.useState(() => (None: option<string>))
   let (saveStatus, setSaveStatus) = React.useState(() => Idle)
+  // The court detector's pass: running, and what it said (shown in the
+  // message slot; a silent pass says nothing when it finds no court).
+  let (suggesting, setSuggesting) = React.useState(() => false)
+  let (suggestNote, setSuggestNote) = React.useState(() => (None: option<string>))
   let containerRef = React.useRef(Nullable.null)
   // The handle under inspection: set on touch, kept after release so the
   // loupe stays up for fine adjustment; cleared by tapping empty court or ×.
@@ -940,6 +984,55 @@ let make = (
     None
   }, [stream])
 
+  // Ask the court detector for this frame's court. Its points arrive in the
+  // `auto` state (violet AI): each must be kept or dragged, like a restored
+  // one. A quiet pass (the screen opening with nothing restored) shows no
+  // message when nothing is found; the Suggest button always reports.
+  let suggest = (~quiet: bool) =>
+    switch loupeVideoRef.current->Nullable.toOption {
+    | None => ()
+    | Some(video) => {
+        setSuggesting(_ => true)
+        if !quiet {
+          setSuggestNote(_ => Some("Detecting the court…"))
+        }
+        grabFrame(video, blob => {
+          let run = async () => {
+            let outcome = switch blob->Nullable.toOption {
+            | None => Error("no camera frame to detect on")
+            | Some(frame) => await DinkHunt.suggestCourt(frame)
+            }
+            switch outcome {
+            | Ok(r) if r.ok && r.found && r.confidence != "low" => {
+                // The detector saw the video's own frame; scale to the native
+                // size the overlay works in should they ever differ.
+                let sx = r.width > 0 ? nativeW /. Int.toFloat(r.width) : 1.
+                let sy = r.height > 0 ? nativeH /. Int.toFloat(r.height) : 1.
+                setPlaced(_ =>
+                  r.points->Array.map(p => {name: p.name, x: p.x *. sx, y: p.y *. sy, state: autoState})
+                )
+                setSelected(_ => None)
+                setSuggestNote(_ => Some(r.message))
+              }
+            | Ok(r) => setSuggestNote(_ => quiet ? None : Some(r.ok ? r.message : "Court suggestion failed"))
+            | Error(message) => setSuggestNote(_ => quiet ? None : Some(message))
+            }
+            setSuggesting(_ => false)
+          }
+          run()->ignore
+        })
+      }
+    }
+
+  // The initial suggested pass: a screen that opens with nothing restored
+  // asks the detector once, quietly.
+  React.useEffect1(() => {
+    if placed->Array.length == 0 && stream->Option.isSome {
+      suggest(~quiet=true)
+    }
+    None
+  }, [stream])
+
   // [ and ] step the zoom (desktop); the loupe also carries ± buttons for touch.
   React.useEffect1(() => {
     let onKey = (event: keyEvent) =>
@@ -960,8 +1053,13 @@ let make = (
         let y = Math.max(0., Math.min(nativeH, (clientY -. by) /. bh *. nativeH))
         setPlaced(previous =>
           switch previous->Array.find(a => a.name == name) {
-          | Some(_) => previous->Array.map(a => a.name == name ? {...a, x, y} : a)
-          | None => previous->Array.concat([{name, x, y}])
+          | Some(_) =>
+            previous->Array.map(a =>
+              a.name == name
+                ? {...a, x, y, state: stateOf(a) == occludedState ? occludedState : anchoredState}
+                : a
+            )
+          | None => previous->Array.concat([{name, x, y, state: anchoredState}])
           }
         )
       }
@@ -1131,6 +1229,8 @@ let make = (
         projectVisible(fit, w) == None
       )
 
+  let restoredCount = placed->Array.filter(a => stateOf(a) == restoredState)->Array.length
+  let autoCount = placed->Array.filter(a => stateOf(a) == autoState)->Array.length
   let (stageLabel, hint) = switch courtState.stage {
   | Unfitted => (
       "NO FIT · " ++ anchored->Int.toString ++ " ANCHORED",
@@ -1149,6 +1249,18 @@ let make = (
       "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame.",
     )
   }
+  // Restored corners come first: the camera may have moved since they were set.
+  // Then the detector's: a machine's guess until a person vouches for it.
+  let hint =
+    restoredCount > 0
+      ? Int.toString(restoredCount) ++
+        " point" ++ (restoredCount == 1 ? "" : "s") ++
+        " restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+      : autoCount > 0
+      ? Int.toString(autoCount) ++
+        " point" ++ (autoCount == 1 ? "" : "s") ++
+        " suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+      : hint
   // Lens guidance + feedback, once the full fit exists: how many more anchors
   // the lens estimate needs, then what the server's preview solve found.
   let lensStatus: option<(string, string)> = if courtState.stage != Perspective {
@@ -1214,15 +1326,16 @@ let make = (
           {React.string(hint)}
         </p>
         {
-          let (tone, message) = switch (saveStatus, unstable, lensStatus) {
-          | (Failed(message), _, _) => ("text-red-300", message)
-          | (_, true, _) => (
+          let (tone, message) = switch (saveStatus, suggestNote, unstable, lensStatus) {
+          | (Failed(message), _, _, _) => ("text-red-300", message)
+          | (_, Some(note), _, _) => ("text-violet-200", note)
+          | (_, None, true, _) => (
               "text-amber-300",
               "Fit is unstable — a baseline projects beyond the horizon. " ++
               "Anchor any baseline corners you can see (FAR L/R or NEAR L/R).",
             )
-          | (_, false, Some((tone, text))) => (tone, text)
-          | (_, false, None) => ("text-kiosk-muted", "")
+          | (_, None, false, Some((tone, text))) => (tone, text)
+          | (_, None, false, None) => ("text-kiosk-muted", "")
           }
           <p
             className={"mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold " ++ tone}
@@ -1253,7 +1366,17 @@ let make = (
         </button>
         <button
           type_="button"
-          onClick={_ => setPlaced(_ => [])}
+          disabled=suggesting
+          onClick={_ => suggest(~quiet=false)}
+          className="flex min-h-12 items-center justify-center border-2 border-violet-300/70 bg-kiosk-raised px-4 font-extrabold text-violet-100 active:bg-kiosk-border disabled:opacity-50">
+          {React.string(suggesting ? "Detecting…" : "Suggest")}
+        </button>
+        <button
+          type_="button"
+          onClick={_ => {
+            setPlaced(_ => [])
+            setSuggestNote(_ => None)
+          }}
           className="flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border">
           {React.string("Reset")}
         </button>
@@ -1391,8 +1514,18 @@ let make = (
         | Some((x, y)) => {
             let isPlaced = placed->Array.some(a => a.name == name)
             let isSelected = selected == Some(name)
-            let colour = "#bef264"
-            let dash = isPlaced ? "" : fmt(5. /. sc)
+            let placedState = placed->Array.find(a => a.name == name)->Option.map(stateOf)
+            let colour = switch placedState {
+            | Some(s) if s == occludedState => "#fb923c"
+            | Some(s) if s == restoredState => "#93c5fd"
+            | Some(s) if s == autoState => "#c4b5fd"
+            | _ => "#bef264"
+            }
+            let dash = switch placedState {
+            | None => fmt(5. /. sc)
+            | Some(s) if s == occludedState => fmt(2. /. sc)
+            | Some(_) => ""
+            }
             let tick = (dx: float, dy: float, key: string, halo: bool) =>
               <line
                 key={key ++ (halo ? "h" : "")}
@@ -1489,7 +1622,16 @@ let make = (
                 fontWeight="800"
                 fontFamily="monospace"
                 className="pointer-events-none select-none">
-                {React.string(anchorLabel(name) ++ (isSuggested ? " +LENS" : ""))}
+                {React.string(
+                  anchorLabel(name) ++
+                  (isSuggested ? " +LENS" : "") ++
+                  switch placedState {
+                  | Some(s) if s == restoredState => " ?"
+                  | Some(s) if s == autoState => " AI"
+                  | Some(s) if s == occludedState => " HIDDEN"
+                  | _ => ""
+                  },
+                )}
               </text>
             </g>
           }
@@ -1498,7 +1640,7 @@ let make = (
       ->React.array}
     </svg>
     {switch loupeTarget {
-    | Some((_, (x, y))) => {
+    | Some((loupeName, (x, y))) => {
         // Keep the loupe out from under the handle it magnifies: top-left
         // unless the handle is there, then top-right.
         let (offX, offY) = switch containerRef.current->Nullable.toOption {
@@ -1546,6 +1688,39 @@ let make = (
               <Lucide.X \"aria-hidden"="true" size=16 />
             </button>
           </div>
+          // What this corner IS — only a placed corner has a state to set.
+          // Keep vouches for a restored corner as it stands; Hidden marks a
+          // corner a player covers (it still feeds the fit).
+          {switch placed->Array.find(a => a.name == loupeName)->Option.map(stateOf) {
+          | Some(state) =>
+            <div className="pointer-events-auto flex gap-1 bg-black/90 px-1 pb-1">
+              {state == restoredState || state == autoState
+                ? <button
+                    type_="button"
+                    ariaLabel="Keep: this corner is on its painted mark"
+                    onClick={_ => setPlaced(p => withState(p, loupeName, anchoredState))}
+                    className="flex h-9 flex-1 items-center justify-center gap-1 border border-sky-300/70 text-sm font-extrabold text-sky-200 active:bg-white/10">
+                    <Lucide.Check \"aria-hidden"="true" size=16 />
+                    {React.string("Keep")}
+                  </button>
+                : React.null}
+              <button
+                type_="button"
+                ariaLabel="Hidden: a player covers this mark"
+                ariaPressed={state == occludedState ? #"true" : #"false"}
+                onClick={_ =>
+                  setPlaced(p =>
+                    withState(p, loupeName, state == occludedState ? anchoredState : occludedState)
+                  )}
+                className={"flex h-9 flex-1 items-center justify-center gap-1 border text-sm font-extrabold active:bg-white/10 " ++ (
+                  state == occludedState ? "border-orange-400 bg-orange-400/20 text-orange-200" : "border-white/30 text-white"
+                )}>
+                <Lucide.EyeOff \"aria-hidden"="true" size=16 />
+                {React.string("Hidden")}
+              </button>
+            </div>
+          | None => React.null
+          }}
         </div>
       }
     | None => React.null

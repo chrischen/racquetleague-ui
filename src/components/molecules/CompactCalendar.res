@@ -6,15 +6,13 @@ let isSameDay = (d1: Js.Date.t, d2: Js.Date.t): bool =>
 let hasEventOnDate = (eventDates: array<Js.Date.t>, date: Js.Date.t): bool =>
   eventDates->Array.some(d => isSameDay(d, date))
 
-// Returns offset (in days from today) to reach Monday of the current ISO week
-let getMondayOffsetFromToday = (): int => {
-  let dayOfWeek = Js.Date.make()->Js.Date.getDay->Float.toInt
-  // 0=Sun, 1=Mon, 2=Tue, ..., 6=Sat
-  switch dayOfWeek {
+// Returns offset (in days from today) to reach Monday of the current ISO
+// week, from today's weekday in the list's zone (0=Sun, 1=Mon, ..., 6=Sat).
+let getMondayOffsetFromToday = (todayWeekday: int): int =>
+  switch todayWeekday {
   | 0 => -6 // Sunday: Monday was 6 days ago
   | n => -(n - 1) // Mon=0, Tue=-1, ..., Sat=-5
   }
-}
 
 // Returns array of weeks for the given month, each week is 7 cells (None = padding).
 // Week starts on Monday (iso8601 layout).
@@ -55,8 +53,12 @@ let make = (
 ) => {
   let (isExpanded, setIsExpanded) = React.useState(() => false)
   let today = Js.Date.make()
-  let setup = EventsListUtils.makeBucketSetup()
-  let mondayOffset = getMondayOffsetFromToday()
+  // The week strip keeps to the region's zone, like the event lists it sits
+  // over: its weekdays, dates and "today" are the zone's. (The month grid
+  // below still works in the browser's calendar.)
+  let {timezone} = React.useContext(LangProvider.LocaleContext.context)
+  let setup = EventsListUtils.makeBucketSetup(~timeZone=timezone)
+  let mondayOffset = getMondayOffsetFromToday(setup.dayIndexOf(today))
   let intl = ReactIntl.useIntl()
 
   let todayYear = today->Js.Date.getFullYear->Float.toInt
@@ -68,16 +70,17 @@ let make = (
   let weekDays = [0, 1, 2, 3, 4, 5, 6]->Array.map(i => {
     let offset = mondayOffset + i
     let date = setup.dateFromOffset(offset->Int.toFloat)
-    let dayOfWeek = date->Js.Date.getDay->Float.toInt
+    let zoned = EventsListUtils.zonedDayOf(date->Js.Date.getTime, timezone)
+    let dayOfWeek = zoned.weekday
     let dayAbbrev =
       intl->ReactIntl.Intl.formatDateWithOptions(
         date,
         ReactIntl.dateTimeFormatOptions(~weekday=#short, ()),
       )
-    let dateNum = date->Js.Date.getDate->Float.toInt
+    let dateNum = zoned.day
     let isWeekend = dayOfWeek == 0 || dayOfWeek == 6
-    let isToday_ = isSameDay(date, today)
-    let hasEvents = hasEventOnDate(eventDates, date)
+    let isToday_ = zoned.dayStartMs == setup.todayStartMs
+    let hasEvents = eventDates->Array.some(d => setup.dayStartOf(d) == zoned.dayStartMs)
     (date, dayAbbrev, dateNum, isWeekend, isToday_, hasEvents)
   })
 

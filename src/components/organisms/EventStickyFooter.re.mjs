@@ -3,6 +3,7 @@
 import * as Util from "../shared/Util.re.mjs";
 import * as React from "react";
 import * as DateFns from "date-fns";
+import * as CardBrand from "../shared/CardBrand.re.mjs";
 import * as InstallPwa from "../shared/InstallPwa.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
@@ -17,6 +18,7 @@ import * as UseProfileGate from "../../helpers/UseProfileGate.re.mjs";
 import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
+import * as DeclineInviteDialog from "./DeclineInviteDialog.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as DifferenceInMinutes from "date-fns/differenceInMinutes";
 import * as EventStickyFooterJoinMutation_graphql from "../../__generated__/EventStickyFooterJoinMutation_graphql.re.mjs";
@@ -35,7 +37,13 @@ var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables, Eve
 
 var use = RescriptRelay_Mutation.useMutation(convertVariables, EventStickyFooterJoinMutation_graphql.node, convertResponse, convertWrapRawResponse);
 
+var JoinEventMutation_rsvpStatus_decode = EventStickyFooterJoinMutation_graphql.Utils.rsvpStatus_decode;
+
+var JoinEventMutation_rsvpStatus_fromString = EventStickyFooterJoinMutation_graphql.Utils.rsvpStatus_fromString;
+
 var JoinEventMutation = {
+  rsvpStatus_decode: JoinEventMutation_rsvpStatus_decode,
+  rsvpStatus_fromString: JoinEventMutation_rsvpStatus_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables,
@@ -55,7 +63,13 @@ var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$1,
 
 var use$1 = RescriptRelay_Mutation.useMutation(convertVariables$1, EventStickyFooterLeaveMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
 
+var LeaveEventMutation_rsvpStatus_decode = EventStickyFooterLeaveMutation_graphql.Utils.rsvpStatus_decode;
+
+var LeaveEventMutation_rsvpStatus_fromString = EventStickyFooterLeaveMutation_graphql.Utils.rsvpStatus_fromString;
+
 var LeaveEventMutation = {
+  rsvpStatus_decode: LeaveEventMutation_rsvpStatus_decode,
+  rsvpStatus_fromString: LeaveEventMutation_rsvpStatus_fromString,
   Operation: undefined,
   Types: undefined,
   convertVariables: convertVariables$1,
@@ -100,6 +114,7 @@ var Row = {
 };
 
 function EventStickyFooter(props) {
+  var __isInvited = props.isInvited;
   var __fullWidth = props.fullWidth;
   var __chat = props.chat;
   var __cardDeclined = props.cardDeclined;
@@ -124,7 +139,11 @@ function EventStickyFooter(props) {
   var __onUseSavedCard = props.onUseSavedCard;
   var savedCardError = props.savedCardError;
   var __usingSavedCard = props.usingSavedCard;
+  var refusedCard = props.refusedCard;
+  var isUnpaid = props.isUnpaid;
+  var isPending = props.isPending;
   var isWaitlisted = props.isWaitlisted;
+  var isJoined = props.isJoined;
   var $$event = props.event;
   var usingSavedCard = __usingSavedCard !== undefined ? __usingSavedCard : false;
   var onUseSavedCard = __onUseSavedCard !== undefined ? __onUseSavedCard : (function () {
@@ -144,8 +163,10 @@ function EventStickyFooter(props) {
   var cardDeclined = __cardDeclined !== undefined ? __cardDeclined : false;
   var chat = __chat !== undefined ? Caml_option.valFromOption(__chat) : null;
   var fullWidth = __fullWidth !== undefined ? __fullWidth : false;
+  var isInvited = __isInvited !== undefined ? __isInvited : false;
   var match = ReactRouterDom.useLocation();
   var match$1 = use();
+  var joining = match$1[1];
   var joinEvent = match$1[0];
   var match$2 = use$1();
   var leaving = match$2[1];
@@ -156,10 +177,14 @@ function EventStickyFooter(props) {
       });
   var setShowLeaveConfirm = match$3[1];
   var match$4 = React.useState(function () {
+        return false;
+      });
+  var setShowDecline = match$4[1];
+  var match$5 = React.useState(function () {
         
       });
-  var setDuprGate = match$4[1];
-  var duprGate = match$4[0];
+  var setDuprGate = match$5[1];
+  var duprGate = match$5[0];
   var performLeave = function () {
     var connectionId = RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined);
     leaveEvent({
@@ -167,8 +192,9 @@ function EventStickyFooter(props) {
           eventId: $$event.id
         }, undefined, undefined, undefined, undefined, undefined, undefined);
   };
+  var holdsSpot = isJoined && !isWaitlisted && !isPending && !isUnpaid;
   var doLeave = function () {
-    if (waitlistCount > 0) {
+    if (holdsSpot && waitlistCount > 0) {
       return setShowLeaveConfirm(function (param) {
                   return true;
                 });
@@ -220,7 +246,7 @@ function EventStickyFooter(props) {
   var goingLabel = confirmedCount.toString() + (
     maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
   );
-  var match$5 = $$event.externalUrl;
+  var match$6 = $$event.externalUrl;
   var externalFooter = JsxRuntime.jsxs(EventStickyFooter$Row, {
         className: Core.cx("sticky bottom-0 overflow-hidden bg-white dark:bg-[#1e1f23] border-t border-gray-200 dark:border-[#2a2b30] flex-shrink-0", fullWidth ? "" : "rounded-t-xl"),
         inner: "px-5 py-3 flex items-center justify-between gap-3",
@@ -245,7 +271,7 @@ function EventStickyFooter(props) {
                 ],
                 className: "min-w-0"
               }),
-          match$5 !== undefined && externalSource !== undefined ? JsxRuntime.jsxs("a", {
+          match$6 !== undefined && externalSource !== undefined ? JsxRuntime.jsxs("a", {
                   children: [
                     t`Open ${externalSource}`,
                     JsxRuntime.jsx(LucideReact.ExternalLink, {
@@ -254,11 +280,11 @@ function EventStickyFooter(props) {
                         })
                   ],
                   className: "inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] dark:border-[#3a3b40] dark:bg-transparent dark:text-gray-200 dark:hover:bg-[#2a2b30]",
-                  href: match$5,
+                  href: match$6,
                   rel: "noopener noreferrer",
                   target: "_blank",
                   onClick: (function (e) {
-                      if (InstallPwa.openInSystemSafari(match$5)) {
+                      if (InstallPwa.openInSystemSafari(match$6)) {
                         e.preventDefault();
                         return ;
                       }
@@ -267,13 +293,13 @@ function EventStickyFooter(props) {
                 }) : null
         ]
       });
-  var match$6 = $$event.deleted;
-  if (match$6 !== undefined) {
+  var match$7 = $$event.deleted;
+  if (match$7 !== undefined) {
     return null;
   }
   if (props.viewerUser !== undefined) {
-    var match$7 = $$event.shadow;
-    if (match$7 !== undefined && match$7) {
+    var match$8 = $$event.shadow;
+    if (match$8 !== undefined && match$8) {
       return externalFooter;
     }
     var cancelDeadlineDate = Core__Option.flatMap($$event.startDate, (function (sd) {
@@ -353,6 +379,14 @@ function EventStickyFooter(props) {
                             children: authenticationError,
                             className: "font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight"
                           })
+                    }) : null,
+              savedCardError !== undefined ? JsxRuntime.jsx(EventStickyFooter$Row, {
+                      className: "bg-white dark:bg-[#1e1f23]",
+                      inner: "px-5 pb-2",
+                      children: JsxRuntime.jsx("span", {
+                            children: savedCardError,
+                            className: "font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight"
+                          })
                     }) : null
             ]
           });
@@ -400,25 +434,42 @@ function EventStickyFooter(props) {
                               onPayClick();
                             })
                         })
-                  })
+                  }),
+              savedCardError !== undefined ? JsxRuntime.jsx(EventStickyFooter$Row, {
+                      className: "bg-white dark:bg-[#1e1f23]",
+                      inner: "px-5 pb-2",
+                      children: JsxRuntime.jsx("span", {
+                            children: savedCardError,
+                            className: "font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight"
+                          })
+                    }) : null
             ]
           });
-    } else if (props.isUnpaid) {
+    } else if (isUnpaid) {
       var cardOnFile = savedCardFlow ? props.savedCard : undefined;
+      var unpaidFee = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥") + Core__Option.getOr($$event.price, 0).toString();
       var tmp$1;
       if (savedCardFlow) {
         var tmp$2;
         if (cardOnFile !== undefined) {
           var cardLabel = cardOnFile.brand.toUpperCase() + " •••• " + cardOnFile.last4;
-          tmp$2 = t`Card on file: ${cardLabel}. Nothing is charged now — the organizer charges the fee after the event.`;
+          tmp$2 = t`Card on file: ${cardLabel}. Nothing is charged now: the organizer charges ${unpaidFee} after the event.`;
+        } else if (refusedCard !== undefined) {
+          var refusedLabel = refusedCard.brand.toUpperCase() + " •••• " + refusedCard.last4;
+          var refusedBrand = CardBrand.displayName(refusedCard.brand);
+          tmp$2 = t`Your saved card (${refusedLabel}) can't be used here: this organizer can't take ${refusedBrand} cards. Save a different card to hold your spot; the organizer charges ${unpaidFee} after the event.`;
         } else {
-          tmp$2 = t`Your card is saved now, not charged — the organizer charges the fee after the event.`;
+          tmp$2 = t`This event has a ${unpaidFee} fee. Saving a card does not charge it: the organizer charges the fee after the event.`;
         }
         tmp$1 = JsxRuntime.jsx(EventStickyFooter$Row, {
               className: "bg-amber-50/50 dark:bg-amber-900/10 border-b border-amber-200/40 dark:border-amber-800/20",
               inner: "px-5 py-2",
-              children: JsxRuntime.jsx("span", {
-                    children: tmp$2,
+              children: JsxRuntime.jsxs("span", {
+                    children: [
+                      tmp$2,
+                      " ",
+                      t`If you have paid another way, the organizer can approve your request manually.`
+                    ],
                     className: "font-mono text-[10px] text-amber-600 dark:text-amber-400 leading-tight"
                   })
             });
@@ -432,6 +483,8 @@ function EventStickyFooter(props) {
         tmp$3 = t`Join with saved card`;
       } else if (charging) {
         tmp$3 = t`Loading...`;
+      } else if (savedCardFlow && Core__Option.isSome(refusedCard)) {
+        tmp$3 = t`Save a different card`;
       } else if (savedCardFlow) {
         tmp$3 = t`Save card`;
       } else {
@@ -451,7 +504,7 @@ function EventStickyFooter(props) {
                             className: "w-3 h-3 text-amber-600 dark:text-amber-400 flex-shrink-0"
                           }),
                       JsxRuntime.jsx("span", {
-                            children: savedCardFlow ? t`Card required to confirm your spot` : t`Payment required to confirm your spot`,
+                            children: savedCardFlow ? t`A card is required to hold your spot` : t`Payment required to confirm your spot`,
                             className: "font-mono text-[11px] font-medium text-amber-700 dark:text-amber-300 leading-tight"
                           })
                     ]
@@ -462,7 +515,7 @@ function EventStickyFooter(props) {
                     inner: "px-5 py-3 flex items-center justify-between gap-2",
                     children: [
                       JsxRuntime.jsx("button", {
-                            children: leaving ? t`Cancelling...` : t`Cancel RSVP`,
+                            children: leaving ? t`Withdrawing...` : t`Withdraw request`,
                             className: "font-mono text-[11px] text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed",
                             disabled: leaving,
                             onClick: (function (param) {
@@ -511,7 +564,7 @@ function EventStickyFooter(props) {
                     }) : null
             ]
           });
-    } else if (props.isPending) {
+    } else if (isPending) {
       tmp = JsxRuntime.jsxs(EventStickyFooter$Row, {
             inner: "px-5 py-3 flex items-center justify-between",
             children: [
@@ -547,7 +600,7 @@ function EventStickyFooter(props) {
                                     className: "font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400"
                                   }),
                               JsxRuntime.jsx("span", {
-                                    children: t`Your RSVP is awaiting admin approval`,
+                                    children: t`Your request is waiting for the organizer's approval`,
                                     className: "block text-[10px] text-gray-500 dark:text-gray-400 normal-case tracking-normal truncate"
                                   })
                             ],
@@ -557,7 +610,7 @@ function EventStickyFooter(props) {
                     className: "flex items-center gap-2 min-w-0"
                   }),
               JsxRuntime.jsx("button", {
-                    children: leaving ? t`Withdrawing...` : t`Withdraw RSVP`,
+                    children: leaving ? t`Withdrawing...` : t`Withdraw request`,
                     className: "px-4 py-2 text-sm font-medium rounded-md transition-colors border flex-shrink-0 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 hover:text-red-600 dark:hover:text-red-400",
                     disabled: leaving,
                     onClick: (function (param) {
@@ -566,7 +619,7 @@ function EventStickyFooter(props) {
                   })
             ]
           });
-    } else if (props.isJoined) {
+    } else if (isJoined) {
       var tmp$4;
       if (Core__Option.isSome(cancelDeadlineDate) && !isWaitlisted) {
         var mins = Core__Option.filter(cancelMinutesLeft, (function (m) {
@@ -765,13 +818,28 @@ function EventStickyFooter(props) {
                             ],
                             className: "font-mono text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider flex items-center gap-1"
                           }),
-                      JsxRuntime.jsx("button", {
-                            children: tmp$7,
-                            className: Core.cx("px-4 py-2 text-sm font-semibold rounded-md transition-colors border", isFull ? "bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30]" : "bg-[#bdf25d] text-black hover:bg-[#aee050] border-transparent"),
-                            disabled: match$1[1],
-                            onClick: (function (param) {
-                                doJoin();
-                              })
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              isInvited ? JsxRuntime.jsx("button", {
+                                      children: t`Decline`,
+                                      className: "px-4 py-2 text-sm font-semibold rounded-md transition-colors border bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30]",
+                                      disabled: joining,
+                                      onClick: (function (param) {
+                                          setShowDecline(function (param) {
+                                                return true;
+                                              });
+                                        })
+                                    }) : null,
+                              JsxRuntime.jsx("button", {
+                                    children: tmp$7,
+                                    className: Core.cx("px-4 py-2 text-sm font-semibold rounded-md transition-colors border", isFull ? "bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30]" : "bg-[#bdf25d] text-black hover:bg-[#aee050] border-transparent"),
+                                    disabled: joining,
+                                    onClick: (function (param) {
+                                        doJoin();
+                                      })
+                                  })
+                            ],
+                            className: "flex items-center gap-2.5"
                           })
                     ]
                   })
@@ -788,6 +856,12 @@ function EventStickyFooter(props) {
                         className: Core.cx("sticky bottom-0 overflow-hidden bg-white dark:bg-[#1e1f23] border-t border-gray-200 dark:border-[#2a2b30] flex flex-col flex-shrink-0", fullWidth ? "" : "rounded-t-xl")
                       }),
                   profileGate.modal,
+                  isInvited ? JsxRuntime.jsx(DeclineInviteDialog.make, {
+                          eventId: $$event.id,
+                          connections: [RelayRuntime.ConnectionHandler.getConnectionID($$event.__id, "PkRSVPSection_event_rsvps", undefined)],
+                          isOpen: match$4[0],
+                          setIsOpen: setShowDecline
+                        }) : null,
                   duprQuery !== undefined ? JsxRuntime.jsx(DuprJoinGate.make, {
                           isOpen: Core__Option.isSome(duprGate),
                           onClose: (function () {
@@ -816,8 +890,8 @@ function EventStickyFooter(props) {
                 ]
               });
   }
-  var match$8 = $$event.shadow;
-  if (match$8 !== undefined && match$8) {
+  var match$9 = $$event.shadow;
+  if (match$9 !== undefined && match$9) {
     return externalFooter;
   }
   return JsxRuntime.jsxs(EventStickyFooter$Row, {

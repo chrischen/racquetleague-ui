@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"dEgA5A\":\"取消\",\"9y6efR\":\"拒絕邀請\",\"4amjsX\":\"拒絕中…\",\"9uFcaM\":\"請登入以回覆此邀請。\",\"mm4rZq\":\"活動主辦者會看到你已拒絕。若仍有名額，你之後還是可以加入。\",\"vN0H3C\":\"無法拒絕此邀請，請再試一次。\",\"EPLYqk\":\"此邀請已結束。\"}");

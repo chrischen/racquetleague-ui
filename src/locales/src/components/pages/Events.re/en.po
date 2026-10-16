@@ -27,15 +27,15 @@ msgstr ""
 #~ msgid "...load past events"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:555
+#: src/components/pages/PkEventPage.re.mjs:556
 msgid "...more"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:886
+#: src/components/organisms/PkRSVPSection.re.mjs:885
 msgid "· {0} pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:884
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "· +{0} waitlist"
 msgstr ""
 
@@ -57,8 +57,8 @@ msgstr ""
 #~ msgid "[Location Missing]"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:742
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:748
+#: src/components/organisms/PkEventRow.re.mjs:833
 msgid "[missing title]"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgstr ""
 msgid "{0} characters left"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:788
 msgid "{0} charged"
 msgstr ""
 
@@ -180,7 +180,7 @@ msgstr ""
 #~ msgid "{0} hours"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:880
 msgid "{0} joined"
 msgstr ""
 
@@ -264,7 +264,7 @@ msgstr ""
 #~ msgid "{0} private {shadowCountDesc} hidden"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:790
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "{0} refused"
 msgstr ""
 
@@ -303,8 +303,8 @@ msgstr ""
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:147
-#: src/components/organisms/PkEventRow.re.mjs:218
+#: src/components/organisms/PkEventRow.re.mjs:165
+#: src/components/organisms/PkEventRow.re.mjs:236
 msgid "{filled, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgstr ""
 #~ msgid "{playersCount, plural, one {player} other {players}}"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:606
+#: src/components/organisms/EventStickyFooter.re.mjs:659
 msgid "{position} in queue"
 msgstr ""
 
@@ -420,7 +420,7 @@ msgstr ""
 msgid "← previous"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1016
 msgid "♂/♀ SKILL"
 msgstr ""
 
@@ -432,7 +432,11 @@ msgstr ""
 msgid "1 court reservation"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:909
+#: src/components/organisms/EventStickyFooter.re.mjs:507
+msgid "A card is required to hold your spot"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:908
 msgid "A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped."
 msgstr ""
 
@@ -468,11 +472,11 @@ msgstr ""
 #~ msgid "Add an Event"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "Add details participants should know before arriving"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:857
+#: src/components/organisms/PkRSVPSection.re.mjs:856
 msgid "Add player"
 msgstr ""
 
@@ -603,7 +607,7 @@ msgstr ""
 #~ msgid "Badminton every thursday next month at Akabane Elementary 7-9pm."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:567
+#: src/components/organisms/PkRSVPSection.re.mjs:566
 msgid "balanced"
 msgstr ""
 
@@ -641,6 +645,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableSection.re.mjs:88
@@ -654,7 +659,7 @@ msgstr ""
 msgid "Cancel editing availability"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1041
+#: src/components/pages/PkEventPage.re.mjs:1074
 msgid "cancel event"
 msgstr ""
 
@@ -663,19 +668,19 @@ msgid "Cancel invite"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:465
-msgid "Cancel RSVP"
-msgstr ""
+#~ msgid "Cancel RSVP"
+#~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:746
+#: src/components/organisms/PkEventRow.re.mjs:752
 msgid "Canceled"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:358
+#: src/components/pages/PkEventPage.re.mjs:359
 msgid "CANCELED"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:585
-#: src/components/organisms/EventStickyFooter.re.mjs:708
+#: src/components/organisms/EventStickyFooter.re.mjs:638
+#: src/components/organisms/EventStickyFooter.re.mjs:761
 msgid "Cancellation deadline"
 msgstr ""
 
@@ -683,19 +688,19 @@ msgstr ""
 #~ msgid "Cancellation deadline passed"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:716
+#: src/components/organisms/EventStickyFooter.re.mjs:769
 msgid "Cancellation deadline passed."
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:593
+#: src/components/organisms/EventStickyFooter.re.mjs:646
 msgid "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:465
-msgid "Cancelling..."
-msgstr ""
+#~ msgid "Cancelling..."
+#~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1005
+#: src/components/pages/PkEventPage.re.mjs:1038
 msgid "Cannot access variable \\\"title\\\""
 msgstr ""
 
@@ -712,12 +717,16 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:413
-msgid "Card on file: {cardLabel}. Nothing is charged now — the organizer charges the fee after the event."
+#~ msgid "Card on file: {cardLabel}. Nothing is charged now — the organizer charges the fee after the event."
+#~ msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:456
+msgid "Card on file: {cardLabel}. Nothing is charged now: the organizer charges {unpaidFee} after the event."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:454
-msgid "Card required to confirm your spot"
-msgstr ""
+#~ msgid "Card required to confirm your spot"
+#~ msgstr ""
 
 #: src/components/pages/PkEventPage.re.mjs:500
 #~ msgid "Casual"
@@ -731,16 +740,16 @@ msgstr ""
 msgid "Change times"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:804
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:801
+#: src/components/organisms/PkRSVPSection.re.mjs:800
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:869
-#: src/components/organisms/PkRSVPSection.re.mjs:904
+#: src/components/organisms/PkRSVPSection.re.mjs:868
+#: src/components/organisms/PkRSVPSection.re.mjs:903
 msgid "Charge all payments"
 msgstr ""
 
@@ -752,7 +761,7 @@ msgstr ""
 msgid "Charge payment"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:783
+#: src/components/organisms/PkRSVPSection.re.mjs:782
 msgid "Charging…"
 msgstr ""
 
@@ -760,12 +769,12 @@ msgstr ""
 #~ msgid "Choose a segment up to four hours to plan this time."
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:857
+#: src/components/organisms/EventStickyFooter.re.mjs:786
+#: src/components/organisms/EventStickyFooter.re.mjs:931
 msgid "Claim spot"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:729
+#: src/components/organisms/EventStickyFooter.re.mjs:782
 msgid "Claim spot · {0}"
 msgstr ""
 
@@ -778,7 +787,7 @@ msgstr ""
 #~ msgid "clear filter"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1306
+#: src/components/organisms/PkRSVPSection.re.mjs:1305
 msgid "Clear preview"
 msgstr ""
 
@@ -822,7 +831,7 @@ msgstr ""
 msgid "Complete Beginner"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#: src/components/organisms/StripePaymentEmbed.re.mjs:196
 msgid "Complete payment"
 msgstr ""
 
@@ -843,7 +852,7 @@ msgid "Computed rating"
 msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
 msgstr ""
 
@@ -852,11 +861,11 @@ msgstr ""
 msgid "Confirm move"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:339
+#: src/components/organisms/EventStickyFooter.re.mjs:365
 msgid "Confirm payment"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:326
+#: src/components/organisms/StripePaymentEmbed.re.mjs:347
 msgid "Confirm your payment"
 msgstr ""
 
@@ -864,7 +873,7 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1104
+#: src/components/organisms/PkRSVPSection.re.mjs:1103
 msgid "Confirmed · {0}"
 msgstr ""
 
@@ -876,11 +885,11 @@ msgstr ""
 #~ msgid "Continuous court availability"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:391
+#: src/components/pages/PkEventPage.re.mjs:392
 msgid "Copied!"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1025
+#: src/components/pages/PkEventPage.re.mjs:1058
 msgid "copy event"
 msgstr ""
 
@@ -902,7 +911,7 @@ msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1413
+#: src/components/organisms/PkRSVPSection.re.mjs:1412
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
 msgid "Court"
@@ -925,11 +934,11 @@ msgid "Court reservations"
 msgstr ""
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:786
+#: src/components/pages/PkEventPage.re.mjs:787
 msgid "Courts"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:478
+#: src/components/pages/PkEventPage.re.mjs:479
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr ""
@@ -983,6 +992,28 @@ msgstr ""
 #~ msgid "Declared rating"
 #~ msgstr ""
 
+#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/EventStickyFooter.re.mjs:824
+msgid "Decline"
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Decline invitation"
+msgstr ""
+
+#: src/components/organisms/PkEventRsvp.re.mjs:174
+msgid "declined"
+msgstr ""
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1463
+msgid "Declined · {0}"
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+msgid "Declining..."
+msgstr ""
+
 #: src/components/organisms/MatchCardEdit.re.mjs:63
 #: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
@@ -1033,7 +1064,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1092
 msgid "Done editing"
 msgstr ""
 
@@ -1045,8 +1076,8 @@ msgstr ""
 msgid "Drag or resize within"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:991
-#: src/components/organisms/PkRSVPSection.re.mjs:1008
+#: src/components/organisms/PkRSVPSection.re.mjs:990
+#: src/components/organisms/PkRSVPSection.re.mjs:1007
 #: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr ""
@@ -1115,11 +1146,11 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1018
+#: src/components/pages/PkEventPage.re.mjs:1051
 msgid "edit event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1092
 msgid "Edit in place"
 msgstr ""
 
@@ -1127,7 +1158,7 @@ msgstr ""
 msgid "Edit match"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:668
+#: src/components/pages/PkEventPage.re.mjs:669
 msgid "Edit notes from the host"
 msgstr ""
 
@@ -1135,7 +1166,7 @@ msgstr ""
 msgid "Edit time"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1072
+#: src/components/pages/PkEventPage.re.mjs:1105
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr ""
 
@@ -1171,12 +1202,12 @@ msgstr ""
 #~ msgid "Error creating events. Please try again."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1274
+#: src/components/organisms/PkRSVPSection.re.mjs:1273
 msgid "Evaluating pending requests…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:563
-#: src/components/organisms/PkRSVPSection.re.mjs:657
+#: src/components/organisms/PkRSVPSection.re.mjs:562
+#: src/components/organisms/PkRSVPSection.re.mjs:656
 msgid "even"
 msgstr ""
 
@@ -1202,7 +1233,7 @@ msgstr ""
 msgid "Event filters"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1446
+#: src/components/pages/PkEventPage.re.mjs:1499
 msgid "Event not found"
 msgstr ""
 
@@ -1223,8 +1254,8 @@ msgstr ""
 msgid "Everyone reviewed"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:129
-#: src/components/organisms/EventStickyFooter.re.mjs:237
+#: src/components/organisms/PkEventRow.re.mjs:147
+#: src/components/organisms/EventStickyFooter.re.mjs:263
 msgid "External event"
 msgstr ""
 
@@ -1253,11 +1284,11 @@ msgstr ""
 msgid "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "For event updates and notifications. We'll email you a link to confirm it."
 
-#: src/components/pages/PkEventPage.re.mjs:412
+#: src/components/pages/PkEventPage.re.mjs:413
 msgid "Free"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:462
+#: src/components/organisms/PkEventsList.re.mjs:463
 msgid "Friday"
 msgstr ""
 
@@ -1278,7 +1309,7 @@ msgstr ""
 msgid "Google Calendar"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:481
 msgid "Hide location details"
 msgstr ""
 
@@ -1302,7 +1333,7 @@ msgstr ""
 msgid "Host event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:336
+#: src/components/pages/PkEventPage.re.mjs:337
 msgid "Hosted by"
 msgstr ""
 
@@ -1322,6 +1353,10 @@ msgstr ""
 #: src/components/organisms/AIAssistantModal.re.mjs:108
 #~ msgid "I couldn't process that request. Please try again."
 #~ msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:471
+msgid "If you have paid another way, the organizer can approve your request manually."
+msgstr ""
 
 #: src/components/pages/Events.re.mjs:177
 #~ msgid "include private"
@@ -1361,6 +1396,10 @@ msgstr ""
 msgid "Invite to {eventTitle}"
 msgstr ""
 
+#: src/components/organisms/PkEventRow.re.mjs:317
+msgid "Invited"
+msgstr ""
+
 #: src/components/organisms/EventInvites.re.mjs:645
 msgid "Invited and potential players"
 msgstr ""
@@ -1377,7 +1416,15 @@ msgstr ""
 msgid "Invites · {0}"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid "It is saved now, not charged: the organizer charges {amountLabel} after the event."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid "It is saved now, not charged: the organizer charges the fee after the event."
+msgstr ""
+
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Join"
 msgstr ""
 
@@ -1389,7 +1436,7 @@ msgstr ""
 #~ msgid "Join on {externalSource}"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:242
+#: src/components/organisms/EventStickyFooter.re.mjs:268
 msgid "Join on {externalSource2}"
 msgstr ""
 
@@ -1397,15 +1444,15 @@ msgstr ""
 msgid "Join this event to take part in the chat"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:857
+#: src/components/organisms/EventStickyFooter.re.mjs:931
 msgid "Join waitlist"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:726
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Join waitlist (#{0})"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:432
+#: src/components/organisms/EventStickyFooter.re.mjs:483
 msgid "Join with saved card"
 msgstr ""
 
@@ -1413,7 +1460,7 @@ msgstr ""
 #~ msgid "joined"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:255
+#: src/components/organisms/PkEventRow.re.mjs:273
 msgid "Joined"
 msgstr ""
 
@@ -1425,7 +1472,7 @@ msgstr ""
 msgid "joined the event"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:481
 msgid "Joining..."
 msgstr ""
 
@@ -1453,7 +1500,7 @@ msgstr ""
 msgid "Last synced"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:621
+#: src/components/organisms/PkEventRow.re.mjs:626
 msgid "Leave"
 msgstr ""
 
@@ -1461,17 +1508,17 @@ msgstr ""
 #~ msgid "leave event"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
-#: src/components/organisms/EventStickyFooter.re.mjs:680
-#: src/components/organisms/EventStickyFooter.re.mjs:808
+#: src/components/organisms/PkEventRow.re.mjs:1018
+#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:882
 msgid "Leave event"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:680
+#: src/components/organisms/EventStickyFooter.re.mjs:733
 msgid "Leave waitlist"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:679
+#: src/components/organisms/EventStickyFooter.re.mjs:732
 msgid "Leaving..."
 msgstr ""
 
@@ -1479,7 +1526,7 @@ msgstr ""
 msgid "left the event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:555
+#: src/components/pages/PkEventPage.re.mjs:556
 msgid "less"
 msgstr ""
 
@@ -1491,8 +1538,8 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:743
-#: src/components/organisms/PkRSVPSection.re.mjs:764
+#: src/components/organisms/PkRSVPSection.re.mjs:742
+#: src/components/organisms/PkRSVPSection.re.mjs:763
 msgid "LEVEL RESTRICTION"
 msgstr ""
 
@@ -1528,11 +1575,11 @@ msgstr ""
 #~ msgid "loading events..."
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:327
-#: src/components/organisms/EventStickyFooter.re.mjs:339
-#: src/components/organisms/EventStickyFooter.re.mjs:395
-#: src/components/organisms/EventStickyFooter.re.mjs:434
-#: src/components/organisms/EventStickyFooter.re.mjs:475
+#: src/components/organisms/EventStickyFooter.re.mjs:353
+#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:485
+#: src/components/organisms/EventStickyFooter.re.mjs:528
 msgid "Loading..."
 msgstr ""
 
@@ -1540,7 +1587,7 @@ msgstr ""
 msgid "Locating…"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:510
+#: src/components/pages/PkEventPage.re.mjs:511
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr ""
@@ -1593,7 +1640,7 @@ msgstr ""
 msgid "Matches will be submitted to DUPR."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1000
+#: src/components/organisms/PkRSVPSection.re.mjs:999
 msgid "MEDIAN"
 msgstr ""
 
@@ -1626,11 +1673,11 @@ msgstr ""
 msgid "Minimum event level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:570
+#: src/components/organisms/PkRSVPSection.re.mjs:569
 msgid "mixed"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:450
+#: src/components/organisms/PkEventsList.re.mjs:451
 msgid "Monday"
 msgstr ""
 
@@ -1671,7 +1718,7 @@ msgstr ""
 #~ msgid "New"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:471
+#: src/components/organisms/PkEventsList.re.mjs:472
 msgid "Next {dayName}"
 msgstr ""
 
@@ -1687,7 +1734,7 @@ msgstr ""
 msgid "No court is currently available for an entire selected window."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:478
+#: src/components/pages/PkEventPage.re.mjs:479
 msgid "No courts available"
 msgstr ""
 
@@ -1716,7 +1763,7 @@ msgstr ""
 msgid "No restriction on skill level. Open to all players."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:807
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "No saved cards are waiting to be charged."
 msgstr ""
 
@@ -1735,7 +1782,7 @@ msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:601
 #: src/components/organisms/DuprJoinGate.re.mjs:37
-#: src/components/organisms/StripePaymentEmbed.re.mjs:350
+#: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr ""
 
@@ -1747,8 +1794,8 @@ msgstr ""
 msgid "Not yet rated"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:667
-#: src/components/pages/PkEventPage.re.mjs:676
+#: src/components/pages/PkEventPage.re.mjs:668
+#: src/components/pages/PkEventPage.re.mjs:677
 msgid "Notes from the host"
 msgstr ""
 
@@ -1760,7 +1807,7 @@ msgstr ""
 #~ msgid "Official Dallash Flash T-Shirts and Ball Caps — awarded to the top 4 men and top 4 women players"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:668
+#: src/components/organisms/EventStickyFooter.re.mjs:721
 msgid "On waitlist"
 msgstr ""
 
@@ -1784,7 +1831,7 @@ msgstr ""
 #~ msgid "Open {externalSource}"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:250
+#: src/components/organisms/EventStickyFooter.re.mjs:276
 msgid "Open {externalSource2}"
 msgstr ""
 
@@ -1824,7 +1871,7 @@ msgstr ""
 #~ msgid "others"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:851
+#: src/components/organisms/PkRSVPSection.re.mjs:850
 msgid "Participants"
 msgstr ""
 
@@ -1832,7 +1879,7 @@ msgstr ""
 #~ msgid "Pay {0}"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:442
+#: src/components/organisms/EventStickyFooter.re.mjs:495
 msgid "Pay {payAmount}"
 msgstr ""
 
@@ -1860,7 +1907,7 @@ msgstr ""
 msgid "Payment failed"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:454
+#: src/components/organisms/EventStickyFooter.re.mjs:507
 msgid "Payment required to confirm your spot"
 msgstr ""
 
@@ -1868,15 +1915,15 @@ msgstr ""
 #~ msgid "pending"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:294
+#: src/components/organisms/PkEventRow.re.mjs:312
 msgid "Pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1241
+#: src/components/organisms/PkRSVPSection.re.mjs:1240
 msgid "Pending · {0}"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:546
+#: src/components/organisms/EventStickyFooter.re.mjs:599
 msgid "Pending approval"
 msgstr ""
 
@@ -1908,7 +1955,7 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1291
+#: src/components/organisms/PkRSVPSection.re.mjs:1290
 msgid "Placing on the waitlist…"
 msgstr ""
 
@@ -1916,11 +1963,11 @@ msgstr ""
 #~ msgid "Plan this time"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:473
+#: src/components/organisms/PkEventsList.re.mjs:474
 msgid "Play {dayName}"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:473
+#: src/components/organisms/PkEventsList.re.mjs:474
 msgid "Play next {dayName}"
 msgstr ""
 
@@ -1928,12 +1975,12 @@ msgstr ""
 msgid "Play today"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:437
+#: src/components/organisms/PkEventsList.re.mjs:438
 msgid "Play tomorrow"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:148
-#: src/components/organisms/PkEventRow.re.mjs:219
+#: src/components/organisms/PkEventRow.re.mjs:166
+#: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
 msgstr ""
 
@@ -1953,8 +2000,8 @@ msgstr ""
 #~ msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {topSkill}."
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:149
-#: src/components/organisms/PkEventRow.re.mjs:220
+#: src/components/organisms/PkEventRow.re.mjs:167
+#: src/components/organisms/PkEventRow.re.mjs:238
 msgid "players"
 msgstr ""
 
@@ -1962,7 +2009,7 @@ msgstr ""
 #~ msgid "Players"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:639
+#: src/components/pages/PkEventPage.re.mjs:640
 msgid "Playoff Draft"
 msgstr ""
 
@@ -1974,15 +2021,15 @@ msgstr ""
 #~ msgid "Prefer not to say"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:614
+#: src/components/pages/PkEventPage.re.mjs:615
 msgid "Presented by"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1282
+#: src/components/organisms/PkRSVPSection.re.mjs:1281
 msgid "Preview Smart RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1282
+#: src/components/organisms/PkRSVPSection.re.mjs:1281
 msgid "Previewing…"
 msgstr ""
 
@@ -2046,12 +2093,12 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1249
+#: src/components/pages/PkEventPage.re.mjs:1297
 msgid "Refresh event details"
 msgstr ""
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1249
+#: src/components/pages/PkEventPage.re.mjs:1297
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr ""
@@ -2109,11 +2156,11 @@ msgstr ""
 #~ msgid "Reply"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:747
+#: src/components/organisms/PkRSVPSection.re.mjs:746
 msgid "Required: DUPR {minDuprStr}+"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:767
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr ""
 
@@ -2133,7 +2180,7 @@ msgstr ""
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1257
+#: src/components/organisms/PkRSVPSection.re.mjs:1256
 msgid "Review {0} pending requests with swipe cards"
 msgstr ""
 
@@ -2162,7 +2209,7 @@ msgstr ""
 #~ msgid "Run Smart RSVP (best-fit, test)"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1274
+#: src/components/organisms/PkRSVPSection.re.mjs:1273
 msgid "Run Smart RSVP now"
 msgstr ""
 
@@ -2170,7 +2217,7 @@ msgstr ""
 msgid "Same as your last invite. Write this one for them."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:465
+#: src/components/organisms/PkEventsList.re.mjs:466
 msgid "Saturday"
 msgstr ""
 
@@ -2182,7 +2229,13 @@ msgstr ""
 #~ msgid "Save & Join Event"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:395
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a card to claim your spot"
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:429
+#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
 msgid "Save a different card"
 msgstr ""
 
@@ -2190,12 +2243,12 @@ msgstr ""
 msgid "Save availability"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:436
+#: src/components/organisms/EventStickyFooter.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:670
 msgid "Save notes"
 msgstr ""
 
@@ -2208,8 +2261,8 @@ msgid "Save Score"
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:191
-msgid "Save your card"
-msgstr ""
+#~ msgid "Save your card"
+#~ msgstr ""
 
 #: src/components/organisms/MatchCardEdit.re.mjs:184
 #: src/components/organisms/MatchCardEdit.re.mjs:221
@@ -2241,7 +2294,7 @@ msgstr ""
 msgid "Sending…"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:168
+#: src/components/organisms/PkEventRsvp.re.mjs:170
 msgid "sent"
 msgstr ""
 
@@ -2249,7 +2302,7 @@ msgstr ""
 msgid "Set your time"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:391
+#: src/components/pages/PkEventPage.re.mjs:392
 msgid "Share"
 msgstr ""
 
@@ -2277,8 +2330,12 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:481
 msgid "Show location details"
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+msgid "Sign in to answer this invitation."
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:453
@@ -2301,15 +2358,15 @@ msgstr ""
 msgid "Skip {0}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:718
+#: src/components/organisms/PkRSVPSection.re.mjs:717
 msgid "SMART RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1304
+#: src/components/organisms/PkRSVPSection.re.mjs:1303
 msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1291
+#: src/components/organisms/PkRSVPSection.re.mjs:1290
 msgid "Smart Waitlist"
 msgstr ""
 
@@ -2329,11 +2386,11 @@ msgstr ""
 #~ msgid "Spot held — pay to confirm"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1061
+#: src/components/organisms/PkRSVPSection.re.mjs:1060
 msgid "SPREAD"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:286
+#: src/components/organisms/StripePaymentEmbed.re.mjs:311
 msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
 msgstr ""
 
@@ -2341,7 +2398,7 @@ msgstr ""
 #~ msgid "Suggested Events"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:447
+#: src/components/organisms/PkEventsList.re.mjs:448
 msgid "Sunday"
 msgstr ""
 
@@ -2357,7 +2414,7 @@ msgstr ""
 msgid "Swipe left to skip · right to invite"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1255
+#: src/components/organisms/PkRSVPSection.re.mjs:1254
 msgid "Swipe review"
 msgstr ""
 
@@ -2413,16 +2470,28 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+msgid "The event's organizers will see that you declined. You can still join later if there's room."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+msgid "The invitation couldn't be declined. Try again."
+msgstr ""
+
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:467
 msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:383
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "The new card replaces the one on file for this event."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:417
 msgid "The organizer could not charge {declinedAmount} to your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:383
+#: src/components/organisms/EventStickyFooter.re.mjs:417
 msgid "The organizer could not charge your saved card. Save a different card so they can collect the fee; your spot is held meanwhile."
 msgstr ""
 
@@ -2430,20 +2499,20 @@ msgstr ""
 #~ msgid "The organizer now takes card payments directly. Your card was saved before that, so please save it again — your spot is kept."
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:318
+#: src/components/organisms/EventStickyFooter.re.mjs:344
 msgid "The organizer tried to charge {priceStr} to your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:318
+#: src/components/organisms/EventStickyFooter.re.mjs:344
 msgid "The organizer tried to charge your saved card, but your bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:300
+#: src/components/organisms/StripePaymentEmbed.re.mjs:325
 msgid "The payment could not be confirmed"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
-#: src/components/organisms/EventStickyFooter.re.mjs:809
+#: src/components/organisms/PkEventRow.re.mjs:1019
+#: src/components/organisms/EventStickyFooter.re.mjs:883
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
 
@@ -2451,8 +2520,16 @@ msgstr ""
 #~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:722
+#: src/components/organisms/PkRSVPSection.re.mjs:721
 msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
+msgstr ""
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "This event has a {amountLabel} fee, so a card is required to hold your spot."
+msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:462
+msgid "This event has a {unpaidFee} fee. Saving a card does not charge it: the organizer charges the fee after the event."
 msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:56
@@ -2461,6 +2538,10 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
+msgstr ""
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+msgid "This invitation is no longer open."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:189
@@ -2491,6 +2572,14 @@ msgstr ""
 msgid "This moves the event to another venue and reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 
+#: src/components/pages/PkEventPage.re.mjs:1171
+msgid "This organizer can't take {blockedBrandNames} cards."
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:944
+msgid "This organizer can't take {refusedName} cards. Save a different card to hold your spot."
+msgstr ""
+
 #: src/components/organisms/RsvpOptions.re.mjs:367
 msgid "This player"
 msgstr ""
@@ -2517,7 +2606,7 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:459
+#: src/components/organisms/PkEventsList.re.mjs:460
 msgid "Thursday"
 msgstr ""
 
@@ -2534,7 +2623,7 @@ msgid "to {0}"
 msgstr ""
 
 #: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/PkEventsList.re.mjs:427
+#: src/components/organisms/PkEventsList.re.mjs:428
 msgid "Today"
 msgstr ""
 
@@ -2543,15 +2632,15 @@ msgid "Tokyo"
 msgstr ""
 
 #: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/PkEventsList.re.mjs:434
+#: src/components/organisms/PkEventsList.re.mjs:435
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:983
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid "TOP 6 AVG"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:946
+#: src/components/organisms/PkRSVPSection.re.mjs:945
 msgid "Top court DUPR"
 msgstr ""
 
@@ -2563,11 +2652,11 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:453
+#: src/components/organisms/PkEventsList.re.mjs:454
 msgid "Tuesday"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1030
+#: src/components/pages/PkEventPage.re.mjs:1063
 msgid "uncancel event"
 msgstr ""
 
@@ -2583,8 +2672,8 @@ msgstr ""
 msgid "Upper intermediate and above"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:327
-#: src/components/organisms/EventStickyFooter.re.mjs:475
+#: src/components/organisms/EventStickyFooter.re.mjs:353
+#: src/components/organisms/EventStickyFooter.re.mjs:528
 msgid "Use a different card"
 msgstr ""
 
@@ -2620,7 +2709,7 @@ msgstr ""
 msgid "View all {totalCountStr} updates"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:586
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "View all events at this location"
 msgstr ""
 
@@ -2632,7 +2721,7 @@ msgstr ""
 msgid "View Full Draws"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:957
+#: src/components/organisms/PkRSVPSection.re.mjs:956
 msgid "View less"
 msgstr ""
 
@@ -2640,11 +2729,11 @@ msgstr ""
 msgid "View message thread"
 msgstr ""
 
-#: src/components/organisms/PkEventRsvp.re.mjs:227
+#: src/components/organisms/PkEventRsvp.re.mjs:240
 msgid "View message thread with {name}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:957
+#: src/components/organisms/PkRSVPSection.re.mjs:956
 msgid "View more"
 msgstr ""
 
@@ -2679,7 +2768,7 @@ msgstr ""
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Waiting for your bank…"
 msgstr ""
 
@@ -2687,15 +2776,15 @@ msgstr ""
 #~ msgid "waitlist"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:622
+#: src/components/organisms/PkEventRow.re.mjs:627
 msgid "Waitlist"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1173
+#: src/components/organisms/PkRSVPSection.re.mjs:1172
 msgid "Waitlist · {0}"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:287
+#: src/components/organisms/PkEventRow.re.mjs:305
 msgid "Waitlisted"
 msgstr ""
 
@@ -2723,7 +2812,7 @@ msgstr ""
 msgid "We're short a player — can you make it?"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:456
+#: src/components/organisms/PkEventsList.re.mjs:457
 msgid "Wednesday"
 msgstr ""
 
@@ -2743,11 +2832,17 @@ msgstr ""
 msgid "Winning Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:560
-msgid "Withdraw RSVP"
+#: src/components/organisms/EventStickyFooter.re.mjs:518
+#: src/components/organisms/EventStickyFooter.re.mjs:613
+msgid "Withdraw request"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:560
+#~ msgid "Withdraw RSVP"
+#~ msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:518
+#: src/components/organisms/EventStickyFooter.re.mjs:613
 msgid "Withdrawing..."
 msgstr ""
 
@@ -2755,11 +2850,11 @@ msgstr ""
 #~ msgid "Within {0} km · {1}, {2}"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1349
+#: src/components/organisms/PkRSVPSection.re.mjs:1348
 msgid "Would be admitted"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:470
+#: src/components/organisms/PkEventsList.re.mjs:471
 msgid "Yesterday"
 msgstr ""
 
@@ -2791,7 +2886,7 @@ msgstr ""
 #~ msgid "You're available to play"
 #~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:668
+#: src/components/organisms/EventStickyFooter.re.mjs:721
 msgid "You're in"
 msgstr ""
 
@@ -2803,29 +2898,29 @@ msgstr ""
 msgid "Your availability in this slot"
 msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr ""
+#~ msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
+#~ msgstr ""
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr ""
+#~ msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
+#~ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:415
-msgid "Your card is saved now, not charged — the organizer charges the fee after the event."
-msgstr ""
+#~ msgid "Your card is saved now, not charged — the organizer charges the fee after the event."
+#~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
-msgstr ""
+#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
+#~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.tsx:140
 #~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel}after the event."
@@ -2836,14 +2931,14 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
-msgstr ""
+#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
+#~ msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:309
+#: src/components/organisms/EventStickyFooter.re.mjs:335
 msgid "Your card issuer needs you to confirm this payment"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:374
+#: src/components/organisms/EventStickyFooter.re.mjs:408
 msgid "Your card was declined"
 msgstr ""
 
@@ -2851,7 +2946,7 @@ msgstr ""
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:751
+#: src/components/organisms/PkRSVPSection.re.mjs:750
 msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 msgstr ""
 
@@ -2859,6 +2954,14 @@ msgstr ""
 #~ msgid "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 #~ msgstr ""
 
+#: src/components/organisms/EventStickyFooter.re.mjs:603
+msgid "Your request is waiting for the organizer's approval"
+msgstr ""
+
 #: src/components/organisms/EventStickyFooter.re.mjs:550
-msgid "Your RSVP is awaiting admin approval"
+#~ msgid "Your RSVP is awaiting admin approval"
+#~ msgstr ""
+
+#: src/components/organisms/EventStickyFooter.re.mjs:460
+msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't take {refusedBrand} cards. Save a different card to hold your spot; the organizer charges {unpaidFee} after the event."
 msgstr ""

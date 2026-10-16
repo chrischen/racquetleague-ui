@@ -91,17 +91,9 @@ msgstr "{0} 场地"
 msgid "{0} event"
 msgstr "{0} 个活动"
 
-#: src/components/organisms/CreateEventsButton.re.mjs:367
-#~ msgid "{0} event(s) couldn't be created (they may already exist)."
-#~ msgstr "{0} 个赛事无法创建（可能已存在）。"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:984
 msgid "{0} events"
 msgstr "{0} 个活动"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:363
-#~ msgid "{0} events created!"
-#~ msgstr "已创建 {0} 个活动！"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1020
 msgid "{0} without a venue"
@@ -122,10 +114,6 @@ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 #: src/components/organisms/ClubActivitySelector.re.mjs:203
 msgid "+ Add new club..."
 msgstr "+ 添加新俱乐部..."
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:746
-#~ msgid "⌘+Enter to send"
-#~ msgstr "⌘+Enter 发送"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1490
 msgid "1 hour before"
@@ -159,15 +147,11 @@ msgstr "6小时前"
 msgid "72 hours before"
 msgstr "72小时前"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:762
-#~ msgid "A deposit authorization is made. This is not a charge and it automatically disappears from the person's account. You can manually approve attendees who do not authorize payment by clicking their name in the RSVP list."
-#~ msgstr "系统将发起一笔预授权，这不是实际扣款，会自动从用户账户消失。对于未完成支付授权的参与者，您可以在 RSVP 列表中点击其姓名手动批准。"
-
 #: src/components/molecules/AIResponseCard.re.mjs:36
 msgid "Accept {0} events"
 msgstr "接受 {0}"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:610
+#: src/components/organisms/AIAssistantEmbed.re.mjs:601
 msgid "Action proposal"
 msgstr "操作提案"
 
@@ -200,39 +184,29 @@ msgstr "所有级别"
 msgid "American Samoa Time"
 msgstr "美属萨摩亚时间"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:281
+#: src/components/organisms/AIAssistantEmbed.re.mjs:275
 msgid "An error occurred. Please try again."
 msgstr "发生错误，请重试。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:776
-#~ msgid "Answer the questions or add details to refine the draft."
-#~ msgstr "回答问题或补充细节以完善草稿。"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:719
-#~ msgid "Answer the questions or provide more details..."
-#~ msgstr "回答问题或提供更多详细信息..."
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1214
-msgid "Anyone held as pending can be moved into the event from the RSVP list, which bypasses the payment requirement for them."
+msgid ""
+"Anyone held as pending can be moved into the event from the RSVP list, which "
+"bypasses the payment requirement for them."
 msgstr "处于待定状态的人可以从报名名单中直接移入活动，这将跳过他们的付款要求。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1108
 msgid "Anything players should know before joining or arriving."
 msgstr "球友在报名或到场前需要了解的事项。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:519
+#: src/components/organisms/AIAssistantEmbed.re.mjs:510
 msgid "Approve"
 msgstr "批准"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:424
-#~ msgid "Approve or deny the pending action to continue"
-#~ msgstr "批准或拒绝待处理操作以继续"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:706
+#: src/components/organisms/AIAssistantEmbed.re.mjs:695
 msgid "Approve or deny the pending action to continue."
 msgstr "请批准或拒绝待处理的操作以继续。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:477
+#: src/components/organisms/AIAssistantEmbed.re.mjs:468
 msgid "Approved"
 msgstr "已批准"
 
@@ -240,39 +214,45 @@ msgstr "已批准"
 msgid "Arizona Time"
 msgstr "亚利桑那时间"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:435
-msgid "Ask the assistant to fill in event details. Your conversation will appear here."
+#: src/components/organisms/AIAssistantEmbed.re.mjs:426
+msgid ""
+"Ask the assistant to fill in event details. Your conversation will appear "
+"here."
 msgstr "让助手帮你填写活动详情，对话内容将显示在此处。"
 
 #: src/components/molecules/TimeZoneField.re.mjs:76
 msgid "Atlantic Time"
 msgstr "大西洋时间"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:798
-#~ msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event."
-#~ msgstr "参与者报名时会被要求保存银行卡，但不会进行授权或扣款，您也无法在此扣款。请在活动现场收取费用。"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1170
-msgid "Attendees are asked to save a card when they RSVP, but nothing is authorized or charged, and you can't charge it from here. Collect the fee at the event. Club members are exempted from this."
-msgstr "参与者报名时需绑定银行卡，但不会预授权或扣款，你也无法在此扣款。请在活动现场收费。俱乐部会员可免此项。"
+msgid ""
+"Attendees are asked to save a card when they RSVP, but nothing is authorized "
+"or charged, and you can't charge it from here. Collect the fee at the event. "
+"Club members are exempted from this."
+msgstr ""
+"参与者报名时需绑定银行卡，但不会预授权或扣款，你也无法在此扣款。请在活动现场"
+"收费。俱乐部会员可免此项。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1523
 msgid "Attendees cannot cancel their RSVP after this deadline."
 msgstr "此截止时间后，参与者将无法取消报名。"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:821
-#~ msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account."
-#~ msgstr "参与者报名时会保存银行卡，事先不会扣款或预授权。您可以随时在报名名单中向某位参与者或全部参与者收款，款项将进入您的 Stripe 账户。"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1193
-msgid "Attendees save a card when they RSVP and nothing is charged or held up front. From the RSVP list you can charge one attendee or everyone whenever you choose, and the money goes to your Stripe account. Club members can be exempted or not, which you can toggle from the Club home page."
-msgstr "参与者报名时绑定银行卡，事先不扣款也不冻结。你可以在报名名单中随时向某位参与者或所有人收费，款项将进入你的 Stripe 账户。俱乐部会员可设为豁免与否，可在俱乐部主页切换。"
+msgid ""
+"Attendees save a card when they RSVP and nothing is charged or held up "
+"front. From the RSVP list you can charge one attendee or everyone whenever "
+"you choose, and the money goes to your Stripe account. Club members can be "
+"exempted or not, which you can toggle from the Club home page."
+msgstr ""
+"参与者报名时绑定银行卡，事先不扣款也不冻结。你可以在报名名单中随时向某位参与"
+"者或所有人收费，款项将进入你的 Stripe 账户。俱乐部会员可设为豁免与否，可在俱"
+"乐部主页切换。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1799
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "参与者报名时会保存银行卡。不会自动扣款。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:471
+#: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "待审批"
 
@@ -358,17 +338,9 @@ msgstr "俱乐部名称"
 msgid "Competitive"
 msgstr "竞技模式"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:790
-#~ msgid "Connect a Stripe account to activate"
-#~ msgstr "连接 Stripe 账户以激活"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"
 msgstr "关联 Stripe 账户以启用此功能"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:425
-#~ msgid "Continue the conversation"
-#~ msgstr "继续对话"
 
 #: src/components/molecules/TimeZoneField.re.mjs:122
 msgid "Coordinated Universal Time"
@@ -384,29 +356,13 @@ msgstr "无法加载该地点"
 msgid "Could not save that location"
 msgstr "无法保存该位置"
 
-#: src/components/organisms/CreateEventsButton.re.mjs:417
-#~ msgid "Couldn't create that event. Please try again."
-#~ msgstr "无法创建该赛事，请重试。"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:376
-#~ msgid "Couldn't determine the activity. Please try again."
-#~ msgstr "无法确定活动类型，请重试。"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "找不到 \\\"{address}\\\"。请选择场地："
 
-#: src/components/organisms/CreateEventsButton.re.mjs:393
-#~ msgid "Couldn't find this location — pick it:"
-#~ msgstr "未找到该位置——请手动选择："
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
 msgstr "创建 {0}"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:133
-#~ msgid "Create All Events"
-#~ msgstr "创建所有活动"
 
 #: src/components/organisms/CreateClubForm.re.mjs:300
 msgid "Create Club"
@@ -417,14 +373,6 @@ msgstr "创建俱乐部"
 msgid "Create event"
 msgstr "创建赛事"
 
-#: src/components/pages/CreateEventPage.re.mjs:280
-#~ msgid "Create multiple events instead"
-#~ msgstr "改为创建多个活动"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:133
-#~ msgid "Create This Event"
-#~ msgstr "创建此活动"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:833
 msgid "Created"
 msgstr "已创建"
@@ -432,10 +380,6 @@ msgstr "已创建"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Creating events…"
 msgstr "正在创建活动…"
-
-#: src/components/organisms/CreateEventsButton.re.mjs:381
-#~ msgid "Creating..."
-#~ msgstr "创建中……"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1675
 msgid "Date"
@@ -446,23 +390,19 @@ msgstr "日期"
 msgid "Date:"
 msgstr "日期："
 
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "daytime"
-#~ msgstr "白天"
-
 #: src/components/organisms/CreateClubForm.re.mjs:225
 msgid "Default club activity"
 msgstr "默认俱乐部活动"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:483
+#: src/components/organisms/AIAssistantEmbed.re.mjs:474
 msgid "Denied"
 msgstr "已拒绝"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:575
+#: src/components/organisms/AIAssistantEmbed.re.mjs:566
 msgid "Deny"
 msgstr "拒绝"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:696
+#: src/components/organisms/AIAssistantEmbed.re.mjs:686
 msgid "Describe the event"
 msgstr "描述活动"
 
@@ -470,17 +410,9 @@ msgstr "描述活动"
 msgid "Describe the event to draft it, or fill in the details."
 msgstr "描述活动以生成草稿，或手动填写详情。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:425
-#~ msgid "Describe the event to generate a draft"
-#~ msgstr "描述活动以生成草稿"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:706
+#: src/components/organisms/AIAssistantEmbed.re.mjs:695
 msgid "Describe your event and I’ll fill out the form…"
 msgstr "描述你的活动，我来帮你填写表单…"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:720
-#~ msgid "Describe your event… For example: Tomorrow at 7pm at Central Park, need 3 more players around 3.5, ¥800 each."
-#~ msgstr "描述你的活动……例如：明天晚上7点在中央公园，还需要3名3.5水平左右的球友，每人¥800。"
 
 #: src/components/organisms/CreateClubForm.re.mjs:198
 msgid "Description"
@@ -503,18 +435,6 @@ msgstr "完成"
 msgid "Draft filled in. Review the details before creating the event."
 msgstr "草稿已填好。创建活动前请检查详情。"
 
-#: src/components/molecules/ClockRangePicker.re.mjs:524
-#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
-#~ msgstr "沿时钟拖动 · 方向键调整15分钟"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag end time"
-#~ msgstr "拖动结束时间"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:130
-#~ msgid "Drag start time"
-#~ msgstr "拖动开始时间"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1730
 msgid "Drag the window to move it, or drag either edge to resize."
 msgstr "拖动时间段可移动，拖动任一边缘可调整长度。"
@@ -533,10 +453,6 @@ msgstr "DUPR评级"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1302
 msgid "DUPR+ only"
 msgstr "仅限 DUPR+"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:397
-#~ msgid "duration"
-#~ msgstr "时长"
 
 #: src/components/organisms/CreateClubForm.re.mjs:164
 msgid "e.g., City Ballers Club"
@@ -558,21 +474,9 @@ msgstr "东部时间"
 msgid "Edit"
 msgstr "编辑"
 
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing end"
-#~ msgstr "正在编辑结束时间"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:486
-#~ msgid "Editing start"
-#~ msgstr "编辑开始时间"
-
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:128
 msgid "End"
 msgstr "结束"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "end time"
-#~ msgstr "结束时间"
 
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:129
 msgid "End time"
@@ -602,10 +506,6 @@ msgstr "活动详情"
 msgid "Event notes"
 msgstr "活动备注"
 
-#: src/components/molecules/ClockRangePicker.re.mjs:299
-#~ msgid "Event time range"
-#~ msgstr "活动时间范围"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1085
 msgid "Event title"
 msgstr "活动标题"
@@ -626,11 +526,11 @@ msgstr "活动时长最多为 12 小时。"
 msgid "Events must be at least 15 minutes long."
 msgstr "活动时长至少为 15 分钟。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:491
+#: src/components/organisms/AIAssistantEmbed.re.mjs:482
 msgid "Executed"
 msgstr "已执行"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:494
+#: src/components/organisms/AIAssistantEmbed.re.mjs:485
 msgid "Execution failed"
 msgstr "执行失败"
 
@@ -638,7 +538,7 @@ msgstr "执行失败"
 msgid "Failed"
 msgstr "失败"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:742
+#: src/components/organisms/AIAssistantEmbed.re.mjs:696
 msgid "Fill event form from description"
 msgstr "根据描述填写活动表单"
 
@@ -674,29 +574,22 @@ msgstr "周五晚匹克球"
 msgid "Hawaii Time"
 msgstr "夏威夷时间"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:420
-#~ msgid "Help me fill this out"
-#~ msgstr "帮我填写"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:777
+#: src/components/organisms/AIAssistantEmbed.re.mjs:716
 msgid "Hide AI chat history"
 msgstr "隐藏 AI 聊天记录"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1449
-msgid "Hold new joins  in the pending list and admit players either manually or automatically with the Smart RSVPs algorithm that maximizes skill level and session quality."
-msgstr "将新报名保留在待定名单中，手动录取球员，或使用 Smart RSVPs 算法自动录取，最大化水平匹配与场次质量。"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
-#~ msgid "Hold new joins and admit players automatically based on match quality."
-#~ msgstr "暂缓新的加入申请，并根据匹配质量自动准入球员。"
+msgid ""
+"Hold new joins  in the pending list and admit players either manually or "
+"automatically with the Smart RSVPs algorithm that maximizes skill level and "
+"session quality."
+msgstr ""
+"将新报名保留在待定名单中，手动录取球员，或使用 Smart RSVPs 算法自动录取，最大"
+"化水平匹配与场次质量。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1445
 msgid "Hold RSVPs"
 msgstr "暂留报名"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:746
-#~ msgid "Include whatever details you know"
-#~ msgstr "填入你已知的任何细节"
 
 #: src/components/molecules/TimeZoneField.re.mjs:86
 msgid "India Time"
@@ -722,7 +615,7 @@ msgstr "莱恩群岛时间"
 msgid "List your event publicly to help fill open spots."
 msgstr "公开发布你的活动，帮助填满空位。"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:431
+#: src/components/organisms/AIAssistantEmbed.re.mjs:422
 msgid "Loading conversation history..."
 msgstr "正在加载对话历史..."
 
@@ -764,14 +657,6 @@ msgstr "最低评级"
 msgid "Mountain Time"
 msgstr "山区时间"
 
-#: src/components/molecules/ClockRangePicker.re.mjs:503
-#~ msgid "Move start and end to daytime hours"
-#~ msgstr "将开始和结束时间调整到白天时段"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:503
-#~ msgid "Move start and end to nighttime hours"
-#~ msgstr "将开始和结束时间调整到夜间时段"
-
 #: src/components/organisms/CreateEventModal.re.mjs:80
 msgid "New plan"
 msgstr "新计划"
@@ -783,10 +668,6 @@ msgstr "新西兰时间"
 #: src/components/molecules/TimeZoneField.re.mjs:84
 msgid "Newfoundland Time"
 msgstr "纽芬兰时间"
-
-#: src/components/molecules/ClockRangePicker.re.mjs:452
-#~ msgid "nighttime"
-#~ msgstr "夜间"
 
 #: src/components/organisms/ClubActivitySelector.re.mjs:336
 msgid "No club"
@@ -808,7 +689,7 @@ msgstr "无限制"
 msgid "No minimum"
 msgstr "无最低限制"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:627
+#: src/components/organisms/AIAssistantEmbed.re.mjs:618
 msgid "Operation:"
 msgstr "操作："
 
@@ -861,14 +742,6 @@ msgstr "休闲"
 msgid "Remove"
 msgstr "移除"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1391
-#~ msgid "Require payment from attendees"
-#~ msgstr "要求参与者付款"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:780
-#~ msgid "Reset"
-#~ msgstr "重置"
-
 #: src/components/molecules/TimeZoneField.re.mjs:110
 msgid "Samoa Time"
 msgstr "萨摩亚时间"
@@ -877,11 +750,7 @@ msgstr "萨摩亚时间"
 msgid "Search for a venue or address"
 msgstr "搜索场馆或地址"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:758
-#~ msgid "Send"
-#~ msgstr "发送"
-
-#: src/components/organisms/AIAssistantEmbed.re.mjs:777
+#: src/components/organisms/AIAssistantEmbed.re.mjs:716
 msgid "Show AI chat history"
 msgstr "显示 AI 聊天记录"
 
@@ -896,10 +765,6 @@ msgstr "新加坡时间"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1406
 msgid "Skill level"
 msgstr "技能水平"
-
-#: src/components/organisms/CreateLocationEventForm.re.mjs:1096
-#~ msgid "Smart RSVP"
-#~ msgstr "智能报名"
 
 #: src/components/molecules/TimeZoneField.re.mjs:114
 msgid "Solomon Islands Time"
@@ -917,10 +782,6 @@ msgstr "开始"
 msgid "Start and end time"
 msgstr "开始和结束时间"
 
-#: src/components/molecules/ClockRangePicker.re.mjs:447
-#~ msgid "start time"
-#~ msgstr "开始时间"
-
 #: src/components/molecules/EventTimeRangeInputs.re.mjs:123
 msgid "Start time"
 msgstr "开始时间"
@@ -933,24 +794,25 @@ msgstr "建议的活动"
 msgid "Tap to add your time"
 msgstr "点击添加您的时间"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:547
+#: src/components/organisms/AIAssistantEmbed.re.mjs:538
 msgid "The action completed with GraphQL errors."
 msgstr "该操作已完成，但存在 GraphQL 错误。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1543
-msgid "The assistant proposed {0}. Each keeps its own venue, date and time; the rest of this form applies to all of them."
-msgstr "助手建议了 {0}。每个活动保留各自的场地、日期和时间；本表单的其余设置将应用于全部活动。"
+msgid ""
+"The assistant proposed {0}. Each keeps its own venue, date and time; the "
+"rest of this form applies to all of them."
+msgstr ""
+"助手建议了 {0}。每个活动保留各自的场地、日期和时间；本表单的其余设置将应用于"
+"全部活动。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1709
 msgid "The date and times on this form are in this zone."
 msgstr "此表单中的日期和时间均使用该时区。"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:785
-#~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
-#~ msgstr "参与费将自动收取并转入您的Stripe账户。"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:864
-msgid "The times below are shown in this zone, and every event is created in it."
+msgid ""
+"The times below are shown in this zone, and every event is created in it."
 msgstr "以下时间以此时区显示，所有活动也均按此时区创建。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1394
@@ -974,7 +836,7 @@ msgstr "必须填写标题"
 msgid "Title:"
 msgstr "标题："
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:298
+#: src/components/organisms/AIAssistantEmbed.re.mjs:292
 msgid "Too many automated steps were requested. Please continue manually."
 msgstr "自动步骤请求过多，请手动继续。"
 
@@ -990,10 +852,6 @@ msgstr "更新活动"
 msgid "Venue, date, start and end time"
 msgstr "场地、日期、开始和结束时间"
 
-#: src/components/organisms/AIAssistantEmbed.re.mjs:776
-#~ msgid "We’ll turn your description into a draft you can review and edit."
-#~ msgstr "我们会把你的描述生成草稿，供你查看和编辑。"
-
 #: src/components/molecules/TimeZoneField.re.mjs:68
 msgid "West Africa Time"
 msgstr "西非时间"
@@ -1006,13 +864,204 @@ msgstr "西澳大利亚时间"
 msgid "With a Stripe account"
 msgstr "已有 Stripe 账户"
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:773
-#~ msgid "With Stripe"
-#~ msgstr "通过 Stripe"
-
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1159
 msgid "Without a Stripe account"
 msgstr "没有 Stripe 账户"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:367
+#~ msgid "{0} event(s) couldn't be created (they may already exist)."
+#~ msgstr "{0} 个赛事无法创建（可能已存在）。"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:363
+#~ msgid "{0} events created!"
+#~ msgstr "已创建 {0} 个活动！"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:746
+#~ msgid "⌘+Enter to send"
+#~ msgstr "⌘+Enter 发送"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:762
+#~ msgid ""
+#~ "A deposit authorization is made. This is not a charge and it "
+#~ "automatically disappears from the person's account. You can manually "
+#~ "approve attendees who do not authorize payment by clicking their name in "
+#~ "the RSVP list."
+#~ msgstr ""
+#~ "系统将发起一笔预授权，这不是实际扣款，会自动从用户账户消失。对于未完成支付"
+#~ "授权的参与者，您可以在 RSVP 列表中点击其姓名手动批准。"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:776
+#~ msgid "Answer the questions or add details to refine the draft."
+#~ msgstr "回答问题或补充细节以完善草稿。"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:719
+#~ msgid "Answer the questions or provide more details..."
+#~ msgstr "回答问题或提供更多详细信息..."
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:424
+#~ msgid "Approve or deny the pending action to continue"
+#~ msgstr "批准或拒绝待处理操作以继续"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:798
+#~ msgid ""
+#~ "Attendees are asked to save a card when they RSVP, but nothing is "
+#~ "authorized or charged, and you can't charge it from here. Collect the fee "
+#~ "at the event."
+#~ msgstr ""
+#~ "参与者报名时会被要求保存银行卡，但不会进行授权或扣款，您也无法在此扣款。请"
+#~ "在活动现场收取费用。"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:821
+#~ msgid ""
+#~ "Attendees save a card when they RSVP and nothing is charged or held up "
+#~ "front. From the RSVP list you can charge one attendee or everyone "
+#~ "whenever you choose, and the money goes to your Stripe account."
+#~ msgstr ""
+#~ "参与者报名时会保存银行卡，事先不会扣款或预授权。您可以随时在报名名单中向某"
+#~ "位参与者或全部参与者收款，款项将进入您的 Stripe 账户。"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:790
+#~ msgid "Connect a Stripe account to activate"
+#~ msgstr "连接 Stripe 账户以激活"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:425
+#~ msgid "Continue the conversation"
+#~ msgstr "继续对话"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:417
+#~ msgid "Couldn't create that event. Please try again."
+#~ msgstr "无法创建该赛事，请重试。"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:376
+#~ msgid "Couldn't determine the activity. Please try again."
+#~ msgstr "无法确定活动类型，请重试。"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:393
+#~ msgid "Couldn't find this location — pick it:"
+#~ msgstr "未找到该位置——请手动选择："
+
+#: src/components/organisms/CreateEventsButton.re.mjs:133
+#~ msgid "Create All Events"
+#~ msgstr "创建所有活动"
+
+#: src/components/pages/CreateEventPage.re.mjs:280
+#~ msgid "Create multiple events instead"
+#~ msgstr "改为创建多个活动"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:133
+#~ msgid "Create This Event"
+#~ msgstr "创建此活动"
+
+#: src/components/organisms/CreateEventsButton.re.mjs:381
+#~ msgid "Creating..."
+#~ msgstr "创建中……"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "daytime"
+#~ msgstr "白天"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:425
+#~ msgid "Describe the event to generate a draft"
+#~ msgstr "描述活动以生成草稿"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:720
+#~ msgid ""
+#~ "Describe your event… For example: Tomorrow at 7pm at Central Park, need 3 "
+#~ "more players around 3.5, ¥800 each."
+#~ msgstr ""
+#~ "描述你的活动……例如：明天晚上7点在中央公园，还需要3名3.5水平左右的球友，每"
+#~ "人¥800。"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:524
+#~ msgid "Drag around the clock · Arrow keys move 15 minutes"
+#~ msgstr "沿时钟拖动 · 方向键调整15分钟"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag end time"
+#~ msgstr "拖动结束时间"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:130
+#~ msgid "Drag start time"
+#~ msgstr "拖动开始时间"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:397
+#~ msgid "duration"
+#~ msgstr "时长"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing end"
+#~ msgstr "正在编辑结束时间"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:486
+#~ msgid "Editing start"
+#~ msgstr "编辑开始时间"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "end time"
+#~ msgstr "结束时间"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:299
+#~ msgid "Event time range"
+#~ msgstr "活动时间范围"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:420
+#~ msgid "Help me fill this out"
+#~ msgstr "帮我填写"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1100
+#~ msgid ""
+#~ "Hold new joins and admit players automatically based on match quality."
+#~ msgstr "暂缓新的加入申请，并根据匹配质量自动准入球员。"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:746
+#~ msgid "Include whatever details you know"
+#~ msgstr "填入你已知的任何细节"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:503
+#~ msgid "Move start and end to daytime hours"
+#~ msgstr "将开始和结束时间调整到白天时段"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:503
+#~ msgid "Move start and end to nighttime hours"
+#~ msgstr "将开始和结束时间调整到夜间时段"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:452
+#~ msgid "nighttime"
+#~ msgstr "夜间"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1391
+#~ msgid "Require payment from attendees"
+#~ msgstr "要求参与者付款"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:780
+#~ msgid "Reset"
+#~ msgstr "重置"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:758
+#~ msgid "Send"
+#~ msgstr "发送"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:1096
+#~ msgid "Smart RSVP"
+#~ msgstr "智能报名"
+
+#: src/components/molecules/ClockRangePicker.re.mjs:447
+#~ msgid "start time"
+#~ msgstr "开始时间"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:785
+#~ msgid ""
+#~ "The participation fee is charged automatically and transferred to your "
+#~ "Stripe account."
+#~ msgstr "参与费将自动收取并转入您的Stripe账户。"
+
+#: src/components/organisms/AIAssistantEmbed.re.mjs:776
+#~ msgid "We’ll turn your description into a draft you can review and edit."
+#~ msgstr "我们会把你的描述生成草稿，供你查看和编辑。"
+
+#: src/components/organisms/CreateLocationEventForm.re.mjs:773
+#~ msgid "With Stripe"
+#~ msgstr "通过 Stripe"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"

@@ -43,30 +43,82 @@ let getFullDayName = (i: int): string =>
   | _ => "?"
   }
 
+// The calendar day an instant falls on in a time zone, read off Intl: the
+// zone's date, its weekday (0 = Sunday) and the UTC instant of its midnight.
+// The lists bucket by the region's zone (LocaleContext.timezone, the one the
+// IntlProvider prints dates in), never the browser's: a viewer abroad must
+// see "Saturday · Oct 10" over the same events a viewer in Tokyo does.
+type zonedDay = {
+  year: int,
+  month: int, // 0-based, as Js.Date
+  day: int,
+  weekday: int,
+  dayStartMs: float,
+}
+
+let zonedDayOf: (float, string) => zonedDay = %raw(`
+  (() => {
+    const formats = new Map();
+    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return function (ms, timeZone) {
+      let format = formats.get(timeZone);
+      if (!format) {
+        format = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric", month: "numeric", day: "numeric",
+          hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23",
+          weekday: "short",
+        });
+        formats.set(timeZone, format);
+      }
+      const parts = {};
+      for (const p of format.formatToParts(new Date(ms))) parts[p.type] = p.value;
+      const year = +parts.year, month = +parts.month - 1, day = +parts.day;
+      // The zone's offset at this instant: its wall clock read as UTC, minus
+      // the instant (whole seconds; Intl drops the milliseconds).
+      const wallAsUtc = Date.UTC(year, month, day, +parts.hour % 24, +parts.minute, +parts.second);
+      const offsetMs = wallAsUtc - Math.floor(ms / 1000) * 1000;
+      return {
+        year, month, day,
+        weekday: WEEKDAYS.indexOf(parts.weekday),
+        dayStartMs: Date.UTC(year, month, day) - offsetMs,
+      };
+    };
+  })()
+`)
+
 type bucketSetup = {
+  timeZone: string,
   todayStartMs: float,
+  // Midnight, in the zone, of the day `days` after today.
   dateFromOffset: float => Js.Date.t,
+  // The zone's weekday (0 = Sunday) of an instant.
+  dayIndexOf: Js.Date.t => int,
+  // The zone's midnight of the day an instant falls on, for "same day" tests.
+  dayStartOf: Js.Date.t => float,
   weekendBucketKey: string,
   nextWeekStartOffset: int,
   nextWeekEndOffset: int,
 }
 
-let makeBucketSetup = (): bucketSetup => {
-  let now = Js.Date.make()
-  let nowMs = now->Js.Date.getTime
-  let localOffsetMs = now->Js.Date.getTimezoneOffset *. 60000.
-  let todayStartLocalMs = Math.floor((nowMs -. localOffsetMs) /. dayMs) *. dayMs
-  let todayStartMs = todayStartLocalMs +. localOffsetMs
+// `now` is for tests; the pages leave it to the clock.
+let makeBucketSetup = (~timeZone: string, ~now: option<float>=?): bucketSetup => {
+  let nowMs = now->Option.getOr(Js.Date.now())
+  let today = zonedDayOf(nowMs, timeZone)
+  let todayStartMs = today.dayStartMs
+  // Step to noon of the target day, then back to its midnight, so a zone
+  // that changes its clocks lands on the real midnight rather than 24h on.
   let dateFromOffset = (days: float): Js.Date.t =>
-    Js.Date.fromFloat(todayStartLocalMs +. days *. dayMs +. localOffsetMs)
-  let dayOfWeekF = now->Js.Date.getDay
-  let nextWeekStartOffset = if dayOfWeekF == 0. {
+    Js.Date.fromFloat(zonedDayOf(todayStartMs +. days *. dayMs +. dayMs /. 2., timeZone).dayStartMs)
+  let dayIndexOf = (date: Js.Date.t): int => zonedDayOf(date->Js.Date.getTime, timeZone).weekday
+  let dayStartOf = (date: Js.Date.t): float => zonedDayOf(date->Js.Date.getTime, timeZone).dayStartMs
+  let dayOfWeekI = today.weekday
+  let nextWeekStartOffset = if dayOfWeekI == 0 {
     1
   } else {
-    8 - dayOfWeekF->Float.toInt
+    8 - dayOfWeekI
   }
   let nextWeekEndOffset = nextWeekStartOffset + 6
-  let dayOfWeekI = dayOfWeekF->Float.toInt
   let daysToSat = 6 - dayOfWeekI
   let weekendBucketKey = if dayOfWeekI == 0 || dayOfWeekI == 6 {
     "today"
@@ -75,11 +127,22 @@ let makeBucketSetup = (): bucketSetup => {
   } else {
     Int.toString(daysToSat)
   }
-  {todayStartMs, dateFromOffset, weekendBucketKey, nextWeekStartOffset, nextWeekEndOffset}
+  {
+    timeZone,
+    todayStartMs,
+    dateFromOffset,
+    dayIndexOf,
+    dayStartOf,
+    weekendBucketKey,
+    nextWeekStartOffset,
+    nextWeekEndOffset,
+  }
 }
 
+// Whole days between today's midnight and the midnight of the event's day,
+// both in the zone, so an event late in the evening stays on its own day.
 let getBucketKey = (~setup: bucketSetup, eventMs: float): string => {
-  let dayDiff = Math.floor((eventMs -. setup.todayStartMs) /. dayMs)
+  let dayDiff = Math.round((zonedDayOf(eventMs, setup.timeZone).dayStartMs -. setup.todayStartMs) /. dayMs)
   if dayDiff == 0. {
     "today"
   } else if dayDiff == 1. {
@@ -91,12 +154,13 @@ let getBucketKey = (~setup: bucketSetup, eventMs: float): string => {
 
 // Pure version — labels must be provided by caller (from render context) via getBucketLabel below.
 // Returns (isNextWeek, dayIndex, date) for use when building bucket metadata.
-// dayIndex is 0=Sun..6=Sat. Callers must translate the day name and "Next" prefix.
-// date is the raw Js.Date.t so callers can format it with ReactIntl.
+// dayIndex is the zone's weekday, 0=Sun..6=Sat. Callers must translate the day
+// name and "Next" prefix. date is the raw Js.Date.t so callers can format it
+// with ReactIntl, which prints it in the same zone.
 let getBucketDateDetails = (~setup: bucketSetup, key: string): (bool, int, Js.Date.t) => {
   let n = key->Int.fromString->Option.getOr(0)
   let date = setup.dateFromOffset(n->Int.toFloat)
-  let dayIndex = date->Js.Date.getDay->Float.toInt
+  let dayIndex = setup.dayIndexOf(date)
   let isNextWeek = n >= setup.nextWeekStartOffset && n <= setup.nextWeekEndOffset
   (isNextWeek, dayIndex, date)
 }

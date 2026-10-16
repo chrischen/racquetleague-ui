@@ -63,30 +63,41 @@ until it has an effect.
 | `signed-out` | mock | No session. |
 | `me-incomplete-profile` | overlay | Your real session and data, but your own profile reads as empty everywhere: name, email, bio, gender and rating. Sign in first. Saving a profile writes to your dev account. |
 | `me-no-saved-card` | overlay | Your real session and data, but no card on file: joining a priced event opens the Stripe card form, and a joined-but-unpaid spot offers "Save card" instead of "Join with saved card". Saving uses Stripe test mode (card 4242 4242 4242 4242) on your dev account. |
-| `invited` | mock | Aki has invited you to Thursday Night Doubles. His note is unread in the bell and on `/notifications`; clicking it opens your conversation at `/messages/User_aki`, with a reply box. On `/events/Event_thursday-doubles` you're listed under Invites, and Claim spot accepts. |
-| `invite-host` | mock | You host Saturday Morning Drills with three seats open and Ken and Yui invited. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
+| `invited` | mock | Aki has invited you to Thursday Night Doubles. His note is unread in the bell and on `/notifications`; clicking it opens your conversation at `/messages/User_aki`, with a reply box. On `/events/Event_thursday-doubles` you're listed under Invites, and Claim spot accepts. Your own events list (`/events`) badges that game Invited and your Saturday game Joined, the same standing your calendar feed labels them with. |
+| `invited-several` | mock | Invited to three games among the rest of your week. `/events` badges each game with your standing: Invited on Saki's Sunday mixer, Jun's full Wednesday ladder and Aki's Thursday doubles, Pending on Lena's Monday clinic, Waitlisted on Takeshi's Friday open play, Joined on the Saturday game you host. The three notes are unread in the bell; each game's page accepts with Claim spot, or Join waitlist on the full ladder, and Decline turns an invitation down. |
+| `invite-host` | mock | You host Saturday Morning Drills with three seats open, Ken and Yui invited, and Daniel's invitation declined: he's under Declined, which only organizers see. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
 | `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one you started as a host, one waiting for the other person to write back, one too old to answer. You host Saturday Morning Drills, so you can write first to its players. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
 | `merge-events` | mock | You're a full member of Shibaura Pickleball Club. Its schedule, `/clubs/shibaura-pc/events`, has events to merge in every combination the merge bar and dialog handle; `/events/Event_doubles-night` shows an earlier merge. Merges are kept until you activate the scenario again. |
 | `payment-declined` | mock | Aki charged your saved card for Sunday Open Play and the bank declined it: `/events/Event_sunday-open-play` says so in the footer and offers "Save a different card". |
 | `payment-confirm` | mock | Aki's charge of your saved card needs your authentication (3-D Secure): the footer offers "Confirm payment", which opens the modal, and "Use a different card". |
 | `payment-host` | mock | You host Sunday Open Play with a player in every payment state; charge, retry, capture and refund one at a time, or "Charge all" and read the banks' answers under each name. |
+| `payment-card-refused` | mock | Your card on file is Diners Club and Aki's account can't take it: your request waits on a card with no one-click join, and "Save a different card" opens the form, which names the brands Aki can't take. |
+| `payment-card-accepted` | mock | Your Visa on file is a card Aki's account takes: your request waits on a card, and "Join with saved card" holds your spot in one click. |
 | `dupr-unlinked` | mock | No DUPR link. `/settings/profile` offers Log in with DUPR, through a stand-in for DUPR's login. Joining Aki's DUPR event, `/events/Event_dupr-ladder`, asks you to link first. |
 | `dupr-linked` | mock | DUPR linked as test player 8K5K5Q (3.62 doubles). Settings shows the link and rating, and Aki's DUPR event lets you join. |
 | `dupr-event` | mock | You host today's DUPR Match Day with three other linked players. The round-robin tool, `/league/events/Event_dupr-match-day/pickleball/manager`, sends synced results to DUPR, updates edited ones and withdraws deleted ones. |
 
 #### Invites and private messages
 
-`invited`, `invite-host` and `messages` share one world, defined in
+`invited`, `invited-several`, `invite-host` and `messages` share one world, defined in
 `_invites-world.mjs`. You are Mika Sato. Aki hosts Thursday Night Doubles
 next Thursday; you host Saturday Morning Drills next Saturday (Tokyo dates,
 never today), so both events stay in the future. Both event pages load in
-all three scenarios; only your RSVP on Thursday's game and the inbox differ.
+every one of these scenarios; your RSVP on Thursday's game and the inbox
+differ. `invited-several` also fills in the rest of your week (Sunday,
+Monday, Wednesday and Friday games, see `moreGames`). Each game's badge on
+`/events` is derived from its RSVPs the way the server judges it.
 
 | To check | Scenario | Open |
 | --- | --- | --- |
 | Receiving an invite note | `invited` | `/__dev/scenario/invited?to=/notifications` |
 | Replying to it | `invited` | `/__dev/scenario/invited?to=/messages/User_aki` |
 | Accepting an invite | `invited` | `/__dev/scenario/invited?to=/events/Event_thursday-doubles` |
+| An invite on your own events list | `invited` | `/__dev/scenario/invited?to=/events` |
+| Several invites among your other games | `invited-several` | `/__dev/scenario/invited-several` |
+| Accepting an invite to a full game | `invited-several` | `/__dev/scenario/invited-several?to=/events/Event_wednesday-ladder` |
+| Declining an invite | `invited-several` | `/__dev/scenario/invited-several?to=/events/Event_sunday-social` |
+| A declined invite, as the host | `invite-host` | `/__dev/scenario/invite-host` |
 | Inviting with a note, the swipe deck | `invite-host` | `/__dev/scenario/invite-host?to=/events/Event_saturday-drills` |
 | Message notifications among event notifications | `messages` | `/__dev/scenario/messages?to=/notifications` |
 | Conversation states: replied, with your reply read, and moving between his Thursday game and your Saturday one (Aki), long message (Yui), started by you as host (Takeshi), your invite unread but you host the game (Ken), waiting on them on a game you don't host (Haruto), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_takeshi`, `User_ken`, `User_haruto`, `User_daniel`) |
@@ -126,6 +137,7 @@ chooser (shown only when the selected events' titles differ) and its Undo:
 | Selecting and merging, then **Undo** in the bar that follows | `/__dev/scenario/merge-events?to=/clubs/shibaura-pc/events` |
 | An event above your level | `/__dev/scenario/merge-events?to=/events/Event_advanced-drills` |
 | A merge from before undo existed: bookings (one cancelled), the event merged in, no **Undo merge** | `/__dev/scenario/merge-events?to=/events/Event_doubles-night` |
+| The club's booking emails: `<slug>@` to forward to, and the signed one for booking sites | `/__dev/scenario/merge-events?to=/clubs/shibaura-pc` |
 | A new merge's page: **Merged from N events**, **Undo merge** (refused once you join it) | merge, then open the new event from the schedule |
 | An old link leading to the merged event | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2` |
 | The old page itself, where its chat stays | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2%3Fstay%3D1` |
@@ -147,10 +159,14 @@ changes.
 
 #### Payments
 
-The three `payment-*` scenarios share one world, `_payments-world.mjs`: Aki
+The `payment-*` scenarios share one world, `_payments-world.mjs`: Aki
 Tanaka hosts Sunday Open Play next Sunday at Shibaura, ¥1,500 a head,
-collected to his Stripe account. Every player has a card on file; what
-Aki's charges did to each of them is the point. The marks on the chips:
+collected to his Stripe account. It is a Japanese account JCB has not
+approved, so it can't be charged on JCB, Diners Club, Discover or UnionPay
+cards (`Event.blockedCardBrands`): a card of one of those doesn't hold a
+spot, whether it is the card on file or one typed into the card form. Every
+player has a card on file; what Aki's charges did to each of them is the
+point. The marks on the chips:
 
 | Player | Payment status | Mark | Organizer's menu |
 | --- | --- | --- | --- |
@@ -165,6 +181,16 @@ Aki's charges did to each of them is the point. The marks on the chips:
 | The declined player's footer: "Your card was declined", "Save a different card" (you keep your spot) | `payment-declined` | `/__dev/scenario/payment-declined?to=/events/Event_sunday-open-play` |
 | The 3-D Secure player's footer: "Confirm payment" opens the modal; "Use a different card" | `payment-confirm` | `/__dev/scenario/payment-confirm?to=/events/Event_sunday-open-play` |
 | The organizer: every mark, each chip's menu, and **Charge all payments** | `payment-host` | `/__dev/scenario/payment-host?to=/events/Event_sunday-open-play` |
+| A card on file the organizer can't take: no "Join with saved card", the footer says why, and **Save a different card** opens the form with the brands Aki can't take | `payment-card-refused` | `/__dev/scenario/payment-card-refused` |
+| A card on file the organizer takes: **Join with saved card** holds the spot in one click | `payment-card-accepted` | `/__dev/scenario/payment-card-accepted` |
+
+In both card-on-file scenarios you, Mika, have asked to join and the request
+waits on a card (the pending list, nothing paid). **Withdraw request** and
+then **Claim spot** shows the join itself: with the refused Diners card on
+file the card form opens straight after joining, as for someone with no card;
+with the Visa the footer offers the one-click join. "Join with saved card" is
+also refused by the mock the way the server refuses it
+(`CARD_BRAND_NOT_ACCEPTED:diners`), should the page ever offer it.
 
 The mutations answer the way the server does, as far as a mock can without
 Stripe, and the world is kept in memory until the scenario is activated
@@ -187,13 +213,17 @@ STRIPE_SECRET_KEY=sk_test_… yarn start   # the backend's .env has one
 The card form then takes `4242 4242 4242 4242` (any future date, any CVC)
 and, since cards are saved with 3-D Secure asked for, shows Stripe's test
 challenge; "Confirm payment" opens the modal and Confirm shows the same
-challenge for a "3-D Secure 2 required" test card. **Complete** charges the
+challenge for a "3-D Secure 2 required" test card. A card of a brand Aki
+can't take is refused when the form is confirmed, as the server refuses it:
+Diners `3056 9300 0902 0004`, JCB `3566 0020 2036 0505`, Discover
+`6011 1111 1111 1117` show "This organizer can't take … cards" under the
+footer's buttons, and nothing of the card is kept. **Complete** charges the
 payment (the footer goes back to the joined state, the mark turns green);
 **Fail** shows the bank's refusal under the buttons, and the next Confirm runs
 a fresh challenge — a failed intent is spent, exactly as on the server. A key
 that is not `sk_test_…` is ignored.
 
-Without a key the mock stops short: "Save a different card" records the card
+Without a key the mock stops short: "Save a different card" records a Visa
 as saved at once (the server's "setup Stripe had already completed" answer)
 and the page refreshes into the joined state; "Confirm payment" opens the
 modal, but there is no intent behind the mock's secret, so Confirm shows

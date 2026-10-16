@@ -13,15 +13,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:293
 msgid "{0} not sent"
 msgstr "{0} chưa gửi"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:294
 msgid "{0} refused by DUPR"
 msgstr "{0} bị DUPR từ chối"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:338
 msgid "A deleted match"
 msgstr "Một trận đã xoá"
 
@@ -33,111 +33,150 @@ msgstr "Hủy"
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:308
 msgid "Couldn't reach the server. Try again."
 msgstr "Không kết nối được máy chủ. Hãy thử lại."
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:350
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "DUPR is up to date."
 msgstr "DUPR đã được cập nhật."
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 msgid "Export History"
 msgstr "Xuất lịch sử"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:427
+msgid "Go on without this match?"
+msgstr "Tiếp tục mà không chờ trận này?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 msgid "Import History"
 msgstr "Nhập lịch sử"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
-msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
-msgstr "Trận đã bị xoá khỏi DUPR và sẽ không được gửi lại, dù bạn sửa tỉ số tại đây. DUPR không nhận lại trận đã rút."
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+msgid ""
+"It is deleted from DUPR and will not be sent again, even if you edit the "
+"score here. DUPR does not accept a withdrawn match back."
+msgstr ""
+"Trận đã bị xoá khỏi DUPR và sẽ không được gửi lại, dù bạn sửa tỉ số tại đây. "
+"DUPR không nhận lại trận đã rút."
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:509
+msgid "Leave out"
+msgstr "Bỏ qua"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:534
 msgid "Matches DUPR has"
 msgstr "Các trận DUPR đang có"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:396
 msgid "not sent"
 msgstr "chưa gửi"
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:489
 msgid "Not sent"
 msgstr "Chưa gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:493
+msgid "Not waited for: the matches after it are sent."
+msgstr "Không chờ trận này: các trận sau nó vẫn được gửi."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:226
+msgid ""
+"Only the event's owner or its club's owner can send its results to DUPR."
+msgstr ""
+"Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:354
+msgid ""
+"Only the event's owner or its club's owner can send results to DUPR. Sync "
+"your scores, then export the history and send it to one of them: they import "
+"it here and send it to DUPR."
+msgstr ""
+"Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR. "
+"Hãy đồng bộ điểm số, rồi xuất lịch sử và gửi cho một trong hai người: họ sẽ "
+"nhập tại đây và gửi lên DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:400
+msgid "refused"
+msgstr "bị từ chối"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
+msgid "Send to DUPR"
+msgstr "Gửi tới DUPR"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:222
+msgid "Sending results to DUPR isn't set up yet."
+msgstr "Chưa thiết lập việc gửi kết quả tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
+msgid "sent"
+msgstr "đã gửi"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:290
+msgid "sent {0} new"
+msgstr "đã gửi {0} trận mới"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:229
+msgid "Something changed. Reload and try again."
+msgstr "Có thay đổi. Hãy tải lại và thử lại."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:443
+msgid "Synced scores from this event are sent to DUPR."
+msgstr "Tỉ số đã đồng bộ của sự kiện này được gửi tới DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:431
+msgid ""
+"The matches waiting behind it are sent to DUPR now. This one stays here, and "
+"goes to DUPR once it can be sent, after the ones already there. You can undo "
+"this."
+msgstr ""
+"Các trận đang chờ sau trận này sẽ được gửi lên DUPR ngay. Trận này vẫn ở đây "
+"và sẽ được gửi lên DUPR khi có thể, sau các trận đã gửi. Bạn có thể hoàn tác."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
+msgid "This event isn't marked as a DUPR event."
+msgstr "Sự kiện này không được đánh dấu là sự kiện DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:499
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:291
+msgid "updated {0}"
+msgstr "đã cập nhật {0}"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:546
+msgid "Withdraw"
+msgstr "Rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+msgid "Withdraw this match from DUPR?"
+msgstr "Rút trận này khỏi DUPR?"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
+msgid "withdrawn"
+msgstr "đã rút"
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:607
+msgid "Withdrawn from DUPR."
+msgstr "Đã rút khỏi DUPR."
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:292
+msgid "withdrew {0}"
+msgstr "đã rút {0}"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:161
 #~ msgid "Only the event's organizers can send results to DUPR."
 #~ msgstr "Chỉ ban tổ chức sự kiện mới có thể gửi kết quả tới DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
-msgid "Only the event's owner or its club's owner can send its results to DUPR."
-msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
-msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
-msgstr "Chỉ chủ sở hữu sự kiện hoặc chủ câu lạc bộ mới có thể gửi kết quả lên DUPR. Hãy đồng bộ điểm số, rồi xuất lịch sử và gửi cho một trong hai người: họ sẽ nhập tại đây và gửi lên DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
-msgid "refused"
-msgstr "bị từ chối"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
-msgid "Send to DUPR"
-msgstr "Gửi tới DUPR"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
-msgid "Sending results to DUPR isn't set up yet."
-msgstr "Chưa thiết lập việc gửi kết quả tới DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
-msgid "Sending…"
-msgstr "Đang gửi…"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
-msgid "sent"
-msgstr "đã gửi"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
-msgid "sent {0} new"
-msgstr "đã gửi {0} trận mới"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
-msgid "Something changed. Reload and try again."
-msgstr "Có thay đổi. Hãy tải lại và thử lại."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
-msgid "Synced scores from this event are sent to DUPR."
-msgstr "Tỉ số đã đồng bộ của sự kiện này được gửi tới DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
-msgid "This event isn't marked as a DUPR event."
-msgstr "Sự kiện này không được đánh dấu là sự kiện DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
-msgid "updated {0}"
-msgstr "đã cập nhật {0}"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
-msgid "Withdraw"
-msgstr "Rút"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
-msgid "Withdraw this match from DUPR?"
-msgstr "Rút trận này khỏi DUPR?"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
-msgid "withdrawn"
-msgstr "đã rút"
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
-msgid "Withdrawn from DUPR."
-msgstr "Đã rút khỏi DUPR."
-
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
-msgid "withdrew {0}"
-msgstr "đã rút {0}"

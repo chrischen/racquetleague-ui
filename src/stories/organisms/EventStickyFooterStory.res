@@ -37,6 +37,7 @@ type state = [
   | #unpaidNoCard
   | #unpaidSavedCard
   | #savedCardError
+  | #refusedSavedCard
   | #needsAuthentication
   | #authenticationError
   | #cardDeclined
@@ -55,6 +56,8 @@ type preset = {
   isPending: bool,
   isUnpaid: bool,
   savedCard: option<EventStickyFooter.savedCardShape>,
+  // A card on file the organizer's account can't take.
+  refusedCard: option<EventStickyFooter.savedCardShape>,
   savedCardError: option<string>,
   // The organizer's charge was refused pending the player's 3-D Secure step.
   needsAuthentication: bool,
@@ -78,6 +81,8 @@ type preset = {
   cancelled: bool,
   chat: bool,
   cardRequiredOnJoin: bool,
+  // An unanswered invitation: Decline sits beside Claim spot.
+  isInvited: bool,
 }
 
 let visa: EventStickyFooter.savedCardShape = {brand: "visa", last4: "4242"}
@@ -91,6 +96,7 @@ let base = {
   isPending: false,
   isUnpaid: false,
   savedCard: None,
+  refusedCard: None,
   savedCardError: None,
   needsAuthentication: false,
   authenticationError: None,
@@ -108,6 +114,7 @@ let base = {
   cancelled: false,
   chat: false,
   cardRequiredOnJoin: false,
+  isInvited: false,
 }
 
 let joined = {...base, isJoined: true, confirmedCount: 10, joinedMinutesAgo: Some(2. *. 24. *. 60.)}
@@ -122,7 +129,7 @@ let presetOf = (state: state) =>
   | #notJoinedPriced => {...base, price: Some(1500), cardRequiredOnJoin: true}
   // An invite (listType 2) keeps the join call-to-action: joining accepts
   // it. This player already has a card on file.
-  | #invited => {...base, price: Some(1500), savedCard: Some(visa)}
+  | #invited => {...base, price: Some(1500), savedCard: Some(visa), isInvited: true}
   | #full => full
   | #joined => joined
   | #leaveWithWaitlist => {...full, isJoined: true, joinedMinutesAgo: Some(2. *. 24. *. 60.)}
@@ -137,6 +144,12 @@ let presetOf = (state: state) =>
   | #pending => {...base, isJoined: true, isPending: true, joinedMinutesAgo: Some(45.)}
   | #unpaidNoCard => unpaid
   | #unpaidSavedCard => {...unpaid, savedCard: Some(visa)}
+  // A Diners Club card on file, and a Japanese organizer JCB hasn't
+  // approved: no one-click join, a different card instead.
+  | #refusedSavedCard => {
+      ...unpaid,
+      refusedCard: Some({brand: "diners", last4: "0004"}),
+    }
   | #savedCardError => {
       ...unpaid,
       savedCard: Some(visa),
@@ -221,6 +234,7 @@ let make = (
         isPending=p.isPending
         isUnpaid=p.isUnpaid
         savedCard=?p.savedCard
+        refusedCard=?p.refusedCard
         usingSavedCard=false
         savedCardError=?p.savedCardError
         onUseSavedCard
@@ -245,6 +259,7 @@ let make = (
         authenticationError=?p.authenticationError
         onAuthenticateClick
         cardDeclined=p.cardDeclined
+        isInvited=p.isInvited
         chat={p.chat
           ? <PkEventMessages.FooterChat
               queryRef=data.fragmentRefs eventId=StoryFixturesEventPage.eventId

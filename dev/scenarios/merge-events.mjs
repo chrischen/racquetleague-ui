@@ -459,12 +459,28 @@ function view(e) {
     owner: { id: e.host.id },
     viewerIsAdmin: true,
     viewerHasRsvp: e.rsvps.some((r) => r.user.id === me.id),
+    viewerRsvpStatus: standingOf(e),
     rsvps: connection(e.rsvps),
     bookings: bookingsOf(e),
     mergedInto: e.mergedInto && { id: e.mergedInto },
     mergedFrom: e.mergedFrom.map((id) => ({ id })),
     mergedAt: e.mergedAt,
   };
+}
+
+// Your standing in an event, as the server judges it (Event.viewerRsvpStatus):
+// a request or invite by its list type, a going RSVP by its place in join
+// order against the capacity.
+function standingOf(e) {
+  const mine = e.rsvps.find((r) => r.user.id === me.id);
+  if (!mine || mine.listType === 3) return null;
+  if (mine.listType === 1) return "Pending";
+  if (mine.listType === 2) return "Invited";
+  const place = e.rsvps
+    .filter((r) => (r.listType ?? 0) === 0)
+    .sort((a, b) => a.joinTime - b.joinTime)
+    .findIndex((r) => r.user.id === me.id);
+  return e.maxRsvps != null && place >= e.maxRsvps ? "Waitlist" : "Joined";
 }
 
 const club = {
@@ -474,6 +490,8 @@ const club = {
   description: "Weeknight open play and weekend doubles at Shibaura Sports Court.",
   shareLink: null,
   defaultActivity: pickleball,
+  eventsForwardingAddress: `${SLUG}@pkuru.com`,
+  eventsInboxAddress: `${SLUG}.3f9a1c@pkuru.com`,
   viewerMembership: {
     id: "Mb_mika_shibaura",
     isAdmin: true,
@@ -487,7 +505,7 @@ const club = {
 
 export default {
   description:
-    "You're a full member of Shibaura Pickleball Club: merge its events at /clubs/shibaura-pc/events (back to back, overlapping, a gap, another venue or sport, a payment conflict, a 4.0+ event that puts movers on its pending list) and undo the merge, and see a merge from before undo existed at /events/Event_doubles-night. Merges are kept until you activate the scenario again.",
+    "You're a full member of Shibaura Pickleball Club: merge its events at /clubs/shibaura-pc/events (back to back, overlapping, a gap, another venue or sport, a payment conflict, a 4.0+ event that puts movers on its pending list) and undo the merge, see a merge from before undo existed at /events/Event_doubles-night, and the club's two booking emails at /clubs/shibaura-pc. Merges are kept until you activate the scenario again.",
   start: "/clubs/shibaura-pc/events",
   reset,
   mocks: {

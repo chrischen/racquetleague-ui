@@ -6,7 +6,8 @@ import { make as PkEventRowStory, query } from "./PkEventRowStory.gen";
 
 // One event in the events lists: start time and length, title, club and
 // venue, level and privacy tags, then the viewer's status (Joined /
-// Waitlisted / Pending), the average DUPR of the top six players and a
+// Waitlisted / Pending / Invited, as the server judges it and the calendar
+// feed labels it), the average DUPR of the top six players and a
 // capacity bar that turns orange two spots from full and red when full. On a
 // desktop, hovering slides in Join / Waitlist / Leave (greyed once the cancel
 // deadline has passed); on a phone the row swipes. A canceled event collapses
@@ -89,6 +90,28 @@ export const Pending: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Pending")).toBeVisible();
+  },
+};
+
+/** The organizer invited the viewer, who hasn't accepted. The row's action
+ * is Decline, which asks for confirmation. */
+export const Invited: Story = {
+  parameters: {
+    relay: {
+      mocks: {
+        Query: {
+          events: eventsConnection([{ ...(eventById("evt-morning-open") as eventMock), viewerRsvpStatus: "Invited" }], false),
+        },
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Invited")).toBeVisible();
+    await userEvent.hover(canvas.getByText("Morning Open Play"));
+    await userEvent.click(await canvas.findByRole("button", { name: "Decline" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByRole("dialog", { name: "Decline invitation" })).toBeVisible();
   },
 };
 

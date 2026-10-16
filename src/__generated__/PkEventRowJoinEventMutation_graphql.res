@@ -20,8 +20,14 @@ module Types = {
     node: option<response_joinEvent_edge_node>,
   }
   @live
+  and response_joinEvent_event = {
+    @live id: string,
+    viewerRsvpStatus: option<RelaySchemaAssets_graphql.enum_RsvpStatus>,
+  }
+  @live
   and response_joinEvent = {
     edge: option<response_joinEvent_edge>,
+    event: option<response_joinEvent_event>,
   }
   @live
   type response = {
@@ -87,6 +93,21 @@ module Internal = {
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external rsvpStatus_toString: RelaySchemaAssets_graphql.enum_RsvpStatus => string = "%identity"
+  @live
+  external rsvpStatus_input_toString: RelaySchemaAssets_graphql.enum_RsvpStatus_input => string = "%identity"
+  @live
+  let rsvpStatus_decode = (enum: RelaySchemaAssets_graphql.enum_RsvpStatus): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let rsvpStatus_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    rsvpStatus_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -168,6 +189,25 @@ v3 = {
     }
   ],
   "storageKey": null
+},
+v4 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
 };
 return {
   "fragment": {
@@ -184,7 +224,8 @@ return {
         "name": "joinEvent",
         "plural": false,
         "selections": [
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
@@ -222,19 +263,20 @@ return {
                 "variableName": "connections"
               }
             ]
-          }
+          },
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "f7b00716c5fdadc5d00723aa36a3f11d",
+    "cacheID": "c1af9e00454f12212c822b35efec8d13",
     "id": null,
     "metadata": {},
     "name": "PkEventRowJoinEventMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n      }\n    }\n  }\n}\n"
+    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n  }\n}\n"
   }
 };
 })() `)

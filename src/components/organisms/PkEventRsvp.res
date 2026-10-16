@@ -42,6 +42,9 @@ let make = (
   ~waitlistPosition: option<int>=?,
   ~isPending: bool=false,
   ~isInvited: bool=false,
+  // An invitation the player turned down (listType 4); only admins are sent
+  // these.
+  ~isDeclined: bool=false,
   // The viewer's conversation with this person: a chat segment on the pill
   // and a menu item.
   ~threadPath: option<string>=?,
@@ -153,6 +156,11 @@ let make = (
                 {(Lingui.UtilString.t`sent`)->React.string}
               </span>
             : React.null}
+          {isDeclined
+            ? <span className="font-mono text-[9px] leading-none text-gray-500 dark:text-gray-400">
+                {(Lingui.UtilString.t`declined`)->React.string}
+              </span>
+            : React.null}
           {switch user.gender {
           | Some(Male) =>
             <span className="text-[9px] font-bold leading-none text-blue-400">
@@ -180,7 +188,14 @@ let make = (
       // The pill's colours by state: an invite, a pending place, or going.
       // `border` frames the pill, `hover` tints what the pointer is over,
       // `segment` is the chat segment's edge and icon.
-      let (border, hover, segment, ring) = if isInvited {
+      let (border, hover, segment, ring) = if isDeclined {
+        (
+          "border border-gray-200 bg-gray-50 opacity-60 hover:opacity-80 dark:border-[#3a3b40] dark:bg-[#26272b]",
+          "hover:bg-gray-100 dark:hover:bg-[#2a2b30]",
+          "border-gray-200 text-gray-400 hover:text-gray-700 dark:border-[#3a3b40] dark:text-gray-500 dark:hover:text-gray-200",
+          "focus-visible:ring-gray-400",
+        )
+      } else if isInvited {
         (
           "border border-violet-200 bg-violet-50 dark:border-violet-800/60 dark:bg-violet-950/20",
           "hover:bg-violet-100 dark:hover:bg-violet-900/30",

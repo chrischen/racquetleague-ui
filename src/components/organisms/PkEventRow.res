@@ -25,6 +25,7 @@ module ItemFragment = %relay(`
     deleted
     tags
     cancelDeadline
+    viewerRsvpStatus
   }
 `)
 
@@ -50,6 +51,7 @@ module JoinEventMutation = %relay(`
           listType
         }
       }
+      event { id viewerRsvpStatus }
     }
   }
 `)
@@ -58,6 +60,7 @@ module LeaveEventMutation = %relay(`
   mutation PkEventRowLeaveEventMutation($connections: [ID!]!, $id: ID!) {
     leaveEvent(eventId: $id) {
       eventIds @deleteEdge(connections: $connections)
+      event { id viewerRsvpStatus }
       errors { message }
     }
   }
@@ -65,7 +68,7 @@ module LeaveEventMutation = %relay(`
 
 let ts = Lingui.UtilString.t
 
-type viewerRsvpStatus = Confirmed | Waitlist | Pending
+type viewerRsvpStatus = Confirmed | Waitlist | Pending | Invited
 
 // Marks a shadow event's count: the players booked on the venue's own
 // system, shown for information rather than as spots to take on pkuru.
@@ -204,6 +207,11 @@ module StatusBadge = {
         className="flex items-center gap-1 px-2 py-0.5 rounded border border-[#ffb042] bg-[#ffb042]/10 text-xs font-medium text-gray-900 dark:text-[#ffb042] whitespace-nowrap">
         {(ts`Pending`)->React.string}
       </div>
+    | Invited =>
+      <div
+        className="flex items-center gap-1 px-2 py-0.5 rounded border border-violet-400 bg-violet-400/10 text-xs font-medium text-violet-900 dark:text-violet-200 whitespace-nowrap">
+        {(ts`Invited`)->React.string}
+      </div>
     }
   }
 }
@@ -274,6 +282,7 @@ let make = (
     deleted,
     tags,
     cancelDeadline,
+    viewerRsvpStatus,
   } = ItemFragment.use(event)
 
   let isUnlisted = switch listed {
@@ -303,59 +312,18 @@ let make = (
 
   let viewer = user->Option.map(user => UserFragment.use(user))
 
-  let viewerRsvpStatus: option<viewerRsvpStatus> = viewer->Option.flatMap(viewer => {
-    let viewerId = viewer.id
-    let edges =
-      rsvps
-      ->Option.flatMap(r => r.edges)
-      ->Option.getOr([])
-
-    let viewerEdge = edges->Array.find(edge =>
-      edge
-      ->Option.flatMap(
-        e => e.node->Option.flatMap(node => node.user->Option.map(u => u.id == viewerId)),
-      )
-      ->Option.getOr(false)
-    )
-
-    viewerEdge->Option.flatMap(edge =>
-      edge->Option.flatMap(
-        e =>
-          e.node->Option.flatMap(
-            node => {
-              switch node.listType {
-              | Some(lt) if lt != 0 => Some(Pending)
-              | _ => {
-                  let mainList = edges->Belt.Array.keepMap(
-                    edge =>
-                      edge->Option.flatMap(
-                        e =>
-                          e.node->Option.flatMap(
-                            node =>
-                              switch node.listType {
-                              | Some(0) | None => Some(node)
-                              | _ => None
-                              },
-                          ),
-                      ),
-                  )
-                  let viewerIndexOpt =
-                    mainList->Array.findIndexOpt(
-                      n => n.user->Option.map(u => u.id == viewerId)->Option.getOr(false),
-                    )
-                  viewerIndexOpt->Option.map(
-                    idx =>
-                      maxRsvps
-                      ->Option.map(max => idx < max ? Confirmed : Waitlist)
-                      ->Option.getOr(Confirmed),
-                  )
-                }
-              }
-            },
-          ),
-      )
-    )
-  })
+  // The viewer's standing, as the server judges it (Event.viewerRsvpStatus):
+  // the calendar feed labels the event by the same rule, so the two agree.
+  // Signed out, there is no standing to show.
+  let viewerRsvpStatus: option<viewerRsvpStatus> = switch viewer->Option.flatMap(_ =>
+    viewerRsvpStatus
+  ) {
+  | Some(RelaySchemaAssets_graphql.Joined) => Some(Confirmed)
+  | Some(RelaySchemaAssets_graphql.Waitlist) => Some(Waitlist)
+  | Some(RelaySchemaAssets_graphql.Pending) => Some(Pending)
+  | Some(RelaySchemaAssets_graphql.Invited) => Some(Invited)
+  | Some(RelaySchemaAssets_graphql.FutureAddedValue(_)) | None => None
+  }
 
   let duration = startDate->Option.flatMap(startDate =>
     endDate->Option.map(endDate =>
@@ -422,6 +390,7 @@ let make = (
   let (commitJoin, _) = JoinEventMutation.use()
   let (commitLeave, _) = LeaveEventMutation.use()
   let (showLeaveConfirm, setShowLeaveConfirm) = React.useState(() => false)
+  let (showDecline, setShowDecline) = React.useState(() => false)
   let profileGate = UseProfileGate.use(~query, ~context=ProfileModal.Join)
   let (showCanceledDetails, setShowCanceledDetails) = React.useState(() => false)
 
@@ -516,6 +485,8 @@ let make = (
 
   let handleActionClick = _ => {
     switch viewerRsvpStatus {
+    // An invitation is answered, not left: Decline tells the inviter.
+    | Some(Invited) => setShowDecline(_ => true)
     | Some(Confirmed) | Some(Waitlist) | Some(Pending) =>
       if !deadlinePassed {
         if waitlistCount > 0 {
@@ -533,7 +504,7 @@ let make = (
   }
 
   let isInEvent = switch viewerRsvpStatus {
-  | Some(Confirmed) | Some(Waitlist) | Some(Pending) => true
+  | Some(Confirmed) | Some(Waitlist) | Some(Pending) | Some(Invited) => true
   | None => false
   }
 
@@ -557,7 +528,9 @@ let make = (
     "text-black"
   }
 
-  let actionLabel = if isInEvent {
+  let actionLabel = if viewerRsvpStatus == Some(Invited) {
+    ts`Decline`
+  } else if isInEvent {
     ts`Leave`
   } else if isFull {
     ts`Waitlist`
@@ -688,6 +661,7 @@ let make = (
             onFullSwipeLeft={isTouchDevice && !isShadow
               ? () => {
                   switch viewerRsvpStatus {
+                  | Some(Invited) => setShowDecline(_ => true)
                   | Some(Confirmed) | Some(Waitlist) | Some(Pending) =>
                     if waitlistCount > 0 {
                       setShowLeaveConfirm(_ => true)
@@ -835,6 +809,11 @@ let make = (
       isOpen={showLeaveConfirm}
       onConfirmed={_ => onLeave()}
     />
+    {viewerRsvpStatus == Some(Invited)
+      ? <DeclineInviteDialog
+          eventId=id connections=[getConnectionId()] isOpen=showDecline setIsOpen=setShowDecline
+        />
+      : React.null}
     {profileGate.modal}
   </div>
 }

@@ -174,6 +174,8 @@ type eventMock = {
   deleted: Js.Null.t<string>,
   tags: array<string>,
   cancelDeadline: Js.Null.t<int>,
+  // What the server answers for the signed-in viewer (Event.viewerRsvpStatus).
+  viewerRsvpStatus: Js.Null.t<string>,
 }
 
 // Who is on an event, in join order: a roster player by index, or the viewer.
@@ -233,6 +235,21 @@ let event = (
         user: viewerAsUser,
       }
     }
+  // The server's rule: a pending request is Pending; a going RSVP is Joined
+  // within the capacity, in join order, and Waitlist past it.
+  let viewerRsvpStatus = if joiners->Array.includes(ViewerPending) {
+    Some("Pending")
+  } else {
+    joiners
+    ->Array.filter(j => j != ViewerPending)
+    ->Array.findIndexOpt(j => j == Viewer)
+    ->Option.map(place =>
+      switch max {
+      | Some(max) if place >= max => "Waitlist"
+      | _ => "Joined"
+      }
+    )
+  }
   {
     id,
     title,
@@ -248,6 +265,7 @@ let event = (
     deleted: deleted->Js.Null.fromOption,
     tags,
     cancelDeadline: cancelHours->Option.map(h => h * 3600000)->Js.Null.fromOption,
+    viewerRsvpStatus: viewerRsvpStatus->Js.Null.fromOption,
   }
 }
 

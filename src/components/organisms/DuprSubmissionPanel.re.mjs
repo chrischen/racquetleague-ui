@@ -109,6 +109,40 @@ function statusOf(s) {
   }
 }
 
+function passOverKey(eventId) {
+  return "dupr_pass_over:" + eventId;
+}
+
+function loadPassOver(eventId) {
+  try {
+    var ids = localStorage.getItem("dupr_pass_over:" + eventId);
+    if (ids == null) {
+      return [];
+    } else {
+      return ids.split(",").filter(function (id) {
+                  return id !== "";
+                });
+    }
+  }
+  catch (exn){
+    return [];
+  }
+}
+
+function savePassOver(eventId, ids) {
+  try {
+    if (ids.length === 0) {
+      localStorage.removeItem("dupr_pass_over:" + eventId);
+    } else {
+      localStorage.setItem("dupr_pass_over:" + eventId, ids.join(","));
+    }
+    return ;
+  }
+  catch (exn){
+    return ;
+  }
+}
+
 function DuprSubmissionPanel(props) {
   var onImport = props.onImport;
   var __canExport = props.canExport;
@@ -142,6 +176,33 @@ function DuprSubmissionPanel(props) {
       });
   var setConfirming = match$5[1];
   var confirming = match$5[0];
+  var passOverRef = React.useRef(undefined);
+  var match$6 = React.useState(function () {
+        return [];
+      });
+  var setPassOver = match$6[1];
+  var passOver = match$6[0];
+  var currentPassOver = function () {
+    var ids = passOverRef.current;
+    if (ids !== undefined) {
+      return ids;
+    }
+    var ids$1 = loadPassOver(data.id);
+    passOverRef.current = ids$1;
+    return ids$1;
+  };
+  var updatePassOver = function (ids) {
+    passOverRef.current = ids;
+    savePassOver(data.id, ids);
+    setPassOver(function (param) {
+          return ids;
+        });
+  };
+  React.useEffect((function () {
+          setPassOver(function (param) {
+                return currentPassOver();
+              });
+        }), [data.id]);
   var fromFragment = Core__Option.map(data.duprSubmissions, (function (rows) {
           return rows.map(function (r) {
                       return {
@@ -175,22 +236,38 @@ function DuprSubmissionPanel(props) {
           return "Sending";
         });
     commitSubmit({
-          eventId: data.id
+          eventId: data.id,
+          passOver: currentPassOver()
         }, undefined, undefined, undefined, (function (response, param) {
             var r = response.submitEventMatchesToDupr;
             Core__Option.forEach(r.submissions, (function (subs) {
-                    setLatest(function (param) {
-                          return subs.map(function (s) {
-                                      return {
-                                              identifier: s.identifier,
-                                              status: statusOf(s.status),
-                                              error: s.error,
-                                              winners: s.winners,
-                                              losers: s.losers,
-                                              score: s.score
-                                            };
-                                    });
+                    var rows = subs.map(function (s) {
+                          return {
+                                  identifier: s.identifier,
+                                  status: statusOf(s.status),
+                                  error: s.error,
+                                  winners: s.winners,
+                                  losers: s.losers,
+                                  score: s.score
+                                };
                         });
+                    setLatest(function (param) {
+                          return rows;
+                        });
+                    var held = Core__Array.filterMap(rows, (function (row) {
+                            if (row.status === "Blocked" || row.status === "Failed") {
+                              return row.identifier;
+                            }
+                            
+                          }));
+                    var ids = currentPassOver();
+                    var kept = ids.filter(function (id) {
+                          return held.includes(id);
+                        });
+                    if (kept.length !== ids.length) {
+                      return updatePassOver(kept);
+                    }
+                    
                   }));
             var match = Core__Option.flatMap(r.errors, (function (e) {
                     return e[0];
@@ -240,46 +317,6 @@ function DuprSubmissionPanel(props) {
           }
           
         }), [sendRequest]);
-  var withdraw = function (row) {
-    commitWithdraw({
-          eventId: data.id,
-          identifier: row.identifier
-        }, undefined, undefined, undefined, (function (response, param) {
-            var r = response.withdrawDuprMatch;
-            Core__Option.forEach(r.submissions, (function (subs) {
-                    setLatest(function (param) {
-                          return subs.map(function (s) {
-                                      return {
-                                              identifier: s.identifier,
-                                              status: statusOf(s.status),
-                                              error: s.error,
-                                              winners: s.winners,
-                                              losers: s.losers,
-                                              score: s.score
-                                            };
-                                    });
-                        });
-                  }));
-            var e = Core__Option.flatMap(r.errors, (function (e) {
-                    return e[0];
-                  }));
-            if (e !== undefined) {
-              return setPhase(function (param) {
-                          return {
-                                  TAG: "Refused",
-                                  _0: codeCopy(e.message)
-                                };
-                        });
-            } else {
-              return setPhase(function (param) {
-                          return {
-                                  TAG: "Sent",
-                                  _0: t`Withdrawn from DUPR.`
-                                };
-                        });
-            }
-          }), undefined, undefined);
-  };
   var describe = function (row) {
     var side = function (names) {
       if (names.length === 0) {
@@ -384,6 +421,14 @@ function DuprSubmissionPanel(props) {
                               role: "alert"
                             })
                     );
+                  var tmp$1;
+                  tmp$1 = confirming !== undefined ? (
+                      confirming.status === "Submitted" ? t`Withdraw this match from DUPR?` : t`Go on without this match?`
+                    ) : t`Go on without this match?`;
+                  var tmp$2;
+                  tmp$2 = confirming !== undefined ? (
+                      confirming.status === "Submitted" ? t`It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back.` : t`The matches waiting behind it are sent to DUPR now. This one stays here, and goes to DUPR once it can be sent, after the ones already there. You can undo this.`
+                    ) : t`The matches waiting behind it are sent to DUPR now. This one stays here, and goes to DUPR once it can be sent, after the ones already there. You can undo this.`;
                   return JsxRuntime.jsxs("div", {
                               children: [
                                 JsxRuntime.jsxs("div", {
@@ -436,9 +481,46 @@ function DuprSubmissionPanel(props) {
                                                                   children: describe(row),
                                                                   className: "font-medium text-slate-800 dark:text-gray-200"
                                                                 }),
-                                                            JsxRuntime.jsx("div", {
-                                                                  children: Core__Option.getOr(row.error, t`Not sent`),
-                                                                  className: "text-amber-800 dark:text-amber-300"
+                                                            JsxRuntime.jsxs("div", {
+                                                                  children: [
+                                                                    JsxRuntime.jsxs("div", {
+                                                                          children: [
+                                                                            JsxRuntime.jsx("div", {
+                                                                                  children: Core__Option.getOr(row.error, t`Not sent`),
+                                                                                  className: "text-amber-800 dark:text-amber-300"
+                                                                                }),
+                                                                            passOver.includes(row.identifier) ? JsxRuntime.jsx("div", {
+                                                                                    children: t`Not waited for: the matches after it are sent.`,
+                                                                                    className: "text-slate-500 dark:text-gray-400"
+                                                                                  }) : null
+                                                                          ]
+                                                                        }),
+                                                                    passOver.includes(row.identifier) ? JsxRuntime.jsx("button", {
+                                                                            children: t`Undo`,
+                                                                            className: "shrink-0 font-medium text-slate-600 hover:text-slate-800 disabled:opacity-50 dark:text-gray-300 dark:hover:text-gray-100",
+                                                                            disabled: phase === "Sending",
+                                                                            type: "button",
+                                                                            onClick: (function (param) {
+                                                                                updatePassOver(currentPassOver().filter(function (id) {
+                                                                                          return id !== row.identifier;
+                                                                                        }));
+                                                                              })
+                                                                          }) : JsxRuntime.jsx("button", {
+                                                                            children: t`Leave out`,
+                                                                            className: "shrink-0 font-medium text-slate-600 hover:text-slate-800 disabled:opacity-50 dark:text-gray-300 dark:hover:text-gray-100",
+                                                                            disabled: phase === "Sending",
+                                                                            type: "button",
+                                                                            onClick: (function (param) {
+                                                                                setConfirming(function (param) {
+                                                                                      return row;
+                                                                                    });
+                                                                                setConfirmOpen(function (param) {
+                                                                                      return true;
+                                                                                    });
+                                                                              })
+                                                                          })
+                                                                  ],
+                                                                  className: "flex items-start justify-between gap-3"
                                                                 })
                                                           ],
                                                           className: "rounded-lg bg-amber-50 px-3 py-2 text-xs dark:bg-amber-900/20"
@@ -484,10 +566,55 @@ function DuprSubmissionPanel(props) {
                                         className: "mt-3 text-xs"
                                       }) : null,
                                 JsxRuntime.jsx(ConfirmDialog.make, {
-                                      title: t`Withdraw this match from DUPR?`,
-                                      description: t`It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back.`,
+                                      title: tmp$1,
+                                      description: tmp$2,
                                       onConfirmed: (function () {
-                                          Core__Option.forEach(confirming, withdraw);
+                                          Core__Option.forEach(confirming, (function (row) {
+                                                  if (row.status === "Submitted") {
+                                                    commitWithdraw({
+                                                          eventId: data.id,
+                                                          identifier: row.identifier
+                                                        }, undefined, undefined, undefined, (function (response, param) {
+                                                            var r = response.withdrawDuprMatch;
+                                                            Core__Option.forEach(r.submissions, (function (subs) {
+                                                                    setLatest(function (param) {
+                                                                          return subs.map(function (s) {
+                                                                                      return {
+                                                                                              identifier: s.identifier,
+                                                                                              status: statusOf(s.status),
+                                                                                              error: s.error,
+                                                                                              winners: s.winners,
+                                                                                              losers: s.losers,
+                                                                                              score: s.score
+                                                                                            };
+                                                                                    });
+                                                                        });
+                                                                  }));
+                                                            var e = Core__Option.flatMap(r.errors, (function (e) {
+                                                                    return e[0];
+                                                                  }));
+                                                            if (e !== undefined) {
+                                                              return setPhase(function (param) {
+                                                                          return {
+                                                                                  TAG: "Refused",
+                                                                                  _0: codeCopy(e.message)
+                                                                                };
+                                                                        });
+                                                            } else {
+                                                              return setPhase(function (param) {
+                                                                          return {
+                                                                                  TAG: "Sent",
+                                                                                  _0: t`Withdrawn from DUPR.`
+                                                                                };
+                                                                        });
+                                                            }
+                                                          }), undefined, undefined);
+                                                    return ;
+                                                  } else {
+                                                    updatePassOver(currentPassOver().concat([row.identifier]));
+                                                    return send();
+                                                  }
+                                                }));
                                         }),
                                       setIsOpen: setConfirmOpen,
                                       isOpen: confirmOpen
@@ -506,6 +633,9 @@ export {
   SubmitMutation ,
   WithdrawMutation ,
   statusOf ,
+  passOverKey ,
+  loadPassOver ,
+  savePassOver ,
   make ,
 }
 /*  Not a pure module */

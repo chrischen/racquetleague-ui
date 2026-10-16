@@ -43,7 +43,8 @@ module Fragment = %relay(`
   }
 `)
 
-let isRestrictedRsvp = listType => listType != Some(0) && listType != None
+// A request waiting on the organizer. A declined invitation (4) is not one.
+let isRestrictedRsvp = listType => listType != Some(0) && listType != None && listType != Some(4)
 
 @react.component
 let make = (

@@ -370,6 +370,42 @@ let storedAnchors = (~camera: camera, names: array<(string, (float, float))>) =>
   JSON.stringifyAny({"width": frameWidth, "height": frameHeight, "placed": placed})
 }
 
+/** What the court detector would suggest for the baseline camera: every
+ landmark it sees, on the fitted court, in the `auto` state. */
+let suggestedCourt = (): DinkHunt.courtSuggestion => {
+  let scene = makeScene(~camera=baselineCamera)
+  let points =
+    KioskCourtCalib.anchors->Array.filterMap(((name, _)) =>
+      project(scene, KioskCourtCalib.worldOf(name))->Option.map(((x, y)): DinkHunt.suggestedCorner => {
+        name,
+        x,
+        y,
+        state: "auto",
+        conf: 0.9,
+        residualPx: 1.2,
+      })
+    )
+  {
+    ok: true,
+    found: true,
+    confidence: "high",
+    message: "Suggested court: 12 of 14 detections agree (spread 1.1px).",
+    width: frameWidth,
+    height: frameHeight,
+    points,
+  }
+}
+
+let noSuggestion = (): DinkHunt.courtSuggestion => {
+  ok: true,
+  found: false,
+  confidence: "low",
+  message: "No court found — too few landmarks detected.",
+  width: frameWidth,
+  height: frameHeight,
+  points: [],
+}
+
 /** A whole court anchored from behind the baseline: six points, hand-placed. */
 let anchoredCourt = () =>
   storedAnchors(
@@ -466,9 +502,11 @@ let useCameraAccess = (access: cameraAccess) =>
 
 /** How the sidecar answers: `#online` with fixture results; `#offline` as if
  nothing listens on :3003; `#rejectsCourt` refuses a calibration;
- `#noTestClip` has no test_challenge.mov; `#noBounces` finds nothing. */
+ `#noTestClip` has no test_challenge.mov; `#noBounces` finds nothing;
+ `#suggests` has the court detector find the court (every other mode answers
+ the suggestion request with "no court found", so stories open empty). */
 @genType
-type sidecar = [#online | #offline | #rejectsCourt | #noTestClip | #noBounces]
+type sidecar = [#online | #offline | #rejectsCourt | #noTestClip | #noBounces | #suggests]
 
 // The Challenge test clip: the rally rendered small and encoded to a file,
 // with the analysis the server would return for it.
@@ -574,8 +612,9 @@ let installSidecar: (
   unit => promise<blob>,
   bool => JSON.t,
   courtAnswer,
+  DinkHunt.courtSuggestion,
 ) => unit => unit = %raw(`
-  function (base, mode, makeClip, analysis, court) {
+  function (base, mode, makeClip, analysis, court, suggestion) {
     const original = window.fetch;
     const json = (body, status = 200) =>
       new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -591,6 +630,7 @@ let installSidecar: (
         return new Response(await clip, { status: 200 });
       }
       if (path.startsWith("/clips")) return json({ path: "clips/kiosk-story.mp4", calibrated: true });
+      if (path.startsWith("/court/suggest")) return json(suggestion);
       if (path.startsWith("/graphql")) {
         const query = JSON.parse(init?.body ?? "{}").query ?? "";
         if (query.includes("setKioskCourt")) return json({ data: { setKioskCourt: court } });
@@ -626,6 +666,7 @@ let useSidecar = (mode: sidecar) =>
         }
       | _ => {ok: true, solved: true, message: "Court saved; pose solved (reprojection 1.9 px)."}
       },
+      mode == #suggests ? suggestedCourt() : noSuggestion(),
     )
   )
 

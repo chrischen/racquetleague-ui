@@ -23,7 +23,10 @@
 //   Deleting a match DUPR holds withdraws it first. A match is held back
 //   when a player isn't linked (unlink yourself in settings to see it), it
 //   has no score (a winner picked by long press), a tied score, a winner
-//   under 6 points, or the same player on both sides.
+//   under 6 points, or the same player on both sides. Matches go oldest
+//   first, and the new matches after a held one wait for it (all but a
+//   scoreless one), until it is fixed or the panel leaves it out (its
+//   identifier in submitEventMatchesToDupr's passOver).
 //
 // Unlike most mock scenarios, these keep state between requests (your link,
 // joins, recorded matches, what DUPR holds) in the dev server's memory, per
@@ -131,12 +134,15 @@ function blockedReason(match, linkOf) {
   if (unlinked.length > 0) return `Not linked to DUPR: ${unlinked.join(", ")}`;
   // A winner picked without a score is recorded as 1 to -1: it counts for
   // pkuru's ratings, but DUPR needs the score.
-  if (!match.score || match.score.length !== 2 || match.score.some((s) => s < 0)) return "The match has no score";
+  if (!match.score || match.score.length !== 2 || match.score.some((s) => s < 0)) return NO_SCORE;
   if (match.score[0] === match.score[1]) return "DUPR does not accept a tied game";
   // DUPR rates a game only when its winner reaches 6 points.
   if (Math.max(...match.score.map(Math.round)) < 6) return "DUPR needs the winner to reach at least 6 points";
   return null;
 }
+
+const NO_SCORE = "The match has no score";
+const WAITING = "Waiting for an earlier match to go to DUPR first, so DUPR keeps the order";
 
 const nameOf = (id) => (id === mika.id ? mika.lineUsername : others[id]?.lineUsername ?? id);
 
@@ -296,9 +302,15 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
       });
   }
 
-  function send() {
+  function send(passOver = []) {
     const summary = { created: 0, updated: 0, withdrawn: 0, blocked: 0, failed: 0, unchanged: 0 };
-    for (const match of state.matches.values()) {
+    // Oldest first. Once a new match is held back (unless only for want of a
+    // score, which never goes to DUPR, or the panel left it out), the new
+    // matches after it wait for it: DUPR files a day's matches in the order
+    // they reach it.
+    let held = false;
+    const oldestFirst = [...state.matches.values()].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    for (const match of oldestFirst) {
       const existing = state.dupr.get(match.id);
       if (existing?.status === "withdrawn") {
         summary.unchanged++;
@@ -311,6 +323,10 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
         summary.unchanged++;
       } else if (reason) {
         state.dupr.set(match.id, { ...(existing ?? {}), identifier: `pkuru-${match.id}`, status: "blocked", error: reason });
+        summary.blocked++;
+        if (reason !== NO_SCORE && !existing?.matchCode && !passOver.includes(`pkuru-${match.id}`)) held = true;
+      } else if (!existing?.matchCode && held) {
+        state.dupr.set(match.id, { ...(existing ?? {}), identifier: `pkuru-${match.id}`, status: "blocked", error: WAITING });
         summary.blocked++;
       } else if (!existing?.matchCode) {
         state.dupr.set(match.id, {
@@ -439,17 +455,18 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
         }
         return { errors: null, deleted, locked: 0, keptInDupr: 0, keptSyncIds: [] };
       },
-      submitEventMatchesToDupr: (_source, { eventId }) => {
+      submitEventMatchesToDupr: (_source, { eventId, passOver }) => {
         if (eventId === `Event_${ladder.key}`) return refused("NOT_EVENT_OWNER");
         if (eventId !== MATCH_DAY_ID) return refused("EVENT_NOT_FOUND");
-        const summary = send();
+        const summary = send(passOver ?? []);
         return { errors: null, summary, submissions: rows() };
       },
-      // Withdrawn for good: DUPR won't take the identifier back.
+      // Withdrawn for good: DUPR won't take the identifier back. A match DUPR
+      // never had (held back or refused) is only marked, as on the server.
       withdrawDuprMatch: (_source, { eventId, identifier }) => {
         if (eventId !== MATCH_DAY_ID) return refused("NOT_EVENT_OWNER");
         const entry = [...state.dupr.entries()].find(([, s]) => s.identifier === identifier);
-        if (!entry || entry[1].status !== "submitted") return refused("SUBMISSION_NOT_FOUND");
+        if (!entry) return refused("SUBMISSION_NOT_FOUND");
         state.dupr.set(entry[0], { ...entry[1], status: "withdrawn", error: null });
         return {
           errors: null,

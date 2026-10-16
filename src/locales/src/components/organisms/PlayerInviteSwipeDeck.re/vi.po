@@ -105,10 +105,6 @@ msgstr "Hoàn toàn mới bắt đầu"
 msgid "Computed rating"
 msgstr "Xếp hạng được tính toán"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
-#~ msgid "Declared rating"
-#~ msgstr "Trình độ tự khai"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
 msgid "Everyone reviewed"
 msgstr "Đã xem tất cả"
@@ -142,10 +138,6 @@ msgstr "Mời {0}"
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:584
 msgid "Invite players"
 msgstr "Mời người chơi"
-
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
-#~ msgid "Invite to {0}"
-#~ msgstr "Mời vào {0}"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:269
 msgid "Invite to {eventTitle}"
@@ -207,10 +199,6 @@ msgstr "Giống lời mời trước của bạn. Hãy viết riêng cho họ."
 msgid "Self-rated"
 msgstr "Tự đánh giá"
 
-#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
-#~ msgid "Self-rating"
-#~ msgstr "Tự xếp hạng"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 msgid "Send invite"
 msgstr "Gửi lời mời"
@@ -246,3 +234,15 @@ msgstr "Đang chờ duyệt để tham gia"
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
 msgstr "Bọn mình thiếu một người — bạn tham gia được không?"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "Trình độ tự khai"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "Mời vào {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "Tự xếp hạng"

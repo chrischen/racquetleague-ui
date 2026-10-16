@@ -64,6 +64,9 @@ module EventQuery = %relay(`
         slug
       }
       chargesEnabled
+      # Card brands the organizer's account can't be charged on: a saved card
+      # of one of them doesn't hold a spot, so the card form opens instead.
+      blockedCardBrands
       club {
         id
         name
@@ -675,6 +678,8 @@ module Inner = {
     let (savedCardError, setSavedCardError) = React.useState(() => None)
     let (confirmPaymentMethod, _confirmingMethod) = ConfirmPaymentMethodMutation.use()
     let (confirmPayment, _confirming) = ConfirmPaymentMutation.use()
+    // The card form, once the server has an intent for it: (client secret,
+    // connected account, RSVP id, why it opened).
     let (paymentClientSecret, setPaymentClientSecret) = React.useState(() => None)
     let (authenticatePayment, authenticating) = AuthenticatePaymentMutation.use()
     let (confirmAuthentication, confirmingAuthentication) = ConfirmAuthenticationMutation.use()
@@ -740,10 +745,14 @@ module Inner = {
         : []
     let isFull = maxRsvps > 0 && confirmedPlayers->Array.length >= maxRsvps
 
-    // Find the viewer's own RSVP node (for payment status)
+    // Find the viewer's own RSVP node (for payment status). An invitation
+    // they declined (listType 4) is no RSVP: only an admin is sent theirs,
+    // and to them the page offers Join like anyone's.
     let viewerRsvpNode =
       viewerUser->Option.flatMap(vu =>
-        allRsvpNodes->Array.find(n => n.user->Option.map(u => u.id == vu.id)->Option.getOr(false))
+        allRsvpNodes->Array.find(n =>
+          n.user->Option.map(u => u.id == vu.id)->Option.getOr(false) && n.listType != Some(4)
+        )
       )
 
     // Unpaid: viewer is joined, event has a price, viewer is not in Going list, and has no payment
@@ -810,24 +819,53 @@ module Inner = {
     // (chargeRsvpPayment), for payment methods that cannot be saved.
     let savedCardFlow = true
     let paymentMode = savedCardFlow ? StripePaymentEmbed.Setup : StripePaymentEmbed.Payment
-    // The fee the organizer will charge, as the sticky footer formats it.
+    // The fee the organizer will charge, as the sticky footer formats it, for
+    // the card sheet and the 3-D Secure modal. Both open only on a priced
+    // event, so the fallback for a free one is never shown.
     let amountLabel = {
       let currencyStr =
         eventCurrency->Option.map(PaymentIndicator.getCurrencySymbol)->Option.getOr("¥")
-      event.price->Option.map(p => currencyStr ++ Int.toString(p))
+      currencyStr ++ Int.toString(event.price->Option.getOr(0))
     }
     // A priced event with the payment gate on and no card on file: the card
     // form opens as soon as the join lands, rather than after a second click.
     // With a card on file the footer's unpaid state offers the one-click
     // join instead, where the player can also switch cards.
-    let hasCardOnFile = savedCardFlow && viewer->Option.flatMap(v => v.savedCard)->Option.isSome
+    // The card on file, if the organizer's account can take its brand; a
+    // card it can't take is `refusedCard`, which the footer explains and
+    // replaces through the card form instead of a one-click join.
+    let savedCardOnFile = viewer->Option.flatMap(v => v.savedCard)
+    let cardBrandBlocked = brand => event.blockedCardBrands->Array.includes(brand)
+    let usableCard = savedCardOnFile->Option.filter(c => !cardBrandBlocked(c.brand))
+    let refusedCard = savedCardOnFile->Option.filter(c => cardBrandBlocked(c.brand))
+    let hasCardOnFile = savedCardFlow && usableCard->Option.isSome
     let cardRequiredOnJoin = isPaidEvent && requiresPaymentGate && !hasCardOnFile
+    // The language the brand list is joined in ("JCB, Diners Club, or Discover").
+    let {lang} = React.useContext(LangProvider.LocaleContext.context)
+    let blockedBrandNames =
+      event.blockedCardBrands->Array.map(CardBrand.displayName)->CardBrand.listNames(lang)
+    // A refusal from the server (the page's list was stale, or a card typed
+    // into the form is a blocked brand), in words; anything else as sent.
+    let paymentErrorText = (message: string) =>
+      switch CardBrand.refusedBrandOf(message) {
+      | Some(brand) =>
+        let refusedName = CardBrand.displayName(brand)
+        ts`This organizer can't take ${refusedName} cards. Save a different card to hold your spot.`
+      | None => message
+      }
 
     // Starts the card setup (or the immediate charge) for an RSVP and opens
     // the Stripe form on its client secret. The RSVP id travels with the
     // secret so the confirm step never depends on the RSVP having reached
     // the page's query data, which it hasn't right after a join.
-    let startPayment = (rsvpId: string) =>
+    let startPayment = (rsvpId: string) => {
+      // A player whose charge was declined (3) or is waiting on their bank
+      // (6) already holds the spot and is replacing the card; anyone else is
+      // putting a card on file to claim it.
+      let purpose = switch viewerRsvpNode {
+      | Some({payment: Some({status: 3 | 6})}) => StripePaymentEmbed.ReplaceCard
+      | _ => StripePaymentEmbed.ClaimSpot
+      }
       if savedCardFlow {
         // Always on the platform account: connectedAccountId is null.
         setupPaymentMethod(~variables={rsvpId: rsvpId}, ~onCompleted=(response, _) =>
@@ -837,6 +875,7 @@ module Inner = {
               secret,
               response.setupRsvpPaymentMethod.connectedAccountId,
               rsvpId,
+              purpose,
             )))
           | None =>
             // Nothing to show: the server recorded a setup Stripe had
@@ -853,11 +892,13 @@ module Inner = {
               secret,
               response.chargeRsvpPayment.connectedAccountId,
               rsvpId,
+              purpose,
             )))
           | None => ()
           }
         )->RescriptRelay.Disposable.ignore
       }
+    }
 
     // Opens the 3-D Secure step the server handed out, if any — or moves an
     // open modal onto it. No step means the payment went through: the
@@ -1098,9 +1139,14 @@ module Inner = {
           isWaitlisted={isViewerWaitlisted}
           isPending={isViewerPending}
           isUnpaid
-          savedCard=?{viewer
-          ->Option.flatMap(v => v.savedCard)
-          ->Option.map(c => {EventStickyFooter.brand: c.brand, last4: c.last4})}
+          savedCard=?{usableCard->Option.map(c => {
+            EventStickyFooter.brand: c.brand,
+            last4: c.last4,
+          })}
+          refusedCard=?{refusedCard->Option.map(c => {
+            EventStickyFooter.brand: c.brand,
+            last4: c.last4,
+          })}
           usingSavedCard
           ?savedCardError
           onUseSavedCard={() =>
@@ -1111,7 +1157,7 @@ module Inner = {
                 | Some(errors) =>
                   errors
                   ->Array.get(0)
-                  ->Option.forEach(e => setSavedCardError(_ => Some(e.message)))
+                  ->Option.forEach(e => setSavedCardError(_ => Some(paymentErrorText(e.message))))
                 | None => ()
                 }
               )->RescriptRelay.Disposable.ignore
@@ -1139,6 +1185,7 @@ module Inner = {
           charging={charging || settingUp}
           savedCardFlow
           fullWidth=asPage
+          isInvited=isViewerInvited
           chat={chatInFooter
             ? <PkEventMessages.FooterChat queryRef=queryFragmentRefs eventId=event.id />
             : React.null}
@@ -1153,17 +1200,30 @@ module Inner = {
             viewerRsvpNode->Option.forEach(rsvp => startAuthentication(rsvp.id))}
         />
         {switch paymentClientSecret {
-        | Some((secret, accountId, rsvpId)) =>
+        | Some((secret, accountId, rsvpId, purpose)) =>
           <StripePaymentEmbed
             clientSecret=secret
             stripeAccountId=?accountId
             mode=paymentMode
-            ?amountLabel
+            purpose
+            amountLabel
+            brandNote=?{event.blockedCardBrands->Array.length > 0
+              ? Some(ts`This organizer can't take ${blockedBrandNames} cards.`)
+              : None}
             onSuccess={intentId => {
               setPaymentClientSecret(_ => None)
               if savedCardFlow {
+                setSavedCardError(_ => None)
                 confirmPaymentMethod(
                   ~variables={rsvpId, setupIntentId: intentId},
+                  ~onCompleted=(response, _) =>
+                    switch response.confirmRsvpPaymentMethod.errors {
+                    | Some(errors) =>
+                      errors
+                      ->Array.get(0)
+                      ->Option.forEach(e => setSavedCardError(_ => Some(paymentErrorText(e.message))))
+                    | None => ()
+                    },
                 )->RescriptRelay.Disposable.ignore
               } else {
                 confirmPayment(
@@ -1181,7 +1241,7 @@ module Inner = {
             step
             clientSecret=secret
             stripeAccountId=?accountId
-            ?amountLabel
+            amountLabel
             onSuccess={intentId => {
               setAuthenticationSecret(_ => None)
               let variables: PkEventPageConfirmAuthenticationMutation_graphql.Types.variables = switch step {

@@ -10,7 +10,15 @@
    may send: a club's full members sync results to pkuru, but DUPR results
    are the owners'. Anyone else gets a note instead, and sends nothing: they
    sync, then export the history for an owner, who imports it and sends. An
-   owner's send covers every synced match, whoever synced it. */
+   owner's send covers every synced match, whoever synced it.
+
+   New matches reach DUPR in the order they were played: one held back or
+   refused holds back the new matches after it, since DUPR files a day's
+   matches in the order they arrive. The owner fixes it here and syncs, or
+   leaves it out — stops waiting for it — and the ones behind it go; it is
+   still sent itself once it can be. Which matches were left out is this
+   browser's to remember: every send passes them along (`passOver`), and the
+   server keeps no mark, so Undo only forgets one. */
 
 module Fragment = %relay(`
   fragment DuprSubmissionPanel_event on Event {
@@ -27,8 +35,8 @@ module Fragment = %relay(`
 `)
 
 module SubmitMutation = %relay(`
-  mutation DuprSubmissionPanelSubmitMutation($eventId: ID!) {
-    submitEventMatchesToDupr(eventId: $eventId) {
+  mutation DuprSubmissionPanelSubmitMutation($eventId: ID!, $passOver: [String!]) {
+    submitEventMatchesToDupr(eventId: $eventId, passOver: $passOver) {
       summary {
         created
         updated
@@ -93,6 +101,34 @@ let statusOf = (s: RelaySchemaAssets_graphql.enum_DuprSubmissionStatus) =>
 
 type phase = Idle | Sending | Sent(string) | Refused(string)
 
+/* The held-back matches this browser left out, by identifier, per event.
+   Reading or writing may throw (private mode, blocked storage): then the
+   list lasts until the page is reloaded. */
+@val @scope("localStorage") external lsGetItem: string => Js.Nullable.t<string> = "getItem"
+@val @scope("localStorage") external lsSetItem: (string, string) => unit = "setItem"
+@val @scope("localStorage") external lsRemoveItem: string => unit = "removeItem"
+
+let passOverKey = eventId => "dupr_pass_over:" ++ eventId
+
+let loadPassOver = (eventId): array<string> =>
+  try {
+    switch lsGetItem(passOverKey(eventId))->Js.Nullable.toOption {
+    | Some(ids) => ids->String.split(",")->Array.filter(id => id != "")
+    | None => []
+    }
+  } catch {
+  | _ => []
+  }
+
+let savePassOver = (eventId, ids: array<string>) =>
+  try {
+    ids->Array.length == 0
+      ? lsRemoveItem(passOverKey(eventId))
+      : lsSetItem(passOverKey(eventId), ids->Array.join(","))
+  } catch {
+  | _ => ()
+  }
+
 @react.component
 let make = (
   ~event,
@@ -116,6 +152,29 @@ let make = (
      by the underlying Alert), so the row it is about is kept alongside. */
   let (confirmOpen, setConfirmOpen) = React.useState(() => false)
   let (confirming, setConfirming) = React.useState((): option<row> => None)
+
+  /* The left-out list. The ref is what sends read, loaded on first use (there
+     is no localStorage while rendering on the server); the state mirrors it
+     for display. */
+  let passOverRef = React.useRef((None: option<array<string>>))
+  let (passOver, setPassOver) = React.useState((): array<string> => [])
+  let currentPassOver = () =>
+    switch passOverRef.current {
+    | Some(ids) => ids
+    | None =>
+      let ids = loadPassOver(data.id)
+      passOverRef.current = Some(ids)
+      ids
+    }
+  let updatePassOver = (ids: array<string>) => {
+    passOverRef.current = Some(ids)
+    savePassOver(data.id, ids)
+    setPassOver(_ => ids)
+  }
+  React.useEffect1(() => {
+    setPassOver(_ => currentPassOver())
+    None
+  }, [data.id])
 
   let fromFragment =
     data.duprSubmissions->Option.map(rows =>
@@ -145,21 +204,30 @@ let make = (
   let send = () => {
     setPhase(_ => Sending)
     commitSubmit(
-      ~variables={eventId: data.id},
+      ~variables={eventId: data.id, passOver: currentPassOver()},
       ~onCompleted=(response, _) => {
         let r = response.submitEventMatchesToDupr
-        r.submissions->Option.forEach(subs =>
-          setLatest(_ => Some(
-            subs->Array.map(s => {
-              identifier: s.identifier,
-              status: statusOf(s.status),
-              error: s.error,
-              winners: s.winners,
-              losers: s.losers,
-              score: s.score,
-            }),
-          ))
-        )
+        r.submissions->Option.forEach(subs => {
+          let rows = subs->Array.map(s => {
+            identifier: s.identifier,
+            status: statusOf(s.status),
+            error: s.error,
+            winners: s.winners,
+            losers: s.losers,
+            score: s.score,
+          })
+          setLatest(_ => Some(rows))
+          // Forget the ones no longer held back: sent, or deleted here.
+          let held =
+            rows->Array.filterMap(row =>
+              row.status == Blocked || row.status == Failed ? Some(row.identifier) : None
+            )
+          let ids = currentPassOver()
+          let kept = ids->Array.filter(id => held->Array.includes(id))
+          if kept->Array.length != ids->Array.length {
+            updatePassOver(kept)
+          }
+        })
         switch (r.errors->Option.flatMap(e => e->Array.get(0)), r.summary) {
         | (Some(e), _) => setPhase(_ => Refused(codeCopy(e.message)))
         | (None, Some(s)) =>
@@ -215,6 +283,14 @@ let make = (
         }
       },
     )->RescriptRelay.Disposable.ignore
+
+  // Stop waiting for a held-back match, and send the ones behind it.
+  let leaveOut = (row: row) => {
+    updatePassOver(currentPassOver()->Array.concat([row.identifier]))
+    send()
+  }
+  let undoLeaveOut = (row: row) =>
+    updatePassOver(currentPassOver()->Array.filter(id => id != row.identifier))
 
   let describe = (row: row) => {
     let side = names => names->Array.length == 0 ? "?" : names->Array.join(" & ")
@@ -322,8 +398,35 @@ let make = (
                     <div className="font-medium text-slate-800 dark:text-gray-200">
                       {describe(row)->React.string}
                     </div>
-                    <div className="text-amber-800 dark:text-amber-300">
-                      {row.error->Option.getOr(ts`Not sent`)->React.string}
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-amber-800 dark:text-amber-300">
+                          {row.error->Option.getOr(ts`Not sent`)->React.string}
+                        </div>
+                        {passOver->Array.includes(row.identifier)
+                          ? <div className="text-slate-500 dark:text-gray-400">
+                              {t`Not waited for: the matches after it are sent.`}
+                            </div>
+                          : React.null}
+                      </div>
+                      {passOver->Array.includes(row.identifier)
+                        ? <button
+                            type_="button"
+                            disabled={phase == Sending}
+                            onClick={_ => undoLeaveOut(row)}
+                            className="shrink-0 font-medium text-slate-600 hover:text-slate-800 disabled:opacity-50 dark:text-gray-300 dark:hover:text-gray-100">
+                            {t`Undo`}
+                          </button>
+                        : <button
+                            type_="button"
+                            disabled={phase == Sending}
+                            onClick={_ => {
+                              setConfirming(_ => Some(row))
+                              setConfirmOpen(_ => true)
+                            }}
+                            className="shrink-0 font-medium text-slate-600 hover:text-slate-800 disabled:opacity-50 dark:text-gray-300 dark:hover:text-gray-100">
+                            {t`Leave out`}
+                          </button>}
                     </div>
                   </li>
                 )
@@ -359,11 +462,20 @@ let make = (
               </details>
             : React.null}
           <ConfirmDialog
-            title={t`Withdraw this match from DUPR?`}
-            description={t`It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back.`}
+            title={switch confirming {
+            | Some({status: Submitted}) => t`Withdraw this match from DUPR?`
+            | _ => t`Go on without this match?`
+            }}
+            description={switch confirming {
+            | Some({status: Submitted}) =>
+              t`It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back.`
+            | _ =>
+              t`The matches waiting behind it are sent to DUPR now. This one stays here, and goes to DUPR once it can be sent, after the ones already there. You can undo this.`
+            }}
             isOpen=confirmOpen
             setIsOpen=setConfirmOpen
-            onConfirmed={() => confirming->Option.forEach(withdraw)}
+            onConfirmed={() =>
+              confirming->Option.forEach(row => row.status == Submitted ? withdraw(row) : leaveOut(row))}
           />
         </div>}
     </WaitForMessages>

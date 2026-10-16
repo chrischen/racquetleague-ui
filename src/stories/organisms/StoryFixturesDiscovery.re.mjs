@@ -213,6 +213,17 @@ function $$event(id, title, date, start, hours, venue, club, max, joiners, boost
             user: viewerAsUser
           };
   };
+  var viewerRsvpStatus = joiners.includes("ViewerPending") ? "Pending" : Core__Option.map(Core__Array.findIndexOpt(joiners.filter(function (j) {
+                  return j !== "ViewerPending";
+                }), (function (j) {
+                return j === "Viewer";
+              })), (function (place) {
+            if (max !== undefined && place >= max) {
+              return "Waitlist";
+            } else {
+              return "Joined";
+            }
+          }));
   return {
           id: id,
           title: title,
@@ -229,7 +240,8 @@ function $$event(id, title, date, start, hours, venue, club, max, joiners, boost
           tags: tags,
           cancelDeadline: Js_null.fromOption(Core__Option.map(cancelHours, (function (h) {
                       return Math.imul(h, 3600000);
-                    })))
+                    }))),
+          viewerRsvpStatus: Js_null.fromOption(viewerRsvpStatus)
         };
 }
 

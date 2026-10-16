@@ -55,6 +55,7 @@ module Query = %relay(`
       chargesEnabled
       exemptMembersFromPayment
       eventsInboxAddress
+      eventsForwardingAddress
       viewerMembership { status isAdmin isOwner }
       stats {
         totalMembers
@@ -342,7 +343,9 @@ module EventList = {
     open Lingui.Util
     let ts = Lingui.UtilString.t
     let intl = ReactIntl.useIntl()
-    let setup = EventsListUtils.makeBucketSetup()
+    // The region's zone, as PkEventsList: weekday and date agree.
+    let {timezone} = React.useContext(LangProvider.LocaleContext.context)
+    let setup = EventsListUtils.makeBucketSetup(~timeZone=timezone)
 
     let formatDate = (date: Js.Date.t): string =>
       intl->ReactIntl.Intl.formatDateWithOptions(
@@ -544,11 +547,11 @@ let make = () => {
   // The last failure from the Payments card, shown under the toggle.
   let (paymentsError, setPaymentsError) = React.useState(() => None)
   // "Copied!" on the booking-email card, for a moment after copying.
-  let (inboxCopied, setInboxCopied) = React.useState(() => false)
+  let (copiedAddress, setCopiedAddress) = React.useState((): option<string> => None)
   let copyInboxAddress = (address: string) => {
     writeText(address)->ignore
-    setInboxCopied(_ => true)
-    let _ = Js.Global.setTimeout(() => setInboxCopied(_ => false), 2000)
+    setCopiedAddress(_ => Some(address))
+    let _ = Js.Global.setTimeout(() => setCopiedAddress(_ => None), 2000)
   }
 
   let handleToggleExemptMembers = (clubId: string, next: bool) => {
@@ -735,33 +738,63 @@ let make = () => {
             | Some(stats) => <StatsGrid stats />
             | None => React.null
             }}
-            // The club's booking email: the server only returns it to owners
-            // and admins, and only once inbound email is configured.
-            {switch club.eventsInboxAddress {
-            | Some(address) if viewerIsAdmin || viewerIsOwner =>
-              <section className={cardClass ++ " p-4"}>
-                <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                  {t`Booking email`}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                  {t`Forward court booking confirmations to this address, or give it to a booking site in place of an email, and each booking becomes an event in this club. Members who forward from their own email are listed as the booker; anything else is credited to the club owner.`}
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <code
-                    className="select-all rounded-lg bg-gray-100 px-3 py-2 font-mono text-sm text-gray-900 dark:bg-[#2a2b30] dark:text-gray-100">
-                    {address->React.string}
-                  </code>
-                  <button
-                    type_="button"
-                    className=secondaryAction
-                    onClick={_ => copyInboxAddress(address)}>
-                    <Lucide.Copy size=13 \"aria-hidden"="true" />
-                    {inboxCopied ? t`Copied!` : t`Copy`}
-                  </button>
+            // The club's booking emails, like a user's chris@ and personal
+            // address: one to forward to from your own email, one signed for
+            // booking sites. The server only returns them to the owner and
+            // full members; the signed one also needs inbound email set up.
+            {
+              let addressRow = (~icon, ~text, address) =>
+                <div className="mt-3 flex items-start gap-2">
+                  {icon}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                      {text}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <code
+                        className="select-all break-all rounded-lg bg-gray-100 px-3 py-2 font-mono text-sm text-gray-900 dark:bg-[#2a2b30] dark:text-gray-100">
+                        {address->React.string}
+                      </code>
+                      <button
+                        type_="button"
+                        className=secondaryAction
+                        onClick={_ => copyInboxAddress(address)}>
+                        <Lucide.Copy size=13 \"aria-hidden"="true" />
+                        {copiedAddress == Some(address) ? t`Copied!` : t`Copy`}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </section>
-            | _ => React.null
-            }}
+              let iconClass = "mt-0.5 flex-shrink-0 text-gray-400"
+              switch (club.eventsForwardingAddress, club.eventsInboxAddress) {
+              | (None, None) => React.null
+              | (forwarding, inbox) if viewerIsAdmin || viewerIsOwner =>
+                <section className={cardClass ++ " p-4"}>
+                  <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {t`Booking email`}
+                  </h2>
+                  {forwarding
+                  ->Option.map(address =>
+                    addressRow(
+                      ~icon=<Lucide.Forward size=16 className=iconClass \"aria-hidden"="true" />,
+                      ~text=t`Forward court booking confirmations from your own email to this address, and each booking becomes an event in this club with you as its booker. Only the club's owner and full members can add events this way.`,
+                      address,
+                    )
+                  )
+                  ->Option.getOr(React.null)}
+                  {inbox
+                  ->Option.map(address =>
+                    addressRow(
+                      ~icon=<Lucide.AtSign size=16 className=iconClass \"aria-hidden"="true" />,
+                      ~text=t`Or give this address to a booking site in place of an email, and its confirmations become events in this club, credited to the club owner. Anyone who has it can add events, so share it only with people you trust.`,
+                      address,
+                    )
+                  )
+                  ->Option.getOr(React.null)}
+                </section>
+              | _ => React.null
+              }
+            }
             // Payments: owner-only. Fees for this club's events always charge to
             // the owner's connected Stripe account; the one setting is whether
             // members are exempt. Without a connected account the club is in

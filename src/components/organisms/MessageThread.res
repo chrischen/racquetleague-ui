@@ -453,41 +453,18 @@ module Composer = {
       | Some(eventId) => <AboutEvent eventId />
       | None => React.null
       }}
-      <div className="flex items-end gap-2">
-        <label htmlFor=fieldId className="sr-only">
-          {(replyTo->Option.isSome ? ts`Reply to ${name}` : ts`Write a message`)->React.string}
-        </label>
-        <textarea
-          id=fieldId
-          value=body
-          maxLength
-          rows=1
-          placeholder={replyTo->Option.isSome ? ts`Write a reply` : ts`Write a message`}
-          onChange={e => {
-            let value = (e->ReactEvent.Form.target)["value"]
-            setBody(_ => value)
-          }}
-          onKeyDown={e =>
-            // Cmd/Ctrl+Enter sends; plain Enter is a new line.
-            if (
-              e->ReactEvent.Keyboard.key == "Enter" &&
-                (e->ReactEvent.Keyboard.metaKey || e->ReactEvent.Keyboard.ctrlKey)
-            ) {
-              e->ReactEvent.Keyboard.preventDefault
-              submit()
-            }}
-          className="min-h-10 min-w-0 flex-1 resize-none rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/30 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100"
-        />
-        <button
-          type_="submit"
-          disabled={!canSend}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:cursor-not-allowed disabled:opacity-40">
-          <Lucide.Send size=14 \"aria-hidden"="true" />
-          <span className="hidden sm:inline">
-            {(inFlight ? ts`Sending` : ts`Send`)->React.string}
-          </span>
-        </button>
-      </div>
+      <ChatComposer
+        id=fieldId
+        label={replyTo->Option.isSome ? ts`Reply to ${name}` : ts`Write a message`}
+        value=body
+        onChange={value => setBody(_ => value)}
+        onSend=submit
+        canSend
+        placeholder={replyTo->Option.isSome ? ts`Write a reply` : ts`Write a message`}
+        sendLabel={inFlight ? ts`Sending` : ts`Send`}
+        busy=inFlight
+        maxLength
+      />
       {switch error {
       | Some(message) =>
         <p className="mt-2 text-xs text-red-600 dark:text-red-400"> {message->React.string} </p>

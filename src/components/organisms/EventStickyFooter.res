@@ -19,6 +19,8 @@ module JoinEventMutation = %relay(`
           }
         }
       }
+      # Refreshes the viewer's badge on this event's row in the events list.
+      event { id viewerRsvpStatus }
       errors { message }
     }
   }
@@ -28,6 +30,7 @@ module LeaveEventMutation = %relay(`
   mutation EventStickyFooterLeaveMutation($connections: [ID!]!, $eventId: ID!) {
     leaveEvent(eventId: $eventId) {
       eventIds @deleteEdge(connections: $connections)
+      event { id viewerRsvpStatus }
       errors { message }
     }
   }
@@ -93,6 +96,10 @@ let make = (
   // The viewer's card on file, if any: offered as a one-click join in place
   // of the Stripe form. The form stays reachable as "use a different card".
   ~savedCard: option<savedCardShape>=?,
+  // The card on file when the organizer's account can't take its brand
+  // (Event.blockedCardBrands): it is not offered as a one-click join; the
+  // footer says why and asks for a different card.
+  ~refusedCard: option<savedCardShape>=?,
   ~usingSavedCard: bool=false,
   ~savedCardError: option<string>=?,
   ~onUseSavedCard: unit => unit=() => (),
@@ -145,6 +152,9 @@ let make = (
   // Rendered as a page rather than in the drawer: no rounded top, since the
   // bar meets the edges of the viewport.
   ~fullWidth: bool=false,
+  // The viewer holds an invitation they haven't answered: Claim spot accepts
+  // it, and Decline turns it down (DeclineInviteDialog).
+  ~isInvited: bool=false,
 ) => {
   let ts = Lingui.UtilString.t
   let {pathname} = Router.useLocation()
@@ -158,6 +168,7 @@ let make = (
     ~hasComputedRating,
   )
   let (showLeaveConfirm, setShowLeaveConfirm) = React.useState(() => false)
+  let (showDecline, setShowDecline) = React.useState(() => false)
   // Why DUPR won't take the viewer, while the gate is open.
   let (duprGate, setDuprGate) = React.useState((): option<DuprJoinGate.reason> => None)
 
@@ -170,8 +181,12 @@ let make = (
     leaveEvent(~variables={eventId: event.id, connections: [connectionId]})->ignore
   }
 
+  // Only a player who holds a spot gives one up by leaving; a request still
+  // waiting on a card or on the organizer, or a place on the waitlist, is
+  // withdrawn without the warning about the next person taking the spot.
+  let holdsSpot = isJoined && !isWaitlisted && !isPending && !isUnpaid
   let doLeave = () => {
-    if waitlistCount > 0 {
+    if holdsSpot && waitlistCount > 0 {
       setShowLeaveConfirm(_ => true)
     } else {
       performLeave()
@@ -367,6 +382,18 @@ let make = (
                   </Row>
                 | None => React.null
                 }}
+                // A different card the organizer can't take, from "Use a
+                // different card".
+                {switch savedCardError {
+                | Some(message) =>
+                  <Row className="bg-white dark:bg-[#1e1f23]" inner="px-5 pb-2">
+                    <span
+                      className="font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight">
+                      {message->React.string}
+                    </span>
+                  </Row>
+                | None => React.null
+                }}
               </>
             } else if cardDeclined {
               // State: the organizer's charge was declined. The spot is kept
@@ -415,6 +442,17 @@ let make = (
                     }}
                   </button>
                 </Row>
+                // A different card the organizer can't take either.
+                {switch savedCardError {
+                | Some(message) =>
+                  <Row className="bg-white dark:bg-[#1e1f23]" inner="px-5 pb-2">
+                    <span
+                      className="font-mono text-[10px] text-red-500 dark:text-red-400 leading-tight">
+                      {message->React.string}
+                    </span>
+                  </Row>
+                | None => React.null
+                }}
               </>
             } else if isUnpaid {
               // State 2: Unpaid — a card (or payment) is required to confirm
@@ -423,6 +461,11 @@ let make = (
               // get the form straight after joining (onJoinedNeedsCard) and
               // only land here if they dismissed it.
               let cardOnFile = savedCardFlow ? savedCard : None
+              // The fee, as the card sheet names it. Its own binding: a
+              // repeated `let` compiles to a `$1` name Lingui cannot use.
+              let unpaidFee =
+                event.currency->Option.map(PaymentIndicator.getCurrencySymbol)->Option.getOr("¥") ++
+                Int.toString(event.price->Option.getOr(0))
               <>
                 <Row
                   className="bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200/60 dark:border-amber-800/30"
@@ -433,40 +476,58 @@ let make = (
                   <span
                     className="font-mono text-[11px] font-medium text-amber-700 dark:text-amber-300 leading-tight">
                     {if savedCardFlow {
-                      t`Card required to confirm your spot`
+                      t`A card is required to hold your spot`
                     } else {
                       t`Payment required to confirm your spot`
                     }}
                   </span>
                 </Row>
+                // The same explanation the card sheet gives, for a player who
+                // dismissed it: the fee, and that nothing is charged yet.
                 {savedCardFlow
                   ? <Row
                       className="bg-amber-50/50 dark:bg-amber-900/10 border-b border-amber-200/40 dark:border-amber-800/20"
                       inner="px-5 py-2">
                       <span
                         className="font-mono text-[10px] text-amber-600 dark:text-amber-400 leading-tight">
-                        {switch cardOnFile {
-                        | Some(card) =>
+                        {switch (cardOnFile, refusedCard) {
+                        | (Some(card), _) =>
                           let cardLabel =
                             card.brand->String.toUpperCase ++ " •••• " ++ card.last4
 
                           (
-                            ts`Card on file: ${cardLabel}. Nothing is charged now — the organizer charges the fee after the event.`
+                            ts`Card on file: ${cardLabel}. Nothing is charged now: the organizer charges ${unpaidFee} after the event.`
                           )->React.string
-                        | None =>
-                          t`Your card is saved now, not charged — the organizer charges the fee after the event.`
+                        | (None, Some(refused)) =>
+                          // Named apart from cardLabel above: a repeated let
+                          // compiles to a `$1` name Lingui cannot use.
+                          let refusedLabel =
+                            refused.brand->String.toUpperCase ++ " •••• " ++ refused.last4
+                          let refusedBrand = CardBrand.displayName(refused.brand)
+                          (
+                            ts`Your saved card (${refusedLabel}) can't be used here: this organizer can't take ${refusedBrand} cards. Save a different card to hold your spot; the organizer charges ${unpaidFee} after the event.`
+                          )->React.string
+                        | (None, None) =>
+                          t`This event has a ${unpaidFee} fee. Saving a card does not charge it: the organizer charges the fee after the event.`
                         }}
+                        {" "->React.string}
+                        // The card is one way to settle the fee: a player who
+                        // paid the organizer some other way is moved onto the
+                        // going list by hand (RsvpOptions' Approve).
+                        {t`If you have paid another way, the organizer can approve your request manually.`}
                       </span>
                     </Row>
                   : React.null}
                 <Row
                   className="bg-white dark:bg-[#1e1f23]"
                   inner="px-5 py-3 flex items-center justify-between gap-2">
+                  // The join is a request until a card confirms it, so
+                  // backing out withdraws it rather than cancelling a spot.
                   <button
                     disabled={leaving}
                     onClick={_ => doLeave()}
                     className="font-mono text-[11px] text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed">
-                    {(leaving ? ts`Cancelling...` : ts`Cancel RSVP`)->React.string}
+                    {(leaving ? ts`Withdrawing...` : ts`Withdraw request`)->React.string}
                   </button>
                   <div className="flex items-center gap-3 flex-shrink-0">
                     {switch cardOnFile {
@@ -494,6 +555,8 @@ let make = (
                         t`Join with saved card`
                       } else if charging {
                         (ts`Loading...`)->React.string
+                      } else if savedCardFlow && refusedCard->Option.isSome {
+                        t`Save a different card`
                       } else if savedCardFlow {
                         t`Save card`
                       } else {
@@ -539,7 +602,7 @@ let make = (
                     </span>
                     <span
                       className="block text-[10px] text-gray-500 dark:text-gray-400 normal-case tracking-normal truncate">
-                      {(ts`Your RSVP is awaiting admin approval`)->React.string}
+                      {(ts`Your request is waiting for the organizer's approval`)->React.string}
                     </span>
                   </div>
                 </div>
@@ -547,7 +610,7 @@ let make = (
                   className="px-4 py-2 text-sm font-medium rounded-md transition-colors border flex-shrink-0 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 hover:text-red-600 dark:hover:text-red-400"
                   disabled={leaving}
                   onClick={_ => doLeave()}>
-                  {(leaving ? ts`Withdrawing...` : ts`Withdraw RSVP`)->React.string}
+                  {(leaving ? ts`Withdrawing...` : ts`Withdraw request`)->React.string}
                 </button>
               </Row>
             } else if isJoined {
@@ -706,6 +769,15 @@ let make = (
                       ))->React.string}
                     </span>
                   </div>
+                  <div className="flex items-center gap-2.5">
+                  {isInvited
+                    ? <button
+                        className="px-4 py-2 text-sm font-semibold rounded-md transition-colors border bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30]"
+                        disabled={joining}
+                        onClick={_ => setShowDecline(_ => true)}>
+                        {(ts`Decline`)->React.string}
+                      </button>
+                    : React.null}
                   <button
                     className={Util.cx([
                       "px-4 py-2 text-sm font-semibold rounded-md transition-colors border",
@@ -731,11 +803,26 @@ let make = (
                         : ts`Claim spot`
                     )->React.string}
                   </button>
+                  </div>
                 </Row>
               </>
             }}
           </div>
           {profileGate.modal}
+          {isInvited
+            ? <DeclineInviteDialog
+                eventId=event.id
+                connections=[
+                  RescriptRelay.ConnectionHandler.getConnectionID(
+                    event.__id,
+                    "PkRSVPSection_event_rsvps",
+                    (),
+                  ),
+                ]
+                isOpen=showDecline
+                setIsOpen=setShowDecline
+              />
+            : React.null}
           {switch duprQuery {
           | Some(query) =>
             <DuprJoinGate

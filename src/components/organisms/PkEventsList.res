@@ -428,7 +428,10 @@ let make = (
     })
   }
 
-  let bucketSetup = EventsListUtils.makeBucketSetup()
+  // Days are the region's (the zone the IntlProvider prints dates in), so a
+  // bucket's weekday and its date agree whatever zone the browser is in.
+  let {timezone} = React.useContext(LangProvider.LocaleContext.context)
+  let bucketSetup = EventsListUtils.makeBucketSetup(~timeZone=timezone)
   let intl = ReactIntl.useIntl()
 
   // StoreAndNetwork: the refetch reuses the original variables, so the store

@@ -324,8 +324,10 @@ let make = (
   let mainList = rsvps->Array.filter(n => n.listType == None || n.listType == Some(0))
   // listType 2 = invited by the host; not a join request, so kept out of Pending
   let invitedRsvps = rsvps->Array.filter(n => n.listType == Some(2))
-  let pendingRsvps =
-    rsvps->Array.filter(n => n.listType != None && n.listType != Some(0) && n.listType != Some(2))
+  let pendingRsvps = rsvps->Array.filter(n => n.listType == Some(1))
+  // listType 4 = an invitation turned down. The server sends these to the
+  // event's admins only.
+  let declinedRsvps = rsvps->Array.filter(n => n.listType == Some(4))
   // The rating this section reasons with, for the order of the list and
   // every stat: the same CombinedRating each row displays and the Round
   // Robin tool seeds from — pkuru or DUPR by confidence, then the player's
@@ -1156,5 +1158,42 @@ let make = (
       )
       ->React.array}
     />
+    /* Invitations turned down: the admins' record of who said no, so they
+       aren't asked again. */
+    {eventData.viewerIsAdmin && declinedRsvps->Array.length > 0
+      ? <section className="mt-2.5" ariaLabelledby="declined-heading">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="h-px flex-1 bg-gray-200 dark:bg-[#3a3b40]" />
+            <span
+              id="declined-heading"
+              className="font-mono text-[11px] tracking-wider text-gray-500 dark:text-gray-400 uppercase inline-flex items-center gap-1">
+              <Lucide.X size=10 \"aria-hidden"="true" />
+              {(ts`Declined · ${Int.toString(declinedRsvps->Array.length)}`)->React.string}
+            </span>
+            <div className="h-px flex-1 bg-gray-200 dark:bg-[#3a3b40]" />
+          </div>
+          <ul className="flex flex-wrap gap-1.5 list-none p-0 m-0">
+            {declinedRsvps
+            ->Array.map(edge =>
+              <li key=edge.id className="relative">
+                <PkEventRsvp
+                  eventId=eventData.id
+                  rsvp={edge.fragmentRefs}
+                  ?activitySlug
+                  maxRating
+                  isAdmin=eventData.viewerIsAdmin
+                  chargesEnabled=eventData.chargesEnabled
+                  isDeclined=true
+                  threadPath=?{threadPathOf(edge.user)}
+                  canMessage={canMessageOf(edge.user)}
+                  showRating=isCompetitive
+                  connectionKey="PkRSVPSection_event_rsvps"
+                />
+              </li>
+            )
+            ->React.array}
+          </ul>
+        </section>
+      : React.null}
   </div>
 }

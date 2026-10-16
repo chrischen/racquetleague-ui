@@ -409,7 +409,8 @@ function PkEventsList(props) {
           return prevParams;
         });
   };
-  var bucketSetup = EventsListUtils.makeBucketSetup();
+  var match$3 = React.useContext(LangProvider.LocaleContext.context);
+  var bucketSetup = EventsListUtils.makeBucketSetup(match$3.timezone, undefined);
   var intl = ReactIntl.useIntl();
   var onAvailabilityRefetchNeeded = function () {
     availabilityRefetch(PkEventsAvailabilityDay.Fragment.makeRefetchVariables(undefined, undefined, undefined, undefined, undefined, undefined, undefined), "store-and-network", undefined);

@@ -9,8 +9,14 @@ module Types = {
     message: string,
   }
   @live
+  and response_leaveEvent_event = {
+    @live id: string,
+    viewerRsvpStatus: option<RelaySchemaAssets_graphql.enum_RsvpStatus>,
+  }
+  @live
   and response_leaveEvent = {
     errors: option<array<response_leaveEvent_errors>>,
+    event: option<response_leaveEvent_event>,
     eventIds: option<array<string>>,
   }
   @live
@@ -77,6 +83,21 @@ module Internal = {
 module Utils = {
   @@warning("-33")
   open Types
+  @live
+  external rsvpStatus_toString: RelaySchemaAssets_graphql.enum_RsvpStatus => string = "%identity"
+  @live
+  external rsvpStatus_input_toString: RelaySchemaAssets_graphql.enum_RsvpStatus_input => string = "%identity"
+  @live
+  let rsvpStatus_decode = (enum: RelaySchemaAssets_graphql.enum_RsvpStatus): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let rsvpStatus_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    rsvpStatus_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -113,6 +134,31 @@ v2 = {
 v3 = {
   "alias": null,
   "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "id",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
+},
+v4 = {
+  "alias": null,
+  "args": null,
   "concreteType": "Error",
   "kind": "LinkedField",
   "name": "errors",
@@ -144,7 +190,8 @@ return {
         "plural": false,
         "selections": [
           (v2/*: any*/),
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
@@ -183,19 +230,20 @@ return {
               }
             ]
           },
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "8ed24dcbbfd5495f616e8e36245e70ef",
+    "cacheID": "ce4b8eb911af33f294ec13d7da59f803",
     "id": null,
     "metadata": {},
     "name": "EventStickyFooterLeaveMutation",
     "operationKind": "mutation",
-    "text": "mutation EventStickyFooterLeaveMutation(\n  $eventId: ID!\n) {\n  leaveEvent(eventId: $eventId) {\n    eventIds\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation EventStickyFooterLeaveMutation(\n  $eventId: ID!\n) {\n  leaveEvent(eventId: $eventId) {\n    eventIds\n    event {\n      id\n      viewerRsvpStatus\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })() `)

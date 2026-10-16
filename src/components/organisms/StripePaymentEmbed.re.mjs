@@ -153,9 +153,12 @@ var CheckoutForm = {
 
 function StripePaymentEmbed(props) {
   var onClose = props.onClose;
+  var brandNote = props.brandNote;
   var amountLabel = props.amountLabel;
+  var __purpose = props.purpose;
   var mode = props.mode;
   var stripeAccountId = props.stripeAccountId;
+  var purpose = __purpose !== undefined ? __purpose : "ClaimSpot";
   var match = React$1.useLingui();
   var isDark = DarkMode.use();
   var stripePromise = React.useMemo((function () {
@@ -188,21 +191,43 @@ function StripePaymentEmbed(props) {
                   });
         }), [stripePromise]);
   var tmp;
-  tmp = mode === "Setup" ? t`Save your card` : t`Complete payment`;
+  tmp = mode === "Setup" ? (
+      purpose === "ClaimSpot" ? t`Save a card to claim your spot` : t`Save a different card`
+    ) : t`Complete payment`;
   var tmp$1;
-  tmp$1 = mode === "Setup" ? JsxRuntime.jsxs("div", {
+  if (mode === "Setup") {
+    var tmp$2;
+    tmp$2 = purpose === "ClaimSpot" ? t`This event has a ${amountLabel} fee, so a card is required to hold your spot.` : t`The new card replaces the one on file for this event.`;
+    var tmp$3;
+    tmp$3 = purpose === "ClaimSpot" ? t`It is saved now, not charged: the organizer charges the fee after the event.` : t`It is saved now, not charged: the organizer charges ${amountLabel} after the event.`;
+    tmp$1 = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsx("span", {
                   children: "💳",
                   className: "text-amber-500 text-lg leading-none mt-0.5"
                 }),
-            JsxRuntime.jsx("p", {
-                  children: amountLabel !== undefined ? t`Your card is saved now, not charged. The organizer will charge ${amountLabel} later.` : t`Your card is saved now, not charged. The organizer will charge the participation fee later.`,
-                  className: "text-sm font-semibold text-amber-800 dark:text-amber-200 leading-snug"
+            JsxRuntime.jsxs("div", {
+                  children: [
+                    JsxRuntime.jsx("p", {
+                          children: tmp$2,
+                          className: "font-semibold"
+                        }),
+                    JsxRuntime.jsx("p", {
+                          children: tmp$3
+                        }),
+                    brandNote !== undefined ? JsxRuntime.jsx("p", {
+                            children: brandNote,
+                            className: "font-semibold"
+                          }) : null
+                  ],
+                  className: "text-sm text-amber-800 dark:text-amber-200 leading-snug space-y-1"
                 })
           ],
           className: "mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start"
-        }) : null;
+        });
+  } else {
+    tmp$1 = null;
+  }
   return JsxRuntime.jsx("div", {
               children: JsxRuntime.jsxs("div", {
                     children: [
@@ -314,11 +339,7 @@ function StripePaymentEmbed$Authenticate(props) {
     }
   };
   var tmp;
-  tmp = step === "Setup" ? (
-      amountLabel !== undefined ? t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.` : t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
-    ) : (
-      amountLabel !== undefined ? t`Your bank asks once more before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.` : t`Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
-    );
+  tmp = step === "Setup" ? t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.` : t`Your bank asks once more before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`;
   return JsxRuntime.jsx("div", {
               children: JsxRuntime.jsxs("div", {
                     children: [

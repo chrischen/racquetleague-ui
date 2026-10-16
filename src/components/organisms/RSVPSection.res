@@ -300,7 +300,8 @@ module RSVPSectionAddUserMutation = %relay(`
 @module("../layouts/appContext")
 external sessionContext: React.Context.t<UserProvider.session> = "SessionContext"
 
-let isRestrictedRsvp = listType => listType != Some(0) && listType != None
+// A request waiting on the organizer. A declined invitation (4) is not one.
+let isRestrictedRsvp = listType => listType != Some(0) && listType != None && listType != Some(4)
 
 // This component displays the current user's status message and allows the user to edit it if clicked.
 module ViewerStatusMessage = {

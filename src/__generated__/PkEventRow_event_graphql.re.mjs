@@ -45,8 +45,21 @@ function getConnectionNodes(connection) {
   }
 }
 
+function rsvpStatus_decode($$enum) {
+  if ($$enum === "Pending" || $$enum === "Joined" || $$enum === "Invited" || $$enum === "Waitlist") {
+    return $$enum;
+  }
+  
+}
+
+function rsvpStatus_fromString(str) {
+  return rsvpStatus_decode(str);
+}
+
 var Utils = {
-  getConnectionNodes: getConnectionNodes
+  getConnectionNodes: getConnectionNodes,
+  rsvpStatus_decode: rsvpStatus_decode,
+  rsvpStatus_fromString: rsvpStatus_fromString
 };
 
 var node = ((function(){
@@ -285,6 +298,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "cancelDeadline",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
       "storageKey": null
     },
     {

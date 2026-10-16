@@ -82,6 +82,16 @@ module MoveRight = {
   ) => React.element = "MoveRight"
 }
 
+module EyeOff = {
+  @module("lucide-react") @react.component
+  external make: (
+    ~size: int=?,
+    ~strokeWidth: float=?,
+    ~className: string=?,
+    ~\"aria-hidden": string=?,
+  ) => React.element = "EyeOff"
+}
+
 module X = {
   @module("lucide-react") @react.component
   external make: (

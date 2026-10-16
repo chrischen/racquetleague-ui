@@ -13,39 +13,39 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/MessageThread.re.mjs:468
+#: src/components/organisms/MessageThread.re.mjs:469
 msgid "About {title}"
 msgstr "關於 {title}"
 
-#: src/components/organisms/MessageThread.re.mjs:871
+#: src/components/organisms/MessageThread.re.mjs:842
 msgid "Invitation thread"
 msgstr "邀請對話"
 
-#: src/components/organisms/MessageThread.re.mjs:703
+#: src/components/organisms/MessageThread.re.mjs:674
 msgid "Invited you"
 msgstr "邀請了你"
 
-#: src/components/organisms/MessageThread.re.mjs:720
+#: src/components/organisms/MessageThread.re.mjs:691
 msgid "Message"
 msgstr "訊息"
 
-#: src/components/organisms/MessageThread.re.mjs:871
+#: src/components/organisms/MessageThread.re.mjs:842
 msgid "Message thread"
 msgstr "訊息對話"
 
-#: src/components/organisms/MessageThread.re.mjs:783
+#: src/components/organisms/MessageThread.re.mjs:754
 msgid "Messages with {name}"
 msgstr "與 {name} 的訊息"
 
-#: src/components/organisms/MessageThread.re.mjs:831
+#: src/components/organisms/MessageThread.re.mjs:802
 msgid "No messages yet."
 msgstr "還沒有訊息。"
 
-#: src/components/organisms/MessageThread.re.mjs:859
+#: src/components/organisms/MessageThread.re.mjs:830
 msgid "No recent messages with this person."
 msgstr "最近沒有與此人的訊息。"
 
-#: src/components/organisms/MessageThread.re.mjs:432
+#: src/components/organisms/MessageThread.re.mjs:433
 msgid "Read"
 msgstr "已讀"
 
@@ -53,59 +53,59 @@ msgstr "已讀"
 msgid "Reply to {name}"
 msgstr "回覆 {name}"
 
-#: src/components/organisms/MessageThread.re.mjs:605
+#: src/components/organisms/MessageThread.re.mjs:583
 msgid "Send"
 msgstr "傳送"
 
-#: src/components/organisms/MessageThread.re.mjs:605
+#: src/components/organisms/MessageThread.re.mjs:583
 msgid "Sending"
 msgstr "傳送中"
 
-#: src/components/organisms/MessageThread.re.mjs:74
+#: src/components/organisms/MessageThread.re.mjs:75
 msgid "Sign in to reply."
 msgstr "請登入後回覆。"
 
-#: src/components/organisms/MessageThread.re.mjs:70
+#: src/components/organisms/MessageThread.re.mjs:71
 msgid "That message is no longer available, so it can't be answered."
 msgstr "此訊息已無法使用，無法回覆。"
 
-#: src/components/organisms/MessageThread.re.mjs:72
+#: src/components/organisms/MessageThread.re.mjs:73
 msgid "That message is too long."
 msgstr "訊息太長了。"
 
-#: src/components/organisms/MessageThread.re.mjs:330
+#: src/components/organisms/MessageThread.re.mjs:331
 msgid "View"
 msgstr "查看"
+
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:582
+msgid "Write a message"
+msgstr "寫訊息"
+
+#: src/components/organisms/MessageThread.re.mjs:69
+msgid "Write a message first."
+msgstr "請先輸入訊息。"
+
+#: src/components/organisms/MessageThread.re.mjs:582
+msgid "Write a reply"
+msgstr "撰寫回覆"
+
+#: src/components/organisms/MessageThread.re.mjs:77
+msgid "You can only reply to messages from this person."
+msgstr "您只能回覆此人傳來的訊息。"
+
+#: src/components/organisms/MessageThread.re.mjs:770
+msgid "You can reply once {firstName} writes back."
+msgstr "{firstName} 回覆後，你就可以回覆了。"
+
+#: src/components/organisms/MessageThread.re.mjs:682
+msgid "You invited them"
+msgstr "你邀請了對方"
+
+#: src/components/organisms/MessageThread.re.mjs:79
+msgid "Your reply couldn't be sent. Please try again."
+msgstr "回覆傳送失敗，請再試一次。"
 
 #: src/components/organisms/MessageThread.re.mjs:608
 #~ msgid "View event"
 #~ msgstr "查看活動"
-
-#: src/components/organisms/MessageThread.re.mjs:573
-#: src/components/organisms/MessageThread.re.mjs:581
-msgid "Write a message"
-msgstr "寫訊息"
-
-#: src/components/organisms/MessageThread.re.mjs:68
-msgid "Write a message first."
-msgstr "請先輸入訊息。"
-
-#: src/components/organisms/MessageThread.re.mjs:581
-msgid "Write a reply"
-msgstr "撰寫回覆"
-
-#: src/components/organisms/MessageThread.re.mjs:76
-msgid "You can only reply to messages from this person."
-msgstr "您只能回覆此人傳來的訊息。"
-
-#: src/components/organisms/MessageThread.re.mjs:799
-msgid "You can reply once {firstName} writes back."
-msgstr "{firstName} 回覆後，你就可以回覆了。"
-
-#: src/components/organisms/MessageThread.re.mjs:711
-msgid "You invited them"
-msgstr "你邀請了對方"
-
-#: src/components/organisms/MessageThread.re.mjs:78
-msgid "Your reply couldn't be sent. Please try again."
-msgstr "回覆傳送失敗，請再試一次。"

@@ -6,6 +6,7 @@ import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as Caml_int32 from "rescript/lib/es6/caml_int32.js";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
+import * as ChatComposer from "../molecules/ChatComposer.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
@@ -567,51 +568,21 @@ function MessageThread$Composer(props) {
                 aboutEventId !== undefined ? JsxRuntime.jsx(MessageThread$AboutEvent, {
                         eventId: aboutEventId
                       }) : null,
-                JsxRuntime.jsxs("div", {
-                      children: [
-                        JsxRuntime.jsx("label", {
-                              children: Core__Option.isSome(replyTo) ? t`Reply to ${name}` : t`Write a message`,
-                              className: "sr-only",
-                              htmlFor: fieldId
-                            }),
-                        JsxRuntime.jsx("textarea", {
-                              className: "min-h-10 min-w-0 flex-1 resize-none rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/30 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100",
-                              id: fieldId,
-                              maxLength: 2000,
-                              placeholder: Core__Option.isSome(replyTo) ? t`Write a reply` : t`Write a message`,
-                              rows: 1,
-                              value: body,
-                              onKeyDown: (function (e) {
-                                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                                    e.preventDefault();
-                                    return submit();
-                                  }
-                                  
-                                }),
-                              onChange: (function (e) {
-                                  var value = e.target.value;
-                                  setBody(function (param) {
-                                        return value;
-                                      });
-                                })
-                            }),
-                        JsxRuntime.jsxs("button", {
-                              children: [
-                                JsxRuntime.jsx(LucideReact.Send, {
-                                      size: 14,
-                                      "aria-hidden": "true"
-                                    }),
-                                JsxRuntime.jsx("span", {
-                                      children: inFlight ? t`Sending` : t`Send`,
-                                      className: "hidden sm:inline"
-                                    })
-                              ],
-                              className: "inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#bdf25d] px-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:cursor-not-allowed disabled:opacity-40",
-                              disabled: !canSend,
-                              type: "submit"
-                            })
-                      ],
-                      className: "flex items-end gap-2"
+                JsxRuntime.jsx(ChatComposer.make, {
+                      id: fieldId,
+                      label: Core__Option.isSome(replyTo) ? t`Reply to ${name}` : t`Write a message`,
+                      value: body,
+                      onChange: (function (value) {
+                          setBody(function (param) {
+                                return value;
+                              });
+                        }),
+                      onSend: submit,
+                      canSend: canSend,
+                      placeholder: Core__Option.isSome(replyTo) ? t`Write a reply` : t`Write a message`,
+                      sendLabel: inFlight ? t`Sending` : t`Send`,
+                      busy: inFlight,
+                      maxLength: 2000
                     }),
                 error !== undefined ? JsxRuntime.jsx("p", {
                         children: error,

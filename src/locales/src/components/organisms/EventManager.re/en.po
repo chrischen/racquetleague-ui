@@ -46,7 +46,7 @@ msgstr ""
 #~ msgid "{0} deleted matches were synced before pkuru kept a record of their rating changes, so ratings still include them."
 #~ msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:216
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:293
 msgid "{0} not sent"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgstr ""
 msgid "{0} ratings"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:217
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:294
 msgid "{0} refused by DUPR"
 msgstr ""
 
@@ -106,7 +106,7 @@ msgstr ""
 msgid "1 deleted match to remove from the server"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:338
 msgid "A deleted match"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:231
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:308
 msgid "Couldn't reach the server. Try again."
 msgstr ""
 
@@ -435,12 +435,12 @@ msgstr ""
 #~ msgid "Drag players to reorder their initial seeding"
 #~ msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:313
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:394
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:350
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:439
 msgid "DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:301
 msgid "DUPR is up to date."
 msgstr ""
 
@@ -504,7 +504,7 @@ msgstr ""
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:322
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
 #: src/components/organisms/EventManager.re.mjs:3281
 msgid "Export History"
@@ -583,6 +583,11 @@ msgstr ""
 msgid "Global ratings"
 msgstr ""
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:427
+msgid "Go on without this match?"
+msgstr ""
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:354
 msgid "Group by skill"
 msgstr ""
@@ -603,7 +608,7 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:416
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
 #: src/components/organisms/EventManager.re.mjs:3291
 msgid "Import History"
@@ -621,7 +626,7 @@ msgstr ""
 msgid "Invite player with QR code"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:488
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
 msgid "It is deleted from DUPR and will not be sent again, even if you edit the score here. DUPR does not accept a withdrawn match back."
 msgstr ""
 
@@ -639,6 +644,10 @@ msgstr ""
 
 #: src/components/organisms/TeamManagementModal.re.mjs:126
 msgid "Leave blank to name the team after its players."
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:509
+msgid "Leave out"
 msgstr ""
 
 #: src/components/organisms/ScoreModal.re.mjs:79
@@ -667,7 +676,7 @@ msgstr ""
 msgid "matches"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:452
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:534
 msgid "Matches DUPR has"
 msgstr ""
 
@@ -751,12 +760,16 @@ msgstr ""
 msgid "Not saved"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:359
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:396
 msgid "not sent"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:440
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:489
 msgid "Not sent"
+msgstr ""
+
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:493
+msgid "Not waited for: the matches after it are sent."
 msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
@@ -775,11 +788,11 @@ msgstr ""
 #~ msgid "Only the event's owner can sync its results."
 #~ msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:165
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:226
 msgid "Only the event's owner or its club's owner can send its results to DUPR."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:317
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:354
 msgid "Only the event's owner or its club's owner can send results to DUPR. Sync your scores, then export the history and send it to one of them: they import it here and send it to DUPR."
 msgstr ""
 
@@ -915,7 +928,7 @@ msgstr ""
 msgid "Rebalance this round with current players"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:363
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:400
 msgid "refused"
 msgstr ""
 
@@ -1067,23 +1080,23 @@ msgstr ""
 msgid "Seeds Adjusted"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
 msgid "Send to DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:161
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:222
 msgid "Sending results to DUPR isn't set up yet."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:406
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:451
 msgid "Sending…"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:355
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:392
 msgid "sent"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:213
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:290
 msgid "sent {0} new"
 msgstr ""
 
@@ -1127,7 +1140,7 @@ msgstr ""
 msgid "Some rules had to be bent to fill the courts"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:168
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:229
 msgid "Something changed. Reload and try again."
 msgstr ""
 
@@ -1171,7 +1184,7 @@ msgstr ""
 msgid "synced"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:398
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:443
 msgid "Synced scores from this event are sent to DUPR."
 msgstr ""
 
@@ -1216,6 +1229,11 @@ msgstr ""
 msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
 msgstr ""
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:430
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:431
+msgid "The matches waiting behind it are sent to DUPR now. This one stays here, and goes to DUPR once it can be sent, after the ones already there. You can undo this."
+msgstr ""
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:439
 msgid "The most even split that avoids repeating a partnership"
 msgstr ""
@@ -1236,7 +1254,7 @@ msgstr ""
 msgid "This deletes the saved data for every event on this device, including this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:163
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:224
 msgid "This event isn't marked as a DUPR event."
 msgstr ""
 
@@ -1276,6 +1294,10 @@ msgstr ""
 msgid "Tournament Draws"
 msgstr ""
 
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:499
+msgid "Undo"
+msgstr ""
+
 #: src/components/organisms/EventManager.re.mjs:437
 msgid "Unsynced scores in this event"
 msgstr ""
@@ -1293,7 +1315,7 @@ msgstr ""
 msgid "Update Rounds Below"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:214
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:291
 msgid "updated {0}"
 msgstr ""
 
@@ -1316,23 +1338,23 @@ msgstr ""
 msgid "Winning Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:464
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:546
 msgid "Withdraw"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:487
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:426
 msgid "Withdraw this match from DUPR?"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:367
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:404
 msgid "withdrawn"
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:277
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:607
 msgid "Withdrawn from DUPR."
 msgstr ""
 
-#: src/components/organisms/DuprSubmissionPanel.re.mjs:215
+#: src/components/organisms/DuprSubmissionPanel.re.mjs:292
 msgid "withdrew {0}"
 msgstr ""
 

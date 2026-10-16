@@ -629,6 +629,44 @@ function storedAnchors(camera, names) {
             });
 }
 
+function suggestedCourt() {
+  var scene = makeScene(baselineCamera, undefined, undefined);
+  var points = Core__Array.filterMap(KioskCourtCalib.anchors, (function (param) {
+          var name = param[0];
+          return Core__Option.map(project(scene, KioskCourtCalib.worldOf(name)), (function (param) {
+                        return {
+                                name: name,
+                                x: param[0],
+                                y: param[1],
+                                state: "auto",
+                                conf: 0.9,
+                                residualPx: 1.2
+                              };
+                      }));
+        }));
+  return {
+          ok: true,
+          found: true,
+          confidence: "high",
+          message: "Suggested court: 12 of 14 detections agree (spread 1.1px).",
+          width: 1920,
+          height: 1080,
+          points: points
+        };
+}
+
+function noSuggestion() {
+  return {
+          ok: true,
+          found: false,
+          confidence: "low",
+          message: "No court found — too few landmarks detected.",
+          width: 1920,
+          height: 1080,
+          points: []
+        };
+}
+
 function anchoredCourt() {
   return storedAnchors(baselineCamera, [
               [
@@ -896,7 +934,7 @@ function testClip() {
   return encodeClip(renderer, 8.5, 30);
 }
 
-var installSidecar = (function (base, mode, makeClip, analysis, court) {
+var installSidecar = (function (base, mode, makeClip, analysis, court, suggestion) {
     const original = window.fetch;
     const json = (body, status = 200) =>
       new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -912,6 +950,7 @@ var installSidecar = (function (base, mode, makeClip, analysis, court) {
         return new Response(await clip, { status: 200 });
       }
       if (path.startsWith("/clips")) return json({ path: "clips/kiosk-story.mp4", calibrated: true });
+      if (path.startsWith("/court/suggest")) return json(suggestion);
       if (path.startsWith("/graphql")) {
         const query = JSON.parse(init?.body ?? "{}").query ?? "";
         if (query.includes("setKioskCourt")) return json({ data: { setKioskCourt: court } });
@@ -941,6 +980,14 @@ function useSidecar(mode) {
                         ok: true,
                         solved: true,
                         message: "Court saved; pose solved (reprojection 1.9 px)."
+                      }), mode === "suggests" ? suggestedCourt() : ({
+                        ok: true,
+                        found: false,
+                        confidence: "low",
+                        message: "No court found — too few landmarks detected.",
+                        width: 1920,
+                        height: 1080,
+                        points: []
                       }));
       });
 }
@@ -1139,6 +1186,8 @@ export {
   stopStream ,
   landmark ,
   storedAnchors ,
+  suggestedCourt ,
+  noSuggestion ,
   anchoredCourt ,
   kitchenOnly ,
   kioskCameras ,

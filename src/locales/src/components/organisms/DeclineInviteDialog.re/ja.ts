@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"dEgA5A\":\"キャンセル\",\"9y6efR\":\"招待を辞退\",\"4amjsX\":\"辞退しています...\",\"9uFcaM\":\"この招待に回答するにはサインインしてください。\",\"mm4rZq\":\"あなたが辞退したことが主催者に表示されます。空きがあれば後から参加することもできます。\",\"vN0H3C\":\"招待を辞退できませんでした。もう一度お試しください。\",\"EPLYqk\":\"この招待は受付を終了しました。\"}");

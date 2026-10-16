@@ -52,6 +52,37 @@ let uploadClip = async (blob: CaptureSession.blob): result<clipUpload, string> =
   | _ => Error("dinkhunt server unreachable at " ++ base)
   }
 
+// The court detector's suggestion for a camera frame (tools/graphql_server.py
+// POST /court/suggest, a JPEG body): landmarks on the FITTED court in the
+// `auto` state, a confidence calibrated on held-out courts (high = check it,
+// medium = check it carefully, low = nothing worth showing) and a message.
+type frameBlob
+type suggestedCorner = {name: string, x: float, y: float, state: string, conf: float, residualPx: float}
+type courtSuggestion = {
+  ok: bool,
+  found: bool,
+  confidence: string,
+  message: string,
+  width: int,
+  height: int,
+  points: array<suggestedCorner>,
+}
+
+let suggestCourt = async (frame: frameBlob): result<courtSuggestion, string> =>
+  try {
+    let response = await fetch(
+      base ++ "/court/suggest",
+      {"method": "POST", "headers": {"Content-Type": "image/jpeg"}, "body": frame},
+    )
+    if response->ok {
+      Ok(unsafeFromJson(await response->json))
+    } else {
+      Error("court suggestion failed (" ++ response->status->Int.toString ++ ")")
+    }
+  } catch {
+  | _ => Error("dinkhunt server unreachable at " ++ base)
+  }
+
 let groundBounces = async (video: string): result<array<bounce>, string> =>
   try {
     let query = "query($v: String!) { groundBounces(video: $v) { i t frame world pixel footprint } }"
@@ -138,7 +169,8 @@ let challengeBounces = async (blob: CaptureSession.blob): result<
 
 // ── Court calibration ────────────────────────────────────────────────────────
 
-type courtCorner = {name: string, x: float, y: float}
+// state: lib.kiosk_court.KIOSK_STATES — anchored | occluded | restored; absent = anchored.
+type courtCorner = {name: string, x: float, y: float, state?: string}
 
 // The solved camera (tools/graphql_server.KioskCamera), in the kiosk's own
 // corner labelling, for reprojecting ANY court ground point onto the warped

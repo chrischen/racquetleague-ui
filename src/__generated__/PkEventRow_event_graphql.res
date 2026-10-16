@@ -45,6 +45,7 @@ module Types = {
     tags: option<array<string>>,
     timezone: option<string>,
     title: option<string>,
+    viewerRsvpStatus: option<RelaySchemaAssets_graphql.enum_RsvpStatus>,
   }
 }
 
@@ -106,6 +107,21 @@ module Utils = {
     }
 
 
+  @live
+  external rsvpStatus_toString: RelaySchemaAssets_graphql.enum_RsvpStatus => string = "%identity"
+  @live
+  external rsvpStatus_input_toString: RelaySchemaAssets_graphql.enum_RsvpStatus_input => string = "%identity"
+  @live
+  let rsvpStatus_decode = (enum: RelaySchemaAssets_graphql.enum_RsvpStatus): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    switch enum {
+      | FutureAddedValue(_) => None
+      | valid => Some(Obj.magic(valid))
+    }
+  }
+  @live
+  let rsvpStatus_fromString = (str: string): option<RelaySchemaAssets_graphql.enum_RsvpStatus_input> => {
+    rsvpStatus_decode(Obj.magic(str))
+  }
 }
 
 type relayOperationNode
@@ -348,6 +364,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "cancelDeadline",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
       "storageKey": null
     },
     {

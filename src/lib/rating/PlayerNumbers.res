@@ -30,11 +30,11 @@ type joinKey = {
 
 // Who the manager lists: the going list (waitlist overflow included) and
 // pending requests. Invited players (listType 2) have not said they are
-// coming, and cancelled ones (3, kept by the server for their payment) have
-// left, so both are left out.
+// coming, cancelled ones (3, kept by the server for their payment) have left,
+// and declined ones (4) said no, so all three are left out.
 let isListed = (listType: option<int>) =>
   switch listType {
-  | Some(2) | Some(3) => false
+  | Some(2) | Some(3) | Some(4) => false
   | _ => true
   }
 

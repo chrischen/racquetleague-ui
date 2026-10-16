@@ -13,35 +13,35 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/MessageThread.re.mjs:468
+#: src/components/organisms/MessageThread.re.mjs:469
 msgid "About {title}"
 msgstr "{title}について"
 
-#: src/components/organisms/MessageThread.re.mjs:871
+#: src/components/organisms/MessageThread.re.mjs:842
 msgid "Invitation thread"
 msgstr "招待のスレッド"
 
-#: src/components/organisms/MessageThread.re.mjs:703
+#: src/components/organisms/MessageThread.re.mjs:674
 msgid "Invited you"
 msgstr "あなたを招待しました"
 
-#: src/components/organisms/MessageThread.re.mjs:720
+#: src/components/organisms/MessageThread.re.mjs:691
 msgid "Message"
 msgstr "メッセージ"
 
-#: src/components/organisms/MessageThread.re.mjs:871
+#: src/components/organisms/MessageThread.re.mjs:842
 msgid "Message thread"
 msgstr "メッセージのスレッド"
 
-#: src/components/organisms/MessageThread.re.mjs:783
+#: src/components/organisms/MessageThread.re.mjs:754
 msgid "Messages with {name}"
 msgstr "{name}さんとのメッセージ"
 
-#: src/components/organisms/MessageThread.re.mjs:831
+#: src/components/organisms/MessageThread.re.mjs:802
 msgid "No messages yet."
 msgstr "まだメッセージはありません。"
 
-#: src/components/organisms/MessageThread.re.mjs:859
+#: src/components/organisms/MessageThread.re.mjs:830
 msgid "No recent messages with this person."
 msgstr "この方との最近のメッセージはありません。"
 
@@ -49,7 +49,7 @@ msgstr "この方との最近のメッセージはありません。"
 msgid "Notifications"
 msgstr "通知"
 
-#: src/components/organisms/MessageThread.re.mjs:432
+#: src/components/organisms/MessageThread.re.mjs:433
 msgid "Read"
 msgstr "既読"
 
@@ -57,59 +57,59 @@ msgstr "既読"
 msgid "Reply to {name}"
 msgstr "{name}さんに返信"
 
-#: src/components/organisms/MessageThread.re.mjs:605
+#: src/components/organisms/MessageThread.re.mjs:583
 msgid "Send"
 msgstr "送信"
 
-#: src/components/organisms/MessageThread.re.mjs:605
+#: src/components/organisms/MessageThread.re.mjs:583
 msgid "Sending"
 msgstr "送信中"
 
-#: src/components/organisms/MessageThread.re.mjs:74
+#: src/components/organisms/MessageThread.re.mjs:75
 msgid "Sign in to reply."
 msgstr "返信するにはログインしてください。"
 
-#: src/components/organisms/MessageThread.re.mjs:70
+#: src/components/organisms/MessageThread.re.mjs:71
 msgid "That message is no longer available, so it can't be answered."
 msgstr "このメッセージは利用できなくなったため、返信できません。"
 
-#: src/components/organisms/MessageThread.re.mjs:72
+#: src/components/organisms/MessageThread.re.mjs:73
 msgid "That message is too long."
 msgstr "メッセージが長すぎます。"
 
-#: src/components/organisms/MessageThread.re.mjs:330
+#: src/components/organisms/MessageThread.re.mjs:331
 msgid "View"
 msgstr "見る"
+
+#: src/components/organisms/MessageThread.re.mjs:573
+#: src/components/organisms/MessageThread.re.mjs:582
+msgid "Write a message"
+msgstr "メッセージを書く"
+
+#: src/components/organisms/MessageThread.re.mjs:69
+msgid "Write a message first."
+msgstr "まずメッセージを入力してください。"
+
+#: src/components/organisms/MessageThread.re.mjs:582
+msgid "Write a reply"
+msgstr "返信を書く"
+
+#: src/components/organisms/MessageThread.re.mjs:77
+msgid "You can only reply to messages from this person."
+msgstr "この方には、届いたメッセージへの返信のみできます。"
+
+#: src/components/organisms/MessageThread.re.mjs:770
+msgid "You can reply once {firstName} writes back."
+msgstr "{firstName}さんから返信があると、返信できるようになります。"
+
+#: src/components/organisms/MessageThread.re.mjs:682
+msgid "You invited them"
+msgstr "あなたが招待しました"
+
+#: src/components/organisms/MessageThread.re.mjs:79
+msgid "Your reply couldn't be sent. Please try again."
+msgstr "返信を送信できませんでした。もう一度お試しください。"
 
 #: src/components/organisms/MessageThread.re.mjs:608
 #~ msgid "View event"
 #~ msgstr "イベントを見る"
-
-#: src/components/organisms/MessageThread.re.mjs:573
-#: src/components/organisms/MessageThread.re.mjs:581
-msgid "Write a message"
-msgstr "メッセージを書く"
-
-#: src/components/organisms/MessageThread.re.mjs:68
-msgid "Write a message first."
-msgstr "まずメッセージを入力してください。"
-
-#: src/components/organisms/MessageThread.re.mjs:581
-msgid "Write a reply"
-msgstr "返信を書く"
-
-#: src/components/organisms/MessageThread.re.mjs:76
-msgid "You can only reply to messages from this person."
-msgstr "この方には、届いたメッセージへの返信のみできます。"
-
-#: src/components/organisms/MessageThread.re.mjs:799
-msgid "You can reply once {firstName} writes back."
-msgstr "{firstName}さんから返信があると、返信できるようになります。"
-
-#: src/components/organisms/MessageThread.re.mjs:711
-msgid "You invited them"
-msgstr "あなたが招待しました"
-
-#: src/components/organisms/MessageThread.re.mjs:78
-msgid "Your reply couldn't be sent. Please try again."
-msgstr "返信を送信できませんでした。もう一度お試しください。"

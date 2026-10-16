@@ -112,11 +112,14 @@ function StripePaymentEmbedStory(props) {
   var __dark = props.dark;
   var __onClose = props.onClose;
   var __onSuccess = props.onSuccess;
-  var amountLabel = props.amountLabel;
+  var __amountLabel = props.amountLabel;
   var __outcome = props.outcome;
+  var __purpose = props.purpose;
   var __mode = props.mode;
   var mode = __mode !== undefined ? __mode : "setup";
+  var purpose = __purpose !== undefined ? __purpose : "claimSpot";
   var outcome = __outcome !== undefined ? __outcome : "saves";
+  var amountLabel = __amountLabel !== undefined ? __amountLabel : "¥1,500";
   var onSuccess = __onSuccess !== undefined ? __onSuccess : (function (param) {
         
       });
@@ -130,7 +133,9 @@ function StripePaymentEmbedStory(props) {
               children: mode === "setup" ? JsxRuntime.jsx(StripePaymentEmbed.make, {
                       clientSecret: setupSecret,
                       mode: "Setup",
+                      purpose: purpose === "claimSpot" ? "ClaimSpot" : "ReplaceCard",
                       amountLabel: amountLabel,
+                      brandNote: props.brandNote,
                       onSuccess: onSuccess,
                       onClose: onClose
                     }) : JsxRuntime.jsx(StripePaymentEmbed.make, {

@@ -59,6 +59,12 @@ module Stripe = {
 // confirmPayment). onSuccess receives the id of whichever intent was confirmed.
 type mode = Setup | Payment
 
+// Why the card form opened, for its heading and note: the player is claiming
+// a spot on a priced event, which needs a card on file; or they already hold
+// the spot and are putting a different card on file (after a decline, or
+// while the issuer waits on them).
+type purpose = ClaimSpot | ReplaceCard
+
 module CheckoutForm = {
   @react.component
   let make = (
@@ -158,9 +164,15 @@ let make = (
   // are saved on the platform account and cloned to organizers when charged.
   ~stripeAccountId: option<string>=?,
   ~mode: mode,
-  // The fee the organizer will charge later, formatted (e.g. "¥1,000").
-  // Only shown in setup mode.
-  ~amountLabel: option<string>=?,
+  ~purpose: purpose=ClaimSpot,
+  // The fee the organizer will charge later, formatted (e.g. "¥1,000"). The
+  // sheet only opens on a priced event, so there always is one. Shown in
+  // setup mode.
+  ~amountLabel: string,
+  // Which brands this organizer can't take, when there are any ("This
+  // organizer can't take JCB, Diners Club, or Discover cards."): such a card
+  // would be refused once saved.
+  ~brandNote: option<string>=?,
   ~onSuccess: string => unit,
   ~onClose: unit => unit,
 ) => {
@@ -201,26 +213,43 @@ let make = (
     <div
       className="w-full max-w-md max-h-full overflow-y-auto overscroll-contain bg-white dark:bg-[#1e1f23] rounded-t-2xl sm:rounded-2xl p-6 shadow-xl">
       <h2 className="text-base font-semibold text-gray-900 dark:text-white mb-4">
-        {switch mode {
-        | Setup => Lingui.Util.t`Save your card`
-        | Payment => Lingui.Util.t`Complete payment`
+        {switch (mode, purpose) {
+        | (Setup, ClaimSpot) => Lingui.Util.t`Save a card to claim your spot`
+        | (Setup, ReplaceCard) => Lingui.Util.t`Save a different card`
+        | (Payment, _) => Lingui.Util.t`Complete payment`
         }}
       </h2>
       {switch mode {
       | Setup =>
+        // What the card is for comes first, then what happens to it: saved
+        // now, charged by the organizer after the event.
         <div
           className="mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start">
           <span className="text-amber-500 text-lg leading-none mt-0.5">
             {"💳"->React.string}
           </span>
-          <p className="text-sm font-semibold text-amber-800 dark:text-amber-200 leading-snug">
-            {switch amountLabel {
-            | Some(amountLabel) =>
-              Lingui.Util.t`Your card is saved now, not charged. The organizer will charge ${amountLabel} later.`
-            | None =>
-              Lingui.Util.t`Your card is saved now, not charged. The organizer will charge the participation fee later.`
+          <div className="text-sm text-amber-800 dark:text-amber-200 leading-snug space-y-1">
+            <p className="font-semibold">
+              {switch purpose {
+              | ClaimSpot =>
+                Lingui.Util.t`This event has a ${amountLabel} fee, so a card is required to hold your spot.`
+              | ReplaceCard => Lingui.Util.t`The new card replaces the one on file for this event.`
+              }}
+            </p>
+            <p>
+              {switch purpose {
+              // The amount was just given; naming it again reads as a second charge.
+              | ClaimSpot =>
+                Lingui.Util.t`It is saved now, not charged: the organizer charges the fee after the event.`
+              | ReplaceCard =>
+                Lingui.Util.t`It is saved now, not charged: the organizer charges ${amountLabel} after the event.`
+              }}
+            </p>
+            {switch brandNote {
+            | Some(note) => <p className="font-semibold"> {note->React.string} </p>
+            | None => React.null
             }}
-          </p>
+          </div>
         </div>
       | Payment => React.null
       }}
@@ -254,7 +283,8 @@ module Authenticate = {
     ~clientSecret: string,
     // The organizer's connected account, which a Payment intent lives on.
     ~stripeAccountId: option<string>=?,
-    ~amountLabel: option<string>=?,
+    // The fee being charged, formatted; a charge always has one.
+    ~amountLabel: string,
     // Receives the intent id once Stripe reports it succeeded.
     ~onSuccess: string => unit,
     // The challenge failed or was abandoned. A failed intent is spent (its
@@ -322,15 +352,11 @@ module Authenticate = {
           className="mb-5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 px-4 py-3 flex gap-3 items-start">
           <span className="text-amber-500 text-lg leading-none mt-0.5"> {"🔐"->React.string} </span>
           <p className="text-sm text-amber-800 dark:text-amber-200 leading-snug">
-            {switch (step, amountLabel) {
-            | (Setup, Some(amountLabel)) =>
+            {switch step {
+            | Setup =>
               Lingui.Util.t`Your bank wants to check it is really you before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
-            | (Setup, None) =>
-              Lingui.Util.t`Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events.`
-            | (Payment, Some(amountLabel)) =>
+            | Payment =>
               Lingui.Util.t`Your bank asks once more before ${amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
-            | (Payment, None) =>
-              Lingui.Util.t`Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes.`
             }}
           </p>
         </div>

@@ -17,17 +17,13 @@ msgstr ""
 msgid "{0} bounces detected · tap one to replay"
 msgstr "바운스 {0}회 감지 · 탭하여 다시 보기"
 
-#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2418
 msgid "{0}-second buffer · {1}"
 msgstr "{0}초 버퍼 · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:2464
+#: src/components/organisms/Kiosk.re.mjs:2465
 msgid "{0}-second clip · {1}"
 msgstr "{0}초 클립 · {1}"
-
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "{0}-second clip from the rolling buffer"
-#~ msgstr "롤링 버퍼에서 {0}초 클립"
 
 #: src/components/organisms/Kiosk.re.mjs:2028
 msgid "● BUFFER {0}s / {1}s"
@@ -37,11 +33,7 @@ msgstr "● 버퍼 {0}s / {1}s"
 msgid "● BUFFER READY"
 msgstr "● 버퍼 준비 완료"
 
-#: src/components/organisms/Kiosk.re.mjs:923
-#~ msgid "18-second clip · Rally 07"
-#~ msgstr "18초 클립 · 랠리 07"
-
-#: src/components/organisms/Kiosk.re.mjs:2308
+#: src/components/organisms/Kiosk.re.mjs:2309
 msgid "24 shots analyzed · Game session"
 msgstr "24개 샷 분석 완료 · 게임 세션"
 
@@ -49,11 +41,11 @@ msgstr "24개 샷 분석 완료 · 게임 세션"
 msgid "ACTIVE SESSION"
 msgstr "진행 중인 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:4191
+#: src/components/organisms/Kiosk.re.mjs:4192
 msgid "Analysis"
 msgstr "분석"
 
-#: src/components/organisms/Kiosk.re.mjs:2608
+#: src/components/organisms/Kiosk.re.mjs:2609
 msgid "Analysis capture active"
 msgstr "분석 캡처 활성화됨"
 
@@ -61,25 +53,17 @@ msgstr "분석 캡처 활성화됨"
 msgid "ANALYSIS COMPLETE"
 msgstr "분석 완료"
 
-#: src/components/organisms/Kiosk.re.mjs:4271
+#: src/components/organisms/Kiosk.re.mjs:4272
 msgid "Analysis modes"
 msgstr "분석 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Analysis setup"
 msgstr "분석 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:2653
+#: src/components/organisms/Kiosk.re.mjs:2654
 msgid "Analyzing the play"
 msgstr "플레이 분석 중"
-
-#: src/components/organisms/Kiosk.re.mjs:1213
-#~ msgid "Angle {0} of {1}"
-#~ msgstr "{1} 중 {0}번째 각도"
-
-#: src/components/organisms/Kiosk.re.mjs:1194
-#~ msgid "Approach"
-#~ msgstr "어프로치"
 
 #: src/components/organisms/Kiosk.re.mjs:2104
 msgid "AUTO CLIPS"
@@ -93,35 +77,31 @@ msgstr "자동 클립 끔"
 msgid "AUTO-CLIP ON"
 msgstr "자동 클립 켬"
 
-#: src/components/organisms/Kiosk.re.mjs:4209
+#: src/components/organisms/Kiosk.re.mjs:4210
 msgid "Available while playing"
 msgstr "플레이 중 사용 가능"
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "Back to modes"
 msgstr "모드로 돌아가기"
 
-#: src/components/organisms/Kiosk.re.mjs:2362
+#: src/components/organisms/Kiosk.re.mjs:2363
 msgid "Backhand"
 msgstr "백핸드"
 
-#: src/components/organisms/Kiosk.re.mjs:2358
+#: src/components/organisms/Kiosk.re.mjs:2359
 msgid "Best target"
 msgstr "최적 타깃"
-
-#: src/components/organisms/Kiosk.re.mjs:1212
-#~ msgid "Bounce review"
-#~ msgstr "바운스 리뷰"
 
 #: src/components/organisms/Kiosk.re.mjs:1755
 msgid "Camera {0}"
 msgstr "카메라 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:3981
+#: src/components/organisms/Kiosk.re.mjs:3982
 msgid "Camera connected"
 msgstr "카메라 연결됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4164
+#: src/components/organisms/Kiosk.re.mjs:4165
 msgid "Camera framing and connection look good"
 msgstr "카메라 프레이밍 및 연결 상태 양호"
 
@@ -129,7 +109,7 @@ msgstr "카메라 프레이밍 및 연결 상태 양호"
 msgid "Camera source"
 msgstr "카메라 소스"
 
-#: src/components/organisms/Kiosk.re.mjs:3905
+#: src/components/organisms/Kiosk.re.mjs:3906
 msgid "Camera unavailable — check permissions and try again"
 msgstr "카메라를 사용할 수 없습니다 — 권한을 확인하고 다시 시도하세요"
 
@@ -138,29 +118,25 @@ msgid "Capture several serves, then end to view the result."
 msgstr "서브를 여러 번 캡처한 후 종료하면 결과를 확인할 수 있습니다."
 
 #: src/components/organisms/Kiosk.re.mjs:118
-#: src/components/organisms/Kiosk.re.mjs:2416
-#: src/components/organisms/Kiosk.re.mjs:2430
-#: src/components/organisms/Kiosk.re.mjs:2435
+#: src/components/organisms/Kiosk.re.mjs:2417
+#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2436
 msgid "Challenge"
 msgstr "챌린지"
-
-#: src/components/organisms/Kiosk.re.mjs:57
-#~ msgid "Check in or out"
-#~ msgstr "체크인 또는 체크아웃"
 
 #: src/components/organisms/Kiosk.re.mjs:2022
 msgid "Choose an action"
 msgstr "동작 선택"
 
 #: src/components/organisms/Kiosk.re.mjs:1702
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "키오스크에서 사용할 연결된 카메라를 선택하세요. 변경 사항은 진행 중인 세션을 포함하여 즉시 적용됩니다."
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"키오스크에서 사용할 연결된 카메라를 선택하세요. 변경 사항은 진행 중인 세션을 "
+"포함하여 즉시 적용됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:1218
-#~ msgid "Clip and line-check actions are ready at any time."
-#~ msgstr "클립 및 라인 확인 기능은 언제든지 사용할 수 있습니다."
-
-#: src/components/organisms/Kiosk.re.mjs:3911
+#: src/components/organisms/Kiosk.re.mjs:3912
 msgid "Clip downloaded"
 msgstr "클립 다운로드됨"
 
@@ -168,7 +144,7 @@ msgstr "클립 다운로드됨"
 msgid "Clip last rally"
 msgstr "마지막 랠리 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:3899
+#: src/components/organisms/Kiosk.re.mjs:3900
 msgid "Clip saved · live capture continues"
 msgstr "클립 저장됨 · 라이브 캡처 계속 중"
 
@@ -200,10 +176,6 @@ msgstr "리더 연결"
 msgid "Connecting…"
 msgstr "연결 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:1199
-#~ msgid "Contact"
-#~ msgstr "문의"
-
 #: src/components/organisms/Kiosk.re.mjs:1489
 msgid "Copied"
 msgstr "복사됨"
@@ -212,11 +184,11 @@ msgstr "복사됨"
 msgid "Copy URL"
 msgstr "URL 복사"
 
-#: src/components/organisms/Kiosk.re.mjs:3908
+#: src/components/organisms/Kiosk.re.mjs:3909
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "클립을 생성할 수 없습니다 — 버퍼가 계속 녹화 중입니다"
 
-#: src/components/organisms/Kiosk.re.mjs:2558
+#: src/components/organisms/Kiosk.re.mjs:2559
 msgid "Court setup"
 msgstr "코트 설정"
 
@@ -224,21 +196,13 @@ msgstr "코트 설정"
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "롤링 비디오 버퍼에서 깔끔하고 공유 가능한 클립을 만드세요."
 
-#: src/components/organisms/Kiosk.re.mjs:2239
+#: src/components/organisms/Kiosk.re.mjs:2240
 msgid "Delete clip"
 msgstr "클립 삭제"
 
-#: src/components/organisms/Kiosk.re.mjs:943
-#~ msgid "Discard"
-#~ msgstr "삭제"
-
-#: src/components/organisms/Kiosk.re.mjs:2271
+#: src/components/organisms/Kiosk.re.mjs:2272
 msgid "Done"
 msgstr "완료"
-
-#: src/components/organisms/Kiosk.re.mjs:1300
-#~ msgid "Done reviewing"
-#~ msgstr "검토 완료"
 
 #: src/components/organisms/Kiosk.re.mjs:502
 msgid "Download debug JSON"
@@ -248,29 +212,25 @@ msgstr "디버그 JSON 다운로드"
 msgid "Drop shot analysis"
 msgstr "드롭샷 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:2307
+#: src/components/organisms/Kiosk.re.mjs:2308
 msgid "Drop shot placement"
 msgstr "드롭샷 배치"
 
-#: src/components/organisms/Kiosk.re.mjs:2626
+#: src/components/organisms/Kiosk.re.mjs:2627
 msgid "End & analyze"
 msgstr "종료 및 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:2572
+#: src/components/organisms/Kiosk.re.mjs:2573
 msgid "End session"
 msgstr "세션 종료"
 
-#: src/components/organisms/Kiosk.re.mjs:4017
+#: src/components/organisms/Kiosk.re.mjs:4018
 msgid "End session and exit"
 msgstr "세션 종료 및 나가기"
 
 #: src/components/organisms/Kiosk.re.mjs:156
 msgid "End the session when you have collected enough shots."
 msgstr "충분한 샷을 수집했으면 세션을 종료하세요."
-
-#: src/components/organisms/Kiosk.re.mjs:1204
-#~ msgid "Exit"
-#~ msgstr "나가기"
 
 #: src/components/organisms/Kiosk.re.mjs:1542
 msgid "FELICA CARD · TEST"
@@ -280,7 +240,7 @@ msgstr "FELICA 카드 · 테스트"
 msgid "FELICA READER (TEST)"
 msgstr "FELICA 리더 (테스트)"
 
-#: src/components/organisms/Kiosk.re.mjs:2657
+#: src/components/organisms/Kiosk.re.mjs:2658
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "가장 선명한 카메라 순간을 찾아 결과를 준비 중입니다."
 
@@ -288,7 +248,7 @@ msgstr "가장 선명한 카메라 순간을 찾아 결과를 준비 중입니�
 msgid "HEAT DEBUG"
 msgstr "열기 디버그"
 
-#: src/components/organisms/Kiosk.re.mjs:3917
+#: src/components/organisms/Kiosk.re.mjs:3918
 msgid "Heated rally auto-clipped"
 msgstr "치열한 랠리가 자동 클립됨"
 
@@ -296,15 +256,15 @@ msgstr "치열한 랠리가 자동 클립됨"
 msgid "KIOSK SETTINGS"
 msgstr "키오스크 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:2345
+#: src/components/organisms/Kiosk.re.mjs:2346
 msgid "Kitchen accuracy"
 msgstr "키친 정확도"
 
-#: src/components/organisms/Kiosk.re.mjs:2334
+#: src/components/organisms/Kiosk.re.mjs:2335
 msgid "LANDING HEATMAP"
 msgstr "착지 히트맵"
 
-#: src/components/organisms/Kiosk.re.mjs:2452
+#: src/components/organisms/Kiosk.re.mjs:2453
 msgid "Last rally"
 msgstr "마지막 랠리"
 
@@ -312,27 +272,27 @@ msgstr "마지막 랠리"
 msgid "Let the browser pick the default device"
 msgstr "브라우저가 기본 장치를 자동 선택"
 
-#: src/components/organisms/Kiosk.re.mjs:4179
+#: src/components/organisms/Kiosk.re.mjs:4180
 msgid "Live game"
 msgstr "라이브 게임"
 
-#: src/components/organisms/Kiosk.re.mjs:3888
+#: src/components/organisms/Kiosk.re.mjs:3889
 msgid "Live rolling session"
 msgstr "라이브 롤링 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:4077
+#: src/components/organisms/Kiosk.re.mjs:4078
 msgid "Live session"
 msgstr "라이브 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:2679
+#: src/components/organisms/Kiosk.re.mjs:2680
 msgid "Live session and rolling buffer are still active"
 msgstr "라이브 세션 및 롤링 버퍼가 아직 활성 상태입니다"
 
-#: src/components/organisms/Kiosk.re.mjs:2644
+#: src/components/organisms/Kiosk.re.mjs:2645
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "라이브 세션 계속 중 · 버퍼 녹화 중"
 
-#: src/components/organisms/Kiosk.re.mjs:3902
+#: src/components/organisms/Kiosk.re.mjs:3903
 msgid "Live session ended"
 msgstr "라이브 세션 종료됨"
 
@@ -344,15 +304,7 @@ msgstr "로컬"
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "서브 속도를 측정하고 감지된 서브 클립을 검토합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:1274
-#~ msgid "Next"
-#~ msgstr "다음"
-
-#: src/components/organisms/Kiosk.re.mjs:1282
-#~ msgid "Next bounce clip"
-#~ msgstr "다음 바운스 클립"
-
-#: src/components/organisms/Kiosk.re.mjs:4213
+#: src/components/organisms/Kiosk.re.mjs:4214
 msgid "No action selection is needed before starting."
 msgstr "시작 전에 동작을 선택할 필요가 없습니다."
 
@@ -365,14 +317,18 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "카메라 없음: 챌린지는 서버의 고정 테스트 클립으로 실행됩니다."
 
 #: src/components/organisms/Kiosk.re.mjs:1778
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
-msgstr "감지된 카메라가 없습니다. 카메라를 연결하거나 카메라 접근을 허용한 후 설정을 다시 여세요."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
+msgstr ""
+"감지된 카메라가 없습니다. 카메라를 연결하거나 카메라 접근을 허용한 후 설정을 "
+"다시 여세요."
 
-#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2449
 msgid "No clip selected"
 msgstr "선택된 클립 없음"
 
-#: src/components/organisms/Kiosk.re.mjs:2431
+#: src/components/organisms/Kiosk.re.mjs:2432
 msgid "No footage analyzed"
 msgstr "분석된 영상 없음"
 
@@ -380,11 +336,11 @@ msgstr "분석된 영상 없음"
 msgid "No ground bounces were detected in the buffered footage."
 msgstr "버퍼된 영상에서 바닥 바운스가 감지되지 않았습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "OFF"
 msgstr "끄기"
 
-#: src/components/organisms/Kiosk.re.mjs:4128
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "ON"
 msgstr "켜기"
 
@@ -396,39 +352,36 @@ msgstr "장치 내 롤링 버퍼 및 클립 처리"
 msgid "Open"
 msgstr "열기"
 
-#: src/components/organisms/Kiosk.re.mjs:3990
+#: src/components/organisms/Kiosk.re.mjs:3991
 msgid "Open kiosk settings"
 msgstr "키오스크 설정 열기"
-
-#: src/components/organisms/Kiosk.re.mjs:1235
-#~ msgid "OUT"
-#~ msgstr "아웃"
 
 #: src/components/organisms/Kiosk.re.mjs:1298
 msgid "Overlay"
 msgstr "오버레이"
 
 #: src/components/organisms/Kiosk.re.mjs:126
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "버퍼된 영상에 감지된 바운스를 표시하고 원하는 장면을 다시 재생하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:2390
+#: src/components/organisms/Kiosk.re.mjs:2391
 msgid "Peak ball speed"
 msgstr "최고 볼 속도"
 
-#: src/components/organisms/Kiosk.re.mjs:3964
+#: src/components/organisms/Kiosk.re.mjs:3965
 msgid "Pickleball camera kiosk"
 msgstr "피클볼 카메라 키오스크"
 
-#: src/components/organisms/Kiosk.re.mjs:2436
+#: src/components/organisms/Kiosk.re.mjs:2437
 msgid "Play challenge"
 msgstr "챌린지 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:2453
+#: src/components/organisms/Kiosk.re.mjs:2454
 msgid "Play last rally"
 msgstr "마지막 랠리 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:2383
+#: src/components/organisms/Kiosk.re.mjs:2384
 msgid "Play serve replay"
 msgstr "서브 리플레이 재생"
 
@@ -436,30 +389,18 @@ msgstr "서브 리플레이 재생"
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "이 코트의 라이브 스트림을 열려면 카메라로 코드를 스캔하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:2226
+#: src/components/organisms/Kiosk.re.mjs:2227
 msgid "Preparing the court calibration to save with the clip…"
 msgstr "클립과 함께 저장할 코트 보정 데이터를 준비하는 중…"
-
-#: src/components/organisms/Kiosk.re.mjs:1250
-#~ msgid "Previous"
-#~ msgstr "이전"
-
-#: src/components/organisms/Kiosk.re.mjs:1254
-#~ msgid "Previous bounce clip"
-#~ msgstr "이전 바운스 클립"
 
 #: src/components/organisms/Kiosk.re.mjs:1784
 msgid "PROCESSING MODE"
 msgstr "처리 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:2447
-#: src/components/organisms/Kiosk.re.mjs:2463
+#: src/components/organisms/Kiosk.re.mjs:2448
+#: src/components/organisms/Kiosk.re.mjs:2464
 msgid "Rally clip"
 msgstr "랠리 클립"
-
-#: src/components/organisms/Kiosk.re.mjs:925
-#~ msgid "Rally clip ready"
-#~ msgstr "랠리 클립 준비됨"
 
 #: src/components/organisms/Kiosk.re.mjs:2105
 msgid "RECENT CLIPS"
@@ -469,31 +410,27 @@ msgstr "최근 클립"
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/components/organisms/Kiosk.re.mjs:69
-#~ msgid "Review the latest bounce from multiple close-up moments."
-#~ msgstr "여러 근접 장면에서 최신 바운스를 검토합니다."
-
-#: src/components/organisms/Kiosk.re.mjs:2501
+#: src/components/organisms/Kiosk.re.mjs:2502
 msgid "Rolling buffer"
 msgstr "롤링 버퍼"
 
-#: src/components/organisms/Kiosk.re.mjs:2551
+#: src/components/organisms/Kiosk.re.mjs:2552
 msgid "Rolling buffer active"
 msgstr "롤링 버퍼 활성"
 
-#: src/components/organisms/Kiosk.re.mjs:2303
+#: src/components/organisms/Kiosk.re.mjs:2304
 msgid "ROLLING BUFFER CAPTURE"
 msgstr "롤링 버퍼 캡처"
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "선택적 YouTube 스트리밍을 포함한 롤링 캡처."
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "Save also keeps the court calibration beside the clip (.court.pkl)."
 msgstr "저장 시 코트 보정 데이터(.court.pkl)도 클립과 함께 보관됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2253
+#: src/components/organisms/Kiosk.re.mjs:2254
 msgid "Save clip"
 msgstr "클립 저장"
 
@@ -501,27 +438,27 @@ msgstr "클립 저장"
 msgid "Scan to watch"
 msgstr "스캔하여 시청"
 
-#: src/components/organisms/Kiosk.re.mjs:4088
+#: src/components/organisms/Kiosk.re.mjs:4089
 msgid "Select a mode, then start capture."
 msgstr "모드를 선택한 후 캡처를 시작하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:4275
+#: src/components/organisms/Kiosk.re.mjs:4276
 msgid "Select one before starting the camera."
 msgstr "카메라를 시작하기 전에 하나를 선택하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SELECTED ANALYSIS"
 msgstr "선택된 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:2379
+#: src/components/organisms/Kiosk.re.mjs:2380
 msgid "Serve 04 · Clean read"
 msgstr "서브 04 · 정확한 인식"
 
-#: src/components/organisms/Kiosk.re.mjs:2378
+#: src/components/organisms/Kiosk.re.mjs:2379
 msgid "Serve detected"
 msgstr "서브 감지됨"
 
-#: src/components/organisms/Kiosk.re.mjs:2382
+#: src/components/organisms/Kiosk.re.mjs:2383
 msgid "Serve replay"
 msgstr "서브 리플레이"
 
@@ -529,19 +466,23 @@ msgstr "서브 리플레이"
 msgid "Serve speed analysis"
 msgstr "서브 속도 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:4094
+#: src/components/organisms/Kiosk.re.mjs:4095
 msgid "SESSION SETUP"
 msgstr "세션 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:4119
+#: src/components/organisms/Kiosk.re.mjs:4120
 msgid "Show a viewer QR code during the session"
 msgstr "세션 중 시청자 QR 코드 표시"
 
 #: src/components/organisms/Kiosk.re.mjs:1900
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
-msgstr "USB로 연결된 Sony RC-S300. 교통 IC 카드(Suica, PASMO, ICOCA 등) 또는 익스프레스 교통 카드로 설정된 휴대폰을 태그하면 카드 ID가 표시됩니다."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
+msgstr ""
+"USB로 연결된 Sony RC-S300. 교통 IC 카드(Suica, PASMO, ICOCA 등) 또는 익스프레"
+"스 교통 카드로 설정된 휴대폰을 태그하면 카드 ID가 표시됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start analysis"
 msgstr "분석 시작"
 
@@ -549,7 +490,7 @@ msgstr "분석 시작"
 msgid "Start another session"
 msgstr "다른 세션 시작"
 
-#: src/components/organisms/Kiosk.re.mjs:4149
+#: src/components/organisms/Kiosk.re.mjs:4150
 msgid "Start live session"
 msgstr "라이브 세션 시작"
 
@@ -557,7 +498,7 @@ msgstr "라이브 세션 시작"
 msgid "STARTING…"
 msgstr "시작 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:4115
+#: src/components/organisms/Kiosk.re.mjs:4116
 msgid "Stream on YouTube"
 msgstr "유튜브에서 스트리밍"
 
@@ -569,25 +510,25 @@ msgstr "처리를 위해 서버로 스트리밍"
 msgid "System default camera"
 msgstr "시스템 기본 카메라"
 
-#: src/components/organisms/Kiosk.re.mjs:3914
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
-msgstr "테스트 클립을 찾을 수 없습니다 — test_challenge.mov 파일을 dinkhunt 폴더에 넣으세요(재시작 불필요, 실시간으로 인식됩니다)"
+#: src/components/organisms/Kiosk.re.mjs:3915
+msgid ""
+"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"테스트 클립을 찾을 수 없습니다 — test_challenge.mov 파일을 dinkhunt 폴더에 넣"
+"으세요(재시작 불필요, 실시간으로 인식됩니다)"
 
 #: src/components/organisms/Kiosk.re.mjs:1869
 msgid "Test mode"
 msgstr "테스트 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:4261
+#: src/components/organisms/Kiosk.re.mjs:4262
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "카메라가 최근 플레이를 지속적으로 준비 상태로 유지합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2227
+#: src/components/organisms/Kiosk.re.mjs:2228
 msgid "The court calibration won't be saved with the clip: {0}."
 msgstr "코트 보정 데이터는 클립과 함께 저장되지 않습니다: {0}."
-
-#: src/components/organisms/Kiosk.re.mjs:750
-#~ msgid "The rolling buffer continues while you review."
-#~ msgstr "검토하는 동안 롤링 버퍼가 계속 작동합니다."
 
 #: src/components/organisms/Kiosk.re.mjs:1837
 msgid "Thin client"
@@ -595,7 +536,9 @@ msgstr "씬 클라이언트"
 
 #: src/components/organisms/Kiosk.re.mjs:1665
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr "이 브라우저는 WebUSB를 지원하지 않습니다 — 이 컴퓨터에서 Chrome 또는 Edge를 사용하세요."
+msgstr ""
+"이 브라우저는 WebUSB를 지원하지 않습니다 — 이 컴퓨터에서 Chrome 또는 Edge를 "
+"사용하세요."
 
 #: src/components/organisms/Kiosk.re.mjs:148
 msgid "Track drop-shot placement and reveal landing patterns."
@@ -621,3 +564,79 @@ msgstr "카드 대기 중"
 #: src/components/organisms/Kiosk.re.mjs:1289
 msgid "Zoom"
 msgstr "확대/축소"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "{0}-second clip from the rolling buffer"
+#~ msgstr "롤링 버퍼에서 {0}초 클립"
+
+#: src/components/organisms/Kiosk.re.mjs:923
+#~ msgid "18-second clip · Rally 07"
+#~ msgstr "18초 클립 · 랠리 07"
+
+#: src/components/organisms/Kiosk.re.mjs:1213
+#~ msgid "Angle {0} of {1}"
+#~ msgstr "{1} 중 {0}번째 각도"
+
+#: src/components/organisms/Kiosk.re.mjs:1194
+#~ msgid "Approach"
+#~ msgstr "어프로치"
+
+#: src/components/organisms/Kiosk.re.mjs:1212
+#~ msgid "Bounce review"
+#~ msgstr "바운스 리뷰"
+
+#: src/components/organisms/Kiosk.re.mjs:57
+#~ msgid "Check in or out"
+#~ msgstr "체크인 또는 체크아웃"
+
+#: src/components/organisms/Kiosk.re.mjs:1218
+#~ msgid "Clip and line-check actions are ready at any time."
+#~ msgstr "클립 및 라인 확인 기능은 언제든지 사용할 수 있습니다."
+
+#: src/components/organisms/Kiosk.re.mjs:1199
+#~ msgid "Contact"
+#~ msgstr "문의"
+
+#: src/components/organisms/Kiosk.re.mjs:943
+#~ msgid "Discard"
+#~ msgstr "삭제"
+
+#: src/components/organisms/Kiosk.re.mjs:1300
+#~ msgid "Done reviewing"
+#~ msgstr "검토 완료"
+
+#: src/components/organisms/Kiosk.re.mjs:1204
+#~ msgid "Exit"
+#~ msgstr "나가기"
+
+#: src/components/organisms/Kiosk.re.mjs:1274
+#~ msgid "Next"
+#~ msgstr "다음"
+
+#: src/components/organisms/Kiosk.re.mjs:1282
+#~ msgid "Next bounce clip"
+#~ msgstr "다음 바운스 클립"
+
+#: src/components/organisms/Kiosk.re.mjs:1235
+#~ msgid "OUT"
+#~ msgstr "아웃"
+
+#: src/components/organisms/Kiosk.re.mjs:1250
+#~ msgid "Previous"
+#~ msgstr "이전"
+
+#: src/components/organisms/Kiosk.re.mjs:1254
+#~ msgid "Previous bounce clip"
+#~ msgstr "이전 바운스 클립"
+
+#: src/components/organisms/Kiosk.re.mjs:925
+#~ msgid "Rally clip ready"
+#~ msgstr "랠리 클립 준비됨"
+
+#: src/components/organisms/Kiosk.re.mjs:69
+#~ msgid "Review the latest bounce from multiple close-up moments."
+#~ msgstr "여러 근접 장면에서 최신 바운스를 검토합니다."
+
+#: src/components/organisms/Kiosk.re.mjs:750
+#~ msgid "The rolling buffer continues while you review."
+#~ msgstr "검토하는 동안 롤링 버퍼가 계속 작동합니다."

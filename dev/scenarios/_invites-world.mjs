@@ -1,9 +1,13 @@
 // Shared world for the invite and private-message scenarios (invited.mjs,
-// invite-host.mjs, messages.mjs). Not a scenario itself (leading underscore).
+// invited-several.mjs, invite-host.mjs, messages.mjs). Not a scenario itself
+// (leading underscore).
 //
 // You are Mika Sato. Aki Tanaka hosts Thursday Night Doubles and has invited
 // you; you host Saturday Morning Drills and have invited Ken and Yui. The games
 // fall on the next Thursday and Saturday in Tokyo, so they always lie ahead.
+// With `moreGames`, the rest of your week fills in (see `moreGames` below):
+// two more invitations, one to a full game, a game you're waitlisted on and
+// a request waiting on its organizer.
 //
 // Private messages are stored as inbox items: topic "User_<owner>.inbox.direct"
 // for one you received, "User_<owner>.sent.direct" for your own copy of one
@@ -35,7 +39,11 @@ const tokyoDate = (days) => new Date(Date.now() + 9 * HOUR + days * DAY).toISOSt
 // Days from today to the next `weekday` in Tokyo (0 Sunday to 6 Saturday):
 // 1 to 7, never today. Called per request, so a long-running server keeps up.
 const daysUntil = (weekday) => ((weekday - new Date(Date.now() + 9 * HOUR).getUTCDay() + 6) % 7) + 1;
+const SUNDAY = 0;
+const MONDAY = 1;
+const WEDNESDAY = 3;
 const THURSDAY = 4;
+const FRIDAY = 5;
 const SATURDAY = 6;
 
 // --- People ------------------------------------------------------------------
@@ -101,12 +109,14 @@ const saturdayPlayers = [cast.rina, cast.takeshi, cast.ken, cast.yui];
 
 const pickleball = { id: "Activity_pickleball", name: "Pickleball", slug: "pickleball" };
 
-// listType: 0 going, 1 pending approval, 2 invited by the host.
-function rsvp(eventKey, user, listType = 0) {
+// listType: 0 going, 1 pending approval, 2 invited by the host, 4 an
+// invitation declined (only an event's admins are sent these). Going RSVPs
+// hold places in join order, so `hoursAgo` decides who is past the capacity.
+function rsvp(eventKey, user, listType = 0, { hoursAgo = 48 } = {}) {
   return {
     id: `Rsvp_${eventKey}_${user.id}`,
     listType,
-    joinTime: Date.now() - 2 * DAY,
+    joinTime: Date.now() - hoursAgo * HOUR,
     message: null,
     payment: null,
     user: { id: user.id },
@@ -115,6 +125,22 @@ function rsvp(eventKey, user, listType = 0) {
 }
 
 const connection = (nodes) => ({ ...emptyConnection, edges: nodes.map((node) => ({ cursor: node.id, node })) });
+
+// Your standing in an event, as the server judges it (Event.viewerRsvpStatus,
+// the badge on your events list and the label in your calendar feed): a
+// request or an invitation by its list type, a going RSVP by its place in join
+// order against the capacity.
+function standingOf(rsvps, maxRsvps) {
+  const mine = rsvps.find((r) => r.user.id === me.id);
+  if (!mine || mine.listType === 3) return null;
+  if (mine.listType === 1) return "Pending";
+  if (mine.listType === 2) return "Invited";
+  const place = rsvps
+    .filter((r) => r.listType === 0)
+    .sort((a, b) => a.joinTime - b.joinTime)
+    .findIndex((r) => r.user.id === me.id);
+  return maxRsvps != null && place >= maxRsvps ? "Waitlist" : "Joined";
+}
 
 function event(key, fields, rsvps) {
   return {
@@ -135,9 +161,53 @@ function event(key, fields, rsvps) {
     activity: pickleball,
     tags: [],
     rsvps: connection(rsvps),
+    viewerRsvpStatus: standingOf(rsvps, fields.maxRsvps),
     ...fields,
   };
 }
+
+const venues = {
+  shibaura: {
+    id: "Location_shibaura",
+    name: "Shibaura Sports Court",
+    details: "Indoor, 4 courts on B1. Bring indoor shoes.",
+    address: "3-2-1 Shibaura, Minato-ku, Tokyo",
+    links: [],
+    coords: { lat: 35.641, lng: 139.748 },
+  },
+  toyosu: {
+    id: "Location_toyosu",
+    name: "Toyosu Park Courts",
+    details: "Outdoor, 2 courts by the water. Parking at the Toyosu Park lot.",
+    address: "6-1 Toyosu, Koto-ku, Tokyo",
+    links: [],
+    coords: { lat: 35.652, lng: 139.794 },
+  },
+  ariake: {
+    id: "Location_ariake",
+    name: "Ariake Coliseum Courts",
+    details: "Outdoor, 6 courts. Lights until 22:00.",
+    address: "2-2-22 Ariake, Koto-ku, Tokyo",
+    links: [],
+    coords: { lat: 35.636, lng: 139.789 },
+  },
+  ebisu: {
+    id: "Location_ebisu",
+    name: "Ebisu Garden Gym",
+    details: "Indoor, 3 courts on 4F. Showers available.",
+    address: "4-20-3 Ebisu, Shibuya-ku, Tokyo",
+    links: [],
+    coords: { lat: 35.642, lng: 139.713 },
+  },
+  komazawa: {
+    id: "Location_komazawa",
+    name: "Komazawa Olympic Park Courts",
+    details: "Outdoor, 4 courts beside the running track.",
+    address: "1-1 Komazawa-koen, Setagaya-ku, Tokyo",
+    links: [],
+    coords: { lat: 35.625, lng: 139.661 },
+  },
+};
 
 export const thursday = { key: "thursday-doubles", title: "Thursday Night Doubles" };
 export const saturday = { key: "saturday-drills", title: "Saturday Morning Drills" };
@@ -157,14 +227,7 @@ export function thursdayEvent({ viewerListType = 2 } = {}) {
       tags: ["rec"],
       viewerIsAdmin: false,
       owner: { id: cast.aki.id },
-      location: {
-        id: "Location_shibaura",
-        name: "Shibaura Sports Court",
-        details: "Indoor, 4 courts on B1. Bring indoor shoes.",
-        address: "3-2-1 Shibaura, Minato-ku, Tokyo",
-        links: [],
-        coords: { lat: 35.641, lng: 139.748 },
-      },
+      location: venues.shibaura,
     },
     [
       ...going.map((u) => rsvp(thursday.key, u)),
@@ -174,8 +237,8 @@ export function thursdayEvent({ viewerListType = 2 } = {}) {
 }
 
 // Your game: three going, Ken and Yui invited, three seats open; a scenario
-// may put more people on the going list.
-export function saturdayEvent({ alsoGoing = [] } = {}) {
+// may put more people on the going list, and list invitations declined.
+export function saturdayEvent({ alsoGoing = [], declined = [] } = {}) {
   return event(
     saturday.key,
     {
@@ -186,14 +249,7 @@ export function saturdayEvent({ alsoGoing = [] } = {}) {
       maxRsvps: 8,
       viewerIsAdmin: true,
       owner: { id: me.id },
-      location: {
-        id: "Location_toyosu",
-        name: "Toyosu Park Courts",
-        details: "Outdoor, 2 courts by the water. Parking at the Toyosu Park lot.",
-        address: "6-1 Toyosu, Koto-ku, Tokyo",
-        links: [],
-        coords: { lat: 35.652, lng: 139.794 },
-      },
+      location: venues.toyosu,
     },
     [
       rsvp(saturday.key, me),
@@ -202,9 +258,99 @@ export function saturdayEvent({ alsoGoing = [] } = {}) {
       rsvp(saturday.key, cast.ken, 2),
       rsvp(saturday.key, cast.yui, 2),
       ...alsoGoing.map((p) => rsvp(saturday.key, p)),
+      ...declined.map((p) => rsvp(saturday.key, p, 4)),
     ],
   );
 }
+
+// --- The rest of your week (`moreGames`) ----------------------------------
+
+export const sunday = { key: "sunday-social", title: "Sunday Social Mixer" };
+export const wednesday = { key: "wednesday-ladder", title: "Wednesday Ladder Night" };
+export const friday = { key: "friday-open", title: "Friday Open Play" };
+export const monday = { key: "monday-clinic", title: "Monday Third-Shot Clinic" };
+
+// Someone else's game on the next `weekday`, `going` in join order (the host
+// first), and you on it with `mine` ({ listType, hoursAgo }) unless null.
+function othersGame(game, { host, weekday, hour, hours, max, venue, details, tags = [], going, mine }) {
+  return event(
+    game.key,
+    {
+      title: game.title,
+      details,
+      startDate: () => tokyoAt(daysUntil(weekday), hour),
+      // tokyoAt takes whole hours; a game may end on the half hour.
+      endDate: () => tokyoAt(daysUntil(weekday), Math.floor(hour + hours), Math.round(((hour + hours) % 1) * 60)),
+      maxRsvps: max,
+      tags,
+      viewerIsAdmin: false,
+      owner: { id: host.id },
+      location: venue,
+    },
+    [
+      ...[host, ...going].map((u) => rsvp(game.key, u)),
+      ...(mine == null ? [] : [rsvp(game.key, me, mine.listType, { hoursAgo: mine.hoursAgo ?? 30 })]),
+    ],
+  );
+}
+
+// Saki's mixer, plenty of room: you're invited.
+export const sundayEvent = () =>
+  othersGame(sunday, {
+    host: cast.saki,
+    weekday: SUNDAY,
+    hour: 10,
+    hours: 2,
+    max: 16,
+    venue: venues.komazawa,
+    details: "All levels, partners rotate every game. Stay for coffee after.",
+    tags: ["rec"],
+    going: [cast.lena, cast.noah, cast.emma, cast.haruto],
+    mine: { listType: 2 },
+  });
+
+// Jun's ladder is full: you're invited, and accepting puts you on the
+// waitlist, since an invitation holds no place.
+export const wednesdayEvent = () =>
+  othersGame(wednesday, {
+    host: cast.jun,
+    weekday: WEDNESDAY,
+    hour: 19,
+    hours: 2.5,
+    max: 8,
+    venue: venues.ariake,
+    details: "Ladder format: win and move up a court. 3.5 and above.",
+    going: [cast.aki, cast.takeshi, cast.saki, cast.haruto, cast.emma, cast.lena, cast.noah],
+    mine: { listType: 2 },
+  });
+
+// Takeshi's open play filled up before you joined: you're seventh of six.
+export const fridayEvent = () =>
+  othersGame(friday, {
+    host: cast.takeshi,
+    weekday: FRIDAY,
+    hour: 19,
+    hours: 2,
+    max: 6,
+    venue: venues.ebisu,
+    details: "Open play, winners stay on. Indoor shoes only.",
+    going: [cast.jun, cast.lena, cast.noah, cast.saki, cast.aki],
+    mine: { listType: 0, hoursAgo: 3 },
+  });
+
+// Lena's clinic takes requests: yours waits on her.
+export const mondayEvent = () =>
+  othersGame(monday, {
+    host: cast.lena,
+    weekday: MONDAY,
+    hour: 20,
+    hours: 1.5,
+    max: 8,
+    venue: venues.ebisu,
+    details: "Drops and resets for 3.0–3.5 players. Lena approves each request.",
+    going: [cast.emma, cast.noah, cast.haruto],
+    mine: { listType: 1 },
+  });
 
 // --- Inbox -------------------------------------------------------------------
 
@@ -279,9 +425,10 @@ const recommendation = (user, { availability, fit, strong = false, dupr, establi
 
 /**
  * Builds a scenario's mocks. `inbox` is newest-first; `thursdayInvite` is your
- * RSVP on Aki's game (2 invited, 0 going, null none).
+ * RSVP on Aki's game (2 invited, 0 going, null none); `moreGames` adds the
+ * rest of your week (Sunday, Monday, Wednesday and Friday above).
  */
-export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [] }) {
+export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [], saturdayDeclined = [], moreGames = false }) {
   // The people you may write to first (User.viewerCanMessage): everyone on
   // your Saturday game, since you host it. Anyone else you can only answer.
   const yourPlayers = new Set([...saturdayPlayers, ...saturdayAlsoGoing].map((p) => p.id));
@@ -301,13 +448,33 @@ export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [] }
   const unread = notifications().filter((m) => !m.isRead).length;
   const events = {
     [`Event_${thursday.key}`]: () => thursdayEvent({ viewerListType: thursdayInvite }),
-    [`Event_${saturday.key}`]: () => saturdayEvent({ alsoGoing: saturdayAlsoGoing }),
+    [`Event_${saturday.key}`]: () => saturdayEvent({ alsoGoing: saturdayAlsoGoing, declined: saturdayDeclined }),
+    ...(moreGames
+      ? {
+          [`Event_${sunday.key}`]: sundayEvent,
+          [`Event_${monday.key}`]: mondayEvent,
+          [`Event_${wednesday.key}`]: wednesdayEvent,
+          [`Event_${friday.key}`]: fridayEvent,
+        }
+      : {}),
   };
 
   return {
     Query: {
       viewer: {},
       event: (_source, args) => events[args.id]?.() ?? null,
+      // Your own events list (/events), as the server builds it: every game
+      // you hold an RSVP on or host, soonest first, each badged with your
+      // standing.
+      events: (_source, args) =>
+        args.filters?.viewer
+          ? connection(
+              Object.values(events)
+                .map((make) => make())
+                .filter((e) => e.viewerRsvpStatus != null || e.owner.id === me.id)
+                .sort((a, b) => a.startDate().localeCompare(b.startDate())),
+            )
+          : emptyConnection,
       // A person's profile (the conversation page and player page ask for it);
       // the User mock below fills it in.
       user: (_source, args) => (directory[args.id] ? { id: args.id } : null),
@@ -386,17 +553,32 @@ export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [] }
       // Opening a conversation marks it read for the other person's receipt.
       // The inbox is separate, so the bell keeps its count.
       markDirectMessagesRead: () => ({ success: true, errors: null }),
-      // Joining converts your invite into a going RSVP, under the same id.
-      joinEvent: (_source, args) => ({
+      // Joining converts your invite into a going RSVP, under the same id. On
+      // a full game that RSVP is past the capacity: you're waitlisted.
+      joinEvent: (_source, args) => {
+        const game = events[args.eventId]?.();
+        const others = (game?.rsvps.edges ?? []).filter((e) => e.node.listType === 0 && e.node.user.id !== me.id);
+        const full = game?.maxRsvps != null && others.length >= game.maxRsvps;
+        return {
+          errors: null,
+          edge: {
+            cursor: "joined",
+            node: { id: `Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`, listType: 0, user: { id: me.id }, rating: null },
+          },
+          event: { id: args.eventId, viewerRsvpStatus: full ? "Waitlist" : "Joined" },
+        };
+      },
+      // Declining keeps the RSVP (as declined, for the event's admins) but
+      // drops it from your view of the event, and your standing with it.
+      declineInvite: (_source, args) => ({
         errors: null,
-        edge: {
-          cursor: "joined",
-          node: { id: `Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`, listType: 0, user: { id: me.id }, rating: null },
-        },
+        rsvpIds: [`Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`],
+        event: { id: args.eventId, viewerRsvpStatus: null },
       }),
       leaveEvent: (_source, args) => ({
         errors: null,
         eventIds: [`Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`],
+        event: { id: args.eventId, viewerRsvpStatus: null },
       }),
     },
   };

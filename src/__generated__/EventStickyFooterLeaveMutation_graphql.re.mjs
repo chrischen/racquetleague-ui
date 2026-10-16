@@ -37,7 +37,21 @@ var Internal = {
   convertRawResponse: convertResponse
 };
 
-var Utils = {};
+function rsvpStatus_decode($$enum) {
+  if ($$enum === "Pending" || $$enum === "Joined" || $$enum === "Invited" || $$enum === "Waitlist") {
+    return $$enum;
+  }
+  
+}
+
+function rsvpStatus_fromString(str) {
+  return rsvpStatus_decode(str);
+}
+
+var Utils = {
+  rsvpStatus_decode: rsvpStatus_decode,
+  rsvpStatus_fromString: rsvpStatus_fromString
+};
 
 var node = ((function(){
 var v0 = [
@@ -67,6 +81,31 @@ v2 = {
   "storageKey": null
 },
 v3 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "Event",
+  "kind": "LinkedField",
+  "name": "event",
+  "plural": false,
+  "selections": [
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "id",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "viewerRsvpStatus",
+      "storageKey": null
+    }
+  ],
+  "storageKey": null
+},
+v4 = {
   "alias": null,
   "args": null,
   "concreteType": "Error",
@@ -100,7 +139,8 @@ return {
         "plural": false,
         "selections": [
           (v2/*: any*/),
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
@@ -139,19 +179,20 @@ return {
               }
             ]
           },
-          (v3/*: any*/)
+          (v3/*: any*/),
+          (v4/*: any*/)
         ],
         "storageKey": null
       }
     ]
   },
   "params": {
-    "cacheID": "8ed24dcbbfd5495f616e8e36245e70ef",
+    "cacheID": "ce4b8eb911af33f294ec13d7da59f803",
     "id": null,
     "metadata": {},
     "name": "EventStickyFooterLeaveMutation",
     "operationKind": "mutation",
-    "text": "mutation EventStickyFooterLeaveMutation(\n  $eventId: ID!\n) {\n  leaveEvent(eventId: $eventId) {\n    eventIds\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation EventStickyFooterLeaveMutation(\n  $eventId: ID!\n) {\n  leaveEvent(eventId: $eventId) {\n    eventIds\n    event {\n      id\n      viewerRsvpStatus\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

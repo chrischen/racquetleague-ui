@@ -17,15 +17,15 @@ msgstr ""
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#: src/components/organisms/StripePaymentEmbed.re.mjs:196
 msgid "Complete payment"
 msgstr "完成付款"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:326
+#: src/components/organisms/StripePaymentEmbed.re.mjs:347
 msgid "Confirm your payment"
 msgstr "確認你的付款"
 
@@ -33,7 +33,18 @@ msgstr "確認你的付款"
 msgid "Could not save your card"
 msgstr "無法儲存你的卡片"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:350
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid ""
+"It is saved now, not charged: the organizer charges {amountLabel} after the "
+"event."
+msgstr "現在只是儲存，不會扣款：主辦人將於活動後收取 {amountLabel}。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+msgid ""
+"It is saved now, not charged: the organizer charges the fee after the event."
+msgstr "現在只是儲存，不會扣款：主辦人將於活動後收取費用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr "暫不設定"
 
@@ -49,62 +60,112 @@ msgstr "付款失敗"
 msgid "Processing…"
 msgstr "處理中…"
 
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a card to claim your spot"
+msgstr "儲存卡片以取得名額"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+msgid "Save a different card"
+msgstr "改存其他卡片"
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr "儲存卡片"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:191
-msgid "Save your card"
-msgstr "儲存你的卡片"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:286
-msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
+#: src/components/organisms/StripePaymentEmbed.re.mjs:311
+msgid ""
+"Stripe could not be loaded. Check your connection or turn off any content "
+"blocker, then try again."
 msgstr "無法載入 Stripe。請檢查網路連線或關閉內容封鎖程式後再試一次。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
-msgid "The card form could not be loaded. Check your connection or turn off any content blocker, then try again."
+msgid ""
+"The card form could not be loaded. Check your connection or turn off any "
+"content blocker, then try again."
 msgstr "無法載入卡片表單。請檢查網路連線或關閉內容封鎖程式，然後再試一次。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:117
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "無法載入卡片表單。請關閉後再試一次。"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:300
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid "The new card replaces the one on file for this event."
+msgstr "新卡片將取代此活動目前已存的卡片。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:325
 msgid "The payment could not be confirmed"
 msgstr "無法確認付款"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:359
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+msgid ""
+"This event has a {amountLabel} fee, so a card is required to hold your spot."
+msgstr "此活動費用為 {amountLabel}，因此需提供信用卡以保留名額。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Waiting for your bank…"
 msgstr "等待銀行回應…"
 
-#: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr "在從你已儲存的卡片扣款 {amountLabel} 前，銀行需再次確認。請按「確認」並依銀行指示操作；你的卡片其他設定不會變更。"
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+msgid ""
+"Your bank asks once more before {amountLabel} is charged to your saved card. "
+"Press Confirm and follow your bank's steps; nothing else about your card "
+"changes."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行需再次確認。請按「確認」並依銀行"
+"指示操作；你的卡片其他設定不會變更。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+msgid ""
+"Your bank wants to check it is really you before {amountLabel} is charged to "
+"your saved card. Press Confirm and follow your bank's steps; your card is "
+"then charged and stays on file, verified, for your next events."
+msgstr ""
+"在從你已儲存的卡片扣款 {amountLabel} 前，銀行要確認是否為本人。請按「確認」並"
+"依銀行指示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#~ msgid "Save your card"
+#~ msgstr "儲存你的卡片"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:320
-msgid "Your bank asks once more before the fee is charged to your saved card. Press Confirm and follow your bank's steps; nothing else about your card changes."
-msgstr "在從你已儲存的卡片扣取費用前，銀行需再次確認。請按「確認」並依銀行指示操作；你的卡片其他設定不會變更。"
+#~ msgid ""
+#~ "Your bank asks once more before the fee is charged to your saved card. "
+#~ "Press Confirm and follow your bank's steps; nothing else about your card "
+#~ "changes."
+#~ msgstr ""
+#~ "在從你已儲存的卡片扣取費用前，銀行需再次確認。請按「確認」並依銀行指示操"
+#~ "作；你的卡片其他設定不會變更。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before {amountLabel} is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr "在從你已儲存的卡片扣款 {amountLabel} 前，銀行要確認是否為本人。請按「確認」並依銀行指示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
-
-#: src/components/organisms/StripePaymentEmbed.re.mjs:318
-msgid "Your bank wants to check it is really you before the fee is charged to your saved card. Press Confirm and follow your bank's steps; your card is then charged and stays on file, verified, for your next events."
-msgstr "在從你已儲存的卡片扣取費用前，銀行要確認是否為本人。請按「確認」並依銀行指示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
+#~ msgid ""
+#~ "Your bank wants to check it is really you before the fee is charged to "
+#~ "your saved card. Press Confirm and follow your bank's steps; your card is "
+#~ "then charged and stays on file, verified, for your next events."
+#~ msgstr ""
+#~ "在從你已儲存的卡片扣取費用前，銀行要確認是否為本人。請按「確認」並依銀行指"
+#~ "示操作；完成後即會扣款，卡片也會通過驗證並保留供日後活動使用。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} after the event."
-#~ msgstr "目前只是儲存卡片，尚未扣款。主辦人會在活動結束後收取 {amountLabel}。"
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel} after the event."
+#~ msgstr ""
+#~ "目前只是儲存卡片，尚未扣款。主辦人會在活動結束後收取 {amountLabel}。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge {amountLabel} later."
-msgstr "您的卡片現已儲存，尚未扣款。主辦人稍後將收取 {amountLabel}。"
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel} later."
+#~ msgstr "您的卡片現已儲存，尚未扣款。主辦人稍後將收取 {amountLabel}。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:151
-#~ msgid "Your card is saved now, not charged. The organizer will charge the participation fee after the event."
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee after the event."
 #~ msgstr "目前只是儲存卡片，尚未扣款。主辦人會在活動結束後收取參加費。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
-msgid "Your card is saved now, not charged. The organizer will charge the participation fee later."
-msgstr "您的卡片現已儲存，尚未扣款。主辦人稍後將收取參加費用。"
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee later."
+#~ msgstr "您的卡片現已儲存，尚未扣款。主辦人稍後將收取參加費用。"

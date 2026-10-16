@@ -14,8 +14,11 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #: src/components/organisms/RsvpOptions.re.mjs:383
-msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
-msgstr "{name} 已付款 {paid}。可退款並將其移出活動，或保留款項並取消其報名而不退款。"
+msgid ""
+"{name} paid {paid}. Refund it and remove them from the event, or keep the "
+"payment and cancel their RSVP without a refund."
+msgstr ""
+"{name} 已付款 {paid}。可退款並將其移出活動，或保留款項並取消其報名而不退款。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:242
 msgid "Approve RSVP"
@@ -43,11 +46,14 @@ msgid "Confirm"
 msgstr "確認"
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
+msgid ""
+"DUPR couldn't confirm this player just now, so they can't join a DUPR event "
+"yet."
 msgstr "DUPR 目前無法確認這位球員，因此暫時無法參加 DUPR 活動。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
+msgid ""
+"DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr "DUPR 已限制這位球員參加計分比賽，因此無法參加 DUPR 活動。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:398
@@ -116,8 +122,12 @@ msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "這位球員不是 DUPR+ 會員，因此無法參加 DUPR+ 活動。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
-msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
-msgstr "此使用者將從參加/候補名單中移除。如果您將其重新加入，原有位置將會遺失。確定要限制其報名嗎？"
+msgid ""
+"This user will be removed from the Going/Waitlist. Their position will be "
+"lost if you move them back in. Are you sure you want to restrict their RSVP?"
+msgstr ""
+"此使用者將從參加/候補名單中移除。如果您將其重新加入，原有位置將會遺失。確定要"
+"限制其報名嗎？"
 
 #: src/components/organisms/RsvpOptions.re.mjs:437
 msgid "View message thread"

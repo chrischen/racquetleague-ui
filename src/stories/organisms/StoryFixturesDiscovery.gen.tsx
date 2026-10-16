@@ -50,7 +50,8 @@ export type eventMock = {
   readonly listed: boolean; 
   readonly deleted: (null | string); 
   readonly tags: string[]; 
-  readonly cancelDeadline: (null | number)
+  readonly cancelDeadline: (null | number); 
+  readonly viewerRsvpStatus: (null | string)
 };
 
 export type eventEdgeMock = { readonly node: eventMock };

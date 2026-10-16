@@ -408,11 +408,10 @@ function PkRSVPSection(props) {
         return Caml_obj.equal(n.listType, 2);
       });
   var pendingRsvps = rsvps.filter(function (n) {
-        if (n.listType !== undefined && Caml_obj.notequal(n.listType, 0)) {
-          return Caml_obj.notequal(n.listType, 2);
-        } else {
-          return false;
-        }
+        return Caml_obj.equal(n.listType, 1);
+      });
+  var declinedRsvps = rsvps.filter(function (n) {
+        return Caml_obj.equal(n.listType, 4);
       });
   var seedRating = function (node) {
     return CombinedRating.resolve(Core__Option.flatMap(node.rating, (function (r) {
@@ -1447,7 +1446,56 @@ function PkRSVPSection(props) {
                                                 }, edge.id);
                                     });
                         })
-                    })
+                    }),
+                eventData.viewerIsAdmin && declinedRsvps.length > 0 ? JsxRuntime.jsxs("section", {
+                        children: [
+                          JsxRuntime.jsxs("div", {
+                                children: [
+                                  JsxRuntime.jsx("div", {
+                                        className: "h-px flex-1 bg-gray-200 dark:bg-[#3a3b40]"
+                                      }),
+                                  JsxRuntime.jsxs("span", {
+                                        children: [
+                                          JsxRuntime.jsx(LucideReact.X, {
+                                                size: 10,
+                                                "aria-hidden": "true"
+                                              }),
+                                          t`Declined · ${declinedRsvps.length.toString()}`
+                                        ],
+                                        className: "font-mono text-[11px] tracking-wider text-gray-500 dark:text-gray-400 uppercase inline-flex items-center gap-1",
+                                        id: "declined-heading"
+                                      }),
+                                  JsxRuntime.jsx("div", {
+                                        className: "h-px flex-1 bg-gray-200 dark:bg-[#3a3b40]"
+                                      })
+                                ],
+                                className: "flex items-center gap-2 mb-2"
+                              }),
+                          JsxRuntime.jsx("ul", {
+                                children: declinedRsvps.map(function (edge) {
+                                      return JsxRuntime.jsx("li", {
+                                                  children: JsxRuntime.jsx(PkEventRsvp.make, {
+                                                        rsvp: edge.fragmentRefs,
+                                                        activitySlug: activitySlug,
+                                                        maxRating: maxRating$1,
+                                                        eventId: eventData.id,
+                                                        isAdmin: eventData.viewerIsAdmin,
+                                                        chargesEnabled: eventData.chargesEnabled,
+                                                        isDeclined: true,
+                                                        threadPath: threadPathOf(edge.user),
+                                                        canMessage: canMessageOf(edge.user),
+                                                        showRating: isCompetitive,
+                                                        connectionKey: "PkRSVPSection_event_rsvps"
+                                                      }),
+                                                  className: "relative"
+                                                }, edge.id);
+                                    }),
+                                className: "flex flex-wrap gap-1.5 list-none p-0 m-0"
+                              })
+                        ],
+                        "aria-labelledby": "declined-heading",
+                        className: "mt-2.5"
+                      }) : null
               ],
               className: "mx-3 mt-3 rounded-xl border border-gray-200 bg-white px-4 py-4 dark:border-[#2a2b30] dark:bg-[#1e1f23]"
             });

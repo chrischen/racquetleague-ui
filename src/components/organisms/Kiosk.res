@@ -1877,7 +1877,10 @@ module RallyClipActions = {
           height->Int.toString ++ " frames — confirm the court first",
         )
       | Some(placed) =>
-        let corners = placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y})
+        // The states as CONFIRMED (stored at confirm time): the saved clip's pkl
+        // records which corners were placed, hidden or restored-unchecked.
+        let corners =
+          placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y, state: ?a.state})
         switch await DinkHunt.kioskCourtFile(~width, ~height, ~corners) {
         | Ok({ok: true, pklBase64}) =>
           switch pklBase64->Nullable.toOption {

@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"dEgA5A\":\"취소\",\"9y6efR\":\"초대 거절\",\"4amjsX\":\"거절하는 중...\",\"9uFcaM\":\"이 초대에 응답하려면 로그인하세요.\",\"mm4rZq\":\"이벤트 주최자에게 거절 사실이 표시됩니다. 자리가 남아 있으면 나중에 참가할 수 있습니다.\",\"vN0H3C\":\"초대를 거절하지 못했습니다. 다시 시도해 주세요.\",\"EPLYqk\":\"이 초대는 더 이상 유효하지 않습니다.\"}");
