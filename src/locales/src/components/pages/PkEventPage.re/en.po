@@ -2053,3 +2053,67 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:460
 msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't take {refusedBrand} cards. Save a different card to hold your spot; the organizer charges {unpaidFee} after the event."
 msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify club"
+msgstr "Notify club"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify the club"
+msgstr "Notify the club"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Note (optional)"
+msgstr "Note (optional)"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "Anything members should know: what to bring, who it's for…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Send"
+msgstr "Send"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "Every member is already on this event, so nobody was notified."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Members notified:"
+msgstr "Members notified:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club last notified:"
+msgstr "Club last notified:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Can notify again:"
+msgstr "Can notify again:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Only the event's host and the club's owners and full members can notify the club."
+msgstr "Only the event's host and the club's owners and full members can notify the club."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event doesn't belong to a club."
+msgstr "This event doesn't belong to a club."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "This event can't be joined anymore, so the club wasn't notified."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The note is too long."
+msgstr "The note is too long."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The club was notified about this event recently. Try again later."
+msgstr "The club was notified about this event recently. Try again later."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The notification couldn't be sent. Please try again."
+msgstr "The notification couldn't be sent. Please try again."

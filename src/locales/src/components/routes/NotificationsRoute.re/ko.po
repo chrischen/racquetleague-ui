@@ -97,3 +97,7 @@ msgstr "모두 확인했습니다"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "상태 업데이트"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "클럽 이벤트"

@@ -644,7 +644,7 @@ function ClubPage(props) {
                                       if (match$1 !== undefined && (match$1 === "Pending" || match$1 === "Active" || match$1 === "Rejected")) {
                                         switch (match$1) {
                                           case "Active" :
-                                              tmp = viewerIsAdmin ? null : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                              tmp = viewerIsOwner ? null : JsxRuntime.jsxs(JsxRuntime.Fragment, {
                                                       children: [
                                                         JsxRuntime.jsxs("span", {
                                                               children: [

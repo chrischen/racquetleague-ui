@@ -1659,3 +1659,7 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripeなし"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "クラブのイベント"

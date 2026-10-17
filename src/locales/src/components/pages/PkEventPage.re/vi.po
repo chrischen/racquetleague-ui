@@ -2324,3 +2324,67 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify club"
+msgstr "Thông báo câu lạc bộ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify the club"
+msgstr "Thông báo cho câu lạc bộ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr "Thành viên câu lạc bộ chưa tham gia sự kiện này sẽ nhận được thông báo qua thông báo đẩy hoặc email. Bạn có thể gửi ba ngày một lần."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Note (optional)"
+msgstr "Ghi chú (không bắt buộc)"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "Điều thành viên cần biết: mang theo gì, dành cho ai…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Send"
+msgstr "Gửi"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "Mọi thành viên đã có trong sự kiện này nên không ai được thông báo."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Members notified:"
+msgstr "Số thành viên đã được thông báo:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club last notified:"
+msgstr "Lần thông báo câu lạc bộ gần nhất:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Can notify again:"
+msgstr "Có thể thông báo lại:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Only the event's host and the club's owners and full members can notify the club."
+msgstr "Chỉ người tổ chức sự kiện, chủ câu lạc bộ và thành viên chính thức mới có thể thông báo cho câu lạc bộ."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event doesn't belong to a club."
+msgstr "Sự kiện này không thuộc câu lạc bộ nào."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "Sự kiện này không thể tham gia nữa nên câu lạc bộ không được thông báo."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The note is too long."
+msgstr "Ghi chú quá dài."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The club was notified about this event recently. Try again later."
+msgstr "Câu lạc bộ đã được thông báo về sự kiện này gần đây. Vui lòng thử lại sau."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The notification couldn't be sent. Please try again."
+msgstr "Không gửi được thông báo. Vui lòng thử lại."

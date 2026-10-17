@@ -1641,3 +1641,7 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "클럽 이벤트"

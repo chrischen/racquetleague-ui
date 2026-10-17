@@ -79,6 +79,23 @@ function decodeUserJoinedClub(d) {
   
 }
 
+function decodeClubEvent(d) {
+  var match = Core__Option.flatMap(Js_dict.get(d, "clubName"), Js_json.decodeString);
+  var match$1 = Core__Option.flatMap(Js_dict.get(d, "eventId"), Js_json.decodeString);
+  var match$2 = Core__Option.flatMap(Js_dict.get(d, "eventTitle"), Js_json.decodeString);
+  var match$3 = Core__Option.flatMap(Js_dict.get(d, "senderName"), Js_json.decodeString);
+  if (match !== undefined && match$1 !== undefined && match$2 !== undefined && match$3 !== undefined) {
+    return {
+            clubName: match,
+            eventId: match$1,
+            eventTitle: match$2,
+            senderName: match$3,
+            note: Core__Option.flatMap(Js_dict.get(d, "note"), Js_json.decodeString)
+          };
+  }
+  
+}
+
 function decodeNotification(topic, payloadStr) {
   try {
     var d = Js_json.decodeObject(JSON.parse(payloadStr));
@@ -89,15 +106,24 @@ function decodeNotification(topic, payloadStr) {
     var match = parts[2];
     var exit = 0;
     if (match !== undefined) {
-      if (match === "user_joined_club") {
-        return Core__Option.map(decodeUserJoinedClub(d), (function (n) {
-                      return {
-                              TAG: "UserJoinedClub",
-                              _0: n
-                            };
-                    }));
+      switch (match) {
+        case "club_event" :
+            return Core__Option.map(decodeClubEvent(d), (function (n) {
+                          return {
+                                  TAG: "ClubEvent",
+                                  _0: n
+                                };
+                        }));
+        case "user_joined_club" :
+            return Core__Option.map(decodeUserJoinedClub(d), (function (n) {
+                          return {
+                                  TAG: "UserJoinedClub",
+                                  _0: n
+                                };
+                        }));
+        default:
+          exit = 1;
       }
-      exit = 1;
     } else {
       exit = 1;
     }
@@ -123,6 +149,8 @@ function activityTypeFromTopic(topic) {
 
 function synthesizeTitle(activityType, details) {
   switch (activityType) {
+    case "club_event" :
+        return t`Club Event`;
     case "comment_added" :
         return t`New Comment`;
     case "details_updated" :
@@ -170,6 +198,15 @@ function NotificationRow$Icon(props) {
   var wrapperSize = compact ? "w-7 h-7" : "w-8 h-8";
   var match;
   switch (props.activityType) {
+    case "club_event" :
+        match = [
+          "bg-emerald-100 dark:bg-emerald-900/30",
+          "text-emerald-600 dark:text-emerald-400",
+          JsxRuntime.jsx(LucideReact.CalendarPlus, {
+                className: iconSize
+              })
+        ];
+        break;
     case "comment_added" :
         match = [
           "bg-sky-100 dark:bg-sky-900/30",
@@ -335,26 +372,40 @@ function NotificationRow(props) {
       DirectMessage.threadPath(match$1[0])
     ];
   } else if (notification !== undefined) {
-    if (notification.TAG === "EventUpdated") {
-      var n = notification._0;
-      match = [
-        n.activityType,
-        n.actorUserName,
-        n.details,
-        n.eventName,
-        Core__Option.map(n.eventId, (function (id) {
-                return "/events/" + id;
-              }))
-      ];
-    } else {
-      var n$1 = notification._0;
-      match = [
-        "user_joined_club",
-        n$1.actorUserName,
-        undefined,
-        n$1.clubName,
-        "/clubs/" + n$1.clubSlug + "/members"
-      ];
+    switch (notification.TAG) {
+      case "EventUpdated" :
+          var n = notification._0;
+          match = [
+            n.activityType,
+            n.actorUserName,
+            n.details,
+            n.eventName,
+            Core__Option.map(n.eventId, (function (id) {
+                    return "/events/" + id;
+                  }))
+          ];
+          break;
+      case "UserJoinedClub" :
+          var n$1 = notification._0;
+          match = [
+            "user_joined_club",
+            n$1.actorUserName,
+            undefined,
+            n$1.clubName,
+            "/clubs/" + n$1.clubSlug + "/members"
+          ];
+          break;
+      case "ClubEvent" :
+          var n$2 = notification._0;
+          match = [
+            "club_event",
+            n$2.senderName + " · " + n$2.clubName,
+            n$2.note,
+            n$2.eventTitle,
+            "/events/" + n$2.eventId
+          ];
+          break;
+      
     }
   } else {
     match = [
@@ -495,6 +546,7 @@ export {
   decodeId ,
   decodeEventUpdated ,
   decodeUserJoinedClub ,
+  decodeClubEvent ,
   decodeNotification ,
   activityTypeFromTopic ,
   synthesizeTitle ,

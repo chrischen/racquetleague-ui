@@ -2239,3 +2239,67 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify club"
+msgstr "แจ้งเตือนคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify the club"
+msgstr "แจ้งเตือนสมาชิกคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr "สมาชิกคลับที่ยังไม่ได้อยู่ในกิจกรรมนี้จะได้รับการแจ้งเตือนทางพุชหรืออีเมล ส่งได้ 3 วันครั้ง"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Note (optional)"
+msgstr "ข้อความ (ไม่บังคับ)"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "สิ่งที่สมาชิกควรรู้: ของที่ต้องนำมา กิจกรรมนี้เหมาะกับใคร…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Send"
+msgstr "ส่ง"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "สมาชิกทุกคนอยู่ในกิจกรรมนี้แล้ว จึงไม่มีการแจ้งเตือนใคร"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Members notified:"
+msgstr "จำนวนสมาชิกที่แจ้งเตือน:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club last notified:"
+msgstr "แจ้งเตือนคลับล่าสุด:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Can notify again:"
+msgstr "แจ้งเตือนได้อีกครั้ง:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Only the event's host and the club's owners and full members can notify the club."
+msgstr "เฉพาะผู้จัดกิจกรรม และเจ้าของคลับหรือสมาชิกเต็มตัวเท่านั้นที่แจ้งเตือนคลับได้"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event doesn't belong to a club."
+msgstr "กิจกรรมนี้ไม่ได้อยู่ในคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "กิจกรรมนี้เข้าร่วมไม่ได้แล้ว จึงไม่ได้แจ้งเตือนคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The note is too long."
+msgstr "ข้อความยาวเกินไป"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The club was notified about this event recently. Try again later."
+msgstr "คลับได้รับการแจ้งเตือนเกี่ยวกับกิจกรรมนี้เมื่อเร็วๆ นี้ โปรดลองอีกครั้งในภายหลัง"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The notification couldn't be sent. Please try again."
+msgstr "ส่งการแจ้งเตือนไม่สำเร็จ โปรดลองอีกครั้ง"

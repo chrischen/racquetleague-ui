@@ -24,6 +24,7 @@ import * as EditableSection from "../molecules/EditableSection.re.mjs";
 import * as EventMergeNotes from "../molecules/EventMergeNotes.re.mjs";
 import * as PkEventMessages from "../organisms/PkEventMessages.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
+import * as ClubNotifyButton from "../organisms/ClubNotifyButton.re.mjs";
 import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as EventStickyFooter from "../organisms/EventStickyFooter.re.mjs";
@@ -1097,6 +1098,9 @@ function PkEventPage$Inner(props) {
                                   });
                             }),
                           disabled: !canEditInPlace
+                        }),
+                    JsxRuntime.jsx(ClubNotifyButton.make, {
+                          event: $$event.fragmentRefs
                         })
                   ],
                   className: "flex flex-row flex-wrap gap-2"

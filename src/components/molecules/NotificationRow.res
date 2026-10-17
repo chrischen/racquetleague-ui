@@ -40,9 +40,20 @@ type userJoinedClubNotification = {
   membershipStatus: string,
 }
 
+// Matches ClubEventNotification.re backend DTO: an event its club was told
+// about ("Notify club"). Ids are plain node id strings.
+type clubEventNotification = {
+  clubName: string,
+  eventId: string,
+  eventTitle: string,
+  senderName: string,
+  note: option<string>,
+}
+
 type decodedNotification =
   | EventUpdated(eventUpdatedNotification)
   | UserJoinedClub(userJoinedClubNotification)
+  | ClubEvent(clubEventNotification)
 
 let decodeId = (json: Js.Json.t): option<string> =>
   switch json->Js.Json.decodeArray {
@@ -86,6 +97,24 @@ let decodeUserJoinedClub = (d: Js.Dict.t<Js.Json.t>): option<userJoinedClubNotif
   | _ => None
   }
 
+let decodeClubEvent = (d: Js.Dict.t<Js.Json.t>): option<clubEventNotification> =>
+  switch (
+    d->Js.Dict.get("clubName")->Option.flatMap(Js.Json.decodeString(_)),
+    d->Js.Dict.get("eventId")->Option.flatMap(Js.Json.decodeString(_)),
+    d->Js.Dict.get("eventTitle")->Option.flatMap(Js.Json.decodeString(_)),
+    d->Js.Dict.get("senderName")->Option.flatMap(Js.Json.decodeString(_)),
+  ) {
+  | (Some(clubName), Some(eventId), Some(eventTitle), Some(senderName)) =>
+    Some({
+      clubName,
+      eventId,
+      eventTitle,
+      senderName,
+      note: d->Js.Dict.get("note")->Option.flatMap(Js.Json.decodeString(_)),
+    })
+  | _ => None
+  }
+
 let decodeNotification = (topic: string, payloadStr: string): option<decodedNotification> =>
   try {
     switch payloadStr->Js.Json.parseExn->Js.Json.decodeObject {
@@ -93,6 +122,7 @@ let decodeNotification = (topic: string, payloadStr: string): option<decodedNoti
       let parts = topic->Js.String2.split(".")
       switch parts->Array.get(2) {
       | Some("user_joined_club") => decodeUserJoinedClub(d)->Option.map(n => UserJoinedClub(n))
+      | Some("club_event") => decodeClubEvent(d)->Option.map(n => ClubEvent(n))
       | _ => decodeEventUpdated(d)->Option.map(n => EventUpdated(n))
       }
     | None => None
@@ -122,6 +152,7 @@ let synthesizeTitle = (activityType: string, ~details: option<string>): string =
   // merged into it, or court bookings added to or cancelled from it.
   | "details_updated" => ts`Event Updated`
   | "user_joined_club" => ts`Joined Club`
+  | "club_event" => ts`Club Event`
   | "direct" => ts`New message`
   | "direct_invite" => ts`Invitation`
   | "event_status" =>
@@ -184,6 +215,11 @@ module Icon = {
         "bg-violet-100 dark:bg-violet-900/30",
         "text-violet-600 dark:text-violet-400",
         <Lucide.Users className=iconSize />,
+      )
+    | "club_event" => (
+        "bg-emerald-100 dark:bg-emerald-900/30",
+        "text-emerald-600 dark:text-emerald-400",
+        <Lucide.CalendarPlus className=iconSize />,
       )
     // A private message; an invite's note keeps the invite's envelope.
     | "direct" => (
@@ -269,6 +305,14 @@ let make = (
       None,
       Some(n.clubName),
       Some("/clubs/" ++ n.clubSlug ++ "/members"),
+    )
+  // Who shared it with which club, the event, and what they wrote.
+  | Some(ClubEvent(n)) => (
+      "club_event",
+      Some(n.senderName ++ " · " ++ n.clubName),
+      n.note,
+      Some(n.eventTitle),
+      Some("/events/" ++ n.eventId),
     )
   | None => (activityTypeFromTopic(topic), None, None, None, None)
   }

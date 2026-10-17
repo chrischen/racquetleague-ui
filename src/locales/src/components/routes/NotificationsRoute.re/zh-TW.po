@@ -97,3 +97,7 @@ msgstr "您已全部看完"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "狀態更新"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "俱樂部活動"

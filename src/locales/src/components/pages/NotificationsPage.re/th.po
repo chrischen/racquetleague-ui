@@ -97,3 +97,7 @@ msgstr "คุณอ่านทุกอย่างครบแล้ว"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "อัปเดตสถานะ"
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "กิจกรรมของคลับ"

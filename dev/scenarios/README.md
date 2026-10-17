@@ -76,6 +76,8 @@ until it has an effect.
 | `dupr-unlinked` | mock | No DUPR link. `/settings/profile` offers Log in with DUPR, through a stand-in for DUPR's login. Joining Aki's DUPR event, `/events/Event_dupr-ladder`, asks you to link first. |
 | `dupr-linked` | mock | DUPR linked as test player 8K5K5Q (3.62 doubles). Settings shows the link and rating, and Aki's DUPR event lets you join. |
 | `dupr-event` | mock | You host today's DUPR Match Day with three other linked players. The round-robin tool, `/league/events/Event_dupr-match-day/pickleball/manager`, sends synced results to DUPR, updates edited ones and withdraws deleted ones. |
+| `club-notified` | mock | You're a member of Shibaura Pickleball Club, and three of its events were shared with the club: `/notifications` and the bell list them as Club Event rows (one unread with a note, one without, one older). Each opens its event; the club's page, where the email's unsubscribe link lands, offers Leave club. |
+| `notify-club` | mock | You're a full member hosting three of the club's events, one per state of **Notify club**: never shared (send it, with a note), shared by Aki yesterday (greyed out for two more days), and one every member is already on (a send reaches nobody). Sends are kept until you activate the scenario again. |
 
 #### Invites and private messages
 
@@ -274,6 +276,38 @@ server's memory, until you activate it again. The round-robin tool also keeps
 its own copy of the session in the browser (IndexedDB), and activating the
 scenario doesn't clear it. Editing `_dupr-world.mjs` needs a dev server
 restart, like `_shared.mjs`.
+
+#### Club notifications
+
+`club-notified` and `notify-club` share one world, `_club-notify-world.mjs`,
+with the invites world's people: you are Mika Sato again, and everyone is a
+member of Shibaura Pickleball Club, which Aki owns. A club event's creator, or
+the club's owner or a full member, tells its members about it with **Notify
+club** on its page, at most once every three days, with an optional note
+(up to 500 characters). Members who aren't on the event get a Club Event row
+in their notifications, and a push or an email. The email isn't part of these
+scenarios (the backend builds it); its links sign the member in, and its
+unsubscribe link is the club's page, since leaving the club is the only way
+to stop them.
+
+| To check | Scenario | Open |
+| --- | --- | --- |
+| Club Event rows among your notifications: who shared it, the club, the event, the note | `club-notified` | `/__dev/scenario/club-notified` |
+| A row's event, as someone not on it (Claim spot joins) | `club-notified` | `/__dev/scenario/club-notified?to=/events/Event_club-thursday-doubles` |
+| Where the email's unsubscribe link lands: Leave club, as a member | `club-notified` | `/__dev/scenario/club-notified?to=/clubs/shibaura-pc` |
+| Sending: the dialog and its note, "Members notified: 11", then the wait (reload to see it named under the button) | `notify-club` | `/__dev/scenario/notify-club` |
+| Shared by Aki yesterday: greyed out, last sent and when it can go again | `notify-club` | `/__dev/scenario/notify-club?to=/events/Event_club-tuesday-clinic` |
+| Every member is already on it: a send reaches nobody and starts no wait | `notify-club` | `/__dev/scenario/notify-club?to=/events/Event_club-friday-ladder` |
+| Leave club as a full member (owners can't leave) | `notify-club` | `/__dev/scenario/notify-club?to=/clubs/shibaura-pc` |
+
+`notifyClubOfEvent` answers the way the server does
+(`src/rl/message/ClubNotify.re` in the backend): `NOT_AUTHORIZED` unless you
+may send it, `COOLDOWN` within three days of the last send, and otherwise the
+number of members it reached, the club's members less you, the host and anyone
+already on the event. A send that reaches nobody records nothing. Like
+`merge-events`, sends are kept in the dev server's memory until you activate
+the scenario again; a Club Event row's payload is the backend's
+`ClubEventNotification` DTO.
 
 ### Writing one
 

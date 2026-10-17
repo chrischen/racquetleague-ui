@@ -307,6 +307,17 @@ input ClubMembersInput {
   clubId: ID!
 }
 
+"""The last time an event's club was told about it."""
+type ClubNotification {
+  lastSentAt: Datetime!
+
+  """Who sent it."""
+  lastSentBy: User
+
+  """When the club can next be told: three days after the last time."""
+  nextAvailableAt: Datetime!
+}
+
 input ConnectDuprInput {
   """The `userToken` DUPR's SSO iframe posted to the page."""
   accessToken: String!
@@ -678,6 +689,13 @@ type Event implements Node {
   """
   chargesEnabled: Boolean!
   club: Club
+
+  """
+  The last time the event's club was told about it (`notifyClubOfEvent`).
+   Only for those who may send one (the event's creator, or an owner or full
+   member of its club); empty for anyone else, and before the first.
+  """
+  clubNotification: ClubNotification
 
   """
   Scraped court availability around this event: the event's own venue for
@@ -1614,6 +1632,20 @@ type Mutation {
    (the basis's host already has a live event just like the merged one).
   """
   mergeEvents(input: MergeEventsInput!): MergeEventsResult!
+
+  """
+  Tell the event's club about it: every active member who isn't already on
+   the event, other than its host and the sender, gets it in their
+   notifications and by push, or else by email. The email's links sign them in,
+   and its unsubscribe link is the club's page: leaving the club is the only
+   way to stop these. Allowed for the event's creator and the club's owners and
+   full members, at most once every three days per event. `note` (up to 500
+   characters) goes with it. Error codes: NOT_LOGGED_IN, INVALID_EVENT,
+   NOT_FOUND, NOT_AUTHORIZED, NO_CLUB, NOT_JOINABLE (cancelled, merged, a
+   venue's session, or over), NOTE_TOO_LONG, COOLDOWN (sent less than three
+   days ago; see `clubNotification.nextAvailableAt`), SEND_FAILED.
+  """
+  notifyClubOfEvent(eventId: ID!, note: String): NotifyClubOfEventResult!
   processEventPayment(eventId: ID!): ProcessEventPaymentResult!
 
   """
@@ -1774,6 +1806,19 @@ type MutationResult2 implements HasErrors {
 
 interface Node {
   id: ID!
+}
+
+type NotifyClubOfEventResult implements HasErrors {
+  errors: [Error!]
+
+  """The event, whose `clubNotification` shows the send."""
+  event: Event
+
+  """
+  How many members it went to. 0 when every member is already on the
+   event (or is its host): nothing was sent, and it can be tried again.
+  """
+  recipientCount: Int
 }
 
 """

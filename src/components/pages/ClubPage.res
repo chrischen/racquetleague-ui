@@ -675,8 +675,11 @@ let make = () => {
                   {switch query.viewer->Option.flatMap(v => v.user) {
                   | Some(_) =>
                     switch club.viewerMembership->Option.flatMap(m => m.status) {
+                    // Full members can leave too: leaving is how anyone stops
+                    // the club's notifications (whose emails link here). An
+                    // owner can't, or the club would have none.
                     | Some(Active) =>
-                      viewerIsAdmin
+                      viewerIsOwner
                         ? React.null
                         : <>
                             <span className=statusChip>

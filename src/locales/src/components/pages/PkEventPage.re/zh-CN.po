@@ -2238,3 +2238,67 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "您的报名正在等待管理员审批"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify club"
+msgstr "通知俱乐部"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify the club"
+msgstr "通知俱乐部成员"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr "尚未加入此活动的俱乐部成员将通过推送或电子邮件收到通知。每三天可通知一次。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Note (optional)"
+msgstr "备注（选填）"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "想让成员知道的事：要带什么、适合哪些人…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Send"
+msgstr "发送"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "所有成员都已在此活动中，因此没有通知任何人。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Members notified:"
+msgstr "已通知成员："
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club last notified:"
+msgstr "上次通知俱乐部："
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Can notify again:"
+msgstr "可再次通知："
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Only the event's host and the club's owners and full members can notify the club."
+msgstr "只有活动主办者，以及俱乐部所有者和正式会员可以通知俱乐部。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event doesn't belong to a club."
+msgstr "此活动不属于任何俱乐部。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "此活动已无法加入，因此未通知俱乐部。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The note is too long."
+msgstr "备注太长。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The club was notified about this event recently. Try again later."
+msgstr "最近已就此活动通知过俱乐部，请稍后再试。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The notification couldn't be sent. Please try again."
+msgstr "无法发送通知，请重试。"

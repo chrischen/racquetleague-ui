@@ -2298,3 +2298,67 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "참가 신청이 관리자 승인을 기다리고 있습니다"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify club"
+msgstr "클럽에 알리기"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Notify the club"
+msgstr "클럽 회원에게 알리기"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr "아직 이 이벤트에 참여하지 않은 클럽 회원에게 푸시 또는 이메일로 알림이 갑니다. 3일에 한 번 보낼 수 있습니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Note (optional)"
+msgstr "메모 (선택)"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "회원이 알아야 할 내용: 준비물, 참가 대상 등…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Send"
+msgstr "보내기"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "모든 회원이 이미 이 이벤트에 있어서 아무에게도 알리지 않았습니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Members notified:"
+msgstr "알림 받은 회원:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Club last notified:"
+msgstr "마지막 클럽 알림:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Can notify again:"
+msgstr "다시 알릴 수 있는 시간:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "Only the event's host and the club's owners and full members can notify the club."
+msgstr "이벤트 주최자와 클럽 소유자 및 정회원만 클럽에 알릴 수 있습니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event doesn't belong to a club."
+msgstr "이 이벤트는 클럽에 속해 있지 않습니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "이 이벤트는 더 이상 참여할 수 없어 클럽에 알리지 않았습니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The note is too long."
+msgstr "메모가 너무 깁니다."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The club was notified about this event recently. Try again later."
+msgstr "최근에 이 이벤트를 클럽에 알렸습니다. 나중에 다시 시도해 주세요."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs
+msgid "The notification couldn't be sent. Please try again."
+msgstr "알림을 보내지 못했습니다. 다시 시도해 주세요."

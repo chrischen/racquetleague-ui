@@ -1557,3 +1557,7 @@ msgstr ""
 #: src/components/organisms/NewPlanChooserModal.re.mjs:225
 msgid "You can include any additional event details like the level, max players, price, etc. in the email that you forward."
 msgstr ""
+
+#: src/components/molecules/NotificationRow.re.mjs
+msgid "Club Event"
+msgstr "Club Event"

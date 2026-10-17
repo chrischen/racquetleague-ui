@@ -54,6 +54,7 @@ module EventQuery = %relay(`
       }
       ...EventBookings_event
       ...EventMergeNotes_event
+      ...ClubNotifyButton_event
       details
       maxRsvps
       minRating
@@ -1055,6 +1056,7 @@ module Inner = {
                   <Lucide.Pencil size=13 \"aria-hidden"="true" />
                   {editModeActive ? t`Done editing` : t`Edit in place`}
                 </Button.Button>
+                <ClubNotifyButton event=event.fragmentRefs />
               </div>
               {editModeActive
                 ? <p className="mt-2 font-mono text-[10px] text-[#547817] dark:text-[#bdf25d]">
