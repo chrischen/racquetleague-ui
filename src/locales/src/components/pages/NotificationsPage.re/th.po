@@ -13,24 +13,28 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:175
 msgid "Added to Event"
 msgstr "เพิ่มเข้าสู่อีเวนต์"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
+#: src/components/molecules/NotificationRow.re.mjs:153
+msgid "Club Event"
+msgstr "กิจกรรมของคลับ"
+
+#: src/components/molecules/NotificationRow.re.mjs:165
 msgid "Event Canceled"
 msgstr "กิจกรรมถูกยกเลิก"
 
-#: src/components/molecules/NotificationRow.re.mjs:139
-#: src/components/molecules/NotificationRow.re.mjs:142
+#: src/components/molecules/NotificationRow.re.mjs:167
+#: src/components/molecules/NotificationRow.re.mjs:170
 msgid "Event Uncanceled"
 msgstr "กิจกรรมได้รับการกู้คืน"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Event Updated"
 msgstr "อัปเดตกิจกรรม"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:173
 msgid "Host Message"
 msgstr "ข้อความจากเจ้าภาพ"
 
@@ -38,31 +42,31 @@ msgstr "ข้อความจากเจ้าภาพ"
 msgid "Inbox"
 msgstr "กล่องข้อความ"
 
-#: src/components/molecules/NotificationRow.re.mjs:133
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Invitation"
 msgstr "คำเชิญ"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:181
 msgid "Invited to Event"
 msgstr "ได้รับเชิญเข้าร่วมกิจกรรม"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:177
 msgid "Joined"
 msgstr "เข้าร่วมแล้ว"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:187
 msgid "Joined Club"
 msgstr "เข้าร่วมสโมสรแล้ว"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:179
 msgid "Left Event"
 msgstr "ออกจากอีเวนต์"
 
-#: src/components/molecules/NotificationRow.re.mjs:127
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "New Comment"
 msgstr "ความคิดเห็นใหม่"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "New message"
 msgstr "ข้อความใหม่"
 
@@ -70,7 +74,7 @@ msgstr "ข้อความใหม่"
 msgid "Nothing here yet"
 msgstr "ยังไม่มีอะไรที่นี่"
 
-#: src/components/molecules/NotificationRow.re.mjs:161
+#: src/components/molecules/NotificationRow.re.mjs:189
 msgid "Notification"
 msgstr "การแจ้งเตือน"
 
@@ -78,11 +82,11 @@ msgstr "การแจ้งเตือน"
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:183
 msgid "Off Waitlist"
 msgstr "ออกจากรายการรอ"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:185
 msgid "Removed from Event"
 msgstr "ถูกนำออกจากอีเวนต์"
 
@@ -97,7 +101,3 @@ msgstr "คุณอ่านทุกอย่างครบแล้ว"
 #: src/components/pages/NotificationsPage.re.mjs:267
 #~ msgid "Status Update"
 #~ msgstr "อัปเดตสถานะ"
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Club Event"
-msgstr "กิจกรรมของคลับ"

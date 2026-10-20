@@ -27,7 +27,7 @@ msgstr ""
 #~ msgid "...load past events"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "...more"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 #~ msgid "Add an Event"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:665
+#: src/components/pages/PkEventPage.re.mjs:666
 msgid "Add details participants should know before arriving"
 msgstr ""
 
@@ -523,6 +523,10 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:39
 msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+msgid "Anything members should know: what to bring, who it's for…"
 msgstr ""
 
 #: src/components/molecules/PlayIntentRow.re.mjs:249
@@ -644,11 +648,16 @@ msgstr ""
 #~ msgid "Bookings"
 #~ msgstr ""
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+msgid "Can notify again:"
+msgstr ""
+
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableSection.re.mjs:88
+#: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:392
@@ -659,7 +668,7 @@ msgstr ""
 msgid "Cancel editing availability"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1074
+#: src/components/pages/PkEventPage.re.mjs:1075
 msgid "cancel event"
 msgstr ""
 
@@ -675,7 +684,7 @@ msgstr ""
 msgid "Canceled"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:359
+#: src/components/pages/PkEventPage.re.mjs:360
 msgid "CANCELED"
 msgstr ""
 
@@ -700,7 +709,7 @@ msgstr ""
 #~ msgid "Cancelling..."
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1038
+#: src/components/pages/PkEventPage.re.mjs:1039
 msgid "Cannot access variable \\\"title\\\""
 msgstr ""
 
@@ -815,6 +824,14 @@ msgstr ""
 msgid "Close swipe invitations"
 msgstr ""
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+msgid "Club last notified:"
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
+msgstr ""
+
 #: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
 msgstr ""
@@ -885,11 +902,11 @@ msgstr ""
 #~ msgid "Continuous court availability"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Copied!"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1058
+#: src/components/pages/PkEventPage.re.mjs:1059
 msgid "copy event"
 msgstr ""
 
@@ -934,11 +951,11 @@ msgid "Court reservations"
 msgstr ""
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:787
+#: src/components/pages/PkEventPage.re.mjs:788
 msgid "Courts"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr ""
@@ -1064,7 +1081,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Done editing"
 msgstr ""
 
@@ -1146,11 +1163,11 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1051
+#: src/components/pages/PkEventPage.re.mjs:1052
 msgid "edit event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Edit in place"
 msgstr ""
 
@@ -1158,7 +1175,7 @@ msgstr ""
 msgid "Edit match"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:670
 msgid "Edit notes from the host"
 msgstr ""
 
@@ -1166,7 +1183,7 @@ msgstr ""
 msgid "Edit time"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1105
+#: src/components/pages/PkEventPage.re.mjs:1109
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr ""
 
@@ -1233,7 +1250,7 @@ msgstr ""
 msgid "Event filters"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1499
+#: src/components/pages/PkEventPage.re.mjs:1503
 msgid "Event not found"
 msgstr ""
 
@@ -1248,6 +1265,10 @@ msgstr ""
 #: src/components/shared/EventsListView.re.mjs:140
 #: src/components/organisms/PkEventsList.re.mjs:247
 msgid "events"
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+msgid "Every member is already on this event, so nobody was notified."
 msgstr ""
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
@@ -1284,7 +1305,7 @@ msgstr ""
 msgid "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "For event updates and notifications. We'll email you a link to confirm it."
 
-#: src/components/pages/PkEventPage.re.mjs:413
+#: src/components/pages/PkEventPage.re.mjs:414
 msgid "Free"
 msgstr ""
 
@@ -1309,7 +1330,7 @@ msgstr ""
 msgid "Google Calendar"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Hide location details"
 msgstr ""
 
@@ -1333,7 +1354,7 @@ msgstr ""
 msgid "Host event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:337
+#: src/components/pages/PkEventPage.re.mjs:338
 msgid "Hosted by"
 msgstr ""
 
@@ -1526,7 +1547,7 @@ msgstr ""
 msgid "left the event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "less"
 msgstr ""
 
@@ -1587,7 +1608,7 @@ msgstr ""
 msgid "Locating…"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:511
+#: src/components/pages/PkEventPage.re.mjs:512
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr ""
@@ -1642,6 +1663,10 @@ msgstr ""
 
 #: src/components/organisms/PkRSVPSection.re.mjs:999
 msgid "MEDIAN"
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+msgid "Members notified:"
 msgstr ""
 
 #: src/components/molecules/EventMergeNotes.re.mjs:119
@@ -1734,7 +1759,7 @@ msgstr ""
 msgid "No court is currently available for an entire selected window."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 msgid "No courts available"
 msgstr ""
 
@@ -1794,9 +1819,21 @@ msgstr ""
 msgid "Not yet rated"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:668
-#: src/components/pages/PkEventPage.re.mjs:677
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+msgid "Note (optional)"
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:678
 msgid "Notes from the host"
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+msgid "Notify club"
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+msgid "Notify the club"
 msgstr ""
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:26
@@ -1821,6 +1858,10 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:35
 msgid "Only its host and the club's full members can undo this merge."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+msgid "Only the event's host and the club's owners and full members can notify the club."
 msgstr ""
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
@@ -2009,7 +2050,7 @@ msgstr ""
 #~ msgid "Players"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:640
+#: src/components/pages/PkEventPage.re.mjs:641
 msgid "Playoff Draft"
 msgstr ""
 
@@ -2021,7 +2062,7 @@ msgstr ""
 #~ msgid "Prefer not to say"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:615
+#: src/components/pages/PkEventPage.re.mjs:616
 msgid "Presented by"
 msgstr ""
 
@@ -2093,12 +2134,12 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 msgid "Refresh event details"
 msgstr ""
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr ""
@@ -2248,7 +2289,7 @@ msgstr ""
 msgid "Save card"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:671
 msgid "Save notes"
 msgstr ""
 
@@ -2281,6 +2322,10 @@ msgstr ""
 msgid "Semi-Pro"
 msgstr ""
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+msgid "Send"
+msgstr ""
+
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 #: src/components/organisms/EventInvites.re.mjs:609
 msgid "Send invite"
@@ -2291,6 +2336,7 @@ msgid "Send message"
 msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
 msgid "Sending…"
 msgstr ""
 
@@ -2302,7 +2348,7 @@ msgstr ""
 msgid "Set your time"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Share"
 msgstr ""
 
@@ -2330,7 +2376,7 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Show location details"
 msgstr ""
 
@@ -2371,6 +2417,7 @@ msgid "Smart Waitlist"
 msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
+#: src/components/organisms/ClubNotifyButton.re.mjs:114
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -2470,6 +2517,10 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+msgid "The club was notified about this event recently. Try again later."
+msgstr ""
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid "The event's organizers will see that you declined. You can still join later if there's room."
 msgstr ""
@@ -2485,6 +2536,14 @@ msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid "The new card replaces the one on file for this event."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+msgid "The note is too long."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+msgid "The notification couldn't be sent. Please try again."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:417
@@ -2522,6 +2581,14 @@ msgstr ""
 
 #: src/components/organisms/PkRSVPSection.re.mjs:721
 msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+msgid "This event doesn't belong to a club."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
@@ -2572,11 +2639,11 @@ msgstr ""
 msgid "This moves the event to another venue and reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1171
+#: src/components/pages/PkEventPage.re.mjs:1175
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:944
+#: src/components/pages/PkEventPage.re.mjs:945
 msgid "This organizer can't take {refusedName} cards. Save a different card to hold your spot."
 msgstr ""
 
@@ -2656,7 +2723,7 @@ msgstr ""
 msgid "Tuesday"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1063
+#: src/components/pages/PkEventPage.re.mjs:1064
 msgid "uncancel event"
 msgstr ""
 
@@ -2709,7 +2776,7 @@ msgstr ""
 msgid "View all {totalCountStr} updates"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "View all events at this location"
 msgstr ""
 

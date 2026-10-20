@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"z64CLa\":\"全員\",\"dzXP72\":\"保存できませんでした。もう一度お試しください。\",\"O83Tml\":\"招待の候補\",\"xpF9po\":\"なし\",\"FmhMs/\":\"主催者がイベントに招待するとき、合いそうな選手を候補として表示します。候補にあなたを表示する相手を選んでください。どちらを選んでも、主催者はあなたを直接招待できます。\",\"Klfd0O\":\"招待の候補にあなたを表示する相手\"}");

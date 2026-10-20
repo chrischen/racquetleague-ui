@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "...more"
 msgstr "...thêm"
 
@@ -282,7 +282,7 @@ msgstr "Môn thể thao"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "Thêm lời nhắn riêng — họ sẽ thấy nó trong lời mời."
 
-#: src/components/pages/PkEventPage.re.mjs:665
+#: src/components/pages/PkEventPage.re.mjs:666
 msgid "Add details participants should know before arriving"
 msgstr "Thêm chi tiết mà người tham gia cần biết trước khi đến"
 
@@ -314,6 +314,10 @@ msgid ""
 msgstr ""
 "Đã có một sự kiện giống hệt một trong các sự kiện gốc được tạo sau đó. Hãy "
 "hủy nó trước rồi hoàn tác việc gộp."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "Điều thành viên cần biết: mang theo gì, dành cho ai…"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:249
 msgid "Anytime"
@@ -397,11 +401,16 @@ msgstr "Tiểu sử là bắt buộc"
 msgid "booked by"
 msgstr "người đặt"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+msgid "Can notify again:"
+msgstr "Có thể thông báo lại:"
+
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableSection.re.mjs:88
+#: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:392
@@ -412,7 +421,7 @@ msgstr "Hủy"
 msgid "Cancel editing availability"
 msgstr "Hủy chỉnh sửa lịch rảnh"
 
-#: src/components/pages/PkEventPage.re.mjs:1074
+#: src/components/pages/PkEventPage.re.mjs:1075
 msgid "cancel event"
 msgstr "hủy sự kiện"
 
@@ -424,7 +433,7 @@ msgstr "Hủy lời mời"
 msgid "Canceled"
 msgstr "Đã hủy"
 
-#: src/components/pages/PkEventPage.re.mjs:359
+#: src/components/pages/PkEventPage.re.mjs:360
 msgid "CANCELED"
 msgstr "ĐÃ HỦY"
 
@@ -442,7 +451,7 @@ msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "Đã quá hạn hủy. Liên hệ ban tổ chức trên trang này để hủy."
 
-#: src/components/pages/PkEventPage.re.mjs:1038
+#: src/components/pages/PkEventPage.re.mjs:1039
 msgid "Cannot access variable \\\"title\\\""
 msgstr "Không thể truy cập biến \\\"title\\\""
 
@@ -532,6 +541,18 @@ msgstr "Đóng xem xét yêu cầu"
 msgid "Close swipe invitations"
 msgstr "Đóng lời mời vuốt"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+msgid "Club last notified:"
+msgstr "Lần thông báo câu lạc bộ gần nhất:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+msgid ""
+"Club members who aren't on this event yet will get a notification about it, "
+"by push or email. You can do this once every three days."
+msgstr ""
+"Thành viên câu lạc bộ chưa tham gia sự kiện này sẽ nhận được thông báo qua "
+"thông báo đẩy hoặc email. Bạn có thể gửi ba ngày một lần."
+
 #: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
 msgstr "Đã gộp với {count} sự kiện khác"
@@ -593,11 +614,11 @@ msgstr "Đã xác nhận"
 msgid "Confirmed · {0}"
 msgstr "Đã xác nhận · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: src/components/pages/PkEventPage.re.mjs:1058
+#: src/components/pages/PkEventPage.re.mjs:1059
 msgid "copy event"
 msgstr "sao chép sự kiện"
 
@@ -642,11 +663,11 @@ msgid "Court reservations"
 msgstr "Đặt sân"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:787
+#: src/components/pages/PkEventPage.re.mjs:788
 msgid "Courts"
 msgstr "Sân"
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr "Sân còn trống"
@@ -727,7 +748,7 @@ msgstr "Chưa có tài khoản DUPR?"
 msgid "Done"
 msgstr "Xong"
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Done editing"
 msgstr "Xong chỉnh sửa"
 
@@ -836,11 +857,11 @@ msgstr "Cài đặt DUPR"
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
-#: src/components/pages/PkEventPage.re.mjs:1051
+#: src/components/pages/PkEventPage.re.mjs:1052
 msgid "edit event"
 msgstr "chỉnh sửa sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Edit in place"
 msgstr "Chỉnh sửa tại chỗ"
 
@@ -848,7 +869,7 @@ msgstr "Chỉnh sửa tại chỗ"
 msgid "Edit match"
 msgstr "Chỉnh sửa trận đấu"
 
-#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:670
 msgid "Edit notes from the host"
 msgstr "Chỉnh sửa ghi chú từ người tổ chức"
 
@@ -856,7 +877,7 @@ msgstr "Chỉnh sửa ghi chú từ người tổ chức"
 msgid "Edit time"
 msgstr "Chỉnh sửa thời gian"
 
-#: src/components/pages/PkEventPage.re.mjs:1105
+#: src/components/pages/PkEventPage.re.mjs:1109
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr ""
 "Các trường có thể chỉnh sửa được đánh dấu bên dưới. Nhấn vào một trường để "
@@ -917,7 +938,7 @@ msgstr "Trò chuyện sự kiện"
 msgid "Event filters"
 msgstr "Bộ lọc sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1499
+#: src/components/pages/PkEventPage.re.mjs:1503
 msgid "Event not found"
 msgstr "Không tìm thấy sự kiện"
 
@@ -933,6 +954,10 @@ msgstr "Sự kiện đã được cập nhật"
 #: src/components/organisms/PkEventsList.re.mjs:247
 msgid "events"
 msgstr "sự kiện"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "Mọi thành viên đã có trong sự kiện này nên không ai được thông báo."
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
 msgid "Everyone reviewed"
@@ -959,7 +984,7 @@ msgstr ""
 "Dùng cho cập nhật sự kiện và thông báo. Chúng tôi sẽ gửi email liên kết để "
 "xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:413
+#: src/components/pages/PkEventPage.re.mjs:414
 msgid "Free"
 msgstr "Miễn phí"
 
@@ -984,7 +1009,7 @@ msgstr "Chưa cung cấp giới tính"
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Hide location details"
 msgstr "Ẩn chi tiết địa điểm"
 
@@ -1004,7 +1029,7 @@ msgstr "Tổ chức sự kiện vào thời điểm này"
 msgid "Host event"
 msgstr "Tổ chức sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:337
+#: src/components/pages/PkEventPage.re.mjs:338
 msgid "Hosted by"
 msgstr "Tổ chức bởi"
 
@@ -1166,7 +1191,7 @@ msgstr "Đang rời..."
 msgid "left the event"
 msgstr "đã rời sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "less"
 msgstr "thu gọn"
 
@@ -1215,7 +1240,7 @@ msgstr "Đang tải..."
 msgid "Locating…"
 msgstr "Đang định vị…"
 
-#: src/components/pages/PkEventPage.re.mjs:511
+#: src/components/pages/PkEventPage.re.mjs:512
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr "Địa điểm"
@@ -1264,6 +1289,10 @@ msgstr "Kết quả trận đấu sẽ được gửi lên DUPR."
 #: src/components/organisms/PkRSVPSection.re.mjs:999
 msgid "MEDIAN"
 msgstr "TRUNG VỊ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+msgid "Members notified:"
+msgstr "Số thành viên đã được thông báo:"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
@@ -1334,7 +1363,7 @@ msgstr "Không có sân nào tại {venue} đáp ứng toàn bộ khung thời g
 msgid "No court is currently available for an entire selected window."
 msgstr "Hiện không có sân nào trống cho toàn bộ khoảng thời gian đã chọn."
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 msgid "No courts available"
 msgstr "Không có sân nào"
 
@@ -1397,10 +1426,22 @@ msgstr "Chưa cung cấp"
 msgid "Not yet rated"
 msgstr "Chưa được xếp hạng"
 
-#: src/components/pages/PkEventPage.re.mjs:668
-#: src/components/pages/PkEventPage.re.mjs:677
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+msgid "Note (optional)"
+msgstr "Ghi chú (không bắt buộc)"
+
+#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:678
 msgid "Notes from the host"
 msgstr "Ghi chú từ người tổ chức"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+msgid "Notify club"
+msgstr "Thông báo câu lạc bộ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+msgid "Notify the club"
+msgstr "Thông báo cho câu lạc bộ"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:26
 msgid "NR"
@@ -1429,6 +1470,14 @@ msgid "Only its host and the club's full members can undo this merge."
 msgstr ""
 "Chỉ người tổ chức và thành viên chính thức của câu lạc bộ mới có thể hoàn "
 "tác việc gộp này."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+msgid ""
+"Only the event's host and the club's owners and full members can notify the "
+"club."
+msgstr ""
+"Chỉ người tổ chức sự kiện, chủ câu lạc bộ và thành viên chính thức mới có "
+"thể thông báo cho câu lạc bộ."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:276
 msgid "Open {externalSource2}"
@@ -1546,11 +1595,11 @@ msgstr ""
 msgid "players"
 msgstr "người chơi"
 
-#: src/components/pages/PkEventPage.re.mjs:640
+#: src/components/pages/PkEventPage.re.mjs:641
 msgid "Playoff Draft"
 msgstr "Vòng Chung Kết Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:615
+#: src/components/pages/PkEventPage.re.mjs:616
 msgid "Presented by"
 msgstr "Được tài trợ bởi"
 
@@ -1615,12 +1664,12 @@ msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 msgid "Refresh event details"
 msgstr "Làm mới chi tiết sự kiện"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "Đang làm mới…"
@@ -1755,7 +1804,7 @@ msgstr "Lưu lịch rảnh"
 msgid "Save card"
 msgstr "Lưu thẻ"
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:671
 msgid "Save notes"
 msgstr "Lưu ghi chú"
 
@@ -1775,6 +1824,10 @@ msgstr "Tự đánh giá"
 msgid "Semi-Pro"
 msgstr "Bán chuyên"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+msgid "Send"
+msgstr "Gửi"
+
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 #: src/components/organisms/EventInvites.re.mjs:609
 msgid "Send invite"
@@ -1785,6 +1838,7 @@ msgid "Send message"
 msgstr "Gửi tin nhắn"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
 msgid "Sending…"
 msgstr "Đang gửi…"
 
@@ -1796,7 +1850,7 @@ msgstr "đã gửi"
 msgid "Set your time"
 msgstr "Đặt thời gian của bạn"
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Share"
 msgstr "Chia sẻ"
 
@@ -1816,7 +1870,7 @@ msgstr "Hiển thị thêm {0}"
 msgid "Show less"
 msgstr "Thu gọn"
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Show location details"
 msgstr "Hiện chi tiết địa điểm"
 
@@ -1864,6 +1918,7 @@ msgid "Smart Waitlist"
 msgstr "Danh sách chờ thông minh"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
+#: src/components/organisms/ClubNotifyButton.re.mjs:114
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
 
@@ -1951,6 +2006,11 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "Không thể tải biểu mẫu thẻ. Hãy đóng cửa sổ này và thử lại."
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+msgid "The club was notified about this event recently. Try again later."
+msgstr ""
+"Câu lạc bộ đã được thông báo về sự kiện này gần đây. Vui lòng thử lại sau."
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
 "The event's organizers will see that you declined. You can still join later "
@@ -1975,6 +2035,14 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid "The new card replaces the one on file for this event."
 msgstr "Thẻ mới sẽ thay thế thẻ đã lưu cho sự kiện này."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+msgid "The note is too long."
+msgstr "Ghi chú quá dài."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+msgid "The notification couldn't be sent. Please try again."
+msgstr "Không gửi được thông báo. Vui lòng thử lại."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:417
 msgid ""
@@ -2031,6 +2099,15 @@ msgstr ""
 "tham gia. Yêu cầu của bạn sẽ được xem xét và bạn sẽ được thông báo khi có "
 "suất được xác nhận."
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr ""
+"Sự kiện này không thể tham gia nữa nên câu lạc bộ không được thông báo."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+msgid "This event doesn't belong to a club."
+msgstr "Sự kiện này không thuộc câu lạc bộ nào."
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""
 "This event has a {amountLabel} fee, so a card is required to hold your spot."
@@ -2086,11 +2163,11 @@ msgstr ""
 "Thao tác này sẽ chuyển sự kiện sang địa điểm khác và đổi lịch cho tất cả "
 "người đã RSVP. Nhấn lại để xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:1171
+#: src/components/pages/PkEventPage.re.mjs:1175
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "Nhà tổ chức này không chấp nhận thẻ {blockedBrandNames}."
 
-#: src/components/pages/PkEventPage.re.mjs:944
+#: src/components/pages/PkEventPage.re.mjs:945
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2169,7 +2246,7 @@ msgstr "Thử lại"
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
-#: src/components/pages/PkEventPage.re.mjs:1063
+#: src/components/pages/PkEventPage.re.mjs:1064
 msgid "uncancel event"
 msgstr "khôi phục sự kiện"
 
@@ -2210,7 +2287,7 @@ msgstr "Dùng thời gian này"
 msgid "View all {totalCountStr} updates"
 msgstr "Xem tất cả {totalCountStr} cập nhật"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "View all events at this location"
 msgstr "Xem tất cả sự kiện tại địa điểm này"
 

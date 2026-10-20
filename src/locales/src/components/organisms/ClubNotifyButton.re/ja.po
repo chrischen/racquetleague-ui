@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-20 22:49+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "メンバーに伝えたいこと：持ち物、対象など…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+msgid "Can notify again:"
+msgstr "次に通知できる日時:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:269
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+msgid "Club last notified:"
+msgstr "前回のクラブ通知:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+msgid ""
+"Club members who aren't on this event yet will get a notification about it, "
+"by push or email. You can do this once every three days."
+msgstr ""
+"まだこのイベントに参加していないクラブメンバーに、プッシュ通知またはメールで"
+"お知らせします。通知は3日に1回まで送れます。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+msgid "Every member is already on this event, so nobody was notified."
+msgstr ""
+"メンバー全員がすでにこのイベントに参加しているため、誰にも通知されませんでし"
+"た。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+msgid "Members notified:"
+msgstr "通知したメンバー数:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+msgid "Note (optional)"
+msgstr "メモ（任意）"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+msgid "Notify club"
+msgstr "クラブに通知"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+msgid "Notify the club"
+msgstr "クラブに通知する"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+msgid ""
+"Only the event's host and the club's owners and full members can notify the "
+"club."
+msgstr ""
+"クラブに通知できるのは、イベントの主催者とクラブのオーナー・正会員だけです。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+msgid "Send"
+msgstr "送信"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+msgid "Sending…"
+msgstr "送信中…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:114
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+msgid "The club was notified about this event recently. Try again later."
+msgstr ""
+"このイベントは最近クラブに通知済みです。しばらくしてからもう一度お試しくださ"
+"い。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+msgid "The note is too long."
+msgstr "メモが長すぎます。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+msgid "The notification couldn't be sent. Please try again."
+msgstr "通知を送信できませんでした。もう一度お試しください。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "このイベントはもう参加できないため、クラブには通知されませんでした。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+msgid "This event doesn't belong to a club."
+msgstr "このイベントはクラブに属していません。"

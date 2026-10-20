@@ -190,7 +190,7 @@ msgstr "活動"
 msgid "activity is required"
 msgstr "活動是必填項目"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:175
 msgid "Added to Event"
 msgstr "已加入活動"
 
@@ -358,6 +358,10 @@ msgstr "俱樂部"
 #: src/components/organisms/ClubActivitySelector.re.mjs:374
 msgid "Club & Activity"
 msgstr "俱樂部與活動"
+
+#: src/components/molecules/NotificationRow.re.mjs:153
+msgid "Club Event"
+msgstr "俱樂部活動"
 
 #: src/components/organisms/CreateClubForm.re.mjs:156
 msgid "Club Name"
@@ -566,7 +570,7 @@ msgstr "輸入價格"
 msgid "Enter the event details yourself or ask the assistant to fill them in."
 msgstr "自行填寫活動細節，或請助理協助填寫。"
 
-#: src/components/molecules/NotificationRow.re.mjs:137
+#: src/components/molecules/NotificationRow.re.mjs:165
 msgid "Event Canceled"
 msgstr "活動已取消"
 
@@ -594,12 +598,12 @@ msgstr "活動標題"
 msgid "Event type"
 msgstr "活動類型"
 
-#: src/components/molecules/NotificationRow.re.mjs:139
-#: src/components/molecules/NotificationRow.re.mjs:142
+#: src/components/molecules/NotificationRow.re.mjs:167
+#: src/components/molecules/NotificationRow.re.mjs:170
 msgid "Event Uncanceled"
 msgstr "活動已恢復"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Event Updated"
 msgstr "活動已更新"
 
@@ -700,7 +704,7 @@ msgstr ""
 msgid "Hold RSVPs"
 msgstr "保留報名"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:173
 msgid "Host Message"
 msgstr "主辦人訊息"
 
@@ -725,11 +729,11 @@ msgstr "安裝"
 msgid "Install Pkuru.com App"
 msgstr "安裝 Pkuru.com 應用程式"
 
-#: src/components/molecules/NotificationRow.re.mjs:133
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Invitation"
 msgstr "邀請"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:181
 msgid "Invited to Event"
 msgstr "受邀參加活動"
 
@@ -737,11 +741,11 @@ msgstr "受邀參加活動"
 msgid "Japan Time"
 msgstr "日本時間"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:177
 msgid "Joined"
 msgstr "已加入"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:187
 msgid "Joined Club"
 msgstr "已加入俱樂部"
 
@@ -757,7 +761,7 @@ msgstr "韓國時間"
 msgid "Leaderboard"
 msgstr "排行榜"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:179
 msgid "Left Event"
 msgstr "已離開活動"
 
@@ -848,7 +852,7 @@ msgstr "我的活動"
 msgid "New"
 msgstr "新建"
 
-#: src/components/molecules/NotificationRow.re.mjs:127
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "New Comment"
 msgstr "新留言"
 
@@ -856,7 +860,7 @@ msgstr "新留言"
 msgid "New event"
 msgstr "新增活動"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "New message"
 msgstr "新訊息"
 
@@ -897,7 +901,7 @@ msgstr "無最低限制"
 msgid "No notifications"
 msgstr "沒有通知"
 
-#: src/components/molecules/NotificationRow.re.mjs:161
+#: src/components/molecules/NotificationRow.re.mjs:189
 msgid "Notification"
 msgstr "通知"
 
@@ -907,7 +911,7 @@ msgstr "通知"
 msgid "Notifications"
 msgstr "通知"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:183
 msgid "Off Waitlist"
 msgstr "已離開候補"
 
@@ -981,7 +985,7 @@ msgstr "休閒"
 msgid "Remove"
 msgstr "移除"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:185
 msgid "Removed from Event"
 msgstr "已從活動中移除"
 
@@ -1630,7 +1634,3 @@ msgstr "你可以在轉寄的郵件中附上其他活動細節，例如等級、
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "不使用 Stripe"
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Club Event"
-msgstr "俱樂部活動"

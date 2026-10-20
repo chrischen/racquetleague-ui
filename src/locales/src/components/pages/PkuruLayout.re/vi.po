@@ -190,7 +190,7 @@ msgstr "Môn thể thao"
 msgid "activity is required"
 msgstr "cần có môn thể thao"
 
-#: src/components/molecules/NotificationRow.re.mjs:147
+#: src/components/molecules/NotificationRow.re.mjs:175
 msgid "Added to Event"
 msgstr "Đã thêm vào Sự kiện"
 
@@ -365,6 +365,10 @@ msgstr "Câu lạc bộ"
 #: src/components/organisms/ClubActivitySelector.re.mjs:374
 msgid "Club & Activity"
 msgstr "Câu lạc bộ & Môn thể thao"
+
+#: src/components/molecules/NotificationRow.re.mjs:153
+msgid "Club Event"
+msgstr "Sự kiện câu lạc bộ"
 
 #: src/components/organisms/CreateClubForm.re.mjs:156
 msgid "Club Name"
@@ -574,7 +578,7 @@ msgstr "Nhập giá"
 msgid "Enter the event details yourself or ask the assistant to fill them in."
 msgstr "Tự nhập thông tin sự kiện hoặc nhờ trợ lý điền giúp."
 
-#: src/components/molecules/NotificationRow.re.mjs:137
+#: src/components/molecules/NotificationRow.re.mjs:165
 msgid "Event Canceled"
 msgstr "Sự Kiện Đã Bị Hủy"
 
@@ -602,12 +606,12 @@ msgstr "Tiêu đề sự kiện"
 msgid "Event type"
 msgstr "Loại sự kiện"
 
-#: src/components/molecules/NotificationRow.re.mjs:139
-#: src/components/molecules/NotificationRow.re.mjs:142
+#: src/components/molecules/NotificationRow.re.mjs:167
+#: src/components/molecules/NotificationRow.re.mjs:170
 msgid "Event Uncanceled"
 msgstr "Sự Kiện Đã Được Khôi Phục"
 
-#: src/components/molecules/NotificationRow.re.mjs:129
+#: src/components/molecules/NotificationRow.re.mjs:157
 msgid "Event Updated"
 msgstr "Sự kiện đã cập nhật"
 
@@ -713,7 +717,7 @@ msgstr ""
 msgid "Hold RSVPs"
 msgstr "Giữ xác nhận tham gia"
 
-#: src/components/molecules/NotificationRow.re.mjs:145
+#: src/components/molecules/NotificationRow.re.mjs:173
 msgid "Host Message"
 msgstr "Tin nhắn từ Chủ nhà"
 
@@ -738,11 +742,11 @@ msgstr "Cài đặt"
 msgid "Install Pkuru.com App"
 msgstr "Cài đặt ứng dụng Pkuru.com"
 
-#: src/components/molecules/NotificationRow.re.mjs:133
+#: src/components/molecules/NotificationRow.re.mjs:161
 msgid "Invitation"
 msgstr "Lời mời"
 
-#: src/components/molecules/NotificationRow.re.mjs:153
+#: src/components/molecules/NotificationRow.re.mjs:181
 msgid "Invited to Event"
 msgstr "Được mời tham gia sự kiện"
 
@@ -750,11 +754,11 @@ msgstr "Được mời tham gia sự kiện"
 msgid "Japan Time"
 msgstr "Giờ Nhật Bản"
 
-#: src/components/molecules/NotificationRow.re.mjs:149
+#: src/components/molecules/NotificationRow.re.mjs:177
 msgid "Joined"
 msgstr "Đã tham gia"
 
-#: src/components/molecules/NotificationRow.re.mjs:159
+#: src/components/molecules/NotificationRow.re.mjs:187
 msgid "Joined Club"
 msgstr "Đã Tham Gia Câu Lạc Bộ"
 
@@ -770,7 +774,7 @@ msgstr "Giờ Hàn Quốc"
 msgid "Leaderboard"
 msgstr "Bảng xếp hạng"
 
-#: src/components/molecules/NotificationRow.re.mjs:151
+#: src/components/molecules/NotificationRow.re.mjs:179
 msgid "Left Event"
 msgstr "Đã rời Sự kiện"
 
@@ -861,7 +865,7 @@ msgstr "Sự kiện của tôi"
 msgid "New"
 msgstr "Mới"
 
-#: src/components/molecules/NotificationRow.re.mjs:127
+#: src/components/molecules/NotificationRow.re.mjs:155
 msgid "New Comment"
 msgstr "Bình luận mới"
 
@@ -869,7 +873,7 @@ msgstr "Bình luận mới"
 msgid "New event"
 msgstr "Sự kiện mới"
 
-#: src/components/molecules/NotificationRow.re.mjs:131
+#: src/components/molecules/NotificationRow.re.mjs:159
 msgid "New message"
 msgstr "Tin nhắn mới"
 
@@ -910,7 +914,7 @@ msgstr "Không có tối thiểu"
 msgid "No notifications"
 msgstr "Không có thông báo"
 
-#: src/components/molecules/NotificationRow.re.mjs:161
+#: src/components/molecules/NotificationRow.re.mjs:189
 msgid "Notification"
 msgstr "Thông báo"
 
@@ -920,7 +924,7 @@ msgstr "Thông báo"
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/components/molecules/NotificationRow.re.mjs:155
+#: src/components/molecules/NotificationRow.re.mjs:183
 msgid "Off Waitlist"
 msgstr "Ra khỏi Danh sách chờ"
 
@@ -994,7 +998,7 @@ msgstr "Giải trí"
 msgid "Remove"
 msgstr "Xóa"
 
-#: src/components/molecules/NotificationRow.re.mjs:157
+#: src/components/molecules/NotificationRow.re.mjs:185
 msgid "Removed from Event"
 msgstr "Đã xóa khỏi Sự kiện"
 
@@ -1657,7 +1661,3 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:751
 #~ msgid "Without Stripe"
 #~ msgstr "Không có Stripe"
-
-#: src/components/molecules/NotificationRow.re.mjs
-msgid "Club Event"
-msgstr "Sự kiện câu lạc bộ"

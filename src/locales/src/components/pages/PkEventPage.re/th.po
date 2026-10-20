@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "...more"
 msgstr "...เพิ่มเติม"
 
@@ -166,7 +166,7 @@ msgstr "กิจกรรม"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
-#: src/components/pages/PkEventPage.re.mjs:665
+#: src/components/pages/PkEventPage.re.mjs:666
 msgid "Add details participants should know before arriving"
 msgstr "เพิ่มรายละเอียดที่ผู้เข้าร่วมควรรู้ก่อนมาถึง"
 
@@ -189,6 +189,10 @@ msgid ""
 "first, then undo the merge."
 msgstr ""
 "มีการสร้างกิจกรรมที่เหมือนกับกิจกรรมเดิมขึ้นมาแล้ว ให้ยกเลิกกิจกรรมนั้นก่อน แล้วจึงเลิกทำการรวม"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "สิ่งที่สมาชิกควรรู้: ของที่ต้องนำมา กิจกรรมนี้เหมาะกับใคร…"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:150
 msgid "APPROVE"
@@ -263,17 +267,22 @@ msgstr "กรุณากรอกประวัติย่อ"
 msgid "booked by"
 msgstr "จองโดย"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+msgid "Can notify again:"
+msgstr "แจ้งเตือนได้อีกครั้ง:"
+
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableSection.re.mjs:88
+#: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/pages/PkEventPage.re.mjs:1074
+#: src/components/pages/PkEventPage.re.mjs:1075
 msgid "cancel event"
 msgstr "ยกเลิกกิจกรรม"
 
@@ -281,7 +290,7 @@ msgstr "ยกเลิกกิจกรรม"
 msgid "Cancel invite"
 msgstr "ยกเลิกคำเชิญ"
 
-#: src/components/pages/PkEventPage.re.mjs:359
+#: src/components/pages/PkEventPage.re.mjs:360
 msgid "CANCELED"
 msgstr "ยกเลิก"
 
@@ -299,7 +308,7 @@ msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว ติดต่อผู้จัดงานที่หน้านี้เพื่อยกเลิก"
 
-#: src/components/pages/PkEventPage.re.mjs:1038
+#: src/components/pages/PkEventPage.re.mjs:1039
 msgid "Cannot access variable \\\"title\\\""
 msgstr "ไม่สามารถเข้าถึงตัวแปร \\\"title\\\""
 
@@ -377,6 +386,16 @@ msgstr "ปิดการตรวจสอบคำขอ"
 msgid "Close swipe invitations"
 msgstr "ปิดการเชิญแบบสไลด์"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+msgid "Club last notified:"
+msgstr "แจ้งเตือนคลับล่าสุด:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+msgid ""
+"Club members who aren't on this event yet will get a notification about it, "
+"by push or email. You can do this once every three days."
+msgstr "สมาชิกคลับที่ยังไม่ได้อยู่ในกิจกรรมนี้จะได้รับการแจ้งเตือนทางพุชหรืออีเมล ส่งได้ 3 วันครั้ง"
+
 #: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
 msgstr "รวมกับอีก {count} กิจกรรม"
@@ -436,11 +455,11 @@ msgstr "ยืนยันแล้ว"
 msgid "Confirmed · {0}"
 msgstr "⊡ยืนยันแล้ว · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/PkEventPage.re.mjs:1058
+#: src/components/pages/PkEventPage.re.mjs:1059
 msgid "copy event"
 msgstr "คัดลอกกิจกรรม"
 
@@ -483,11 +502,11 @@ msgid "Court reservations"
 msgstr "การจองคอร์ท"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:787
+#: src/components/pages/PkEventPage.re.mjs:788
 msgid "Courts"
 msgstr "สนาม"
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 msgid "Courts available"
 msgstr "คอร์ตที่ว่าง"
 
@@ -554,7 +573,7 @@ msgstr "ต้องกรอกชื่อที่แสดง"
 msgid "Don't have a DUPR account?"
 msgstr "ยังไม่มีบัญชี DUPR?"
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Done editing"
 msgstr "แก้ไขเสร็จแล้ว"
 
@@ -649,11 +668,11 @@ msgstr "การตั้งค่า DUPR"
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: src/components/pages/PkEventPage.re.mjs:1051
+#: src/components/pages/PkEventPage.re.mjs:1052
 msgid "edit event"
 msgstr "แก้ไขกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:1092
+#: src/components/pages/PkEventPage.re.mjs:1093
 msgid "Edit in place"
 msgstr "แก้ไขในหน้านี้"
 
@@ -661,11 +680,11 @@ msgstr "แก้ไขในหน้านี้"
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:670
 msgid "Edit notes from the host"
 msgstr "แก้ไขหมายเหตุจากผู้จัด"
 
-#: src/components/pages/PkEventPage.re.mjs:1105
+#: src/components/pages/PkEventPage.re.mjs:1109
 msgid "Editable fields are highlighted below. Click one to edit it."
 msgstr "ช่องที่แก้ไขได้จะไฮไลต์ไว้ด้านล่าง คลิกเพื่อแก้ไข"
 
@@ -709,8 +728,8 @@ msgstr "เท่าเทียม"
 msgid "Event chat"
 msgstr "แชทของอีเวนต์"
 
-#: src/components/pages/PkEventPage.re.mjs:1499
-#: src/components/pages/PkEventPage.re.mjs:1557
+#: src/components/pages/PkEventPage.re.mjs:1503
+#: src/components/pages/PkEventPage.re.mjs:1561
 msgid "Event not found"
 msgstr "ไม่พบกิจกรรม"
 
@@ -721,6 +740,10 @@ msgstr "แท็กกิจกรรม: {tag}"
 #: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
 msgstr "อัปเดตกิจกรรมแล้ว"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "สมาชิกทุกคนอยู่ในกิจกรรมนี้แล้ว จึงไม่มีการแจ้งเตือนใคร"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
 msgid "Everyone reviewed"
@@ -740,7 +763,7 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "สำหรับการอัปเดตกิจกรรมและการแจ้งเตือน เราจะส่งลิงก์ยืนยันไปทางอีเมล"
 
-#: src/components/pages/PkEventPage.re.mjs:413
+#: src/components/pages/PkEventPage.re.mjs:414
 msgid "Free"
 msgstr "ฟรี"
 
@@ -753,7 +776,7 @@ msgstr "เพศ"
 msgid "Gender not provided"
 msgstr "ไม่ได้ระบุเพศ"
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Hide location details"
 msgstr "ซ่อนรายละเอียดสถานที่"
 
@@ -761,7 +784,7 @@ msgstr "ซ่อนรายละเอียดสถานที่"
 msgid "Highly skilled players"
 msgstr "ผู้เล่นที่มีทักษะสูงมาก"
 
-#: src/components/pages/PkEventPage.re.mjs:337
+#: src/components/pages/PkEventPage.re.mjs:338
 msgid "Hosted by"
 msgstr "จัดโดย"
 
@@ -901,7 +924,7 @@ msgstr "กำลังออก..."
 msgid "left the event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:556
+#: src/components/pages/PkEventPage.re.mjs:557
 msgid "less"
 msgstr "ย่อ"
 
@@ -946,7 +969,7 @@ msgstr "กำลังโหลด DUPR…"
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
-#: src/components/pages/PkEventPage.re.mjs:511
+#: src/components/pages/PkEventPage.re.mjs:512
 msgid "Location"
 msgstr "สถานที่"
 
@@ -975,6 +998,10 @@ msgstr "การแข่งขันจะถูกส่งไปยัง DU
 #: src/components/organisms/PkRSVPSection.re.mjs:999
 msgid "MEDIAN"
 msgstr "มัธยฐาน"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+msgid "Members notified:"
+msgstr "จำนวนสมาชิกที่แจ้งเตือน:"
 
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
@@ -1013,7 +1040,7 @@ msgstr "ยังไม่มีกิจกรรม"
 msgid "No court at {venue} covers the full event window."
 msgstr "ไม่มีคอร์ทที่ {venue} ที่ครอบคลุมช่วงเวลาทั้งหมดของกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:479
+#: src/components/pages/PkEventPage.re.mjs:480
 msgid "No courts available"
 msgstr "ไม่มีคอร์ทว่าง"
 
@@ -1073,10 +1100,22 @@ msgstr "ไม่ได้ระบุ"
 msgid "Not yet rated"
 msgstr "ยังไม่มีเรตติ้ง"
 
-#: src/components/pages/PkEventPage.re.mjs:668
-#: src/components/pages/PkEventPage.re.mjs:677
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+msgid "Note (optional)"
+msgstr "ข้อความ (ไม่บังคับ)"
+
+#: src/components/pages/PkEventPage.re.mjs:669
+#: src/components/pages/PkEventPage.re.mjs:678
 msgid "Notes from the host"
 msgstr "หมายเหตุจากผู้จัด"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+msgid "Notify club"
+msgstr "แจ้งเตือนคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+msgid "Notify the club"
+msgstr "แจ้งเตือนสมาชิกคลับ"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:26
 msgid "NR"
@@ -1100,6 +1139,12 @@ msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที�
 #: src/components/molecules/EventUnmerge.re.mjs:35
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "เฉพาะผู้จัดและสมาชิกเต็มตัวของคลับเท่านั้นที่เลิกทำการรวมนี้ได้"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+msgid ""
+"Only the event's host and the club's owners and full members can notify the "
+"club."
+msgstr "เฉพาะผู้จัดกิจกรรม และเจ้าของคลับหรือสมาชิกเต็มตัวเท่านั้นที่แจ้งเตือนคลับได้"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:276
 msgid "Open {externalSource2}"
@@ -1169,11 +1214,11 @@ msgstr "กำลังเพิ่มในรายชื่อรอ…"
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
 msgstr "การกระจายระดับผู้เล่นตั้งแต่ DUPR 2.0 ถึง 8.0 DUPR สูงสุดของคอร์ตคือ {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:640
+#: src/components/pages/PkEventPage.re.mjs:641
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:615
+#: src/components/pages/PkEventPage.re.mjs:616
 msgid "Presented by"
 msgstr "นำเสนอโดย"
 
@@ -1234,12 +1279,12 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
 
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 msgid "Refresh event details"
 msgstr "รีเฟรชรายละเอียดกิจกรรม"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1297
+#: src/components/pages/PkEventPage.re.mjs:1301
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
 
@@ -1351,7 +1396,7 @@ msgstr "บันทึกบัตรใบอื่น"
 msgid "Save card"
 msgstr "บันทึกบัตร"
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:671
 msgid "Save notes"
 msgstr "บันทึกหมายเหตุ"
 
@@ -1371,6 +1416,10 @@ msgstr "ประเมินตนเอง"
 msgid "Semi-Pro"
 msgstr "กึ่งอาชีพ"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+msgid "Send"
+msgstr "ส่ง"
+
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
 #: src/components/organisms/EventInvites.re.mjs:609
 msgid "Send invite"
@@ -1381,6 +1430,7 @@ msgid "Send message"
 msgstr "ส่งข้อความ"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
 msgid "Sending…"
 msgstr "กำลังส่ง…"
 
@@ -1388,7 +1438,7 @@ msgstr "กำลังส่ง…"
 msgid "sent"
 msgstr "ส่งแล้ว"
 
-#: src/components/pages/PkEventPage.re.mjs:392
+#: src/components/pages/PkEventPage.re.mjs:393
 msgid "Share"
 msgstr "แชร์"
 
@@ -1402,7 +1452,7 @@ msgstr "แนะนำตัวเองเล็กน้อยเพื่อ
 msgid "Show less"
 msgstr "แสดงน้อยลง"
 
-#: src/components/pages/PkEventPage.re.mjs:481
+#: src/components/pages/PkEventPage.re.mjs:482
 msgid "Show location details"
 msgstr "แสดงรายละเอียดสถานที่"
 
@@ -1448,6 +1498,7 @@ msgid "Smart Waitlist"
 msgstr "รายชื่อรอแบบสมาร์ท"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
+#: src/components/organisms/ClubNotifyButton.re.mjs:114
 msgid "Something went wrong. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
@@ -1512,6 +1563,10 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "ไม่สามารถโหลดแบบฟอร์มบัตรได้ ปิดหน้านี้แล้วลองใหม่อีกครั้ง"
 
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+msgid "The club was notified about this event recently. Try again later."
+msgstr "คลับได้รับการแจ้งเตือนเกี่ยวกับกิจกรรมนี้เมื่อเร็วๆ นี้ โปรดลองอีกครั้งในภายหลัง"
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
 "The event's organizers will see that you declined. You can still join later "
@@ -1533,6 +1588,14 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid "The new card replaces the one on file for this event."
 msgstr "บัตรใหม่จะแทนที่บัตรที่บันทึกไว้สำหรับกิจกรรมนี้"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+msgid "The note is too long."
+msgstr "ข้อความยาวเกินไป"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+msgid "The notification couldn't be sent. Please try again."
+msgstr "ส่งการแจ้งเตือนไม่สำเร็จ โปรดลองอีกครั้ง"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:417
 msgid ""
@@ -1583,6 +1646,14 @@ msgid ""
 msgstr ""
 "อีเวนต์นี้รับผู้เล่นตามระดับฝีมือ ไม่ใช่ตามลำดับการตอบรับ คำขอของคุณจะได้รับการพิจารณา "
 "และคุณจะได้รับแจ้งเมื่อยืนยันที่นั่งแล้ว"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "กิจกรรมนี้เข้าร่วมไม่ได้แล้ว จึงไม่ได้แจ้งเตือนคลับ"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+msgid "This event doesn't belong to a club."
+msgstr "กิจกรรมนี้ไม่ได้อยู่ในคลับ"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:200
 msgid ""
@@ -1636,11 +1707,11 @@ msgstr ""
 "การดำเนินการนี้จะย้ายกิจกรรมไปยังสถานที่อื่นและเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว "
 "แตะอีกครั้งเพื่อยืนยัน"
 
-#: src/components/pages/PkEventPage.re.mjs:1171
+#: src/components/pages/PkEventPage.re.mjs:1175
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "ผู้จัดงานรายนี้ไม่รับบัตร {blockedBrandNames}"
 
-#: src/components/pages/PkEventPage.re.mjs:944
+#: src/components/pages/PkEventPage.re.mjs:945
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -1688,7 +1759,7 @@ msgstr "DUPR คอร์ทสูงสุด"
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: src/components/pages/PkEventPage.re.mjs:1063
+#: src/components/pages/PkEventPage.re.mjs:1064
 msgid "uncancel event"
 msgstr "เลิกยกเลิกกิจกรรม"
 
@@ -1725,7 +1796,7 @@ msgstr "ใช้เวลานี้"
 msgid "View all {totalCountStr} updates"
 msgstr "ดูอัปเดตทั้งหมด {totalCountStr} รายการ"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "View all events at this location"
 msgstr "ดูอีเวนต์ทั้งหมดที่สถานที่นี้"
 
@@ -2239,67 +2310,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Notify club"
-msgstr "แจ้งเตือนคลับ"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Notify the club"
-msgstr "แจ้งเตือนสมาชิกคลับ"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
-msgstr "สมาชิกคลับที่ยังไม่ได้อยู่ในกิจกรรมนี้จะได้รับการแจ้งเตือนทางพุชหรืออีเมล ส่งได้ 3 วันครั้ง"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Note (optional)"
-msgstr "ข้อความ (ไม่บังคับ)"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Anything members should know: what to bring, who it's for…"
-msgstr "สิ่งที่สมาชิกควรรู้: ของที่ต้องนำมา กิจกรรมนี้เหมาะกับใคร…"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Send"
-msgstr "ส่ง"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Every member is already on this event, so nobody was notified."
-msgstr "สมาชิกทุกคนอยู่ในกิจกรรมนี้แล้ว จึงไม่มีการแจ้งเตือนใคร"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Members notified:"
-msgstr "จำนวนสมาชิกที่แจ้งเตือน:"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Club last notified:"
-msgstr "แจ้งเตือนคลับล่าสุด:"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Can notify again:"
-msgstr "แจ้งเตือนได้อีกครั้ง:"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "Only the event's host and the club's owners and full members can notify the club."
-msgstr "เฉพาะผู้จัดกิจกรรม และเจ้าของคลับหรือสมาชิกเต็มตัวเท่านั้นที่แจ้งเตือนคลับได้"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "This event doesn't belong to a club."
-msgstr "กิจกรรมนี้ไม่ได้อยู่ในคลับ"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "This event can't be joined anymore, so the club wasn't notified."
-msgstr "กิจกรรมนี้เข้าร่วมไม่ได้แล้ว จึงไม่ได้แจ้งเตือนคลับ"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "The note is too long."
-msgstr "ข้อความยาวเกินไป"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "The club was notified about this event recently. Try again later."
-msgstr "คลับได้รับการแจ้งเตือนเกี่ยวกับกิจกรรมนี้เมื่อเร็วๆ นี้ โปรดลองอีกครั้งในภายหลัง"
-
-#: src/components/organisms/ClubNotifyButton.re.mjs
-msgid "The notification couldn't be sent. Please try again."
-msgstr "ส่งการแจ้งเตือนไม่สำเร็จ โปรดลองอีกครั้ง"

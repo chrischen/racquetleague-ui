@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-20 22:49+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Plural-Forms: \n"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:143
+msgid "Anyone"
+msgstr "Mọi người"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:154
+msgid "Couldn't save your choice. Please try again."
+msgstr "Không lưu được. Vui lòng thử lại."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:123
+msgid "Invite suggestions"
+msgstr "Gợi ý mời"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:144
+msgid "Nobody"
+msgstr "Không ai"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:131
+msgid ""
+"When organizers invite people to their events, we suggest players who'd fit. "
+"Choose who can see you in those suggestions. Either way, organizers can "
+"still invite you directly."
+msgstr ""
+"Khi người tổ chức mời người tham gia sự kiện, chúng tôi gợi ý những người "
+"chơi phù hợp. Chọn ai có thể thấy bạn trong các gợi ý đó. Dù chọn thế nào, "
+"người tổ chức vẫn có thể mời bạn trực tiếp."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:137
+msgid "Who can see you in invite suggestions"
+msgstr "Ai có thể thấy bạn trong gợi ý mời"

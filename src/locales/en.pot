@@ -2254,9 +2254,9 @@ msgstr ""
 msgid "Manage Event"
 msgstr ""
 
-#: src/components/organisms/EventMessages.re.mjs:132
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
 msgid "Send"
-msgstr ""
+msgstr "Send"
 
 #: src/components/organisms/RsvpOptions.re.mjs:115
 msgid "Approve RSVP"
@@ -11705,6 +11705,108 @@ msgid ""
 "confirmations become events in this club, credited to the club owner. Anyone "
 "who has it can add events, so share it only with people you trust."
 msgstr ""
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+msgid "Anything members should know: what to bring, who it's for…"
+msgstr "Anything members should know: what to bring, who it's for…"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+msgid "Can notify again:"
+msgstr "Can notify again:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+msgid "Club last notified:"
+msgstr "Club last notified:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+msgid ""
+"Club members who aren't on this event yet will get a notification about it, "
+"by push or email. You can do this once every three days."
+msgstr ""
+"Club members who aren't on this event yet will get a notification about it, "
+"by push or email. You can do this once every three days."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+msgid "Every member is already on this event, so nobody was notified."
+msgstr "Every member is already on this event, so nobody was notified."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+msgid "Members notified:"
+msgstr "Members notified:"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+msgid "Note (optional)"
+msgstr "Note (optional)"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+msgid "Notify club"
+msgstr "Notify club"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+msgid "Notify the club"
+msgstr "Notify the club"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+msgid ""
+"Only the event's host and the club's owners and full members can notify the "
+"club."
+msgstr ""
+"Only the event's host and the club's owners and full members can notify the "
+"club."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+msgid "The club was notified about this event recently. Try again later."
+msgstr "The club was notified about this event recently. Try again later."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+msgid "The note is too long."
+msgstr "The note is too long."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+msgid "The notification couldn't be sent. Please try again."
+msgstr "The notification couldn't be sent. Please try again."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+msgid "This event can't be joined anymore, so the club wasn't notified."
+msgstr "This event can't be joined anymore, so the club wasn't notified."
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+msgid "This event doesn't belong to a club."
+msgstr "This event doesn't belong to a club."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:143
+msgid "Anyone"
+msgstr "Anyone"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:154
+msgid "Couldn't save your choice. Please try again."
+msgstr "Couldn't save your choice. Please try again."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:123
+msgid "Invite suggestions"
+msgstr "Invite suggestions"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:144
+msgid "Nobody"
+msgstr "Nobody"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:131
+msgid ""
+"When organizers invite people to their events, we suggest players who'd fit. "
+"Choose who can see you in those suggestions. Either way, organizers can "
+"still invite you directly."
+msgstr ""
+"When organizers invite people to their events, we suggest players who'd fit. "
+"Choose who can see you in those suggestions. Either way, organizers can "
+"still invite you directly."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:137
+msgid "Who can see you in invite suggestions"
+msgstr "Who can see you in invite suggestions"
+
+#: src/components/molecules/NotificationRow.re.mjs:153
+msgid "Club Event"
+msgstr "Club Event"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."

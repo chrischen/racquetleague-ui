@@ -148,6 +148,11 @@ function makeNode(rescript_graphql_node_SettingsProfileFormRefetchQuery) {
               "name": "ReceivingEmailsCard_user"
             },
             {
+              "args": null,
+              "kind": "FragmentSpread",
+              "name": "InviteSuggestionsCard_user"
+            },
+            {
               "alias": null,
               "args": null,
               "concreteType": "DuprLink",

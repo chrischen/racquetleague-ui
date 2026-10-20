@@ -52,6 +52,7 @@ module QueryFragment = %relay(`
         email
         selfRating
         ...ReceivingEmailsCard_user
+        ...InviteSuggestionsCard_user
         dupr {
           duprId
           doubles
@@ -378,6 +379,10 @@ let make = (~query) => {
             <PushNotifications />
           </div>
         </div>
+        {query.viewer
+        ->Option.flatMap(v => v.profile)
+        ->Option.map(profile => <InviteSuggestionsCard user={profile.fragmentRefs} />)
+        ->Option.getOr(React.null)}
         {query.viewer
         ->Option.flatMap(v => v.profile)
         ->Option.map(profile => <ReceivingEmailsCard user={profile.fragmentRefs} />)

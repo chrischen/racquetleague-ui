@@ -734,6 +734,16 @@ and input_SetMembershipAdminInput_nullable = {
 }
 
 @live
+and input_SetSuggestForInvitesInput = {
+  enabled: bool,
+}
+
+@live
+and input_SetSuggestForInvitesInput_nullable = {
+  enabled: bool,
+}
+
+@live
 and input_UnbanUserFromClubInput = {
   clubId: string,
   userId: string,

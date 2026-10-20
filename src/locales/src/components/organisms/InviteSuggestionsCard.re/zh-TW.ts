@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"z64CLa\":\"所有人\",\"dzXP72\":\"無法儲存，請再試一次。\",\"O83Tml\":\"邀請推薦\",\"xpF9po\":\"沒有人\",\"FmhMs/\":\"主辦者邀請人參加活動時，我們會推薦合適的球員。選擇誰能在推薦中看到您。無論如何，主辦者仍可以直接邀請您。\",\"Klfd0O\":\"誰能在邀請推薦中看到您\"}");

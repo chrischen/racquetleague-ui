@@ -20,6 +20,7 @@ import * as PushNotifications from "../shared/PushNotifications.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as ReceivingEmailsCard from "./ReceivingEmailsCard.re.mjs";
 import * as AppContext from "../layouts/appContext";
+import * as InviteSuggestionsCard from "./InviteSuggestionsCard.re.mjs";
 import * as RescriptRelay_Fragment from "rescript-relay/src/RescriptRelay_Fragment.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as StripeOnboardingEmbed from "./StripeOnboardingEmbed";
@@ -662,6 +663,13 @@ function SettingsProfileForm(props) {
                                                 ],
                                                 className: "mt-8 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden bg-white dark:bg-[#1a1a1a] transition-colors"
                                               }),
+                                          Core__Option.getOr(Core__Option.map(Core__Option.flatMap(query.viewer, (function (v) {
+                                                          return v.profile;
+                                                        })), (function (profile) {
+                                                      return JsxRuntime.jsx(InviteSuggestionsCard.make, {
+                                                                  user: profile.fragmentRefs
+                                                                });
+                                                    })), null),
                                           Core__Option.getOr(Core__Option.map(Core__Option.flatMap(query.viewer, (function (v) {
                                                           return v.profile;
                                                         })), (function (profile) {

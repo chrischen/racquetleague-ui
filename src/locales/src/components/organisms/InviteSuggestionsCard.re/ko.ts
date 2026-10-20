@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"z64CLa\":\"모두\",\"dzXP72\":\"저장하지 못했습니다. 다시 시도해 주세요.\",\"O83Tml\":\"초대 추천\",\"xpF9po\":\"아무도\",\"FmhMs/\":\"주최자가 이벤트에 사람을 초대할 때 잘 맞는 선수를 추천합니다. 추천에서 나를 볼 수 있는 사람을 선택하세요. 어느 쪽이든 주최자는 나를 직접 초대할 수 있습니다.\",\"Klfd0O\":\"초대 추천에서 나를 볼 수 있는 사람\"}");

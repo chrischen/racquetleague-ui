@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-20 22:49+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Plural-Forms: \n"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:143
+msgid "Anyone"
+msgstr "모두"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:154
+msgid "Couldn't save your choice. Please try again."
+msgstr "저장하지 못했습니다. 다시 시도해 주세요."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:123
+msgid "Invite suggestions"
+msgstr "초대 추천"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:144
+msgid "Nobody"
+msgstr "아무도"
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:131
+msgid ""
+"When organizers invite people to their events, we suggest players who'd fit. "
+"Choose who can see you in those suggestions. Either way, organizers can "
+"still invite you directly."
+msgstr ""
+"주최자가 이벤트에 사람을 초대할 때 잘 맞는 선수를 추천합니다. 추천에서 나를 "
+"볼 수 있는 사람을 선택하세요. 어느 쪽이든 주최자는 나를 직접 초대할 수 있습니"
+"다."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:137
+msgid "Who can see you in invite suggestions"
+msgstr "초대 추천에서 나를 볼 수 있는 사람"

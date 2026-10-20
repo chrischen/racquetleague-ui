@@ -78,6 +78,7 @@ until it has an effect.
 | `dupr-event` | mock | You host today's DUPR Match Day with three other linked players. The round-robin tool, `/league/events/Event_dupr-match-day/pickleball/manager`, sends synced results to DUPR, updates edited ones and withdraws deleted ones. |
 | `club-notified` | mock | You're a member of Shibaura Pickleball Club, and three of its events were shared with the club: `/notifications` and the bell list them as Club Event rows (one unread with a note, one without, one older). Each opens its event; the club's page, where the email's unsubscribe link lands, offers Leave club. |
 | `notify-club` | mock | You're a full member hosting three of the club's events, one per state of **Notify club**: never shared (send it, with a note), shared by Aki yesterday (greyed out for two more days), and one every member is already on (a send reaches nobody). Sends are kept until you activate the scenario again. |
+| `invite-suggestions` | mock | Settings (`/settings/profile`) with the **Invite suggestions** card: whether organizers see you among the players they're suggested to invite. You start on Anyone; picking Nobody (or Anyone again) is saved at once and kept until you activate the scenario again. |
 
 #### Invites and private messages
 

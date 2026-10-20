@@ -21,7 +21,7 @@ msgstr "\\\"Thêm vào Màn hình chính\\\""
 msgid "Account email"
 msgstr "Email tài khoản"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:336
+#: src/components/organisms/SettingsProfileForm.re.mjs:337
 msgid "Active"
 msgstr "Đang hoạt động"
 
@@ -41,7 +41,11 @@ msgstr "Thêm vào Màn hình chính để bật thông báo"
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:375
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:143
+msgid "Anyone"
+msgstr "Mọi người"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:376
 msgid ""
 "Attendees of your paid events save a card when they RSVP; nothing is charged "
 "up front. From an event's RSVP list you can charge one attendee or everyone, "
@@ -51,7 +55,7 @@ msgstr ""
 "khoản nào bị trừ trước. Từ danh sách RSVP của sự kiện, bạn có thể thu tiền "
 "một người hoặc tất cả, và tiền sẽ vào tài khoản này."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:369
+#: src/components/organisms/SettingsProfileForm.re.mjs:370
 msgid ""
 "Attendees of your paid events still save a card when they RSVP, but it can't "
 "be charged, so you collect the fee at the event. Connect a Stripe account to "
@@ -62,7 +66,7 @@ msgstr ""
 "khoản Stripe để thu tiền từ thẻ đã lưu trong danh sách RSVP và nhận tiền tại "
 "đây."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:429
+#: src/components/organisms/SettingsProfileForm.re.mjs:430
 msgid "Australia"
 msgstr "Úc"
 
@@ -74,7 +78,7 @@ msgstr "Đang chờ xác nhận"
 msgid "Beginner"
 msgstr "Người mới bắt đầu"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:567
+#: src/components/organisms/SettingsProfileForm.re.mjs:568
 msgid "Biography"
 msgstr "Tiểu sử"
 
@@ -96,7 +100,7 @@ msgstr ""
 "khi chúng được gửi từ một trong các địa chỉ này. Hãy thêm các địa chỉ khác "
 "mà bạn nhận email xác nhận đặt chỗ."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:433
+#: src/components/organisms/SettingsProfileForm.re.mjs:434
 msgid "Canada"
 msgstr "Canada"
 
@@ -122,11 +126,11 @@ msgstr "Xác nhận"
 msgid "Confirmed"
 msgstr "Đã xác nhận"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:398
+#: src/components/organisms/SettingsProfileForm.re.mjs:399
 msgid "Connect Stripe account"
 msgstr "Kết nối tài khoản Stripe"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:394
+#: src/components/organisms/SettingsProfileForm.re.mjs:395
 msgid "Connecting..."
 msgstr "Đang kết nối..."
 
@@ -136,7 +140,11 @@ msgstr "Đang kết nối..."
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "Không kết nối được DUPR. Vui lòng thử lại sau giây lát."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:414
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:154
+msgid "Couldn't save your choice. Please try again."
+msgstr "Không lưu được. Vui lòng thử lại."
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:415
 msgid "Country"
 msgstr "Quốc gia"
 
@@ -156,11 +164,11 @@ msgstr "Ngắt liên kết DUPR"
 msgid "Disconnect DUPR?"
 msgstr "Ngắt liên kết DUPR?"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:502
+#: src/components/organisms/SettingsProfileForm.re.mjs:503
 msgid "Display Name"
 msgstr "Tên hiển thị"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:519
+#: src/components/organisms/SettingsProfileForm.re.mjs:520
 msgid "Doe John"
 msgstr "Doe John"
 
@@ -220,27 +228,27 @@ msgstr ""
 msgid "Enable notifications"
 msgstr "Bật thông báo"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:619
+#: src/components/organisms/SettingsProfileForm.re.mjs:620
 msgid "Estimated DUPR"
 msgstr "DUPR ước tính"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:541
+#: src/components/organisms/SettingsProfileForm.re.mjs:542
 msgid "Female"
 msgstr "Nữ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:515
+#: src/components/organisms/SettingsProfileForm.re.mjs:516
 msgid "Full name"
 msgstr "Họ và tên"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:530
+#: src/components/organisms/SettingsProfileForm.re.mjs:531
 msgid "Gender"
 msgstr "Giới tính"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:445
+#: src/components/organisms/SettingsProfileForm.re.mjs:446
 msgid "Hong Kong"
 msgstr "Hồng Kông"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:506
+#: src/components/organisms/SettingsProfileForm.re.mjs:507
 msgid "How you appear to other players"
 msgstr "Tên hiển thị với người chơi khác"
 
@@ -256,7 +264,11 @@ msgstr "Trung cấp"
 msgid "Intermediate+"
 msgstr "Trung cấp+"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:421
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:123
+msgid "Invite suggestions"
+msgstr "Gợi ý mời"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:422
 msgid "Japan"
 msgstr "Nhật Bản"
 
@@ -264,7 +276,7 @@ msgstr "Nhật Bản"
 msgid "Last synced"
 msgstr "Đồng bộ lần cuối"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:582
+#: src/components/organisms/SettingsProfileForm.re.mjs:583
 msgid "Level"
 msgstr "Trình độ"
 
@@ -301,7 +313,7 @@ msgstr "Đang tải..."
 msgid "Log in with DUPR"
 msgstr "Đăng nhập bằng DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:537
+#: src/components/organisms/SettingsProfileForm.re.mjs:538
 msgid "Male"
 msgstr "Nam"
 
@@ -314,11 +326,15 @@ msgstr "name@example.com"
 msgid "New account email"
 msgstr "Email tài khoản mới"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:356
+#: src/components/organisms/SettingsProfileForm.re.mjs:357
 msgid "No Stripe account is connected."
 msgstr "Chưa có tài khoản Stripe nào được kết nối."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:330
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:144
+msgid "Nobody"
+msgstr "Không ai"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:331
 msgid "Not connected"
 msgstr "Chưa kết nối"
 
@@ -327,7 +343,7 @@ msgstr "Chưa kết nối"
 msgid "Not linked"
 msgstr "Chưa liên kết"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:647
+#: src/components/organisms/SettingsProfileForm.re.mjs:648
 msgid "Notifications"
 msgstr "Thông báo"
 
@@ -357,7 +373,7 @@ msgstr ""
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr "Mở ứng dụng từ Màn hình chính và bật thông báo"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:333
+#: src/components/organisms/SettingsProfileForm.re.mjs:334
 msgid "Pending"
 msgstr "Đang chờ"
 
@@ -382,7 +398,7 @@ msgstr ""
 "Thông báo đẩy đã bị chặn. Kiểm tra cài đặt thông báo trên trình duyệt hoặc "
 "thiết bị cho trang này, rồi thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:655
+#: src/components/organisms/SettingsProfileForm.re.mjs:656
 msgid "Receive push notifications for event reminders and updates."
 msgstr "Nhận thông báo đẩy về nhắc nhở và cập nhật sự kiện."
 
@@ -402,11 +418,11 @@ msgstr "Xóa email nhận này?"
 msgid "Resend"
 msgstr "Gửi lại"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:401
+#: src/components/organisms/SettingsProfileForm.re.mjs:402
 msgid "Resume onboarding"
 msgstr "Tiếp tục đăng ký"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:633
+#: src/components/organisms/SettingsProfileForm.re.mjs:634
 msgid "Save profile"
 msgstr "Lưu hồ sơ"
 
@@ -430,7 +446,7 @@ msgstr ""
 "Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của "
 "bạn — không bao giờ lưu mật khẩu DUPR."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:441
+#: src/components/organisms/SettingsProfileForm.re.mjs:442
 msgid "Singapore"
 msgstr "Singapore"
 
@@ -438,7 +454,7 @@ msgstr "Singapore"
 msgid "singles"
 msgstr "đơn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:522
+#: src/components/organisms/SettingsProfileForm.re.mjs:523
 msgid "Some events require your legal name as shown on an ID card."
 msgstr "Một số sự kiện yêu cầu tên hợp pháp của bạn như trên thẻ căn cước."
 
@@ -447,15 +463,15 @@ msgstr "Một số sự kiện yêu cầu tên hợp pháp của bạn như trê
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:453
+#: src/components/organisms/SettingsProfileForm.re.mjs:454
 msgid "South Korea"
 msgstr "Hàn Quốc"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:682
+#: src/components/organisms/SettingsProfileForm.re.mjs:690
 msgid "Stripe Connect"
 msgstr "Stripe Connect"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:449
+#: src/components/organisms/SettingsProfileForm.re.mjs:450
 msgid "Taiwan"
 msgstr "Đài Loan"
 
@@ -463,11 +479,11 @@ msgstr "Đài Loan"
 msgid "Tap the Share button"
 msgstr "Nhấn nút Chia sẻ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:573
+#: src/components/organisms/SettingsProfileForm.re.mjs:574
 msgid "tell us a little about yourself"
 msgstr "hãy cho chúng tôi biết một chút về bản thân bạn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:571
+#: src/components/organisms/SettingsProfileForm.re.mjs:572
 msgid "Tell us a little about yourself..."
 msgstr "Hãy cho chúng tôi biết một chút về bạn..."
 
@@ -495,15 +511,15 @@ msgstr "Đó đã là email tài khoản của bạn."
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr "Đã gửi quá nhiều email. Vui lòng đợi một chút rồi thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:437
+#: src/components/organisms/SettingsProfileForm.re.mjs:438
 msgid "United Kingdom"
 msgstr "Anh"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:425
+#: src/components/organisms/SettingsProfileForm.re.mjs:426
 msgid "United States"
 msgstr "Mỹ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:372
+#: src/components/organisms/SettingsProfileForm.re.mjs:373
 msgid ""
 "Until onboarding is complete, your paid events run on the platform account: "
 "attendees save a card when they RSVP, but you can't charge it. Collect the "
@@ -532,6 +548,20 @@ msgid ""
 msgstr ""
 "Chúng tôi sẽ gửi liên kết đến địa chỉ mới. Địa chỉ hiện tại vẫn được giữ làm "
 "email nhận."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:131
+msgid ""
+"When organizers invite people to their events, we suggest players who'd fit. "
+"Choose who can see you in those suggestions. Either way, organizers can "
+"still invite you directly."
+msgstr ""
+"Khi người tổ chức mời người tham gia sự kiện, chúng tôi gợi ý những người "
+"chơi phù hợp. Chọn ai có thể thấy bạn trong các gợi ý đó. Dù chọn thế nào, "
+"người tổ chức vẫn có thể mời bạn trực tiếp."
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:137
+msgid "Who can see you in invite suggestions"
+msgstr "Ai có thể thấy bạn trong gợi ý mời"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:162
 msgid "You can add up to 5 receiving emails. Remove one to add another."
@@ -566,7 +596,7 @@ msgstr ""
 "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
 "lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:604
+#: src/components/organisms/SettingsProfileForm.re.mjs:605
 msgid ""
 "Your rating comes from DUPR. Disconnect DUPR below to set your own level "
 "again."
@@ -574,16 +604,16 @@ msgstr ""
 "Trình độ của bạn được lấy từ DUPR. Hãy ngắt kết nối DUPR bên dưới để tự đặt "
 "trình độ của bạn lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:619
+#: src/components/organisms/SettingsProfileForm.re.mjs:620
 msgid "Your self-reported skill level"
 msgstr "Trình độ kỹ năng tự đánh giá của bạn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:359
+#: src/components/organisms/SettingsProfileForm.re.mjs:360
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr ""
 "Tài khoản Stripe của bạn đã được kết nối, nhưng chưa hoàn tất thiết lập."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:362
+#: src/components/organisms/SettingsProfileForm.re.mjs:363
 msgid "Your Stripe account is connected."
 msgstr "Tài khoản Stripe của bạn đã được kết nối."
 

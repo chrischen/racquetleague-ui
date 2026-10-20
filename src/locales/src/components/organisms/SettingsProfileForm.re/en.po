@@ -21,7 +21,7 @@ msgstr ""
 msgid "Account email"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:336
+#: src/components/organisms/SettingsProfileForm.re.mjs:337
 msgid "Active"
 msgstr ""
 
@@ -45,15 +45,19 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:375
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:143
+msgid "Anyone"
+msgstr ""
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:376
 msgid "Attendees of your paid events save a card when they RSVP; nothing is charged up front. From an event's RSVP list you can charge one attendee or everyone, and the money goes to this account."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:369
+#: src/components/organisms/SettingsProfileForm.re.mjs:370
 msgid "Attendees of your paid events still save a card when they RSVP, but it can't be charged, so you collect the fee at the event. Connect a Stripe account to charge saved cards from the RSVP list and receive the money here."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:429
+#: src/components/organisms/SettingsProfileForm.re.mjs:430
 msgid "Australia"
 msgstr ""
 
@@ -69,7 +73,7 @@ msgstr ""
 #~ msgid "biography"
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:567
+#: src/components/organisms/SettingsProfileForm.re.mjs:568
 msgid "Biography"
 msgstr ""
 
@@ -81,7 +85,7 @@ msgstr ""
 msgid "Bookings you forward to chris@pkuru.com are added to your account when they come from one of these addresses. Add the other addresses you receive booking confirmations at."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:433
+#: src/components/organisms/SettingsProfileForm.re.mjs:434
 msgid "Canada"
 msgstr ""
 
@@ -115,11 +119,11 @@ msgstr ""
 #~ msgid "Connect a Stripe account to receive payments from events you organize."
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:398
+#: src/components/organisms/SettingsProfileForm.re.mjs:399
 msgid "Connect Stripe account"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:394
+#: src/components/organisms/SettingsProfileForm.re.mjs:395
 msgid "Connecting..."
 msgstr ""
 
@@ -129,7 +133,11 @@ msgstr ""
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:414
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:154
+msgid "Couldn't save your choice. Please try again."
+msgstr ""
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:415
 msgid "Country"
 msgstr ""
 
@@ -153,11 +161,11 @@ msgstr ""
 msgid "Disconnect DUPR?"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:502
+#: src/components/organisms/SettingsProfileForm.re.mjs:503
 msgid "Display Name"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:519
+#: src/components/organisms/SettingsProfileForm.re.mjs:520
 msgid "Doe John"
 msgstr ""
 
@@ -210,11 +218,11 @@ msgstr ""
 msgid "Enable notifications"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:619
+#: src/components/organisms/SettingsProfileForm.re.mjs:620
 msgid "Estimated DUPR"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:541
+#: src/components/organisms/SettingsProfileForm.re.mjs:542
 msgid "Female"
 msgstr ""
 
@@ -222,7 +230,7 @@ msgstr ""
 #~ msgid "full name"
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:515
+#: src/components/organisms/SettingsProfileForm.re.mjs:516
 msgid "Full name"
 msgstr ""
 
@@ -230,15 +238,15 @@ msgstr ""
 #~ msgid "gender"
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:530
+#: src/components/organisms/SettingsProfileForm.re.mjs:531
 msgid "Gender"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:445
+#: src/components/organisms/SettingsProfileForm.re.mjs:446
 msgid "Hong Kong"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:506
+#: src/components/organisms/SettingsProfileForm.re.mjs:507
 msgid "How you appear to other players"
 msgstr ""
 
@@ -258,7 +266,11 @@ msgstr ""
 msgid "Intermediate+"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:421
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:123
+msgid "Invite suggestions"
+msgstr ""
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:422
 msgid "Japan"
 msgstr ""
 
@@ -266,7 +278,7 @@ msgstr ""
 msgid "Last synced"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:582
+#: src/components/organisms/SettingsProfileForm.re.mjs:583
 msgid "Level"
 msgstr ""
 
@@ -299,7 +311,7 @@ msgstr ""
 msgid "Log in with DUPR"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:537
+#: src/components/organisms/SettingsProfileForm.re.mjs:538
 msgid "Male"
 msgstr ""
 
@@ -312,11 +324,15 @@ msgstr ""
 msgid "New account email"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:356
+#: src/components/organisms/SettingsProfileForm.re.mjs:357
 msgid "No Stripe account is connected."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:330
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:144
+msgid "Nobody"
+msgstr ""
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:331
 msgid "Not connected"
 msgstr ""
 
@@ -325,7 +341,7 @@ msgstr ""
 msgid "Not linked"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:647
+#: src/components/organisms/SettingsProfileForm.re.mjs:648
 msgid "Notifications"
 msgstr ""
 
@@ -349,7 +365,7 @@ msgstr ""
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:333
+#: src/components/organisms/SettingsProfileForm.re.mjs:334
 msgid "Pending"
 msgstr ""
 
@@ -378,7 +394,7 @@ msgstr ""
 msgid "Push notifications are blocked. Check your browser or device notification settings for this site, then try again."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:655
+#: src/components/organisms/SettingsProfileForm.re.mjs:656
 msgid "Receive push notifications for event reminders and updates."
 msgstr ""
 
@@ -398,7 +414,7 @@ msgstr ""
 msgid "Resend"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:401
+#: src/components/organisms/SettingsProfileForm.re.mjs:402
 msgid "Resume onboarding"
 msgstr ""
 
@@ -406,7 +422,7 @@ msgstr ""
 #~ msgid "save"
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:633
+#: src/components/organisms/SettingsProfileForm.re.mjs:634
 msgid "Save profile"
 msgstr ""
 
@@ -434,7 +450,7 @@ msgstr ""
 msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:441
+#: src/components/organisms/SettingsProfileForm.re.mjs:442
 msgid "Singapore"
 msgstr ""
 
@@ -442,7 +458,7 @@ msgstr ""
 msgid "singles"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:522
+#: src/components/organisms/SettingsProfileForm.re.mjs:523
 msgid "Some events require your legal name as shown on an ID card."
 msgstr ""
 
@@ -455,15 +471,15 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:453
+#: src/components/organisms/SettingsProfileForm.re.mjs:454
 msgid "South Korea"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:682
+#: src/components/organisms/SettingsProfileForm.re.mjs:690
 msgid "Stripe Connect"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:449
+#: src/components/organisms/SettingsProfileForm.re.mjs:450
 msgid "Taiwan"
 msgstr ""
 
@@ -471,11 +487,11 @@ msgstr ""
 msgid "Tap the Share button"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:573
+#: src/components/organisms/SettingsProfileForm.re.mjs:574
 msgid "tell us a little about yourself"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:571
+#: src/components/organisms/SettingsProfileForm.re.mjs:572
 msgid "Tell us a little about yourself..."
 msgstr ""
 
@@ -503,15 +519,15 @@ msgstr ""
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:437
+#: src/components/organisms/SettingsProfileForm.re.mjs:438
 msgid "United Kingdom"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:425
+#: src/components/organisms/SettingsProfileForm.re.mjs:426
 msgid "United States"
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:372
+#: src/components/organisms/SettingsProfileForm.re.mjs:373
 msgid "Until onboarding is complete, your paid events run on the platform account: attendees save a card when they RSVP, but you can't charge it. Collect the fee at the event."
 msgstr ""
 
@@ -529,6 +545,14 @@ msgstr ""
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:471
 msgid "We'll email a link to the new address. Your current address stays on as a receiving email."
+msgstr ""
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:131
+msgid "When organizers invite people to their events, we suggest players who'd fit. Choose who can see you in those suggestions. Either way, organizers can still invite you directly."
+msgstr ""
+
+#: src/components/organisms/InviteSuggestionsCard.re.mjs:137
+msgid "Who can see you in invite suggestions"
 msgstr ""
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:162
@@ -551,11 +575,11 @@ msgstr ""
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:604
+#: src/components/organisms/SettingsProfileForm.re.mjs:605
 msgid "Your rating comes from DUPR. Disconnect DUPR below to set your own level again."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:619
+#: src/components/organisms/SettingsProfileForm.re.mjs:620
 msgid "Your self-reported skill level"
 msgstr ""
 
@@ -567,10 +591,10 @@ msgstr ""
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:359
+#: src/components/organisms/SettingsProfileForm.re.mjs:360
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr ""
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:362
+#: src/components/organisms/SettingsProfileForm.re.mjs:363
 msgid "Your Stripe account is connected."
 msgstr ""

@@ -1690,6 +1690,12 @@ type Mutation {
   setMembershipAdmin(input: SetMembershipAdminInput!): SetMembershipAdminResult!
 
   """
+  Sets whether organizers see the viewer among their invite suggestions.
+   Errors: "Must be logged in".
+  """
+  setSuggestForInvites(input: SetSuggestForInvitesInput!): SetSuggestForInvitesResult!
+
+  """
   * Start saving a card for an RSVP. The card is saved once, on the platform
      * account, and reused for every later priced event (see
      * useSavedPaymentMethod); the organizer charges it later with
@@ -2200,6 +2206,18 @@ type SetMembershipAdminResult implements HasErrors {
   membership: Membership
 }
 
+input SetSuggestForInvitesInput {
+  """True for "Anyone" (the default), false for "Nobody"."""
+  enabled: Boolean!
+}
+
+type SetSuggestForInvitesResult implements HasErrors {
+  errors: [Error!]
+
+  """The viewer, whose `suggestForInvites` shows the change."""
+  viewer: User
+}
+
 """
 Which admission search Smart RSVP runs. Ilp, the constraint formulation,
  is the default; BestFit is the earlier simulation-driven search, kept as an
@@ -2419,6 +2437,12 @@ type User implements Node {
   selfRating: Float
   stripeAccountId: String
   stripeChargesEnabled: Boolean
+
+  """
+  Whether organizers see this user among their invite suggestions. Only the
+   user sees their own: for anyone else this is null.
+  """
+  suggestForInvites: Boolean
 
   """
   Whether the viewer may start a conversation with this user, by sending a
