@@ -16,13 +16,12 @@
 // in); the SVG carries a native-pixel viewBox over the letterboxed video, so
 // drags map through one rect transform.
 
-@val @scope("localStorage") external getStoredItem: string => Nullable.t<string> = "getItem"
-@val @scope("localStorage") external setStoredItem: (string, string) => unit = "setItem"
+// The court model, fits, crop, payload, lens projection and stored corners
+// (re-exported, so KioskCourtCalib.courtFit etc. keep working).
+include KioskCourt
 
 type domRect = {left: float, top: float, width: float, height: float}
 @send external getBoundingClientRect: Dom.element => domRect = "getBoundingClientRect"
-
-let cornersStorageKey = "kiosk.courtAnchors"
 
 // ── Loupe + reticle plumbing (ported from the labeler's court annotator) ──────
 // Handles are reticles (thin ring, four ticks that stop short of the centre,
@@ -32,7 +31,13 @@ let cornersStorageKey = "kiosk.courtAnchors"
 // the native pixel outline and a gap crosshair at the exact sub-pixel point.
 
 let loupeStorageKey = "kiosk.loupeZoom"
-let loupeCss = 240. // CSS px, square
+let loupeCss = 240. // CSS px, square — at most: a short screen gets a smaller one
+// What the magnifier's panel adds below and around its square (its zoom row,
+// its Keep/Hidden/Reset row, borders and the margins above and below): the
+// square shrinks so the whole panel fits the frame's height (measured: on a
+// phone held sideways the rows sat below the screen).
+let loupeChrome = 104.
+let loupeMin = 120.
 let zoomSteps = [4., 6., 8., 12., 16.]
 
 let loadZoom = () =>
@@ -50,11 +55,85 @@ let stepZoom = (zoom: float, direction: int) => {
   zoomSteps->Array.getUnsafe(next)
 }
 
+// ── Fine adjustment ───────────────────────────────────────────────────────────
+// The labeler's steps (⇧arrow = 1 px, ⌥⇧arrow = ¼ px), here also as arrows on
+// the loupe; and a drag inside the loupe, which pans the magnified frame under
+// its fixed crosshair.
+
+type nudge = Left | Right | Up | Down
+
+let nudgeStep = (~fine: bool) => fine ? 0.25 : 1.
+
+let nudgeDelta = (direction: nudge, step: float) =>
+  switch direction {
+  | Left => (-.step, 0.)
+  | Right => (step, 0.)
+  | Up => (0., -.step)
+  | Down => (0., step)
+  }
+
+// The loupe shows `zoom` CSS px per native px and keeps its crosshair still:
+// the frame follows the finger 1:1, so the point moves the other way by the
+// finger's travel over the zoom.
+let loupeDragDelta = ((dx, dy): (float, float), ~zoom: float) => (-.dx /. zoom, -.dy /. zoom)
+
+// A handle put at (x, y) native px, kept inside the frame: anchored — a hidden
+// one stays hidden — whether it was dragged, nudged or panned in the loupe.
+let movedTo = (
+  placed: array<placedAnchor>,
+  name: string,
+  (x, y): (float, float),
+  ~nativeW: float,
+  ~nativeH: float,
+) => {
+  let x = Math.max(0., Math.min(nativeW, x))
+  let y = Math.max(0., Math.min(nativeH, y))
+  switch placed->Array.find(a => a.name == name) {
+  | Some(_) =>
+    placed->Array.map(a =>
+      a.name == name
+        ? {...a, x, y, state: stateOf(a) == occludedState ? occludedState : anchoredState}
+        : a
+    )
+  | None => placed->Array.concat([{name, x, y, state: anchoredState}])
+  }
+}
+
+// A mark taken off: the handle goes back to riding the fit (the labeler's
+// un-anchor).
+let unanchored = (placed: array<placedAnchor>, name: string) => placed->Array.filter(a => a.name != name)
+
+// A handle's drag moves it by the finger's travel (screen px; `scale` = native
+// px per screen px) from where it was — never to where the finger landed on
+// its generous touch target — and only once the finger has gone past a tap's
+// slop, so a tap selects a handle without moving it.
+let dragSlop = 8.
+let pastSlop = ((dx, dy): (float, float)) => Math.hypot(dx, dy) >= dragSlop
+let draggedTo = (~from as (x, y): (float, float), ~delta as (dx, dy): (float, float), ~scale: float) => (
+  x +. dx *. scale,
+  y +. dy *. scale,
+)
+
+// A handle moved by (dx, dy) from where it is: its placed position, else where
+// the fit puts it (`from`).
+let nudged = (
+  placed: array<placedAnchor>,
+  name: string,
+  ~from: (float, float),
+  (dx, dy): (float, float),
+  ~nativeW: float,
+  ~nativeH: float,
+) => {
+  let (x, y) = placed->Array.find(a => a.name == name)->Option.mapOr(from, a => (a.x, a.y))
+  movedTo(placed, name, (x +. dx, y +. dy), ~nativeW, ~nativeH)
+}
+
 @val @scope("window") external devicePixelRatio: float = "devicePixelRatio"
 @val external requestAnimationFrame: (float => unit) => int = "requestAnimationFrame"
 @val external cancelAnimationFrame: int => unit = "cancelAnimationFrame"
 
-type keyEvent = {key: string}
+type keyEvent = {key: string, altKey: bool}
+@send external preventKeyDefault: keyEvent => unit = "preventDefault"
 @val @scope("window")
 external addKeyListener: (@as("keydown") _, keyEvent => unit) => unit = "addEventListener"
 @val @scope("window")
@@ -98,13 +177,19 @@ external drawImageCrop: (
 @send external fillText: (ctx2d, string, float, float) => unit = "fillText"
 
 // The hidden live-frame source the loupe crops from.
-@get external videoWidth: Dom.element => int = "videoWidth"
-@get external videoHeight: Dom.element => int = "videoHeight"
 @set external setMuted: (Dom.element, bool) => unit = "muted"
 @set external setPlaysInline: (Dom.element, bool) => unit = "playsInline"
 @send external playVideo: Dom.element => promise<unit> = "play"
 
 let isSelfTarget: ReactEvent.Pointer.t => bool = %raw(`e => e.target === e.currentTarget`)
+// Sub-pixel pointer position, and keeping a drag's pointer while it leaves the element.
+let pointerX: ReactEvent.Pointer.t => float = %raw(`e => e.clientX`)
+let pointerY: ReactEvent.Pointer.t => float = %raw(`e => e.clientY`)
+let capturePointer: ReactEvent.Pointer.t => unit = %raw(`e => {
+  try { e.currentTarget.setPointerCapture(e.pointerId) } catch (_) {}
+}`)
+// A click from the keyboard (Enter/Space), not a pointer.
+let isKeyClick: ReactEvent.Mouse.t => bool = %raw(`e => e.detail === 0`)
 
 // One JPEG of the live frame at the video's own size, for the court detector:
 // waits (up to ~2 s of animation frames) for the element to have decoded a
@@ -129,675 +214,15 @@ let grabFrame: (Dom.element, Nullable.t<DinkHunt.frameBlob> => unit) => unit = %
   }
 `)
 
-// ── Court model (lib/court.py constants; metres, +Y toward the near side) ────
+// The loupe's source element's picture size: a <video>'s decoded frame or an
+// <img>'s loaded image (0 until there is one).
+let sourceWidth: Dom.element => int = %raw(`el => el.videoWidth ?? el.naturalWidth ?? 0`)
+let sourceHeight: Dom.element => int = %raw(`el => el.videoHeight ?? el.naturalHeight ?? 0`)
 
-let halfWid = 3.05 // COURT_WIDTH 6.10 / 2
-let halfLen = 6.705 // COURT_LENGTH 13.41 / 2
-let kitchenDepth = 2.13
-
-// The draggable anchor catalog: name -> ground-plane world position.
-let anchors: array<(string, (float, float))> = [
-  ("near_baseline_left", (-.halfWid, halfLen)),
-  ("near_baseline_right", (halfWid, halfLen)),
-  ("far_baseline_left", (-.halfWid, -.halfLen)),
-  ("far_baseline_right", (halfWid, -.halfLen)),
-  ("near_kitchen_left", (-.halfWid, kitchenDepth)),
-  ("near_kitchen_right", (halfWid, kitchenDepth)),
-  ("far_kitchen_left", (-.halfWid, -.kitchenDepth)),
-  ("far_kitchen_right", (halfWid, -.kitchenDepth)),
-  ("near_kitchen_centre", (0., kitchenDepth)),
-  ("far_kitchen_centre", (0., -.kitchenDepth)),
-  // Baseline mid-points: where the centreline meets each baseline (a painted
-  // T, so precise). lib/court.py knows them as the same names.
-  ("near_baseline_centre", (0., halfLen)),
-  ("far_baseline_centre", (0., -.halfLen)),
-  // Net post bases: precise, visible in any side-of-court framing.
-  ("net_left", (-.halfWid, 0.)),
-  ("net_right", (halfWid, 0.)),
-]
-
-let worldOf = (name: string): (float, float) =>
-  anchors
-  ->Array.find(((n, _)) => n == name)
-  ->Option.map(((_, w)) => w)
-  ->Option.getOr((0., 0.))
-
-let anchorLabel = name =>
-  switch name {
-  | "near_baseline_left" => "NEAR L"
-  | "near_baseline_right" => "NEAR R"
-  | "far_baseline_left" => "FAR L"
-  | "far_baseline_right" => "FAR R"
-  | "near_kitchen_left" => "NK L"
-  | "near_kitchen_right" => "NK R"
-  | "far_kitchen_left" => "FK L"
-  | "far_kitchen_right" => "FK R"
-  | "near_kitchen_centre" => "NK C"
-  | "far_kitchen_centre" => "FK C"
-  | "near_baseline_centre" => "NEAR C"
-  | "far_baseline_centre" => "FAR C"
-  | "net_left" => "NET L"
-  | "net_right" => "NET R"
-  | _ => name
-  }
-
-// The wireframe drawn from the live fit: court outline, kitchen lines, net
-// line, and the two centre lines (kitchen line to baseline on each side).
-let segments: array<((float, float), (float, float))> = [
-  ((-.halfWid, halfLen), (halfWid, halfLen)), // near baseline
-  ((-.halfWid, -.halfLen), (halfWid, -.halfLen)), // far baseline
-  ((-.halfWid, halfLen), (-.halfWid, -.halfLen)), // left sideline
-  ((halfWid, halfLen), (halfWid, -.halfLen)), // right sideline
-  ((-.halfWid, kitchenDepth), (halfWid, kitchenDepth)), // near kitchen line
-  ((-.halfWid, -.kitchenDepth), (halfWid, -.kitchenDepth)), // far kitchen line
-  ((-.halfWid, 0.), (halfWid, 0.)), // net (ground projection)
-  ((0., kitchenDepth), (0., halfLen)), // near centre line
-  ((0., -.kitchenDepth), (0., -.halfLen)), // far centre line
-]
-
-// ── Homography (world ground plane -> image px), least-squares DLT ───────────
-
-// Solve the 8x8 normal equations of the standard DLT system with partial-pivot
-// Gaussian elimination. Returns the 3x3 H as a flat 9-array (h22 = 1).
-let solveHomography = (pairs: array<((float, float), (float, float))>): option<array<float>> =>
-  if pairs->Array.length < 4 {
-    None
-  } else {
-    // A^T A (8x8) and A^T b (8), accumulated per correspondence.
-    let ata = Array.make(~length=64, 0.)
-    let atb = Array.make(~length=8, 0.)
-    let addRow = (row: array<float>, b: float) => {
-      for i in 0 to 7 {
-        let ri = row->Array.getUnsafe(i)
-        atb->Array.setUnsafe(i, atb->Array.getUnsafe(i) +. ri *. b)
-        for j in 0 to 7 {
-          ata->Array.setUnsafe(
-            i * 8 + j,
-            ata->Array.getUnsafe(i * 8 + j) +. ri *. row->Array.getUnsafe(j),
-          )
-        }
-      }
-    }
-    pairs->Array.forEach((((wx, wy), (px, py))) => {
-      addRow([wx, wy, 1., 0., 0., 0., -.px *. wx, -.px *. wy], px)
-      addRow([0., 0., 0., wx, wy, 1., -.py *. wx, -.py *. wy], py)
-    })
-    // Gaussian elimination with partial pivoting on [ata | atb].
-    let singular = ref(false)
-    for col in 0 to 7 {
-      let pivot = ref(col)
-      for r in col + 1 to 7 {
-        if (
-          Math.abs(ata->Array.getUnsafe(r * 8 + col)) >
-            Math.abs(ata->Array.getUnsafe(pivot.contents * 8 + col))
-        ) {
-          pivot := r
-        }
-      }
-      if Math.abs(ata->Array.getUnsafe(pivot.contents * 8 + col)) < 1e-9 {
-        singular := true
-      } else {
-        if pivot.contents != col {
-          for j in 0 to 7 {
-            let tmp = ata->Array.getUnsafe(col * 8 + j)
-            ata->Array.setUnsafe(col * 8 + j, ata->Array.getUnsafe(pivot.contents * 8 + j))
-            ata->Array.setUnsafe(pivot.contents * 8 + j, tmp)
-          }
-          let tmp = atb->Array.getUnsafe(col)
-          atb->Array.setUnsafe(col, atb->Array.getUnsafe(pivot.contents))
-          atb->Array.setUnsafe(pivot.contents, tmp)
-        }
-        for r in col + 1 to 7 {
-          let factor = ata->Array.getUnsafe(r * 8 + col) /. ata->Array.getUnsafe(col * 8 + col)
-          if factor != 0. {
-            for j in col to 7 {
-              ata->Array.setUnsafe(
-                r * 8 + j,
-                ata->Array.getUnsafe(r * 8 + j) -. factor *. ata->Array.getUnsafe(col * 8 + j),
-              )
-            }
-            atb->Array.setUnsafe(r, atb->Array.getUnsafe(r) -. factor *. atb->Array.getUnsafe(col))
-          }
-        }
-      }
-    }
-    if singular.contents {
-      None
-    } else {
-      let h = Array.make(~length=9, 0.)
-      h->Array.setUnsafe(8, 1.)
-      for i in 0 to 7 {
-        let row = 7 - i
-        let acc = ref(atb->Array.getUnsafe(row))
-        for j in row + 1 to 7 {
-          acc :=
-            acc.contents -. ata->Array.getUnsafe(row * 8 + j) *. h->Array.getUnsafe(j)
-        }
-        h->Array.setUnsafe(row, acc.contents /. ata->Array.getUnsafe(row * 8 + row))
-      }
-      Some(h)
-    }
-  }
-
-// Homogeneous projection (x, y, w) — NOT yet divided. w <= 0 means the world
-// point is behind the camera / beyond the horizon, and a plain divide draws
-// it FLIPPED: from a side-of-court camera the out-of-frame baselines rendered
-// as lines across the top of the image. With h22 fixed to 1 by the solver,
-// the net centre (world origin) has w = 1, so the sign is meaningful for any
-// camera that can see the net.
-let projectHomogeneous = (h: array<float>, (wx, wy): (float, float)): (float, float, float) => (
-  h->Array.getUnsafe(0) *. wx +. h->Array.getUnsafe(1) *. wy +. h->Array.getUnsafe(2),
-  h->Array.getUnsafe(3) *. wx +. h->Array.getUnsafe(4) *. wy +. h->Array.getUnsafe(5),
-  h->Array.getUnsafe(6) *. wx +. h->Array.getUnsafe(7) *. wy +. h->Array.getUnsafe(8),
-)
-
-// Points closer to the horizon than this are treated as invisible. 0.01 of
-// the origin's w puts them ~100x outside the frame — the SVG viewport clips
-// the line at its true angle, without the flip.
-let wEps = 0.01
-
-// Visible pixel position, or None when the point is beyond the horizon.
-let projectVisible = (h: array<float>, w: (float, float)): option<(float, float)> => {
-  let (x, y, d) = projectHomogeneous(h, w)
-  d > wEps ? Some((x /. d, y /. d)) : None
-}
-
-// A world segment clipped to the visible half-space (w > wEps) BEFORE the
-// divide. Interpolation is linear in homogeneous coordinates, which is exact
-// for a projective map of a straight line.
-let projectSegment = (
-  h: array<float>,
-  wa: (float, float),
-  wb: (float, float),
-): option<((float, float), (float, float))> => {
-  let (xa, ya, da) = projectHomogeneous(h, wa)
-  let (xb, yb, db) = projectHomogeneous(h, wb)
-  if da <= wEps && db <= wEps {
-    None
-  } else {
-    let clip = (xv, yv, dv, xh, yh, dh) => {
-      // from the visible end (v) toward the hidden end (h): where w hits wEps
-      let t = (dv -. wEps) /. (dv -. dh)
-      (xv +. (xh -. xv) *. t, yv +. (yh -. yv) *. t, wEps)
-    }
-    let (xa2, ya2, da2) = da <= wEps ? clip(xb, yb, db, xa, ya, da) : (xa, ya, da)
-    let (xb2, yb2, db2) = db <= wEps ? clip(xa, ya, da, xb, yb, db) : (xb, yb, db)
-    Some(((xa2 /. da2, ya2 /. da2), (xb2 /. db2, yb2 /. db2)))
-  }
-}
-
-// Kept for the fit's own use (mean-offset translation of the default quad),
-// where the points are the visible default corners.
-let projectWith = (h: array<float>, w: (float, float)): (float, float) =>
-  switch projectVisible(h, w) {
-  | Some(p) => p
-  | None => {
-      let (x, y, d) = projectHomogeneous(h, w)
-      let d = Math.abs(d) < 1e-9 ? 1e-9 : d
-      (x /. d, y /. d)
-    }
-  }
-
-// ── Persistence ──────────────────────────────────────────────────────────────
-
-// ``state`` says what the corner IS (lib.kiosk_court.KIOSK_STATES): dragged
-// onto the paint (anchored), dragged under a player (occluded), or restored
-// from the last confirmation and not re-checked this session (restored — the
-// camera may have moved since; it feeds the solve but never becomes a
-// training label).  Absent (entries stored before states) = anchored.
-type placedAnchor = {name: string, x: float, y: float, state?: string}
-
-let anchoredState = "anchored"
-let occludedState = "occluded"
-let restoredState = "restored"
-// Placed by the court detector's suggestion (DinkHunt.suggestCourt) and not
-// re-checked: feeds the solve, labels as derived, until kept or dragged.
-let autoState = "auto"
-let stateOf = (a: placedAnchor) => a.state->Option.getOr(anchoredState)
-let withState = (placed: array<placedAnchor>, name: string, state: string) =>
-  placed->Array.map(a => a.name == name ? {...a, state} : a)
-
-// Anchors are native pixels, so they are only meaningful on the frame size
-// they were dragged on: the set is stored with that size and ignored on any
-// other (a camera mode change — e.g. the 640x480 browser default giving way
-// to 1080p — would otherwise replay a stale set at the wrong scale).  A
-// pre-stamp entry (bare array) fails the size match and is dropped too.
-type storedAnchors = {width?: int, height?: int, placed?: array<placedAnchor>}
-
-external storedFromJson: Js.Json.t => storedAnchors = "%identity"
-
-let loadStoredPlaced = (~width: int, ~height: int): option<array<placedAnchor>> =>
-  switch getStoredItem(cornersStorageKey)->Nullable.toOption {
-  | Some(raw) =>
-    try {
-      let stored = storedFromJson(Js.Json.parseExn(raw))
-      switch (stored.width, stored.height, stored.placed) {
-      | (Some(w), Some(h), Some(placed)) if w == width && h == height && placed->Array.length >= 4 =>
-        Some(placed)
-      | _ => None
-      }
-    } catch {
-    | _ => None
-    }
-  | None => None
-  }
-
-let storePlaced = (~width: int, ~height: int, placed: array<placedAnchor>) =>
-  switch Js.Json.stringifyAny({width, height, placed}) {
-  | Some(raw) => setStoredItem(cornersStorageKey, raw)
-  | None => ()
-  }
-
-// ── Analysis crop ────────────────────────────────────────────────────────────
-// The part of the frame worth analysing: the fitted court plus headroom for
-// the ball in flight. Challenge clips are cropped to it before upload — the
-// server's detector resizes whatever it gets to 512x288, so the court lands on
-// ~2-3x more detector pixels while the wide-angle periphery (a source of false
-// detections) is gone. Deliberately a rectangle, not the court polygon: the
-// ball spends most of a rally ABOVE the lines. The calibration is sent to the
-// server in this rectangle's coordinates so the court pkl matches the cropped
-// clips' frame size.
-
-let headroomFrac = 0.6 // above the court's projected extent, for lobs
-let sideFrac = 0.12
-let footFrac = 0.10
-let minCropFrac = 0.15 // never crop tighter than this fraction of an axis
-
-// ── Staged court fit ─────────────────────────────────────────────────────────
-// The court only follows the anchors once they actually determine it.
-// Shifting the default quad by the anchors' mean offset (the old 1-3 anchor
-// behaviour) dragged the whole court around — often pushing other handles off
-// screen — while the user was still placing the first points. Now:
-//   Unfitted     fewer than 3 usable anchors: only dragged handles move; the
-//                rest stay on the default court.
-//   Affine       3+ anchors including a triple NOT on one court line (and not
-//                squashed onto a line in the image): a least-squares affine
-//                fit moves the rest roughly into place.
-//   Perspective  4+ anchors including a quad with no 3 on a line: the full
-//                homography. Only this stage can be confirmed (the server's
-//                pose solve needs 4 points in general position).
-
-type fitStage = Unfitted | Affine | Perspective
-type courtFit = {stage: fitStage, h: array<float>}
-
-// The default fit: a plausible perspective trapezoid of the baseline quad.
-let defaultPairs = (nativeW: float, nativeH: float): array<
-  ((float, float), (float, float)),
-> => [
-  ((-.halfWid, halfLen), (0.18 *. nativeW, 0.86 *. nativeH)),
-  ((halfWid, halfLen), (0.82 *. nativeW, 0.86 *. nativeH)),
-  ((halfWid, -.halfLen), (0.68 *. nativeW, 0.34 *. nativeH)),
-  ((-.halfWid, -.halfLen), (0.32 *. nativeW, 0.34 *. nativeH)),
-]
-
-let defaultFit = (nativeW: float, nativeH: float) =>
-  solveHomography(defaultPairs(nativeW, nativeH))->Option.getExn // fixed quad: never singular
-
-// Twice the signed area of a triangle.
-let area2 = ((ax, ay): (float, float), (bx, by): (float, float), (cx, cy): (float, float)) =>
-  (bx -. ax) *. (cy -. ay) -. (by -. ay) *. (cx -. ax)
-
-// Court triangles that are not colinear are >= ~6.5 m² (2x area) — e.g.
-// NET L, NK L, NK C — while colinear landmarks are exactly 0.
-let worldMinArea2 = 1.0
-// Image shape: 2x area / longest side² (0 = on a line, ~0.87 = equilateral).
-let imageMinShape = 0.04
-let imageMinSpanPx = 8.
-
-// The triple's orientation sign when it can anchor a fit, 0 when it cannot.
-let tripleSign = (a: placedAnchor, b: placedAnchor, c: placedAnchor): float => {
-  let w = area2(worldOf(a.name), worldOf(b.name), worldOf(c.name))
-  let pa = (a.x, a.y)
-  let pb = (b.x, b.y)
-  let pc = (c.x, c.y)
-  let i = area2(pa, pb, pc)
-  let d2 = ((x1, y1), (x2, y2)) => (x2 -. x1) *. (x2 -. x1) +. (y2 -. y1) *. (y2 -. y1)
-  let longest = Math.max(d2(pa, pb), Math.max(d2(pb, pc), d2(pa, pc)))
-  let usable =
-    Math.abs(w) >= worldMinArea2 &&
-    longest >= imageMinSpanPx *. imageMinSpanPx &&
-    Math.abs(i) /. longest >= imageMinShape
-  // Positive when the image keeps the court's orientation, negative when
-  // mirrored; a homography's four triples must all agree.
-  usable ? w *. i > 0. ? 1. : -1. : 0.
-}
-
-let hasAffineBasis = (placed: array<placedAnchor>): bool => {
-  let n = placed->Array.length
-  let found = ref(false)
-  for i in 0 to n - 3 {
-    for j in i + 1 to n - 2 {
-      for k in j + 1 to n - 1 {
-        if !found.contents {
-          let g = Array.getUnsafe(placed, _)
-          found := tripleSign(g(i), g(j), g(k)) != 0.
-        }
-      }
-    }
-  }
-  found.contents
-}
-
-// Some 4 anchors with no 3 on a line and a consistent orientation.
-let hasPerspectiveBasis = (placed: array<placedAnchor>): bool => {
-  let n = placed->Array.length
-  let found = ref(false)
-  let g = Array.getUnsafe(placed, _)
-  for i in 0 to n - 4 {
-    for j in i + 1 to n - 3 {
-      for k in j + 1 to n - 2 {
-        for l in k + 1 to n - 1 {
-          if !found.contents {
-            let s = [
-              tripleSign(g(i), g(j), g(k)),
-              tripleSign(g(i), g(j), g(l)),
-              tripleSign(g(i), g(k), g(l)),
-              tripleSign(g(j), g(k), g(l)),
-            ]
-            found :=
-              s->Array.every(v => v == 1.) || s->Array.every(v => v == -1.)
-          }
-        }
-      }
-    }
-  }
-  found.contents
-}
-
-// Least-squares affine map world -> image, as a 3x3 with bottom row 0 0 1
-// (so every point is "in front": w = 1).
-let solveAffine = (pairs: array<((float, float), (float, float))>): option<array<float>> => {
-  // Normal equations: M * [a b c] = rx and M * [d e f] = ry.
-  let m = Array.make(~length=9, 0.)
-  let rx = Array.make(~length=3, 0.)
-  let ry = Array.make(~length=3, 0.)
-  pairs->Array.forEach((((wx, wy), (px, py))) => {
-    let v = [wx, wy, 1.]
-    for r in 0 to 2 {
-      let vr = v->Array.getUnsafe(r)
-      rx->Array.setUnsafe(r, rx->Array.getUnsafe(r) +. vr *. px)
-      ry->Array.setUnsafe(r, ry->Array.getUnsafe(r) +. vr *. py)
-      for c in 0 to 2 {
-        m->Array.setUnsafe(r * 3 + c, m->Array.getUnsafe(r * 3 + c) +. vr *. v->Array.getUnsafe(c))
-      }
-    }
-  })
-  let at = (r, c) => m->Array.getUnsafe(r * 3 + c)
-  let det3 = (c0: array<float>, c1: array<float>, c2: array<float>) => {
-    let e = (col: array<float>, r) => col->Array.getUnsafe(r)
-    e(c0, 0) *. (e(c1, 1) *. e(c2, 2) -. e(c2, 1) *. e(c1, 2)) -.
-    e(c1, 0) *. (e(c0, 1) *. e(c2, 2) -. e(c2, 1) *. e(c0, 2)) +.
-    e(c2, 0) *. (e(c0, 1) *. e(c1, 2) -. e(c1, 1) *. e(c0, 2))
-  }
-  let col = c => [at(0, c), at(1, c), at(2, c)]
-  let d = det3(col(0), col(1), col(2))
-  if Math.abs(d) < 1e-9 {
-    None
-  } else {
-    // Cramer's rule.
-    let solve = rhs => (
-      det3(rhs, col(1), col(2)) /. d,
-      det3(col(0), rhs, col(2)) /. d,
-      det3(col(0), col(1), rhs) /. d,
-    )
-    let (a, b, c) = solve(rx)
-    let (dd, e, f) = solve(ry)
-    Some([a, b, c, dd, e, f, 0., 0., 1.])
-  }
-}
-
-let courtFit = (placed: array<placedAnchor>, ~nativeW: float, ~nativeH: float): courtFit => {
-  let pairs = placed->Array.map(a => (worldOf(a.name), (a.x, a.y)))
-  let perspective =
-    placed->Array.length >= 4 && hasPerspectiveBasis(placed) ? solveHomography(pairs) : None
-  switch perspective {
-  | Some(h) => {stage: Perspective, h}
-  | None =>
-    switch hasAffineBasis(placed) ? solveAffine(pairs) : None {
-    | Some(h) => {stage: Affine, h}
-    | None => {stage: Unfitted, h: defaultFit(nativeW, nativeH)}
-    }
-  }
-}
-
-// Where a handle is drawn: anchored handles sit where the user put them;
-// the rest ride the fit (the untouched default court while Unfitted) and
-// vanish when the fit puts them beyond the horizon.
-let handlePosition = (fit: courtFit, placed: array<placedAnchor>, name: string): option<(
-  float,
-  float,
-)> =>
-  switch placed->Array.find(a => a.name == name) {
-  | Some(a) => Some((a.x, a.y))
-  | None => projectVisible(fit.h, worldOf(name))
-  }
-
-let cropRegion = (placed: array<placedAnchor>, nativeW: int, nativeH: int): option<ClipCrop.rect> => {
-  let fit = courtFit(placed, ~nativeW=Int.toFloat(nativeW), ~nativeH=Int.toFloat(nativeH))
-  switch fit.stage == Perspective ? Some(fit.h) : None {
-  | None => None
-  | Some(h) => {
-      let fw = Int.toFloat(nativeW)
-      let fh = Int.toFloat(nativeH)
-      let clampX = v => Math.max(0., Math.min(fw, v))
-      let clampY = v => Math.max(0., Math.min(fh, v))
-      // Every court landmark the fit can place in front of the horizon,
-      // clamped into the frame (off-frame baselines just pull to the edge).
-      let points =
-        anchors
-        ->Array.filterMap(((_, w)) => projectVisible(h, w))
-        ->Array.map(((x, y)) => (clampX(x), clampY(y)))
-      if points->Array.length < 4 {
-        None
-      } else {
-        let minX = points->Array.reduce(fw, (acc, (x, _)) => Math.min(acc, x))
-        let maxX = points->Array.reduce(0., (acc, (x, _)) => Math.max(acc, x))
-        let minY = points->Array.reduce(fh, (acc, (_, y)) => Math.min(acc, y))
-        let maxY = points->Array.reduce(0., (acc, (_, y)) => Math.max(acc, y))
-        let w = maxX -. minX
-        let hgt = maxY -. minY
-        if w < 1. || hgt < 1. {
-          None
-        } else {
-          let floorEven = v => {
-            let i = Math.floor(Math.max(0., v))->Float.toInt
-            i - mod(i, 2)
-          }
-          let x0 = floorEven(clampX(minX -. sideFrac *. w))
-          let y0 = floorEven(clampY(minY -. headroomFrac *. hgt))
-          let x1 = clampX(maxX +. sideFrac *. w)
-          let y1 = clampY(maxY +. footFrac *. hgt)
-          let cw = floorEven(x1 -. Int.toFloat(x0))
-          let ch = floorEven(y1 -. Int.toFloat(y0))
-          if Int.toFloat(cw) < minCropFrac *. fw || Int.toFloat(ch) < minCropFrac *. fh {
-            None
-          } else if cw >= nativeW - 2 && ch >= nativeH - 2 {
-            None // the court fills the frame: nothing to gain
-          } else {
-            Some({ClipCrop.x: x0, y: y0, width: cw, height: ch})
-          }
-        }
-      }
-    }
-  }
-}
-
-// ── Solve payload ────────────────────────────────────────────────────────────
-// Exactly what Confirm persists — and what the live preview solves, so the
-// preview shows the calibration the analysis will actually use. Challenge
-// clips are cropped to the analysis region before upload, so the server's
-// court pkl must live in that region's pixel space (it is matched to clips
-// by frame size); `offset` maps that space back onto the native frame.
-
-type solvePayload = {
-  width: int,
-  height: int,
-  corners: array<DinkHunt.courtCorner>,
-  offset: (float, float),
-  // the crop's place in the full frame: the server's optical-centre estimate
-  frame: DinkHunt.courtFrame,
-}
-
-let solvePayload = (placed: array<placedAnchor>, ~nativeW: int, ~nativeH: int): solvePayload => {
-  let corners =
-    placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y, state: stateOf(a)})
-  switch cropRegion(placed, nativeW, nativeH) {
-  | Some(r) => {
-      width: r.width,
-      height: r.height,
-      corners: corners->Array.map(c => {
-        ...c,
-        x: c.x -. Int.toFloat(r.x),
-        y: c.y -. Int.toFloat(r.y),
-      }),
-      offset: (Int.toFloat(r.x), Int.toFloat(r.y)),
-      frame: {
-        nativeWidth: nativeW,
-        nativeHeight: nativeH,
-        offsetX: Int.toFloat(r.x),
-        offsetY: Int.toFloat(r.y),
-      },
-    }
-  | None => {
-      width: nativeW,
-      height: nativeH,
-      corners,
-      offset: (0., 0.),
-      frame: {nativeWidth: nativeW, nativeHeight: nativeH, offsetX: 0., offsetY: 0.},
-    }
-  }
-}
-
-// Identity of a payload (to 0.1 px): a preview is only shown for the exact
-// anchors it was solved from.
-let payloadKey = (p: solvePayload) =>
-  p.width->Int.toString ++
-  "x" ++
-  p.height->Int.toString ++
-  "+" ++
-  Float.toFixed(p.frame.offsetX, ~digits=0) ++
-  "," ++
-  Float.toFixed(p.frame.offsetY, ~digits=0) ++
-  "/" ++
-  p.frame.nativeWidth->Int.toString ++
-  "x" ++
-  p.frame.nativeHeight->Int.toString ++
-  p.corners
-  ->Array.map(c => c.name ++ "@" ++ Float.toFixed(c.x, ~digits=1) ++ "," ++ Float.toFixed(c.y, ~digits=1))
-  ->Array.join(";")
-
-// ── Lens-corrected reprojection ──────────────────────────────────────────────
-// The server's solved camera (DinkHunt.kioskCamera) projects any court point
-// onto the WARPED frame — the same model tools/graphql_server.KioskCamera
-// documents and lib.lens.distort_points applies:
-//   c = M·(x, y, 0) + t;  u = K·c / c_z;  warped = distort(u; lensK, k1)
-// Unlike the kiosk's own straight-line fit, this bends court lines the way a
-// wide lens does, so it is the visual proof that the correction fits.
-
-let lensAnchorsNeeded = 6 // lib.lens: fewer anchors pin k1 to 0
-
-let mat3 = (m: array<float>, (x, y, z): (float, float, float)): (float, float, float) => {
-  let e = Array.getUnsafe(m, _)
-  (
-    e(0) *. x +. e(1) *. y +. e(2) *. z,
-    e(3) *. x +. e(4) *. y +. e(5) *. z,
-    e(6) *. x +. e(7) *. y +. e(8) *. z,
-  )
-}
-
-// Court ground point -> warped pixel in the payload's space, or None when it
-// is behind the camera or beyond the lens model's valid range. For barrel
-// warp (k1 < 0) r·(1 + k1·r²) turns back past r² = 1/(3|k1|): points out
-// there "fold" INTO the frame at wrong positions — exactly the clipped
-// off-screen corners — so they are reported as not visible.
-let lensProject = (cam: DinkHunt.kioskCamera, (wx, wy): (float, float)): option<(float, float)> => {
-  let (cx, cy, cz) = mat3(cam.m, (wx, wy, 0.))
-  let t = Array.getUnsafe(cam.t, _)
-  let (cx, cy, cz) = (cx +. t(0), cy +. t(1), cz +. t(2))
-  if cz <= 1e-6 {
-    None
-  } else {
-    let (ux, uy, uw) = mat3(cam.k, (cx, cy, cz))
-    let (ux, uy) = (ux /. uw, uy /. uw)
-    let l = Array.getUnsafe(cam.lensK, _)
-    let (fx, fy, lcx, lcy) = (l(0), l(4), l(2), l(5))
-    let xn = (ux -. lcx) /. fx
-    let yn = (uy -. lcy) /. fy
-    let r2 = xn *. xn +. yn *. yn
-    if cam.k1 < 0. && 1. +. 3. *. cam.k1 *. r2 <= 0. {
-      None
-    } else {
-      let factor = 1. +. cam.k1 *. r2
-      Some((xn *. factor *. fx +. lcx, yn *. factor *. fy +. lcy))
-    }
-  }
-}
-
-// A court segment as warped-pixel polylines (split where points leave the
-// model's valid range), shifted by `offset` into the native frame.
-let lensPolylines = (
-  cam: DinkHunt.kioskCamera,
-  ~offset: (float, float),
-  (wa, wb): ((float, float), (float, float)),
-): array<array<(float, float)>> => {
-  let samples = 40
-  let (ox, oy) = offset
-  let ((ax, ay), (bx, by)) = (wa, wb)
-  let runs = []
-  let current = ref([])
-  for i in 0 to samples {
-    let f = Int.toFloat(i) /. Int.toFloat(samples)
-    switch lensProject(cam, (ax +. (bx -. ax) *. f, ay +. (by -. ay) *. f)) {
-    | Some((x, y)) => current.contents->Array.push((x +. ox, y +. oy))
-    | None =>
-      if current.contents->Array.length >= 2 {
-        runs->Array.push(current.contents)
-      }
-      current := []
-    }
-  }
-  if current.contents->Array.length >= 2 {
-    runs->Array.push(current.contents)
-  }
-  runs
-}
-
-// Which un-anchored handles would help the lens estimate most: ones the user
-// can actually see (inside the frame, clear of the edges — a clipped corner
-// dragged to the edge is wrong data), farthest from the frame centre, where
-// a wide lens bends lines the most.
-let lensSuggestions = (
-  fit: courtFit,
-  placed: array<placedAnchor>,
-  ~nativeW: float,
-  ~nativeH: float,
-): array<string> => {
-  let missing = lensAnchorsNeeded - placed->Array.length
-  if fit.stage != Perspective || missing <= 0 {
-    []
-  } else {
-    let margin = 0.04
-    anchors
-    ->Array.filterMap(((name, _)) =>
-      if placed->Array.some(a => a.name == name) {
-        None
-      } else {
-        handlePosition(fit, placed, name)->Option.flatMap(((x, y)) => {
-          let (u, v) = (x /. nativeW, y /. nativeH)
-          if u < margin || u > 1. -. margin || v < margin || v > 1. -. margin {
-            None
-          } else {
-            let (du, dv) = (u -. 0.5, (v -. 0.5) *. nativeH /. nativeW)
-            Some((name, du *. du +. dv *. dv))
-          }
-        })
-      }
-    )
-    ->Array.toSorted(((_, a), (_, b)) => b -. a)
-    ->Array.slice(~start=0, ~end=missing)
-    ->Array.map(((name, _)) => name)
-  }
-}
+// What court setup calibrates: the page's own live feed, or a still the host
+// captured (its preview is native: the page cannot read it).
+type feed = Live(UserMedia.t) | Still(KioskHost.courtStill)
+type grab = {name: string, start: (float, float), from: (float, float), mutable moving: bool}
 
 type status = Idle | Saving | Failed(string)
 
@@ -815,23 +240,57 @@ type preview = {key: string, offset: (float, float), outcome: previewOutcome}
 // same commit, so that is only ever a pre-paint instant).
 @react.component
 let make = (
-  ~stream: option<UserMedia.t>,
+  ~feed: option<feed>,
+  // The camera view this court belongs to (the kiosk camera or a saved video).
+  ~view: view,
   ~toolbarHost: option<Dom.element>,
   ~onDone: unit => unit,
+  // Told whether the picture must hold still: a point is in hand (selected —
+  // the loupe up, a drag or a nudge) or the detector is looking at it. A feed
+  // that refreshes (a host's stills) waits while it does.
+  ~onHold: bool => unit=_ => (),
+  // A host that follows the points as the camera moves: where they went in
+  // this still, and — told the points as the user places them — it follows
+  // them from there.
+  ~tracked: option<array<KioskHost.trackedPoint>>=?,
+  ~onPlaced: array<placedAnchor> => unit=_ => (),
 ) => {
-  let (nativeW, nativeH) = switch stream->Option.flatMap(UserMedia.videoSize) {
-  | Some((w, h)) => (w->Int.toFloat, h->Int.toFloat)
-  | None => (1920., 1080.)
+  let host = KioskHostContext.use()
+  let stream = switch feed {
+  | Some(Live(s)) => Some(s)
+  | Some(Still(_)) | None => None
+  }
+  let still = switch feed {
+  | Some(Still(st)) => Some(st)
+  | Some(Live(_)) | None => None
+  }
+  let (nativeW, nativeH) = switch (stream->Option.flatMap(UserMedia.videoSize), still) {
+  | (Some((w, h)), _) => (w->Int.toFloat, h->Int.toFloat)
+  | (None, Some(st)) => (st.width->Int.toFloat, st.height->Int.toFloat)
+  | (None, None) => (1920., 1080.)
   }
 
   let (placed, setPlaced) = React.useState(() =>
-    switch loadStoredPlaced(~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt) {
+    switch loadStoredPlaced(~view, ~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt) {
     // The last confirmation, every corner unverified until dragged or kept.
     | Some(stored) => stored->Array.map(a => {...a, state: restoredState})
     | None => []
     }
   )
   let (dragging, setDragging) = React.useState(() => (None: option<string>))
+  // The handle pressed: where the finger went down and where the point was;
+  // `moving` once the finger has gone past a tap's slop.
+  let grab: React.ref<option<grab>> = React.useRef(None)
+  // A pan inside the loupe: where the finger went down and where the point was.
+  let (loupeDrag, setLoupeDrag) = React.useState(() => (None: option<((float, float), (float, float))>))
+  // The loupe's arrows step a quarter pixel instead of one.
+  let (fine, setFine) = React.useState(() => false)
+  // Ends an arrow's hold-to-repeat.
+  let stopRepeat = React.useRef(() => ())
+  // The keyboard reaches the selected handle through this (its listener is
+  // made once per zoom; this is set each render).
+  let keyNudge = React.useRef((_: nudge, ~fine as _: bool) => ())
+  let keyRemove = React.useRef(() => ())
   let (saveStatus, setSaveStatus) = React.useState(() => Idle)
   // The court detector's pass: running, and what it said (shown in the
   // message slot; a silent pass says nothing when it finds no court).
@@ -850,6 +309,8 @@ let make = (
   // Rendered px per native px: reticle geometry is specified in SCREEN px
   // (thin ring, 3 px tick gap) and the SVG lives in a native-px viewBox.
   let (screenScale, setScreenScale) = React.useState(() => 1.)
+  let (containerH, setContainerH) = React.useState(() => 0.)
+  let loupeSize = containerH > 0. ? Math.max(loupeMin, Math.min(loupeCss, containerH -. loupeChrome)) : loupeCss
   let loupeCanvasRef = React.useRef(Nullable.null)
   let loupeVideoRef = React.useRef(Nullable.null)
 
@@ -866,7 +327,57 @@ let make = (
   let currentKey = payloadKey(payload)
   let (preview, setPreview) = React.useState(() => (None: option<preview>))
   let (previewPending, setPreviewPending) = React.useState(() => false)
-  let isDragging = dragging->Option.isSome
+  let isDragging = dragging->Option.isSome || loupeDrag->Option.isSome
+  let holding = selected->Option.isSome || isDragging || suggesting
+  React.useEffect1(() => {
+    onHold(holding)
+    None
+  }, [holding])
+
+  // ── Points followed as the camera moves ───────────────────────────────────
+  // Where tracking last left the points: a change from these is the user's.
+  // Points restored from a confirmed court count as followed from the start
+  // (the host keeps following that court's marks; after a camera move they
+  // arrive where it finds them): only a touch starts setup's own tracking.
+  let followed = React.useRef(placed->Array.length > 0 ? Some(placed) : None)
+  // The points tracking has carried since the user last placed them: they
+  // still solve the court, but are not the user's marks on this frame.
+  let (carried, setCarried) = React.useState(() => ([]: array<string>))
+  // A still that says where the points went: they move there.
+  React.useEffect1(() => {
+    switch tracked {
+    | Some(points) if points->Array.length > 0 && !holding => {
+        let at = (a: placedAnchor) => points->Array.find(p => p.name == a.name)
+        let next = placed->Array.map(a => at(a)->Option.mapOr(a, p => {...a, x: p.x, y: p.y}))
+        let moved =
+          placed->Array.filterMap(a => at(a)->Option.flatMap(p => p.x != a.x || p.y != a.y ? Some(a.name) : None))
+        followed.current = Some(next)
+        setPlaced(_ => next)
+        if moved->Array.length > 0 {
+          setCarried(c => c->Array.concat(moved->Array.filter(n => !(c->Array.includes(n)))))
+        }
+      }
+    | _ => ()
+    }
+    None
+  }, [tracked])
+  // The user's own changes, once nothing is in hand: followed from this still
+  // on, and the points they touched are theirs again.
+  React.useEffect2(() => {
+    if !holding {
+      switch followed.current {
+      | Some(last) if last == placed => ()
+      | before => {
+          let was = before->Option.getOr([])
+          let touched = placed->Array.filter(a => !(was->Array.some(b => b == a)))->Array.map(a => a.name)
+          setCarried(c => c->Array.filter(n => !(touched->Array.includes(n))))
+          followed.current = Some(placed)
+          onPlaced(placed)
+        }
+      }
+    }
+    None
+  }, (placed, holding))
   let wantsPreview = courtState.stage == Perspective && !isDragging
   React.useEffect3(() => {
     let upToDate = preview->Option.mapOr(false, p => p.key == currentKey)
@@ -878,11 +389,11 @@ let make = (
       // Debounced: settle on the anchors before spending a ~0.3 s solve.
       let timer = setTimeout(() => {
         let run = async () => {
-          let outcome = switch await DinkHunt.previewKioskCourt(
+          let outcome = switch await host.court.preview(
             ~width=requested.width,
             ~height=requested.height,
             ~corners=requested.corners,
-            ~frame=requested.frame,
+            ~frame=Some(requested.frame),
           ) {
           | Ok(result) =>
             switch (result.ok, result.camera->Option.flatMap(Nullable.toOption)) {
@@ -956,10 +467,12 @@ let make = (
     let measure = () =>
       switch containerRef.current->Nullable.toOption {
       | Some(el) => {
-          let (_, _, w, _) = contentBox(el->getBoundingClientRect)
+          let rect = el->getBoundingClientRect
+          let (_, _, w, _) = contentBox(rect)
           if w > 0. {
             setScreenScale(_ => w /. nativeW)
           }
+          setContainerH(_ => rect.height)
         }
       | None => ()
       }
@@ -996,11 +509,16 @@ let make = (
         if !quiet {
           setSuggestNote(_ => Some("Detecting the court…"))
         }
-        grabFrame(video, blob => {
+        // A still is the host's own frame (and an asset-protocol image would
+        // taint a canvas): the host runs the detector on it. A live feed's
+        // frame is grabbed here.
+        let grab = done => still->Option.isSome ? done(Nullable.null) : grabFrame(video, done)
+        grab(blob => {
           let run = async () => {
-            let outcome = switch blob->Nullable.toOption {
-            | None => Error("no camera frame to detect on")
-            | Some(frame) => await DinkHunt.suggestCourt(frame)
+            let outcome = switch (blob->Nullable.toOption, still) {
+            | (Some(frame), _) => await host.court.suggest(Some(frame))
+            | (None, Some(_)) => await host.court.suggest(None)
+            | (None, None) => Error("no camera frame to detect on")
             }
             switch outcome {
             | Ok(r) if r.ok && r.found && r.confidence != "low" => {
@@ -1025,55 +543,106 @@ let make = (
     }
 
   // The initial suggested pass: a screen that opens with nothing restored
-  // asks the detector once, quietly.
-  React.useEffect1(() => {
-    if placed->Array.length == 0 && stream->Option.isSome {
+  // asks the detector once, quietly — on the first still, not on each
+  // refreshed one. (Keyed by the stream and whether a still has come:
+  // callers build `feed` afresh each render.)
+  let hasStill = still->Option.isSome
+  React.useEffect2(() => {
+    if placed->Array.length == 0 && feed->Option.isSome {
       suggest(~quiet=true)
     }
     None
-  }, [stream])
+  }, (stream, hasStill))
 
-  // [ and ] step the zoom (desktop); the loupe also carries ± buttons for touch.
+  // [ and ] step the zoom (desktop) and the arrow keys nudge the selected
+  // handle (⌥ for a quarter pixel); the loupe carries the same as buttons.
   React.useEffect1(() => {
+    let arrow = (event: keyEvent, direction: nudge) => {
+      preventKeyDefault(event)
+      keyNudge.current(direction, ~fine=event.altKey)
+    }
     let onKey = (event: keyEvent) =>
       switch event.key {
       | "[" => setZoom(stepZoom(zoom, -1))
       | "]" => setZoom(stepZoom(zoom, 1))
+      | "ArrowLeft" => arrow(event, Left)
+      | "ArrowRight" => arrow(event, Right)
+      | "ArrowUp" => arrow(event, Up)
+      | "ArrowDown" => arrow(event, Down)
+      | "Backspace" | "Delete" => {
+          preventKeyDefault(event)
+          keyRemove.current()
+        }
       | _ => ()
       }
     addKeyListener(onKey)
     Some(() => removeKeyListener(onKey))
   }, [zoom])
 
-  let moveTo = (name: string, clientX: float, clientY: float) =>
+  // The pressed handle follows the finger's travel (once past the slop).
+  let dragBy = (g: grab, clientX: float, clientY: float) =>
     switch containerRef.current->Nullable.toOption {
     | Some(el) => {
-        let (bx, by, bw, bh) = contentBox(getBoundingClientRect(el))
-        let x = Math.max(0., Math.min(nativeW, (clientX -. bx) /. bw *. nativeW))
-        let y = Math.max(0., Math.min(nativeH, (clientY -. by) /. bh *. nativeH))
-        setPlaced(previous =>
-          switch previous->Array.find(a => a.name == name) {
-          | Some(_) =>
-            previous->Array.map(a =>
-              a.name == name
-                ? {...a, x, y, state: stateOf(a) == occludedState ? occludedState : anchoredState}
-                : a
-            )
-          | None => previous->Array.concat([{name, x, y, state: anchoredState}])
+        let delta = (clientX -. fst(g.start), clientY -. snd(g.start))
+        if g.moving || pastSlop(delta) {
+          if !g.moving {
+            g.moving = true
+            setDragging(_ => Some(g.name))
           }
-        )
+          let (_, _, bw, _) = contentBox(getBoundingClientRect(el))
+          let point = draggedTo(~from=g.from, ~delta, ~scale=nativeW /. Math.max(bw, 1.))
+          setPlaced(previous => previous->movedTo(g.name, point, ~nativeW, ~nativeH))
+        }
       }
     | None => ()
     }
+  let release = () => {
+    grab.current = None
+    setDragging(_ => None)
+  }
+
+  // A nudge anchors the handle where it lands, as a drag does.
+  let nudge = (name: string, direction: nudge, ~fine: bool) =>
+    positionOf(name)->Option.forEach(from =>
+      setPlaced(previous =>
+        previous->nudged(name, ~from, nudgeDelta(direction, nudgeStep(~fine)), ~nativeW, ~nativeH)
+      )
+    )
+  // An arrow held down repeats (after a beat, ~14 steps a second).
+  let startNudge = (name: string, direction: nudge) => {
+    stopRepeat.current()
+    nudge(name, direction, ~fine)
+    let repeat = ref(None)
+    let delay = setTimeout(() => repeat := Some(setInterval(() => nudge(name, direction, ~fine), 70)), 400)
+    stopRepeat.current = () => {
+      clearTimeout(delay)
+      repeat.contents->Option.forEach(clearInterval)
+    }
+  }
+  React.useEffect0(() => Some(() => stopRepeat.current()))
+  keyNudge.current = (direction, ~fine) => selected->Option.forEach(name => nudge(name, direction, ~fine))
+  // ⌫ / Delete takes the selected handle's mark off (the loupe's Reset).
+  keyRemove.current = () => selected->Option.forEach(name => setPlaced(previous => previous->unanchored(name)))
 
   let confirm = () => {
     setSaveStatus(_ => Saving)
     let run = async () => {
-      // The same payload the live preview solves (see solvePayload).
+      // The same payload the live preview solves (see solvePayload), but a
+      // point tracking carried is no mark of the user's on this frame: sent as
+      // restored, it solves the court and makes no training label.
       let {width, height, corners, frame} = payload
-      switch await DinkHunt.setKioskCourt(~width, ~height, ~corners, ~frame) {
+      let corners = corners->Array.map(c =>
+        switch c.state->Option.getOr(anchoredState) {
+        | state if carried->Array.includes(c.name) && (state == anchoredState || state == occludedState) => {
+            ...c,
+            state: restoredState,
+          }
+        | _ => c
+        }
+      )
+      switch await host.court.confirm(~width, ~height, ~corners, ~frame=Some(frame)) {
       | Ok(result) if result.ok => {
-          storePlaced(~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt, placed)
+          storePlaced(~view, ~width=nativeW->Float.toInt, ~height=nativeH->Float.toInt, placed)
           setSaveStatus(_ => Idle)
           onDone()
         }
@@ -1089,9 +658,9 @@ let make = (
   // falls in, and a gap crosshair meeting at the exact sub-pixel position.
   let drawLoupe = (name: string, x: float, y: float) =>
     switch (loupeCanvasRef.current->Nullable.toOption, loupeVideoRef.current->Nullable.toOption) {
-    | (Some(canvas), Some(video)) if video->videoWidth > 0 => {
+    | (Some(canvas), Some(video)) if video->sourceWidth > 0 => {
         let dpr = Math.min(2., devicePixelRatio)
-        let cs = loupeCss *. dpr
+        let cs = loupeSize *. dpr
         canvas->setCanvasWidth(Float.toInt(cs))
         canvas->setCanvasHeight(Float.toInt(cs))
         switch canvas->getContext2d->Nullable.toOption {
@@ -1103,8 +672,8 @@ let make = (
             let sy = y -. half
             // The source may report a different size than the calibration's
             // native frame; map native → source px.
-            let kx = Int.toFloat(video->videoWidth) /. nativeW
-            let ky = Int.toFloat(video->videoHeight) /. nativeH
+            let kx = Int.toFloat(video->sourceWidth) /. nativeW
+            let ky = Int.toFloat(video->sourceHeight) /. nativeH
             ctx->setFillStyle("#111")
             ctx->fillRect(0., 0., cs, cs)
             ctx->setImageSmoothing(false)
@@ -1189,7 +758,7 @@ let make = (
   // handle is selected (placed/zoom/preview in the deps keep the closure
   // current — a lens preview arriving swaps in the corrected lines).
   let loupeTarget = selected->Option.flatMap(name => positionOf(name)->Option.map(p => (name, p)))
-  React.useEffect5(() => {
+  React.useEffect6(() => {
     switch loupeTarget {
     | None => None
     | Some((name, (x, y))) => {
@@ -1202,7 +771,7 @@ let make = (
         Some(() => handle.contents->Option.forEach(cancelAnimationFrame))
       }
     }
-  }, (selected, zoom, placed, preview, isDragging))
+  }, (selected, zoom, placed, preview, isDragging, loupeSize))
 
   let fmt = Float.toString
   let anchored = placed->Array.length
@@ -1378,7 +947,7 @@ let make = (
             setSuggestNote(_ => None)
           }}
           className="flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border">
-          {React.string("Reset")}
+          {React.string("Clear all")}
         </button>
         <button
           type_="button"
@@ -1393,24 +962,30 @@ let make = (
     ref={ReactDOM.Ref.domRef(containerRef)}
     className="absolute inset-0 z-20 touch-none select-none"
     onPointerMove={event =>
-      switch dragging {
-      | Some(name) =>
-        moveTo(
-          name,
-          ReactEvent.Pointer.clientX(event)->Int.toFloat,
-          ReactEvent.Pointer.clientY(event)->Int.toFloat,
-        )
+      switch grab.current {
+      | Some(g) => dragBy(g, pointerX(event), pointerY(event))
       | None => ()
       }}
-    onPointerUp={_ => setDragging(_ => None)}
-    onPointerLeave={_ => setDragging(_ => None)}>
-    <video
-      ref={ReactDOM.Ref.domRef(loupeVideoRef)}
-      muted=true
-      playsInline=true
-      autoPlay=true
-      className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
-    />
+    onPointerUp={_ => release()}
+    onPointerCancel={_ => release()}
+    onPointerLeave={_ => release()}>
+    {switch still {
+    | Some(st) =>
+      <img
+        ref={ReactDOM.Ref.domRef(loupeVideoRef)}
+        src=st.url
+        alt=""
+        className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
+      />
+    | None =>
+      <video
+        ref={ReactDOM.Ref.domRef(loupeVideoRef)}
+        muted=true
+        playsInline=true
+        autoPlay=true
+        className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
+      />
+    }}
     <svg
       className="absolute inset-0 h-full w-full"
       viewBox={"0 0 " ++ fmt(nativeW) ++ " " ++ fmt(nativeH)}
@@ -1608,7 +1183,7 @@ let make = (
                 onPointerDown={event => {
                   ReactEvent.Pointer.preventDefault(event)
                   setSelected(_ => Some(name))
-                  setDragging(_ => Some(name))
+                  grab.current = Some({name, start: (pointerX(event), pointerY(event)), from: (x, y), moving: false})
                 }}
               />
               <text
@@ -1653,15 +1228,75 @@ let make = (
         }
         let hx = offX +. x *. sc
         let hy = offY +. y *. sc
-        let onLeft = !(hx < loupeCss +. 24. && hy < loupeCss +. 64.)
+        let onLeft = !(hx < loupeSize +. 24. && hy < loupeSize +. 64.)
         <div
           className={"pointer-events-none absolute top-2 z-30 flex flex-col border-2 border-white/70 bg-black shadow-2xl " ++ (
             onLeft ? "left-2" : "right-2"
           )}>
-          <canvas
-            ref={ReactDOM.Ref.domRef(loupeCanvasRef)}
-            style={ReactDOM.Style.make(~width="240px", ~height="240px", ~display="block", ())}
-          />
+          // Drag here to pan the frame under the crosshair; the arrows step
+          // the point (on the edges, clear of the crosshair at the centre).
+          <div
+            className="pointer-events-auto relative touch-none cursor-move"
+            onPointerDown={event => {
+              ReactEvent.Pointer.preventDefault(event)
+              ReactEvent.Pointer.stopPropagation(event)
+              capturePointer(event)
+              positionOf(loupeName)->Option.forEach(point =>
+                setLoupeDrag(_ => Some(((pointerX(event), pointerY(event)), point)))
+              )
+            }}
+            onPointerMove={event =>
+              switch loupeDrag {
+              | Some(((x0, y0), (px, py))) => {
+                  ReactEvent.Pointer.stopPropagation(event)
+                  let (dx, dy) = loupeDragDelta((pointerX(event) -. x0, pointerY(event) -. y0), ~zoom)
+                  setPlaced(previous =>
+                    previous->movedTo(loupeName, (px +. dx, py +. dy), ~nativeW, ~nativeH)
+                  )
+                }
+              | None => ()
+              }}
+            onPointerUp={_ => setLoupeDrag(_ => None)}
+            onPointerCancel={_ => setLoupeDrag(_ => None)}>
+            <canvas
+              ref={ReactDOM.Ref.domRef(loupeCanvasRef)}
+              style={ReactDOM.Style.make(
+                ~width=Float.toString(loupeSize) ++ "px",
+                ~height=Float.toString(loupeSize) ++ "px",
+                ~display="block",
+                (),
+              )}
+            />
+            {[
+              (Up, "Nudge up", <Lucide.ChevronUp \"aria-hidden"="true" size=22 />, "left-1/2 top-1 -translate-x-1/2"),
+              (Down, "Nudge down", <Lucide.ChevronDown \"aria-hidden"="true" size=22 />, "bottom-6 left-1/2 -translate-x-1/2"),
+              (Left, "Nudge left", <Lucide.ChevronLeft \"aria-hidden"="true" size=22 />, "left-1 top-1/2 -translate-y-1/2"),
+              (Right, "Nudge right", <Lucide.ChevronRight \"aria-hidden"="true" size=22 />, "right-1 top-1/2 -translate-y-1/2"),
+            ]
+            ->Array.map(((direction, label, icon, place)) =>
+              <button
+                key=label
+                type_="button"
+                ariaLabel=label
+                onPointerDown={event => {
+                  ReactEvent.Pointer.preventDefault(event)
+                  ReactEvent.Pointer.stopPropagation(event)
+                  startNudge(loupeName, direction)
+                }}
+                onPointerUp={_ => stopRepeat.current()}
+                onPointerLeave={_ => stopRepeat.current()}
+                onPointerCancel={_ => stopRepeat.current()}
+                // Keyboard activation (a pointer press already nudged on its way down).
+                onClick={event =>
+                  if isKeyClick(event) {
+                    nudge(loupeName, direction, ~fine)
+                  }}
+                className={"absolute flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white active:bg-white/25 " ++ place}>
+                icon
+              </button>
+            )
+            ->React.array}
+          </div>
           <div className="pointer-events-auto flex items-center justify-between gap-1 bg-black/90 px-1 py-1">
             <button
               type_="button"
@@ -1671,7 +1306,7 @@ let make = (
               {React.string("−")}
             </button>
             <span className="font-mono text-xs font-semibold text-white">
-              {React.string("×" ++ Float.toString(zoom) ++ "  [ ]")}
+              {React.string("×" ++ Float.toString(zoom))}
             </span>
             <button
               type_="button"
@@ -1679,6 +1314,16 @@ let make = (
               onClick={_ => setZoom(stepZoom(zoom, 1))}
               className="flex h-9 w-9 items-center justify-center border border-white/30 text-base font-extrabold text-white active:bg-white/10">
               {React.string("+")}
+            </button>
+            <button
+              type_="button"
+              ariaLabel="Quarter-pixel steps"
+              ariaPressed={fine ? #"true" : #"false"}
+              onClick={_ => setFine(on => !on)}
+              className={"flex h-9 min-w-9 items-center justify-center border px-1 font-mono text-xs font-extrabold active:bg-white/10 " ++ (
+                fine ? "border-kiosk-accent bg-kiosk-accent/20 text-kiosk-accent" : "border-white/30 text-white"
+              )}>
+              {React.string(fine ? "¼px" : "1px")}
             </button>
             <button
               type_="button"
@@ -1690,7 +1335,8 @@ let make = (
           </div>
           // What this corner IS — only a placed corner has a state to set.
           // Keep vouches for a restored corner as it stands; Hidden marks a
-          // corner a player covers (it still feeds the fit).
+          // corner a player covers (it still feeds the fit); Reset takes the
+          // mark off (⌫): the corner is inferred from the others again.
           {switch placed->Array.find(a => a.name == loupeName)->Option.map(stateOf) {
           | Some(state) =>
             <div className="pointer-events-auto flex gap-1 bg-black/90 px-1 pb-1">
@@ -1717,6 +1363,14 @@ let make = (
                 )}>
                 <Lucide.EyeOff \"aria-hidden"="true" size=16 />
                 {React.string("Hidden")}
+              </button>
+              <button
+                type_="button"
+                ariaLabel="Reset: this corner is inferred from the others again"
+                onClick={_ => setPlaced(p => p->unanchored(loupeName))}
+                className="flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10">
+                <Lucide.RotateCcw \"aria-hidden"="true" size=16 />
+                {React.string("Reset")}
               </button>
             </div>
           | None => React.null

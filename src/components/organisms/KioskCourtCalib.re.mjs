@@ -2,18 +2,17 @@
 
 import * as React from "react";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
-import * as DinkHunt from "../../lib/DinkHunt.re.mjs";
 import * as UserMedia from "../../lib/UserMedia.re.mjs";
 import * as ReactDom from "react-dom";
+import * as KioskCourt from "../../lib/kiosk/KioskCourt.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as Core__Promise from "@rescript/core/src/Core__Promise.re.mjs";
+import * as KioskHostContext from "../../lib/kiosk/KioskHostContext.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
-
-var cornersStorageKey = "kiosk.courtAnchors";
 
 var loupeStorageKey = "kiosk.loupeZoom";
 
@@ -41,7 +40,117 @@ function stepZoom(zoom, direction) {
   return zoomSteps[next];
 }
 
+function nudgeStep(fine) {
+  if (fine) {
+    return 0.25;
+  } else {
+    return 1;
+  }
+}
+
+function nudgeDelta(direction, step) {
+  switch (direction) {
+    case "Left" :
+        return [
+                - step,
+                0
+              ];
+    case "Right" :
+        return [
+                step,
+                0
+              ];
+    case "Up" :
+        return [
+                0,
+                - step
+              ];
+    case "Down" :
+        return [
+                0,
+                step
+              ];
+    
+  }
+}
+
+function loupeDragDelta(param, zoom) {
+  return [
+          - param[0] / zoom,
+          - param[1] / zoom
+        ];
+}
+
+function movedTo(placed, name, param, nativeW, nativeH) {
+  var x = Math.max(0, Math.min(nativeW, param[0]));
+  var y = Math.max(0, Math.min(nativeH, param[1]));
+  var match = placed.find(function (a) {
+        return a.name === name;
+      });
+  if (match !== undefined) {
+    return placed.map(function (a) {
+                if (a.name !== name) {
+                  return a;
+                }
+                var newrecord = Caml_obj.obj_dup(a);
+                newrecord.state = KioskCourt.stateOf(a) === KioskCourt.occludedState ? KioskCourt.occludedState : KioskCourt.anchoredState;
+                newrecord.y = y;
+                newrecord.x = x;
+                return newrecord;
+              });
+  } else {
+    return placed.concat([{
+                  name: name,
+                  x: x,
+                  y: y,
+                  state: KioskCourt.anchoredState
+                }]);
+  }
+}
+
+function unanchored(placed, name) {
+  return placed.filter(function (a) {
+              return a.name !== name;
+            });
+}
+
+function pastSlop(param) {
+  return Math.hypot(param[0], param[1]) >= 8;
+}
+
+function draggedTo(param, param$1, scale) {
+  return [
+          param[0] + param$1[0] * scale,
+          param[1] + param$1[1] * scale
+        ];
+}
+
+function nudged(placed, name, from, param, nativeW, nativeH) {
+  var match = Core__Option.mapOr(placed.find(function (a) {
+            return a.name === name;
+          }), from, (function (a) {
+          return [
+                  a.x,
+                  a.y
+                ];
+        }));
+  return movedTo(placed, name, [
+              match[0] + param[0],
+              match[1] + param[1]
+            ], nativeW, nativeH);
+}
+
 var isSelfTarget = (e => e.target === e.currentTarget);
+
+var pointerX = (e => e.clientX);
+
+var pointerY = (e => e.clientY);
+
+var capturePointer = (e => {
+  try { e.currentTarget.setPointerCapture(e.pointerId) } catch (_) {}
+});
+
+var isKeyClick = (e => e.detail === 0);
 
 var grabFrame = ((video, done) => {
     let tries = 0;
@@ -61,978 +170,48 @@ var grabFrame = ((video, done) => {
     go();
   });
 
-var anchors = [
-  [
-    "near_baseline_left",
-    [
-      - 3.05,
-      6.705
-    ]
-  ],
-  [
-    "near_baseline_right",
-    [
-      3.05,
-      6.705
-    ]
-  ],
-  [
-    "far_baseline_left",
-    [
-      - 3.05,
-      - 6.705
-    ]
-  ],
-  [
-    "far_baseline_right",
-    [
-      3.05,
-      - 6.705
-    ]
-  ],
-  [
-    "near_kitchen_left",
-    [
-      - 3.05,
-      2.13
-    ]
-  ],
-  [
-    "near_kitchen_right",
-    [
-      3.05,
-      2.13
-    ]
-  ],
-  [
-    "far_kitchen_left",
-    [
-      - 3.05,
-      - 2.13
-    ]
-  ],
-  [
-    "far_kitchen_right",
-    [
-      3.05,
-      - 2.13
-    ]
-  ],
-  [
-    "near_kitchen_centre",
-    [
-      0,
-      2.13
-    ]
-  ],
-  [
-    "far_kitchen_centre",
-    [
-      0,
-      - 2.13
-    ]
-  ],
-  [
-    "near_baseline_centre",
-    [
-      0,
-      6.705
-    ]
-  ],
-  [
-    "far_baseline_centre",
-    [
-      0,
-      - 6.705
-    ]
-  ],
-  [
-    "net_left",
-    [
-      - 3.05,
-      0
-    ]
-  ],
-  [
-    "net_right",
-    [
-      3.05,
-      0
-    ]
-  ]
-];
+var sourceWidth = (el => el.videoWidth ?? el.naturalWidth ?? 0);
 
-function worldOf(name) {
-  return Core__Option.getOr(Core__Option.map(anchors.find(function (param) {
-                      return param[0] === name;
-                    }), (function (param) {
-                    return param[1];
-                  })), [
-              0,
-              0
-            ]);
-}
-
-function anchorLabel(name) {
-  switch (name) {
-    case "far_baseline_centre" :
-        return "FAR C";
-    case "far_baseline_left" :
-        return "FAR L";
-    case "far_baseline_right" :
-        return "FAR R";
-    case "far_kitchen_centre" :
-        return "FK C";
-    case "far_kitchen_left" :
-        return "FK L";
-    case "far_kitchen_right" :
-        return "FK R";
-    case "near_baseline_centre" :
-        return "NEAR C";
-    case "near_baseline_left" :
-        return "NEAR L";
-    case "near_baseline_right" :
-        return "NEAR R";
-    case "near_kitchen_centre" :
-        return "NK C";
-    case "near_kitchen_left" :
-        return "NK L";
-    case "near_kitchen_right" :
-        return "NK R";
-    case "net_left" :
-        return "NET L";
-    case "net_right" :
-        return "NET R";
-    default:
-      return name;
-  }
-}
-
-var segments = [
-  [
-    [
-      - 3.05,
-      6.705
-    ],
-    [
-      3.05,
-      6.705
-    ]
-  ],
-  [
-    [
-      - 3.05,
-      - 6.705
-    ],
-    [
-      3.05,
-      - 6.705
-    ]
-  ],
-  [
-    [
-      - 3.05,
-      6.705
-    ],
-    [
-      - 3.05,
-      - 6.705
-    ]
-  ],
-  [
-    [
-      3.05,
-      6.705
-    ],
-    [
-      3.05,
-      - 6.705
-    ]
-  ],
-  [
-    [
-      - 3.05,
-      2.13
-    ],
-    [
-      3.05,
-      2.13
-    ]
-  ],
-  [
-    [
-      - 3.05,
-      - 2.13
-    ],
-    [
-      3.05,
-      - 2.13
-    ]
-  ],
-  [
-    [
-      - 3.05,
-      0
-    ],
-    [
-      3.05,
-      0
-    ]
-  ],
-  [
-    [
-      0,
-      2.13
-    ],
-    [
-      0,
-      6.705
-    ]
-  ],
-  [
-    [
-      0,
-      - 2.13
-    ],
-    [
-      0,
-      - 6.705
-    ]
-  ]
-];
-
-function solveHomography(pairs) {
-  if (pairs.length < 4) {
-    return ;
-  }
-  var ata = Core__Array.make(64, 0);
-  var atb = Core__Array.make(8, 0);
-  var addRow = function (row, b) {
-    for(var i = 0; i <= 7; ++i){
-      var ri = row[i];
-      atb[i] = atb[i] + ri * b;
-      for(var j = 0; j <= 7; ++j){
-        ata[(i << 3) + j | 0] = ata[(i << 3) + j | 0] + ri * row[j];
-      }
-    }
-  };
-  pairs.forEach(function (param) {
-        var match = param[1];
-        var py = match[1];
-        var px = match[0];
-        var match$1 = param[0];
-        var wy = match$1[1];
-        var wx = match$1[0];
-        addRow([
-              wx,
-              wy,
-              1,
-              0,
-              0,
-              0,
-              - px * wx,
-              - px * wy
-            ], px);
-        addRow([
-              0,
-              0,
-              0,
-              wx,
-              wy,
-              1,
-              - py * wx,
-              - py * wy
-            ], py);
-      });
-  var singular = false;
-  for(var col = 0; col <= 7; ++col){
-    var pivot = col;
-    for(var r = col + 1 | 0; r <= 7; ++r){
-      if (Math.abs(ata[(r << 3) + col | 0]) > Math.abs(ata[(pivot << 3) + col | 0])) {
-        pivot = r;
-      }
-      
-    }
-    if (Math.abs(ata[(pivot << 3) + col | 0]) < 1e-9) {
-      singular = true;
-    } else {
-      if (pivot !== col) {
-        for(var j = 0; j <= 7; ++j){
-          var tmp = ata[(col << 3) + j | 0];
-          ata[(col << 3) + j | 0] = ata[(pivot << 3) + j | 0];
-          ata[(pivot << 3) + j | 0] = tmp;
-        }
-        var tmp$1 = atb[col];
-        atb[col] = atb[pivot];
-        atb[pivot] = tmp$1;
-      }
-      for(var r$1 = col + 1 | 0; r$1 <= 7; ++r$1){
-        var factor = ata[(r$1 << 3) + col | 0] / ata[(col << 3) + col | 0];
-        if (factor !== 0) {
-          for(var j$1 = col; j$1 <= 7; ++j$1){
-            ata[(r$1 << 3) + j$1 | 0] = ata[(r$1 << 3) + j$1 | 0] - factor * ata[(col << 3) + j$1 | 0];
-          }
-          atb[r$1] = atb[r$1] - factor * atb[col];
-        }
-        
-      }
-    }
-  }
-  if (singular) {
-    return ;
-  }
-  var h = Core__Array.make(9, 0);
-  h[8] = 1;
-  for(var i = 0; i <= 7; ++i){
-    var row = 7 - i | 0;
-    var acc = atb[row];
-    for(var j$2 = row + 1 | 0; j$2 <= 7; ++j$2){
-      acc = acc - ata[(row << 3) + j$2 | 0] * h[j$2];
-    }
-    h[row] = acc / ata[(row << 3) + row | 0];
-  }
-  return h;
-}
-
-function projectHomogeneous(h, param) {
-  var wy = param[1];
-  var wx = param[0];
-  return [
-          h[0] * wx + h[1] * wy + h[2],
-          h[3] * wx + h[4] * wy + h[5],
-          h[6] * wx + h[7] * wy + h[8]
-        ];
-}
-
-function projectVisible(h, w) {
-  var match = projectHomogeneous(h, w);
-  var d = match[2];
-  if (d > 0.01) {
-    return [
-            match[0] / d,
-            match[1] / d
-          ];
-  }
-  
-}
-
-function projectSegment(h, wa, wb) {
-  var match = projectHomogeneous(h, wa);
-  var da = match[2];
-  var ya = match[1];
-  var xa = match[0];
-  var match$1 = projectHomogeneous(h, wb);
-  var db = match$1[2];
-  if (da <= 0.01 && db <= 0.01) {
-    return ;
-  }
-  var yb = match$1[1];
-  var xb = match$1[0];
-  var clip = function (xv, yv, dv, xh, yh, dh) {
-    var t = (dv - 0.01) / (dv - dh);
-    return [
-            xv + (xh - xv) * t,
-            yv + (yh - yv) * t,
-            0.01
-          ];
-  };
-  var match$2 = da <= 0.01 ? clip(xb, yb, db, xa, ya, da) : [
-      xa,
-      ya,
-      da
-    ];
-  var da2 = match$2[2];
-  var match$3 = db <= 0.01 ? clip(xa, ya, da, xb, yb, db) : [
-      xb,
-      yb,
-      db
-    ];
-  var db2 = match$3[2];
-  return [
-          [
-            match$2[0] / da2,
-            match$2[1] / da2
-          ],
-          [
-            match$3[0] / db2,
-            match$3[1] / db2
-          ]
-        ];
-}
-
-function projectWith(h, w) {
-  var p = projectVisible(h, w);
-  if (p !== undefined) {
-    return p;
-  }
-  var match = projectHomogeneous(h, w);
-  var d = match[2];
-  var d$1 = Math.abs(d) < 1e-9 ? 1e-9 : d;
-  return [
-          match[0] / d$1,
-          match[1] / d$1
-        ];
-}
-
-var anchoredState = "anchored";
-
-var occludedState = "occluded";
-
-var restoredState = "restored";
-
-var autoState = "auto";
-
-function stateOf(a) {
-  return Core__Option.getOr(a.state, anchoredState);
-}
-
-function withState(placed, name, state) {
-  return placed.map(function (a) {
-              if (a.name !== name) {
-                return a;
-              }
-              var newrecord = Caml_obj.obj_dup(a);
-              newrecord.state = state;
-              return newrecord;
-            });
-}
-
-function loadStoredPlaced(width, height) {
-  var raw = localStorage.getItem(cornersStorageKey);
-  if (raw == null) {
-    return ;
-  }
-  try {
-    var stored = JSON.parse(raw);
-    var match = stored.width;
-    var match$1 = stored.height;
-    var match$2 = stored.placed;
-    if (match !== undefined && match$1 !== undefined && match$2 !== undefined && match === width && match$1 === height && match$2.length >= 4) {
-      return match$2;
-    } else {
-      return ;
-    }
-  }
-  catch (exn){
-    return ;
-  }
-}
-
-function storePlaced(width, height, placed) {
-  var raw = JSON.stringify({
-        width: width,
-        height: height,
-        placed: placed
-      });
-  if (raw !== undefined) {
-    localStorage.setItem(cornersStorageKey, raw);
-    return ;
-  }
-  
-}
-
-function defaultPairs(nativeW, nativeH) {
-  return [
-          [
-            [
-              - 3.05,
-              6.705
-            ],
-            [
-              0.18 * nativeW,
-              0.86 * nativeH
-            ]
-          ],
-          [
-            [
-              3.05,
-              6.705
-            ],
-            [
-              0.82 * nativeW,
-              0.86 * nativeH
-            ]
-          ],
-          [
-            [
-              3.05,
-              - 6.705
-            ],
-            [
-              0.68 * nativeW,
-              0.34 * nativeH
-            ]
-          ],
-          [
-            [
-              - 3.05,
-              - 6.705
-            ],
-            [
-              0.32 * nativeW,
-              0.34 * nativeH
-            ]
-          ]
-        ];
-}
-
-function defaultFit(nativeW, nativeH) {
-  return Core__Option.getExn(solveHomography(defaultPairs(nativeW, nativeH)), undefined);
-}
-
-function area2(param, param$1, param$2) {
-  var ay = param[1];
-  var ax = param[0];
-  return (param$1[0] - ax) * (param$2[1] - ay) - (param$1[1] - ay) * (param$2[0] - ax);
-}
-
-function tripleSign(a, b, c) {
-  var w = area2(worldOf(a.name), worldOf(b.name), worldOf(c.name));
-  var pa_0 = a.x;
-  var pa_1 = a.y;
-  var pa = [
-    pa_0,
-    pa_1
-  ];
-  var pb_0 = b.x;
-  var pb_1 = b.y;
-  var pb = [
-    pb_0,
-    pb_1
-  ];
-  var pc_0 = c.x;
-  var pc_1 = c.y;
-  var pc = [
-    pc_0,
-    pc_1
-  ];
-  var i = area2(pa, pb, pc);
-  var d2 = function (param, param$1) {
-    var y2 = param$1[1];
-    var x2 = param$1[0];
-    var y1 = param[1];
-    var x1 = param[0];
-    return (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
-  };
-  var longest = Math.max(d2(pa, pb), Math.max(d2(pb, pc), d2(pa, pc)));
-  var usable = Math.abs(w) >= 1.0 && longest >= 8 * 8 && Math.abs(i) / longest >= 0.04;
-  if (usable) {
-    if (w * i > 0) {
-      return 1;
-    } else {
-      return -1;
-    }
-  } else {
-    return 0;
-  }
-}
-
-function hasAffineBasis(placed) {
-  var n = placed.length;
-  var found = false;
-  for(var i = 0 ,i_finish = n - 3 | 0; i <= i_finish; ++i){
-    for(var j = i + 1 | 0 ,j_finish = n - 2 | 0; j <= j_finish; ++j){
-      for(var k = j + 1 | 0; k < n; ++k){
-        if (!found) {
-          found = tripleSign(placed[i], placed[j], placed[k]) !== 0;
-        }
-        
-      }
-    }
-  }
-  return found;
-}
-
-function hasPerspectiveBasis(placed) {
-  var n = placed.length;
-  var found = false;
-  for(var i = 0 ,i_finish = n - 4 | 0; i <= i_finish; ++i){
-    for(var j = i + 1 | 0 ,j_finish = n - 3 | 0; j <= j_finish; ++j){
-      for(var k = j + 1 | 0 ,k_finish = n - 2 | 0; k <= k_finish; ++k){
-        for(var l = k + 1 | 0; l < n; ++l){
-          if (!found) {
-            var s = [
-              tripleSign(placed[i], placed[j], placed[k]),
-              tripleSign(placed[i], placed[j], placed[l]),
-              tripleSign(placed[i], placed[k], placed[l]),
-              tripleSign(placed[j], placed[k], placed[l])
-            ];
-            found = s.every(function (v) {
-                  return v === 1;
-                }) || s.every(function (v) {
-                  return v === -1;
-                });
-          }
-          
-        }
-      }
-    }
-  }
-  return found;
-}
-
-function solveAffine(pairs) {
-  var m = Core__Array.make(9, 0);
-  var rx = Core__Array.make(3, 0);
-  var ry = Core__Array.make(3, 0);
-  pairs.forEach(function (param) {
-        var match = param[1];
-        var py = match[1];
-        var px = match[0];
-        var match$1 = param[0];
-        var v = [
-          match$1[0],
-          match$1[1],
-          1
-        ];
-        for(var r = 0; r <= 2; ++r){
-          var vr = v[r];
-          rx[r] = rx[r] + vr * px;
-          ry[r] = ry[r] + vr * py;
-          for(var c = 0; c <= 2; ++c){
-            m[Math.imul(r, 3) + c | 0] = m[Math.imul(r, 3) + c | 0] + vr * v[c];
-          }
-        }
-      });
-  var at = function (r, c) {
-    return m[Math.imul(r, 3) + c | 0];
-  };
-  var det3 = function (c0, c1, c2) {
-    return c0[0] * (c1[1] * c2[2] - c2[1] * c1[2]) - c1[0] * (c0[1] * c2[2] - c2[1] * c0[2]) + c2[0] * (c0[1] * c1[2] - c1[1] * c0[2]);
-  };
-  var col = function (c) {
-    return [
-            at(0, c),
-            at(1, c),
-            at(2, c)
-          ];
-  };
-  var d = det3(col(0), col(1), col(2));
-  if (Math.abs(d) < 1e-9) {
-    return ;
-  }
-  var solve = function (rhs) {
-    return [
-            det3(rhs, col(1), col(2)) / d,
-            det3(col(0), rhs, col(2)) / d,
-            det3(col(0), col(1), rhs) / d
-          ];
-  };
-  var match = solve(rx);
-  var match$1 = solve(ry);
-  return [
-          match[0],
-          match[1],
-          match[2],
-          match$1[0],
-          match$1[1],
-          match$1[2],
-          0,
-          0,
-          1
-        ];
-}
-
-function courtFit(placed, nativeW, nativeH) {
-  var pairs = placed.map(function (a) {
-        return [
-                worldOf(a.name),
-                [
-                  a.x,
-                  a.y
-                ]
-              ];
-      });
-  var perspective = placed.length >= 4 && hasPerspectiveBasis(placed) ? solveHomography(pairs) : undefined;
-  if (perspective !== undefined) {
-    return {
-            stage: "Perspective",
-            h: perspective
-          };
-  }
-  var h = hasAffineBasis(placed) ? solveAffine(pairs) : undefined;
-  if (h !== undefined) {
-    return {
-            stage: "Affine",
-            h: h
-          };
-  } else {
-    return {
-            stage: "Unfitted",
-            h: defaultFit(nativeW, nativeH)
-          };
-  }
-}
-
-function handlePosition(fit, placed, name) {
-  var a = placed.find(function (a) {
-        return a.name === name;
-      });
-  if (a !== undefined) {
-    return [
-            a.x,
-            a.y
-          ];
-  } else {
-    return projectVisible(fit.h, worldOf(name));
-  }
-}
-
-function cropRegion(placed, nativeW, nativeH) {
-  var fit = courtFit(placed, nativeW, nativeH);
-  var h = fit.stage === "Perspective" ? fit.h : undefined;
-  if (h === undefined) {
-    return ;
-  }
-  var clampX = function (v) {
-    return Math.max(0, Math.min(nativeW, v));
-  };
-  var clampY = function (v) {
-    return Math.max(0, Math.min(nativeH, v));
-  };
-  var points = Core__Array.filterMap(anchors, (function (param) {
-            return projectVisible(h, param[1]);
-          })).map(function (param) {
-        return [
-                clampX(param[0]),
-                clampY(param[1])
-              ];
-      });
-  if (points.length < 4) {
-    return ;
-  }
-  var minX = Core__Array.reduce(points, nativeW, (function (acc, param) {
-          return Math.min(acc, param[0]);
-        }));
-  var maxX = Core__Array.reduce(points, 0, (function (acc, param) {
-          return Math.max(acc, param[0]);
-        }));
-  var minY = Core__Array.reduce(points, nativeH, (function (acc, param) {
-          return Math.min(acc, param[1]);
-        }));
-  var maxY = Core__Array.reduce(points, 0, (function (acc, param) {
-          return Math.max(acc, param[1]);
-        }));
-  var w = maxX - minX;
-  var hgt = maxY - minY;
-  if (w < 1 || hgt < 1) {
-    return ;
-  }
-  var floorEven = function (v) {
-    var i = Math.floor(Math.max(0, v)) | 0;
-    return i - i % 2 | 0;
-  };
-  var x0 = floorEven(clampX(minX - 0.12 * w));
-  var y0 = floorEven(clampY(minY - 0.6 * hgt));
-  var x1 = clampX(maxX + 0.12 * w);
-  var y1 = clampY(maxY + 0.10 * hgt);
-  var cw = floorEven(x1 - x0);
-  var ch = floorEven(y1 - y0);
-  if (cw < 0.15 * nativeW || ch < 0.15 * nativeH || cw >= (nativeW - 2 | 0) && ch >= (nativeH - 2 | 0)) {
-    return ;
-  } else {
-    return {
-            x: x0,
-            y: y0,
-            width: cw,
-            height: ch
-          };
-  }
-}
-
-function solvePayload(placed, nativeW, nativeH) {
-  var corners = placed.map(function (a) {
-        return {
-                name: a.name,
-                x: a.x,
-                y: a.y,
-                state: stateOf(a)
-              };
-      });
-  var r = cropRegion(placed, nativeW, nativeH);
-  if (r !== undefined) {
-    return {
-            width: r.width,
-            height: r.height,
-            corners: corners.map(function (c) {
-                  var newrecord = Caml_obj.obj_dup(c);
-                  newrecord.y = c.y - r.y;
-                  newrecord.x = c.x - r.x;
-                  return newrecord;
-                }),
-            offset: [
-              r.x,
-              r.y
-            ],
-            frame: {
-              nativeWidth: nativeW,
-              nativeHeight: nativeH,
-              offsetX: r.x,
-              offsetY: r.y
-            }
-          };
-  } else {
-    return {
-            width: nativeW,
-            height: nativeH,
-            corners: corners,
-            offset: [
-              0,
-              0
-            ],
-            frame: {
-              nativeWidth: nativeW,
-              nativeHeight: nativeH,
-              offsetX: 0,
-              offsetY: 0
-            }
-          };
-  }
-}
-
-function payloadKey(p) {
-  return p.width.toString() + "x" + p.height.toString() + "+" + p.frame.offsetX.toFixed(0) + "," + p.frame.offsetY.toFixed(0) + "/" + p.frame.nativeWidth.toString() + "x" + p.frame.nativeHeight.toString() + p.corners.map(function (c) {
-                return c.name + "@" + c.x.toFixed(1) + "," + c.y.toFixed(1);
-              }).join(";");
-}
-
-function mat3(m, param) {
-  var z = param[2];
-  var y = param[1];
-  var x = param[0];
-  return [
-          m[0] * x + m[1] * y + m[2] * z,
-          m[3] * x + m[4] * y + m[5] * z,
-          m[6] * x + m[7] * y + m[8] * z
-        ];
-}
-
-function lensProject(cam, param) {
-  var match = mat3(cam.m, [
-        param[0],
-        param[1],
-        0
-      ]);
-  var cx = match[0] + cam.t[0];
-  var cy = match[1] + cam.t[1];
-  var cz = match[2] + cam.t[2];
-  if (cz <= 1e-6) {
-    return ;
-  }
-  var match$1 = mat3(cam.k, [
-        cx,
-        cy,
-        cz
-      ]);
-  var uw = match$1[2];
-  var ux = match$1[0] / uw;
-  var uy = match$1[1] / uw;
-  var fx = cam.lensK[0];
-  var fy = cam.lensK[4];
-  var lcx = cam.lensK[2];
-  var lcy = cam.lensK[5];
-  var xn = (ux - lcx) / fx;
-  var yn = (uy - lcy) / fy;
-  var r2 = xn * xn + yn * yn;
-  if (cam.k1 < 0 && 1 + 3 * cam.k1 * r2 <= 0) {
-    return ;
-  }
-  var factor = 1 + cam.k1 * r2;
-  return [
-          xn * factor * fx + lcx,
-          yn * factor * fy + lcy
-        ];
-}
-
-function lensPolylines(cam, offset, param) {
-  var wb = param[1];
-  var wa = param[0];
-  var oy = offset[1];
-  var ox = offset[0];
-  var by = wb[1];
-  var bx = wb[0];
-  var ay = wa[1];
-  var ax = wa[0];
-  var runs = [];
-  var current = [];
-  for(var i = 0; i <= 40; ++i){
-    var f = i / 40;
-    var match = lensProject(cam, [
-          ax + (bx - ax) * f,
-          ay + (by - ay) * f
-        ]);
-    if (match !== undefined) {
-      current.push([
-            match[0] + ox,
-            match[1] + oy
-          ]);
-    } else {
-      if (current.length >= 2) {
-        runs.push(current);
-      }
-      current = [];
-    }
-  }
-  if (current.length >= 2) {
-    runs.push(current);
-  }
-  return runs;
-}
-
-function lensSuggestions(fit, placed, nativeW, nativeH) {
-  var missing = 6 - placed.length | 0;
-  if (fit.stage !== "Perspective" || missing <= 0) {
-    return [];
-  } else {
-    return Core__Array.filterMap(anchors, (function (param) {
-                        var name = param[0];
-                        if (placed.some(function (a) {
-                                return a.name === name;
-                              })) {
-                          return ;
-                        } else {
-                          return Core__Option.flatMap(handlePosition(fit, placed, name), (function (param) {
-                                        var u = param[0] / nativeW;
-                                        var v = param[1] / nativeH;
-                                        if (u < 0.04 || u > 1 - 0.04 || v < 0.04 || v > 1 - 0.04) {
-                                          return ;
-                                        }
-                                        var du = u - 0.5;
-                                        var dv = (v - 0.5) * nativeH / nativeW;
-                                        return [
-                                                name,
-                                                du * du + dv * dv
-                                              ];
-                                      }));
-                        }
-                      })).toSorted(function (param, param$1) {
-                    return param$1[1] - param[1];
-                  }).slice(0, missing).map(function (param) {
-                return param[0];
-              });
-  }
-}
+var sourceHeight = (el => el.videoHeight ?? el.naturalHeight ?? 0);
 
 function KioskCourtCalib(props) {
+  var __onPlaced = props.onPlaced;
+  var tracked = props.tracked;
+  var __onHold = props.onHold;
   var onDone = props.onDone;
   var toolbarHost = props.toolbarHost;
-  var stream = props.stream;
+  var view = props.view;
+  var feed = props.feed;
+  var onHold = __onHold !== undefined ? __onHold : (function (param) {
+        
+      });
+  var onPlaced = __onPlaced !== undefined ? __onPlaced : (function (param) {
+        
+      });
+  var host = KioskHostContext.use();
+  var stream = feed !== undefined && feed.TAG === "Live" ? Caml_option.some(feed._0) : undefined;
+  var still = feed !== undefined && feed.TAG !== "Live" ? feed._0 : undefined;
   var match = Core__Option.flatMap(stream, UserMedia.videoSize);
   var match$1 = match !== undefined ? [
       match[0],
       match[1]
-    ] : [
-      1920,
-      1080
-    ];
+    ] : (
+      still !== undefined ? [
+          still.width,
+          still.height
+        ] : [
+          1920,
+          1080
+        ]
+    );
   var nativeH = match$1[1];
   var nativeW = match$1[0];
   var match$2 = React.useState(function () {
-        var stored = loadStoredPlaced(nativeW | 0, nativeH | 0);
+        var stored = KioskCourt.loadStoredPlaced(view, nativeW | 0, nativeH | 0);
         if (stored !== undefined) {
           return stored.map(function (a) {
                       var newrecord = Caml_obj.obj_dup(a);
-                      newrecord.state = restoredState;
+                      newrecord.state = KioskCourt.restoredState;
                       return newrecord;
                     });
         } else {
@@ -1045,33 +224,52 @@ function KioskCourtCalib(props) {
         
       });
   var setDragging = match$3[1];
-  var dragging = match$3[0];
+  var grab = React.useRef(undefined);
   var match$4 = React.useState(function () {
-        return "Idle";
+        
       });
-  var setSaveStatus = match$4[1];
-  var saveStatus = match$4[0];
+  var setLoupeDrag = match$4[1];
+  var loupeDrag = match$4[0];
   var match$5 = React.useState(function () {
         return false;
       });
-  var setSuggesting = match$5[1];
-  var suggesting = match$5[0];
+  var setFine = match$5[1];
+  var fine = match$5[0];
+  var stopRepeat = React.useRef(function () {
+        
+      });
+  var keyNudge = React.useRef(function (param, param$1) {
+        
+      });
+  var keyRemove = React.useRef(function () {
+        
+      });
   var match$6 = React.useState(function () {
-        
+        return "Idle";
       });
-  var setSuggestNote = match$6[1];
-  var suggestNote = match$6[0];
-  var containerRef = React.useRef(null);
+  var setSaveStatus = match$6[1];
+  var saveStatus = match$6[0];
   var match$7 = React.useState(function () {
+        return false;
+      });
+  var setSuggesting = match$7[1];
+  var suggesting = match$7[0];
+  var match$8 = React.useState(function () {
         
       });
-  var setSelected = match$7[1];
-  var selected = match$7[0];
-  var match$8 = React.useState(function () {
+  var setSuggestNote = match$8[1];
+  var suggestNote = match$8[0];
+  var containerRef = React.useRef(null);
+  var match$9 = React.useState(function () {
+        
+      });
+  var setSelected = match$9[1];
+  var selected = match$9[0];
+  var match$10 = React.useState(function () {
         return loadZoom();
       });
-  var setZoomState = match$8[1];
-  var zoom = match$8[0];
+  var setZoomState = match$10[1];
+  var zoom = match$10[0];
   var setZoom = function (z) {
     var z$1 = Math.max(4, Math.min(16, z));
     setZoomState(function (param) {
@@ -1079,27 +277,112 @@ function KioskCourtCalib(props) {
         });
     localStorage.setItem(loupeStorageKey, z$1.toString());
   };
-  var match$9 = React.useState(function () {
+  var match$11 = React.useState(function () {
         return 1;
       });
-  var setScreenScale = match$9[1];
-  var screenScale = match$9[0];
+  var setScreenScale = match$11[1];
+  var screenScale = match$11[0];
+  var match$12 = React.useState(function () {
+        return 0;
+      });
+  var setContainerH = match$12[1];
+  var containerH = match$12[0];
+  var loupeSize = containerH > 0 ? Math.max(120, Math.min(240, containerH - 104)) : 240;
   var loupeCanvasRef = React.useRef(null);
   var loupeVideoRef = React.useRef(null);
-  var courtState = courtFit(placed, nativeW, nativeH);
+  var courtState = KioskCourt.courtFit(placed, nativeW, nativeH);
   var fit = courtState.h;
-  var payload = solvePayload(placed, nativeW | 0, nativeH | 0);
-  var currentKey = payloadKey(payload);
-  var match$10 = React.useState(function () {
+  var payload = KioskCourt.solvePayload(placed, nativeW | 0, nativeH | 0);
+  var currentKey = KioskCourt.payloadKey(payload);
+  var match$13 = React.useState(function () {
         
       });
-  var setPreview = match$10[1];
-  var preview = match$10[0];
-  var match$11 = React.useState(function () {
+  var setPreview = match$13[1];
+  var preview = match$13[0];
+  var match$14 = React.useState(function () {
         return false;
       });
-  var setPreviewPending = match$11[1];
-  var isDragging = Core__Option.isSome(dragging);
+  var setPreviewPending = match$14[1];
+  var isDragging = Core__Option.isSome(match$3[0]) || Core__Option.isSome(loupeDrag);
+  var holding = Core__Option.isSome(selected) || isDragging || suggesting;
+  React.useEffect((function () {
+          onHold(holding);
+        }), [holding]);
+  var followed = React.useRef(placed.length > 0 ? placed : undefined);
+  var match$15 = React.useState(function () {
+        return [];
+      });
+  var setCarried = match$15[1];
+  var carried = match$15[0];
+  React.useEffect((function () {
+          if (tracked !== undefined && tracked.length > 0 && !holding) {
+            var at = function (a) {
+              return tracked.find(function (p) {
+                          return p.name === a.name;
+                        });
+            };
+            var next = placed.map(function (a) {
+                  return Core__Option.mapOr(at(a), a, (function (p) {
+                                var newrecord = Caml_obj.obj_dup(a);
+                                newrecord.y = p.y;
+                                newrecord.x = p.x;
+                                return newrecord;
+                              }));
+                });
+            var moved = Core__Array.filterMap(placed, (function (a) {
+                    return Core__Option.flatMap(at(a), (function (p) {
+                                  if (p.x !== a.x || p.y !== a.y) {
+                                    return a.name;
+                                  }
+                                  
+                                }));
+                  }));
+            followed.current = next;
+            setPlaced(function (param) {
+                  return next;
+                });
+            if (moved.length > 0) {
+              setCarried(function (c) {
+                    return c.concat(moved.filter(function (n) {
+                                    return !c.includes(n);
+                                  }));
+                  });
+            }
+            
+          }
+          
+        }), [tracked]);
+  React.useEffect((function () {
+          if (!holding) {
+            var last = followed.current;
+            var exit = 0;
+            if (!(last !== undefined && Caml_obj.equal(last, placed))) {
+              exit = 1;
+            }
+            if (exit === 1) {
+              var was = Core__Option.getOr(last, []);
+              var touched = placed.filter(function (a) {
+                      return !was.some(function (b) {
+                                  return Caml_obj.equal(b, a);
+                                });
+                    }).map(function (a) {
+                    return a.name;
+                  });
+              setCarried(function (c) {
+                    return c.filter(function (n) {
+                                return !touched.includes(n);
+                              });
+                  });
+              followed.current = placed;
+              onPlaced(placed);
+            }
+            
+          }
+          
+        }), [
+        placed,
+        holding
+      ]);
   var wantsPreview = courtState.stage === "Perspective" && !isDragging;
   React.useEffect((function () {
           var upToDate = Core__Option.mapOr(preview, false, (function (p) {
@@ -1116,7 +399,7 @@ function KioskCourtCalib(props) {
               });
           var timer = setTimeout((function () {
                   var run = async function () {
-                    var result = await DinkHunt.previewKioskCourt(payload.width, payload.height, payload.corners, payload.frame);
+                    var result = await host.court.preview(payload.width, payload.height, payload.corners, payload.frame);
                     var outcome;
                     if (result.TAG === "Ok") {
                       var result$1 = result._0;
@@ -1178,11 +461,11 @@ function KioskCourtCalib(props) {
       ]);
   var lens;
   if (preview !== undefined) {
-    var match$12 = preview.outcome;
-    switch (match$12.TAG) {
+    var match$16 = preview.outcome;
+    switch (match$16.TAG) {
       case "Solved" :
           lens = preview.key === currentKey && !isDragging ? [
-              match$12._0,
+              match$16._0,
               preview.offset
             ] : undefined;
           break;
@@ -1204,7 +487,7 @@ function KioskCourtCalib(props) {
                     var match = param[1];
                     var oy = match[1];
                     var ox = match[0];
-                    return Core__Option.map(lensProject(param[0], worldOf(name)), (function (param) {
+                    return Core__Option.map(KioskCourt.lensProject(param[0], KioskCourt.worldOf(name)), (function (param) {
                                   return [
                                           param[0] + ox,
                                           param[1] + oy
@@ -1212,13 +495,13 @@ function KioskCourtCalib(props) {
                                 }));
                   }));
     } else {
-      return handlePosition(courtState, placed, name);
+      return KioskCourt.handlePosition(courtState, placed, name);
     }
   };
   var courtPolylines = function () {
     if (lens === undefined) {
-      return Core__Array.filterMap(segments, (function (param) {
-                    return Core__Option.map(projectSegment(fit, param[0], param[1]), (function (param) {
+      return Core__Array.filterMap(KioskCourt.segments, (function (param) {
+                    return Core__Option.map(KioskCourt.projectSegment(fit, param[0], param[1]), (function (param) {
                                   return [
                                           param[0],
                                           param[1]
@@ -1228,11 +511,11 @@ function KioskCourtCalib(props) {
     }
     var offset = lens[1];
     var camera = lens[0];
-    return segments.flatMap(function (segment) {
-                return lensPolylines(camera, offset, segment);
+    return KioskCourt.segments.flatMap(function (segment) {
+                return KioskCourt.lensPolylines(camera, offset, segment);
               });
   };
-  var suggested = lensSuggestions(courtState, placed, nativeW, nativeH);
+  var suggested = KioskCourt.lensSuggestions(courtState, placed, nativeW, nativeH);
   var contentBox = function (rect) {
     var scale = Math.min(rect.width / nativeW, rect.height / nativeH);
     var w = nativeW * scale;
@@ -1250,14 +533,17 @@ function KioskCourtCalib(props) {
             if (el == null) {
               return ;
             }
-            var match = contentBox(el.getBoundingClientRect());
+            var rect = el.getBoundingClientRect();
+            var match = contentBox(rect);
             var w = match[2];
             if (w > 0) {
-              return setScreenScale(function (param) {
-                          return w / nativeW;
-                        });
+              setScreenScale(function (param) {
+                    return w / nativeW;
+                  });
             }
-            
+            setContainerH(function (param) {
+                  return rect.height;
+                });
           };
           measure();
           window.addEventListener("resize", measure);
@@ -1279,80 +565,106 @@ function KioskCourtCalib(props) {
         }), [stream]);
   var suggest = function (quiet) {
     var video = loupeVideoRef.current;
-    if (!(video == null)) {
-      setSuggesting(function (param) {
-            return true;
-          });
-      if (!quiet) {
-        setSuggestNote(function (param) {
-              return "Detecting the court…";
-            });
-      }
-      return grabFrame(video, (function (blob) {
-                    var run = async function () {
-                      var outcome = (blob == null) ? ({
-                            TAG: "Error",
-                            _0: "no camera frame to detect on"
-                          }) : await DinkHunt.suggestCourt(blob);
-                      if (outcome.TAG === "Ok") {
-                        var r = outcome._0;
-                        if (r.ok && r.found && r.confidence !== "low") {
-                          var sx = r.width > 0 ? nativeW / r.width : 1;
-                          var sy = r.height > 0 ? nativeH / r.height : 1;
-                          setPlaced(function (param) {
-                                return r.points.map(function (p) {
-                                            return {
-                                                    name: p.name,
-                                                    x: p.x * sx,
-                                                    y: p.y * sy,
-                                                    state: autoState
-                                                  };
-                                          });
-                              });
-                          setSelected(function (param) {
-                                
-                              });
-                          setSuggestNote(function (param) {
-                                return r.message;
-                              });
-                        } else {
-                          setSuggestNote(function (param) {
-                                if (quiet) {
-                                  return ;
-                                } else {
-                                  return r.ok ? r.message : "Court suggestion failed";
-                                }
-                              });
-                        }
-                      } else {
-                        var message = outcome._0;
-                        setSuggestNote(function (param) {
-                              if (quiet) {
-                                return ;
-                              } else {
-                                return message;
-                              }
-                            });
-                      }
-                      return setSuggesting(function (param) {
-                                  return false;
-                                });
-                    };
-                    run();
-                  }));
+    if (video == null) {
+      return ;
     }
-    
+    setSuggesting(function (param) {
+          return true;
+        });
+    if (!quiet) {
+      setSuggestNote(function (param) {
+            return "Detecting the court…";
+          });
+    }
+    var done = function (blob) {
+      var run = async function () {
+        var outcome = (blob == null) ? (
+            still !== undefined ? await host.court.suggest(undefined) : ({
+                  TAG: "Error",
+                  _0: "no camera frame to detect on"
+                })
+          ) : await host.court.suggest(Caml_option.some(blob));
+        if (outcome.TAG === "Ok") {
+          var r = outcome._0;
+          if (r.ok && r.found && r.confidence !== "low") {
+            var sx = r.width > 0 ? nativeW / r.width : 1;
+            var sy = r.height > 0 ? nativeH / r.height : 1;
+            setPlaced(function (param) {
+                  return r.points.map(function (p) {
+                              return {
+                                      name: p.name,
+                                      x: p.x * sx,
+                                      y: p.y * sy,
+                                      state: KioskCourt.autoState
+                                    };
+                            });
+                });
+            setSelected(function (param) {
+                  
+                });
+            setSuggestNote(function (param) {
+                  return r.message;
+                });
+          } else {
+            setSuggestNote(function (param) {
+                  if (quiet) {
+                    return ;
+                  } else {
+                    return r.ok ? r.message : "Court suggestion failed";
+                  }
+                });
+          }
+        } else {
+          var message = outcome._0;
+          setSuggestNote(function (param) {
+                if (quiet) {
+                  return ;
+                } else {
+                  return message;
+                }
+              });
+        }
+        return setSuggesting(function (param) {
+                    return false;
+                  });
+      };
+      run();
+    };
+    if (Core__Option.isSome(still)) {
+      return done(null);
+    } else {
+      return grabFrame(video, done);
+    }
   };
+  var hasStill = Core__Option.isSome(still);
   React.useEffect((function () {
-          if (placed.length === 0 && Core__Option.isSome(stream)) {
+          if (placed.length === 0 && Core__Option.isSome(feed)) {
             suggest(true);
           }
           
-        }), [stream]);
+        }), [
+        stream,
+        hasStill
+      ]);
   React.useEffect((function () {
+          var arrow = function ($$event, direction) {
+            $$event.preventDefault();
+            keyNudge.current(direction, $$event.altKey);
+          };
           var onKey = function ($$event) {
             var match = $$event.key;
             switch (match) {
+              case "ArrowDown" :
+                  return arrow($$event, "Down");
+              case "ArrowLeft" :
+                  return arrow($$event, "Left");
+              case "ArrowRight" :
+                  return arrow($$event, "Right");
+              case "ArrowUp" :
+                  return arrow($$event, "Up");
+              case "Backspace" :
+              case "Delete" :
+                  break;
               case "[" :
                   return setZoom(stepZoom(zoom, -1));
               case "]" :
@@ -1360,22 +672,63 @@ function KioskCourtCalib(props) {
               default:
                 return ;
             }
+            $$event.preventDefault();
+            keyRemove.current();
           };
           window.addEventListener("keydown", onKey);
           return (function () {
                     window.removeEventListener("keydown", onKey);
                   });
         }), [zoom]);
+  var release = function () {
+    grab.current = undefined;
+    setDragging(function (param) {
+          
+        });
+  };
+  var nudge = function (name, direction, fine) {
+    Core__Option.forEach(positionOf(name), (function (from) {
+            setPlaced(function (previous) {
+                  return nudged(previous, name, from, nudgeDelta(direction, fine ? 0.25 : 1), nativeW, nativeH);
+                });
+          }));
+  };
+  React.useEffect((function () {
+          return (function () {
+                    stopRepeat.current();
+                  });
+        }), []);
+  keyNudge.current = (function (direction, fine) {
+      Core__Option.forEach(selected, (function (name) {
+              nudge(name, direction, fine);
+            }));
+    });
+  keyRemove.current = (function () {
+      Core__Option.forEach(selected, (function (name) {
+              setPlaced(function (previous) {
+                    return unanchored(previous, name);
+                  });
+            }));
+    });
   var confirm = function () {
     setSaveStatus(function (param) {
           return "Saving";
         });
     var run = async function () {
-      var result = await DinkHunt.setKioskCourt(payload.width, payload.height, payload.corners, payload.frame);
+      var corners = payload.corners.map(function (c) {
+            var state = Core__Option.getOr(c.state, KioskCourt.anchoredState);
+            if (!(carried.includes(c.name) && (state === KioskCourt.anchoredState || state === KioskCourt.occludedState))) {
+              return c;
+            }
+            var newrecord = Caml_obj.obj_dup(c);
+            newrecord.state = KioskCourt.restoredState;
+            return newrecord;
+          });
+      var result = await host.court.confirm(payload.width, payload.height, corners, payload.frame);
       if (result.TAG === "Ok") {
         var result$1 = result._0;
         if (result$1.ok) {
-          storePlaced(nativeW | 0, nativeH | 0, placed);
+          KioskCourt.storePlaced(view, nativeW | 0, nativeH | 0, placed);
           setSaveStatus(function (param) {
                 return "Idle";
               });
@@ -1408,11 +761,11 @@ function KioskCourtCalib(props) {
     if (match$1 == null) {
       return ;
     }
-    if (match$1.videoWidth <= 0) {
+    if (sourceWidth(match$1) <= 0) {
       return ;
     }
     var dpr = Math.min(2, window.devicePixelRatio);
-    var cs = 240 * dpr;
+    var cs = loupeSize * dpr;
     match.width = cs | 0;
     match.height = cs | 0;
     var ctx = match.getContext("2d");
@@ -1423,8 +776,8 @@ function KioskCourtCalib(props) {
     var half = cs / 2 / z;
     var sx = x - half;
     var sy = y - half;
-    var kx = match$1.videoWidth / nativeW;
-    var ky = match$1.videoHeight / nativeH;
+    var kx = sourceWidth(match$1) / nativeW;
+    var ky = sourceHeight(match$1) / nativeH;
     ctx.fillStyle = "#111";
     ctx.fillRect(0, 0, cs, cs);
     ctx.imageSmoothingEnabled = false;
@@ -1493,7 +846,7 @@ function KioskCourtCalib(props) {
     ctx.beginPath();
     ctx.arc(c, c, 1 * dpr, 0, Math.PI * 2);
     ctx.fill();
-    var caption = anchorLabel(name) + "  " + x.toFixed(1) + ", " + y.toFixed(1) + "  ×" + zoom.toString();
+    var caption = KioskCourt.anchorLabel(name) + "  " + x.toFixed(1) + ", " + y.toFixed(1) + "  ×" + zoom.toString();
     ctx.font = (11 * dpr).toString() + "px ui-monospace, monospace";
     ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
     ctx.fillRect(0, cs - 18 * dpr, cs, 18 * dpr);
@@ -1534,7 +887,8 @@ function KioskCourtCalib(props) {
         zoom,
         placed,
         preview,
-        isDragging
+        isDragging,
+        loupeSize
       ]);
   var anchored = placed.length;
   var sc = screenScale > 0 ? screenScale : 1;
@@ -1544,40 +898,40 @@ function KioskCourtCalib(props) {
   var tickTip = ringR + 4 / sc;
   var hitR = 26 / sc;
   var dotR = 0.75 / sc;
-  var crop = cropRegion(placed, nativeW | 0, nativeH | 0);
-  var unstable = courtState.stage === "Perspective" && anchors.some(function (param) {
+  var crop = KioskCourt.cropRegion(placed, nativeW | 0, nativeH | 0);
+  var unstable = courtState.stage === "Perspective" && KioskCourt.anchors.some(function (param) {
         var name = param[0];
         if (name.includes("baseline") && !placed.some(function (a) {
                 return a.name === name;
               })) {
-          return projectVisible(fit, param[1]) === undefined;
+          return KioskCourt.projectVisible(fit, param[1]) === undefined;
         } else {
           return false;
         }
       });
   var restoredCount = placed.filter(function (a) {
-        return stateOf(a) === restoredState;
+        return KioskCourt.stateOf(a) === KioskCourt.restoredState;
       }).length;
   var autoCount = placed.filter(function (a) {
-        return stateOf(a) === autoState;
+        return KioskCourt.stateOf(a) === KioskCourt.autoState;
       }).length;
-  var match$13 = courtState.stage;
-  var match$14;
-  switch (match$13) {
+  var match$17 = courtState.stage;
+  var match$18;
+  switch (match$17) {
     case "Unfitted" :
-        match$14 = [
+        match$18 = [
           "NO FIT · " + anchored.toString() + " ANCHORED",
           "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
         ];
         break;
     case "Affine" :
-        match$14 = [
+        match$18 = [
           "ROUGH FIT",
           "Anchor one more point (no 3 on one line) for the full perspective fit."
         ];
         break;
     case "Perspective" :
-        match$14 = [
+        match$18 = [
           lens !== undefined && lens[0].k1 !== 0 ? "FULL FIT · LENS CORRECTED" : "FULL FIT",
           "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
         ];
@@ -1589,13 +943,13 @@ function KioskCourtCalib(props) {
     ) + " restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark." : (
       autoCount > 0 ? autoCount.toString() + " point" + (
           autoCount === 1 ? "" : "s"
-        ) + " suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark." : match$14[1]
+        ) + " suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark." : match$18[1]
     );
   var lensStatus;
   if (courtState.stage !== "Perspective") {
     lensStatus = undefined;
   } else {
-    var need = 6 - anchored | 0;
+    var need = KioskCourt.lensAnchorsNeeded - anchored | 0;
     var latest = Core__Option.flatMap(preview, (function (p) {
             if (p.key === currentKey) {
               return p.outcome;
@@ -1605,15 +959,15 @@ function KioskCourtCalib(props) {
     var fitPx = function (camera) {
       return camera.rmsPx.toFixed(1) + " px";
     };
-    var match$15 = need > 0;
-    var match$16 = isDragging || match$11[0];
+    var match$19 = need > 0;
+    var match$20 = isDragging || match$14[0];
     var tmp;
-    if (match$15) {
+    if (match$19) {
       tmp = [
         "text-amber-300",
-        "Lens correction needs " + (6).toString() + " anchors (" + anchored.toString() + " so far): anchor " + need.toString() + " more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+        "Lens correction needs " + KioskCourt.lensAnchorsNeeded.toString() + " anchors (" + anchored.toString() + " so far): anchor " + need.toString() + " more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
       ];
-    } else if (match$16 || latest === undefined) {
+    } else if (match$20 || latest === undefined) {
       tmp = [
         "text-kiosk-muted",
         "Lens: solving…"
@@ -1647,18 +1001,18 @@ function KioskCourtCalib(props) {
     }
     lensStatus = tmp;
   }
-  var match$17;
+  var match$21;
   var exit = 0;
   if (typeof saveStatus !== "object") {
     exit = 1;
   } else {
-    match$17 = [
+    match$21 = [
       "text-red-300",
       saveStatus._0
     ];
   }
   if (exit === 1) {
-    match$17 = suggestNote !== undefined ? [
+    match$21 = suggestNote !== undefined ? [
         "text-violet-200",
         suggestNote
       ] : (
@@ -1676,7 +1030,7 @@ function KioskCourtCalib(props) {
           )
       );
   }
-  var message = match$17[1];
+  var message = match$21[1];
   var toolbar = JsxRuntime.jsxs("div", {
         children: [
           JsxRuntime.jsxs("div", {
@@ -1688,7 +1042,7 @@ function KioskCourtCalib(props) {
                                 className: "font-extrabold text-white"
                               }),
                           JsxRuntime.jsx("span", {
-                                children: match$14[0],
+                                children: match$18[0],
                                 className: "font-mono text-xs font-semibold " + (
                                   courtState.stage === "Perspective" ? "text-kiosk-accent" : "text-amber-300"
                                 )
@@ -1703,7 +1057,7 @@ function KioskCourtCalib(props) {
                       }),
                   JsxRuntime.jsx("p", {
                         children: message,
-                        className: "mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold " + match$17[0],
+                        className: "mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold " + match$21[0],
                         title: message
                       })
                 ],
@@ -1737,7 +1091,7 @@ function KioskCourtCalib(props) {
                           })
                       }),
                   JsxRuntime.jsx("button", {
-                        children: "Reset",
+                        children: "Clear all",
                         className: "flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border",
                         type: "button",
                         onClick: (function (param) {
@@ -1765,38 +1119,173 @@ function KioskCourtCalib(props) {
       });
   var tmp$1;
   if (loupeTarget !== undefined) {
-    var match$18 = loupeTarget[1];
+    var match$22 = loupeTarget[1];
     var loupeName = loupeTarget[0];
     var el = containerRef.current;
-    var match$19;
+    var match$23;
     if (el == null) {
-      match$19 = [
+      match$23 = [
         0,
         0
       ];
     } else {
       var rect = el.getBoundingClientRect();
-      var match$20 = contentBox(rect);
-      match$19 = [
-        match$20[0] - rect.left,
-        match$20[1] - rect.top
+      var match$24 = contentBox(rect);
+      match$23 = [
+        match$24[0] - rect.left,
+        match$24[1] - rect.top
       ];
     }
-    var hx = match$19[0] + match$18[0] * sc;
-    var hy = match$19[1] + match$18[1] * sc;
-    var onLeft = !(hx < 240 + 24 && hy < 240 + 64);
+    var hx = match$23[0] + match$22[0] * sc;
+    var hy = match$23[1] + match$22[1] * sc;
+    var onLeft = !(hx < loupeSize + 24 && hy < loupeSize + 64);
     var state = Core__Option.map(placed.find(function (a) {
               return a.name === loupeName;
-            }), stateOf);
+            }), KioskCourt.stateOf);
     tmp$1 = JsxRuntime.jsxs("div", {
           children: [
-            JsxRuntime.jsx("canvas", {
-                  ref: Caml_option.some(loupeCanvasRef),
-                  style: {
-                    display: "block",
-                    height: "240px",
-                    width: "240px"
-                  }
+            JsxRuntime.jsxs("div", {
+                  children: [
+                    JsxRuntime.jsx("canvas", {
+                          ref: Caml_option.some(loupeCanvasRef),
+                          style: {
+                            display: "block",
+                            height: loupeSize.toString() + "px",
+                            width: loupeSize.toString() + "px"
+                          }
+                        }),
+                    [
+                        [
+                          "Up",
+                          "Nudge up",
+                          JsxRuntime.jsx(LucideReact.ChevronUp, {
+                                size: 22,
+                                "aria-hidden": "true"
+                              }),
+                          "left-1/2 top-1 -translate-x-1/2"
+                        ],
+                        [
+                          "Down",
+                          "Nudge down",
+                          JsxRuntime.jsx(LucideReact.ChevronDown, {
+                                size: 22,
+                                "aria-hidden": "true"
+                              }),
+                          "bottom-6 left-1/2 -translate-x-1/2"
+                        ],
+                        [
+                          "Left",
+                          "Nudge left",
+                          JsxRuntime.jsx(LucideReact.ChevronLeft, {
+                                size: 22,
+                                "aria-hidden": "true"
+                              }),
+                          "left-1 top-1/2 -translate-y-1/2"
+                        ],
+                        [
+                          "Right",
+                          "Nudge right",
+                          JsxRuntime.jsx(LucideReact.ChevronRight, {
+                                size: 22,
+                                "aria-hidden": "true"
+                              }),
+                          "right-1 top-1/2 -translate-y-1/2"
+                        ]
+                      ].map(function (param) {
+                          var label = param[1];
+                          var direction = param[0];
+                          return JsxRuntime.jsx("button", {
+                                      children: param[2],
+                                      "aria-label": label,
+                                      className: "absolute flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white active:bg-white/25 " + param[3],
+                                      type: "button",
+                                      onClick: (function ($$event) {
+                                          if (isKeyClick($$event)) {
+                                            return nudge(loupeName, direction, fine);
+                                          }
+                                          
+                                        }),
+                                      onPointerDown: (function ($$event) {
+                                          $$event.preventDefault();
+                                          $$event.stopPropagation();
+                                          stopRepeat.current();
+                                          nudge(loupeName, direction, fine);
+                                          var repeat = {
+                                            contents: undefined
+                                          };
+                                          var delay = setTimeout((function () {
+                                                  repeat.contents = Caml_option.some(setInterval((function () {
+                                                              nudge(loupeName, direction, fine);
+                                                            }), 70));
+                                                }), 400);
+                                          stopRepeat.current = (function () {
+                                              clearTimeout(delay);
+                                              Core__Option.forEach(repeat.contents, (function (prim) {
+                                                      clearInterval(prim);
+                                                    }));
+                                            });
+                                        }),
+                                      onPointerUp: (function (param) {
+                                          stopRepeat.current();
+                                        }),
+                                      onPointerCancel: (function (param) {
+                                          stopRepeat.current();
+                                        }),
+                                      onPointerLeave: (function (param) {
+                                          stopRepeat.current();
+                                        })
+                                    }, label);
+                        })
+                  ],
+                  className: "pointer-events-auto relative touch-none cursor-move",
+                  onPointerDown: (function ($$event) {
+                      $$event.preventDefault();
+                      $$event.stopPropagation();
+                      capturePointer($$event);
+                      Core__Option.forEach(positionOf(loupeName), (function (point) {
+                              setLoupeDrag(function (param) {
+                                    return [
+                                            [
+                                              pointerX($$event),
+                                              pointerY($$event)
+                                            ],
+                                            point
+                                          ];
+                                  });
+                            }));
+                    }),
+                  onPointerMove: (function ($$event) {
+                      if (loupeDrag === undefined) {
+                        return ;
+                      }
+                      var match = loupeDrag[1];
+                      var py = match[1];
+                      var px = match[0];
+                      var match$1 = loupeDrag[0];
+                      $$event.stopPropagation();
+                      var match$2 = loupeDragDelta([
+                            pointerX($$event) - match$1[0],
+                            pointerY($$event) - match$1[1]
+                          ], zoom);
+                      var dy = match$2[1];
+                      var dx = match$2[0];
+                      setPlaced(function (previous) {
+                            return movedTo(previous, loupeName, [
+                                        px + dx,
+                                        py + dy
+                                      ], nativeW, nativeH);
+                          });
+                    }),
+                  onPointerUp: (function (param) {
+                      setLoupeDrag(function (param) {
+                            
+                          });
+                    }),
+                  onPointerCancel: (function (param) {
+                      setLoupeDrag(function (param) {
+                            
+                          });
+                    })
                 }),
             JsxRuntime.jsxs("div", {
                   children: [
@@ -1810,7 +1299,7 @@ function KioskCourtCalib(props) {
                             })
                         }),
                     JsxRuntime.jsx("span", {
-                          children: "×" + zoom.toString() + "  [ ]",
+                          children: "×" + zoom.toString(),
                           className: "font-mono text-xs font-semibold text-white"
                         }),
                     JsxRuntime.jsx("button", {
@@ -1820,6 +1309,20 @@ function KioskCourtCalib(props) {
                           type: "button",
                           onClick: (function (param) {
                               setZoom(stepZoom(zoom, 1));
+                            })
+                        }),
+                    JsxRuntime.jsx("button", {
+                          children: fine ? "¼px" : "1px",
+                          "aria-label": "Quarter-pixel steps",
+                          "aria-pressed": fine ? "true" : "false",
+                          className: "flex h-9 min-w-9 items-center justify-center border px-1 font-mono text-xs font-extrabold active:bg-white/10 " + (
+                            fine ? "border-kiosk-accent bg-kiosk-accent/20 text-kiosk-accent" : "border-white/30 text-white"
+                          ),
+                          type: "button",
+                          onClick: (function (param) {
+                              setFine(function (on) {
+                                    return !on;
+                                  });
                             })
                         }),
                     JsxRuntime.jsx("button", {
@@ -1841,7 +1344,7 @@ function KioskCourtCalib(props) {
                 }),
             state !== undefined ? JsxRuntime.jsxs("div", {
                     children: [
-                      state === restoredState || state === autoState ? JsxRuntime.jsxs("button", {
+                      state === KioskCourt.restoredState || state === KioskCourt.autoState ? JsxRuntime.jsxs("button", {
                               children: [
                                 JsxRuntime.jsx(LucideReact.Check, {
                                       size: 16,
@@ -1854,7 +1357,7 @@ function KioskCourtCalib(props) {
                               type: "button",
                               onClick: (function (param) {
                                   setPlaced(function (p) {
-                                        return withState(p, loupeName, anchoredState);
+                                        return KioskCourt.withState(p, loupeName, KioskCourt.anchoredState);
                                       });
                                 })
                             }) : null,
@@ -1867,14 +1370,31 @@ function KioskCourtCalib(props) {
                               "Hidden"
                             ],
                             "aria-label": "Hidden: a player covers this mark",
-                            "aria-pressed": state === occludedState ? "true" : "false",
+                            "aria-pressed": state === KioskCourt.occludedState ? "true" : "false",
                             className: "flex h-9 flex-1 items-center justify-center gap-1 border text-sm font-extrabold active:bg-white/10 " + (
-                              state === occludedState ? "border-orange-400 bg-orange-400/20 text-orange-200" : "border-white/30 text-white"
+                              state === KioskCourt.occludedState ? "border-orange-400 bg-orange-400/20 text-orange-200" : "border-white/30 text-white"
                             ),
                             type: "button",
                             onClick: (function (param) {
                                 setPlaced(function (p) {
-                                      return withState(p, loupeName, state === occludedState ? anchoredState : occludedState);
+                                      return KioskCourt.withState(p, loupeName, state === KioskCourt.occludedState ? KioskCourt.anchoredState : KioskCourt.occludedState);
+                                    });
+                              })
+                          }),
+                      JsxRuntime.jsxs("button", {
+                            children: [
+                              JsxRuntime.jsx(LucideReact.RotateCcw, {
+                                    size: 16,
+                                    "aria-hidden": "true"
+                                  }),
+                              "Reset"
+                            ],
+                            "aria-label": "Reset: this corner is inferred from the others again",
+                            className: "flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10",
+                            type: "button",
+                            onClick: (function (param) {
+                                setPlaced(function (p) {
+                                      return unanchored(p, loupeName);
                                     });
                               })
                           })
@@ -1891,19 +1411,24 @@ function KioskCourtCalib(props) {
   }
   return JsxRuntime.jsxs("div", {
               children: [
-                JsxRuntime.jsx("video", {
-                      ref: Caml_option.some(loupeVideoRef),
-                      className: "pointer-events-none absolute left-0 top-0 h-px w-px opacity-0",
-                      autoPlay: true,
-                      muted: true,
-                      playsInline: true
-                    }),
+                still !== undefined ? JsxRuntime.jsx("img", {
+                        ref: Caml_option.some(loupeVideoRef),
+                        className: "pointer-events-none absolute left-0 top-0 h-px w-px opacity-0",
+                        alt: "",
+                        src: still.url
+                      }) : JsxRuntime.jsx("video", {
+                        ref: Caml_option.some(loupeVideoRef),
+                        className: "pointer-events-none absolute left-0 top-0 h-px w-px opacity-0",
+                        autoPlay: true,
+                        muted: true,
+                        playsInline: true
+                      }),
                 JsxRuntime.jsxs("svg", {
                       children: [
                         JsxRuntime.jsxs("svg", {
                               children: [
-                                segments.map(function (param, index) {
-                                      var match = projectSegment(fit, param[0], param[1]);
+                                KioskCourt.segments.map(function (param, index) {
+                                      var match = KioskCourt.projectSegment(fit, param[0], param[1]);
                                       if (match === undefined) {
                                         return null;
                                       }
@@ -1984,7 +1509,7 @@ function KioskCourtCalib(props) {
                                       })
                                 ]
                               }) : null,
-                        anchors.map(function (param) {
+                        KioskCourt.anchors.map(function (param) {
                               var name = param[0];
                               var match = positionOf(name);
                               if (match === undefined) {
@@ -1998,16 +1523,16 @@ function KioskCourtCalib(props) {
                               var isSelected = Caml_obj.equal(selected, name);
                               var placedState = Core__Option.map(placed.find(function (a) {
                                         return a.name === name;
-                                      }), stateOf);
+                                      }), KioskCourt.stateOf);
                               var colour = placedState !== undefined ? (
-                                  placedState === occludedState ? "#fb923c" : (
-                                      placedState === restoredState ? "#93c5fd" : (
-                                          placedState === autoState ? "#c4b5fd" : "#bef264"
+                                  placedState === KioskCourt.occludedState ? "#fb923c" : (
+                                      placedState === KioskCourt.restoredState ? "#93c5fd" : (
+                                          placedState === KioskCourt.autoState ? "#c4b5fd" : "#bef264"
                                         )
                                     )
                                 ) : "#bef264";
                               var dash = placedState !== undefined ? (
-                                  placedState === occludedState ? (2 / sc).toString() : ""
+                                  placedState === KioskCourt.occludedState ? (2 / sc).toString() : ""
                                 ) : (5 / sc).toString();
                               var tick = function (dx, dy, key, halo) {
                                 return JsxRuntime.jsx("line", {
@@ -2090,9 +1615,18 @@ function KioskCourtCalib(props) {
                                                       setSelected(function (param) {
                                                             return name;
                                                           });
-                                                      setDragging(function (param) {
-                                                            return name;
-                                                          });
+                                                      grab.current = {
+                                                        name: name,
+                                                        start: [
+                                                          pointerX($$event),
+                                                          pointerY($$event)
+                                                        ],
+                                                        from: [
+                                                          x,
+                                                          y
+                                                        ],
+                                                        moving: false
+                                                      };
                                                     }),
                                                   cx: x.toString(),
                                                   cy: y.toString(),
@@ -2101,13 +1635,13 @@ function KioskCourtCalib(props) {
                                                   stroke: "none"
                                                 }),
                                             JsxRuntime.jsx("text", {
-                                                  children: anchorLabel(name) + (
+                                                  children: KioskCourt.anchorLabel(name) + (
                                                     isSuggested ? " +LENS" : ""
                                                   ) + (
                                                     placedState !== undefined ? (
-                                                        placedState === restoredState ? " ?" : (
-                                                            placedState === autoState ? " AI" : (
-                                                                placedState === occludedState ? " HIDDEN" : ""
+                                                        placedState === KioskCourt.restoredState ? " ?" : (
+                                                            placedState === KioskCourt.autoState ? " AI" : (
+                                                                placedState === KioskCourt.occludedState ? " HIDDEN" : ""
                                                               )
                                                           )
                                                       ) : ""
@@ -2148,93 +1682,165 @@ function KioskCourtCalib(props) {
               ref: Caml_option.some(containerRef),
               className: "absolute inset-0 z-20 touch-none select-none",
               onPointerMove: (function ($$event) {
-                  if (dragging !== undefined) {
-                    var clientX = $$event.clientX;
-                    var clientY = $$event.clientY;
+                  var g = grab.current;
+                  if (g !== undefined) {
+                    var clientX = pointerX($$event);
+                    var clientY = pointerY($$event);
                     var el = containerRef.current;
                     if (el == null) {
                       return ;
                     }
+                    var delta_0 = clientX - g.start[0];
+                    var delta_1 = clientY - g.start[1];
+                    var delta = [
+                      delta_0,
+                      delta_1
+                    ];
+                    if (!(g.moving || pastSlop(delta))) {
+                      return ;
+                    }
+                    if (!g.moving) {
+                      g.moving = true;
+                      setDragging(function (param) {
+                            return g.name;
+                          });
+                    }
                     var match = contentBox(el.getBoundingClientRect());
-                    var x = Math.max(0, Math.min(nativeW, (clientX - match[0]) / match[2] * nativeW));
-                    var y = Math.max(0, Math.min(nativeH, (clientY - match[1]) / match[3] * nativeH));
+                    var point = draggedTo(g.from, delta, nativeW / Math.max(match[2], 1));
                     return setPlaced(function (previous) {
-                                var match = previous.find(function (a) {
-                                      return a.name === dragging;
-                                    });
-                                if (match !== undefined) {
-                                  return previous.map(function (a) {
-                                              if (a.name !== dragging) {
-                                                return a;
-                                              }
-                                              var newrecord = Caml_obj.obj_dup(a);
-                                              newrecord.state = stateOf(a) === occludedState ? occludedState : anchoredState;
-                                              newrecord.y = y;
-                                              newrecord.x = x;
-                                              return newrecord;
-                                            });
-                                } else {
-                                  return previous.concat([{
-                                                name: dragging,
-                                                x: x,
-                                                y: y,
-                                                state: anchoredState
-                                              }]);
-                                }
+                                return movedTo(previous, g.name, point, nativeW, nativeH);
                               });
                   }
                   
                 }),
               onPointerUp: (function (param) {
-                  setDragging(function (param) {
-                        
-                      });
+                  release();
+                }),
+              onPointerCancel: (function (param) {
+                  release();
                 }),
               onPointerLeave: (function (param) {
-                  setDragging(function (param) {
-                        
-                      });
+                  release();
                 })
             });
 }
 
+var cornersStorageKey = KioskCourt.cornersStorageKey;
+
+var halfWid = KioskCourt.halfWid;
+
+var halfLen = KioskCourt.halfLen;
+
+var kitchenDepth = KioskCourt.kitchenDepth;
+
+var anchors = KioskCourt.anchors;
+
+var worldOf = KioskCourt.worldOf;
+
+var anchorLabel = KioskCourt.anchorLabel;
+
+var segments = KioskCourt.segments;
+
+var solveHomography = KioskCourt.solveHomography;
+
+var projectHomogeneous = KioskCourt.projectHomogeneous;
+
+var wEps = KioskCourt.wEps;
+
+var projectVisible = KioskCourt.projectVisible;
+
+var projectSegment = KioskCourt.projectSegment;
+
+var projectWith = KioskCourt.projectWith;
+
+var anchoredState = KioskCourt.anchoredState;
+
+var occludedState = KioskCourt.occludedState;
+
+var restoredState = KioskCourt.restoredState;
+
+var autoState = KioskCourt.autoState;
+
+var stateOf = KioskCourt.stateOf;
+
+var withState = KioskCourt.withState;
+
+var storageKey = KioskCourt.storageKey;
+
+var deviceCourts = KioskCourt.deviceCourts;
+
+var cameraViewKey = KioskCourt.cameraViewKey;
+
+var storedRaw = KioskCourt.storedRaw;
+
+var storedFrameSize = KioskCourt.storedFrameSize;
+
+var loadStoredPlaced = KioskCourt.loadStoredPlaced;
+
+var storePlaced = KioskCourt.storePlaced;
+
+var deviceMoved = KioskCourt.deviceMoved;
+
+var headroomFrac = KioskCourt.headroomFrac;
+
+var sideFrac = KioskCourt.sideFrac;
+
+var footFrac = KioskCourt.footFrac;
+
+var minCropFrac = KioskCourt.minCropFrac;
+
+var defaultPairs = KioskCourt.defaultPairs;
+
+var defaultFit = KioskCourt.defaultFit;
+
+var area2 = KioskCourt.area2;
+
+var worldMinArea2 = KioskCourt.worldMinArea2;
+
+var imageMinShape = KioskCourt.imageMinShape;
+
+var imageMinSpanPx = KioskCourt.imageMinSpanPx;
+
+var tripleSign = KioskCourt.tripleSign;
+
+var hasAffineBasis = KioskCourt.hasAffineBasis;
+
+var hasPerspectiveBasis = KioskCourt.hasPerspectiveBasis;
+
+var solveAffine = KioskCourt.solveAffine;
+
+var courtFit = KioskCourt.courtFit;
+
+var handlePosition = KioskCourt.handlePosition;
+
+var cropRegion = KioskCourt.cropRegion;
+
+var solvePayload = KioskCourt.solvePayload;
+
+var payloadKey = KioskCourt.payloadKey;
+
+var lensAnchorsNeeded = KioskCourt.lensAnchorsNeeded;
+
+var mat3 = KioskCourt.mat3;
+
+var lensProject = KioskCourt.lensProject;
+
+var lensPolylines = KioskCourt.lensPolylines;
+
+var lensSuggestions = KioskCourt.lensSuggestions;
+
 var loupeCss = 240;
 
-var halfWid = 3.05;
+var loupeChrome = 104;
 
-var halfLen = 6.705;
+var loupeMin = 120;
 
-var kitchenDepth = 2.13;
-
-var wEps = 0.01;
-
-var headroomFrac = 0.6;
-
-var sideFrac = 0.12;
-
-var footFrac = 0.10;
-
-var minCropFrac = 0.15;
-
-var worldMinArea2 = 1.0;
-
-var imageMinShape = 0.04;
-
-var imageMinSpanPx = 8;
-
-var lensAnchorsNeeded = 6;
+var dragSlop = 8;
 
 var make = KioskCourtCalib;
 
 export {
   cornersStorageKey ,
-  loupeStorageKey ,
-  loupeCss ,
-  zoomSteps ,
-  loadZoom ,
-  stepZoom ,
-  isSelfTarget ,
-  grabFrame ,
   halfWid ,
   halfLen ,
   kitchenDepth ,
@@ -2254,8 +1860,14 @@ export {
   autoState ,
   stateOf ,
   withState ,
+  storageKey ,
+  deviceCourts ,
+  cameraViewKey ,
+  storedRaw ,
+  storedFrameSize ,
   loadStoredPlaced ,
   storePlaced ,
+  deviceMoved ,
   headroomFrac ,
   sideFrac ,
   footFrac ,
@@ -2280,6 +1892,30 @@ export {
   lensProject ,
   lensPolylines ,
   lensSuggestions ,
+  loupeStorageKey ,
+  loupeCss ,
+  loupeChrome ,
+  loupeMin ,
+  zoomSteps ,
+  loadZoom ,
+  stepZoom ,
+  nudgeStep ,
+  nudgeDelta ,
+  loupeDragDelta ,
+  movedTo ,
+  unanchored ,
+  dragSlop ,
+  pastSlop ,
+  draggedTo ,
+  nudged ,
+  isSelfTarget ,
+  pointerX ,
+  pointerY ,
+  capturePointer ,
+  isKeyClick ,
+  grabFrame ,
+  sourceWidth ,
+  sourceHeight ,
   make ,
 }
 /* react Not a pure module */

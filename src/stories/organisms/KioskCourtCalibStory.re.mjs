@@ -27,7 +27,7 @@ function KioskCourtCalibStory(props) {
         };
       });
   var match = React.useState(function () {
-        return StoryFixturesServices.courtStream(anchors === "kitchenOnly" ? StoryFixturesServices.closeCamera : StoryFixturesServices.baselineCamera);
+        return StoryFixturesServices.courtStream(anchors === "kitchenOnly" ? StoryFixturesServices.closeCamera : StoryFixturesServices.baselineCamera, undefined, undefined, undefined);
       });
   var stream = match[0];
   React.useEffect((function () {
@@ -70,7 +70,14 @@ function KioskCourtCalibStory(props) {
                               playsInline: true
                             }),
                         JsxRuntime.jsx(KioskCourtCalib.make, {
-                              stream: Caml_option.some(stream),
+                              feed: {
+                                TAG: "Live",
+                                _0: stream
+                              },
+                              view: {
+                                TAG: "CameraView",
+                                _0: ""
+                              },
                               toolbarHost: match$1[0],
                               onDone: onDone
                             })

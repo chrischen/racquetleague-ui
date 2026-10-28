@@ -49,7 +49,7 @@ let make = (
         playsInline=true
         className="absolute inset-0 h-full w-full object-contain"
       />
-      <KioskCourtCalib stream=Some(stream) toolbarHost onDone />
+      <KioskCourtCalib feed=Some(KioskCourtCalib.Live(stream)) view=KioskCourt.CameraView("") toolbarHost onDone />
     </div>
   </div>
 }

@@ -42,13 +42,46 @@ const reticle = async (root: HTMLElement, label: string) =>
     return target;
   });
 
+// A reticle's centre on screen (where its point is).
+const reticleCentre = (target: Element) => {
+  const box = target.getBoundingClientRect();
+  return { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
+};
+
+// A drag moves the point by the finger's travel: pressed on the point, let go
+// over (x, y).
 const drag = async (root: HTMLElement, label: string, x: number, y: number) => {
   const target = await reticle(root, label);
   const svg = must(root.querySelector("svg"), "calibration overlay");
   const surface = must(svg.parentElement, "overlay surface");
-  fireEvent.pointerDown(target);
+  fireEvent.pointerDown(target, reticleCentre(target));
   fireEvent.pointerMove(surface, toClient(svg, x, y));
   fireEvent.pointerUp(surface);
+};
+
+/** A tap selects a corner without moving it — even off-centre on its touch
+ * target and with the finger wobbling a few pixels; a mark comes off with
+ * Remove (or ⌫), and the corner rides the fit again. */
+export const TapAndRemove: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const svg = must(canvasElement.querySelector("svg"), "calibration overlay");
+    const surface = must(svg.parentElement, "overlay surface");
+    const target = await reticle(canvasElement, "FAR L");
+    const at = reticleCentre(target);
+    fireEvent.pointerDown(target, { clientX: at.clientX + 14, clientY: at.clientY - 10 });
+    fireEvent.pointerMove(surface, { clientX: at.clientX + 17, clientY: at.clientY - 7 });
+    fireEvent.pointerUp(surface);
+    await expect(canvas.getByRole("button", { name: "Anchor 4 more" })).toBeDisabled();
+    await drag(canvasElement, "FAR L", 735, 318);
+    await expect(await canvas.findByRole("button", { name: "Anchor 3 more" })).toBeInTheDocument();
+    await userEvent.click(await canvas.findByRole("button", { name: /^Remove/ }));
+    await expect(await canvas.findByRole("button", { name: "Anchor 4 more" })).toBeInTheDocument();
+    await drag(canvasElement, "FAR L", 735, 318);
+    await expect(await canvas.findByRole("button", { name: "Anchor 3 more" })).toBeInTheDocument();
+    await userEvent.keyboard("{Backspace}");
+    await expect(await canvas.findByRole("button", { name: "Anchor 4 more" })).toBeInTheDocument();
+  },
 };
 
 /** First setup: nothing anchored, so every reticle rides the default fit
@@ -119,7 +152,7 @@ export const RestoredCorners: Story = {
       const far = await reticle(canvasElement, "FAR L");
       const box = far.getBoundingClientRect();
       fireEvent.pointerDown(far, { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 });
-      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 3, clientY: box.y + box.height / 2 + 2 });
+      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 12, clientY: box.y + box.height / 2 + 9 });
       fireEvent.pointerUp(surface);
       await waitFor(async () => expect(await labelOf("FAR L")).toBe("FAR L"));
       void svg;
@@ -165,7 +198,7 @@ export const SuggestedCorners: Story = {
       const far = await reticle(canvasElement, "FAR L");
       const box = far.getBoundingClientRect();
       fireEvent.pointerDown(far, { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 });
-      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 3, clientY: box.y + box.height / 2 + 2 });
+      fireEvent.pointerMove(surface, { clientX: box.x + box.width / 2 + 12, clientY: box.y + box.height / 2 + 9 });
       fireEvent.pointerUp(surface);
       await waitFor(async () => expect(await labelOf("FAR L")).toBe("FAR L"));
       await userEvent.click(canvas.getByRole("button", { name: /^Confirm court/ }));
@@ -192,6 +225,69 @@ export const Magnifier: Story = {
     fireEvent.pointerUp(must(must(canvasElement.querySelector("svg"), "calibration overlay").parentElement, "overlay surface"));
     await userEvent.click(await canvas.findByRole("button", { name: "Zoom in" }));
     await expect(await canvas.findByText(/×12/)).toBeVisible();
+  },
+};
+
+// A reticle's centre in native px (its touch target sits on the point).
+const centre = async (root: HTMLElement, label: string) => {
+  const target = await reticle(root, label);
+  return { x: Number(target.getAttribute("cx")), y: Number(target.getAttribute("cy")) };
+};
+
+// Selects a reticle the way a tap does, opening the magnifier on it.
+const select = async (root: HTMLElement, label: string) => {
+  const surface = must(must(root.querySelector("svg"), "calibration overlay").parentElement, "overlay surface");
+  fireEvent.pointerDown(await reticle(root, label));
+  fireEvent.pointerUp(surface);
+};
+
+// One tap on a loupe button (the arrows act on the press).
+const tap = (button: HTMLElement) => {
+  fireEvent.pointerDown(button);
+  fireEvent.pointerUp(button);
+};
+
+/** The magnifier's arrows step the selected point by one native pixel (¼
+ * with the quarter-pixel toggle), and the arrow keys do the same (⌥ for a
+ * quarter): a nudged point is anchored, like a dragged one. */
+export const NudgeArrows: Story = {
+  args: { anchors: "wholeCourt" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const labelOf = async (name: string) =>
+      (await reticle(canvasElement, name)).parentElement?.querySelector("text")?.textContent;
+    await select(canvasElement, "NET R");
+    const start = await centre(canvasElement, "NET R");
+    tap(await canvas.findByRole("button", { name: "Nudge right" }));
+    await waitFor(async () => expect((await centre(canvasElement, "NET R")).x).toBeCloseTo(start.x + 1, 5));
+    await expect(await labelOf("NET R")).toBe("NET R");
+    await userEvent.click(canvas.getByRole("button", { name: "Quarter-pixel steps" }));
+    tap(canvas.getByRole("button", { name: "Nudge down" }));
+    await waitFor(async () => expect((await centre(canvasElement, "NET R")).y).toBeCloseTo(start.y + 0.25, 5));
+    await userEvent.keyboard("{ArrowLeft}");
+    await waitFor(async () => expect((await centre(canvasElement, "NET R")).x).toBeCloseTo(start.x, 5));
+  },
+};
+
+/** Dragging inside the magnifier pans the frame under its crosshair: the
+ * frame follows the finger, so the point moves the other way by the drag over
+ * the zoom (16 screen px at ×8 = 2 native px). */
+export const LoupeDrag: Story = {
+  args: { anchors: "wholeCourt" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await select(canvasElement, "NET R");
+    await canvas.findByRole("button", { name: "Close magnifier" });
+    const start = await centre(canvasElement, "NET R");
+    const loupe = must(canvasElement.querySelector("canvas")?.parentElement, "magnifier");
+    fireEvent.pointerDown(loupe, { clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(loupe, { clientX: 116, clientY: 92 });
+    fireEvent.pointerUp(loupe);
+    await waitFor(async () => {
+      const now = await centre(canvasElement, "NET R");
+      expect(now.x).toBeCloseTo(start.x - 2, 5);
+      expect(now.y).toBeCloseTo(start.y + 1, 5);
+    });
   },
 };
 
