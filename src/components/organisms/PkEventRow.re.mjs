@@ -3,7 +3,6 @@
 import * as I18n from "../../lib/I18n.re.mjs";
 import * as Util from "../shared/Util.re.mjs";
 import * as React from "react";
-import * as Rating from "../../lib/Rating.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as EventTag from "../atoms/EventTag.re.mjs";
 import * as DateFns from "date-fns";
@@ -18,6 +17,7 @@ import * as Core from "@linaria/core";
 import * as ConfirmDialog from "../molecules/ConfirmDialog.re.mjs";
 import * as FramerMotion from "framer-motion";
 import * as RelayRuntime from "relay-runtime";
+import * as CancelDeadline from "../shared/CancelDeadline.re.mjs";
 import * as UseProfileGate from "../../helpers/UseProfileGate.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
 import * as ResponsiveTooltip from "../molecules/ResponsiveTooltip.re.mjs";
@@ -382,6 +382,7 @@ function PkEventRow(props) {
   var waitlistCount = __waitlistCount !== undefined ? __waitlistCount : 0;
   var match = use(props.event);
   var viewerRsvpStatus = match.viewerRsvpStatus;
+  var topCourtDupr = match.topCourtDupr;
   var title = match.title;
   var timezone = match.timezone;
   var tags = match.tags;
@@ -532,35 +533,6 @@ function PkEventRow(props) {
           id: __id
         }, undefined, undefined, undefined, undefined, undefined, undefined);
   };
-  var confirmedRsvpNodes = Core__Array.filterMap(Core__Array.filterMap(Core__Option.getOr(Core__Option.flatMap(rsvps, (function (r) {
-                        return r.edges;
-                      })), []), (function (e) {
-                return e;
-              })), (function (e) {
-            return e.node;
-          })).filter(function (n) {
-        if (n.listType === undefined) {
-          return true;
-        } else {
-          return Caml_obj.equal(n.listType, 0);
-        }
-      });
-  var mus = confirmedRsvpNodes.map(function (n) {
-            return Core__Option.getOr(Core__Option.flatMap(n.rating, (function (r) {
-                              return r.mu;
-                            })), 25.0);
-          }).toSorted(function (a, b) {
-          return b - a;
-        }).slice(0, 6);
-  var avgDupr;
-  if (mus.length === 0) {
-    avgDupr = undefined;
-  } else {
-    var avg = Core__Array.reduce(mus, 0, (function (a, b) {
-            return a + b;
-          })) / mus.length;
-    avgDupr = Rating.guessDupr(avg);
-  }
   var deadlinePassed = Core__Option.getOr(Core__Option.flatMap(startDate, (function (sd) {
               return Core__Option.map(cancelDeadline, (function (ms) {
                             return DifferenceInMinutes.differenceInMinutes(new Date(DateFns.getTime(Util.Datetime.toDate(sd)) - ms), new Date()) <= 0;
@@ -588,13 +560,29 @@ function PkEventRow(props) {
     }
     
   }
+  var viewerJoinTime = Core__Option.flatMap(viewer, (function (viewer) {
+          return Core__Option.flatMap(Core__Array.findMap(Core__Option.getOr(Core__Option.flatMap(rsvps, (function (r) {
+                                    return r.edges;
+                                  })), []), (function (edge) {
+                            return Core__Option.filter(Core__Option.flatMap(edge, (function (edge) {
+                                              return edge.node;
+                                            })), (function (node) {
+                                          return Core__Option.mapOr(node.user, false, (function (u) {
+                                                        return u.id === viewer.id;
+                                                      }));
+                                        }));
+                          })), (function (node) {
+                        return node.joinTime;
+                      }));
+        }));
+  var leaveLocked = CancelDeadline.leaveLocked(deadlinePassed, Caml_obj.equal(viewerRsvpStatus$1, "Confirmed"), viewerJoinTime);
   var handleActionClick = function (param) {
     if (viewerRsvpStatus$1 !== undefined) {
       if (viewerRsvpStatus$1 === "Invited") {
         return setShowDecline(function (param) {
                     return true;
                   });
-      } else if (!deadlinePassed) {
+      } else if (!leaveLocked) {
         if (waitlistCount > 0) {
           return setShowLeaveConfirm(function (param) {
                       return true;
@@ -612,12 +600,12 @@ function PkEventRow(props) {
     }
   };
   var isInEvent = viewerRsvpStatus$1 !== undefined;
-  var actionBg = isInEvent && deadlinePassed ? "bg-gray-200 dark:bg-[#3a3b40]" : (
+  var actionBg = isInEvent && leaveLocked ? "bg-gray-200 dark:bg-[#3a3b40]" : (
       isInEvent ? "bg-[#e8907e]" : (
           isFull ? "bg-gray-200 dark:bg-[#3a3b40]" : "bg-[#bdf25d]"
         )
     );
-  var actionTextColor = isInEvent && deadlinePassed ? "text-gray-400 dark:text-gray-500" : (
+  var actionTextColor = isInEvent && leaveLocked ? "text-gray-400 dark:text-gray-500" : (
       isInEvent ? "text-white" : (
           isFull ? "text-gray-600 dark:text-gray-300" : "text-black"
         )
@@ -790,6 +778,8 @@ function PkEventRow(props) {
                             return setShowDecline(function (param) {
                                         return true;
                                       });
+                          } else if (leaveLocked) {
+                            return ;
                           } else if (waitlistCount > 0) {
                             return setShowLeaveConfirm(function (param) {
                                         return true;
@@ -944,7 +934,7 @@ function PkEventRow(props) {
                                                 status: status,
                                                 shadow: isShadow
                                               }),
-                                          Core__Option.getOr(Core__Option.map(avgDupr, (function (v) {
+                                          Core__Option.getOr(Core__Option.map(topCourtDupr, (function (v) {
                                                       return JsxRuntime.jsx(PkEventRow$DuprBadge, {
                                                                   value: v,
                                                                   size: "sm"
@@ -955,7 +945,7 @@ function PkEventRow(props) {
                                       }),
                                   JsxRuntime.jsxs("div", {
                                         children: [
-                                          Core__Option.getOr(Core__Option.map(avgDupr, (function (v) {
+                                          Core__Option.getOr(Core__Option.map(topCourtDupr, (function (v) {
                                                       return JsxRuntime.jsx(PkEventRow$DuprBadge, {
                                                                   value: v,
                                                                   size: "md"

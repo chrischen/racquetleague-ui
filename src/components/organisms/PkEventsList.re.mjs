@@ -11,7 +11,6 @@ import * as PkEventRow from "./PkEventRow.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
-import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as DrawerContext from "../shared/DrawerContext.re.mjs";
@@ -23,6 +22,7 @@ import * as EventsListUtils from "../shared/EventsListUtils.re.mjs";
 import * as PkEventsDayFeed from "./PkEventsDayFeed.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
+import * as EventLevelFilter from "../shared/EventLevelFilter.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as LocationFilterControl from "../molecules/LocationFilterControl.re.mjs";
@@ -374,15 +374,10 @@ function PkEventsList(props) {
   var hasPrevious = pageInfo.hasPreviousPage;
   var ctx = DrawerContext.use();
   var selectedDate = EventsListUtils.Filter.selectedDate(Router.ImmSearchParams.fromSearchParams(searchParams));
-  var minimumLevel = Core__Option.flatMap(Router.ImmSearchParams.get(Router.ImmSearchParams.fromSearchParams(searchParams), "level"), Core__Float.fromString);
-  var onMinimumLevelChange = function (value) {
+  var levelFilter = EventLevelFilter.ofParam(Router.ImmSearchParams.get(Router.ImmSearchParams.fromSearchParams(searchParams), EventLevelFilter.paramKey));
+  var onLevelChange = function (value) {
     setSearchParams(function (prevParams) {
-          if (value !== undefined) {
-            prevParams.set("level", value.toString());
-          } else {
-            prevParams.delete("level");
-          }
-          return prevParams;
+          return EventLevelFilter.write(prevParams, value);
         });
   };
   var onShowOpenOnlyChange = function (value) {
@@ -575,8 +570,8 @@ function PkEventsList(props) {
               eventFilters: {
                 showOpenOnly: showOpenOnly,
                 onShowOpenOnlyChange: onShowOpenOnlyChange,
-                minimumLevel: minimumLevel,
-                onMinimumLevelChange: onMinimumLevelChange
+                level: levelFilter,
+                onLevelChange: onLevelChange
               }
             })) : undefined;
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {

@@ -6,12 +6,21 @@ module Types = {
 
   @live type createEventInput = RelaySchemaAssets_graphql.input_CreateEventInput
   @live
-  type rec response_updateEvent_event = {
+  type rec response_updateEvent_errors = {
+    message: string,
+  }
+  @live
+  and response_updateEvent_event = {
     details: option<string>,
     @live id: string,
+    maxRsvps: option<int>,
+    minRating: option<float>,
+    tags: option<array<string>>,
+    title: option<string>,
   }
   @live
   and response_updateEvent = {
+    errors: option<array<response_updateEvent_errors>>,
     event: option<response_updateEvent_event>,
   }
   @live
@@ -140,6 +149,52 @@ v1 = [
             "kind": "ScalarField",
             "name": "details",
             "storageKey": null
+          },
+          {
+            "alias": null,
+            "args": null,
+            "kind": "ScalarField",
+            "name": "title",
+            "storageKey": null
+          },
+          {
+            "alias": null,
+            "args": null,
+            "kind": "ScalarField",
+            "name": "tags",
+            "storageKey": null
+          },
+          {
+            "alias": null,
+            "args": null,
+            "kind": "ScalarField",
+            "name": "maxRsvps",
+            "storageKey": null
+          },
+          {
+            "alias": null,
+            "args": null,
+            "kind": "ScalarField",
+            "name": "minRating",
+            "storageKey": null
+          }
+        ],
+        "storageKey": null
+      },
+      {
+        "alias": null,
+        "args": null,
+        "concreteType": "Error",
+        "kind": "LinkedField",
+        "name": "errors",
+        "plural": true,
+        "selections": [
+          {
+            "alias": null,
+            "args": null,
+            "kind": "ScalarField",
+            "name": "message",
+            "storageKey": null
           }
         ],
         "storageKey": null
@@ -166,12 +221,12 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "ec3fda533cf1913f425506c306e1bd8a",
+    "cacheID": "167b52c156ed1b7c5ac378d318abad36",
     "id": null,
     "metadata": {},
     "name": "PkEventPageUpdateEventMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventPageUpdateEventMutation(\n  $eventId: ID!\n  $input: CreateEventInput!\n) {\n  updateEvent(eventId: $eventId, input: $input) {\n    event {\n      id\n      details\n    }\n  }\n}\n"
+    "text": "mutation PkEventPageUpdateEventMutation(\n  $eventId: ID!\n  $input: CreateEventInput!\n) {\n  updateEvent(eventId: $eventId, input: $input) {\n    event {\n      id\n      details\n      title\n      tags\n      maxRsvps\n      minRating\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })() `)

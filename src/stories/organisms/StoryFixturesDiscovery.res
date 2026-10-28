@@ -176,6 +176,9 @@ type eventMock = {
   cancelDeadline: Js.Null.t<int>,
   // What the server answers for the signed-in viewer (Event.viewerRsvpStatus).
   viewerRsvpStatus: Js.Null.t<string>,
+  // The measured level (Event.topCourtDupr): the top six going players'
+  // average, DUPR scale; null with no rated player going.
+  topCourtDupr: Js.Null.t<float>,
 }
 
 // Who is on an event, in join order: a roster player by index, or the viewer.
@@ -250,6 +253,25 @@ let event = (
       }
     )
   }
+  // As the server measures it (TopCourt): the going list (join order, up to
+  // the capacity), the rated among them, the six strongest averaged.
+  let rsvps = joiners->Array.map(rsvp)
+  let going =
+    rsvps
+    ->Array.filter(r => r.listType == Js.Null.return(0))
+    ->Array.slice(~start=0, ~end=max->Option.getOr(rsvps->Array.length))
+  let topCourt =
+    going
+    ->Array.filterMap(r => r.rating->Js.Null.toOption->Option.map(rating => rating.mu))
+    ->Array.toSorted((a, b) => b -. a)
+    ->Array.slice(~start=0, ~end=6)
+  let topCourtDupr =
+    topCourt->Array.length == 0
+      ? None
+      : Some(
+          (topCourt->Array.reduce(0., (a, b) => a +. b) /. Float.fromInt(topCourt->Array.length))
+            ->Rating.guessDupr,
+        )
   {
     id,
     title,
@@ -259,13 +281,14 @@ let event = (
     location: venue,
     club: club->Js.Null.fromOption,
     maxRsvps: max->Js.Null.fromOption,
-    rsvps: StoryFixturesEvent.connection(joiners->Array.map(rsvp)),
+    rsvps: StoryFixturesEvent.connection(rsvps),
     shadow,
     listed,
     deleted: deleted->Js.Null.fromOption,
     tags,
     cancelDeadline: cancelHours->Option.map(h => h * 3600000)->Js.Null.fromOption,
     viewerRsvpStatus: viewerRsvpStatus->Js.Null.fromOption,
+    topCourtDupr: topCourtDupr->Js.Null.fromOption,
   }
 }
 

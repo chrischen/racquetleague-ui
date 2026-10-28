@@ -6,10 +6,11 @@ import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as ReactRelay from "react-relay";
 import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 
-function makeRefetchVariables(after, afterDate, availabilityByLocation, availabilityFromDate, availabilityLocationId, availabilityToDate, before, first, level, slug, token) {
+function makeRefetchVariables(after, afterDate, allLevel, availabilityByLocation, availabilityFromDate, availabilityLocationId, availabilityToDate, before, first, level, slug, token) {
   return {
           after: after,
           afterDate: afterDate,
+          allLevel: allLevel,
           availabilityByLocation: availabilityByLocation,
           availabilityFromDate: availabilityFromDate,
           availabilityLocationId: availabilityLocationId,
@@ -78,126 +79,136 @@ v1 = {
 v2 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "availabilityByLocation"
+  "name": "allLevel"
 },
 v3 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "availabilityFromDate"
+  "name": "availabilityByLocation"
 },
 v4 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "availabilityLocationId"
+  "name": "availabilityFromDate"
 },
 v5 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "availabilityToDate"
+  "name": "availabilityLocationId"
 },
 v6 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "before"
+  "name": "availabilityToDate"
 },
 v7 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "first"
+  "name": "before"
 },
 v8 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "level"
+  "name": "first"
 },
 v9 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "slug"
+  "name": "level"
 },
 v10 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "token"
+  "name": "slug"
 },
 v11 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "token"
+},
+v12 = {
   "kind": "Variable",
   "name": "clubSlug",
   "variableName": "slug"
 },
-v12 = {
+v13 = {
   "kind": "Variable",
   "name": "fromDate",
   "variableName": "availabilityFromDate"
 },
-v13 = {
+v14 = {
   "kind": "Variable",
   "name": "locationId",
   "variableName": "availabilityLocationId"
 },
-v14 = {
+v15 = {
   "kind": "Variable",
   "name": "toDate",
   "variableName": "availabilityToDate"
 },
-v15 = [
+v16 = [
   {
     "kind": "Variable",
     "name": "slug",
     "variableName": "slug"
   }
 ],
-v16 = {
+v17 = {
   "kind": "Variable",
   "name": "after",
   "variableName": "after"
 },
-v17 = {
+v18 = {
   "kind": "Variable",
   "name": "afterDate",
   "variableName": "afterDate"
 },
-v18 = {
+v19 = {
+  "kind": "Variable",
+  "name": "allLevel",
+  "variableName": "allLevel"
+},
+v20 = {
   "kind": "Variable",
   "name": "before",
   "variableName": "before"
 },
-v19 = {
+v21 = {
   "kind": "Variable",
   "name": "first",
   "variableName": "first"
 },
-v20 = {
+v22 = {
   "kind": "Variable",
   "name": "level",
   "variableName": "level"
 },
-v21 = {
+v23 = {
   "kind": "Variable",
   "name": "token",
   "variableName": "token"
 },
-v22 = {
+v24 = {
   "kind": "Literal",
   "name": "first",
   "value": 100
-},
-v23 = [
-  (v22/*: any*/)
-],
-v24 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
 },
 v25 = [
   (v24/*: any*/)
 ],
 v26 = {
   "alias": null,
-  "args": (v23/*: any*/),
+  "args": null,
+  "kind": "ScalarField",
+  "name": "id",
+  "storageKey": null
+},
+v27 = [
+  (v26/*: any*/)
+],
+v28 = {
+  "alias": null,
+  "args": (v25/*: any*/),
   "concreteType": "ClubConnection",
   "kind": "LinkedField",
   "name": "clubs",
@@ -218,7 +229,7 @@ v26 = {
           "kind": "LinkedField",
           "name": "node",
           "plural": false,
-          "selections": (v25/*: any*/),
+          "selections": (v27/*: any*/),
           "storageKey": null
         }
       ],
@@ -227,38 +238,38 @@ v26 = {
   ],
   "storageKey": "clubs(first:100)"
 },
-v27 = {
+v29 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "lineUsername",
   "storageKey": null
 },
-v28 = {
+v30 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "email",
   "storageKey": null
 },
-v29 = {
+v31 = {
   "kind": "Literal",
   "name": "activityId",
   "value": "Activity_414afb54-03e9-11ef-bcea-2b738de6ea61"
 },
-v30 = [
-  (v29/*: any*/),
-  (v12/*: any*/),
-  (v14/*: any*/)
+v32 = [
+  (v31/*: any*/),
+  (v13/*: any*/),
+  (v15/*: any*/)
 ],
-v31 = {
+v33 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "localDate",
   "storageKey": null
 },
-v32 = {
+v34 = {
   "alias": null,
   "args": null,
   "concreteType": "AvailabilityInterval",
@@ -283,36 +294,36 @@ v32 = {
   ],
   "storageKey": null
 },
-v33 = {
+v35 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "title",
   "storageKey": null
 },
-v34 = {
+v36 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "startDate",
   "storageKey": null
 },
-v35 = {
+v37 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "endDate",
   "storageKey": null
 },
-v36 = {
+v38 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "timezone",
   "storageKey": null
 },
-v37 = [
-  (v24/*: any*/),
+v39 = [
+  (v26/*: any*/),
   {
     "alias": null,
     "args": null,
@@ -321,19 +332,19 @@ v37 = [
     "storageKey": null
   }
 ],
-v38 = {
+v40 = {
   "alias": null,
   "args": null,
   "concreteType": "Location",
   "kind": "LinkedField",
   "name": "location",
   "plural": false,
-  "selections": (v37/*: any*/),
+  "selections": (v39/*: any*/),
   "storageKey": null
 },
-v39 = [
-  (v24/*: any*/),
-  (v31/*: any*/),
+v41 = [
+  (v26/*: any*/),
+  (v33/*: any*/),
   {
     "alias": null,
     "args": null,
@@ -341,8 +352,8 @@ v39 = [
     "name": "link",
     "storageKey": null
   },
-  (v38/*: any*/),
-  (v32/*: any*/),
+  (v40/*: any*/),
+  (v34/*: any*/),
   {
     "alias": null,
     "args": null,
@@ -390,42 +401,43 @@ v39 = [
     "storageKey": null
   }
 ],
-v40 = [
-  (v16/*: any*/),
+v42 = [
   (v17/*: any*/),
   (v18/*: any*/),
+  (v20/*: any*/),
   {
     "fields": [
-      (v20/*: any*/)
+      (v19/*: any*/),
+      (v22/*: any*/)
     ],
     "kind": "ObjectValue",
     "name": "filters"
   },
-  (v19/*: any*/),
-  (v21/*: any*/)
+  (v21/*: any*/),
+  (v23/*: any*/)
 ],
-v41 = {
+v43 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "__typename",
   "storageKey": null
 },
-v42 = {
+v44 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "cursor",
   "storageKey": null
 },
-v43 = {
+v45 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "endCursor",
   "storageKey": null
 },
-v44 = {
+v46 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -445,7 +457,8 @@ return {
       (v7/*: any*/),
       (v8/*: any*/),
       (v9/*: any*/),
-      (v10/*: any*/)
+      (v10/*: any*/),
+      (v11/*: any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -463,17 +476,17 @@ return {
             "name": "byLocation",
             "variableName": "availabilityByLocation"
           },
-          (v11/*: any*/),
           (v12/*: any*/),
           (v13/*: any*/),
-          (v14/*: any*/)
+          (v14/*: any*/),
+          (v15/*: any*/)
         ],
         "kind": "FragmentSpread",
         "name": "PkEventsAvailabilityDay_query"
       },
       {
         "alias": null,
-        "args": (v15/*: any*/),
+        "args": (v16/*: any*/),
         "concreteType": "Club",
         "kind": "LinkedField",
         "name": "club",
@@ -481,12 +494,13 @@ return {
         "selections": [
           {
             "args": [
-              (v16/*: any*/),
               (v17/*: any*/),
               (v18/*: any*/),
               (v19/*: any*/),
               (v20/*: any*/),
-              (v21/*: any*/)
+              (v21/*: any*/),
+              (v22/*: any*/),
+              (v23/*: any*/)
             ],
             "kind": "FragmentSpread",
             "name": "ClubEventsListFragment"
@@ -518,7 +532,7 @@ return {
             ],
             "storageKey": null
           },
-          (v26/*: any*/)
+          (v28/*: any*/)
         ],
         "storageKey": null
       }
@@ -529,17 +543,18 @@ return {
   "kind": "Request",
   "operation": {
     "argumentDefinitions": [
-      (v9/*: any*/),
-      (v0/*: any*/),
-      (v7/*: any*/),
-      (v6/*: any*/),
-      (v1/*: any*/),
       (v10/*: any*/),
+      (v0/*: any*/),
       (v8/*: any*/),
-      (v3/*: any*/),
-      (v5/*: any*/),
+      (v7/*: any*/),
+      (v1/*: any*/),
+      (v11/*: any*/),
+      (v9/*: any*/),
+      (v2/*: any*/),
       (v4/*: any*/),
-      (v2/*: any*/)
+      (v6/*: any*/),
+      (v5/*: any*/),
+      (v3/*: any*/)
     ],
     "kind": "Operation",
     "name": "ClubEventsListPageQuery",
@@ -560,9 +575,9 @@ return {
             "name": "profile",
             "plural": false,
             "selections": [
-              (v24/*: any*/),
-              (v27/*: any*/),
-              (v28/*: any*/),
+              (v26/*: any*/),
+              (v29/*: any*/),
+              (v30/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -636,7 +651,7 @@ return {
                 "kind": "LinkedField",
                 "name": "rating",
                 "plural": false,
-                "selections": (v25/*: any*/),
+                "selections": (v27/*: any*/),
                 "storageKey": "rating(activitySlug:\"pickleball\")"
               }
             ],
@@ -650,23 +665,23 @@ return {
             "name": "user",
             "plural": false,
             "selections": [
-              (v24/*: any*/),
-              (v27/*: any*/),
-              (v28/*: any*/)
+              (v26/*: any*/),
+              (v29/*: any*/),
+              (v30/*: any*/)
             ],
             "storageKey": null
           },
           {
             "alias": null,
-            "args": (v30/*: any*/),
+            "args": (v32/*: any*/),
             "concreteType": "AvailabilityDay",
             "kind": "LinkedField",
             "name": "availability",
             "plural": true,
             "selections": [
-              (v24/*: any*/),
-              (v31/*: any*/),
-              (v32/*: any*/)
+              (v26/*: any*/),
+              (v33/*: any*/),
+              (v34/*: any*/)
             ],
             "storageKey": null
           },
@@ -680,7 +695,7 @@ return {
                   "viewer": true
                 }
               },
-              (v22/*: any*/)
+              (v24/*: any*/)
             ],
             "concreteType": "EventConnection",
             "kind": "LinkedField",
@@ -703,11 +718,11 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v24/*: any*/),
-                      (v33/*: any*/),
-                      (v34/*: any*/),
+                      (v26/*: any*/),
                       (v35/*: any*/),
-                      (v36/*: any*/)
+                      (v36/*: any*/),
+                      (v37/*: any*/),
+                      (v38/*: any*/)
                     ],
                     "storageKey": null
                   }
@@ -717,31 +732,31 @@ return {
             ],
             "storageKey": "events(_filters:{\"viewer\":true},first:100)"
           },
-          (v26/*: any*/)
+          (v28/*: any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
         "args": [
-          (v12/*: any*/),
+          (v13/*: any*/),
           {
             "fields": [
-              (v29/*: any*/),
-              (v11/*: any*/)
+              (v31/*: any*/),
+              (v12/*: any*/)
             ],
             "kind": "ObjectValue",
             "name": "scope"
           },
-          (v14/*: any*/)
+          (v15/*: any*/)
         ],
         "concreteType": "AvailabilityDay",
         "kind": "LinkedField",
         "name": "availabilityUsersForDateRange",
         "plural": true,
         "selections": [
-          (v24/*: any*/),
-          (v31/*: any*/),
+          (v26/*: any*/),
+          (v33/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -750,8 +765,8 @@ return {
             "name": "user",
             "plural": false,
             "selections": [
-              (v24/*: any*/),
-              (v27/*: any*/),
+              (v26/*: any*/),
+              (v29/*: any*/),
               {
                 "alias": null,
                 "args": null,
@@ -762,7 +777,7 @@ return {
             ],
             "storageKey": null
           },
-          (v32/*: any*/)
+          (v34/*: any*/)
         ],
         "storageKey": null
       },
@@ -773,12 +788,12 @@ return {
         "selections": [
           {
             "alias": null,
-            "args": (v30/*: any*/),
+            "args": (v32/*: any*/),
             "concreteType": "LocationAvailabilityDay",
             "kind": "LinkedField",
             "name": "locationsAvailability",
             "plural": true,
-            "selections": (v39/*: any*/),
+            "selections": (v41/*: any*/),
             "storageKey": null
           }
         ]
@@ -791,29 +806,29 @@ return {
           {
             "alias": null,
             "args": [
-              (v29/*: any*/),
-              (v12/*: any*/),
+              (v31/*: any*/),
               (v13/*: any*/),
-              (v14/*: any*/)
+              (v14/*: any*/),
+              (v15/*: any*/)
             ],
             "concreteType": "LocationAvailabilityDay",
             "kind": "LinkedField",
             "name": "locationAvailability",
             "plural": true,
-            "selections": (v39/*: any*/),
+            "selections": (v41/*: any*/),
             "storageKey": null
           }
         ]
       },
       {
         "alias": null,
-        "args": (v15/*: any*/),
+        "args": (v16/*: any*/),
         "concreteType": "Club",
         "kind": "LinkedField",
         "name": "club",
         "plural": false,
         "selections": [
-          (v24/*: any*/),
+          (v26/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -828,7 +843,7 @@ return {
             "kind": "LinkedField",
             "name": "defaultActivity",
             "plural": false,
-            "selections": (v25/*: any*/),
+            "selections": (v27/*: any*/),
             "storageKey": null
           },
           {
@@ -860,13 +875,13 @@ return {
                 "name": "status",
                 "storageKey": null
               },
-              (v24/*: any*/)
+              (v26/*: any*/)
             ],
             "storageKey": null
           },
           {
             "alias": null,
-            "args": (v40/*: any*/),
+            "args": (v42/*: any*/),
             "concreteType": "EventConnection",
             "kind": "LinkedField",
             "name": "events",
@@ -888,11 +903,11 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v24/*: any*/),
-                      (v33/*: any*/),
-                      (v34/*: any*/),
+                      (v26/*: any*/),
                       (v35/*: any*/),
                       (v36/*: any*/),
+                      (v37/*: any*/),
+                      (v38/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -907,7 +922,7 @@ return {
                         "kind": "LinkedField",
                         "name": "activity",
                         "plural": false,
-                        "selections": (v25/*: any*/),
+                        "selections": (v27/*: any*/),
                         "storageKey": null
                       },
                       {
@@ -938,13 +953,13 @@ return {
                         "kind": "LinkedField",
                         "name": "club",
                         "plural": false,
-                        "selections": (v37/*: any*/),
+                        "selections": (v39/*: any*/),
                         "storageKey": null
                       },
-                      (v38/*: any*/),
+                      (v40/*: any*/),
                       {
                         "alias": null,
-                        "args": (v23/*: any*/),
+                        "args": (v25/*: any*/),
                         "concreteType": "EventRsvpConnection",
                         "kind": "LinkedField",
                         "name": "rsvps",
@@ -966,7 +981,7 @@ return {
                                 "name": "node",
                                 "plural": false,
                                 "selections": [
-                                  (v24/*: any*/),
+                                  (v26/*: any*/),
                                   {
                                     "alias": null,
                                     "args": null,
@@ -981,7 +996,14 @@ return {
                                     "kind": "LinkedField",
                                     "name": "user",
                                     "plural": false,
-                                    "selections": (v25/*: any*/),
+                                    "selections": (v27/*: any*/),
+                                    "storageKey": null
+                                  },
+                                  {
+                                    "alias": null,
+                                    "args": null,
+                                    "kind": "ScalarField",
+                                    "name": "joinTime",
                                     "storageKey": null
                                   },
                                   {
@@ -999,15 +1021,15 @@ return {
                                         "name": "mu",
                                         "storageKey": null
                                       },
-                                      (v24/*: any*/)
+                                      (v26/*: any*/)
                                     ],
                                     "storageKey": null
                                   },
-                                  (v41/*: any*/)
+                                  (v43/*: any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v42/*: any*/)
+                              (v44/*: any*/)
                             ],
                             "storageKey": null
                           },
@@ -1019,8 +1041,8 @@ return {
                             "name": "pageInfo",
                             "plural": false,
                             "selections": [
-                              (v43/*: any*/),
-                              (v44/*: any*/)
+                              (v45/*: any*/),
+                              (v46/*: any*/)
                             ],
                             "storageKey": null
                           }
@@ -1029,7 +1051,7 @@ return {
                       },
                       {
                         "alias": null,
-                        "args": (v23/*: any*/),
+                        "args": (v25/*: any*/),
                         "filters": null,
                         "handle": "connection",
                         "key": "PkEventRow_event_rsvps",
@@ -1058,6 +1080,13 @@ return {
                         "storageKey": null
                       },
                       {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "topCourtDupr",
+                        "storageKey": null
+                      },
+                      {
                         "kind": "ClientExtension",
                         "selections": [
                           {
@@ -1069,11 +1098,11 @@ return {
                           }
                         ]
                       },
-                      (v41/*: any*/)
+                      (v43/*: any*/)
                     ],
                     "storageKey": null
                   },
-                  (v42/*: any*/)
+                  (v44/*: any*/)
                 ],
                 "storageKey": null
               },
@@ -1085,7 +1114,7 @@ return {
                 "name": "pageInfo",
                 "plural": false,
                 "selections": [
-                  (v44/*: any*/),
+                  (v46/*: any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -1093,7 +1122,7 @@ return {
                     "name": "hasPreviousPage",
                     "storageKey": null
                   },
-                  (v43/*: any*/),
+                  (v45/*: any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -1109,7 +1138,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v40/*: any*/),
+            "args": (v42/*: any*/),
             "filters": [
               "afterDate",
               "token",
@@ -1126,12 +1155,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "97fa04b0c319352a95ad5bbc857dcfc5",
+    "cacheID": "81d538c2be5aaf2cfb3e172a9c1f9893",
     "id": null,
     "metadata": {},
     "name": "ClubEventsListPageQuery",
     "operationKind": "query",
-    "text": "query ClubEventsListPageQuery(\n  $slug: String!\n  $after: String\n  $first: Int\n  $before: String\n  $afterDate: Datetime\n  $token: String\n  $level: Float\n  $availabilityFromDate: String!\n  $availabilityToDate: String!\n  $availabilityLocationId: ID!\n  $availabilityByLocation: Boolean!\n) {\n  ...UseProfileGate_query\n  ...PkEventsAvailabilityDay_query_1mWdlh\n  club(slug: $slug) {\n    ...ClubEventsListFragment_22cWgY\n    id\n  }\n  viewer {\n    user {\n      ...PkEventRow_user\n      id\n    }\n    clubs(first: 100) {\n      edges {\n        node {\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment ClubEventsListFragment_22cWgY on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(after: $after, first: $first, before: $before, afterDate: $afterDate, token: $token, filters: {level: $level}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n}\n\nfragment PkEventRow_user on User {\n  id\n  lineUsername\n  email\n}\n\nfragment PkEventsAvailabilityDay_query_1mWdlh on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate) {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: $availabilityFromDate, toDate: $availabilityToDate, scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", clubSlug: $slug}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate) @skip(if: $availabilityByLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n  locationAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate, locationId: $availabilityLocationId) @include(if: $availabilityByLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
+    "text": "query ClubEventsListPageQuery(\n  $slug: String!\n  $after: String\n  $first: Int\n  $before: String\n  $afterDate: Datetime\n  $token: String\n  $level: Float\n  $allLevel: Boolean\n  $availabilityFromDate: String!\n  $availabilityToDate: String!\n  $availabilityLocationId: ID!\n  $availabilityByLocation: Boolean!\n) {\n  ...UseProfileGate_query\n  ...PkEventsAvailabilityDay_query_1mWdlh\n  club(slug: $slug) {\n    ...ClubEventsListFragment_1tZnR2\n    id\n  }\n  viewer {\n    user {\n      ...PkEventRow_user\n      id\n    }\n    clubs(first: 100) {\n      edges {\n        node {\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment ClubEventsListFragment_1tZnR2 on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(after: $after, first: $first, before: $before, afterDate: $afterDate, token: $token, filters: {level: $level, allLevel: $allLevel}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n\nfragment PkEventRow_user on User {\n  id\n  lineUsername\n  email\n}\n\nfragment PkEventsAvailabilityDay_query_1mWdlh on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate) {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: $availabilityFromDate, toDate: $availabilityToDate, scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", clubSlug: $slug}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate) @skip(if: $availabilityByLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n  locationAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: $availabilityFromDate, toDate: $availabilityToDate, locationId: $availabilityLocationId) @include(if: $availabilityByLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
   }
 };
 })());

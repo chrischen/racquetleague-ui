@@ -4,11 +4,13 @@ import * as Caml from "rescript/lib/es6/caml.js";
 import * as React from "react";
 import * as Rating from "../../lib/Rating.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
+import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as PkEventRsvp from "./PkEventRsvp.re.mjs";
+import * as UseEditable from "../../helpers/UseEditable.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as EventInvites from "./EventInvites.re.mjs";
 import * as LucideReact from "lucide-react";
@@ -19,6 +21,7 @@ import * as FramerMotion from "framer-motion";
 import * as RelayRuntime from "relay-runtime";
 import * as Belt_SetString from "rescript/lib/es6/belt_SetString.js";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
+import * as EditableInline from "../molecules/EditableInline.re.mjs";
 import * as AutocompleteUser from "./AutocompleteUser.re.mjs";
 import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -227,6 +230,12 @@ var UserFragment = {
 };
 
 function PkRSVPSection(props) {
+  var __onCapacityEdited = props.onCapacityEdited;
+  var __editable = props.editable;
+  var editable = __editable !== undefined ? __editable : false;
+  var onCapacityEdited = __onCapacityEdited !== undefined ? __onCapacityEdited : (function (param) {
+        
+      });
   var eventData = use(props.event);
   var viewerUser = Core__Option.map(props.user, (function (u) {
           return use$7(u);
@@ -349,6 +358,21 @@ function PkRSVPSection(props) {
   };
   var rsvps = getConnectionNodes(eventData.rsvps);
   var maxRsvps = Core__Option.getOr(eventData.maxRsvps, 0);
+  var capacityText = maxRsvps > 0 ? maxRsvps.toString() : "";
+  var capacityField = UseEditable.use(editable, capacityText, (function (draft) {
+          var trimmed = draft.trim();
+          if (trimmed === capacityText) {
+            return ;
+          }
+          var match = Core__Int.fromString(trimmed, undefined);
+          if (trimmed === "") {
+            return onCapacityEdited(undefined);
+          } else if (match !== undefined && match >= 1 && match.toString() === trimmed) {
+            return onCapacityEdited(match);
+          } else {
+            return ;
+          }
+        }));
   var match$14 = React.useState(function () {
         return false;
       });
@@ -776,6 +800,13 @@ function PkRSVPSection(props) {
       ratingWarning = null;
     }
   }
+  var countText = t`${confirmedRsvps.length.toString() + (
+    maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
+  )} joined` + (
+    waitlistCount > 0 ? " " + t`· +${waitlistCount.toString()} waitlist` : ""
+  ) + (
+    pendingCount > 0 ? " " + t`· ${pendingCount.toString()} pending` : ""
+  );
   var tmp;
   if (isCaptureAllInFlight) {
     tmp = JsxRuntime.jsx("p", {
@@ -876,15 +907,56 @@ function PkRSVPSection(props) {
                               ],
                               className: "flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100"
                             }),
-                        JsxRuntime.jsx("span", {
-                              children: t`${confirmedRsvps.length.toString() + (
-                                maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
-                              )} joined` + (
-                                waitlistCount > 0 ? " " + t`· +${waitlistCount.toString()} waitlist` : ""
-                              ) + (
-                                pendingCount > 0 ? " " + t`· ${pendingCount.toString()} pending` : ""
-                              ),
-                              className: "font-mono text-xs text-gray-600 dark:text-gray-400"
+                        JsxRuntime.jsx(EditableInline.make, {
+                              state: capacityField.state,
+                              editLabel: t`Edit capacity`,
+                              saveLabel: t`Save capacity`,
+                              onStartEditing: capacityField.startEditing,
+                              onCancel: capacityField.cancel,
+                              onCommit: capacityField.commit,
+                              editor: JsxRuntime.jsxs("div", {
+                                    children: [
+                                      JsxRuntime.jsx("label", {
+                                            children: t`Max players`,
+                                            className: "font-mono text-[11px] text-gray-600 dark:text-gray-300",
+                                            htmlFor: "event-capacity-input"
+                                          }),
+                                      JsxRuntime.jsx("input", {
+                                            className: "w-24 rounded-md border border-gray-200 bg-white px-2 py-1 font-mono text-xs text-gray-900 outline-none focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100",
+                                            id: "event-capacity-input",
+                                            autoFocus: true,
+                                            inputMode: "numeric",
+                                            min: "1",
+                                            placeholder: t`No limit`,
+                                            step: 1.0,
+                                            type: "number",
+                                            value: capacityField.draft,
+                                            onKeyDown: (function (e) {
+                                                if (e.key === "Enter") {
+                                                  e.preventDefault();
+                                                  return capacityField.commit();
+                                                } else {
+                                                  return capacityField.onKeyDown(e);
+                                                }
+                                              }),
+                                            onChange: (function (e) {
+                                                var next = e.target.value;
+                                                capacityField.setDraft(function (param) {
+                                                      return next;
+                                                    });
+                                              })
+                                          })
+                                    ],
+                                    className: "flex items-center gap-2"
+                                  }),
+                              display: JsxRuntime.jsx("span", {
+                                    children: countText,
+                                    className: "font-mono text-xs text-gray-600 dark:text-gray-400"
+                                  }),
+                              children: JsxRuntime.jsx("span", {
+                                    children: countText,
+                                    className: "font-mono text-xs text-gray-600 dark:text-gray-400"
+                                  })
                             })
                       ],
                       className: "flex items-center justify-between mb-3"

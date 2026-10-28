@@ -480,6 +480,7 @@ and input_DoublesMatchInput_nullable = {
 @live
 and input_EventFilters = {
   activitySlug?: string,
+  allLevel?: bool,
   clubSlug?: string,
   level?: float,
   locationId?: string,
@@ -492,6 +493,7 @@ and input_EventFilters = {
 @live
 and input_EventFilters_nullable = {
   activitySlug?: Js.Null.t<string>,
+  allLevel?: Js.Null.t<bool>,
   clubSlug?: Js.Null.t<string>,
   level?: Js.Null.t<float>,
   locationId?: Js.Null.t<string>,

@@ -122,6 +122,13 @@ v3 = {
           "kind": "ScalarField",
           "name": "listType",
           "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "joinTime",
+          "storageKey": null
         }
       ],
       "storageKey": null
@@ -210,12 +217,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "c1af9e00454f12212c822b35efec8d13",
+    "cacheID": "75980988cfa1e617afcacd682d31c311",
     "id": null,
     "metadata": {},
     "name": "PkEventRowJoinEventMutation",
     "operationKind": "mutation",
-    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n  }\n}\n"
+    "text": "mutation PkEventRowJoinEventMutation(\n  $id: ID!\n) {\n  joinEvent(eventId: $id) {\n    edge {\n      node {\n        id\n        user {\n          id\n          lineUsername\n        }\n        listType\n        joinTime\n      }\n    }\n    event {\n      id\n      viewerRsvpStatus\n    }\n  }\n}\n"
   }
 };
 })());

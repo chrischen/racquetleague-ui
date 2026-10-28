@@ -19,6 +19,7 @@ module Types = {
   }
   and fragment_rsvps_edges_node = {
     @live id: string,
+    joinTime: option<float>,
     listType: option<int>,
     rating: option<fragment_rsvps_edges_node_rating>,
     user: option<fragment_rsvps_edges_node_user>,
@@ -45,6 +46,7 @@ module Types = {
     tags: option<array<string>>,
     timezone: option<string>,
     title: option<string>,
+    topCourtDupr: option<float>,
     viewerRsvpStatus: option<RelaySchemaAssets_graphql.enum_RsvpStatus>,
   }
 }
@@ -247,6 +249,13 @@ return {
                 {
                   "alias": null,
                   "args": null,
+                  "kind": "ScalarField",
+                  "name": "joinTime",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
                   "concreteType": "Rating",
                   "kind": "LinkedField",
                   "name": "rating",
@@ -371,6 +380,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "viewerRsvpStatus",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "topCourtDupr",
       "storageKey": null
     },
     {

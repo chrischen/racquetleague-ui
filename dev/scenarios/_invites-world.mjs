@@ -20,7 +20,7 @@
 // The mutations below answer the way the server would, so inviting, replying,
 // joining and leaving work on the page. Nothing is stored: a reload brings
 // back the scenario's starting state.
-import { signedInViewer, emptyConnection } from "./_shared.mjs";
+import { signedInViewer, emptyConnection, topCourtDupr } from "./_shared.mjs";
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -142,7 +142,16 @@ function standingOf(rsvps, maxRsvps) {
   return maxRsvps != null && place >= maxRsvps ? "Waitlist" : "Joined";
 }
 
-function event(key, fields, rsvps) {
+// What an organizer changed in place this session (updateEvent), by event
+// id, laid over the event as built. Cleared when a scenario on this world is
+// activated (its `reset`).
+const eventEdits = {};
+export function resetEventEdits() {
+  for (const id of Object.keys(eventEdits)) delete eventEdits[id];
+}
+
+function event(key, built, rsvps) {
+  const fields = { ...built, ...(eventEdits[`Event_${key}`] ?? {}) };
   return {
     id: `Event_${key}`,
     timezone: "Asia/Tokyo",
@@ -162,6 +171,7 @@ function event(key, fields, rsvps) {
     tags: [],
     rsvps: connection(rsvps),
     viewerRsvpStatus: standingOf(rsvps, fields.maxRsvps),
+    topCourtDupr: topCourtDupr(rsvps, fields.maxRsvps),
     ...fields,
   };
 }
@@ -272,7 +282,7 @@ export const monday = { key: "monday-clinic", title: "Monday Third-Shot Clinic" 
 
 // Someone else's game on the next `weekday`, `going` in join order (the host
 // first), and you on it with `mine` ({ listType, hoursAgo }) unless null.
-function othersGame(game, { host, weekday, hour, hours, max, venue, details, tags = [], going, mine }) {
+function othersGame(game, { host, weekday, hour, hours, max, venue, details, tags = [], going, mine, cancelHours = null }) {
   return event(
     game.key,
     {
@@ -286,6 +296,8 @@ function othersGame(game, { host, weekday, hour, hours, max, venue, details, tag
       viewerIsAdmin: false,
       owner: { id: host.id },
       location: venue,
+      // ms before the start, as Event.cancelDeadline.
+      cancelDeadline: cancelHours == null ? null : cancelHours * HOUR,
     },
     [
       ...[host, ...going].map((u) => rsvp(game.key, u)),
@@ -294,8 +306,9 @@ function othersGame(game, { host, weekday, hour, hours, max, venue, details, tag
   );
 }
 
-// Saki's mixer, plenty of room: you're invited.
-export const sundayEvent = () =>
+// Saki's mixer, plenty of room: you're invited, unless `invited` is false.
+// `cancelHours` puts a cancellation deadline that many hours before it.
+export const sundayEvent = ({ invited = true, cancelHours = null } = {}) =>
   othersGame(sunday, {
     host: cast.saki,
     weekday: SUNDAY,
@@ -306,7 +319,8 @@ export const sundayEvent = () =>
     details: "All levels, partners rotate every game. Stay for coffee after.",
     tags: ["rec"],
     going: [cast.lena, cast.noah, cast.emma, cast.haruto],
-    mine: { listType: 2 },
+    mine: invited ? { listType: 2 } : null,
+    cancelHours,
   });
 
 // Jun's ladder is full: you're invited, and accepting puts you on the
@@ -428,7 +442,15 @@ const recommendation = (user, { availability, fit, strong = false, dupr, establi
  * RSVP on Aki's game (2 invited, 0 going, null none); `moreGames` adds the
  * rest of your week (Sunday, Monday, Wednesday and Friday above).
  */
-export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [], saturdayDeclined = [], moreGames = false }) {
+export function worldMocks({
+  inbox,
+  thursdayInvite = 2,
+  saturdayAlsoGoing = [],
+  saturdayDeclined = [],
+  moreGames = false,
+  // Saki's Sunday mixer: whether you hold an invite, and its cancel window.
+  sunday: sundayOptions = {},
+}) {
   // The people you may write to first (User.viewerCanMessage): everyone on
   // your Saturday game, since you host it. Anyone else you can only answer.
   const yourPlayers = new Set([...saturdayPlayers, ...saturdayAlsoGoing].map((p) => p.id));
@@ -451,7 +473,7 @@ export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [], 
     [`Event_${saturday.key}`]: () => saturdayEvent({ alsoGoing: saturdayAlsoGoing, declined: saturdayDeclined }),
     ...(moreGames
       ? {
-          [`Event_${sunday.key}`]: sundayEvent,
+          [`Event_${sunday.key}`]: () => sundayEvent(sundayOptions),
           [`Event_${monday.key}`]: mondayEvent,
           [`Event_${wednesday.key}`]: wednesdayEvent,
           [`Event_${friday.key}`]: fridayEvent,
@@ -563,10 +585,23 @@ export function worldMocks({ inbox, thursdayInvite = 2, saturdayAlsoGoing = [], 
           errors: null,
           edge: {
             cursor: "joined",
-            node: { id: `Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`, listType: 0, user: { id: me.id }, rating: null },
+            // joinTime: the leave grace past the cancel deadline runs from it.
+            node: { id: `Rsvp_${args.eventId.replace(/^Event_/, "")}_${me.id}`, listType: 0, joinTime: Date.now(), user: { id: me.id }, rating: null },
           },
           event: { id: args.eventId, viewerRsvpStatus: full ? "Waitlist" : "Joined" },
         };
+      },
+      // Edit in place: updateEvent replaces the event's editable fields, as
+      // the server does, and they stay until the scenario is activated again.
+      updateEvent: (_source, { eventId, input }) => {
+        eventEdits[eventId] = {
+          title: input.title,
+          details: input.details ?? null,
+          tags: input.tags ?? [],
+          maxRsvps: input.maxRsvps ?? null,
+          minRating: input.minRating ?? null,
+        };
+        return { errors: null, rsvps: [], event: events[eventId]?.() ?? null };
       },
       // Declining keeps the RSVP (as declined, for the event's admins) but
       // drops it from your view of the event, and your standing with it.

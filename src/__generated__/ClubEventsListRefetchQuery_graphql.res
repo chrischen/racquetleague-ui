@@ -19,6 +19,7 @@ module Types = {
   type variables = {
     after?: string,
     afterDate?: Util.Datetime.t,
+    allLevel?: bool,
     before?: string,
     first?: int,
     @live id: string,
@@ -29,6 +30,7 @@ module Types = {
   type refetchVariables = {
     after: option<option<string>>,
     afterDate: option<option<Util.Datetime.t>>,
+    allLevel: option<option<bool>>,
     before: option<option<string>>,
     first: option<option<int>>,
     @live id: option<string>,
@@ -38,6 +40,7 @@ module Types = {
   @live let makeRefetchVariables = (
     ~after=?,
     ~afterDate=?,
+    ~allLevel=?,
     ~before=?,
     ~first=?,
     ~id=?,
@@ -46,6 +49,7 @@ module Types = {
   ): refetchVariables => {
     after: after,
     afterDate: afterDate,
+    allLevel: allLevel,
     before: before,
     first: first,
     id: id,
@@ -133,98 +137,109 @@ v1 = {
 v2 = {
   "defaultValue": null,
   "kind": "LocalArgument",
-  "name": "before"
+  "name": "allLevel"
 },
 v3 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "before"
+},
+v4 = {
   "defaultValue": 20,
   "kind": "LocalArgument",
   "name": "first"
 },
-v4 = {
+v5 = {
   "defaultValue": null,
   "kind": "LocalArgument",
   "name": "id"
 },
-v5 = {
+v6 = {
   "defaultValue": null,
   "kind": "LocalArgument",
   "name": "level"
 },
-v6 = {
+v7 = {
   "defaultValue": null,
   "kind": "LocalArgument",
   "name": "token"
 },
-v7 = [
+v8 = [
   {
     "kind": "Variable",
     "name": "id",
     "variableName": "id"
   }
 ],
-v8 = {
+v9 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "__typename",
   "storageKey": null
 },
-v9 = {
+v10 = {
   "kind": "Variable",
   "name": "after",
   "variableName": "after"
 },
-v10 = {
+v11 = {
   "kind": "Variable",
   "name": "afterDate",
   "variableName": "afterDate"
 },
-v11 = {
+v12 = {
+  "kind": "Variable",
+  "name": "allLevel",
+  "variableName": "allLevel"
+},
+v13 = {
   "kind": "Variable",
   "name": "before",
   "variableName": "before"
 },
-v12 = {
+v14 = {
   "kind": "Variable",
   "name": "first",
   "variableName": "first"
 },
-v13 = {
+v15 = {
   "kind": "Variable",
   "name": "level",
   "variableName": "level"
 },
-v14 = {
+v16 = {
   "kind": "Variable",
   "name": "token",
   "variableName": "token"
 },
-v15 = {
+v17 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "id",
   "storageKey": null
 },
-v16 = [
-  (v15/*: any*/)
+v18 = [
+  (v17/*: any*/)
 ],
-v17 = [
-  (v9/*: any*/),
+v19 = [
   (v10/*: any*/),
   (v11/*: any*/),
+  (v13/*: any*/),
   {
     "fields": [
-      (v13/*: any*/)
+      (v12/*: any*/),
+      (v15/*: any*/)
     ],
     "kind": "ObjectValue",
     "name": "filters"
   },
-  (v12/*: any*/),
-  (v14/*: any*/)
+  (v14/*: any*/),
+  (v16/*: any*/)
 ],
-v18 = [
-  (v15/*: any*/),
+v20 = [
+  (v17/*: any*/),
   {
     "alias": null,
     "args": null,
@@ -233,28 +248,28 @@ v18 = [
     "storageKey": null
   }
 ],
-v19 = [
+v21 = [
   {
     "kind": "Literal",
     "name": "first",
     "value": 100
   }
 ],
-v20 = {
+v22 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "cursor",
   "storageKey": null
 },
-v21 = {
+v23 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "endCursor",
   "storageKey": null
 },
-v22 = {
+v24 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -270,7 +285,8 @@ return {
       (v3/*: any*/),
       (v4/*: any*/),
       (v5/*: any*/),
-      (v6/*: any*/)
+      (v6/*: any*/),
+      (v7/*: any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -278,21 +294,22 @@ return {
     "selections": [
       {
         "alias": null,
-        "args": (v7/*: any*/),
+        "args": (v8/*: any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
         "plural": false,
         "selections": [
-          (v8/*: any*/),
+          (v9/*: any*/),
           {
             "args": [
-              (v9/*: any*/),
               (v10/*: any*/),
               (v11/*: any*/),
               (v12/*: any*/),
               (v13/*: any*/),
-              (v14/*: any*/)
+              (v14/*: any*/),
+              (v15/*: any*/),
+              (v16/*: any*/)
             ],
             "kind": "FragmentSpread",
             "name": "ClubEventsListFragment"
@@ -311,23 +328,24 @@ return {
       (v1/*: any*/),
       (v2/*: any*/),
       (v3/*: any*/),
-      (v5/*: any*/),
+      (v4/*: any*/),
       (v6/*: any*/),
-      (v4/*: any*/)
+      (v7/*: any*/),
+      (v5/*: any*/)
     ],
     "kind": "Operation",
     "name": "ClubEventsListRefetchQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v7/*: any*/),
+        "args": (v8/*: any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
         "plural": false,
         "selections": [
-          (v8/*: any*/),
-          (v15/*: any*/),
+          (v9/*: any*/),
+          (v17/*: any*/),
           {
             "kind": "InlineFragment",
             "selections": [
@@ -345,7 +363,7 @@ return {
                 "kind": "LinkedField",
                 "name": "defaultActivity",
                 "plural": false,
-                "selections": (v16/*: any*/),
+                "selections": (v18/*: any*/),
                 "storageKey": null
               },
               {
@@ -377,13 +395,13 @@ return {
                     "name": "status",
                     "storageKey": null
                   },
-                  (v15/*: any*/)
+                  (v17/*: any*/)
                 ],
                 "storageKey": null
               },
               {
                 "alias": null,
-                "args": (v17/*: any*/),
+                "args": (v19/*: any*/),
                 "concreteType": "EventConnection",
                 "kind": "LinkedField",
                 "name": "events",
@@ -405,7 +423,7 @@ return {
                         "name": "node",
                         "plural": false,
                         "selections": [
-                          (v15/*: any*/),
+                          (v17/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -448,7 +466,7 @@ return {
                             "kind": "LinkedField",
                             "name": "activity",
                             "plural": false,
-                            "selections": (v16/*: any*/),
+                            "selections": (v18/*: any*/),
                             "storageKey": null
                           },
                           {
@@ -479,7 +497,7 @@ return {
                             "kind": "LinkedField",
                             "name": "club",
                             "plural": false,
-                            "selections": (v18/*: any*/),
+                            "selections": (v20/*: any*/),
                             "storageKey": null
                           },
                           {
@@ -489,12 +507,12 @@ return {
                             "kind": "LinkedField",
                             "name": "location",
                             "plural": false,
-                            "selections": (v18/*: any*/),
+                            "selections": (v20/*: any*/),
                             "storageKey": null
                           },
                           {
                             "alias": null,
-                            "args": (v19/*: any*/),
+                            "args": (v21/*: any*/),
                             "concreteType": "EventRsvpConnection",
                             "kind": "LinkedField",
                             "name": "rsvps",
@@ -516,7 +534,7 @@ return {
                                     "name": "node",
                                     "plural": false,
                                     "selections": [
-                                      (v15/*: any*/),
+                                      (v17/*: any*/),
                                       {
                                         "alias": null,
                                         "args": null,
@@ -531,7 +549,14 @@ return {
                                         "kind": "LinkedField",
                                         "name": "user",
                                         "plural": false,
-                                        "selections": (v16/*: any*/),
+                                        "selections": (v18/*: any*/),
+                                        "storageKey": null
+                                      },
+                                      {
+                                        "alias": null,
+                                        "args": null,
+                                        "kind": "ScalarField",
+                                        "name": "joinTime",
                                         "storageKey": null
                                       },
                                       {
@@ -549,15 +574,15 @@ return {
                                             "name": "mu",
                                             "storageKey": null
                                           },
-                                          (v15/*: any*/)
+                                          (v17/*: any*/)
                                         ],
                                         "storageKey": null
                                       },
-                                      (v8/*: any*/)
+                                      (v9/*: any*/)
                                     ],
                                     "storageKey": null
                                   },
-                                  (v20/*: any*/)
+                                  (v22/*: any*/)
                                 ],
                                 "storageKey": null
                               },
@@ -569,8 +594,8 @@ return {
                                 "name": "pageInfo",
                                 "plural": false,
                                 "selections": [
-                                  (v21/*: any*/),
-                                  (v22/*: any*/)
+                                  (v23/*: any*/),
+                                  (v24/*: any*/)
                                 ],
                                 "storageKey": null
                               }
@@ -579,7 +604,7 @@ return {
                           },
                           {
                             "alias": null,
-                            "args": (v19/*: any*/),
+                            "args": (v21/*: any*/),
                             "filters": null,
                             "handle": "connection",
                             "key": "PkEventRow_event_rsvps",
@@ -608,6 +633,13 @@ return {
                             "storageKey": null
                           },
                           {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
+                            "name": "topCourtDupr",
+                            "storageKey": null
+                          },
+                          {
                             "kind": "ClientExtension",
                             "selections": [
                               {
@@ -619,11 +651,11 @@ return {
                               }
                             ]
                           },
-                          (v8/*: any*/)
+                          (v9/*: any*/)
                         ],
                         "storageKey": null
                       },
-                      (v20/*: any*/)
+                      (v22/*: any*/)
                     ],
                     "storageKey": null
                   },
@@ -635,7 +667,7 @@ return {
                     "name": "pageInfo",
                     "plural": false,
                     "selections": [
-                      (v22/*: any*/),
+                      (v24/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -643,7 +675,7 @@ return {
                         "name": "hasPreviousPage",
                         "storageKey": null
                       },
-                      (v21/*: any*/),
+                      (v23/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -659,7 +691,7 @@ return {
               },
               {
                 "alias": null,
-                "args": (v17/*: any*/),
+                "args": (v19/*: any*/),
                 "filters": [
                   "afterDate",
                   "token",
@@ -680,12 +712,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "59766d51978f18bd7f43d918904ae8a1",
+    "cacheID": "91403846ca15aa7fcc5f45f84a939deb",
     "id": null,
     "metadata": {},
     "name": "ClubEventsListRefetchQuery",
     "operationKind": "query",
-    "text": "query ClubEventsListRefetchQuery(\n  $after: String\n  $afterDate: Datetime\n  $before: String\n  $first: Int = 20\n  $level: Float\n  $token: String\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...ClubEventsListFragment_22cWgY\n    id\n  }\n}\n\nfragment ClubEventsListFragment_22cWgY on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(after: $after, first: $first, before: $before, afterDate: $afterDate, token: $token, filters: {level: $level}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n}\n"
+    "text": "query ClubEventsListRefetchQuery(\n  $after: String\n  $afterDate: Datetime\n  $allLevel: Boolean\n  $before: String\n  $first: Int = 20\n  $level: Float\n  $token: String\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...ClubEventsListFragment_1tZnR2\n    id\n  }\n}\n\nfragment ClubEventsListFragment_1tZnR2 on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(after: $after, first: $first, before: $before, afterDate: $afterDate, token: $token, filters: {level: $level, allLevel: $allLevel}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n"
   }
 };
 })() `)

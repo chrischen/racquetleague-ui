@@ -7,6 +7,7 @@ import * as Router from "../shared/Router.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as EventTag from "../atoms/EventTag.re.mjs";
 import * as CardBrand from "../shared/CardBrand.re.mjs";
+import * as EventTags from "../shared/EventTags.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
@@ -17,9 +18,11 @@ import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as Core$1 from "@linaria/core";
 import * as EventBookings from "../molecules/EventBookings.re.mjs";
+import * as LevelTagPills from "../atoms/LevelTagPills.re.mjs";
 import * as PkRSVPSection from "../organisms/PkRSVPSection.re.mjs";
 import * as PullToRefresh from "../shared/PullToRefresh.re.mjs";
 import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
+import * as EditableInline from "../molecules/EditableInline.re.mjs";
 import * as EditableSection from "../molecules/EditableSection.re.mjs";
 import * as EventMergeNotes from "../molecules/EventMergeNotes.re.mjs";
 import * as PkEventMessages from "../organisms/PkEventMessages.re.mjs";
@@ -310,13 +313,48 @@ var UpdateEventMutation = {
 var cardClass = "mx-3 mt-3 rounded-xl border border-gray-200 bg-white dark:border-[#2a2b30] dark:bg-[#1e1f23]";
 
 function PkEventPage$EventTitleSection(props) {
+  var __onLevelEdited = props.onLevelEdited;
+  var __onTitleEdited = props.onTitleEdited;
+  var __editable = props.editable;
   var __sponsor = props.sponsor;
   var $$event = props.event;
   var sponsor = __sponsor !== undefined ? Caml_option.valFromOption(__sponsor) : null;
+  var editable = __editable !== undefined ? __editable : false;
+  var onTitleEdited = __onTitleEdited !== undefined ? __onTitleEdited : (function (param) {
+        
+      });
+  var onLevelEdited = __onLevelEdited !== undefined ? __onLevelEdited : (function (param) {
+        
+      });
   var match = React.useState(function () {
         return false;
       });
   var setUrlCopied = match[1];
+  var title = Core__Option.getOr($$event.title, "Event");
+  var titleField = UseEditable.use(editable, title, (function (draft) {
+          var trimmed = draft.trim();
+          if (trimmed !== "" && trimmed !== title) {
+            return onTitleEdited(trimmed);
+          }
+          
+        }));
+  var levels = Core__Option.getOr($$event.tags, []).filter(function (tag) {
+        return LevelTagPills.levelTags.includes(tag);
+      });
+  var currentLevels = levels.length === 0 ? [LevelTagPills.allLevel] : levels;
+  var levelField = UseEditable.use(editable, currentLevels, (function (draft) {
+          if (Caml_obj.notequal(draft, currentLevels)) {
+            return onLevelEdited(draft);
+          }
+          
+        }));
+  var levelNames = currentLevels.map(function (tag) {
+          if (tag === LevelTagPills.allLevel) {
+            return t`All levels`;
+          } else {
+            return tag;
+          }
+        }).join(", ");
   return JsxRuntime.jsxs("div", {
               children: [
                 JsxRuntime.jsxs("div", {
@@ -380,9 +418,55 @@ function PkEventPage$EventTitleSection(props) {
                                   })), null),
                         JsxRuntime.jsxs("div", {
                               children: [
-                                JsxRuntime.jsx("h1", {
-                                      children: Core__Option.getOr($$event.title, "Event"),
-                                      className: Core$1.cx("text-lg font-semibold leading-tight flex-1 min-w-0", Core__Option.isSome($$event.deleted) ? "line-through text-gray-400 dark:text-gray-500" : "text-gray-900 dark:text-gray-100")
+                                JsxRuntime.jsx("div", {
+                                      children: JsxRuntime.jsx(EditableInline.make, {
+                                            state: titleField.state,
+                                            editLabel: t`Edit event title`,
+                                            saveLabel: t`Save title`,
+                                            onStartEditing: titleField.startEditing,
+                                            onCancel: titleField.cancel,
+                                            onCommit: titleField.commit,
+                                            editor: JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                  children: [
+                                                    JsxRuntime.jsx("label", {
+                                                          children: t`Event title`,
+                                                          className: "sr-only",
+                                                          htmlFor: "event-title-input"
+                                                        }),
+                                                    JsxRuntime.jsx("input", {
+                                                          className: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-lg font-semibold leading-tight text-gray-900 outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100",
+                                                          id: "event-title-input",
+                                                          autoFocus: true,
+                                                          maxLength: 200,
+                                                          value: titleField.draft,
+                                                          onKeyDown: (function (e) {
+                                                              if (e.key === "Enter") {
+                                                                e.preventDefault();
+                                                                return titleField.commit();
+                                                              } else {
+                                                                return titleField.onKeyDown(e);
+                                                              }
+                                                            }),
+                                                          onChange: (function (e) {
+                                                              var next = e.target.value;
+                                                              titleField.setDraft(function (param) {
+                                                                    return next;
+                                                                  });
+                                                            })
+                                                        })
+                                                  ]
+                                                }),
+                                            display: JsxRuntime.jsx("h1", {
+                                                  children: title,
+                                                  className: Core$1.cx("text-lg font-semibold leading-tight", Core__Option.isSome($$event.deleted) ? "line-through text-gray-400 dark:text-gray-500" : "text-gray-900 dark:text-gray-100")
+                                                }),
+                                            className: "w-full",
+                                            children: JsxRuntime.jsx("span", {
+                                                  children: title,
+                                                  className: "block text-lg font-semibold leading-tight text-gray-900 dark:text-gray-100"
+                                                })
+                                          }),
+                                      className: "flex-1 min-w-0"
                                     }),
                                 JsxRuntime.jsxs("button", {
                                       children: [
@@ -438,6 +522,29 @@ function PkEventPage$EventTitleSection(props) {
                                           })
                                     ],
                                     className: "mt-2 flex flex-wrap items-center gap-1.5"
+                                  })
+                            }),
+                        JsxRuntime.jsx(EditableInline.make, {
+                              state: levelField.state,
+                              editLabel: t`Edit level`,
+                              saveLabel: t`Save level`,
+                              onStartEditing: levelField.startEditing,
+                              onCancel: levelField.cancel,
+                              onCommit: levelField.commit,
+                              editor: JsxRuntime.jsx(LevelTagPills.make, {
+                                    selected: levelField.draft,
+                                    onChange: (function (next) {
+                                        levelField.setDraft(function (param) {
+                                              return next;
+                                            });
+                                      }),
+                                    legend: Caml_option.some(t`Level`)
+                                  }),
+                              display: null,
+                              className: "mt-3 w-full",
+                              children: JsxRuntime.jsx("span", {
+                                    children: t`Level: ${levelNames}`,
+                                    className: "block font-mono text-[11px] text-gray-600 dark:text-gray-300"
                                   })
                             }),
                         JsxRuntime.jsx(EventMergeNotes.make, {
@@ -789,13 +896,49 @@ function PkEventPage$Inner(props) {
   var courtStatus = $$event.viewerIsAdmin ? EventLocationAvailability.isAvailableAtEventTime(availabilityData, genericCourtName) : undefined;
   var canEditInPlace = $$event.viewerIsAdmin && Core__Option.isNone($$event.deleted);
   var editable = editModeActive && canEditInPlace;
-  var saveNotes = function (notes) {
-    Core__Option.forEach(EventLocationAvailability.updateInput(availabilityData, undefined, undefined, undefined, notes), (function (input) {
+  var match$16 = React.useState(function () {
+        
+      });
+  var setEditError = match$16[1];
+  var editError = match$16[0];
+  var saveEdit = function (input) {
+    Core__Option.forEach(input, (function (input) {
+            setEditError(function (param) {
+                  
+                });
             updateEvent({
                   eventId: $$event.id,
                   input: input
-                }, undefined, undefined, undefined, undefined, undefined, undefined);
+                }, undefined, undefined, undefined, (function (response, param) {
+                    setEditError(function (param) {
+                          return Core__Option.map(Core__Option.flatMap(response.updateEvent.errors, (function (errors) {
+                                            return errors[0];
+                                          })), (function (e) {
+                                        return e.message;
+                                      }));
+                        });
+                  }), (function (param) {
+                    setEditError(function (param) {
+                          return t`The change couldn't be saved. Try again.`;
+                        });
+                  }), undefined);
           }));
+  };
+  var saveNotes = function (notes) {
+    saveEdit(EventLocationAvailability.updateInput(availabilityData, undefined, undefined, undefined, notes, undefined, undefined, undefined, undefined));
+  };
+  var saveTitle = function (title) {
+    saveEdit(EventLocationAvailability.updateInput(availabilityData, undefined, undefined, undefined, undefined, title, undefined, undefined, undefined));
+  };
+  var saveLevel = function (levels) {
+    var others = Core__Option.getOr($$event.tags, []).filter(function (tag) {
+          return !LevelTagPills.levelTags.includes(tag);
+        });
+    var tags = others.concat(levels);
+    saveEdit(EventLocationAvailability.updateInput(availabilityData, undefined, undefined, undefined, undefined, undefined, undefined, tags, Caml_option.some(EventTags.minRatingFromTags(tags))));
+  };
+  var saveCapacity = function (capacity) {
+    saveEdit(EventLocationAvailability.updateInput(availabilityData, undefined, undefined, undefined, undefined, undefined, Caml_option.some(capacity), undefined, undefined));
   };
   var tz = Core__Option.getOr($$event.timezone, "Asia/Tokyo");
   var maxRsvps = Core__Option.getOr($$event.maxRsvps, 0);
@@ -845,8 +988,8 @@ function PkEventPage$Inner(props) {
             })), false);
   var isViewerInvited;
   if (viewerRsvpNode !== undefined) {
-    var match$16 = viewerRsvpNode.listType;
-    isViewerInvited = match$16 !== undefined ? match$16 === 2 : false;
+    var match$17 = viewerRsvpNode.listType;
+    isViewerInvited = match$17 !== undefined ? match$17 === 2 : false;
   } else {
     isViewerInvited = false;
   }
@@ -858,17 +1001,17 @@ function PkEventPage$Inner(props) {
             })), false);
   var viewerIsInGoingList;
   if (viewerRsvpNode !== undefined) {
-    var match$17 = viewerRsvpNode.listType;
-    viewerIsInGoingList = match$17 !== undefined ? match$17 === 0 : true;
+    var match$18 = viewerRsvpNode.listType;
+    viewerIsInGoingList = match$18 !== undefined ? match$18 === 0 : true;
   } else {
     viewerIsInGoingList = false;
   }
   var viewerHasPayment;
   if (viewerRsvpNode !== undefined) {
-    var match$18 = viewerRsvpNode.payment;
-    if (match$18 !== undefined) {
-      var match$19 = match$18.status;
-      viewerHasPayment = match$19 >= 2 ? match$19 === 6 || match$19 === 5 : match$19 >= 0;
+    var match$19 = viewerRsvpNode.payment;
+    if (match$19 !== undefined) {
+      var match$20 = match$19.status;
+      viewerHasPayment = match$20 >= 2 ? match$20 === 6 || match$20 === 5 : match$20 >= 0;
     } else {
       viewerHasPayment = false;
     }
@@ -877,26 +1020,26 @@ function PkEventPage$Inner(props) {
   }
   var viewerNeedsAuthentication;
   if (viewerRsvpNode !== undefined) {
-    var match$20 = viewerRsvpNode.payment;
-    viewerNeedsAuthentication = match$20 !== undefined ? match$20.status === 6 : false;
+    var match$21 = viewerRsvpNode.payment;
+    viewerNeedsAuthentication = match$21 !== undefined ? match$21.status === 6 : false;
   } else {
     viewerNeedsAuthentication = false;
   }
   var viewerCardDeclined;
   if (viewerRsvpNode !== undefined) {
-    var match$21 = viewerRsvpNode.payment;
-    viewerCardDeclined = match$21 !== undefined ? match$21.status === 3 : false;
+    var match$22 = viewerRsvpNode.payment;
+    viewerCardDeclined = match$22 !== undefined ? match$22.status === 3 : false;
   } else {
     viewerCardDeclined = false;
   }
   var chargesEnabled = $$event.chargesEnabled;
-  var match$22 = Core__Option.flatMap($$event.club, (function (c) {
+  var match$23 = Core__Option.flatMap($$event.club, (function (c) {
           return c.viewerMembership;
         }));
   var viewerIsClubMember;
-  if (match$22 !== undefined) {
-    var match$23 = match$22.status;
-    viewerIsClubMember = match$23 !== undefined && (match$23 === "Pending" || match$23 === "Active" || match$23 === "Rejected") && match$23 === "Active" ? true : false;
+  if (match$23 !== undefined) {
+    var match$24 = match$23.status;
+    viewerIsClubMember = match$24 !== undefined && (match$24 === "Pending" || match$24 === "Active" || match$24 === "Rejected") && match$24 === "Active" ? true : false;
   } else {
     viewerIsClubMember = false;
   }
@@ -934,8 +1077,8 @@ function PkEventPage$Inner(props) {
         }));
   var hasCardOnFile = true && Core__Option.isSome(usableCard);
   var cardRequiredOnJoin = isPaidEvent && requiresPaymentGate && !hasCardOnFile;
-  var match$24 = React.useContext(LangProvider.LocaleContext.context);
-  var blockedBrandNames = CardBrand.listNames($$event.blockedCardBrands.map(CardBrand.displayName), match$24.lang);
+  var match$25 = React.useContext(LangProvider.LocaleContext.context);
+  var blockedBrandNames = CardBrand.listNames($$event.blockedCardBrands.map(CardBrand.displayName), match$25.lang);
   var paymentErrorText = function (message) {
     var brand = CardBrand.refusedBrandOf(message);
     if (brand === undefined) {
@@ -1040,10 +1183,10 @@ function PkEventPage$Inner(props) {
                 className: "p-6 text-center text-gray-500"
               });
   }
-  var match$25 = $$event.viewerIsAdmin;
+  var match$26 = $$event.viewerIsAdmin;
   var tmp;
-  if (match$25 && viewerUser !== undefined) {
-    var match$26 = $$event.deleted;
+  if (match$26 && viewerUser !== undefined) {
+    var match$27 = $$event.deleted;
     tmp = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsxs("div", {
@@ -1060,7 +1203,7 @@ function PkEventPage$Inner(props) {
                                             href: "/events/copy/" + $$event.id + "/" + loc.id
                                           });
                               })), null),
-                    match$26 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
+                    match$27 !== undefined ? JsxRuntime.jsx(Button.Button.make, {
                             children: t`uncancel event`,
                             onClick: (function (param) {
                                 if (!uncanceling) {
@@ -1106,8 +1249,12 @@ function PkEventPage$Inner(props) {
                   className: "flex flex-row flex-wrap gap-2"
                 }),
             editModeActive ? JsxRuntime.jsx("p", {
-                    children: t`Editable fields are highlighted below. Click one to edit it.`,
+                    children: t`Editable fields are highlighted. Click one to edit it.`,
                     className: "mt-2 font-mono text-[10px] text-[#547817] dark:text-[#bdf25d]"
+                  }) : null,
+            editError !== undefined ? JsxRuntime.jsx("p", {
+                    children: editError,
+                    className: "mt-2 text-xs text-red-600 dark:text-red-400"
                   }) : null
           ],
           className: cardClass + " px-4 py-3"
@@ -1116,17 +1263,17 @@ function PkEventPage$Inner(props) {
     tmp = null;
   }
   var loc = $$event.location;
-  var match$27 = $$event.details;
+  var match$28 = $$event.details;
   var tmp$1;
   var exit = 0;
-  if (match$27 !== undefined || canEditInPlace) {
+  if (match$28 !== undefined || canEditInPlace) {
     exit = 1;
   } else {
     tmp$1 = null;
   }
   if (exit === 1) {
     tmp$1 = JsxRuntime.jsx(PkEventPage$HostNotesSection, {
-          notes: Core__Option.getOr(match$27, ""),
+          notes: Core__Option.getOr(match$28, ""),
           editable: editable,
           onEdited: saveNotes
         });
@@ -1318,7 +1465,10 @@ function PkEventPage$Inner(props) {
                       children: [
                         JsxRuntime.jsx(PkEventPage$EventTitleSection, {
                               event: $$event,
-                              sponsor: Caml_option.some(isSponsored ? JsxRuntime.jsx(PkEventPage$SponsorBanner, {}) : null)
+                              sponsor: Caml_option.some(isSponsored ? JsxRuntime.jsx(PkEventPage$SponsorBanner, {}) : null),
+                              editable: editable,
+                              onTitleEdited: saveTitle,
+                              onLevelEdited: saveLevel
                             }),
                         tmp,
                         loc !== undefined ? JsxRuntime.jsx(PkEventPage$EventLocationSection, {
@@ -1339,7 +1489,9 @@ function PkEventPage$Inner(props) {
                               event: $$event.fragmentRefs,
                               user: Core__Option.map(viewerUser, (function (u) {
                                       return u.fragmentRefs;
-                                    }))
+                                    })),
+                              editable: editable,
+                              onCapacityEdited: saveCapacity
                             }),
                         tmp$1,
                         tmp$2,

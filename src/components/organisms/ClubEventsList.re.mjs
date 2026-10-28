@@ -12,7 +12,6 @@ import * as TimeWindow from "../molecules/TimeWindow.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
-import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LocationClub from "../shared/LocationClub.re.mjs";
@@ -29,6 +28,7 @@ import * as CreateEventLink from "../shared/CreateEventLink.re.mjs";
 import * as EventsListUtils from "../shared/EventsListUtils.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
+import * as EventLevelFilter from "../shared/EventLevelFilter.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as EventFiltersToolbar from "../molecules/EventFiltersToolbar.re.mjs";
@@ -318,7 +318,7 @@ function ClubEventsList(props) {
   };
   var onRefresh = function () {
     return new Promise((function (resolve, param) {
-                  refetch(makeRefetchVariables(undefined, undefined, undefined, undefined, data.id, undefined, undefined), "network-only", (function (_err) {
+                  refetch(makeRefetchVariables(undefined, undefined, undefined, undefined, undefined, data.id, undefined, undefined), "network-only", (function (_err) {
                           resolve();
                         }));
                 }));
@@ -385,15 +385,10 @@ function ClubEventsList(props) {
               return v === "true";
             })), false);
   var events = showOpenOnly ? allEvents.filter(hasOpenSpots) : allEvents;
-  var minimumLevel = Core__Option.flatMap(Router.ImmSearchParams.get(Router.ImmSearchParams.fromSearchParams(searchParams), "level"), Core__Float.fromString);
-  var onMinimumLevelChange = function (value) {
+  var levelFilter = EventLevelFilter.ofParam(Router.ImmSearchParams.get(Router.ImmSearchParams.fromSearchParams(searchParams), EventLevelFilter.paramKey));
+  var onLevelChange = function (value) {
     setSearchParams(function (prevParams) {
-          if (value !== undefined) {
-            prevParams.set("level", value.toString());
-          } else {
-            prevParams.delete("level");
-          }
-          return prevParams;
+          return EventLevelFilter.write(prevParams, value);
         });
   };
   var onShowOpenOnlyChange = function (value) {
@@ -515,8 +510,8 @@ function ClubEventsList(props) {
         filters: {
           showOpenOnly: showOpenOnly,
           onShowOpenOnlyChange: onShowOpenOnlyChange,
-          minimumLevel: minimumLevel,
-          onMinimumLevelChange: onMinimumLevelChange
+          level: levelFilter,
+          onLevelChange: onLevelChange
         },
         trailing: selectToggle
       });

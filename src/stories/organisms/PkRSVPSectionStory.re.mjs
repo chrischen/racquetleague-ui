@@ -43,6 +43,12 @@ var Query = {
 };
 
 function PkRSVPSectionStory(props) {
+  var __onCapacityEdited = props.onCapacityEdited;
+  var __editable = props.editable;
+  var editable = __editable !== undefined ? __editable : false;
+  var onCapacityEdited = __onCapacityEdited !== undefined ? __onCapacityEdited : (function (param) {
+        
+      });
   var data = use(undefined, undefined, undefined, undefined);
   var $$event = data.event;
   if ($$event !== undefined) {
@@ -53,7 +59,9 @@ function PkRSVPSectionStory(props) {
                                   return v.user;
                                 })), (function (u) {
                               return u.fragmentRefs;
-                            }))
+                            })),
+                      editable: editable,
+                      onCapacityEdited: onCapacityEdited
                     }),
                 className: "mx-auto max-w-2xl bg-gray-50 py-3 dark:bg-[#18191c]"
               });

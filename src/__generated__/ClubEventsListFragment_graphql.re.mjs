@@ -26,13 +26,14 @@ var Internal = {
   convertFragment: convertFragment
 };
 
-function makeConnectionId(connectionParentDataId, afterDate, token, level) {
+function makeConnectionId(connectionParentDataId, afterDate, token, level, allLevel) {
   var afterDate$1 = afterDate !== undefined ? Util.Datetime.serialize(Caml_option.valFromOption(afterDate)) : undefined;
   var args = {
     afterDate: afterDate$1,
     token: token,
     filters: {
-      level: level
+      level: level,
+      allLevel: allLevel
     }
   };
   return RelayRuntime.ConnectionHandler.getConnectionID(connectionParentDataId, "ClubEventsListFragment_events", args);
@@ -95,6 +96,11 @@ return {
       "defaultValue": null,
       "kind": "LocalArgument",
       "name": "afterDate"
+    },
+    {
+      "defaultValue": null,
+      "kind": "LocalArgument",
+      "name": "allLevel"
     },
     {
       "defaultValue": null,
@@ -208,6 +214,11 @@ return {
         },
         {
           "fields": [
+            {
+              "kind": "Variable",
+              "name": "allLevel",
+              "variableName": "allLevel"
+            },
             {
               "kind": "Variable",
               "name": "level",

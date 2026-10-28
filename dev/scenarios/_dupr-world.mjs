@@ -405,7 +405,8 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
         state.joined.add(key);
         return {
           errors: null,
-          edge: { cursor: "joined", node: { id: `Rsvp_${key}_${mika.id}`, listType: 0, user: { id: mika.id }, rating: null } },
+          // joinTime: the leave grace past the cancel deadline runs from it.
+          edge: { cursor: "joined", node: { id: `Rsvp_${key}_${mika.id}`, listType: 0, joinTime: Date.now(), user: { id: mika.id }, rating: null } },
         };
       },
       leaveEvent: (_source, args) => {

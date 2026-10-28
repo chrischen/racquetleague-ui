@@ -8,12 +8,12 @@ import * as RelayEnv from "../../entry/RelayEnv.re.mjs";
 import * as Localized from "../shared/i18n/Localized.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
-import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as PkEventsList from "../organisms/PkEventsList.re.mjs";
 import * as EventsListUtils from "../shared/EventsListUtils.re.mjs";
 import * as UseUserLocation from "../../helpers/UseUserLocation.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
+import * as EventLevelFilter from "../shared/EventLevelFilter.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as EventsQuery_graphql from "../../__generated__/EventsQuery_graphql.re.mjs";
@@ -125,7 +125,9 @@ async function loader(param) {
           return Util.Datetime.fromDate(new Date(d));
         }));
   var $$location = Core__Option.flatMap(Router.SearchParams.get(url.searchParams, UseUserLocation.locationParamKey), UseUserLocation.locationInputFromParam);
-  var level = Core__Option.flatMap(Router.SearchParams.get(url.searchParams, "level"), Core__Float.fromString);
+  var levelFilter = EventLevelFilter.fromSearchParams(url.searchParams);
+  var level = EventLevelFilter.level(levelFilter);
+  var allLevel = EventLevelFilter.allLevel(levelFilter);
   if (import.meta.env.SSR) {
     await Localized.loadMessages(params.lang, loadMessages);
   }
@@ -139,6 +141,7 @@ async function loader(param) {
                 before: before,
                 filters: {
                   activitySlug: params.activitySlug,
+                  allLevel: allLevel,
                   level: level,
                   shadow: shadow
                 },

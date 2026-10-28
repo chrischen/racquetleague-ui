@@ -54,3 +54,22 @@ export function signedInViewer({ userId = "user-1", ...viewer } = {}) {
     ...viewer,
   };
 }
+
+// An event's measured level, as the server computes it (Event.topCourtDupr,
+// TopCourt): its going players (main list in join order, up to the capacity),
+// the rated among them, the six strongest averaged, on the DUPR scale. Null
+// with no rated player going. Mock RSVPs carry their rating as `rating.mu`.
+export function topCourtDupr(rsvps, maxRsvps) {
+  const going = rsvps
+    .filter((r) => (r.listType ?? 0) === 0)
+    .sort((a, b) => (a.joinTime ?? 0) - (b.joinTime ?? 0))
+    .slice(0, maxRsvps ?? rsvps.length);
+  const top = going
+    .map((r) => r.rating?.mu)
+    .filter((mu) => typeof mu === "number")
+    .sort((a, b) => b - a)
+    .slice(0, 6);
+  if (top.length === 0) return null;
+  const mu = top.reduce((sum, m) => sum + m, 0) / top.length;
+  return 0.038187317186283626 * (mu - 25) + 3.539018142582235;
+}

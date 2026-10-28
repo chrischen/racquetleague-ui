@@ -32,9 +32,11 @@ let loader = async ({context, params, request}: LoaderArgs.t) => {
     ->Router.SearchParams.get("afterDate")
     ->Option.map(d => d->Js.Date.fromString->Util.Datetime.fromDate)
 
-  // Minimum level, DUPR-scale, matched server-side against the events' level
-  // tags (the same param the Discover feed uses).
-  let level = url.searchParams->Router.SearchParams.get("level")->Option.flatMap(Float.fromString)
+  // The level filter, as on the Discover feed: measured top-court level, or
+  // the "all level" tag.
+  let levelFilter = url.searchParams->EventLevelFilter.fromSearchParams
+  let level = levelFilter->EventLevelFilter.level
+  let allLevel = levelFilter->EventLevelFilter.allLevel
 
   // A location club's courts are its home court; other clubs keep the courts
   // near the viewer, like the main feed.
@@ -51,6 +53,7 @@ let loader = async ({context, params, request}: LoaderArgs.t) => {
       ?afterDate,
       ?token,
       ?level,
+      ?allLevel,
       availabilityFromDate: EventsListUtils.availabilityFromDate(),
       availabilityToDate: EventsListUtils.availabilityToDate(),
       availabilityLocationId: homeLocationId->Option.getOr(""),

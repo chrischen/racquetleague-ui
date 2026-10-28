@@ -418,7 +418,7 @@ export function worldMocks(variant) {
         const existing = viewerRsvp(w());
         const r = existing ?? rsvp(w().viewer, null, { joinedDaysAgo: 0, listType: 1 });
         if (!existing) w().rsvps.push(r);
-        return { errors: null, edge: { cursor: r.id, node: { id: r.id, listType: r.listType, user: { id: r.user.id }, rating: null, payment: r.payment } } };
+        return { errors: null, edge: { cursor: r.id, node: { id: r.id, listType: r.listType, joinTime: r.joinTime, user: { id: r.user.id }, rating: null, payment: r.payment } } };
       },
       // --- The organizer's side ------------------------------------------
       captureRsvpPayment: (_source, args) => {

@@ -212,6 +212,10 @@ module UserFragment = %relay(`
 let make = (
   ~event: RescriptRelay.fragmentRefs<[> #PkRSVPSection_event]>,
   ~user: option<RescriptRelay.fragmentRefs<[> #PkRSVPSection_user]>>=?,
+  // The page's edit mode: the capacity can be edited in place. None is no
+  // limit.
+  ~editable: bool=false,
+  ~onCapacityEdited: option<int> => unit=_ => (),
 ) => {
   let ts = Lingui.UtilString.t
   let eventData = Fragment.use(event)
@@ -290,6 +294,19 @@ let make = (
 
   let rsvps = eventData.rsvps->Fragment.getConnectionNodes
   let maxRsvps = eventData.maxRsvps->Option.getOr(0)
+  // Edited as text: blank is no limit, a whole number from 1 a capacity;
+  // anything else, or no change, saves nothing.
+  let capacityText = maxRsvps > 0 ? Int.toString(maxRsvps) : ""
+  let capacityField = UseEditable.use(~editable, ~value=capacityText, ~onEdited=draft => {
+    let trimmed = draft->String.trim
+    if trimmed != capacityText {
+      switch (trimmed, trimmed->Int.fromString) {
+      | ("", _) => onCapacityEdited(None)
+      | (_, Some(n)) if n >= 1 && Int.toString(n) == trimmed => onCapacityEdited(Some(n))
+      | _ => ()
+      }
+    }
+  })
 
   // Writing to the people on the event. An organiser (the event's admin) may
   // write to any of them first; anyone they already have a conversation with
@@ -669,18 +686,60 @@ let make = (
             </button>
           : React.null}
       </h2>
-      <span className="font-mono text-xs text-gray-600 dark:text-gray-400">
-        {((
+      {
+        let countText =
           ts`${Int.toString(confirmedRsvps->Array.length) ++ (
-            maxRsvps > 0 ? "/" ++ Int.toString(maxRsvps) : ""
-          )} joined`
-        ) ++
-        // The space before each separator sits outside the message: Lingui
-        // trims a message's edge spaces.
-        (waitlistCount > 0 ? " " ++ ts`· +${Int.toString(waitlistCount)} waitlist` : "") ++ (
-          pendingCount > 0 ? " " ++ ts`· ${Int.toString(pendingCount)} pending` : ""
-        ))->React.string}
-      </span>
+              maxRsvps > 0 ? "/" ++ Int.toString(maxRsvps) : ""
+            )} joined` ++
+          // The space before each separator sits outside the message: Lingui
+          // trims a message's edge spaces.
+          (waitlistCount > 0 ? " " ++ ts`· +${Int.toString(waitlistCount)} waitlist` : "") ++ (
+            pendingCount > 0 ? " " ++ ts`· ${Int.toString(pendingCount)} pending` : ""
+          )
+        <EditableInline
+          state=capacityField.state
+          editLabel={ts`Edit capacity`}
+          saveLabel={Lingui.Util.t`Save capacity`}
+          onStartEditing=capacityField.startEditing
+          onCancel=capacityField.cancel
+          onCommit=capacityField.commit
+          display={<span className="font-mono text-xs text-gray-600 dark:text-gray-400">
+            {countText->React.string}
+          </span>}
+          editor={<div className="flex items-center gap-2">
+            <label
+              htmlFor="event-capacity-input"
+              className="font-mono text-[11px] text-gray-600 dark:text-gray-300">
+              {(ts`Max players`)->React.string}
+            </label>
+            <input
+              id="event-capacity-input"
+              autoFocus=true
+              type_="number"
+              min="1"
+              step=1.0
+              inputMode="numeric"
+              value=capacityField.draft
+              placeholder={ts`No limit`}
+              onChange={e => {
+                let next: string = ReactEvent.Form.target(e)["value"]
+                capacityField.setDraft(_ => next)
+              }}
+              onKeyDown={e =>
+                if ReactEvent.Keyboard.key(e) == "Enter" {
+                  ReactEvent.Keyboard.preventDefault(e)
+                  capacityField.commit()
+                } else {
+                  capacityField.onKeyDown(e)
+                }}
+              className="w-24 rounded-md border border-gray-200 bg-white px-2 py-1 font-mono text-xs text-gray-900 outline-none focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100"
+            />
+          </div>}>
+          <span className="font-mono text-xs text-gray-600 dark:text-gray-400">
+            {countText->React.string}
+          </span>
+        </EditableInline>
+      }
     </div>
     {if isCaptureAllInFlight {
       <p className="mb-3 font-mono text-[11px] text-gray-500 dark:text-gray-400 leading-tight">

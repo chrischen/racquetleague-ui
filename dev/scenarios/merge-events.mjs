@@ -1,4 +1,4 @@
-import { signedInViewer, emptyConnection } from "./_shared.mjs";
+import { signedInViewer, emptyConnection, topCourtDupr } from "./_shared.mjs";
 import { cast, me, tokyoAt } from "./_invites-world.mjs";
 
 // Merging a club's events (ClubEventsList's "Select to merge", ClubEventsMerge)
@@ -460,6 +460,7 @@ function view(e) {
     viewerIsAdmin: true,
     viewerHasRsvp: e.rsvps.some((r) => r.user.id === me.id),
     viewerRsvpStatus: standingOf(e),
+    topCourtDupr: topCourtDupr(e.rsvps, e.maxRsvps),
     rsvps: connection(e.rsvps),
     bookings: bookingsOf(e),
     mergedInto: e.mergedInto && { id: e.mergedInto },

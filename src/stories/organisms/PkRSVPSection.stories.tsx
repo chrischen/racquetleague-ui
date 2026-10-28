@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { signedInViewer } from "../../../dev/scenarios/_shared.mjs";
 import { connection, endDate, payment, rsvps, rsvpsFrom, startDate } from "./StoryFixturesEvent.gen";
 import { availabilityDays, recommendations } from "./StoryFixturesEventPage.gen";
@@ -312,6 +312,28 @@ export const OrganizerWithDeclines: Story = {
     await expect(canvas.getAllByText("declined")).toHaveLength(2);
     await expect(canvas.getAllByText("sent")).toHaveLength(1);
     await expect(canvas.queryByText(/^Pending ·/)).toBeNull();
+  },
+};
+
+/** The organizer with Edit in place on: the joined count is outlined, and
+    clicking it opens the player limit. Save hands the page the new limit; a
+    blank limit means no limit. */
+export const OrganizerEditCapacity: Story = {
+  args: { editable: true, onCapacityEdited: fn() },
+  parameters: organizer({}),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: "Edit capacity" }));
+    const input = canvas.getByLabelText("Max players");
+    await expect(input).toHaveValue(12);
+    await userEvent.clear(input);
+    await userEvent.type(input, "16");
+    await userEvent.click(canvas.getByRole("button", { name: "Save capacity" }));
+    await expect(args.onCapacityEdited).toHaveBeenCalledWith(16);
+    await userEvent.click(canvas.getByRole("button", { name: "Edit capacity" }));
+    await userEvent.clear(canvas.getByLabelText("Max players"));
+    await userEvent.click(canvas.getByRole("button", { name: "Save capacity" }));
+    await expect(args.onCapacityEdited).toHaveBeenLastCalledWith(undefined);
   },
 };
 

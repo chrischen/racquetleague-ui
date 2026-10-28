@@ -103,9 +103,9 @@ let connectionKey = "ClubEventsListFragment_events"
 )
 
 @live
-let makeConnectionId = (connectionParentDataId: RescriptRelay.dataId, ~afterDate: option<Util.Datetime.t>=?, ~token: option<string>=?, ~level: option<float>=?) => {
+let makeConnectionId = (connectionParentDataId: RescriptRelay.dataId, ~afterDate: option<Util.Datetime.t>=?, ~token: option<string>=?, ~level: option<float>=?, ~allLevel: option<bool>=?) => {
   let afterDate = switch afterDate { | None => None | Some(v) => Some(Util.Datetime.serialize(v)) }
-  let args = {"afterDate": afterDate, "token": token, "filters": {"level": level}}
+  let args = {"afterDate": afterDate, "token": token, "filters": {"level": level, "allLevel": allLevel}}
   internal_makeConnectionId(connectionParentDataId, args)
 }
 module Utils = {
@@ -172,6 +172,11 @@ return {
       "defaultValue": null,
       "kind": "LocalArgument",
       "name": "afterDate"
+    },
+    {
+      "defaultValue": null,
+      "kind": "LocalArgument",
+      "name": "allLevel"
     },
     {
       "defaultValue": null,
@@ -285,6 +290,11 @@ return {
         },
         {
           "fields": [
+            {
+              "kind": "Variable",
+              "name": "allLevel",
+              "variableName": "allLevel"
+            },
             {
               "kind": "Variable",
               "name": "level",

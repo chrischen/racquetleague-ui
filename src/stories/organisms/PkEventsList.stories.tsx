@@ -107,6 +107,26 @@ export const OpenSpotsOnly: Story = {
   },
 };
 
+/** The level filter: any level by default; "All levels" is the organizer's
+ * "all level" tag; 3.0+ to 4.0+ go by the measured top-court level (the
+ * badge on each row), not by level tags. The server applies it. */
+export const LevelFilter: Story = {
+  parameters: { router: { url: "/?level=3.5" } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const select = (await canvas.findByRole("combobox", { name: "Event level" })) as HTMLSelectElement;
+    await expect(select).toHaveValue("3.5");
+    await expect(Array.from(select.options).map((o) => o.text)).toEqual([
+      "Any level",
+      "All levels",
+      "3.0+",
+      "3.5+",
+      "4.0+",
+    ]);
+    await expect(canvas.getByRole("button", { name: "Clear" })).toBeVisible();
+  },
+};
+
 /** A page in the middle of the list: "previous" above, "more" below. */
 export const MiddlePage: Story = {
   parameters: {

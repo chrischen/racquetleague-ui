@@ -8,6 +8,8 @@ module JoinEventMutation = %relay(`
         node {
           id
           listType
+          # The leave grace runs from it (CancelDeadline).
+          joinTime
           user {
             id
             lineUsername
@@ -301,13 +303,15 @@ let make = (
         let deadlinePassed =
           cancelDeadlineDate->Option.isSome &&
             cancelMinutesLeft->Option.map(m => m <= 0.)->Option.getOr(false)
-        let isInGracePeriod =
-          !isWaitlisted &&
-          viewerJoinTime
-          ->Option.map(jt =>
-            DateFns.differenceInMinutes(Js.Date.make(), Js.Date.fromFloat(jt)) <= 30.
-          )
-          ->Option.getOr(false)
+        // A going player who joined past the deadline may still leave for a
+        // while (CancelDeadline, the server's rule).
+        let graceMinutesLeft =
+          isWaitlisted ? None : CancelDeadline.graceMinutesLeft(~joinTime=viewerJoinTime)
+        let leaveLocked = CancelDeadline.leaveLocked(
+          ~deadlinePassed,
+          ~holdsSpot=!isWaitlisted,
+          ~joinTime=viewerJoinTime,
+        )
 
         <>
           <div
@@ -635,9 +639,18 @@ let make = (
                             />
                           </>
                         | None =>
-                          (
-                            ts`Cancellation deadline passed. Contact the organizer on this page to cancel.`
-                          )->React.string
+                          switch graceMinutesLeft {
+                          | Some(mins) => {
+                              let minutes = Float.toInt(mins)->Int.toString
+                              (
+                                ts`Cancellation deadline passed. You joined just now, so you can still leave for ${minutes} min.`
+                              )->React.string
+                            }
+                          | None =>
+                            (
+                              ts`Cancellation deadline passed. Contact the organizer on this page to cancel.`
+                            )->React.string
+                          }
                         }}
                       </span>
                     </Row>
@@ -704,11 +717,11 @@ let make = (
                   <button
                     className={Util.cx([
                       "px-4 py-2 text-sm font-medium rounded-md transition-colors border flex-shrink-0",
-                      deadlinePassed && !isWaitlisted && !isInGracePeriod
+                      leaveLocked
                         ? "text-gray-400 dark:text-gray-600 bg-gray-100 dark:bg-[#2a2b30] border-gray-200 dark:border-[#3a3b40] cursor-not-allowed"
                         : "text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 hover:text-red-600 dark:hover:text-red-400",
                     ])}
-                    disabled={leaving || (deadlinePassed && !isWaitlisted && !isInGracePeriod)}
+                    disabled={leaving || leaveLocked}
                     onClick={_ => doLeave()}>
                     {(
                       leaving ? ts`Leaving...` : isWaitlisted ? ts`Leave waitlist` : ts`Leave event`

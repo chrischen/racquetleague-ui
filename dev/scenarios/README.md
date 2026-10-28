@@ -65,7 +65,8 @@ until it has an effect.
 | `me-no-saved-card` | overlay | Your real session and data, but no card on file: joining a priced event opens the Stripe card form, and a joined-but-unpaid spot offers "Save card" instead of "Join with saved card". Saving uses Stripe test mode (card 4242 4242 4242 4242) on your dev account. |
 | `invited` | mock | Aki has invited you to Thursday Night Doubles. His note is unread in the bell and on `/notifications`; clicking it opens your conversation at `/messages/User_aki`, with a reply box. On `/events/Event_thursday-doubles` you're listed under Invites, and Claim spot accepts. Your own events list (`/events`) badges that game Invited and your Saturday game Joined, the same standing your calendar feed labels them with. |
 | `invited-several` | mock | Invited to three games among the rest of your week. `/events` badges each game with your standing: Invited on Saki's Sunday mixer, Jun's full Wednesday ladder and Aki's Thursday doubles, Pending on Lena's Monday clinic, Waitlisted on Takeshi's Friday open play, Joined on the Saturday game you host. The three notes are unread in the bell; each game's page accepts with Claim spot, or Join waitlist on the full ladder, and Decline turns an invitation down. |
-| `invite-host` | mock | You host Saturday Morning Drills with three seats open, Ken and Yui invited, and Daniel's invitation declined: he's under Declined, which only organizers see. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. |
+| `late-join` | mock | Saki's Sunday Social Mixer is past its cancellation deadline and you're not on it. Claim spot at `/events/Event_sunday-social`: Leave event stays available for 30 minutes after joining, and the banner counts the minutes down. |
+| `invite-host` | mock | You host Saturday Morning Drills with three seats open, Ken and Yui invited, and Daniel's invitation declined: he's under Declined, which only organizers see. `/events/Event_saturday-drills` shows the invite tools: available and recommended players, the note composer and Swipe invites. **Edit in place** outlines the title, level, player limit and notes; edits are kept until you activate the scenario again. |
 | `messages` | mock | A conversation in each state: unread replies, a long multi-line message, one you started as a host, one waiting for the other person to write back, one too old to answer. You host Saturday Morning Drills, so you can write first to its players. `/notifications` lists their rows and an event notification; each row opens `/messages/<person>`. |
 | `merge-events` | mock | You're a full member of Shibaura Pickleball Club. Its schedule, `/clubs/shibaura-pc/events`, has events to merge in every combination the merge bar and dialog handle; `/events/Event_doubles-night` shows an earlier merge. Merges are kept until you activate the scenario again. |
 | `payment-declined` | mock | Aki charged your saved card for Sunday Open Play and the bank declined it: `/events/Event_sunday-open-play` says so in the footer and offers "Save a different card". |
@@ -78,11 +79,12 @@ until it has an effect.
 | `dupr-event` | mock | You host today's DUPR Match Day with three other linked players. The round-robin tool, `/league/events/Event_dupr-match-day/pickleball/manager`, sends synced results to DUPR, updates edited ones and withdraws deleted ones. |
 | `club-notified` | mock | You're a member of Shibaura Pickleball Club, and three of its events were shared with the club: `/notifications` and the bell list them as Club Event rows (one unread with a note, one without, one older). Each opens its event; the club's page, where the email's unsubscribe link lands, offers Leave club. |
 | `notify-club` | mock | You're a full member hosting three of the club's events, one per state of **Notify club**: never shared (send it, with a note), shared by Aki yesterday (greyed out for two more days), and one every member is already on (a send reaches nobody). Sends are kept until you activate the scenario again. |
+| `club-owner` | mock | You own Shibaura Pickleball Club. On its page, `/clubs/shibaura-pc`, **Edit in place** in the header outlines the club's name and description; click one to edit it and Save. Edits are kept until you activate the scenario again. |
 | `invite-suggestions` | mock | Settings (`/settings/profile`) with the **Invite suggestions** card: whether organizers see you among the players they're suggested to invite. You start on Anyone; picking Nobody (or Anyone again) is saved at once and kept until you activate the scenario again. |
 
 #### Invites and private messages
 
-`invited`, `invited-several`, `invite-host` and `messages` share one world, defined in
+`invited`, `invited-several`, `late-join`, `invite-host` and `messages` share one world, defined in
 `_invites-world.mjs`. You are Mika Sato. Aki hosts Thursday Night Doubles
 next Thursday; you host Saturday Morning Drills next Saturday (Tokyo dates,
 never today), so both events stay in the future. Both event pages load in
@@ -101,6 +103,8 @@ Monday, Wednesday and Friday games, see `moreGames`). Each game's badge on
 | Accepting an invite to a full game | `invited-several` | `/__dev/scenario/invited-several?to=/events/Event_wednesday-ladder` |
 | Declining an invite | `invited-several` | `/__dev/scenario/invited-several?to=/events/Event_sunday-social` |
 | A declined invite, as the host | `invite-host` | `/__dev/scenario/invite-host` |
+| Leaving within 30 minutes of a late join | `late-join` | `/__dev/scenario/late-join` |
+| Editing the title, level, player limit and notes in place | `invite-host` | `/__dev/scenario/invite-host`, then **Edit in place** |
 | Inviting with a note, the swipe deck | `invite-host` | `/__dev/scenario/invite-host?to=/events/Event_saturday-drills` |
 | Message notifications among event notifications | `messages` | `/__dev/scenario/messages?to=/notifications` |
 | Conversation states: replied, with your reply read, and moving between his Thursday game and your Saturday one (Aki), long message (Yui), started by you as host (Takeshi), your invite unread but you host the game (Ken), waiting on them on a game you don't host (Haruto), expired (Daniel) | `messages` | `/__dev/scenario/messages?to=/messages/User_aki` (or `User_yui`, `User_takeshi`, `User_ken`, `User_haruto`, `User_daniel`) |

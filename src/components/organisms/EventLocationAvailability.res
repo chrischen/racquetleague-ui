@@ -203,30 +203,37 @@ let shiftHours = (date: Date.t, hours: float): Date.t =>
 // must carry every current field — updateEvent unsets Smart RSVP when the
 // threshold is absent — so this is the one place that spells them out. None
 // when the event lacks something CreateEventInput requires.
+//
+// `maxRsvps` and `minRating` can be cleared as well as set, so their
+// overrides are options of options: `Some(None)` clears.
 let updateInput = (
   event: EventLocationAvailability_event_graphql.Types.fragment,
   ~startDate: option<Util.Datetime.t>=?,
   ~endDate: option<Util.Datetime.t>=?,
   ~locationId: option<string>=?,
   ~details: option<string>=?,
+  ~title: option<string>=?,
+  ~maxRsvps: option<option<int>>=?,
+  ~tags: option<array<string>>=?,
+  ~minRating: option<option<float>>=?,
 ): option<RelaySchemaAssets_graphql.input_CreateEventInput> =>
   switch (event.activity, event.location, event.title, event.startDate, event.endDate) {
-  | (Some(activity), Some(location), Some(title), Some(currentStart), Some(currentEnd)) =>
+  | (Some(activity), Some(location), Some(currentTitle), Some(currentStart), Some(currentEnd)) =>
     Some({
       activity: activity.id,
       locationId: locationId->Option.getOr(location.id),
-      title,
+      title: title->Option.getOr(currentTitle),
       startDate: startDate->Option.getOr(currentStart),
       endDate: endDate->Option.getOr(currentEnd),
       clubId: ?event.club->Option.map(c => c.id),
       details: ?details->Option.orElse(event.details),
       listed: ?event.listed,
-      maxRsvps: ?event.maxRsvps,
-      minRating: ?event.minRating,
+      maxRsvps: ?maxRsvps->Option.getOr(event.maxRsvps),
+      minRating: ?minRating->Option.getOr(event.minRating),
       price: ?event.price,
       cancelDeadline: ?event.cancelDeadline,
       smartRsvpThreshold: ?event.smartRsvpThreshold,
-      tags: ?event.tags,
+      tags: ?tags->Option.orElse(event.tags),
       timezone: ?event.timezone,
     })
   | _ => None

@@ -7,6 +7,7 @@ module Query = %relay(`
     $afterDate: Datetime
     $token: String
     $level: Float
+    $allLevel: Boolean
     $availabilityFromDate: String!
     $availabilityToDate: String!
     $availabilityLocationId: ID!
@@ -28,6 +29,7 @@ module Query = %relay(`
         afterDate: $afterDate
         token: $token
         level: $level
+        allLevel: $allLevel
       )
     }
     viewer {

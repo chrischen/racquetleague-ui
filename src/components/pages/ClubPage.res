@@ -135,6 +135,19 @@ module UpdateClubPaymentsMutation = %relay(`
   }
 `)
 
+module UpdateClubDetailsMutation = %relay(`
+  mutation ClubPageUpdateClubDetailsMutation($input: UpdateClubInput!) {
+    updateClub(input: $input) {
+      errors { message }
+      club {
+        id
+        name
+        description
+      }
+    }
+  }
+`)
+
 type loaderData = ClubPageQuery_graphql.queryRef
 @module("react-router-dom")
 external useLoaderData: unit => WaitForMessages.data<loaderData> = "useLoaderData"
@@ -146,6 +159,119 @@ let primaryAction = "inline-flex items-center gap-1.5 rounded-lg bg-[#bdf25d] px
 let secondaryAction = "inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:opacity-60 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-200 dark:hover:bg-[#2a2b30]"
 
 let dangerAction = "inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 disabled:opacity-60 dark:border-red-900/50 dark:bg-[#1e1f23] dark:text-red-400 dark:hover:bg-red-950/30"
+
+// The club's name and description in the header, editable in place by its
+// owner while the page's edit mode is on. A component of its own so the
+// fields' hooks run at the top level.
+module ClubDetails = {
+  @react.component
+  let make = (
+    ~name: string,
+    ~description: option<string>,
+    ~initials: string,
+    ~editable: bool,
+    ~onNameEdited: string => unit,
+    // The new description; blank clears it.
+    ~onDescriptionEdited: string => unit,
+  ) => {
+    open Lingui.Util
+    let ts = Lingui.UtilString.t
+    let nameField = UseEditable.use(~editable, ~value=name, ~onEdited=draft => {
+      let trimmed = draft->String.trim
+      if trimmed != "" && trimmed != name {
+        onNameEdited(trimmed)
+      }
+    })
+    let descriptionText = description->Option.getOr("")
+    let descriptionField = UseEditable.use(~editable, ~value=descriptionText, ~onEdited=draft => {
+      let trimmed = draft->String.trim
+      if trimmed != descriptionText {
+        onDescriptionEdited(trimmed)
+      }
+    })
+    let nameClass = "text-2xl font-semibold text-gray-900 dark:text-gray-100"
+    let descriptionClass = "max-w-2xl whitespace-pre-line text-sm leading-relaxed text-gray-600 dark:text-gray-300"
+    let inputClass = "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-900 outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-100"
+    <>
+      <div className="flex items-center gap-2.5">
+        <span
+          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d] text-xs font-bold text-black">
+          {initials->React.string}
+        </span>
+        <EditableInline
+          className="min-w-0 flex-1"
+          state=nameField.state
+          editLabel={ts`Edit club name`}
+          saveLabel={t`Save name`}
+          onStartEditing=nameField.startEditing
+          onCancel=nameField.cancel
+          onCommit=nameField.commit
+          display={<h1 className=nameClass> {name->React.string} </h1>}
+          editor={<>
+            <label className="sr-only" htmlFor="club-name-input"> {t`Club name`} </label>
+            <input
+              id="club-name-input"
+              autoFocus=true
+              value=nameField.draft
+              maxLength=100
+              onChange={e => {
+                let next: string = ReactEvent.Form.target(e)["value"]
+                nameField.setDraft(_ => next)
+              }}
+              // One line: Enter saves.
+              onKeyDown={e =>
+                if ReactEvent.Keyboard.key(e) == "Enter" {
+                  ReactEvent.Keyboard.preventDefault(e)
+                  nameField.commit()
+                } else {
+                  nameField.onKeyDown(e)
+                }}
+              className={inputClass ++ " text-xl font-semibold"}
+            />
+          </>}>
+          <span className={"block " ++ nameClass}> {name->React.string} </span>
+        </EditableInline>
+      </div>
+      <EditableInline
+        className="mt-2 w-full max-w-2xl"
+        state=descriptionField.state
+        editLabel={ts`Edit club description`}
+        saveLabel={t`Save description`}
+        onStartEditing=descriptionField.startEditing
+        onCancel=descriptionField.cancel
+        onCommit=descriptionField.commit
+        display={descriptionText == ""
+          ? React.null
+          : <p className={"mt-2 " ++ descriptionClass}> {descriptionText->React.string} </p>}
+        editor={<>
+          <label className="sr-only" htmlFor="club-description-input">
+            {t`Club description`}
+          </label>
+          <textarea
+            id="club-description-input"
+            autoFocus=true
+            rows=4
+            value=descriptionField.draft
+            placeholder={ts`What the club plays, when and where, and who it's for`}
+            onChange={e => {
+              let next: string = ReactEvent.Form.target(e)["value"]
+              descriptionField.setDraft(_ => next)
+            }}
+            onKeyDown=descriptionField.onKeyDown
+            className={inputClass ++ " resize-y text-sm leading-relaxed"}
+          />
+        </>}>
+        <span className={"block " ++ descriptionClass}>
+          {(
+            descriptionText == ""
+              ? ts`Add a description of the club`
+              : descriptionText
+          )->React.string}
+        </span>
+      </EditableInline>
+    </>
+  }
+}
 
 let statusChip = "inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-300"
 
@@ -544,6 +670,23 @@ let make = () => {
   let (commitJoinClub, isJoinInFlight) = JoinClubMutation.use()
   let (commitRemoveUser, isRemoveInFlight) = RemoveUserFromClubMutation.use()
   let (commitUpdateClubPayments, isUpdateClubPaymentsInFlight) = UpdateClubPaymentsMutation.use()
+  let (commitUpdateClubDetails, _) = UpdateClubDetailsMutation.use()
+  // Edit mode: the owner toggles it from the header, and the club's name and
+  // description become editable in place until they're done.
+  let (editModeActive, setEditModeActive) = React.useState(() => false)
+  // Why the last edit in place didn't save.
+  let (editError, setEditError) = React.useState((): option<string> => None)
+  let saveClubDetails = (input: RelaySchemaAssets_graphql.input_UpdateClubInput) => {
+    setEditError(_ => None)
+    commitUpdateClubDetails(
+      ~variables={input: input},
+      ~onCompleted=({updateClub}, _errors) =>
+        setEditError(_ =>
+          updateClub.errors->Option.flatMap(errors => errors->Array.get(0))->Option.map(e => e.message)
+        ),
+      ~onError=_ => setEditError(_ => Some(Lingui.UtilString.t`The change couldn't be saved. Try again.`)),
+    )->RescriptRelay.Disposable.ignore
+  }
   // The last failure from the Payments card, shown under the toggle.
   let (paymentsError, setPaymentsError) = React.useState(() => None)
   // "Copied!" on the booking-email card, for a moment after copying.
@@ -653,23 +796,31 @@ let make = () => {
                 {t`All clubs`}
               </Link>
               <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d] text-xs font-bold text-black">
-                      {initials->React.string}
-                    </span>
-                    <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">
-                      {clubName->React.string}
-                    </h1>
-                  </div>
-                  <p
-                    className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                    {club.description->Option.getOr("")->React.string}
-                  </p>
+                <div className="min-w-0 flex-1">
+                  <ClubDetails
+                    name=clubName
+                    description=club.description
+                    initials
+                    editable={editModeActive && viewerIsOwner}
+                    onNameEdited={name => saveClubDetails({clubId: club.id, name})}
+                    onDescriptionEdited={description =>
+                      saveClubDetails({clubId: club.id, description})}
+                  />
                   <p className="mt-2 font-mono text-[10px] text-gray-400">
                     {("@" ++ slug)->React.string}
                   </p>
+                  {editModeActive && viewerIsOwner
+                    ? <p className="mt-2 font-mono text-[10px] text-[#547817] dark:text-[#bdf25d]">
+                        {t`Editable fields are highlighted. Click one to edit it.`}
+                      </p>
+                    : React.null}
+                  {switch editError {
+                  | Some(message) =>
+                    <p className="mt-2 text-xs text-red-600 dark:text-red-400">
+                      {message->React.string}
+                    </p>
+                  | None => React.null
+                  }}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {switch query.viewer->Option.flatMap(v => v.user) {
@@ -726,6 +877,18 @@ let make = () => {
                       {t`Join Club`}
                     </Link>
                   }}
+                  {viewerIsOwner
+                    ? <button
+                        type_="button"
+                        className={secondaryAction ++ (
+                          editModeActive ? " ring-2 ring-[#94c93a]" : ""
+                        )}
+                        ariaPressed={editModeActive ? #"true" : #"false"}
+                        onClick={_ => setEditModeActive(active => !active)}>
+                        <Lucide.Pencil size=13 \"aria-hidden"="true" />
+                        {editModeActive ? t`Done editing` : t`Edit in place`}
+                      </button>
+                    : React.null}
                   {viewerIsAdmin
                     ? <Link to="./members" className=primaryAction>
                         <Lucide.Settings size=13 \"aria-hidden"="true" />

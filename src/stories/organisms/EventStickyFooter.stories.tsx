@@ -274,7 +274,7 @@ export const GracePeriod: Story = {
   args: { state: "gracePeriod" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(/Cancellation deadline passed/)).toBeVisible();
+    await expect(canvas.getByText(/you can still leave for 18 min/)).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Leave event" })).toBeEnabled();
   },
 };

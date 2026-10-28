@@ -11,3 +11,9 @@ export function patchRecords<T>(data: T, id: string | null | undefined, changes:
 
 /** A signed-in viewer whose session user and profile share one User id. Extra fields override the defaults. */
 export function signedInViewer(options?: { userId?: string } & Record<string, unknown>): Record<string, unknown>;
+
+/** An event's measured level (Event.topCourtDupr) from mock RSVPs: the six strongest going players' average, DUPR scale; null with no rated player going. */
+export function topCourtDupr(
+  rsvps: { listType?: number | null; joinTime?: number | null; rating?: { mu?: number } | null }[],
+  maxRsvps?: number | null,
+): number | null;

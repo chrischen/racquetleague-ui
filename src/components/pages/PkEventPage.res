@@ -290,10 +290,16 @@ module EventUncancelMutation = %relay(`
 module UpdateEventMutation = %relay(`
   mutation PkEventPageUpdateEventMutation($eventId: ID!, $input: CreateEventInput!) {
     updateEvent(eventId: $eventId, input: $input) {
+      # Everything edit-in-place can change, so every card refreshes.
       event {
         id
         details
+        title
+        tags
+        maxRsvps
+        minRating
       }
+      errors { message }
     }
   }
 `)
@@ -318,10 +324,37 @@ module EventTitleSection = {
     ~event: PkEventPageQuery_graphql.Types.response_event,
     // Sponsor strip, rendered inside the card under the title block.
     ~sponsor: React.element=React.null,
+    // The page's edit mode: the title and the level can be edited in place.
+    ~editable: bool=false,
+    ~onTitleEdited: string => unit=_ => (),
+    // The event's new level tags: ["all level"] or specific levels.
+    ~onLevelEdited: array<string> => unit=_ => (),
   ) => {
     let ts = Lingui.UtilString.t
     let td = Lingui.UtilString.dynamic
     let (urlCopied, setUrlCopied) = React.useState(() => false)
+    let title = event.title->Option.getOr("Event")
+    let titleField = UseEditable.use(~editable, ~value=title, ~onEdited=draft => {
+      let trimmed = draft->String.trim
+      if trimmed != "" && trimmed != title {
+        onTitleEdited(trimmed)
+      }
+    })
+    // An event with no level tag reads as "all level", as the tag input does.
+    let currentLevels = {
+      let levels =
+        event.tags->Option.getOr([])->Array.filter(tag => LevelTagPills.levelTags->Array.includes(tag))
+      levels->Array.length == 0 ? [LevelTagPills.allLevel] : levels
+    }
+    let levelField = UseEditable.use(~editable, ~value=currentLevels, ~onEdited=draft =>
+      if draft != currentLevels {
+        onLevelEdited(draft)
+      }
+    )
+    let levelNames =
+      currentLevels
+      ->Array.map(tag => tag == LevelTagPills.allLevel ? ts`All levels` : tag)
+      ->Array.join(", ")
     <div className={cardClass ++ " overflow-hidden"}>
       <div className="px-4 py-4">
         /* Hosting club */
@@ -378,15 +411,52 @@ module EventTitleSection = {
         )
         ->Option.getOr(React.null)}
         <div className="flex items-start justify-between gap-3">
-          <h1
-            className={Util.cx([
-              "text-lg font-semibold leading-tight flex-1 min-w-0",
-              event.deleted->Option.isSome
-                ? "line-through text-gray-400 dark:text-gray-500"
-                : "text-gray-900 dark:text-gray-100",
-            ])}>
-            {event.title->Option.getOr("Event")->React.string}
-          </h1>
+          <div className="flex-1 min-w-0">
+            <EditableInline
+              className="w-full"
+              state=titleField.state
+              editLabel={ts`Edit event title`}
+              saveLabel={t`Save title`}
+              onStartEditing=titleField.startEditing
+              onCancel=titleField.cancel
+              onCommit=titleField.commit
+              display={<h1
+                className={Util.cx([
+                  "text-lg font-semibold leading-tight",
+                  event.deleted->Option.isSome
+                    ? "line-through text-gray-400 dark:text-gray-500"
+                    : "text-gray-900 dark:text-gray-100",
+                ])}>
+                {title->React.string}
+              </h1>}
+              editor={<>
+                <label className="sr-only" htmlFor="event-title-input"> {t`Event title`} </label>
+                <input
+                  id="event-title-input"
+                  autoFocus=true
+                  value=titleField.draft
+                  maxLength=200
+                  onChange={e => {
+                    let next: string = ReactEvent.Form.target(e)["value"]
+                    titleField.setDraft(_ => next)
+                  }}
+                  // One line: Enter saves.
+                  onKeyDown={e =>
+                    if ReactEvent.Keyboard.key(e) == "Enter" {
+                      ReactEvent.Keyboard.preventDefault(e)
+                      titleField.commit()
+                    } else {
+                      titleField.onKeyDown(e)
+                    }}
+                  className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-lg font-semibold leading-tight text-gray-900 outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-100"
+                />
+              </>}>
+              <span
+                className="block text-lg font-semibold leading-tight text-gray-900 dark:text-gray-100">
+                {title->React.string}
+              </span>
+            </EditableInline>
+          </div>
           <button
             onClick={_ => {
               writeToClipboard(locationHref)->ignore
@@ -423,6 +493,26 @@ module EventTitleSection = {
             ->React.array}
           </div>
         </ResponsiveTooltip.Provider>
+        // The level, editable on its own line while edit mode is on: the tag
+        // row above is interactive (tooltips), so it can't be the button.
+        <EditableInline
+          className="mt-3 w-full"
+          state=levelField.state
+          editLabel={ts`Edit level`}
+          saveLabel={t`Save level`}
+          onStartEditing=levelField.startEditing
+          onCancel=levelField.cancel
+          onCommit=levelField.commit
+          display=React.null
+          editor={<LevelTagPills
+            selected=levelField.draft
+            onChange={next => levelField.setDraft(_ => next)}
+            legend={t`Level`}
+          />}>
+          <span className="block font-mono text-[11px] text-gray-600 dark:text-gray-300">
+            {(ts`Level: ${levelNames}`)->React.string}
+          </span>
+        </EditableInline>
         /* Events merged into this one, or the one this was merged into. */
         <EventMergeNotes event=event.fragmentRefs />
       </div>
@@ -703,13 +793,40 @@ module Inner = {
 
     let canEditInPlace = event.viewerIsAdmin && event.deleted->Option.isNone
     let editable = editModeActive && canEditInPlace
+    // Why the last edit in place didn't save, shown under the admin row.
+    let (editError, setEditError) = React.useState((): option<string> => None)
+    let saveEdit = input =>
+      input->Option.forEach(input => {
+        setEditError(_ => None)
+        updateEvent(
+          ~variables={eventId: event.id, input},
+          ~onCompleted=(response, _) =>
+            setEditError(_ =>
+              response.updateEvent.errors
+              ->Option.flatMap(errors => errors->Array.get(0))
+              ->Option.map(e => e.message)
+            ),
+          ~onError=_ => setEditError(_ => Some(ts`The change couldn't be saved. Try again.`)),
+        )->RescriptRelay.Disposable.ignore
+      })
     let saveNotes = notes =>
+      EventLocationAvailability.updateInput(availabilityData, ~details=notes)->saveEdit
+    let saveTitle = title =>
+      EventLocationAvailability.updateInput(availabilityData, ~title)->saveEdit
+    // A level carries its minimum rating, as the event form derives it: none
+    // for "all level", else the lowest level's. Other tags stay as they are.
+    let saveLevel = levels => {
+      let others =
+        event.tags->Option.getOr([])->Array.filter(tag => !(LevelTagPills.levelTags->Array.includes(tag)))
+      let tags = Array.concat(others, levels)
       EventLocationAvailability.updateInput(
         availabilityData,
-        ~details=notes,
-      )->Option.forEach(input =>
-        updateEvent(~variables={eventId: event.id, input})->RescriptRelay.Disposable.ignore
-      )
+        ~tags,
+        ~minRating=EventTags.minRatingFromTags(tags),
+      )->saveEdit
+    }
+    let saveCapacity = capacity =>
+      EventLocationAvailability.updateInput(availabilityData, ~maxRsvps=capacity)->saveEdit
 
     let tz = event.timezone->Option.getOr("Asia/Tokyo")
     let maxRsvps = event.maxRsvps->Option.getOr(0)
@@ -1015,7 +1132,13 @@ module Inner = {
         <div className="mx-auto w-full max-w-2xl pb-24">
           /* Title, with the sponsor + prize strip for competitive pickleball
            events (they feed the Top Player awards) */
-          <EventTitleSection event sponsor={isSponsored ? <SponsorBanner /> : React.null} />
+          <EventTitleSection
+            event
+            sponsor={isSponsored ? <SponsorBanner /> : React.null}
+            editable
+            onTitleEdited=saveTitle
+            onLevelEdited=saveLevel
+          />
           /* Admin controls */
           {switch (event.viewerIsAdmin, viewerUser) {
           | (true, Some(_)) =>
@@ -1060,9 +1183,14 @@ module Inner = {
               </div>
               {editModeActive
                 ? <p className="mt-2 font-mono text-[10px] text-[#547817] dark:text-[#bdf25d]">
-                    {t`Editable fields are highlighted below. Click one to edit it.`}
+                    {t`Editable fields are highlighted. Click one to edit it.`}
                   </p>
                 : React.null}
+              {switch editError {
+              | Some(message) =>
+                <p className="mt-2 text-xs text-red-600 dark:text-red-400"> {message->React.string} </p>
+              | None => React.null
+              }}
             </div>
           | _ => React.null
           }}
@@ -1089,7 +1217,10 @@ module Inner = {
           }}
           /* Participants */
           <PkRSVPSection
-            event={event.fragmentRefs} user=?{viewerUser->Option.map(u => u.fragmentRefs)}
+            event={event.fragmentRefs}
+            user=?{viewerUser->Option.map(u => u.fragmentRefs)}
+            editable
+            onCapacityEdited=saveCapacity
           />
           /* Notes: organizers always get the card so they can add notes */
           {switch (event.details, canEditInPlace) {

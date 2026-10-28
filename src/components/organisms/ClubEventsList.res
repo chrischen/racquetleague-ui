@@ -9,6 +9,7 @@ module Fragment = %relay(`
     afterDate: { type: "Datetime" }
     token: { type: "String" }
     level: { type: "Float" }
+    allLevel: { type: "Boolean" }
   )
   @refetchable(queryName: "ClubEventsListRefetchQuery") {
     id
@@ -27,7 +28,7 @@ module Fragment = %relay(`
       before: $before
       afterDate: $afterDate
       token: $token
-      filters: {level: $level}
+      filters: {level: $level, allLevel: $allLevel}
     )
       @connection(key: "ClubEventsListFragment_events") {
       edges {
@@ -375,19 +376,15 @@ let make = (
     ->Option.map(v => v == "true")
     ->Option.getOr(false)
   let events = showOpenOnly ? allEvents->Array.filter(hasOpenSpots) : allEvents
-  let minimumLevel =
+  // The level filter (EventLevelFilter) lives in the `level` URL param; the
+  // route loaders pass it to the server, so changing it re-runs the loader.
+  let levelFilter =
     searchParams
     ->Router.ImmSearchParams.fromSearchParams
-    ->Router.ImmSearchParams.get("level")
-    ->Option.flatMap(Float.fromString)
-  let onMinimumLevelChange = (value: option<float>) =>
-    setSearchParams(prevParams => {
-      switch value {
-      | Some(v) => prevParams->Router.SearchParams.set("level", v->Js.Float.toString)
-      | None => prevParams->Router.SearchParams.delete("level")
-      }
-      prevParams
-    })
+    ->Router.ImmSearchParams.get(EventLevelFilter.paramKey)
+    ->EventLevelFilter.ofParam
+  let onLevelChange = (value: EventLevelFilter.t) =>
+    setSearchParams(prevParams => prevParams->EventLevelFilter.write(value))
   // Only ever present as "true"; toggling off removes it so the URL stays clean.
   let onShowOpenOnlyChange = (value: bool) =>
     setSearchParams(prevParams => {
@@ -463,8 +460,8 @@ let make = (
       filters={
         EventFiltersToolbar.showOpenOnly,
         onShowOpenOnlyChange,
-        minimumLevel,
-        onMinimumLevelChange,
+        level: levelFilter,
+        onLevelChange,
       }
       trailing=?selectToggle
     />

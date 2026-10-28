@@ -14,6 +14,7 @@ import * as LucideReact from "lucide-react";
 import * as Core from "@linaria/core";
 import * as ConfirmDialog from "../molecules/ConfirmDialog.re.mjs";
 import * as RelayRuntime from "relay-runtime";
+import * as CancelDeadline from "../shared/CancelDeadline.re.mjs";
 import * as UseProfileGate from "../../helpers/UseProfileGate.re.mjs";
 import * as PaymentIndicator from "../atoms/PaymentIndicator.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
@@ -136,6 +137,7 @@ function EventStickyFooter(props) {
   var confirmedCount = props.confirmedCount;
   var isFull = props.isFull;
   var savedCardFlow = props.savedCardFlow;
+  var viewerJoinTime = props.viewerJoinTime;
   var __onUseSavedCard = props.onUseSavedCard;
   var savedCardError = props.savedCardError;
   var __usingSavedCard = props.usingSavedCard;
@@ -313,9 +315,8 @@ function EventStickyFooter(props) {
     var deadlinePassed = Core__Option.isSome(cancelDeadlineDate) && Core__Option.getOr(Core__Option.map(cancelMinutesLeft, (function (m) {
                 return m <= 0;
               })), false);
-    var isInGracePeriod = !isWaitlisted && Core__Option.getOr(Core__Option.map(props.viewerJoinTime, (function (jt) {
-                return DifferenceInMinutes.differenceInMinutes(new Date(), new Date(jt)) <= 30;
-              })), false);
+    var graceMinutesLeft = isWaitlisted ? undefined : CancelDeadline.graceMinutesLeft(viewerJoinTime);
+    var leaveLocked = CancelDeadline.leaveLocked(deadlinePassed, !isWaitlisted, viewerJoinTime);
     var tmp;
     if (needsAuthentication) {
       var currencyStr = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
@@ -625,6 +626,25 @@ function EventStickyFooter(props) {
         var mins = Core__Option.filter(cancelMinutesLeft, (function (m) {
                 return m > 0;
               }));
+        var tmp$5;
+        if (mins !== undefined) {
+          tmp$5 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                children: [
+                  t`Cancellation deadline`,
+                  ": ",
+                  JsxRuntime.jsx(ReactIntl.FormattedRelativeTime, {
+                        value: mins,
+                        unit: "minute",
+                        updateIntervalInSeconds: 1
+                      })
+                ]
+              });
+        } else if (graceMinutesLeft !== undefined) {
+          var minutes = (graceMinutesLeft | 0).toString();
+          tmp$5 = t`Cancellation deadline passed. You joined just now, so you can still leave for ${minutes} min.`;
+        } else {
+          tmp$5 = t`Cancellation deadline passed. Contact the organizer on this page to cancel.`;
+        }
         tmp$4 = JsxRuntime.jsxs(EventStickyFooter$Row, {
               className: "bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200/60 dark:border-amber-800/30",
               inner: "px-5 py-2.5 flex items-center gap-2",
@@ -633,17 +653,7 @@ function EventStickyFooter(props) {
                       className: "w-3 h-3 text-amber-600 dark:text-amber-400 flex-shrink-0"
                     }),
                 JsxRuntime.jsx("span", {
-                      children: mins !== undefined ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                              children: [
-                                t`Cancellation deadline`,
-                                ": ",
-                                JsxRuntime.jsx(ReactIntl.FormattedRelativeTime, {
-                                      value: mins,
-                                      unit: "minute",
-                                      updateIntervalInSeconds: 1
-                                    })
-                              ]
-                            }) : t`Cancellation deadline passed. Contact the organizer on this page to cancel.`,
+                      children: tmp$5,
                       className: "font-mono text-[11px] font-medium text-amber-700 dark:text-amber-300"
                     })
               ]
@@ -651,19 +661,19 @@ function EventStickyFooter(props) {
       } else {
         tmp$4 = null;
       }
-      var tmp$5;
+      var tmp$6;
       if (isWaitlisted) {
         if (waitlistPosition !== undefined) {
           var position = "#" + waitlistPosition.toString();
-          tmp$5 = JsxRuntime.jsx("span", {
+          tmp$6 = JsxRuntime.jsx("span", {
                 children: " \u00B7 " + t`${position} in queue`,
                 className: "text-gray-400 dark:text-gray-500"
               });
         } else {
-          tmp$5 = null;
+          tmp$6 = null;
         }
       } else {
-        tmp$5 = JsxRuntime.jsx("span", {
+        tmp$6 = JsxRuntime.jsx("span", {
               children: " \u00B7 " + confirmedCount.toString() + (
                 maxRsvps > 0 ? "/" + maxRsvps.toString() : ""
               ),
@@ -721,7 +731,7 @@ function EventStickyFooter(props) {
                                             children: isWaitlisted ? t`On waitlist` : t`You're in`,
                                             className: Core.cx("font-semibold uppercase tracking-wider", isWaitlisted ? "text-amber-600 dark:text-amber-400" : "text-gray-900 dark:text-gray-100")
                                           }),
-                                      tmp$5
+                                      tmp$6
                                     ],
                                     className: "font-mono text-xs truncate"
                                   })
@@ -732,8 +742,8 @@ function EventStickyFooter(props) {
                             children: leaving ? t`Leaving...` : (
                                 isWaitlisted ? t`Leave waitlist` : t`Leave event`
                               ),
-                            className: Core.cx("px-4 py-2 text-sm font-medium rounded-md transition-colors border flex-shrink-0", deadlinePassed && !isWaitlisted && !isInGracePeriod ? "text-gray-400 dark:text-gray-600 bg-gray-100 dark:bg-[#2a2b30] border-gray-200 dark:border-[#3a3b40] cursor-not-allowed" : "text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 hover:text-red-600 dark:hover:text-red-400"),
-                            disabled: leaving || deadlinePassed && !isWaitlisted && !isInGracePeriod,
+                            className: Core.cx("px-4 py-2 text-sm font-medium rounded-md transition-colors border flex-shrink-0", leaveLocked ? "text-gray-400 dark:text-gray-600 bg-gray-100 dark:bg-[#2a2b30] border-gray-200 dark:border-[#3a3b40] cursor-not-allowed" : "text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 hover:text-red-600 dark:hover:text-red-400"),
+                            disabled: leaving || leaveLocked,
                             onClick: (function (param) {
                                 doLeave();
                               })
@@ -743,12 +753,12 @@ function EventStickyFooter(props) {
             ]
           });
     } else {
-      var tmp$6;
+      var tmp$7;
       if (Core__Option.isSome(cancelDeadlineDate)) {
         var mins$1 = Core__Option.filter(cancelMinutesLeft, (function (m) {
                 return m > 0;
               }));
-        tmp$6 = JsxRuntime.jsxs(EventStickyFooter$Row, {
+        tmp$7 = JsxRuntime.jsxs(EventStickyFooter$Row, {
               className: "bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200/60 dark:border-amber-800/30",
               inner: "px-5 py-2.5 flex items-center gap-2",
               children: [
@@ -772,22 +782,22 @@ function EventStickyFooter(props) {
               ]
             });
       } else {
-        tmp$6 = null;
+        tmp$7 = null;
       }
-      var tmp$7;
+      var tmp$8;
       if (isFull) {
-        tmp$7 = t`Join waitlist (#${(waitlistCount + 1 | 0).toString()})`;
+        tmp$8 = t`Join waitlist (#${(waitlistCount + 1 | 0).toString()})`;
       } else if (props.isPaidEvent) {
         var currencyStr$3 = Core__Option.getOr(Core__Option.map($$event.currency, PaymentIndicator.getCurrencySymbol), "¥");
-        tmp$7 = t`Claim spot · ${Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
+        tmp$8 = t`Claim spot · ${Core__Option.getOr(Core__Option.map($$event.price, (function (p) {
                     return currencyStr$3 + p.toString();
                   })), "")}`;
       } else {
-        tmp$7 = t`Claim spot`;
+        tmp$8 = t`Claim spot`;
       }
       tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
             children: [
-              tmp$6,
+              tmp$7,
               JsxRuntime.jsxs(EventStickyFooter$Row, {
                     inner: "px-5 py-3 flex items-center justify-between",
                     children: [
@@ -831,7 +841,7 @@ function EventStickyFooter(props) {
                                         })
                                     }) : null,
                               JsxRuntime.jsx("button", {
-                                    children: tmp$7,
+                                    children: tmp$8,
                                     className: Core.cx("px-4 py-2 text-sm font-semibold rounded-md transition-colors border", isFull ? "bg-white dark:bg-transparent border-gray-200 dark:border-[#3a3b40] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30]" : "bg-[#bdf25d] text-black hover:bg-[#aee050] border-transparent"),
                                     disabled: joining,
                                     onClick: (function (param) {

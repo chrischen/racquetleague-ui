@@ -181,6 +181,13 @@ return {
                 {
                   "alias": null,
                   "args": null,
+                  "kind": "ScalarField",
+                  "name": "joinTime",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
                   "concreteType": "Rating",
                   "kind": "LinkedField",
                   "name": "rating",
@@ -305,6 +312,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "viewerRsvpStatus",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "topCourtDupr",
       "storageKey": null
     },
     {

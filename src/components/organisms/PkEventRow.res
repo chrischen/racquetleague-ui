@@ -16,7 +16,7 @@ module ItemFragment = %relay(`
     club { name }
     maxRsvps
     rsvps(first: 100) @connection(key: "PkEventRow_event_rsvps")
-    { edges { node { id user { id } listType rating { mu } } } }
+    { edges { node { id user { id } listType joinTime rating { mu } } } }
     startDate
     endDate
     timezone
@@ -26,6 +26,9 @@ module ItemFragment = %relay(`
     tags
     cancelDeadline
     viewerRsvpStatus
+    # The measured level: the top court's average DUPR, what the level
+    # filter goes by.
+    topCourtDupr
   }
 `)
 
@@ -49,6 +52,8 @@ module JoinEventMutation = %relay(`
             lineUsername
           }
           listType
+          # The leave grace runs from it (CancelDeadline).
+          joinTime
         }
       }
       event { id viewerRsvpStatus }
@@ -283,6 +288,7 @@ let make = (
     tags,
     cancelDeadline,
     viewerRsvpStatus,
+    topCourtDupr,
   } = ItemFragment.use(event)
 
   let isUnlisted = switch listed {
@@ -419,27 +425,10 @@ let make = (
 
   let doJoinWithProfileCheck = () => profileGate.require(proceed)
 
-  let confirmedRsvpNodes =
-    rsvps
-    ->Option.flatMap(r => r.edges)
-    ->Option.getOr([])
-    ->Array.filterMap(e => e)
-    ->Array.filterMap(e => e.node)
-    ->Array.filter(n => n.listType == None || n.listType == Some(0))
-
-  let avgDupr: option<float> = {
-    let mus =
-      confirmedRsvpNodes
-      ->Array.map(n => n.rating->Option.flatMap(r => r.mu)->Option.getOr(25.0))
-      ->Array.toSorted((a, b) => b -. a)
-      ->Array.slice(~start=0, ~end=6)
-    if mus->Array.length == 0 {
-      None
-    } else {
-      let avg = mus->Array.reduce(0., (a, b) => a +. b) /. Float.fromInt(mus->Array.length)
-      Some(avg->Rating.guessDupr)
-    }
-  }
+  // The event's measured level, as the server computes it (TopCourt): the
+  // top six going players at their combined rating. The same number the
+  // event's page shows and the level filter goes by.
+  let avgDupr: option<float> = topCourtDupr
 
   let deadlinePassed =
     startDate
@@ -483,12 +472,33 @@ let make = (
     None
   }
 
+  // When the viewer joined, from their RSVP on the event: a going player who
+  // joined past the deadline may still leave for a while (CancelDeadline).
+  let viewerJoinTime = viewer->Option.flatMap(viewer =>
+    rsvps
+    ->Option.flatMap(r => r.edges)
+    ->Option.getOr([])
+    ->Array.findMap(edge =>
+      edge
+      ->Option.flatMap(edge => edge.node)
+      ->Option.filter(node => node.user->Option.mapOr(false, u => u.id == viewer.id))
+    )
+    ->Option.flatMap(node => node.joinTime)
+  )
+  // The server refuses only a going player past the deadline and their grace;
+  // a waitlisted or pending one may always leave.
+  let leaveLocked = CancelDeadline.leaveLocked(
+    ~deadlinePassed,
+    ~holdsSpot=viewerRsvpStatus == Some(Confirmed),
+    ~joinTime=viewerJoinTime,
+  )
+
   let handleActionClick = _ => {
     switch viewerRsvpStatus {
     // An invitation is answered, not left: Decline tells the inviter.
     | Some(Invited) => setShowDecline(_ => true)
     | Some(Confirmed) | Some(Waitlist) | Some(Pending) =>
-      if !deadlinePassed {
+      if !leaveLocked {
         if waitlistCount > 0 {
           setShowLeaveConfirm(_ => true)
         } else {
@@ -508,7 +518,7 @@ let make = (
   | None => false
   }
 
-  let actionBg = if isInEvent && deadlinePassed {
+  let actionBg = if isInEvent && leaveLocked {
     "bg-gray-200 dark:bg-[#3a3b40]"
   } else if isInEvent {
     "bg-[#e8907e]"
@@ -518,7 +528,7 @@ let make = (
     "bg-[#bdf25d]"
   }
 
-  let actionTextColor = if isInEvent && deadlinePassed {
+  let actionTextColor = if isInEvent && leaveLocked {
     "text-gray-400 dark:text-gray-500"
   } else if isInEvent {
     "text-white"
@@ -663,7 +673,9 @@ let make = (
                   switch viewerRsvpStatus {
                   | Some(Invited) => setShowDecline(_ => true)
                   | Some(Confirmed) | Some(Waitlist) | Some(Pending) =>
-                    if waitlistCount > 0 {
+                    if leaveLocked {
+                      ()
+                    } else if waitlistCount > 0 {
                       setShowLeaveConfirm(_ => true)
                     } else {
                       onLeave()

@@ -165,7 +165,7 @@ function shiftHours(date, hours) {
   return new Date(date.getTime() + hours * 3600000.0);
 }
 
-function updateInput($$event, startDate, endDate, locationId, details) {
+function updateInput($$event, startDate, endDate, locationId, details, title, maxRsvps, tags, minRating) {
   var match = $$event.activity;
   var match$1 = $$event.location;
   var match$2 = $$event.title;
@@ -182,14 +182,14 @@ function updateInput($$event, startDate, endDate, locationId, details) {
             endDate: Core__Option.getOr(endDate, Caml_option.valFromOption(match$4)),
             listed: $$event.listed,
             locationId: Core__Option.getOr(locationId, match$1.id),
-            maxRsvps: $$event.maxRsvps,
-            minRating: $$event.minRating,
+            maxRsvps: Core__Option.getOr(maxRsvps, $$event.maxRsvps),
+            minRating: Core__Option.getOr(minRating, $$event.minRating),
             price: $$event.price,
             smartRsvpThreshold: $$event.smartRsvpThreshold,
             startDate: Core__Option.getOr(startDate, Caml_option.valFromOption(match$3)),
-            tags: $$event.tags,
+            tags: Core__Option.orElse(tags, $$event.tags),
             timezone: $$event.timezone,
-            title: match$2
+            title: Core__Option.getOr(title, match$2)
           };
   }
   
@@ -318,7 +318,7 @@ function EventLocationAvailability(props) {
   var isAvailable = currentLocationCourts.length > 0;
   var statusLabel = isAvailable ? t`Available` : t`Not available`;
   var applyOption = function (startShift, venueId) {
-    Core__Option.forEach(updateInput($$event, Caml_option.some(Util.Datetime.fromDate(shiftHours(startAt, startShift))), Caml_option.some(Util.Datetime.fromDate(shiftHours(endAt, startShift))), venueId, undefined), (function (input) {
+    Core__Option.forEach(updateInput($$event, Caml_option.some(Util.Datetime.fromDate(shiftHours(startAt, startShift))), Caml_option.some(Util.Datetime.fromDate(shiftHours(endAt, startShift))), venueId, undefined, undefined, undefined, undefined, undefined), (function (input) {
             updateEvent({
                   eventId: $$event.id,
                   input: input
@@ -329,7 +329,7 @@ function EventLocationAvailability(props) {
                   }), undefined, undefined);
           }));
   };
-  var canApply = Core__Option.isSome(updateInput($$event, undefined, undefined, undefined, undefined));
+  var canApply = Core__Option.isSome(updateInput($$event, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined));
   var slotKey = function (slot) {
     return "time:" + slot.start.toString() + "-" + slot.end.toString();
   };

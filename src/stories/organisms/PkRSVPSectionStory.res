@@ -23,8 +23,10 @@ type concreteRequest
 @genType
 let query: concreteRequest = PkRSVPSectionStoryQuery_graphql.node->Obj.magic
 
+// `editable` is the page's edit mode (organizers only); the page saves the
+// new player limit that `onCapacityEdited` hands it.
 @genType @react.component
-let make = () => {
+let make = (~editable: bool=false, ~onCapacityEdited: option<int> => unit=_ => ()) => {
   let data = Query.use(~variables=())
   switch data.event {
   | Some(event) =>
@@ -32,6 +34,8 @@ let make = () => {
       <PkRSVPSection
         event=event.fragmentRefs
         user=?{data.viewer->Option.flatMap(v => v.user)->Option.map(u => u.fragmentRefs)}
+        editable
+        onCapacityEdited
       />
     </div>
   | None => React.null

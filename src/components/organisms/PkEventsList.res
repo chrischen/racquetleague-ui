@@ -381,25 +381,15 @@ let make = (
   let selectedDate =
     searchParams->Router.ImmSearchParams.fromSearchParams->EventsListUtils.Filter.selectedDate
 
-  // Server-side level filter. The toolbar select reads/writes the `level` URL
-  // param (a DUPR-scale value); the route loaders pass it as
-  // EventFilters.level, which the server matches against the event's level
-  // tag ("3.5+" etc.), so changing it re-runs the loader — same flow as the
-  // location param.
-  let minimumLevel =
+  // The level filter (EventLevelFilter) lives in the `level` URL param; the
+  // route loaders pass it to the server, so changing it re-runs the loader.
+  let levelFilter =
     searchParams
     ->Router.ImmSearchParams.fromSearchParams
-    ->Router.ImmSearchParams.get("level")
-    ->Option.flatMap(Float.fromString)
-
-  let onMinimumLevelChange = (value: option<float>) =>
-    setSearchParams(prevParams => {
-      switch value {
-      | Some(v) => prevParams->Router.SearchParams.set("level", v->Js.Float.toString)
-      | None => prevParams->Router.SearchParams.delete("level")
-      }
-      prevParams
-    })
+    ->Router.ImmSearchParams.get(EventLevelFilter.paramKey)
+    ->EventLevelFilter.ofParam
+  let onLevelChange = (value: EventLevelFilter.t) =>
+    setSearchParams(prevParams => prevParams->EventLevelFilter.write(value))
 
   // The param is only ever present as "true" — toggling off removes it so the
   // default URL stays clean.
@@ -595,8 +585,8 @@ let make = (
             eventFilters={
               EventFiltersToolbar.showOpenOnly,
               onShowOpenOnlyChange,
-              minimumLevel,
-              onMinimumLevelChange,
+              level: levelFilter,
+              onLevelChange,
             }
           />,
         )

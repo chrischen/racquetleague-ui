@@ -10,10 +10,12 @@ import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
+import * as UseEditable from "../../helpers/UseEditable.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as RelayRuntime from "relay-runtime";
+import * as EditableInline from "../molecules/EditableInline.re.mjs";
 import * as CreateEventLink from "../shared/CreateEventLink.re.mjs";
 import * as EventsListUtils from "../shared/EventsListUtils.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
@@ -26,6 +28,7 @@ import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutati
 import * as ClubPage_leaderboard_graphql from "../../__generated__/ClubPage_leaderboard_graphql.re.mjs";
 import * as DifferenceInMinutes from "date-fns/differenceInMinutes";
 import * as ClubPageJoinClubMutation_graphql from "../../__generated__/ClubPageJoinClubMutation_graphql.re.mjs";
+import * as ClubPageUpdateClubDetailsMutation_graphql from "../../__generated__/ClubPageUpdateClubDetailsMutation_graphql.re.mjs";
 import * as ClubPageRemoveUserFromClubMutation_graphql from "../../__generated__/ClubPageRemoveUserFromClubMutation_graphql.re.mjs";
 import * as ClubPageUpdateClubPaymentsMutation_graphql from "../../__generated__/ClubPageUpdateClubPaymentsMutation_graphql.re.mjs";
 
@@ -88,9 +91,145 @@ RescriptRelay_Mutation.commitMutation(convertVariables$3, ClubPageUpdateClubPaym
 
 var use$3 = RescriptRelay_Mutation.useMutation(convertVariables$3, ClubPageUpdateClubPaymentsMutation_graphql.node, convertResponse$3, convertWrapRawResponse$2);
 
+var convertVariables$4 = ClubPageUpdateClubDetailsMutation_graphql.Internal.convertVariables;
+
+var convertResponse$4 = ClubPageUpdateClubDetailsMutation_graphql.Internal.convertResponse;
+
+var convertWrapRawResponse$3 = ClubPageUpdateClubDetailsMutation_graphql.Internal.convertWrapRawResponse;
+
+RescriptRelay_Mutation.commitMutation(convertVariables$4, ClubPageUpdateClubDetailsMutation_graphql.node, convertResponse$4, convertWrapRawResponse$3);
+
+var use$4 = RescriptRelay_Mutation.useMutation(convertVariables$4, ClubPageUpdateClubDetailsMutation_graphql.node, convertResponse$4, convertWrapRawResponse$3);
+
 var primaryAction = "inline-flex items-center gap-1.5 rounded-lg bg-[#bdf25d] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-[#aee050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:bg-gray-200 disabled:text-gray-500 dark:disabled:bg-[#2a2b30] dark:disabled:text-gray-500";
 
 var secondaryAction = "inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] disabled:opacity-60 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-200 dark:hover:bg-[#2a2b30]";
+
+function ClubPage$ClubDetails(props) {
+  var onDescriptionEdited = props.onDescriptionEdited;
+  var onNameEdited = props.onNameEdited;
+  var editable = props.editable;
+  var name = props.name;
+  var nameField = UseEditable.use(editable, name, (function (draft) {
+          var trimmed = draft.trim();
+          if (trimmed !== "" && trimmed !== name) {
+            return onNameEdited(trimmed);
+          }
+          
+        }));
+  var descriptionText = Core__Option.getOr(props.description, "");
+  var descriptionField = UseEditable.use(editable, descriptionText, (function (draft) {
+          var trimmed = draft.trim();
+          if (trimmed !== descriptionText) {
+            return onDescriptionEdited(trimmed);
+          }
+          
+        }));
+  var nameClass = "text-2xl font-semibold text-gray-900 dark:text-gray-100";
+  var descriptionClass = "max-w-2xl whitespace-pre-line text-sm leading-relaxed text-gray-600 dark:text-gray-300";
+  var inputClass = "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-900 outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-100";
+  return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+              children: [
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("span", {
+                              children: props.initials,
+                              className: "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d] text-xs font-bold text-black"
+                            }),
+                        JsxRuntime.jsx(EditableInline.make, {
+                              state: nameField.state,
+                              editLabel: t`Edit club name`,
+                              saveLabel: t`Save name`,
+                              onStartEditing: nameField.startEditing,
+                              onCancel: nameField.cancel,
+                              onCommit: nameField.commit,
+                              editor: JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                    children: [
+                                      JsxRuntime.jsx("label", {
+                                            children: t`Club name`,
+                                            className: "sr-only",
+                                            htmlFor: "club-name-input"
+                                          }),
+                                      JsxRuntime.jsx("input", {
+                                            className: inputClass + " text-xl font-semibold",
+                                            id: "club-name-input",
+                                            autoFocus: true,
+                                            maxLength: 100,
+                                            value: nameField.draft,
+                                            onKeyDown: (function (e) {
+                                                if (e.key === "Enter") {
+                                                  e.preventDefault();
+                                                  return nameField.commit();
+                                                } else {
+                                                  return nameField.onKeyDown(e);
+                                                }
+                                              }),
+                                            onChange: (function (e) {
+                                                var next = e.target.value;
+                                                nameField.setDraft(function (param) {
+                                                      return next;
+                                                    });
+                                              })
+                                          })
+                                    ]
+                                  }),
+                              display: JsxRuntime.jsx("h1", {
+                                    children: name,
+                                    className: nameClass
+                                  }),
+                              className: "min-w-0 flex-1",
+                              children: JsxRuntime.jsx("span", {
+                                    children: name,
+                                    className: "block " + nameClass
+                                  })
+                            })
+                      ],
+                      className: "flex items-center gap-2.5"
+                    }),
+                JsxRuntime.jsx(EditableInline.make, {
+                      state: descriptionField.state,
+                      editLabel: t`Edit club description`,
+                      saveLabel: t`Save description`,
+                      onStartEditing: descriptionField.startEditing,
+                      onCancel: descriptionField.cancel,
+                      onCommit: descriptionField.commit,
+                      editor: JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                            children: [
+                              JsxRuntime.jsx("label", {
+                                    children: t`Club description`,
+                                    className: "sr-only",
+                                    htmlFor: "club-description-input"
+                                  }),
+                              JsxRuntime.jsx("textarea", {
+                                    className: inputClass + " resize-y text-sm leading-relaxed",
+                                    id: "club-description-input",
+                                    autoFocus: true,
+                                    placeholder: t`What the club plays, when and where, and who it's for`,
+                                    rows: 4,
+                                    value: descriptionField.draft,
+                                    onKeyDown: descriptionField.onKeyDown,
+                                    onChange: (function (e) {
+                                        var next = e.target.value;
+                                        descriptionField.setDraft(function (param) {
+                                              return next;
+                                            });
+                                      })
+                                  })
+                            ]
+                          }),
+                      display: descriptionText === "" ? null : JsxRuntime.jsx("p", {
+                              children: descriptionText,
+                              className: "mt-2 " + descriptionClass
+                            }),
+                      className: "mt-2 w-full max-w-2xl",
+                      children: JsxRuntime.jsx("span", {
+                            children: descriptionText === "" ? t`Add a description of the club` : descriptionText,
+                            className: "block " + descriptionClass
+                          })
+                    })
+              ]
+            });
+}
 
 var statusChip = "inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600 dark:border-[#3a3b40] dark:bg-[#1e1f23] dark:text-gray-300";
 
@@ -548,16 +687,49 @@ function ClubPage(props) {
   var match$2 = use$3();
   var isUpdateClubPaymentsInFlight = match$2[1];
   var commitUpdateClubPayments = match$2[0];
-  var match$3 = React.useState(function () {
-        
-      });
-  var setPaymentsError = match$3[1];
-  var paymentsError = match$3[0];
+  var match$3 = use$4();
+  var commitUpdateClubDetails = match$3[0];
   var match$4 = React.useState(function () {
+        return false;
+      });
+  var setEditModeActive = match$4[1];
+  var editModeActive = match$4[0];
+  var match$5 = React.useState(function () {
         
       });
-  var setCopiedAddress = match$4[1];
-  var copiedAddress = match$4[0];
+  var setEditError = match$5[1];
+  var editError = match$5[0];
+  var saveClubDetails = function (input) {
+    setEditError(function (param) {
+          
+        });
+    commitUpdateClubDetails({
+          input: input
+        }, undefined, undefined, undefined, (function (param, _errors) {
+            var updateClub = param.updateClub;
+            setEditError(function (param) {
+                  return Core__Option.map(Core__Option.flatMap(updateClub.errors, (function (errors) {
+                                    return errors[0];
+                                  })), (function (e) {
+                                return e.message;
+                              }));
+                });
+          }), (function (param) {
+            setEditError(function (param) {
+                  return t`The change couldn't be saved. Try again.`;
+                });
+          }), undefined);
+  };
+  var match$6 = React.useState(function () {
+        
+      });
+  var setPaymentsError = match$6[1];
+  var paymentsError = match$6[0];
+  var match$7 = React.useState(function () {
+        
+      });
+  var setCopiedAddress = match$7[1];
+  var copiedAddress = match$7[0];
   var handleJoinClub = function () {
     Core__Option.getOr(Core__Option.map(query.club, (function (club) {
                 var membersConnectionId = RelayRuntime.ConnectionHandler.getConnectionID("client:root", "ClubMembersPageMembersQuery_clubMembers", undefined);
@@ -838,33 +1010,61 @@ function ClubPage(props) {
                                                                       children: [
                                                                         JsxRuntime.jsxs("div", {
                                                                               children: [
-                                                                                JsxRuntime.jsxs("div", {
-                                                                                      children: [
-                                                                                        JsxRuntime.jsx("span", {
-                                                                                              children: initials,
-                                                                                              className: "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#bdf25d] text-xs font-bold text-black"
-                                                                                            }),
-                                                                                        JsxRuntime.jsx("h1", {
-                                                                                              children: clubName,
-                                                                                              className: "text-2xl font-semibold text-gray-900 dark:text-gray-100"
-                                                                                            })
-                                                                                      ],
-                                                                                      className: "flex items-center gap-2.5"
-                                                                                    }),
-                                                                                JsxRuntime.jsx("p", {
-                                                                                      children: Core__Option.getOr(club.description, ""),
-                                                                                      className: "mt-2 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-300"
+                                                                                JsxRuntime.jsx(ClubPage$ClubDetails, {
+                                                                                      name: clubName,
+                                                                                      description: club.description,
+                                                                                      initials: initials,
+                                                                                      editable: editModeActive && viewerIsOwner,
+                                                                                      onNameEdited: (function (name) {
+                                                                                          saveClubDetails({
+                                                                                                clubId: club.id,
+                                                                                                name: name
+                                                                                              });
+                                                                                        }),
+                                                                                      onDescriptionEdited: (function (description) {
+                                                                                          saveClubDetails({
+                                                                                                clubId: club.id,
+                                                                                                description: description
+                                                                                              });
+                                                                                        })
                                                                                     }),
                                                                                 JsxRuntime.jsx("p", {
                                                                                       children: "@" + slug,
                                                                                       className: "mt-2 font-mono text-[10px] text-gray-400"
-                                                                                    })
+                                                                                    }),
+                                                                                editModeActive && viewerIsOwner ? JsxRuntime.jsx("p", {
+                                                                                        children: t`Editable fields are highlighted. Click one to edit it.`,
+                                                                                        className: "mt-2 font-mono text-[10px] text-[#547817] dark:text-[#bdf25d]"
+                                                                                      }) : null,
+                                                                                editError !== undefined ? JsxRuntime.jsx("p", {
+                                                                                        children: editError,
+                                                                                        className: "mt-2 text-xs text-red-600 dark:text-red-400"
+                                                                                      }) : null
                                                                               ],
-                                                                              className: "min-w-0"
+                                                                              className: "min-w-0 flex-1"
                                                                             }),
                                                                         JsxRuntime.jsxs("div", {
                                                                               children: [
                                                                                 tmp,
+                                                                                viewerIsOwner ? JsxRuntime.jsxs("button", {
+                                                                                        children: [
+                                                                                          JsxRuntime.jsx(LucideReact.Pencil, {
+                                                                                                size: 13,
+                                                                                                "aria-hidden": "true"
+                                                                                              }),
+                                                                                          editModeActive ? t`Done editing` : t`Edit in place`
+                                                                                        ],
+                                                                                        "aria-pressed": editModeActive ? "true" : "false",
+                                                                                        className: secondaryAction + (
+                                                                                          editModeActive ? " ring-2 ring-[#94c93a]" : ""
+                                                                                        ),
+                                                                                        type: "button",
+                                                                                        onClick: (function (param) {
+                                                                                            setEditModeActive(function (active) {
+                                                                                                  return !active;
+                                                                                                });
+                                                                                          })
+                                                                                      }) : null,
                                                                                 viewerIsAdmin ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
                                                                                         to: "./members",
                                                                                         children: [

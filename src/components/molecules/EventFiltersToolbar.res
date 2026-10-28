@@ -6,16 +6,30 @@
 // `make` is the same cluster as a toolbar of its own, for lists without a
 // location (a club's schedule).
 
-// `minimumLevel` is a DUPR-scale level; the events list persists it in the
-// `level` URL param, which the route loaders pass to the server as
-// EventFilters.level. `showOpenOnly` drives the caller's client-side
-// open-spots filter.
+// `level` is the level filter (EventLevelFilter): any level, events tagged
+// "all level", or a minimum measured top-court level. The events list keeps
+// it in the `level` URL param, which the route loaders pass to the server.
+// `showOpenOnly` drives the caller's client-side open-spots filter.
 type eventFilters = {
   showOpenOnly: bool,
   onShowOpenOnlyChange: bool => unit,
-  minimumLevel: option<float>,
-  onMinimumLevelChange: option<float> => unit,
+  level: EventLevelFilter.t,
+  onLevelChange: EventLevelFilter.t => unit,
 }
+
+// The select's values: "any", "all", or a DUPR level.
+let levelOptionValue = (level: EventLevelFilter.t) =>
+  switch level {
+  | AnyLevel => "any"
+  | AllLevelTag => "all"
+  | AtLeast(dupr) => dupr->Js.Float.toString
+  }
+
+let levelOfOptionValue = (value: string): EventLevelFilter.t =>
+  switch value {
+  | "all" => AllLevelTag
+  | other => other->Float.fromString->Option.mapOr(EventLevelFilter.AnyLevel, dupr => AtLeast(dupr))
+  }
 
 let controlClass = "h-8 rounded-md border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-sm outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-200"
 
@@ -23,7 +37,7 @@ module Controls = {
   @react.component
   let make = (~filters: eventFilters) => {
     let ts = Lingui.UtilString.t
-    let filtersActive = filters.showOpenOnly || filters.minimumLevel->Option.isSome
+    let filtersActive = filters.showOpenOnly || filters.level != EventLevelFilter.AnyLevel
     <>
       <button
         type_="button"
@@ -39,14 +53,17 @@ module Controls = {
         {(ts`Open spots`)->React.string}
       </button>
       <label className="relative w-[118px]">
-        <span className="sr-only"> {(ts`Minimum event level`)->React.string} </span>
+        <span className="sr-only"> {(ts`Event level`)->React.string} </span>
+        // "All levels" is the organizer's tag; the DUPR levels are measured
+        // from the players going (the top court), not advertised.
         <select
-          value={filters.minimumLevel->Option.map(v => v->Js.Float.toString)->Option.getOr("all")}
+          value={filters.level->levelOptionValue}
           onChange={e => {
             let value: string = ReactEvent.Form.target(e)["value"]
-            filters.onMinimumLevelChange(value == "all" ? None : Float.fromString(value))
+            filters.onLevelChange(value->levelOfOptionValue)
           }}
           className={controlClass ++ " w-full appearance-none px-2.5 pr-7"}>
+          <option value="any"> {(ts`Any level`)->React.string} </option>
           <option value="all"> {(ts`All levels`)->React.string} </option>
           <option value="3"> {"3.0+"->React.string} </option>
           <option value="3.5"> {"3.5+"->React.string} </option>
@@ -63,7 +80,7 @@ module Controls = {
             type_="button"
             onClick={_ => {
               filters.onShowOpenOnlyChange(false)
-              filters.onMinimumLevelChange(None)
+              filters.onLevelChange(AnyLevel)
             }}
             className="h-8 px-1.5 text-[10px] font-semibold text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:underline dark:text-gray-400 dark:hover:text-gray-100">
             {(ts`Clear`)->React.string}

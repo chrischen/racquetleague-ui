@@ -60,7 +60,8 @@ export const Joined: Story = {
 };
 
 /** Full (red), the viewer ninth of eight: waitlisted, and past the 24-hour
- * cancel deadline, so Leave is greyed. */
+ * cancel deadline. The deadline binds only a player holding a place, so a
+ * waitlisted one can still leave. */
 export const WaitlistedPastDeadline: Story = {
   parameters: { relay: { mocks: { Query: { events: events("evt-wed-doubles") } } } },
   play: async ({ canvasElement }) => {
@@ -69,7 +70,55 @@ export const WaitlistedPastDeadline: Story = {
     // The count is drawn twice (phone and desktop layouts); one is shown.
     await expect(canvas.getAllByText("10/8").filter((el) => el.offsetParent !== null)).toHaveLength(1);
     await userEvent.hover(canvas.getByText("Wednesday Night Doubles"));
+    await expect(await canvas.findByRole("button", { name: "Leave" })).not.toHaveClass("text-gray-400");
+  },
+};
+
+// The instant shiftClock starts the story clock at (Wednesday 09:00 in Tokyo).
+// The relay mocks are built before shiftClock runs, so they can't read it.
+const STORY_NOW = Date.parse("2026-10-14T00:00:00.000Z");
+
+// Thursday Doubles with a 48-hour cancel window, so its deadline has passed
+// (Tuesday evening), and the viewer's RSVP joined `minutesAgo` before the
+// story's clock starts.
+const thursdayPastDeadline = (minutesAgo: number) =>
+  eventsConnection(
+    [
+      {
+        ...(eventById("evt-thu-doubles") as eventMock),
+        cancelDeadline: 48 * 3600000,
+        rsvps: {
+          edges: (eventById("evt-thu-doubles") as any).rsvps.edges.map((edge: any) =>
+            edge.node.id.endsWith("-viewer")
+              ? { node: { ...edge.node, joinTime: STORY_NOW - minutesAgo * 60000 } }
+              : edge,
+          ),
+        },
+      } as eventMock,
+    ],
+    false,
+  );
+
+/** Going, past the cancel deadline, joined days ago: Leave is greyed. */
+export const JoinedPastDeadline: Story = {
+  parameters: { relay: { mocks: { Query: { events: thursdayPastDeadline(3 * 24 * 60) } } } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Joined")).toBeVisible();
+    await userEvent.hover(canvas.getByText("Thursday Doubles"));
     await expect(await canvas.findByRole("button", { name: "Leave" })).toHaveClass("text-gray-400");
+  },
+};
+
+/** Going, past the cancel deadline, but joined 5 minutes ago: within the
+ * 30-minute grace, so Leave still works, as the server allows. */
+export const JustJoinedPastDeadline: Story = {
+  parameters: { relay: { mocks: { Query: { events: thursdayPastDeadline(5) } } } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Joined")).toBeVisible();
+    await userEvent.hover(canvas.getByText("Thursday Doubles"));
+    await expect(await canvas.findByRole("button", { name: "Leave" })).not.toHaveClass("text-gray-400");
   },
 };
 

@@ -9,11 +9,36 @@ import * as JsxRuntime from "react/jsx-runtime";
 import { t } from '@lingui/macro'
 ;
 
+function levelOptionValue(level) {
+  if (typeof level !== "object") {
+    if (level === "AnyLevel") {
+      return "any";
+    } else {
+      return "all";
+    }
+  } else {
+    return level._0.toString();
+  }
+}
+
+function levelOfOptionValue(value) {
+  if (value === "all") {
+    return "AllLevelTag";
+  } else {
+    return Core__Option.mapOr(Core__Float.fromString(value), "AnyLevel", (function (dupr) {
+                  return {
+                          TAG: "AtLeast",
+                          _0: dupr
+                        };
+                }));
+  }
+}
+
 var controlClass = "h-8 rounded-md border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-sm outline-none transition-colors focus:border-[#94c93a] focus:ring-2 focus:ring-[#bdf25d]/40 dark:border-[#3a3b40] dark:bg-[#222326] dark:text-gray-200";
 
 function EventFiltersToolbar$Controls(props) {
   var filters = props.filters;
-  var filtersActive = filters.showOpenOnly || Core__Option.isSome(filters.minimumLevel);
+  var filtersActive = filters.showOpenOnly || filters.level !== "AnyLevel";
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
                 JsxRuntime.jsxs("button", {
@@ -33,11 +58,15 @@ function EventFiltersToolbar$Controls(props) {
                 JsxRuntime.jsxs("label", {
                       children: [
                         JsxRuntime.jsx("span", {
-                              children: t`Minimum event level`,
+                              children: t`Event level`,
                               className: "sr-only"
                             }),
                         JsxRuntime.jsxs("select", {
                               children: [
+                                JsxRuntime.jsx("option", {
+                                      children: t`Any level`,
+                                      value: "any"
+                                    }),
                                 JsxRuntime.jsx("option", {
                                       children: t`All levels`,
                                       value: "all"
@@ -56,12 +85,10 @@ function EventFiltersToolbar$Controls(props) {
                                     })
                               ],
                               className: controlClass + " w-full appearance-none px-2.5 pr-7",
-                              value: Core__Option.getOr(Core__Option.map(filters.minimumLevel, (function (v) {
-                                          return v.toString();
-                                        })), "all"),
+                              value: levelOptionValue(filters.level),
                               onChange: (function (e) {
                                   var value = e.target.value;
-                                  filters.onMinimumLevelChange(value === "all" ? undefined : Core__Float.fromString(value));
+                                  filters.onLevelChange(levelOfOptionValue(value));
                                 })
                             }),
                         JsxRuntime.jsx("span", {
@@ -78,7 +105,7 @@ function EventFiltersToolbar$Controls(props) {
                         type: "button",
                         onClick: (function (param) {
                             filters.onShowOpenOnlyChange(false);
-                            filters.onMinimumLevelChange(undefined);
+                            filters.onLevelChange("AnyLevel");
                           })
                       }) : null
               ]
@@ -113,6 +140,8 @@ function EventFiltersToolbar(props) {
 var make = EventFiltersToolbar;
 
 export {
+  levelOptionValue ,
+  levelOfOptionValue ,
   controlClass ,
   Controls ,
   make ,
