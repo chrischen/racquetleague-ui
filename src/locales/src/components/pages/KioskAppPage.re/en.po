@@ -143,7 +143,11 @@ msgid "24 shots analyzed · Game session"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3444
-msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Challenge. Never video."
+#~ msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Challenge. Never video."
+#~ msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3444
+msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3352
@@ -168,7 +172,11 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3353
-msgid "After a Challenge, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
+#~ msgid "After a Challenge, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
+#~ msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3353
+msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:4457
