@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/components/pages/PrivacyPage.re.mjs:170
+msgid "Any change will be posted on this page with a new effective date. This policy is written in English; where a translation differs, the English text applies."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:93
+msgid "Anyone who has the link can watch and download the clip until it expires. Clips are deleted automatically 7 days after they are uploaded. A device identifier (derived from the app's attestation key) is stored with each clip; no names or other personal details are attached. If you play at a court with a Pickle Tails kiosk, its operator chose to turn this on: ask them if you do not want your rally shared. Outside kiosk mode, no clip is uploaded."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:99
+msgid "Before the app talks to our service, it proves that it is a genuine copy of Pickle Tails with Apple's App Attest. Our service keeps the identifier and public key of the attestation key Apple issued to your copy of the app, and a counter. This identifier is not linked to your Apple ID, your name or anything else about you; it only lets the service recognise a copy of the app it has seen before."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:167
+msgid "Changes to this policy"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:142
+msgid "Children"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:159
+msgid "Clip links from kiosk mode expire after 7 days by themselves."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:133
+msgid "Clips, court setups and settings are stored on the device and stay there until you delete them, in Saved clips or by deleting the app."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:173
+msgid "Contact"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:76
+msgid "Contact images. After a Check call (or an Auto-Rallies review), for each ball contact the app found: up to nine small crops (256 pixels square at most) around the ball from the frames at that moment, and one copy of the whole frame reduced to 640 pixels wide."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:73
+msgid "Court photos. When you place or correct the court's points during setup, one photo of the court from the camera, with the positions of the points you placed and the camera's lens parameters."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:156
+msgid "Delete clips on the device in Saved clips."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:53
+msgid "Effective {effectiveDate}. Pickle Tails is run by pkuru.com (Like.fm, Inc.)."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:62
+msgid "Everything that looks at the camera picture runs on the device itself: finding the ball, the court lines and the players, following them, and working out where the ball bounced. The app does not stream or upload video. The only things that ever leave the device are described below; each is off until you or the device's operator turns it on."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Helping improve the detection, if you choose"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:84
+msgid "If you say no, none of these images are sent and the app works the same. Turning the setting off later also deletes any images still waiting on the device to be sent."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:87
+msgid "Kiosk mode and QR downloads"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:90
+msgid "Kiosk mode is for a device set up at a court for players to use. The device's operator turns it on in Settings and protects the controls with a PIN. In kiosk mode, every rally clip the app keeps is rendered with the ball's trail and the pkuru.com mark and uploaded to cloud storage (Amazon S3, Tokyo region). Each clip gets a link, shown on the screen as a QR code, which opens a page on pkuru.com where the clip can be watched and saved."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:107
+msgid "No accounts and no sign-in."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:110
+msgid "No advertising and no advertising identifier."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:113
+msgid "No analytics or usage tracking in the app."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:119
+msgid "No selling of data."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:116
+msgid "No tracking across other apps or websites."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:130
+msgid "On your device"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:124
+msgid "Photos and saved videos"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:56
+msgid "Pickle Tails is an iPhone and iPad app that films a pickleball court, follows the ball, calls where it bounced and keeps rally clips. This policy says what the app does with the camera, what leaves your device and when. In short: the video stays on your device unless you choose otherwise, and there are no accounts, no advertising and no analytics."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:145
+msgid "Pickle Tails is not directed at children, and we do not knowingly collect personal information from children."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:41
+#: src/components/pages/PrivacyPage.re.mjs:50
+msgid "Pickle Tails privacy policy"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:176
+msgid "pkuru.com is run by Like.fm, Inc."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:96
+msgid "Proving the app is genuine"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:136
+msgid "Server logs"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:127
+msgid "The app adds to your photo library only when you tap Save on a clip; it never reads your library. Playing a saved video uses the system's picker, so the app sees only the video you choose."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:59
+msgid "The video stays on the device"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:81
+msgid "These images can show the court and the people on it. We use them for one purpose: to train and check the models that find the ball, the court and the players. They are stored on our servers with the identifier of your copy of the app's attestation key (see “Proving the app is genuine”), which is how we can find them if you ask us to delete them. We keep them as long as they are needed for training and checking the models. We do not sell them, share them with other companies or use them for advertising."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:162
+msgid "To have images or an uploaded clip deleted from our servers, or to use any other right you have over your data where you live (such as access, correction or objection), email {contactEmail}. For a clip, send its link; for images, tell us roughly when and where they were taken."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:153
+msgid "Turn the detection images off at any time in Settings → Privacy."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:44
+msgid "What the Pickle Tails app does with the camera, what leaves the device, and when."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:102
+msgid "What we do not do"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:139
+msgid "When the app or a clip page talks to our servers, the servers keep ordinary request logs (the time, the network address the request came from and what was asked for) for a short time, to keep the service running and to find faults."
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid "When you first open the app, it asks whether you want to help improve its ball and court detection. You can change your answer at any time in Settings → Privacy. If you say yes, the app sends two kinds of still images to our tracker service at {trackerUrl}:"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:148
+msgid "Your choices and rights"
+msgstr ""

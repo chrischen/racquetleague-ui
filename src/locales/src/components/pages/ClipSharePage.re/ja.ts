@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"Wh7DnA\":[\"pkuru.com のコートキオスクから共有された動画です。リンクは\",[\"0\"],\"日間有効です。\"],\"3wreHx\":\"動画を読み込み中…\",\"PJ/Swp\":\"動画を保存\",\"4rG9Lh\":\"この動画は見つかりません。まだアップロード中か（1分ほどしてからもう一度お試しください）、公開期間が終了しています。\",\"KDw4GX\":\"もう一度試す\",\"bMDAZO\":\"ラリー動画\"}");

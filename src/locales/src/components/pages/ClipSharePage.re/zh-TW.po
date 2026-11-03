@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 13:43+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh-TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/pages/ClipSharePage.re.mjs:190
+msgid "From a pkuru.com court kiosk. This link works for {0} days."
+msgstr "來自 pkuru.com 球場攝影機的影片。此連結 {0} 天內有效。"
+
+#: src/components/pages/ClipSharePage.re.mjs:131
+msgid "Loading your clip…"
+msgstr "正在載入影片…"
+
+#: src/components/pages/ClipSharePage.re.mjs:173
+msgid "Save video"
+msgstr "儲存影片"
+
+#: src/components/pages/ClipSharePage.re.mjs:137
+msgid ""
+"This clip isn't here. It may still be uploading (try again in a minute), or "
+"its days are up."
+msgstr "找不到這段影片。可能仍在上傳中（請一分鐘後再試），或已超過保存期限。"
+
+#: src/components/pages/ClipSharePage.re.mjs:143
+msgid "Try again"
+msgstr "再試一次"
+
+#: src/components/pages/ClipSharePage.re.mjs:199
+msgid "Your rally clip"
+msgstr "你的對打影片"

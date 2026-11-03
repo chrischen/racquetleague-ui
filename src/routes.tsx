@@ -27,6 +27,37 @@ const mainRoutes: RouteObject[] =
       handle: "src/components/routes/MessageThreadRoute.gen.tsx",
     },
     {
+      // A court kiosk clip's QR download (dinkhunt apps/PROTOCOL.md §6): the
+      // QR code holds www.pkuru.com/c/<share id>.
+      path: "c/:shareId",
+      lazy: () => import("./components/routes/ClipShareRoute.gen"),
+      handle: "src/components/routes/ClipShareRoute.gen.tsx",
+    },
+    {
+      // Pickle Tails (the kiosk app): its privacy policy, support and
+      // third-party notices, the pages its App Store listing and Settings
+      // open.
+      path: "privacy",
+      lazy: () => import("./components/routes/PrivacyRoute.gen"),
+      handle: "src/components/routes/PrivacyRoute.gen.tsx",
+    },
+    {
+      path: "support",
+      lazy: () => import("./components/routes/SupportRoute.gen"),
+      handle: "src/components/routes/SupportRoute.gen.tsx",
+    },
+    {
+      path: "licences",
+      lazy: () => import("./components/routes/LicencesRoute.gen"),
+      handle: "src/components/routes/LicencesRoute.gen.tsx",
+    },
+    {
+      // The American spelling, sent on.
+      path: "licenses",
+      loader: ({ params }: { params: { lang?: string } }) =>
+        redirect(params.lang ? `/${params.lang}/licences` : "/licences", 301),
+    },
+    {
       path: "availability",
       lazy: () => import("./components/routes/AvailabilityRoute.gen"),
       handle: "src/components/routes/AvailabilityRoute.gen.tsx",

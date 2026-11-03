@@ -41,10 +41,13 @@ let make = (~viewer) => {
               <DropdownLabel> {t`Clubs`} </DropdownLabel>
             </DropdownItem>
             <DropdownDivider />
-            // <DropdownItem href="/privacy-policy">
-            //   // <ShieldCheckIcon />
-            //   <DropdownLabel> {t`Privacy Policy`} </DropdownLabel>
-            // </DropdownItem>
+            <DropdownItem href="/privacy">
+              <DropdownLabel> {t`Privacy Policy`} </DropdownLabel>
+            </DropdownItem>
+            <DropdownItem href="/support">
+              <DropdownLabel> {t`Support`} </DropdownLabel>
+            </DropdownItem>
+            <DropdownDivider />
             // <DropdownItem href="/share-feedback">
             //   // <LightBulbIcon />
             //   <DropdownLabel> {t`Share Feedback`} </DropdownLabel>

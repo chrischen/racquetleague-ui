@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"Wh7DnA\":[\"pkuru.com 코트 키오스크에서 공유된 영상입니다. 이 링크는 \",[\"0\"],\"일 동안 유효합니다.\"],\"3wreHx\":\"영상을 불러오는 중…\",\"PJ/Swp\":\"영상 저장\",\"4rG9Lh\":\"이 영상을 찾을 수 없습니다. 아직 업로드 중이거나(1분 후 다시 시도해 주세요) 공개 기간이 끝났습니다.\",\"KDw4GX\":\"다시 시도\",\"bMDAZO\":\"랠리 영상\"}");

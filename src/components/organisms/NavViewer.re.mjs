@@ -67,6 +67,19 @@ function NavViewer(props) {
                                                               }),
                                                           JsxRuntime.jsx(Dropdown.DropdownDivider.make, {}),
                                                           JsxRuntime.jsx(Dropdown.DropdownItem.make, {
+                                                                href: "/privacy",
+                                                                children: JsxRuntime.jsx(Dropdown.DropdownLabel.make, {
+                                                                      children: t`Privacy Policy`
+                                                                    })
+                                                              }),
+                                                          JsxRuntime.jsx(Dropdown.DropdownItem.make, {
+                                                                href: "/support",
+                                                                children: JsxRuntime.jsx(Dropdown.DropdownLabel.make, {
+                                                                      children: t`Support`
+                                                                    })
+                                                              }),
+                                                          JsxRuntime.jsx(Dropdown.DropdownDivider.make, {}),
+                                                          JsxRuntime.jsx(Dropdown.DropdownItem.make, {
                                                                 children: JsxRuntime.jsx(Dropdown.DropdownLabel.make, {
                                                                       children: JsxRuntime.jsx(LogoutLink.make, {})
                                                                     })

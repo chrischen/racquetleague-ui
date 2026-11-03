@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ko\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/components/pages/LicencesPage.re.mjs:230
+msgid "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:86
+msgid "Ball detector"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:90
+msgid "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:130
+msgid "Court detector"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:235
+msgid "Every package, with its version and licence text"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:227
+msgid "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:82
+msgid "Models and training data"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:134
+msgid "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:79
+msgid "Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:72
+#: src/components/pages/LicencesPage.re.mjs:76
+msgid "Pickle Tails third-party notices"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:108
+msgid "Player detector"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:112
+msgid "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0)."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:182
+msgid "Software"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:185
+msgid "The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:"
+msgstr ""

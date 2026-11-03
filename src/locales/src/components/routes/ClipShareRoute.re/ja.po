@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 09:52+0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/pages/ClipSharePage.re.mjs:190
+msgid "From a pkuru.com court kiosk. This link works for {0} days."
+msgstr ""
+"pkuru.com のコートキオスクから共有された動画です。リンクは{0}日間有効です。"
+
+#: src/components/pages/ClipSharePage.re.mjs:131
+msgid "Loading your clip…"
+msgstr "動画を読み込み中…"
+
+#: src/components/pages/ClipSharePage.re.mjs:173
+msgid "Save video"
+msgstr "動画を保存"
+
+#: src/components/pages/ClipSharePage.re.mjs:137
+msgid ""
+"This clip isn't here. It may still be uploading (try again in a minute), or "
+"its days are up."
+msgstr ""
+"この動画は見つかりません。まだアップロード中か（1分ほどしてからもう一度お試し"
+"ください）、公開期間が終了しています。"
+
+#: src/components/pages/ClipSharePage.re.mjs:143
+msgid "Try again"
+msgstr "もう一度試す"
+
+#: src/components/pages/ClipSharePage.re.mjs:199
+msgid "Your rally clip"
+msgstr "ラリー動画"

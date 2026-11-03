@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"Wh7DnA\":[\"來自 pkuru.com 球場攝影機的影片。此連結 \",[\"0\"],\" 天內有效。\"],\"3wreHx\":\"正在載入影片…\",\"PJ/Swp\":\"儲存影片\",\"4rG9Lh\":\"找不到這段影片。可能仍在上傳中（請一分鐘後再試），或已超過保存期限。\",\"KDw4GX\":\"再試一次\",\"bMDAZO\":\"你的對打影片\"}");
