@@ -61,3 +61,7 @@ let selectRange = (ring: t<'a>, ~fromUs: float, ~toUs: float): array<chunk<'a>> 
   ring.chunks
   ->Array.filter(chunk => chunk.timestampUs >= fromUs && chunk.timestampUs < toUs)
   ->Array.map(chunk => {...chunk, timestampUs: chunk.timestampUs -. fromUs})
+
+// Chunks whose start lies in [fromUs, toUs), on the ring's own clock.
+let between = (ring: t<'a>, ~fromUs: float, ~toUs: float): array<chunk<'a>> =>
+  ring.chunks->Array.filter(chunk => chunk.timestampUs >= fromUs && chunk.timestampUs < toUs)

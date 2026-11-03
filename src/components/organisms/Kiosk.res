@@ -2486,6 +2486,191 @@ module KitchenSwitch = {
     </button>
 }
 
+// The pages the apps link to on pkuru.com (App Store listing, Settings).
+let privacyPolicyUrl = "https://www.pkuru.com/privacy"
+let licencesUrl = "https://www.pkuru.com/licences"
+
+module ExternalLink = {
+  // A web page outside the kiosk: the system browser in the apps (a link that
+  // leaves the page goes nowhere in their web view), a new tab in a browser.
+  @react.component
+  let make = (~href: string, ~className: string, ~children: React.element) =>
+    switch KioskHostContext.use().app {
+    | Some(app) => <button type_="button" onClick={_ => app.openUrl(href)} className> children </button>
+    | None => <a href target="_blank" rel="noreferrer" className> children </a>
+    }
+}
+
+module ConsentScreen = {
+  // The apps' question at first launch: may label data leave the device — the
+  // still of a court the user corrects, the crops around each Challenge
+  // contact? Nothing is sent until it is answered, and an answer the host
+  // could not store counts as a decline (the engine's default sends nothing).
+  @react.component
+  let make = (~privacy: KioskHost.privacy, ~onAnswered: KioskHost.dataConsent => unit) => {
+    let (busy, setBusy) = React.useState(() => false)
+    let answer = allow => {
+      setBusy(_ => true)
+      let run = async () =>
+        switch await privacy.setConsent(allow) {
+        | Ok(consent) => onAnswered(consent)
+        | Error(message) => {
+            Js.Console.error2("[kiosk] set_data_consent failed:", message)
+            onAnswered(KioskHost.Declined)
+          }
+        }
+      run()->ignore
+    }
+    let point = (text: React.element) =>
+      <li className="flex items-start gap-3">
+        <Lucide.Check \"aria-hidden"="true" className="mt-1 shrink-0 text-kiosk-accent" size=20 />
+        <span> text </span>
+      </li>
+    <div
+      role="dialog"
+      ariaModal=true
+      ariaLabel={Lingui.UtilString.t`Help improve ball tracking?`}
+      className="fixed inset-0 z-[80] overflow-y-auto bg-gradient-to-b from-[#141414] to-[#050505] text-white">
+      <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center px-6 py-8 sm:px-10">
+        <p className="text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"> {React.string("PICKLE TAILS")} </p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl"> {t`Help improve ball tracking?`} </h1>
+        <p className="mt-4 text-base text-kiosk-muted">
+          {t`With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy.`}
+        </p>
+        <ul className="mt-6 grid gap-3 text-base">
+          {point(
+            t`A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it.`,
+          )}
+          {point(
+            t`After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide.`,
+          )}
+          {point(
+            t`The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device.`,
+          )}
+        </ul>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <button
+            type_="button"
+            disabled=busy
+            onClick={_ => answer(true)}
+            className="flex min-h-16 items-center justify-center rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-10 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark disabled:opacity-60">
+            {busy ? t`Saving…` : t`Allow`}
+          </button>
+          <button
+            type_="button"
+            disabled=busy
+            onClick={_ => answer(false)}
+            className="flex min-h-16 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-10 text-xl font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60">
+            {t`Not now`}
+          </button>
+        </div>
+        <ExternalLink
+          href=privacyPolicyUrl
+          className="mt-6 self-start text-sm text-kiosk-muted underline underline-offset-4">
+          {t`Privacy policy`}
+        </ExternalLink>
+      </div>
+    </div>
+  }
+}
+
+module PrivacySettings = {
+  // Privacy (a host whose label data can leave the device): the consent
+  // screen's answer, changed here. Turning it off drops what still waits.
+  @react.component
+  let make = (
+    ~privacy: KioskHost.privacy,
+    ~consent: option<KioskHost.dataConsent>,
+    ~onConsent: KioskHost.dataConsent => unit,
+  ) => {
+    let (busy, setBusy) = React.useState(() => false)
+    let on = consent == Some(KioskHost.Granted)
+    let toggle = () => {
+      setBusy(_ => true)
+      let run = async () => {
+        switch await privacy.setConsent(!on) {
+        | Ok(next) => onConsent(next)
+        | Error(message) => Js.Console.error2("[kiosk] set_data_consent failed:", message)
+        }
+        setBusy(_ => false)
+      }
+      run()->ignore
+    }
+    <section className="mt-6">
+      <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`PRIVACY`} </p>
+      <button
+        type_="button"
+        role="switch"
+        ariaChecked={on ? #"true" : #"false"}
+        disabled=busy
+        onClick={_ => toggle()}
+        className="mt-3 flex min-h-20 w-full items-center gap-4 border-2 border-kiosk-border bg-kiosk-raised px-4 text-left text-white transition-transform duration-150 ease-out active:translate-y-1 disabled:opacity-60">
+        <Lucide.ShieldCheck
+          \"aria-hidden"="true"
+          className={cx(["size-6 shrink-0", on ? "text-kiosk-accent" : "text-kiosk-muted"])}
+        />
+        <span className="flex-1">
+          <span className="block text-lg font-extrabold"> {t`Send training images`} </span>
+          <span className="block text-sm text-kiosk-muted">
+            {t`A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video.`}
+          </span>
+        </span>
+        <span
+          className={cx([
+            "shrink-0 border-2 px-4 py-2 font-mono text-sm font-bold",
+            on ? "border-kiosk-accent bg-kiosk-accent text-kiosk-bg" : "border-kiosk-muted text-kiosk-muted",
+          ])}>
+          {on ? t`ON` : t`OFF`}
+        </span>
+      </button>
+      <p className="mt-3 text-sm text-kiosk-muted">
+        {t`Turning this off also deletes any images still waiting to be sent.`}
+      </p>
+      <ExternalLink href=privacyPolicyUrl className="mt-2 text-sm text-white underline underline-offset-4">
+        {t`Privacy policy`}
+      </ExternalLink>
+    </section>
+  }
+}
+
+module AboutSettings = {
+  // The app around the page (a host that is one): its version and build, and
+  // its licences and privacy policy on pkuru.com.
+  @react.component
+  let make = (~app: KioskHost.app) => {
+    let (info, setInfo) = React.useState(() => (None: option<option<KioskHost.appInfo>>))
+    React.useEffect0(() => {
+      let cancelled = ref(false)
+      let run = async () => {
+        let got = await app.info()
+        if !cancelled.contents {
+          setInfo(_ => Some(got))
+        }
+      }
+      run()->ignore
+      Some(() => cancelled := true)
+    })
+    let link = "text-white underline underline-offset-4"
+    <section className="mt-8">
+      <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`ABOUT`} </p>
+      <p className="mt-3 text-lg font-extrabold text-white"> {React.string("Pickle Tails")} </p>
+      {switch info {
+      | Some(Some(found)) => {
+          let appVersion = found.version
+          let appBuild = found.build
+          <p className="text-sm text-kiosk-muted"> {t`Version ${appVersion} (${appBuild})`} </p>
+        }
+      | Some(None) => <p className="text-sm text-kiosk-muted"> {t`Version unknown`} </p>
+      | None => React.null
+      }}
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <ExternalLink href=licencesUrl className=link> {t`Licences`} </ExternalLink>
+        <ExternalLink href=privacyPolicyUrl className=link> {t`Privacy policy`} </ExternalLink>
+      </div>
+    </section>
+  }
+}
+
 module SettingsPanel = {
   @react.component
   let make = (
@@ -2510,6 +2695,9 @@ module SettingsPanel = {
     ~onCameraMode: KioskHost.cameraMode => unit,
     ~onCameraZoom: float => unit,
     ~onCameraLock: bool => unit,
+    // Privacy (a host that asks): the user's answer, None until the host has said.
+    ~consent: option<KioskHost.dataConsent>,
+    ~onConsent: KioskHost.dataConsent => unit,
     ~onClose: unit => unit,
   ) => {
     let host = KioskHostContext.use()
@@ -2549,6 +2737,10 @@ module SettingsPanel = {
         }}
         {switch host.kiosk {
         | Some(kiosk) => <KioskModeSettings kiosk />
+        | None => React.null
+        }}
+        {switch host.privacy {
+        | Some(privacy) => <PrivacySettings privacy consent onConsent />
         | None => React.null
         }}
         {cameraChoice
@@ -2797,6 +2989,10 @@ module SettingsPanel = {
           }}
         </div>
           : React.null}
+        {switch host.app {
+        | Some(app) => <AboutSettings app />
+        | None => React.null
+        }}
       </div>
     </div>
   }
@@ -6009,6 +6205,27 @@ let make = (
     })
     Some(() => cancelled := true)
   })
+  // Privacy (a host whose label data can leave the device): the user's
+  // answer, None until the host has said; the consent screen until answered.
+  let (consent, setConsent) = React.useState(() => (None: option<KioskHost.dataConsent>))
+  React.useEffect0(() => {
+    let cancelled = ref(false)
+    host.privacy->Option.forEach(privacy => {
+      let run = async () => {
+        let answer = await privacy.consent()
+        if !cancelled.contents {
+          setConsent(_ => Some(answer))
+        }
+      }
+      run()->ignore
+    })
+    Some(() => cancelled := true)
+  })
+  // Nothing to ask here (a browser), or answered: the kiosk may run.
+  let consentSettled = switch (host.privacy, consent) {
+  | (None, _) | (Some(_), Some(Granted | Declined)) => true
+  | (Some(_), None | Some(Unasked)) => false
+  }
   let lock: KioskLock.t = {
     state: kioskState,
     guard: action => kioskState->Option.mapOr(false, state => state.on) ? setPinFor(_ => Some(action)) : action(),
@@ -6577,18 +6794,19 @@ let make = (
   let startCamera = () => startSession(KioskHost.Camera(cameraChoice()))
   let startVideo = video => startSession(KioskHost.SavedVideo(video))
 
-  // Once, even under StrictMode's double mount.
+  // Once, even under StrictMode's double mount, and not before the consent
+  // screen is answered.
   let autostarted = React.useRef(false)
-  React.useEffect0(() => {
+  React.useEffect1(() => {
     switch autostart {
-    | Some(source) if !autostarted.current => {
+    | Some(source) if consentSettled && !autostarted.current => {
         autostarted.current = true
         startSession(source)->ignore
       }
     | _ => ()
     }
     None
-  })
+  }, [consentSettled])
 
   let handleAutoRallies = (next: KioskHost.autoRallies) => {
     setAutoRallies(_ => next)
@@ -7133,6 +7351,8 @@ let make = (
           onCameraMode=selectCameraMode
           onCameraZoom=selectCameraZoom
           onCameraLock=lockCamera
+          consent
+          onConsent={answered => setConsent(_ => Some(answered))}
           onClose={() => {
             setSettingsOpen(_ => false)
             setSettingsCloses(n => n + 1)
@@ -7174,6 +7394,13 @@ let make = (
     | Some(_) | None => React.null
     }}
   </div>
+    {switch (host.privacy, consent) {
+    | (Some(privacy), Some(Unasked)) =>
+      <ConsentScreen privacy onAnswered={answered => setConsent(_ => Some(answered))} />
+    // Asking the host (a moment): nothing shows through before the answer.
+    | (Some(_), None) => <div className="fixed inset-0 z-[80] bg-kiosk-bg" />
+    | _ => React.null
+    }}
     {switch (pinFor, host.kiosk) {
     | (Some(action), Some(kiosk)) =>
       <PinPad

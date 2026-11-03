@@ -1172,4 +1172,6 @@ let host: t = {
   deviceExport: None,
   kiosk: None,
   library: None,
+  privacy: None,
+  app: None,
 }

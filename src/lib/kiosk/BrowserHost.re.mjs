@@ -1554,7 +1554,9 @@ var host = {
   joinClips: joinClips,
   deviceExport: undefined,
   library: undefined,
-  kiosk: undefined
+  kiosk: undefined,
+  privacy: undefined,
+  app: undefined
 };
 
 var streamLiveWindowMs = 15000;

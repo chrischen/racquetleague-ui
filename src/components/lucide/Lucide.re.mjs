@@ -95,6 +95,8 @@ var SlidersHorizontal = {};
 
 var Sparkles = {};
 
+var Footprints = {};
+
 var Crown = {};
 
 var Gift = {};
@@ -241,6 +243,30 @@ var CalendarCheck = {};
 
 var ListChecks = {};
 
+var Eye = {};
+
+var Film = {};
+
+var Flame = {};
+
+var Gauge = {};
+
+var Pause = {};
+
+var Repeat2 = {};
+
+var Save = {};
+
+var Share2 = {};
+
+var ZoomIn = {};
+
+var Volume2 = {};
+
+var VolumeX = {};
+
+var Images = {};
+
 export {
   CalendarClock ,
   CalendarPlus ,
@@ -289,6 +315,7 @@ export {
   Search ,
   SlidersHorizontal ,
   Sparkles ,
+  Footprints ,
   Crown ,
   Gift ,
   Award ,
@@ -362,5 +389,17 @@ export {
   AtSign ,
   CalendarCheck ,
   ListChecks ,
+  Eye ,
+  Film ,
+  Flame ,
+  Gauge ,
+  Pause ,
+  Repeat2 ,
+  Save ,
+  Share2 ,
+  ZoomIn ,
+  Volume2 ,
+  VolumeX ,
+  Images ,
 }
 /* No side effect */

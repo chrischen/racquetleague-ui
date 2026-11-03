@@ -40,3 +40,28 @@ let muxClip = async (
   } catch {
   | exn => Error(errorToMessage(exn))
   }
+
+// The rally recording (recordingLoader.ts): each rally's footage kept as an
+// opaque part, laid end to end into one MP4 when the recording is opened.
+type recordingPart
+
+@module("./recordingLoader")
+external packPart: (array<muxChunk>, array<muxChunk>, float) => recordingPart = "packPart"
+
+@module("./recordingLoader")
+external compileRecordingRaw: (
+  muxVideoConfig,
+  option<muxAudioConfig>, // unboxed: reaches TS as MuxAudioConfig | undefined
+  array<recordingPart>,
+) => promise<CaptureSession.blob> = "compileRecording"
+
+let compileRecording = async (
+  ~video: muxVideoConfig,
+  ~audio: option<muxAudioConfig>,
+  ~parts: array<recordingPart>,
+): result<CaptureSession.blob, string> =>
+  try {
+    Ok(await compileRecordingRaw(video, audio, parts))
+  } catch {
+  | exn => Error(errorToMessage(exn))
+  }

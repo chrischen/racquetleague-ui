@@ -70,6 +70,16 @@ function selectRange(ring, fromUs, toUs) {
             });
 }
 
+function between(ring, fromUs, toUs) {
+  return ring.chunks.filter(function (chunk) {
+              if (chunk.timestampUs >= fromUs) {
+                return chunk.timestampUs < toUs;
+              } else {
+                return false;
+              }
+            });
+}
+
 export {
   make ,
   lastTimestampUs ,
@@ -77,5 +87,6 @@ export {
   totalBytes ,
   chunkCount ,
   selectRange ,
+  between ,
 }
 /* No side effect */

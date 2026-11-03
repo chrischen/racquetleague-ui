@@ -35,7 +35,7 @@ type Mediabunny = typeof import("mediabunny");
 let mediabunnyPromise: Promise<Mediabunny> | null = null;
 
 // Cached like loadHighs; un-cache on failure so a flaky network can retry.
-function loadMediabunny(): Promise<Mediabunny> {
+export function loadMediabunny(): Promise<Mediabunny> {
   if (!mediabunnyPromise) {
     mediabunnyPromise = import("mediabunny").catch((error) => {
       mediabunnyPromise = null;

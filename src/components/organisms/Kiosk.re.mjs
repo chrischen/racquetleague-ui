@@ -3262,6 +3262,303 @@ var KitchenSwitch = {
   make: Kiosk$KitchenSwitch
 };
 
+var privacyPolicyUrl = "https://www.pkuru.com/privacy";
+
+var licencesUrl = "https://www.pkuru.com/licences";
+
+function Kiosk$ExternalLink(props) {
+  var children = props.children;
+  var className = props.className;
+  var href = props.href;
+  var app = KioskHostContext.use().app;
+  if (app !== undefined) {
+    return JsxRuntime.jsx("button", {
+                children: children,
+                className: className,
+                type: "button",
+                onClick: (function (param) {
+                    app.openUrl(href);
+                  })
+              });
+  } else {
+    return JsxRuntime.jsx("a", {
+                children: children,
+                className: className,
+                href: href,
+                rel: "noreferrer",
+                target: "_blank"
+              });
+  }
+}
+
+var ExternalLink = {
+  make: Kiosk$ExternalLink
+};
+
+function Kiosk$ConsentScreen(props) {
+  var onAnswered = props.onAnswered;
+  var privacy = props.privacy;
+  var match = React.useState(function () {
+        return false;
+      });
+  var setBusy = match[1];
+  var busy = match[0];
+  var answer = function (allow) {
+    setBusy(function (param) {
+          return true;
+        });
+    var run = async function () {
+      var consent = await privacy.setConsent(allow);
+      if (consent.TAG === "Ok") {
+        return onAnswered(consent._0);
+      }
+      console.error("[kiosk] set_data_consent failed:", consent._0);
+      return onAnswered("Declined");
+    };
+    run();
+  };
+  var point = function (text) {
+    return JsxRuntime.jsxs("li", {
+                children: [
+                  JsxRuntime.jsx(LucideReact.Check, {
+                        size: 20,
+                        className: "mt-1 shrink-0 text-kiosk-accent",
+                        "aria-hidden": "true"
+                      }),
+                  JsxRuntime.jsx("span", {
+                        children: text
+                      })
+                ],
+                className: "flex items-start gap-3"
+              });
+  };
+  return JsxRuntime.jsx("div", {
+              children: JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsx("p", {
+                            children: "PICKLE TAILS",
+                            className: "text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"
+                          }),
+                      JsxRuntime.jsx("h1", {
+                            children: t`Help improve ball tracking?`,
+                            className: "mt-2 text-3xl font-bold sm:text-4xl"
+                          }),
+                      JsxRuntime.jsx("p", {
+                            children: t`With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy.`,
+                            className: "mt-4 text-base text-kiosk-muted"
+                          }),
+                      JsxRuntime.jsxs("ul", {
+                            children: [
+                              point(t`A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it.`),
+                              point(t`After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide.`),
+                              point(t`The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device.`)
+                            ],
+                            className: "mt-6 grid gap-3 text-base"
+                          }),
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("button", {
+                                    children: busy ? t`Saving…` : t`Allow`,
+                                    className: "flex min-h-16 items-center justify-center rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-10 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark disabled:opacity-60",
+                                    disabled: busy,
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        answer(true);
+                                      })
+                                  }),
+                              JsxRuntime.jsx("button", {
+                                    children: t`Not now`,
+                                    className: "flex min-h-16 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-10 text-xl font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60",
+                                    disabled: busy,
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        answer(false);
+                                      })
+                                  })
+                            ],
+                            className: "mt-8 flex flex-col gap-3 sm:flex-row"
+                          }),
+                      JsxRuntime.jsx(Kiosk$ExternalLink, {
+                            href: privacyPolicyUrl,
+                            className: "mt-6 self-start text-sm text-kiosk-muted underline underline-offset-4",
+                            children: t`Privacy policy`
+                          })
+                    ],
+                    className: "mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center px-6 py-8 sm:px-10"
+                  }),
+              "aria-label": t`Help improve ball tracking?`,
+              "aria-modal": true,
+              className: "fixed inset-0 z-[80] overflow-y-auto bg-gradient-to-b from-[#141414] to-[#050505] text-white",
+              role: "dialog"
+            });
+}
+
+var ConsentScreen = {
+  make: Kiosk$ConsentScreen
+};
+
+function Kiosk$PrivacySettings(props) {
+  var onConsent = props.onConsent;
+  var privacy = props.privacy;
+  var match = React.useState(function () {
+        return false;
+      });
+  var setBusy = match[1];
+  var on = Caml_obj.equal(props.consent, "Granted");
+  var toggle = function () {
+    setBusy(function (param) {
+          return true;
+        });
+    var run = async function () {
+      var next = await privacy.setConsent(!on);
+      if (next.TAG === "Ok") {
+        onConsent(next._0);
+      } else {
+        console.error("[kiosk] set_data_consent failed:", next._0);
+      }
+      return setBusy(function (param) {
+                  return false;
+                });
+    };
+    run();
+  };
+  return JsxRuntime.jsxs("section", {
+              children: [
+                JsxRuntime.jsx("p", {
+                      children: t`PRIVACY`,
+                      className: "font-mono text-sm font-semibold text-kiosk-muted"
+                    }),
+                JsxRuntime.jsxs("button", {
+                      children: [
+                        JsxRuntime.jsx(LucideReact.ShieldCheck, {
+                              className: Core.cx("size-6 shrink-0", on ? "text-kiosk-accent" : "text-kiosk-muted"),
+                              "aria-hidden": "true"
+                            }),
+                        JsxRuntime.jsxs("span", {
+                              children: [
+                                JsxRuntime.jsx("span", {
+                                      children: t`Send training images`,
+                                      className: "block text-lg font-extrabold"
+                                    }),
+                                JsxRuntime.jsx("span", {
+                                      children: t`A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video.`,
+                                      className: "block text-sm text-kiosk-muted"
+                                    })
+                              ],
+                              className: "flex-1"
+                            }),
+                        JsxRuntime.jsx("span", {
+                              children: on ? t`ON` : t`OFF`,
+                              className: Core.cx("shrink-0 border-2 px-4 py-2 font-mono text-sm font-bold", on ? "border-kiosk-accent bg-kiosk-accent text-kiosk-bg" : "border-kiosk-muted text-kiosk-muted")
+                            })
+                      ],
+                      "aria-checked": on ? "true" : "false",
+                      className: "mt-3 flex min-h-20 w-full items-center gap-4 border-2 border-kiosk-border bg-kiosk-raised px-4 text-left text-white transition-transform duration-150 ease-out active:translate-y-1 disabled:opacity-60",
+                      role: "switch",
+                      disabled: match[0],
+                      type: "button",
+                      onClick: (function (param) {
+                          toggle();
+                        })
+                    }),
+                JsxRuntime.jsx("p", {
+                      children: t`Turning this off also deletes any images still waiting to be sent.`,
+                      className: "mt-3 text-sm text-kiosk-muted"
+                    }),
+                JsxRuntime.jsx(Kiosk$ExternalLink, {
+                      href: privacyPolicyUrl,
+                      className: "mt-2 text-sm text-white underline underline-offset-4",
+                      children: t`Privacy policy`
+                    })
+              ],
+              className: "mt-6"
+            });
+}
+
+var PrivacySettings = {
+  make: Kiosk$PrivacySettings
+};
+
+function Kiosk$AboutSettings(props) {
+  var app = props.app;
+  var match = React.useState(function () {
+        
+      });
+  var setInfo = match[1];
+  var info = match[0];
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
+          var run = async function () {
+            var got = await app.info();
+            if (!cancelled.contents) {
+              return setInfo(function (param) {
+                          return Caml_option.some(got);
+                        });
+            }
+            
+          };
+          run();
+          return (function () {
+                    cancelled.contents = true;
+                  });
+        }), []);
+  var link = "text-white underline underline-offset-4";
+  var tmp;
+  if (info !== undefined) {
+    var found = Caml_option.valFromOption(info);
+    if (found !== undefined) {
+      var appVersion = found.version;
+      var appBuild = found.build;
+      tmp = JsxRuntime.jsx("p", {
+            children: t`Version ${appVersion} (${appBuild})`,
+            className: "text-sm text-kiosk-muted"
+          });
+    } else {
+      tmp = JsxRuntime.jsx("p", {
+            children: t`Version unknown`,
+            className: "text-sm text-kiosk-muted"
+          });
+    }
+  } else {
+    tmp = null;
+  }
+  return JsxRuntime.jsxs("section", {
+              children: [
+                JsxRuntime.jsx("p", {
+                      children: t`ABOUT`,
+                      className: "font-mono text-sm font-semibold text-kiosk-muted"
+                    }),
+                JsxRuntime.jsx("p", {
+                      children: "Pickle Tails",
+                      className: "mt-3 text-lg font-extrabold text-white"
+                    }),
+                tmp,
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx(Kiosk$ExternalLink, {
+                              href: licencesUrl,
+                              className: link,
+                              children: t`Licences`
+                            }),
+                        JsxRuntime.jsx(Kiosk$ExternalLink, {
+                              href: privacyPolicyUrl,
+                              className: link,
+                              children: t`Privacy policy`
+                            })
+                      ],
+                      className: "mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm"
+                    })
+              ],
+              className: "mt-8"
+            });
+}
+
+var AboutSettings = {
+  make: Kiosk$AboutSettings
+};
+
 function Kiosk$SettingsPanel(props) {
   var onClose = props.onClose;
   var onCameraMode = props.onCameraMode;
@@ -3289,6 +3586,7 @@ function Kiosk$SettingsPanel(props) {
   };
   var tracker = host.tracker;
   var kiosk = host.kiosk;
+  var privacy = host.privacy;
   var tmp;
   if (match.felica) {
     var tmp$1;
@@ -3364,6 +3662,7 @@ function Kiosk$SettingsPanel(props) {
   } else {
     tmp = null;
   }
+  var app = host.app;
   return JsxRuntime.jsx("div", {
               children: JsxRuntime.jsxs("div", {
                     children: [
@@ -3401,6 +3700,11 @@ function Kiosk$SettingsPanel(props) {
                             }) : null,
                       kiosk !== undefined ? JsxRuntime.jsx(Kiosk$KioskModeSettings, {
                               kiosk: kiosk
+                            }) : null,
+                      privacy !== undefined ? JsxRuntime.jsx(Kiosk$PrivacySettings, {
+                              privacy: privacy,
+                              consent: props.consent,
+                              onConsent: props.onConsent
                             }) : null,
                       cameraChoice ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
                               children: [
@@ -3673,7 +3977,10 @@ function Kiosk$SettingsPanel(props) {
                               ],
                               className: "mt-8"
                             }) : null,
-                      tmp
+                      tmp,
+                      app !== undefined ? JsxRuntime.jsx(Kiosk$AboutSettings, {
+                              app: app
+                            }) : null
                     ],
                     className: "max-h-full w-full max-w-lg overflow-y-auto border-2 border-kiosk-border bg-kiosk-surface p-5 sm:p-6",
                     role: "dialog",
@@ -8569,6 +8876,51 @@ function Kiosk(props) {
                     cancelled.contents = true;
                   });
         }), []);
+  var match$13 = React.useState(function () {
+        
+      });
+  var setConsent = match$13[1];
+  var consent = match$13[0];
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
+          Core__Option.forEach(host.privacy, (function (privacy) {
+                  var run = async function () {
+                    var answer = await privacy.consent();
+                    if (!cancelled.contents) {
+                      return setConsent(function (param) {
+                                  return answer;
+                                });
+                    }
+                    
+                  };
+                  run();
+                }));
+          return (function () {
+                    cancelled.contents = true;
+                  });
+        }), []);
+  var match$14 = host.privacy;
+  var consentSettled;
+  if (match$14 !== undefined) {
+    if (consent !== undefined) {
+      switch (consent) {
+        case "Unasked" :
+            consentSettled = false;
+            break;
+        case "Granted" :
+        case "Declined" :
+            consentSettled = true;
+            break;
+        
+      }
+    } else {
+      consentSettled = false;
+    }
+  } else {
+    consentSettled = true;
+  }
   var lock_guard = function (action) {
     if (Core__Option.mapOr(kioskState, false, (function (state) {
               return state.on;
@@ -8590,170 +8942,170 @@ function Kiosk(props) {
     guard: lock_guard,
     changed: lock_changed
   };
-  var match$13 = React.useState(function () {
+  var match$15 = React.useState(function () {
         return [];
       });
-  var setCameras = match$13[1];
-  var match$14 = React.useState(function () {
-        
-      });
-  var setSelectedCameraId = match$14[1];
-  var selectedCameraId = match$14[0];
-  var match$15 = React.useState(function () {
-        
-      });
-  var setCameraMode = match$15[1];
-  var cameraMode = match$15[0];
+  var setCameras = match$15[1];
   var match$16 = React.useState(function () {
-        return {};
+        
       });
-  var setCameraZooms = match$16[1];
-  var cameraZooms = match$16[0];
+  var setSelectedCameraId = match$16[1];
+  var selectedCameraId = match$16[0];
   var match$17 = React.useState(function () {
         
       });
-  var setLiveCamera = match$17[1];
-  var liveCamera = match$17[0];
+  var setCameraMode = match$17[1];
+  var cameraMode = match$17[0];
   var match$18 = React.useState(function () {
-        return false;
+        return {};
       });
-  var setCameraBusy = match$18[1];
-  var cameraBusy = match$18[0];
-  var cameraViewRef = React.useRef(undefined);
+  var setCameraZooms = match$18[1];
+  var cameraZooms = match$18[0];
   var match$19 = React.useState(function () {
-        return "LocalRing";
+        
       });
-  var setCaptureMode = match$19[1];
-  var captureMode = match$19[0];
+  var setLiveCamera = match$19[1];
+  var liveCamera = match$19[0];
   var match$20 = React.useState(function () {
         return false;
       });
-  var setTestMode = match$20[1];
-  var testMode = match$20[0];
+  var setCameraBusy = match$20[1];
+  var cameraBusy = match$20[0];
+  var cameraViewRef = React.useRef(undefined);
   var match$21 = React.useState(function () {
+        return "LocalRing";
+      });
+  var setCaptureMode = match$21[1];
+  var captureMode = match$21[0];
+  var match$22 = React.useState(function () {
+        return false;
+      });
+  var setTestMode = match$22[1];
+  var testMode = match$22[0];
+  var match$23 = React.useState(function () {
         return {
                 TAG: "Camera",
                 _0: KioskHost.defaultCamera
               };
       });
-  var setSessionSource = match$21[1];
-  var sessionSource = match$21[0];
-  var match$22 = React.useState(function () {
+  var setSessionSource = match$23[1];
+  var sessionSource = match$23[0];
+  var match$24 = React.useState(function () {
         return false;
       });
-  var setVideoEnded = match$22[1];
-  var match$23 = React.useState(function () {
-        
-      });
-  var setVideoControls = match$23[1];
-  var match$24 = React.useState(function () {
-        
-      });
-  var setPlayback = match$24[1];
+  var setVideoEnded = match$24[1];
   var match$25 = React.useState(function () {
         
       });
-  var setZoomControls = match$25[1];
+  var setVideoControls = match$25[1];
   var match$26 = React.useState(function () {
         
       });
-  var setFrameSize = match$26[1];
-  var sessionRef = React.useRef(undefined);
+  var setPlayback = match$26[1];
   var match$27 = React.useState(function () {
         
       });
-  var setCaptureStatus = match$27[1];
-  var captureStatus = match$27[0];
+  var setZoomControls = match$27[1];
   var match$28 = React.useState(function () {
+        
+      });
+  var setFrameSize = match$28[1];
+  var sessionRef = React.useRef(undefined);
+  var match$29 = React.useState(function () {
+        
+      });
+  var setCaptureStatus = match$29[1];
+  var captureStatus = match$29[0];
+  var match$30 = React.useState(function () {
         return false;
       });
-  var setClippingReady = match$28[1];
-  var match$29 = React.useState(function () {
+  var setClippingReady = match$30[1];
+  var match$31 = React.useState(function () {
         return [];
       });
-  var setClips = match$29[1];
-  var clips = match$29[0];
-  var match$30 = React.useState(function () {
-        
-      });
-  var setReviewClip = match$30[1];
-  var reviewClip = match$30[0];
-  var match$31 = React.useState(function () {
-        
-      });
-  var setChallenge = match$31[1];
-  var challenge = match$31[0];
+  var setClips = match$31[1];
+  var clips = match$31[0];
   var match$32 = React.useState(function () {
-        return false;
+        
       });
-  var setCalibOpen = match$32[1];
+  var setReviewClip = match$32[1];
+  var reviewClip = match$32[0];
   var match$33 = React.useState(function () {
+        
+      });
+  var setChallenge = match$33[1];
+  var challenge = match$33[0];
+  var match$34 = React.useState(function () {
         return false;
       });
-  var setClipping = match$33[1];
-  var clipping = match$33[0];
-  var clipsRef = React.useRef([]);
-  var match$34 = React.useState(function () {
-        return KioskHost.defaultAutoRallies;
-      });
-  var setAutoRallies = match$34[1];
-  var autoRallies = match$34[0];
+  var setCalibOpen = match$34[1];
   var match$35 = React.useState(function () {
         return false;
       });
-  var setKitchen = match$35[1];
-  var kitchen = match$35[0];
-  var autoRalliesRef = React.useRef(KioskHost.defaultAutoRallies);
+  var setClipping = match$35[1];
+  var clipping = match$35[0];
+  var clipsRef = React.useRef([]);
   var match$36 = React.useState(function () {
-        return [];
+        return KioskHost.defaultAutoRallies;
       });
-  var setRallyClips = match$36[1];
-  var rallyClips = match$36[0];
+  var setAutoRallies = match$36[1];
+  var autoRallies = match$36[0];
   var match$37 = React.useState(function () {
-        return [];
-      });
-  var setExported = match$37[1];
-  var match$38 = React.useState(function () {
         return false;
       });
-  var setReviewing = match$38[1];
-  var rallyClipsRef = React.useRef([]);
-  var arrivalRef = React.useRef([]);
-  var match$39 = React.useState(function () {
-        
-      });
-  var setHeat = match$39[1];
-  var heat = match$39[0];
-  var match$40 = React.useState(function () {
-        
-      });
-  var setStreamError = match$40[1];
-  var match$41 = React.useState(function () {
+  var setKitchen = match$37[1];
+  var kitchen = match$37[0];
+  var autoRalliesRef = React.useRef(KioskHost.defaultAutoRallies);
+  var match$38 = React.useState(function () {
         return [];
       });
-  var setRallyReviews = match$41[1];
-  var rallyReviews = match$41[0];
+  var setRallyClips = match$38[1];
+  var rallyClips = match$38[0];
+  var match$39 = React.useState(function () {
+        return [];
+      });
+  var setExported = match$39[1];
+  var match$40 = React.useState(function () {
+        return false;
+      });
+  var setReviewing = match$40[1];
+  var rallyClipsRef = React.useRef([]);
+  var arrivalRef = React.useRef([]);
+  var match$41 = React.useState(function () {
+        
+      });
+  var setHeat = match$41[1];
+  var heat = match$41[0];
   var match$42 = React.useState(function () {
+        
+      });
+  var setStreamError = match$42[1];
+  var match$43 = React.useState(function () {
+        return [];
+      });
+  var setRallyReviews = match$43[1];
+  var rallyReviews = match$43[0];
+  var match$44 = React.useState(function () {
         return 0;
       });
-  var setRalliesEnded = match$42[1];
+  var setRalliesEnded = match$44[1];
   var rallyNumbers = React.useRef({});
   var rallyReviewsRef = React.useRef([]);
   var challengeRef = React.useRef(undefined);
-  var match$43 = React.useState(function () {
+  var match$45 = React.useState(function () {
         return "FelicaOff";
       });
-  var setFelicaStatus = match$43[1];
-  var match$44 = React.useState(function () {
+  var setFelicaStatus = match$45[1];
+  var match$46 = React.useState(function () {
         
       });
-  var setFelicaDevice = match$44[1];
-  var felicaDevice = match$44[0];
-  var match$45 = React.useState(function () {
+  var setFelicaDevice = match$46[1];
+  var felicaDevice = match$46[0];
+  var match$47 = React.useState(function () {
         
       });
-  var setFelicaScan = match$45[1];
-  var felicaScan = match$45[0];
+  var setFelicaScan = match$47[1];
+  var felicaScan = match$47[0];
   var felicaRun = React.useRef(Promise.resolve());
   var felicaOn = function () {
     return Caml_obj.equal(Caml_option.nullable_to_opt(localStorage.getItem(felicaStorageKey)), "1");
@@ -9530,12 +9882,12 @@ function Kiosk(props) {
   };
   var autostarted = React.useRef(false);
   React.useEffect((function () {
-          if (autostart !== undefined && !autostarted.current) {
+          if (autostart !== undefined && consentSettled && !autostarted.current) {
             autostarted.current = true;
             startSession(autostart);
           }
           
-        }), []);
+        }), [consentSettled]);
   var handleAutoRallies = function (next) {
     setAutoRallies(function (param) {
           return next;
@@ -9809,12 +10161,12 @@ function Kiosk(props) {
   var inSession = stage !== "Ready";
   var stream = preview !== undefined && typeof preview === "object" ? Caml_option.some(preview._0) : undefined;
   var activeTitle = category === "Live" ? t`Live rolling session` : analysisModeName(selectedAnalysisMode);
-  var clipEnabled = match$28[0] && Core__Option.mapOr(captureStatus, false, (function (status) {
+  var clipEnabled = match$30[0] && Core__Option.mapOr(captureStatus, false, (function (status) {
           return status.bufferedSeconds >= 2;
         }));
   var liveSession = inSession && category === "Live";
   var nativePreview = Caml_obj.equal(preview, "Native");
-  var liveCover = liveSession && (stage === "Result" || match$38[0]);
+  var liveCover = liveSession && (stage === "Result" || match$40[0]);
   var fullScreenSession = stage === "Active" && category === "Analysis";
   var tmp;
   if (liveSession) {
@@ -9826,7 +10178,7 @@ function Kiosk(props) {
           stream: stream,
           reviewClip: reviewClip,
           challenge: challenge,
-          calibOpen: match$32[0],
+          calibOpen: match$34[0],
           onCalibOpen: (function () {
               setCalibOpen(function (param) {
                     return true;
@@ -9851,17 +10203,17 @@ function Kiosk(props) {
           rallyNumber: (function (review) {
               return rallyNumbers.current[review.clip.url];
             }),
-          ralliesEnded: match$42[0],
+          ralliesEnded: match$44[0],
           rallyInPlay: rallyInPlay,
           onPickRally: openReview,
           heat: heat,
-          streamError: match$40[0],
+          streamError: match$42[0],
           onLiveAction: handleLiveAction,
           onReviewClip: handleReviewClip,
           onDeleteClip: handleDeleteClip,
           sessionClips: sessionClips,
           onRemoveClips: removeClips,
-          exported: match$37[0],
+          exported: match$39[0],
           onExported: markExported,
           onReviewing: (function (open_) {
               setReviewing(function (param) {
@@ -9872,11 +10224,11 @@ function Kiosk(props) {
           onResultDone: handleResultDone,
           onOpenSettings: openSettings,
           source: sessionSource,
-          videoEnded: match$22[0],
-          video: match$23[0],
-          playback: match$24[0],
-          zoom: match$25[0],
-          frameSize: match$26[0],
+          videoEnded: match$24[0],
+          video: match$25[0],
+          playback: match$26[0],
+          zoom: match$27[0],
+          frameSize: match$28[0],
           nativePreview: nativePreview,
           camera: liveCamera,
           cameraBusy: cameraBusy,
@@ -9889,11 +10241,11 @@ function Kiosk(props) {
           onCameraFocusAt: focusCameraAt
         });
   } else if (!inSession && startScreen === "Basic") {
-    var match$46 = host.library;
+    var match$48 = host.library;
     var exit = 0;
-    if (match$10[0] && match$46 !== undefined) {
+    if (match$10[0] && match$48 !== undefined) {
       tmp = JsxRuntime.jsx(Kiosk$ClipLibraryScreen, {
-            library: match$46,
+            library: match$48,
             rules: autoRallies,
             onBack: (function () {
                 setLibraryOpen(function (param) {
@@ -9955,9 +10307,9 @@ function Kiosk(props) {
             ]
           });
     } else {
-      var match$47 = host.pickVideo;
+      var match$49 = host.pickVideo;
       var tmp$2;
-      tmp$2 = category === "Live" && match$47 !== undefined ? JsxRuntime.jsxs("button", {
+      tmp$2 = category === "Live" && match$49 !== undefined ? JsxRuntime.jsxs("button", {
               children: [
                 JsxRuntime.jsx(LucideReact.Images, {
                       size: 22,
@@ -9969,7 +10321,7 @@ function Kiosk(props) {
               type: "button",
               onClick: (function (param) {
                   var run = async function () {
-                    var video = await match$47();
+                    var video = await match$49();
                     if (video !== undefined) {
                       return await startSession({
                                   TAG: "SavedVideo",
@@ -10362,7 +10714,36 @@ function Kiosk(props) {
   } else {
     tmp$3 = null;
   }
-  var match$48 = host.kiosk;
+  var match$50 = host.privacy;
+  var tmp$5;
+  if (match$50 !== undefined) {
+    if (consent !== undefined) {
+      switch (consent) {
+        case "Unasked" :
+            tmp$5 = JsxRuntime.jsx(Kiosk$ConsentScreen, {
+                  privacy: match$50,
+                  onAnswered: (function (answered) {
+                      setConsent(function (param) {
+                            return answered;
+                          });
+                    })
+                });
+            break;
+        case "Granted" :
+        case "Declined" :
+            tmp$5 = null;
+            break;
+        
+      }
+    } else {
+      tmp$5 = JsxRuntime.jsx("div", {
+            className: "fixed inset-0 z-[80] bg-kiosk-bg"
+          });
+    }
+  } else {
+    tmp$5 = null;
+  }
+  var match$51 = host.kiosk;
   return JsxRuntime.jsx(KioskHostContext.Provider.make, {
               value: host,
               children: JsxRuntime.jsxs(make, {
@@ -10372,7 +10753,7 @@ function Kiosk(props) {
                             children: [
                               tmp,
                               settingsOpen ? JsxRuntime.jsx(Kiosk$SettingsPanel, {
-                                      cameras: match$13[0],
+                                      cameras: match$15[0],
                                       selectedCameraId: selectedCameraId,
                                       onSelect: (function (deviceId) {
                                           selectCamera(deviceId);
@@ -10387,7 +10768,7 @@ function Kiosk(props) {
                                               });
                                           localStorage.setItem(testModeStorageKey, next ? "1" : "0");
                                         }),
-                                      felicaStatus: match$43[0],
+                                      felicaStatus: match$45[0],
                                       onConnectFelica: connectFelica,
                                       onDisconnectFelica: disconnectFelica,
                                       autoRallies: autoRallies,
@@ -10400,6 +10781,12 @@ function Kiosk(props) {
                                       onCameraMode: selectCameraMode,
                                       onCameraZoom: selectCameraZoom,
                                       onCameraLock: lockCamera,
+                                      consent: consent,
+                                      onConsent: (function (answered) {
+                                          setConsent(function (param) {
+                                                return answered;
+                                              });
+                                        }),
                                       onClose: (function () {
                                           setSettingsOpen(function (param) {
                                                 return false;
@@ -10421,11 +10808,12 @@ function Kiosk(props) {
                             ],
                             className: Core.cx("w-full font-sans text-white", liveSession && nativePreview ? "bg-transparent" : "bg-kiosk-bg", fullScreenSession ? "flex h-dvh flex-col overflow-hidden" : "min-h-screen")
                           }),
-                      pinFor !== undefined && match$48 !== undefined ? JsxRuntime.jsx(Kiosk$PinPad, {
+                      tmp$5,
+                      pinFor !== undefined && match$51 !== undefined ? JsxRuntime.jsx(Kiosk$PinPad, {
                               title: t`Operator PIN`,
                               detail: t`Kiosk mode is on.`,
                               onSubmit: (async function (pin) {
-                                  if (await match$48.unlock(pin)) {
+                                  if (await match$51.unlock(pin)) {
                                     setPinFor(function (param) {
                                           
                                         });
@@ -10512,6 +10900,12 @@ export {
   CameraPanel ,
   AutoRalliesSettings ,
   KitchenSwitch ,
+  privacyPolicyUrl ,
+  licencesUrl ,
+  ExternalLink ,
+  ConsentScreen ,
+  PrivacySettings ,
+  AboutSettings ,
   SettingsPanel ,
   CameraSheet ,
   LiveHud ,

@@ -97,7 +97,7 @@ var clipIds = {};
 
 function clipOf(payload, view, frameTimesOpt) {
   var frameTimes = frameTimesOpt !== undefined ? frameTimesOpt : payload.frameTimes;
-  var url = Core.convertFileSrc(payload.path);
+  var url = Core__Option.getOr(payload.url, Core.convertFileSrc(payload.path));
   clipIds[url] = payload.id;
   return {
           url: url,
@@ -305,6 +305,68 @@ var kiosk = {
   set: kiosk_set,
   unlock: kiosk_unlock,
   link: kiosk_link
+};
+
+function consentOf(reply) {
+  var match = reply.consent;
+  switch (match) {
+    case "declined" :
+        return "Declined";
+    case "granted" :
+        return "Granted";
+    default:
+      return "Unasked";
+  }
+}
+
+async function privacy_consent() {
+  var reply = await call("data_consent", {});
+  if (reply.TAG === "Ok") {
+    return consentOf(reply._0);
+  } else {
+    return "Unasked";
+  }
+}
+
+async function privacy_setConsent(allow) {
+  var reply = await call("set_data_consent", {
+        on: allow
+      });
+  if (reply.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: consentOf(reply._0)
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: reply._0
+          };
+  }
+}
+
+var privacy = {
+  consent: privacy_consent,
+  setConsent: privacy_setConsent
+};
+
+async function app_info() {
+  var reply = await call("app_info", {});
+  if (reply.TAG === "Ok") {
+    return reply._0;
+  }
+  
+}
+
+function app_openUrl(url) {
+  call("open_url", {
+        url: url
+      });
+}
+
+var app = {
+  info: app_info,
+  openUrl: app_openUrl
 };
 
 async function exportCall(command, clip, trails, onProgress) {
@@ -828,6 +890,10 @@ var host_library = library;
 
 var host_kiosk = kiosk;
 
+var host_privacy = privacy;
+
+var host_app = app;
+
 var host = {
   capabilities: host_capabilities,
   health: health,
@@ -842,7 +908,9 @@ var host = {
   joinClips: joinClips,
   deviceExport: host_deviceExport,
   library: host_library,
-  kiosk: host_kiosk
+  kiosk: host_kiosk,
+  privacy: host_privacy,
+  app: host_app
 };
 
 var trackerProtocol = 1;
@@ -861,6 +929,9 @@ export {
   library ,
   kioskOf ,
   kiosk ,
+  consentOf ,
+  privacy ,
+  app ,
   exportCall ,
   deviceExport ,
   cameraOf ,

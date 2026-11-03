@@ -15,5 +15,6 @@ let make = (~onStatus as _: CaptureSession.status => unit): CaptureSession.t => 
     Promise.resolve(Error(CaptureSession.ClipUnavailable)),
   takeSegment: (~afterUs as _, ~includeOpen as _) =>
     Promise.resolve(Error(CaptureSession.ClipUnavailable)),
+  takeGops: (~fromUs as _, ~afterUs as _) => Error(CaptureSession.ClipUnavailable),
   stop: () => (),
 }

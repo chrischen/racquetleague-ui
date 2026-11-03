@@ -68,8 +68,10 @@ let withDeviceMoves = (host: KioskHost.t): KioskHost.t => {
   },
 }
 
-let appLikeHost = (): KioskHost.t => {
+// `consent`: the user's answer the app starts with (unasked: the consent screen).
+let appLikeHost = (~consent: KioskHost.dataConsent): KioskHost.t => {
   let current = ref(({serverUrl: "http://localhost:3004", devAttest: false}: KioskHost.trackerConfig))
+  let answer = ref(consent)
   {
     ...BrowserHost.host,
     capabilities: {
@@ -92,6 +94,17 @@ let appLikeHost = (): KioskHost.t => {
           Error("Not a tracker URL: " ++ url)
         },
     }),
+    privacy: Some({
+      consent: async () => answer.contents,
+      setConsent: async allow => {
+        answer := (allow ? KioskHost.Granted : KioskHost.Declined)
+        Ok(answer.contents)
+      },
+    }),
+    app: Some({
+      info: async () => Some(({version: "1.0.0", build: "42"}: KioskHost.appInfo)),
+      openUrl: url => Console.log2("[story] open", url),
+    }),
   }
 }
 
@@ -107,9 +120,15 @@ let make = (
   ~nativePreview=false,
   ~autoRallies: [#off | #every | #hot]=#off,
   ~deviceMoves=false,
+  ~consent: [#unasked | #granted | #declined]=#granted,
 ) => {
   let (host, _) = React.useState(() => {
-    let host = appHost ? appLikeHost() : BrowserHost.host
+    let consent: KioskHost.dataConsent = switch consent {
+    | #unasked => Unasked
+    | #granted => Granted
+    | #declined => Declined
+    }
+    let host = appHost ? appLikeHost(~consent) : BrowserHost.host
     let host = savedVideo ? withSavedVideo(host) : host
     let host = deviceMoves ? withDeviceMoves(host) : host
     nativePreview ? withNativePreview(host) : host

@@ -40,15 +40,22 @@ describe("FrameTimeline", () => {
     expect(naive - exact).toBeGreaterThan(0.3); // > 9 frames of lead
   });
 
-  it("steps land exactly on real frame timestamps", () => {
-    const from = times[95] + 0.004; // slightly after frame 95
-    expect(FrameTimeline.stepFrames(tl, from, 1)).toBeCloseTo(times[96], 12);
-    expect(FrameTimeline.stepFrames(tl, from, -1)).toBeCloseTo(times[94], 12);
+  it("steps land in the middle of real frames", () => {
+    // A seek to a frame's exact start shows the PREVIOUS frame in WebKit and
+    // Chromium, so a step targets the middle of the frame it means to show.
+    const mid = (k: number) => (times[k] + times[k + 1]) / 2;
+    const from = times[95] + 0.004; // frame 95 on screen
+    expect(FrameTimeline.stepFrames(tl, from, 1)).toBeCloseTo(mid(96), 12);
+    expect(FrameTimeline.stepFrames(tl, from, -1)).toBeCloseTo(mid(94), 12);
     // across the dropped-frame gap
-    expect(FrameTimeline.stepFrames(tl, times[99], 1)).toBeCloseTo(times[100], 12);
+    expect(FrameTimeline.stepFrames(tl, times[99], 1)).toBeCloseTo(mid(100), 12);
     // clamps at the ends
-    expect(FrameTimeline.stepFrames(tl, times[159], 5)).toBeCloseTo(times[159], 12);
-    expect(FrameTimeline.stepFrames(tl, 0, -3)).toBeCloseTo(0, 12);
+    expect(FrameTimeline.stepFrames(tl, times[159], 5)).toBeCloseTo(times[159] + (times[159] - times[158]) / 2, 12);
+    expect(FrameTimeline.stepFrames(tl, 0, -3)).toBeCloseTo(mid(0), 12);
+    // a step lands on the frame it names, and back again
+    const there = FrameTimeline.stepFrames(tl, from, 1);
+    expect(FrameTimeline.frameIndexAt(tl, there)).toBe(96);
+    expect(FrameTimeline.stepFrames(tl, there, -1)).toBeCloseTo(mid(95), 12);
   });
 
   it("extrapolates past the last frame with the last interval", () => {
@@ -62,6 +69,13 @@ describe("FrameTimeline", () => {
     expect(FrameTimeline.toAnalysis(id, 1.234)).toBe(1.234);
     expect(FrameTimeline.toVideo(id, 1.234)).toBe(1.234);
     expect(FrameTimeline.frameIndexAt(id, 1.0)).toBe(30);
-    expect(FrameTimeline.stepFrames(id, 1.0, 1)).toBeCloseTo(1 + 1 / 30, 12);
+    expect(FrameTimeline.stepFrames(id, 1.0, 1)).toBeCloseTo((31 + 0.5) / 30, 12);
+  });
+
+  it("reads a clip's frame rate from its own timestamps (median spacing)", () => {
+    // Most gaps are 1/30 s: the 20 fps stretch and the drop do not move it.
+    expect(FrameTimeline.medianFps(times)).toBeCloseTo(30, 6);
+    expect(FrameTimeline.medianFps([0])).toBe(0);
+    expect(FrameTimeline.medianFps([])).toBe(0);
   });
 });

@@ -79,6 +79,9 @@ type clipPayload = {
   id: string,
   kind: string,
   path: string,
+  // Where to play it: the engine's clip server (loopback HTTP), which the media
+  // engine streams far faster than the asset protocol; absent until it listens.
+  url?: string,
   duration: float,
   frameTimes: array<float>,
   capturedAt: string,
@@ -92,7 +95,7 @@ type clipPayload = {
 let clipIds: Dict.t<string> = Dict.make()
 
 let clipOf = (payload: clipPayload, ~view, ~frameTimes=payload.frameTimes): clip => {
-  let url = convertFileSrc(payload.path)
+  let url = payload.url->Option.getOr(convertFileSrc(payload.path))
   clipIds->Dict.set(url, payload.id)
   {
     url,
@@ -218,6 +221,40 @@ let kiosk: kiosk = {
       | Error(message) => Waiting({error: Some(message)})
       }
     },
+}
+
+// ── Privacy and the app around the page ─────────────────────────────────────
+
+// The engine's answer on label data leaving the device (plugin DataConsentPayload).
+type consentReply = {consent: string}
+let consentOf = (reply: consentReply): dataConsent =>
+  switch reply.consent {
+  | "granted" => Granted
+  | "declined" => Declined
+  | _ => Unasked
+  }
+
+let privacy: privacy = {
+  consent: async () =>
+    switch await call("data_consent", Object.make()) {
+    | Ok(reply) => consentOf(reply)
+    | Error(_) => Unasked
+    },
+  setConsent: async allow =>
+    switch await call("set_data_consent", {"on": allow}) {
+    | Ok(reply) => Ok(consentOf(reply))
+    | Error(message) => Error(message)
+    },
+}
+
+// The bundle's version and build (plugin AppInfoPayload, the shape of appInfo).
+let app: app = {
+  info: async () =>
+    switch await call("app_info", Object.make()) {
+    | Ok(reply: appInfo) => Some(reply)
+    | Error(_) => None
+    },
+  openUrl: url => call("open_url", {"url": url})->ignore,
 }
 
 // The engine's render progress (plugin ProgressEvent).
@@ -573,4 +610,6 @@ let host: t = {
   deviceExport: Some(deviceExport),
   kiosk: Some(kiosk),
   library: Some(library),
+  privacy: Some(privacy),
+  app: Some(app),
 }

@@ -20,6 +20,11 @@ let targetSeconds = 20.
 let targetDurationUs = 20_000_000.
 let keepDurationUs = 24_000_000.
 let maxRingBytes = 64 * 1024 * 1024
+
+// The ring's byte cap for an encoder bitrate: its keep window at that rate,
+// with headroom, never below the old 64 MB.
+let ringBytes = (bitrate: float) =>
+  Math.Int.max(maxRingBytes, Float.toInt(bitrate /. 8. *. keepDurationUs /. 1_000_000. *. 1.5))
 let keyframeIntervalUs = 2_000_000.
 // Skip (and count) frames when the encoder queue backs up this far.
 let maxVideoQueue = 2
@@ -130,14 +135,17 @@ let configureVideo = async (state, metadata: WebCodecs.frameMetadata) => {
   let height = metadata.height
   let pixels = Int.toFloat(width * height)
   let fps = state.frameRate
-  // ~6 Mb/s per 1080p30 of court motion, scaled by pixels and frame rate.
-  // The ring is native resolution on purpose (clips and the Challenge
-  // player show the camera's real frames; only the detector downscales), and
-  // at 20 s it stays cheap: 1080p60 → 12 Mb/s → 30 MB.
+  // ~6 Mb/s per 1080p30 of court motion, scaled by pixels and frame rate, up
+  // to 4K60's 48 Mb/s. The ring is native resolution on purpose (clips and
+  // the Challenge player show the camera's real frames; only the detector
+  // downscales): 1080p60 → 12 Mb/s → 36 MB for the ring's 24 s; 4K60 → 144 MB.
   let bitrate = Math.min(
-    24_000_000.,
+    48_000_000.,
     Math.max(1_500_000., 6_000_000. *. pixels /. (1920. *. 1080.) *. Math.max(1., fps /. 30.)),
   )
+  // The byte cap only guards against an encoder overshooting its bitrate:
+  // the ring holds its keep window at this one (with headroom).
+  state.ring = ClipRing.make(~keepDurationUs, ~maxBytes=ringBytes(bitrate))
   // H.264 level ladders by picture size: 4.2 covers 1080p60 (4.0 stops at
   // 1080p30), 5.1/5.2 cover 4K.  A level too small for the picture is what
   // isConfigSupported rejects, so each ladder starts at the level its size
@@ -515,6 +523,60 @@ let takeSegment = async (state, ~afterUs: float, ~includeOpen: bool): result<
   | _ => Error(CaptureSession.NotStarted)
   }
 
+// Whole closed GOPs for a consumer that keeps footage as play goes on (no
+// flush: closed GOPs are complete), with the audio beside each.
+let takeGops = (state, ~fromUs: float, ~afterUs: float): result<
+  CaptureSession.footage,
+  CaptureSession.clipError,
+> =>
+  switch (state.videoCodec, state.running) {
+  | (Some(codec), true) => {
+      let chunkOf = (chunk: ClipRing.chunk<payload>) => {
+        CaptureSession.bytes: chunk.payload,
+        timestampUs: chunk.timestampUs,
+        durationUs: chunk.durationUs,
+        isKey: chunk.isKey,
+      }
+      let audioTrack = switch (state.audioContainerCodec, state.audioCodecString) {
+      | (Some(containerCodec), Some(audioCodec)) =>
+        Some({
+          CaptureSession.containerCodec,
+          codec: audioCodec,
+          sampleRate: state.audioSampleRate,
+          numberOfChannels: state.audioChannels,
+          description: state.audioDecoderConfig->Option.flatMap(config => config.description),
+        })
+      | _ => None
+      }
+      let gops = ClipRing.closedGops(state.ring, ~fromUs, ~afterUs)->Array.map(gop => {
+        CaptureSession.startUs: gop.startUs,
+        endUs: gop.endUs,
+        video: gop.chunks->Array.map(chunkOf),
+        audio: audioTrack->Option.isSome
+          ? state.audioRing
+            ->SampleRing.between(~fromUs=gop.startUs, ~toUs=gop.endUs)
+            ->Array.map(chunk => {
+              CaptureSession.bytes: chunk.payload,
+              timestampUs: chunk.timestampUs,
+              durationUs: chunk.durationUs,
+              isKey: true,
+            })
+          : [],
+      })
+      Ok({
+        CaptureSession.videoTrack: {
+          codec,
+          width: state.width,
+          height: state.height,
+          description: state.videoDecoderConfig->Option.flatMap(config => config.description),
+        },
+        audioTrack,
+        gops,
+      })
+    }
+  | _ => Error(CaptureSession.NotStarted)
+  }
+
 let stop = state =>
   if state.running {
     state.running = false
@@ -687,6 +749,7 @@ let make = (~onStatus: CaptureSession.status => unit): CaptureSession.t => {
     start: stream => start(state, ~onStatus, stream),
     takeClip: (~seconds=?, ~range=?) => takeClip(state, ~seconds?, ~range?),
     takeSegment: (~afterUs, ~includeOpen) => takeSegment(state, ~afterUs, ~includeOpen),
+    takeGops: (~fromUs, ~afterUs) => takeGops(state, ~fromUs, ~afterUs),
     stop: () => stop(state),
   }
 }

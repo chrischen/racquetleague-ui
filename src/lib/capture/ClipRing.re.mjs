@@ -196,6 +196,16 @@ function takeRange(ring, fromUs, toUs) {
   
 }
 
+function closedGops(ring, fromUs, afterUs) {
+  return ring.gops.slice(0, Math.max(0, ring.gops.length - 1 | 0)).filter(function (gop) {
+              if (gop.endUs > fromUs) {
+                return gop.startUs > afterUs;
+              } else {
+                return false;
+              }
+            });
+}
+
 function segmentAfter(ring, afterUs, includeOpenOpt) {
   var includeOpen = includeOpenOpt !== undefined ? includeOpenOpt : false;
   var n = ring.gops.length;
@@ -240,6 +250,7 @@ export {
   chunkCount ,
   takeClip ,
   takeRange ,
+  closedGops ,
   segmentAfter ,
 }
 /* No side effect */

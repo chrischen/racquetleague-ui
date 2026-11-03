@@ -10,6 +10,10 @@ import * as MuxBindings from "./MuxBindings.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as Caml_js_exceptions from "rescript/lib/es6/caml_js_exceptions.js";
 
+function ringBytes(bitrate) {
+  return Math.max(67108864, bitrate / 8 * 24000000 / 1000000 * 1.5 | 0);
+}
+
 function settleStart(state, result) {
   var resolve = state.resolveStart;
   if (resolve !== undefined) {
@@ -51,7 +55,8 @@ async function configureVideo(state, metadata) {
   var height = metadata.height;
   var pixels = Math.imul(width, height);
   var fps = state.frameRate;
-  var bitrate = Math.min(24000000, Math.max(1500000, 6000000 * pixels / (1920 * 1080) * Math.max(1, fps / 30)));
+  var bitrate = Math.min(48000000, Math.max(1500000, 6000000 * pixels / (1920 * 1080) * Math.max(1, fps / 30)));
+  state.ring = ClipRing.make(24000000, ringBytes(bitrate));
   var candidates = Math.imul(width, height) > 2088960 ? [
       "avc1.640033",
       "avc1.640034",
@@ -528,6 +533,72 @@ async function takeSegment(state, afterUs, includeOpen) {
   }
 }
 
+function takeGops(state, fromUs, afterUs) {
+  var match = state.videoCodec;
+  var match$1 = state.running;
+  if (match === undefined) {
+    return {
+            TAG: "Error",
+            _0: "NotStarted"
+          };
+  }
+  if (!match$1) {
+    return {
+            TAG: "Error",
+            _0: "NotStarted"
+          };
+  }
+  var chunkOf = function (chunk) {
+    return {
+            bytes: chunk.payload,
+            timestampUs: chunk.timestampUs,
+            durationUs: chunk.durationUs,
+            isKey: chunk.isKey
+          };
+  };
+  var match$2 = state.audioContainerCodec;
+  var match$3 = state.audioCodecString;
+  var audioTrack = match$2 !== undefined && match$3 !== undefined ? ({
+        containerCodec: match$2,
+        codec: match$3,
+        sampleRate: state.audioSampleRate,
+        numberOfChannels: state.audioChannels,
+        description: Core__Option.flatMap(state.audioDecoderConfig, (function (config) {
+                return config.description;
+              }))
+      }) : undefined;
+  var gops = ClipRing.closedGops(state.ring, fromUs, afterUs).map(function (gop) {
+        return {
+                startUs: gop.startUs,
+                endUs: gop.endUs,
+                video: gop.chunks.map(chunkOf),
+                audio: Core__Option.isSome(audioTrack) ? SampleRing.between(state.audioRing, gop.startUs, gop.endUs).map(function (chunk) {
+                        return {
+                                bytes: chunk.payload,
+                                timestampUs: chunk.timestampUs,
+                                durationUs: chunk.durationUs,
+                                isKey: true
+                              };
+                      }) : []
+              };
+      });
+  return {
+          TAG: "Ok",
+          _0: {
+            videoTrack: {
+              codec: match,
+              width: state.width,
+              height: state.height,
+              description: Core__Option.flatMap(state.videoDecoderConfig, (function (config) {
+                      return config.description;
+                    }))
+            },
+            audioTrack: audioTrack,
+            gops: gops
+          }
+        };
+}
+
 function stop(state) {
   if (!state.running) {
     return ;
@@ -742,6 +813,9 @@ function make(onStatus) {
           takeSegment: (function (afterUs, includeOpen) {
               return takeSegment(state, afterUs, includeOpen);
             }),
+          takeGops: (function (fromUs, afterUs) {
+              return takeGops(state, fromUs, afterUs);
+            }),
           stop: (function () {
               stop(state);
             })
@@ -771,6 +845,7 @@ export {
   targetDurationUs ,
   keepDurationUs ,
   maxRingBytes ,
+  ringBytes ,
   keyframeIntervalUs ,
   maxVideoQueue ,
   maxAudioQueue ,
@@ -785,6 +860,7 @@ export {
   startAudio ,
   takeClip ,
   takeSegment ,
+  takeGops ,
   stop ,
   capabilities ,
   start ,

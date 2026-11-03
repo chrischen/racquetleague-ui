@@ -34,6 +34,31 @@ async function uploadClip(blob) {
   }
 }
 
+async function healthz() {
+  try {
+    var response = await fetch(base + "/healthz", {
+          method: "GET"
+        });
+    if (response.ok) {
+      return {
+              TAG: "Ok",
+              _0: undefined
+            };
+    } else {
+      return {
+              TAG: "Error",
+              _0: "health check failed (" + response.status.toString() + ")"
+            };
+    }
+  }
+  catch (exn){
+    return {
+            TAG: "Error",
+            _0: "dinkhunt server unreachable at " + base
+          };
+  }
+}
+
 async function suggestCourt(frame) {
   try {
     var response = await fetch(base + "/court/suggest", {
@@ -391,7 +416,7 @@ function testChallengeAnalysis() {
   return challengeAnalysis(testClipName);
 }
 
-async function streamSegment(blob, session, t0, crop) {
+async function streamSegment(blob, session, t0, crop, threshold) {
   try {
     var cropParam = crop !== undefined ? "&crop=" + [
             crop.x,
@@ -401,7 +426,9 @@ async function streamSegment(blob, session, t0, crop) {
           ].map(function (v) {
               return v.toString();
             }).join(",") : "";
-    var response = await fetch(base + "/stream?session=" + session + "&t0=" + t0.toString() + cropParam, {
+    var response = await fetch(base + "/stream?session=" + session + "&t0=" + t0.toString() + cropParam + Core__Option.mapOr(threshold, "", (function (value) {
+                return "&threshold=" + value.toString();
+              })), {
           method: "POST",
           headers: {
             "Content-Type": "video/mp4"
@@ -485,6 +512,7 @@ async function challengeStreamAnalysis(session, start, end_) {
 export {
   base ,
   uploadClip ,
+  healthz ,
   suggestCourt ,
   groundBounces ,
   challengeAnalysis ,

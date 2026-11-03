@@ -92,6 +92,37 @@ type segment = {
   segmentHeight: int,
 }
 
+// The ring's codec setup, for a consumer that muxes kept footage itself.
+type videoTrack = {
+  codec: string, // e.g. "avc1.4d001f"
+  width: int,
+  height: int,
+  description: option<Uint8Array.t>,
+}
+type audioTrack = {
+  containerCodec: string, // "aac" | "opus"
+  codec: string, // e.g. "mp4a.40.2"
+  sampleRate: float,
+  numberOfChannels: int,
+  description: option<Uint8Array.t>,
+}
+
+// One whole GOP as the ring encoded it, on the stream clock (µs): its
+// keyframe-led video chunks and the sound captured beside them.
+type gop = {
+  startUs: float, // its keyframe
+  endUs: float,
+  video: array<encodedChunk>,
+  audio: array<encodedChunk>,
+}
+
+// GOPs taken off the ring, with the tracks they belong to.
+type footage = {
+  videoTrack: videoTrack,
+  audioTrack: option<audioTrack>,
+  gops: array<gop>,
+}
+
 type startError =
   | Unsupported // capability gate failed
   | NoSupportedCodec // every codec candidate rejected by isConfigSupported
@@ -130,6 +161,11 @@ type t = {
   // Challenge wants the freshest frames; the server ignores re-sent ones).
   // Error(BufferEmpty) when nothing new has closed yet.
   takeSegment: (~afterUs: float, ~includeOpen: bool) => promise<result<segment, clipError>>,
+  // The CLOSED GOPs reaching past ``fromUs`` whose keyframe is after
+  // ``afterUs`` (µs, stream clock), as encoded — for a consumer that keeps
+  // footage while play goes on, past what the ring holds (the rally in play).
+  // Ok with no GOPs when nothing qualifies yet.
+  takeGops: (~fromUs: float, ~afterUs: float) => result<footage, clipError>,
   // Idempotent teardown. Does NOT stop the MediaStream tracks.
   stop: unit => unit,
 }

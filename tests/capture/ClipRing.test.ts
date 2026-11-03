@@ -182,6 +182,25 @@ describe("segmentAfter (live-analysis uploads)", () => {
   });
 });
 
+describe("closedGops (footage kept as play goes on)", () => {
+  // Labeled args compile positionally: closedGops(ring, fromUs, afterUs).
+  const ring = () => fill(ClipRing.make(KEEP, MAX_BYTES), { seconds: 9, gopSeconds: 2 });
+  const starts = (gops: any[]) => gops.map((g) => Math.round(g.startUs / SEC));
+
+  it("takes the closed GOPs reaching past `from`, as they are", () => {
+    // GOPs start at 0, 2, 4, 6, 8 s; the 8 s GOP is still open.
+    const gops = ClipRing.closedGops(ring(), 3 * SEC, -Infinity);
+    expect(starts(gops)).toEqual([2, 4, 6]);
+    expect(gops[0].chunks[0].timestampUs).toBe(gops[0].startUs); // not rebased
+  });
+
+  it("continues after the newest keyframe already taken", () => {
+    const r = ring();
+    expect(starts(ClipRing.closedGops(r, 0, r.gops[1].startUs))).toEqual([4, 6]);
+    expect(ClipRing.closedGops(r, 0, r.gops[3].startUs)).toEqual([]);
+  });
+});
+
 describe("takeRange (auto-clip spans in stream time)", () => {
   // 60 s of 30 fps footage, keyframes every 2 s, starting at t = 100 s.
   const ring = () => fill(ClipRing.make(KEEP, MAX_BYTES), { startUs: 100 * SEC, seconds: 60 });

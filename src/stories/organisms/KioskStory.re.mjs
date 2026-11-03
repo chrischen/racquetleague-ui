@@ -30,7 +30,9 @@ function withSavedVideo(host) {
           joinClips: host.joinClips,
           deviceExport: host.deviceExport,
           library: host.library,
-          kiosk: host.kiosk
+          kiosk: host.kiosk,
+          privacy: host.privacy,
+          app: host.app
         };
 }
 
@@ -88,7 +90,9 @@ function withNativePreview(host) {
           joinClips: host.joinClips,
           deviceExport: host.deviceExport,
           library: host.library,
-          kiosk: host.kiosk
+          kiosk: host.kiosk,
+          privacy: host.privacy,
+          app: host.app
         };
 }
 
@@ -145,16 +149,21 @@ function withDeviceMoves(host) {
           joinClips: host.joinClips,
           deviceExport: host.deviceExport,
           library: host.library,
-          kiosk: host.kiosk
+          kiosk: host.kiosk,
+          privacy: host.privacy,
+          app: host.app
         };
 }
 
-function appLikeHost() {
+function appLikeHost(consent) {
   var current = {
     contents: {
       serverUrl: "http://localhost:3004",
       devAttest: false
     }
+  };
+  var answer = {
+    contents: consent
   };
   return {
           capabilities: {
@@ -203,11 +212,35 @@ function appLikeHost() {
           joinClips: BrowserHost.host.joinClips,
           deviceExport: BrowserHost.host.deviceExport,
           library: BrowserHost.host.library,
-          kiosk: BrowserHost.host.kiosk
+          kiosk: BrowserHost.host.kiosk,
+          privacy: {
+            consent: (async function () {
+                return answer.contents;
+              }),
+            setConsent: (async function (allow) {
+                answer.contents = allow ? "Granted" : "Declined";
+                return {
+                        TAG: "Ok",
+                        _0: answer.contents
+                      };
+              })
+          },
+          app: {
+            info: (async function () {
+                return {
+                        version: "1.0.0",
+                        build: "42"
+                      };
+              }),
+            openUrl: (function (url) {
+                console.log("[story] open", url);
+              })
+          }
         };
 }
 
 function KioskStory(props) {
+  var __consent = props.consent;
   var __deviceMoves = props.deviceMoves;
   var __autoRallies = props.autoRallies;
   var __nativePreview = props.nativePreview;
@@ -228,8 +261,12 @@ function KioskStory(props) {
   var nativePreview = __nativePreview !== undefined ? __nativePreview : false;
   var autoRallies = __autoRallies !== undefined ? __autoRallies : "off";
   var deviceMoves = __deviceMoves !== undefined ? __deviceMoves : false;
+  var consent = __consent !== undefined ? __consent : "granted";
   var match = React.useState(function () {
-        var host = appHost ? appLikeHost() : BrowserHost.host;
+        var consent$1 = consent === "granted" ? "Granted" : (
+            consent === "unasked" ? "Unasked" : "Declined"
+          );
+        var host = appHost ? appLikeHost(consent$1) : BrowserHost.host;
         var host$1 = savedVideo ? withSavedVideo(host) : host;
         var host$2 = deviceMoves ? withDeviceMoves(host$1) : host$1;
         if (nativePreview) {

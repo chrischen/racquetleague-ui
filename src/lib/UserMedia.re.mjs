@@ -2,6 +2,8 @@
 
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 
+var getCapabilities = ((t) => (typeof t.getCapabilities === "function" ? t.getCapabilities() || {} : {}));
+
 function videoSettings(stream) {
   return Core__Option.map(stream.getVideoTracks()[0], (function (prim) {
                 return prim.getSettings();
@@ -28,28 +30,24 @@ function videoFrameRate(stream) {
               }));
 }
 
+var nativeVideo = [
+  1920,
+  1080
+];
+
 function constraintsFor(deviceId, audioOpt, modeOpt) {
   var audio = audioOpt !== undefined ? audioOpt : false;
-  var mode = modeOpt !== undefined ? modeOpt : "Native";
+  var mode = modeOpt !== undefined ? modeOpt : ({
+        TAG: "Native",
+        _0: nativeVideo,
+        _1: undefined
+      });
   var deviceId$1 = Core__Option.map(deviceId, (function (id) {
           return {
                   exact: id
                 };
         }));
-  if (mode === "Native") {
-    return {
-            video: {
-              deviceId: deviceId$1,
-              width: {
-                ideal: 1920
-              },
-              height: {
-                ideal: 1080
-              }
-            },
-            audio: audio
-          };
-  } else {
+  if (typeof mode !== "object") {
     return {
             video: {
               deviceId: deviceId$1
@@ -57,6 +55,24 @@ function constraintsFor(deviceId, audioOpt, modeOpt) {
             audio: audio
           };
   }
+  var match = mode._0;
+  return {
+          video: {
+            deviceId: deviceId$1,
+            width: {
+              ideal: match[0]
+            },
+            height: {
+              ideal: match[1]
+            },
+            frameRate: Core__Option.map(mode._1, (function (f) {
+                    return {
+                            ideal: f
+                          };
+                  }))
+          },
+          audio: audio
+        };
 }
 
 function stopAll(stream) {
@@ -65,12 +81,8 @@ function stopAll(stream) {
       });
 }
 
-var nativeVideo = [
-  1920,
-  1080
-];
-
 export {
+  getCapabilities ,
   videoSettings ,
   videoSize ,
   videoFrameRate ,

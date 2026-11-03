@@ -98,6 +98,27 @@ type kiosk = {
   link: clip => promise<clipLink>,
 }
 
+// Privacy (the apps): whether label data leaves the device — the still of a
+// court the user corrected (PROTOCOL /v1/court/labels) and the crops around
+// each Challenge contact (/v1/contact/crops). Asked once at first launch (the
+// consent screen), changed in Settings → Privacy. Kiosk mode's QR uploads are
+// the operator's, apart.
+type dataConsent = Unasked | Granted | Declined
+type privacy = {
+  consent: unit => promise<dataConsent>,
+  // Allow or decline; declined, the host drops what it still holds.
+  setConsent: bool => promise<result<dataConsent, string>>,
+}
+
+// The app around the page (the apps): its version and build (Settings →
+// About), and the system browser for a web page (a link that leaves the page
+// goes nowhere in the app's web view).
+type appInfo = {version: string, build: string}
+type app = {
+  info: unit => promise<option<appInfo>>,
+  openUrl: string => unit,
+}
+
 // A clip rendered on the device for export — the pkuru.com mark burned into
 // its corner and, `trails` (a clip whose `trails` is true), the ball's trail
 // and the bounce pulses — then saved to the photo library or shared (true once
@@ -437,4 +458,8 @@ type t = {
   library: option<library>,
   // Kiosk mode and QR downloads; None where the host has neither (a browser).
   kiosk: option<kiosk>,
+  // Whether label data leaves the device; None where none does (a browser).
+  privacy: option<privacy>,
+  // The app around the page; None in a browser (links open in a new tab).
+  app: option<app>,
 }

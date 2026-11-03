@@ -24,6 +24,7 @@ const meta = {
     sidecar: { control: "inline-radio", options: ["online", "offline", "noTestClip", "noBounces"] },
     startScreen: { control: "inline-radio", options: ["basic", "full"] },
     autoRallies: { control: "inline-radio", options: ["off", "every", "hot"] },
+    consent: { control: "inline-radio", options: ["unasked", "granted", "declined"] },
   },
   args: {
     camera: "granted",
@@ -35,6 +36,7 @@ const meta = {
     savedVideo: false,
     autoRallies: "off",
     deviceMoves: false,
+    consent: "granted",
   },
 } satisfies Meta<typeof KioskStory>;
 
@@ -116,6 +118,52 @@ export const AppSettings: Story = {
     await userEvent.type(url, "http://my-mac.local:3004");
     await userEvent.click(canvas.getByRole("button", { name: "Save" }));
     await expect(await canvas.findByText("Saved")).toBeVisible();
+  },
+};
+
+/** The apps at first launch: may court stills and contact crops leave the
+ * device? Not now leaves them on it, and Settings → Privacy shows the answer. */
+export const AppConsent: Story = {
+  args: { startScreen: "basic", appHost: true, consent: "unasked" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("dialog", { name: "Help improve ball tracking?" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Not now" }));
+    await waitFor(() => expect(canvas.queryByRole("dialog", { name: "Help improve ball tracking?" })).toBeNull());
+    await userEvent.click(await canvas.findByRole("button", { name: "Open kiosk settings" }));
+    const send = await canvas.findByRole("switch", { name: /Send training images/ });
+    await expect(send).toHaveAttribute("aria-checked", "false");
+  },
+};
+
+/** Allowed at first launch: the switch in Settings → Privacy is on. */
+export const AppConsentAllowed: Story = {
+  args: { startScreen: "basic", appHost: true, consent: "unasked" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: "Allow" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Open kiosk settings" }));
+    const send = await canvas.findByRole("switch", { name: /Send training images/ });
+    await expect(send).toHaveAttribute("aria-checked", "true");
+  },
+};
+
+/** Settings → Privacy and About in the apps: the answer changes both ways,
+ * and the version, licences and privacy policy are a tap away. */
+export const AppPrivacyAndAbout: Story = {
+  args: { startScreen: "basic", appHost: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Open kiosk settings" }));
+    const send = await canvas.findByRole("switch", { name: /Send training images/ });
+    await waitFor(() => expect(send).toHaveAttribute("aria-checked", "true"));
+    await userEvent.click(send);
+    await waitFor(() => expect(send).toHaveAttribute("aria-checked", "false"));
+    await userEvent.click(send);
+    await waitFor(() => expect(send).toHaveAttribute("aria-checked", "true"));
+    await expect(await canvas.findByText("Version 1.0.0 (42)")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Licences" })).toBeVisible();
+    await expect(canvas.getAllByRole("button", { name: "Privacy policy" }).length).toBeGreaterThan(0);
   },
 };
 

@@ -52,6 +52,15 @@ let uploadClip = async (blob: CaptureSession.blob): result<clipUpload, string> =
   | _ => Error("dinkhunt server unreachable at " ++ base)
   }
 
+// Whether the server answers (GET /healthz).
+let healthz = async (): result<unit, string> =>
+  try {
+    let response = await fetch(base ++ "/healthz", {"method": "GET"})
+    response->ok ? Ok() : Error("health check failed (" ++ response->status->Int.toString ++ ")")
+  } catch {
+  | _ => Error("dinkhunt server unreachable at " ++ base)
+  }
+
 // The court detector's suggestion for a camera frame (tools/graphql_server.py
 // POST /court/suggest, a JPEG body): landmarks on the FITTED court in the
 // `auto` state, a confidence calibrated on held-out courts (high = check it,
@@ -111,6 +120,21 @@ let groundBounces = async (video: string): result<array<bounce>, string> =>
 // ── Challenge analysis (bounces + the analyze.py-style overlay data) ─────────
 
 type pathPoint = {t: float, x: float, y: float}
+
+// A kitchen hit (PROTOCOL §4, ChallengeAnalysis `kitchen`; the native engine's
+// on-device tracking only): a paddle contact at `t` (seconds, as a bounce's `t`) by
+// a player standing in a kitchen — `near`: the near side's — with their shoes'
+// deepest touch (court metres, clip pixels) and its margin (m, ≤ 0: how far
+// inside). The primitive kitchen calls build on: a hit from the kitchen, not yet a fault.
+type kitchenHit = {
+  t: float,
+  frame: int,
+  near: bool,
+  world: array<float>,
+  pixel: array<float>,
+  margin: float,
+}
+
 type challengeAnalysis = {
   width: int,
   height: int,
@@ -121,6 +145,7 @@ type challengeAnalysis = {
   // analysed; with fps it maps analysis time (frame / fps) onto the video exactly
   // (FrameTimeline). Empty when the server could not read the timestamps.
   frameTimes: array<float>,
+  kitchen?: array<kitchenHit>, // absent where the tracker sees no people (the cloud's)
 }
 type challengeGqlData = {challenge: challengeAnalysis}
 type challengeGqlResponse = {
@@ -389,14 +414,25 @@ let testChallengeAnalysis = (): promise<result<challengeAnalysis, string>> =>
 //                  heated rally has died down, the span to clip.
 
 type clipSpan = {start: float, end: float}
+// The rally in play: when it started, its heat so far, and the span kept of it
+// so far (a host holds that footage while it plays; absent from older servers).
+type rallyInPlay = {start: float, heat: float, keep?: clipSpan}
+// A rally that ended with this reply, scored whole: `hot` ones are auto-clips,
+// every one is a Record-Rallies segment; `keep` is its padded span.
+type endedRally = {start: float, end: float, heat: float, hot: bool, keep: clipSpan}
+// A ground bounce that settled with this reply, and the span its review shows.
+type bounceCall = {t: float, start: float, end: float}
 type streamReply = {
-  heat: float, // this window's reading, 0..1
-  avg: float, // rolling heat
-  threshold: float, // rolling heat that arms a clip
-  phase: string, // "idle" | "hot"
+  heat: float, // the rally in play's heat, 0..1 (0 in dead time)
+  avg: float, // = heat (the rally is scored whole)
+  threshold: float, // the heat a rally needs to be clipped (the sensitivity)
+  phase: string, // "idle" | "rally" | "hot"
   exchanges: int,
   speed: Js.Nullable.t<float>, // m/s
-  clip: Js.Nullable.t<clipSpan>, // stream-clock seconds
+  rally?: Js.Nullable.t<rallyInPlay>, // all stream-clock seconds
+  rallies?: array<endedRally>,
+  bounces?: array<bounceCall>,
+  clip: Js.Nullable.t<clipSpan>, // the first hot ended rally's keep (servers before `rallies`)
   processing_s: float,
 }
 type streamError = {error: string}
@@ -406,6 +442,7 @@ let streamSegment = async (
   ~session: string,
   ~t0: float,
   ~crop: option<ClipCrop.rect>,
+  ~threshold: option<float>, // the auto-clip sensitivity; None: the server's
 ): result<streamReply, string> =>
   try {
     let cropParam = switch crop {
@@ -414,7 +451,13 @@ let streamSegment = async (
     | None => ""
     }
     let response = await fetch(
-      base ++ "/stream?session=" ++ session ++ "&t0=" ++ t0->Float.toString ++ cropParam,
+      base ++
+      "/stream?session=" ++
+      session ++
+      "&t0=" ++
+      t0->Float.toString ++
+      cropParam ++
+      threshold->Option.mapOr("", value => "&threshold=" ++ value->Float.toString),
       {"method": "POST", "headers": {"Content-Type": "video/mp4"}, "body": blob},
     )
     if response->ok {

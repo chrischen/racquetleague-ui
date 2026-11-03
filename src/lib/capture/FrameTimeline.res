@@ -15,6 +15,21 @@ type t = {
 
 let make = (~frameTimes: array<float>, ~fps: float): t => {frameTimes, fps}
 
+// A clip's frame rate from its own timestamps: the median frame spacing (a
+// dropped or repeated frame does not move it); 0 with fewer than two frames.
+let medianFps = (frameTimes: array<float>): float => {
+  let gaps =
+    frameTimes
+    ->Array.mapWithIndex((t, i) => i == 0 ? 0. : t -. frameTimes->Array.getUnsafe(i - 1))
+    ->Array.sliceToEnd(~start=1)
+    ->Array.filter(gap => gap > 0.)
+    ->Array.toSorted(Float.compare)
+  switch gaps->Array.get(gaps->Array.length / 2) {
+  | Some(median) => 1. /. median
+  | None => 0.
+  }
+}
+
 let isIdentity = (timeline: t) => timeline.frameTimes->Array.length < 2 || timeline.fps <= 0.
 
 let frameCount = (timeline: t) => timeline.frameTimes->Array.length
@@ -84,12 +99,27 @@ let toVideo = (timeline: t, analysisTime: float): float =>
     tk +. progress *. span
   }
 
-// Video time reached by stepping a whole number of frames from a video time,
-// landing exactly on a frame's own timestamp.
-let stepFrames = (timeline: t, videoTime: float, frames: int): float =>
+// The video time that shows frame ``k``: the MIDDLE of its display interval.
+// Browsers present the PREVIOUS frame for a seek that lands exactly on a
+// frame's timestamp (measured in WebKit and Chromium — dinkhunt
+// apps/tauri-spike), so seeking to the timestamp itself showed the frame
+// before and left the overlay a frame ahead of the picture.
+let showFrame = (timeline: t, k: int): float =>
   if isIdentity(timeline) {
-    Math.max(0., videoTime +. Int.toFloat(frames) /. timeline.fps)
+    (Int.toFloat(Math.Int.max(0, k)) +. 0.5) /. timeline.fps
   } else {
-    let current = Math.round(framePositionAt(timeline, videoTime))->Float.toInt
-    timeAt(timeline, current + frames)
+    let n = frameCount(timeline)
+    let k = k < 0 ? 0 : k >= n ? n - 1 : k
+    let tk = timeAt(timeline, k)
+    let span = if k + 1 < n {
+      timeAt(timeline, k + 1) -. tk
+    } else {
+      tk -. timeAt(timeline, k - 1)
+    }
+    tk +. Math.max(span, 0.) /. 2.
   }
+
+// The video time showing the frame ``frames`` away from the one shown at
+// ``videoTime`` (clamped to the clip's frames).
+let stepFrames = (timeline: t, videoTime: float, frames: int): float =>
+  timeline.fps > 0. ? showFrame(timeline, frameIndexAt(timeline, videoTime) + frames) : videoTime

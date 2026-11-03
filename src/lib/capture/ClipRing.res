@@ -201,6 +201,14 @@ let takeRange = (ring: t<'a>, ~fromUs: float, ~toUs: float): option<clip<'a>> =>
   }
 }
 
+// The CLOSED GOPs (a newer keyframe exists) reaching past ``fromUs`` whose
+// keyframe is after ``afterUs``, as they are (absolute timestamps) — for a
+// consumer that keeps footage as play goes on.
+let closedGops = (ring: t<'a>, ~fromUs: float, ~afterUs: float): array<gop<'a>> =>
+  ring.gops
+  ->Array.slice(~start=0, ~end=Math.Int.max(0, ring.gops->Array.length - 1))
+  ->Array.filter(gop => gop.endUs > fromUs && gop.startUs > afterUs)
+
 // The GOPs pushed after ``afterUs`` (their keyframe strictly later), as one
 // rebased clip — the kiosk's live-analysis upload. By default only CLOSED GOPs
 // (a newer keyframe exists, so no more frames will join them); ``includeOpen``

@@ -28,6 +28,12 @@ function make(param) {
                           _0: "ClipUnavailable"
                         });
             }),
+          takeGops: (function (param, param$1) {
+              return {
+                      TAG: "Error",
+                      _0: "ClipUnavailable"
+                    };
+            }),
           stop: (function () {
               
             })

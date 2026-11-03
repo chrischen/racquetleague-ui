@@ -2,6 +2,7 @@
 
 import * as MuxLoader from "./muxLoader";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as RecordingLoader from "./recordingLoader";
 import * as Caml_js_exceptions from "rescript/lib/es6/caml_js_exceptions.js";
 
 function muxClipRaw(prim0, prim1, prim2, prim3) {
@@ -30,9 +31,36 @@ async function muxClip(video, videoChunks, audio, audioChunks) {
   }
 }
 
+function packPart(prim0, prim1, prim2) {
+  return RecordingLoader.packPart(prim0, prim1, prim2);
+}
+
+function compileRecordingRaw(prim0, prim1, prim2) {
+  return RecordingLoader.compileRecording(prim0, prim1, prim2);
+}
+
+async function compileRecording(video, audio, parts) {
+  try {
+    return {
+            TAG: "Ok",
+            _0: await RecordingLoader.compileRecording(video, audio, parts)
+          };
+  }
+  catch (raw_exn){
+    var exn = Caml_js_exceptions.internalToOCamlException(raw_exn);
+    return {
+            TAG: "Error",
+            _0: errorToMessage(exn)
+          };
+  }
+}
+
 export {
   muxClipRaw ,
   errorToMessage ,
   muxClip ,
+  packPart ,
+  compileRecordingRaw ,
+  compileRecording ,
 }
 /* ./muxLoader Not a pure module */

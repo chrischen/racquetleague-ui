@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as DinkHunt from "../../lib/DinkHunt.re.mjs";
+import * as KioskCourt from "../../lib/kiosk/KioskCourt.re.mjs";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as KioskCourtCalib from "../../components/organisms/KioskCourtCalib.re.mjs";
@@ -476,7 +477,7 @@ var rally = [
 ];
 
 function ballAt(t) {
-  var t$1 = t % 9.0;
+  var t$1 = t % 12.0;
   var _i = 0;
   while(true) {
     var i = _i;
@@ -572,19 +573,24 @@ var makeRenderer = (function (width, height, polygons, ball) {
     return { canvas, paint };
   });
 
-var liveStream = (function (renderer) {
-    const stream = renderer.canvas.captureStream(30);
+var liveStream = (function (renderer, fps) {
+    const stream = renderer.canvas.captureStream(fps);
     const track = stream.getVideoTracks()[0];
     const start = performance.now();
+    // The rally loop's origin on the stream clock (performance.now() seconds),
+    // for the stand-in tracker.
+    globalThis.__storyRallyOrigin = start / 1000;
     const timer = setInterval(() => {
       if (track.readyState === "ended") return clearInterval(timer);
       renderer.paint((performance.now() - start) / 1000);
-    }, 1000 / 30);
+    }, 1000 / fps);
     return stream;
   });
 
-function sceneFor(camera) {
-  var scene = makeScene(camera, undefined, undefined);
+function sceneFor(widthOpt, heightOpt, camera) {
+  var width = widthOpt !== undefined ? widthOpt : 1920;
+  var height = heightOpt !== undefined ? heightOpt : 1080;
+  var scene = makeScene(camera, width, height);
   return [
           scene,
           makeRenderer(scene.width, scene.height, backdrop(scene), (function (t) {
@@ -593,10 +599,27 @@ function sceneFor(camera) {
         ];
 }
 
-function courtStream(cameraOpt) {
+function courtStream(cameraOpt, widthOpt, heightOpt, fpsOpt) {
   var camera = cameraOpt !== undefined ? cameraOpt : baselineCamera;
-  var match = sceneFor(camera);
-  return liveStream(match[1]);
+  var width = widthOpt !== undefined ? widthOpt : 1920;
+  var height = heightOpt !== undefined ? heightOpt : 1080;
+  var fps = fpsOpt !== undefined ? fpsOpt : 30;
+  var match = sceneFor(width, height, camera);
+  return liveStream(match[1], fps);
+}
+
+var canvasJpegUrl = (c => c.toDataURL("image/jpeg", 0.92));
+
+function courtStill(cameraOpt) {
+  var camera = cameraOpt !== undefined ? cameraOpt : baselineCamera;
+  var match = sceneFor(undefined, undefined, camera);
+  var scene = match[0];
+  return {
+          url: canvasJpegUrl(match[1].canvas),
+          width: scene.width,
+          height: scene.height,
+          tracked: []
+        };
 }
 
 function stopStream(stream) {
@@ -775,14 +798,51 @@ var unlabeledCameras = [{
     groupId: ""
   }];
 
-var installMediaDevices = (function (access, devices, openStream) {
+var installMediaDevices = (function (access, devices, openStream, builtIn) {
     const media = navigator.mediaDevices;
     if (!media) return () => {};
     const define = (name, value) =>
       Object.defineProperty(media, name, { configurable: true, writable: true, value });
+    const asCamera = (stream, video) => {
+      const track = stream.getVideoTracks()[0];
+      const first = devices.find((d) => d.kind === "videoinput");
+      const live = {
+        deviceId: (video && video.deviceId && video.deviceId.exact) || (first ? first.deviceId : ""),
+        zoom: 1,
+        focusMode: "continuous",
+        exposureMode: "continuous",
+        ...(builtIn ? { facingMode: "environment" } : {}),
+      };
+      const settings = track.getSettings.bind(track);
+      track.getSettings = () => ({ ...settings(), ...live });
+      track.getCapabilities = () => ({
+        width: { min: 640, max: 3840 },
+        height: { min: 360, max: 2160 },
+        frameRate: { min: 1, max: 60 },
+        zoom: { min: 1, max: 4, step: 0.1 },
+        focusMode: ["continuous", "single-shot", "manual"],
+        exposureMode: ["continuous", "single-shot", "manual"],
+      });
+      track.applyConstraints = async (c) => {
+        for (const set of (c && c.advanced) || [c || {}]) {
+          for (const key of ["zoom", "focusMode", "exposureMode"]) if (set[key] !== undefined) live[key] = set[key];
+        }
+      };
+      return stream;
+    };
+    const ideal = (v, fallback) => (v && typeof v === "object" ? v.ideal ?? v.exact ?? fallback : v ?? fallback);
     define("enumerateDevices", async () => devices);
-    define("getUserMedia", async () => {
-      if (access === "granted") return openStream();
+    define("getUserMedia", async (constraints) => {
+      const video = constraints && constraints.video;
+      if (access === "granted")
+        return asCamera(
+          openStream(
+            Math.min(3840, ideal(video && video.width, 1920)),
+            Math.min(2160, ideal(video && video.height, 1080)),
+            Math.min(60, ideal(video && video.frameRate, 30)),
+          ),
+          video,
+        );
       throw access === "denied"
         ? new DOMException("Permission denied", "NotAllowedError")
         : new DOMException("Requested device not found", "NotFoundError");
@@ -793,13 +853,14 @@ var installMediaDevices = (function (access, devices, openStream) {
     };
   });
 
-function useCameraAccess(access) {
+function useCameraAccess(builtInOpt, access) {
+  var builtIn = builtInOpt !== undefined ? builtInOpt : false;
   useInstalled(function () {
         return installMediaDevices(access, access === "granted" ? kioskCameras : (
                       access === "absent" ? [] : unlabeledCameras
-                    ), (function () {
-                      return courtStream(undefined);
-                    }));
+                    ), (function (width, height, fps) {
+                      return courtStream(undefined, width, height, fps);
+                    }), builtIn);
       });
 }
 
@@ -934,22 +995,329 @@ function testClip() {
   return encodeClip(renderer, 8.5, 30);
 }
 
-var installSidecar = (function (base, mode, makeClip, analysis, court, suggestion) {
+var pad = 1.5 / 2;
+
+var last = rally.length - 1 | 0;
+
+var contacts = rally.filter(function (param, i) {
+        if (i % 2 === 0) {
+          return i < last;
+        } else {
+          return false;
+        }
+      }).map(function (w) {
+      return w.t;
+    });
+
+var landings = rally.filter(function (param, i) {
+        return i % 2 === 1;
+      }).map(function (w) {
+      return w.t;
+    });
+
+var rallyEnd = Core__Option.getOr(Core__Array.last(landings), 0);
+
+var storyCalls = landings.map(function (t, i) {
+      var from = Core__Option.getOr(contacts[i], t) - pad;
+      var next = landings[i + 1 | 0];
+      if (next !== undefined) {
+        return {
+                at: t,
+                calledAt: next,
+                from: from,
+                to: next + pad
+              };
+      } else {
+        return {
+                at: t,
+                calledAt: rallyEnd + 1.5,
+                from: from,
+                to: t + 1.5 + pad
+              };
+      }
+    });
+
+var rallyOrigin = (() => globalThis.__storyRallyOrigin ?? 0);
+
+function storyStreamReply(last, now, threshold) {
+  var origin = rallyOrigin();
+  var base = function (k) {
+    return origin + k * 12.0;
+  };
+  var first = (Math.floor((last - origin) / 12.0) | 0) - 1 | 0;
+  var newest = Math.floor((now - origin) / 12.0) | 0;
+  var ks = Core__Array.fromInitializer(Math.max(0, (newest - first | 0) + 1 | 0), (function (i) {
+          return first + i | 0;
+        }));
+  var within = function (t) {
+    if (t > last) {
+      return t <= now;
+    } else {
+      return false;
+    }
+  };
+  var ended = ks.filter(function (k) {
+          return within(base(k) + rallyEnd + 1.5);
+        }).map(function (k) {
+        return {
+                start: base(k),
+                end: base(k) + rallyEnd,
+                heat: 0.93,
+                hot: 0.93 >= threshold,
+                keep: {
+                  start: base(k) - pad,
+                  end: base(k) + rallyEnd + pad
+                }
+              };
+      });
+  var calls = ks.flatMap(function (k) {
+        return storyCalls.filter(function (c) {
+                      return within(base(k) + c.calledAt);
+                    }).map(function (c) {
+                    return {
+                            t: base(k) + c.at,
+                            start: base(k) + c.from,
+                            end: base(k) + c.to
+                          };
+                  });
+      });
+  var local = now - base(newest);
+  var inPlay = local < rallyEnd + 1.5;
+  var heat = inPlay ? 0.93 * Math.min(1, local / rallyEnd) : 0;
+  var reply = {
+    heat: heat,
+    avg: heat,
+    threshold: threshold,
+    phase: inPlay ? (
+        heat >= threshold ? "hot" : "rally"
+      ) : "idle",
+    exchanges: inPlay ? contacts.filter(function (t) {
+            return t <= local;
+          }).length : 0,
+    speed: inPlay ? 12 : null,
+    rally: inPlay ? ({
+          start: base(newest),
+          heat: heat,
+          keep: {
+            start: base(newest) - pad,
+            end: base(newest) + Math.min(local, rallyEnd) + pad
+          }
+        }) : null,
+    rallies: ended,
+    bounces: calls,
+    clip: Core__Option.mapOr(ended.find(function (r) {
+              return r.hot;
+            }), null, (function (r) {
+            return r.keep;
+          })),
+    processing_s: 0.05
+  };
+  return JSON.parse(Core__Option.getOr(JSON.stringify(reply), "{}"));
+}
+
+function storyWindowAnalysis(start, end_) {
+  var scene = makeScene(baselineCamera, undefined, undefined);
+  var match = Core__Option.mapOr(Core__Option.flatMap(KioskCourt.loadStoredPlaced({
+                TAG: "CameraView",
+                _0: ""
+              }, 1920, 1080), (function (placed) {
+              return KioskCourt.cropRegion(placed, 1920, 1080);
+            })), [
+        0,
+        0
+      ], (function (r) {
+          return [
+                  r.x,
+                  r.y
+                ];
+        }));
+  var dy = match[1];
+  var dx = match[0];
+  var origin = rallyOrigin();
+  var k0 = Math.floor((start - origin) / 12.0) | 0;
+  var k1 = Math.floor((end_ - origin) / 12.0) | 0;
+  var ks = Core__Array.fromInitializer(Math.max(0, (k1 - k0 | 0) + 1 | 0), (function (i) {
+          return k0 + i | 0;
+        }));
+  var base = function (k) {
+    return origin + k * 12.0;
+  };
+  var shift = function (param) {
+    return [
+            param[0] - dx,
+            param[1] - dy
+          ];
+  };
+  var bounces = Core__Array.filterMap(ks.flatMap(function (k) {
+                return rally.filter(function (param, i) {
+                              return i % 2 === 1;
+                            }).map(function (w) {
+                            return [
+                                    base(k) + w.t,
+                                    w
+                                  ];
+                          });
+              }).filter(function (param) {
+              var t = param[0];
+              if (t >= start) {
+                return t <= end_;
+              } else {
+                return false;
+              }
+            }), (function (param) {
+            var w = param[1];
+            var t = param[0];
+            return Core__Option.map(project(scene, [
+                            w.x,
+                            w.y
+                          ]), (function (pixel) {
+                          return [
+                                  t,
+                                  w,
+                                  pixel
+                                ];
+                        }));
+          })).map(function (param, i) {
+        var w = param[1];
+        var t = param[0];
+        return {
+                i: i,
+                t: t - start,
+                frame: Math.round((t - start) * 30) | 0,
+                world: [
+                  w.x,
+                  w.y,
+                  0
+                ],
+                pixel: shift(param[2]),
+                footprint: footprint(scene, [
+                        w.x,
+                        w.y
+                      ]).map(function (p) {
+                      return [
+                              p[0] - dx,
+                              p[1] - dy
+                            ];
+                    })
+              };
+      });
+  var paths = ks.flatMap(function (k) {
+          return contacts.map(function (c, i) {
+                      var from = Math.max(start, base(k) + c);
+                      var to = Math.min(end_, base(k) + Core__Option.getOr(landings[i], c));
+                      var frames = Math.max(0, Math.floor((to - from) * 30)) | 0;
+                      return Core__Array.filterMap(Core__Array.fromInitializer(frames, (function (f) {
+                                        var t = from + f / 30;
+                                        return Core__Option.map(ballSprite(scene, t - origin), (function (b) {
+                                                      return {
+                                                              t: t - start,
+                                                              x: b.x - dx,
+                                                              y: b.y - dy
+                                                            };
+                                                    }));
+                                      })), (function (p) {
+                                    return p;
+                                  }));
+                    });
+        }).filter(function (path) {
+        return path.length > 1;
+      });
+  var kitchen = Core__Array.filterMap(ks.flatMap(function (k) {
+              return [
+                      [
+                        base(k) + 1.0,
+                        true,
+                        [
+                          0.6,
+                          1.95
+                        ],
+                        -0.18
+                      ],
+                      [
+                        base(k) + 2.2,
+                        false,
+                        [
+                          -0.8,
+                          -2.1
+                        ],
+                        -0.03
+                      ]
+                    ];
+            }).filter(function (param) {
+            var t = param[0];
+            if (t >= start) {
+              return t <= end_;
+            } else {
+              return false;
+            }
+          }), (function (param) {
+          var margin = param[3];
+          var match = param[2];
+          var y = match[1];
+          var x = match[0];
+          var near = param[1];
+          var t = param[0];
+          return Core__Option.map(project(scene, [
+                          x,
+                          y
+                        ]), (function (pixel) {
+                        return {
+                                t: t - start,
+                                frame: Math.round((t - start) * 30) | 0,
+                                near: near,
+                                world: [
+                                  x,
+                                  y,
+                                  0
+                                ],
+                                pixel: shift(pixel),
+                                margin: margin
+                              };
+                      }));
+        }));
+  var analysis = {
+    width: 1920,
+    height: 1080,
+    fps: 30,
+    bounces: bounces,
+    paths: paths,
+    frameTimes: [],
+    kitchen: kitchen
+  };
+  return JSON.parse(Core__Option.getOr(JSON.stringify(analysis), "{}"));
+}
+
+var installSidecar = (function (base, mode, makeClip, analysis, court, suggestion, streamReply, windowAnalysis) {
     const original = window.fetch;
     const json = (body, status = 200) =>
       new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
     let clip;
+    // Each stream session's newest frame time.
+    const streams = new Map();
     window.fetch = async function (input, init) {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
       if (!url.startsWith(base)) return original.apply(this, arguments);
       if (mode === "offline") throw new TypeError("Failed to fetch");
       const path = url.slice(base.length);
+      if (path.startsWith("/healthz")) return json({ ok: true });
       if (path.startsWith("/testclip")) {
         if (mode === "noTestClip") return new Response("not found", { status: 404 });
         clip ??= makeClip();
         return new Response(await clip, { status: 200 });
       }
       if (path.startsWith("/clips")) return json({ path: "clips/kiosk-story.mp4", calibrated: true });
+      // The live stream: each post's frames reach t0 + the segment's length.
+      if (path.startsWith("/stream")) {
+        const query = new URL(url).searchParams;
+        const mb = await import("mediabunny");
+        const input = new mb.Input({ source: new mb.BlobSource(init.body), formats: mb.ALL_FORMATS });
+        const now = Number(query.get("t0")) + (await input.computeDuration());
+        const id = query.get("session");
+        const last = streams.get(id) ?? now;
+        streams.set(id, now);
+        const threshold = Number(query.get("threshold") ?? 0.8);
+        return json({ session: id, ...streamReply(last, now, threshold) });
+      }
       if (path.startsWith("/court/suggest")) return json(suggestion);
       if (path.startsWith("/graphql")) {
         const query = JSON.parse(init?.body ?? "{}").query ?? "";
@@ -957,6 +1325,10 @@ var installSidecar = (function (base, mode, makeClip, analysis, court, suggestio
         // The live lens preview: same answer, no camera (the calibration then
         // keeps its straight-line fit and says the preview is unavailable).
         if (query.includes("previewKioskCourt")) return json({ data: { previewKioskCourt: court } });
+        if (query.includes("challengeStream(")) {
+          const { a, b } = JSON.parse(init.body).variables;
+          return json({ data: { challengeStream: windowAnalysis(a, b) } });
+        }
         const found = analysis(mode !== "noBounces");
         if (query.includes("challenge(")) return json({ data: { challenge: found } });
         if (query.includes("groundBounces")) return json({ data: { groundBounces: found.bounces } });
@@ -988,7 +1360,7 @@ function useSidecar(mode) {
                         width: 1920,
                         height: 1080,
                         points: []
-                      }));
+                      }), storyStreamReply, storyWindowAnalysis);
       });
 }
 
@@ -1143,7 +1515,7 @@ var uprightFactor = 0.85;
 
 var lineWidth = 0.05;
 
-var rallyPeriod = 9.0;
+var rallyPeriod = 12.0;
 
 var clipWidth = 960;
 
@@ -1152,6 +1524,10 @@ var clipHeight = 540;
 var clipSeconds = 8.5;
 
 var clipFps = 30;
+
+var deadTime = 1.5;
+
+var rallyHeat = 0.93;
 
 export {
   useInstalled ,
@@ -1183,6 +1559,8 @@ export {
   liveStream ,
   sceneFor ,
   courtStream ,
+  canvasJpegUrl ,
+  courtStill ,
   stopStream ,
   landmark ,
   storedAnchors ,
@@ -1203,6 +1581,16 @@ export {
   clipAnalysis ,
   encodeClip ,
   testClip ,
+  deadTime ,
+  pad ,
+  rallyHeat ,
+  contacts ,
+  landings ,
+  rallyEnd ,
+  storyCalls ,
+  rallyOrigin ,
+  storyStreamReply ,
+  storyWindowAnalysis ,
   installSidecar ,
   useSidecar ,
   venues ,

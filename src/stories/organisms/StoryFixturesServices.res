@@ -232,8 +232,10 @@ let rally = [
   {t: 7.9, x: 2.9, y: 7.8, z: 0., arc: 0.},
 ]
 
-/** One rally, then a pause before the next serve. */
-let rallyPeriod = 9.0
+/** One rally, then a pause before the next serve: long enough that the rally
+ has ended (its last landing plus the dead time) before the next begins, as
+ between real points. */
+let rallyPeriod = 12.0
 
 /** The ball at rally time `t`, in world metres (x, y, height). */
 let ballAt = (t: float): option<(float, float, float)> => {
@@ -324,28 +326,39 @@ let makeRenderer: (int, int, array<polygon>, float => option<ballSprite>) => ren
 
 // A live MediaStream of the renderer, repainted ~30 times a second until its
 // track is stopped (the kiosk stops tracks when it drops a stream).
-let liveStream: renderer => UserMedia.t = %raw(`
-  function (renderer) {
-    const stream = renderer.canvas.captureStream(30);
+let liveStream: (renderer, int) => UserMedia.t = %raw(`
+  function (renderer, fps) {
+    const stream = renderer.canvas.captureStream(fps);
     const track = stream.getVideoTracks()[0];
     const start = performance.now();
+    // The rally loop's origin on the stream clock (performance.now() seconds),
+    // for the stand-in tracker.
+    globalThis.__storyRallyOrigin = start / 1000;
     const timer = setInterval(() => {
       if (track.readyState === "ended") return clearInterval(timer);
       renderer.paint((performance.now() - start) / 1000);
-    }, 1000 / 30);
+    }, 1000 / fps);
     return stream;
   }
 `)
 
-let sceneFor = (camera: camera) => {
-  let scene = makeScene(~camera)
+let sceneFor = (~width=frameWidth, ~height=frameHeight, camera: camera) => {
+  let scene = makeScene(~camera, ~width, ~height)
   (scene, makeRenderer(scene.width, scene.height, backdrop(scene), t => ballSprite(scene, t)))
 }
 
-/** A fresh synthetic 1080p camera stream looking at the court. */
-let courtStream = (~camera=baselineCamera) => {
-  let (_, renderer) = sceneFor(camera)
-  liveStream(renderer)
+/** A fresh synthetic camera stream looking at the court (1080p30 unless asked otherwise). */
+let courtStream = (~camera=baselineCamera, ~width=frameWidth, ~height=frameHeight, ~fps=30) => {
+  let (_, renderer) = sceneFor(camera, ~width, ~height)
+  liveStream(renderer, fps)
+}
+
+// One frame of the court camera as a JPEG data URL: the still an app host
+// hands court setup (its preview is native).
+let canvasJpegUrl: canvas => string = %raw(`c => c.toDataURL("image/jpeg", 0.92)`)
+let courtStill = (~camera=baselineCamera): KioskHost.courtStill => {
+  let (scene, renderer) = sceneFor(camera)
+  {url: canvasJpegUrl(renderer.canvas), width: scene.width, height: scene.height, tracked: []}
 }
 
 @send external stopTrack: UserMedia.track => unit = "stop"
@@ -459,19 +472,61 @@ let kioskCameras = [
 // Before permission is granted, browsers list cameras with blank labels.
 let unlabeledCameras = [{deviceId: "", kind: "videoinput", label: "", groupId: ""}]
 
+// The stream a camera hands out behaves like a phone's back camera: it opens
+// at the size and rate asked (up to 4K60), reports its device, and takes zoom
+// and focus/exposure modes (recorded only — the picture does not change). A
+// built-in camera also reports which way it faces (a USB camera does not).
 let installMediaDevices: (
   cameraAccess,
   array<deviceInfo>,
-  unit => UserMedia.t,
+  (int, int, int) => UserMedia.t,
+  bool,
 ) => unit => unit = %raw(`
-  function (access, devices, openStream) {
+  function (access, devices, openStream, builtIn) {
     const media = navigator.mediaDevices;
     if (!media) return () => {};
     const define = (name, value) =>
       Object.defineProperty(media, name, { configurable: true, writable: true, value });
+    const asCamera = (stream, video) => {
+      const track = stream.getVideoTracks()[0];
+      const first = devices.find((d) => d.kind === "videoinput");
+      const live = {
+        deviceId: (video && video.deviceId && video.deviceId.exact) || (first ? first.deviceId : ""),
+        zoom: 1,
+        focusMode: "continuous",
+        exposureMode: "continuous",
+        ...(builtIn ? { facingMode: "environment" } : {}),
+      };
+      const settings = track.getSettings.bind(track);
+      track.getSettings = () => ({ ...settings(), ...live });
+      track.getCapabilities = () => ({
+        width: { min: 640, max: 3840 },
+        height: { min: 360, max: 2160 },
+        frameRate: { min: 1, max: 60 },
+        zoom: { min: 1, max: 4, step: 0.1 },
+        focusMode: ["continuous", "single-shot", "manual"],
+        exposureMode: ["continuous", "single-shot", "manual"],
+      });
+      track.applyConstraints = async (c) => {
+        for (const set of (c && c.advanced) || [c || {}]) {
+          for (const key of ["zoom", "focusMode", "exposureMode"]) if (set[key] !== undefined) live[key] = set[key];
+        }
+      };
+      return stream;
+    };
+    const ideal = (v, fallback) => (v && typeof v === "object" ? v.ideal ?? v.exact ?? fallback : v ?? fallback);
     define("enumerateDevices", async () => devices);
-    define("getUserMedia", async () => {
-      if (access === "granted") return openStream();
+    define("getUserMedia", async (constraints) => {
+      const video = constraints && constraints.video;
+      if (access === "granted")
+        return asCamera(
+          openStream(
+            Math.min(3840, ideal(video && video.width, 1920)),
+            Math.min(2160, ideal(video && video.height, 1080)),
+            Math.min(60, ideal(video && video.frameRate, 30)),
+          ),
+          video,
+        );
       throw access === "denied"
         ? new DOMException("Permission denied", "NotAllowedError")
         : new DOMException("Requested device not found", "NotFoundError");
@@ -484,8 +539,9 @@ let installMediaDevices: (
 `)
 
 /** Camera access as the kiosk sees it: granted (the synthetic court camera
- and two named USB cameras), denied, or no camera at all. */
-let useCameraAccess = (access: cameraAccess) =>
+ and two named USB cameras — or, `builtIn`, a phone's own camera), denied, or
+ no camera at all. */
+let useCameraAccess = (~builtIn=false, access: cameraAccess) =>
   useInstalled(() =>
     installMediaDevices(
       access,
@@ -494,7 +550,8 @@ let useCameraAccess = (access: cameraAccess) =>
       | #denied => unlabeledCameras
       | #absent => []
       },
-      () => courtStream(),
+      (width, height, fps) => courtStream(~width, ~height, ~fps),
+      builtIn,
     )
   )
 
@@ -604,6 +661,161 @@ let testClip = () => {
   encodeClip(renderer, clipSeconds, clipFps)
 }
 
+// ── A stand-in for the tracker's live stream ─────────────────────────────────
+// The synthetic camera plays the rally loop from its origin on the stream clock
+// (performance.now() seconds): rally k from origin + k * rallyPeriod. The
+// stand-in tracks it as the real one would (apps/PROTOCOL.md §4): the rally in
+// play with its heat, rallies that ended (after the dead-time limit), and the
+// bounces that settled, each once.
+
+let deadTime = 1.5
+let pad = deadTime /. 2.
+let rallyHeat = 0.93
+
+let contacts = {
+  let last = rally->Array.length - 1
+  rally->Array.filterWithIndex((_, i) => mod(i, 2) == 0 && i < last)->Array.map(w => w.t)
+}
+let landings = rally->Array.filterWithIndex((_, i) => mod(i, 2) == 1)->Array.map(w => w.t)
+// The last shot lands; the rally is over once the dead time has passed.
+let rallyEnd = landings->Array.last->Option.getOr(0.)
+
+// Each bounce in rally time: when it is called (the shot out of it has landed,
+// or the rally ended) and the span its review shows.
+type storyCall = {at: float, calledAt: float, from: float, to: float}
+let storyCalls = landings->Array.mapWithIndex((t, i) => {
+  let from = contacts->Array.get(i)->Option.getOr(t) -. pad
+  switch landings->Array.get(i + 1) {
+  | Some(next) => {at: t, calledAt: next, from, to: next +. pad}
+  | None => {at: t, calledAt: rallyEnd +. deadTime, from, to: t +. deadTime +. pad}
+  }
+})
+
+let rallyOrigin: unit => float = %raw(`() => globalThis.__storyRallyOrigin ?? 0`)
+
+/** The reply to a post whose frames reach `now` (stream clock), the previous one
+ having reached `last`. */
+let storyStreamReply = (~last: float, ~now: float, ~threshold: float): JSON.t => {
+  let origin = rallyOrigin()
+  let base = k => origin +. Int.toFloat(k) *. rallyPeriod
+  let first = Math.floor((last -. origin) /. rallyPeriod)->Float.toInt - 1
+  let newest = Math.floor((now -. origin) /. rallyPeriod)->Float.toInt
+  let ks = Array.fromInitializer(~length=Math.Int.max(0, newest - first + 1), i => first + i)
+  let within = t => t > last && t <= now
+  let ended =
+    ks
+    ->Array.filter(k => within(base(k) +. rallyEnd +. deadTime))
+    ->Array.map(k => {
+      "start": base(k),
+      "end": base(k) +. rallyEnd,
+      "heat": rallyHeat,
+      "hot": rallyHeat >= threshold,
+      "keep": {"start": base(k) -. pad, "end": base(k) +. rallyEnd +. pad},
+    })
+  let calls = ks->Array.flatMap(k =>
+    storyCalls
+    ->Array.filter(c => within(base(k) +. c.calledAt))
+    ->Array.map(c => {"t": base(k) +. c.at, "start": base(k) +. c.from, "end": base(k) +. c.to})
+  )
+  let local = now -. base(newest)
+  let inPlay = local < rallyEnd +. deadTime
+  let heat = inPlay ? rallyHeat *. Math.min(1., local /. rallyEnd) : 0.
+  let reply = {
+    "heat": heat,
+    "avg": heat,
+    "threshold": threshold,
+    "phase": !inPlay ? "idle" : heat >= threshold ? "hot" : "rally",
+    "exchanges": inPlay ? contacts->Array.filter(t => t <= local)->Array.length : 0,
+    "speed": inPlay ? Nullable.make(12.) : Nullable.null,
+    "rally": inPlay
+      ? Nullable.make({
+          "start": base(newest),
+          "heat": heat,
+          "keep": {"start": base(newest) -. pad, "end": base(newest) +. Math.min(local, rallyEnd) +. pad},
+        })
+      : Nullable.null,
+    "rallies": ended,
+    "bounces": calls,
+    "clip": ended->Array.find(r => r["hot"])->Option.mapOr(Nullable.null, r => Nullable.make(r["keep"])),
+    "processing_s": 0.05,
+  }
+  reply->JSON.stringifyAny->Option.getOr("{}")->JSON.parseExn
+}
+
+/** The Challenge over [start, end] of the stream: the loop's bounces and shot
+ paths in it, in the court crop's pixels (what the real tracker answers for a
+ cropped stream), times from `start`. */
+let storyWindowAnalysis = (~start: float, ~end_: float): JSON.t => {
+  let scene = makeScene(~camera=baselineCamera)
+  let (dx, dy) =
+    KioskCourt.loadStoredPlaced(~view=KioskCourt.CameraView(""), ~width=frameWidth, ~height=frameHeight)
+    ->Option.flatMap(placed => KioskCourt.cropRegion(placed, frameWidth, frameHeight))
+    ->Option.mapOr((0., 0.), r => (Int.toFloat(r.x), Int.toFloat(r.y)))
+  let origin = rallyOrigin()
+  let fps = 30.
+  let k0 = Math.floor((start -. origin) /. rallyPeriod)->Float.toInt
+  let k1 = Math.floor((end_ -. origin) /. rallyPeriod)->Float.toInt
+  let ks = Array.fromInitializer(~length=Math.Int.max(0, k1 - k0 + 1), i => k0 + i)
+  let base = k => origin +. Int.toFloat(k) *. rallyPeriod
+  let shift = ((x, y)) => [x -. dx, y -. dy]
+  let bounces =
+    ks
+    ->Array.flatMap(k =>
+      rally
+      ->Array.filterWithIndex((_, i) => mod(i, 2) == 1)
+      ->Array.map(w => (base(k) +. w.t, w))
+    )
+    ->Array.filter(((t, _)) => t >= start && t <= end_)
+    ->Array.filterMap(((t, w)) => project(scene, (w.x, w.y))->Option.map(pixel => (t, w, pixel)))
+    ->Array.mapWithIndex(((t, w, pixel), i) => {
+      "i": i,
+      "t": t -. start,
+      "frame": Math.round((t -. start) *. fps)->Float.toInt,
+      "world": [w.x, w.y, 0.],
+      "pixel": shift(pixel),
+      "footprint": footprint(scene, (w.x, w.y))->Array.map(p =>
+        [p->Array.getUnsafe(0) -. dx, p->Array.getUnsafe(1) -. dy]
+      ),
+    })
+  let paths = ks->Array.flatMap(k =>
+    contacts->Array.mapWithIndex((c, i) => {
+      let from = Math.max(start, base(k) +. c)
+      let to = Math.min(end_, base(k) +. landings->Array.get(i)->Option.getOr(c))
+      let frames = Math.max(0., Math.floor((to -. from) *. fps))->Float.toInt
+      Array.fromInitializer(~length=frames, f => {
+        let t = from +. Int.toFloat(f) /. fps
+        ballSprite(scene, t -. origin)->Option.map(b => {"t": t -. start, "x": b.x -. dx, "y": b.y -. dy})
+      })->Array.filterMap(p => p)
+    })
+  )->Array.filter(path => path->Array.length > 1)
+  // Kitchen hits (the apps' people model; the stand-in tracker plays one near and
+  // one far per rally): a paddle contact by a player inside a kitchen, and one on its line.
+  let kitchen =
+    ks
+    ->Array.flatMap(k => [(base(k) +. 1.0, true, (0.6, 1.95), -0.18), (base(k) +. 2.2, false, (-0.8, -2.1), -0.03)])
+    ->Array.filter(((t, _, _, _)) => t >= start && t <= end_)
+    ->Array.filterMap(((t, near, (x, y), margin)) =>
+      project(scene, (x, y))->Option.map(pixel => {
+        "t": t -. start,
+        "frame": Math.round((t -. start) *. fps)->Float.toInt,
+        "near": near,
+        "world": [x, y, 0.],
+        "pixel": shift(pixel),
+        "margin": margin,
+      })
+    )
+  let analysis = {
+    "width": frameWidth,
+    "height": frameHeight,
+    "fps": fps,
+    "bounces": bounces,
+    "paths": paths,
+    "frameTimes": [],
+    "kitchen": kitchen,
+  }
+  analysis->JSON.stringifyAny->Option.getOr("{}")->JSON.parseExn
+}
+
 type courtAnswer = {ok: bool, solved: bool, message: string}
 
 let installSidecar: (
@@ -613,23 +825,40 @@ let installSidecar: (
   bool => JSON.t,
   courtAnswer,
   DinkHunt.courtSuggestion,
+  (~last: float, ~now: float, ~threshold: float) => JSON.t,
+  (~start: float, ~end_: float) => JSON.t,
 ) => unit => unit = %raw(`
-  function (base, mode, makeClip, analysis, court, suggestion) {
+  function (base, mode, makeClip, analysis, court, suggestion, streamReply, windowAnalysis) {
     const original = window.fetch;
     const json = (body, status = 200) =>
       new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
     let clip;
+    // Each stream session's newest frame time.
+    const streams = new Map();
     window.fetch = async function (input, init) {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
       if (!url.startsWith(base)) return original.apply(this, arguments);
       if (mode === "offline") throw new TypeError("Failed to fetch");
       const path = url.slice(base.length);
+      if (path.startsWith("/healthz")) return json({ ok: true });
       if (path.startsWith("/testclip")) {
         if (mode === "noTestClip") return new Response("not found", { status: 404 });
         clip ??= makeClip();
         return new Response(await clip, { status: 200 });
       }
       if (path.startsWith("/clips")) return json({ path: "clips/kiosk-story.mp4", calibrated: true });
+      // The live stream: each post's frames reach t0 + the segment's length.
+      if (path.startsWith("/stream")) {
+        const query = new URL(url).searchParams;
+        const mb = await import("mediabunny");
+        const input = new mb.Input({ source: new mb.BlobSource(init.body), formats: mb.ALL_FORMATS });
+        const now = Number(query.get("t0")) + (await input.computeDuration());
+        const id = query.get("session");
+        const last = streams.get(id) ?? now;
+        streams.set(id, now);
+        const threshold = Number(query.get("threshold") ?? 0.8);
+        return json({ session: id, ...streamReply(last, now, threshold) });
+      }
       if (path.startsWith("/court/suggest")) return json(suggestion);
       if (path.startsWith("/graphql")) {
         const query = JSON.parse(init?.body ?? "{}").query ?? "";
@@ -637,6 +866,10 @@ let installSidecar: (
         // The live lens preview: same answer, no camera (the calibration then
         // keeps its straight-line fit and says the preview is unavailable).
         if (query.includes("previewKioskCourt")) return json({ data: { previewKioskCourt: court } });
+        if (query.includes("challengeStream(")) {
+          const { a, b } = JSON.parse(init.body).variables;
+          return json({ data: { challengeStream: windowAnalysis(a, b) } });
+        }
         const found = analysis(mode !== "noBounces");
         if (query.includes("challenge(")) return json({ data: { challenge: found } });
         if (query.includes("groundBounces")) return json({ data: { groundBounces: found.bounces } });
@@ -667,6 +900,8 @@ let useSidecar = (mode: sidecar) =>
       | _ => {ok: true, solved: true, message: "Court saved; pose solved (reprojection 1.9 px)."}
       },
       mode == #suggests ? suggestedCourt() : noSuggestion(),
+      storyStreamReply,
+      storyWindowAnalysis,
     )
   )
 
