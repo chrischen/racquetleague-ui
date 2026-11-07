@@ -1,4 +1,4 @@
-// The kiosk as the apps run it (dinkhunt apps/kiosk): the same Kiosk the
+// The kiosk as the apps run it (tails apps/kiosk): the same Kiosk the
 // website shows, on the native engine (TauriHost). Rendered by
 // src/entry/kiosk-app.tsx, the apps' own bundle (vite.kiosk-app.config.ts).
 // A test launch can hand it a video to start a session on by itself.

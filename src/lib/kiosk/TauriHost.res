@@ -1,6 +1,6 @@
-// The apps' kiosk host (KioskHost; dinkhunt apps/HOST.md): the Tauri 2 shells
+// The apps' kiosk host (KioskHost; tails apps/HOST.md): the Tauri 2 shells
 // on iOS and Android, where the session runs in the native engine
-// (dinkhunt apps/kiosk, `tauri-plugin-kiosk`: camera or saved video, encoder
+// (tails apps/kiosk, `tauri-plugin-kiosk`: camera or saved video, encoder
 // ring, on-device detector, tracker client) and this page only renders. Every
 // call is a `plugin:kiosk|<command>` invoke answered by the native side; a
 // session's events arrive on the Channel passed to `start_session`, and its
@@ -41,11 +41,11 @@ type healthReply = {
   courtChecked?: bool,
   courtWidth?: int,
   courtHeight?: int,
-  core?: string, // the engine's Rust core (dinkhunt native/perspective-ffi core_version)
+  core?: string, // the engine's Rust core (tails native/perspective-ffi core_version)
   protocol?: int, // the tracker protocol it speaks (apps/PROTOCOL.md)
 }
 
-// The tracker protocol this page's bodies are (dinkhunt apps/PROTOCOL.md, "v1").
+// The tracker protocol this page's bodies are (tails apps/PROTOCOL.md, "v1").
 let trackerProtocol = 1
 
 let health = async (): health =>
@@ -288,7 +288,7 @@ let deviceExport: deviceExport = {
 // the called bounce.
 type challengePayload = {
   clip?: clipPayload,
-  analysis?: DinkHunt.challengeAnalysis,
+  analysis?: Tails.challengeAnalysis,
   error?: string,
   focus?: int,
 }
@@ -345,7 +345,7 @@ type engineEvent = {
   bytes?: int,
   failed?: bool,
   ready?: bool,
-  reply?: DinkHunt.streamReply,
+  reply?: Tails.streamReply,
   message?: string,
   clip?: clipPayload,
   review?: challengePayload,
@@ -546,14 +546,14 @@ let courtStill = async (): result<courtStill, string> =>
 type courtRequest = {
   width: int,
   height: int,
-  corners: array<DinkHunt.courtCorner>,
+  corners: array<Tails.courtCorner>,
   nativeWidth: int,
   nativeHeight: int,
   offsetX: float,
   offsetY: float,
 }
 
-let courtRequest = (~width, ~height, ~corners: array<DinkHunt.courtCorner>, ~frame: option<DinkHunt.courtFrame>) => {
+let courtRequest = (~width, ~height, ~corners: array<Tails.courtCorner>, ~frame: option<Tails.courtFrame>) => {
   let f = frame->Option.getOr({nativeWidth: width, nativeHeight: height, offsetX: 0., offsetY: 0.})
   {
     width,

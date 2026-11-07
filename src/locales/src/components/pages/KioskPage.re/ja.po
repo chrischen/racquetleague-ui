@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/Kiosk.re.mjs:6072
+#: src/components/organisms/Kiosk.re.mjs:6379
 msgid "· with ball trails"
 msgstr "· ボール軌跡あり"
 
-#: src/components/organisms/Kiosk.re.mjs:6265
+#: src/components/organisms/Kiosk.re.mjs:6572
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6071
+#: src/components/organisms/Kiosk.re.mjs:6378
 msgid "{0} · {1} as one video"
 msgstr "{0} · {1} を1本の動画として"
 
@@ -37,7 +37,7 @@ msgstr ""
 msgid "{0} clips"
 msgstr "{0} クリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:7173
+#: src/components/organisms/Kiosk.re.mjs:7480
 msgid ""
 "{0} clips haven't been exported and will be deleted from this kiosk when the "
 "session ends."
@@ -45,28 +45,28 @@ msgstr ""
 "{0} クリップは書き出されていないため、セッション終了時にこのキオスクから削除"
 "されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:7072
+#: src/components/organisms/Kiosk.re.mjs:7379
 msgid "{0} deleted"
 msgstr "{0} を削除しました"
 
-#: src/components/organisms/Kiosk.re.mjs:4122
-#: src/components/organisms/Kiosk.re.mjs:6492
+#: src/components/organisms/Kiosk.re.mjs:4429
+#: src/components/organisms/Kiosk.re.mjs:6799
 msgid "{0} hot"
 msgstr "{0} 好調"
 
-#: src/components/organisms/Kiosk.re.mjs:4117
+#: src/components/organisms/Kiosk.re.mjs:4424
 msgid "{0} manual, {1} auto"
 msgstr "手動 {0}、自動 {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6498
+#: src/components/organisms/Kiosk.re.mjs:6805
 msgid "{0} not exported"
 msgstr "{0} 未書き出し"
 
-#: src/components/organisms/Kiosk.re.mjs:6968
+#: src/components/organisms/Kiosk.re.mjs:7275
 msgid "{0} on this device"
 msgstr "このデバイスに {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:3855
+#: src/components/organisms/Kiosk.re.mjs:4162
 msgid "{0} RALLIES"
 msgstr "{0} ラリー"
 
@@ -74,7 +74,7 @@ msgstr "{0} ラリー"
 msgid "{0} rallies ago"
 msgstr "{0} ラリー前"
 
-#: src/components/organisms/Kiosk.re.mjs:5334
+#: src/components/organisms/Kiosk.re.mjs:5641
 msgid "{0} seconds"
 msgstr "{0} 秒"
 
@@ -90,7 +90,7 @@ msgstr "{name}（最新）"
 msgid "1 clip"
 msgstr "1件のクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:7173
+#: src/components/organisms/Kiosk.re.mjs:7480
 msgid ""
 "1 clip hasn't been exported and will be deleted from this kiosk when the "
 "session ends."
@@ -98,40 +98,72 @@ msgstr ""
 "1件のクリップが未書き出しです。セッション終了時にこのキオスクから削除されま"
 "す。"
 
-#: src/components/organisms/Kiosk.re.mjs:3855
+#: src/components/organisms/Kiosk.re.mjs:4162
 msgid "1 RALLY"
 msgstr "1ラリー"
 
-#: src/components/organisms/Kiosk.re.mjs:5565
+#: src/components/organisms/Kiosk.re.mjs:5872
 msgid "24 shots analyzed · Game session"
 msgstr "24ショット分析済み · ゲームセッション"
+
+#: src/components/organisms/Kiosk.re.mjs:3444
+msgid ""
+"A full-size court photo when you correct the lines, and small crops around "
+"each ball contact after a Check call. Never video."
+msgstr ""
+"ラインを修正したときのフルサイズのコート写真と、チェックコール後の各ボール接"
+"触付近の小さな切り抜き。動画は撮影しません。"
+
+#: src/components/organisms/Kiosk.re.mjs:3352
+msgid ""
+"A full-size photo from the camera when you correct the court lines, with the "
+"points you placed. People on the court may be in it."
+msgstr ""
+"コートのラインを修正したときの、カメラからのフルサイズ写真（配置した点を含"
+"む）。コート上の人が写り込む場合があります。"
+
+#: src/components/organisms/Kiosk.re.mjs:3530
+msgid "ABOUT"
+msgstr "アプリについて"
 
 #: src/components/organisms/Kiosk.re.mjs:448
 msgid "ACTIVE SESSION"
 msgstr "セッション進行中"
 
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:6166
+#: src/components/organisms/Kiosk.re.mjs:4981
+#: src/components/organisms/Kiosk.re.mjs:6473
 msgid "Adding ball trails…"
 msgstr "ボールの軌跡を追加中…"
 
-#: src/components/organisms/Kiosk.re.mjs:4150
+#: src/components/organisms/Kiosk.re.mjs:3353
+msgid ""
+"After a Check call, up to 9 small crops (256 px) around each ball contact, "
+"plus one copy of the whole frame scaled down to 640 px wide."
+msgstr ""
+"チェックコール後、各ボール接触付近の小さな切り抜き（256 px）を最大9枚、加えて"
+"フレーム全体を幅640 pxに縮小したものを1枚。"
+
+#: src/components/organisms/Kiosk.re.mjs:4457
 msgid "All"
 msgstr "すべて"
 
-#: src/components/organisms/Kiosk.re.mjs:6651
+#: src/components/organisms/Kiosk.re.mjs:6958
 msgid "All clips"
 msgstr "すべてのクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:6498
+#: src/components/organisms/Kiosk.re.mjs:6805
 msgid "all exported"
 msgstr "すべて書き出し済み"
 
-#: src/components/organisms/Kiosk.re.mjs:10112
+#: src/components/organisms/Kiosk.re.mjs:3361
+msgid "Allow"
+msgstr "許可する"
+
+#: src/components/organisms/Kiosk.re.mjs:10464
 msgid "Analysis"
 msgstr "分析"
 
-#: src/components/organisms/Kiosk.re.mjs:5735
+#: src/components/organisms/Kiosk.re.mjs:6042
 msgid "Analysis capture active"
 msgstr "分析キャプチャ有効"
 
@@ -139,15 +171,15 @@ msgstr "分析キャプチャ有効"
 msgid "ANALYSIS COMPLETE"
 msgstr "分析完了"
 
-#: src/components/organisms/Kiosk.re.mjs:10198
+#: src/components/organisms/Kiosk.re.mjs:10550
 msgid "Analysis modes"
 msgstr "分析モード"
 
-#: src/components/organisms/Kiosk.re.mjs:9991
+#: src/components/organisms/Kiosk.re.mjs:10343
 msgid "Analysis setup"
 msgstr "分析設定"
 
-#: src/components/organisms/Kiosk.re.mjs:5684
+#: src/components/organisms/Kiosk.re.mjs:5991
 msgid "Analyzing the play"
 msgstr "プレーを分析中"
 
@@ -155,43 +187,43 @@ msgstr "プレーを分析中"
 msgid "At least 4 digits"
 msgstr "4桁以上"
 
-#: src/components/organisms/Kiosk.re.mjs:6594
+#: src/components/organisms/Kiosk.re.mjs:6901
 msgid "Auto clip {number}"
 msgstr "自動クリップ {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:3521
+#: src/components/organisms/Kiosk.re.mjs:3825
 msgid "AUTO-RALLIES"
 msgstr "自動ラリー"
 
-#: src/components/organisms/Kiosk.re.mjs:4312
+#: src/components/organisms/Kiosk.re.mjs:4619
 msgid "Auto-Rallies settings"
 msgstr "自動ラリー設定"
 
-#: src/components/organisms/Kiosk.re.mjs:10136
+#: src/components/organisms/Kiosk.re.mjs:10488
 msgid "Available while playing"
 msgstr "プレー中に利用可能"
 
-#: src/components/organisms/Kiosk.re.mjs:6954
+#: src/components/organisms/Kiosk.re.mjs:7261
 msgid "Back"
 msgstr "戻る"
 
-#: src/components/organisms/Kiosk.re.mjs:6472
+#: src/components/organisms/Kiosk.re.mjs:6779
 msgid "Back to live"
 msgstr "ライブに戻る"
 
-#: src/components/organisms/Kiosk.re.mjs:9939
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Back to modes"
 msgstr "モードに戻る"
 
-#: src/components/organisms/Kiosk.re.mjs:5619
+#: src/components/organisms/Kiosk.re.mjs:5926
 msgid "Backhand"
 msgstr "バックハンド"
 
-#: src/components/organisms/Kiosk.re.mjs:6305
+#: src/components/organisms/Kiosk.re.mjs:6612
 msgid "Ball trails"
 msgstr "ボールの軌跡"
 
-#: src/components/organisms/Kiosk.re.mjs:5615
+#: src/components/organisms/Kiosk.re.mjs:5922
 msgid "Best target"
 msgstr "ベストターゲット"
 
@@ -199,44 +231,44 @@ msgstr "ベストターゲット"
 msgid "Bounce {0} · {at}"
 msgstr "バウンド {0} · {at}"
 
-#: src/components/organisms/Kiosk.re.mjs:3822
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "BUFFER {0}s / {1}s"
 msgstr "バッファ {0}秒 / {1}秒"
 
-#: src/components/organisms/Kiosk.re.mjs:3822
+#: src/components/organisms/Kiosk.re.mjs:4129
 msgid "BUFFER READY"
 msgstr "バッファ準備完了"
 
-#: src/components/organisms/Kiosk.re.mjs:3709
-#: src/components/organisms/Kiosk.re.mjs:3740
+#: src/components/organisms/Kiosk.re.mjs:4016
+#: src/components/organisms/Kiosk.re.mjs:4047
 msgid "Camera"
 msgstr "カメラ"
 
-#: src/components/organisms/Kiosk.re.mjs:3882
+#: src/components/organisms/Kiosk.re.mjs:4189
 msgid "CAMERA"
 msgstr "カメラ"
 
-#: src/components/organisms/Kiosk.re.mjs:3461
+#: src/components/organisms/Kiosk.re.mjs:3765
 msgid "Camera {0}"
 msgstr "カメラ {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10277
+#: src/components/organisms/Kiosk.re.mjs:10629
 msgid "Camera connected"
 msgstr "カメラ接続済み"
 
-#: src/components/organisms/Kiosk.re.mjs:3886
+#: src/components/organisms/Kiosk.re.mjs:4193
 msgid "Camera controls"
 msgstr "カメラ操作"
 
-#: src/components/organisms/Kiosk.re.mjs:10092
+#: src/components/organisms/Kiosk.re.mjs:10444
 msgid "Camera framing and connection look good"
 msgstr "カメラのフレーミングと接続は良好です"
 
-#: src/components/organisms/Kiosk.re.mjs:3379
+#: src/components/organisms/Kiosk.re.mjs:3678
 msgid "Camera source"
 msgstr "カメラソース"
 
-#: src/components/organisms/Kiosk.re.mjs:10320
+#: src/components/organisms/Kiosk.re.mjs:10672
 msgid "Camera unavailable — check permissions and try again"
 msgstr "カメラを使用できません — 権限を確認して再試行してください"
 
@@ -245,7 +277,7 @@ msgid "Can't upload right now: trying again."
 msgstr "今はアップロードできません: 再試行中。"
 
 #: src/components/organisms/Kiosk.re.mjs:2397
-#: src/components/organisms/Kiosk.re.mjs:6996
+#: src/components/organisms/Kiosk.re.mjs:7303
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -253,30 +285,30 @@ msgstr "キャンセル"
 msgid "Capture several serves, then end to view the result."
 msgstr "サーブを数回キャプチャしてから、終了して結果を確認してください。"
 
-#: src/components/organisms/Kiosk.re.mjs:5869
+#: src/components/organisms/Kiosk.re.mjs:6176
 msgid "Capturing the frame…"
 msgstr "フレームを取得中…"
 
 #: src/components/organisms/Kiosk.re.mjs:240
-#: src/components/organisms/Kiosk.re.mjs:8392
+#: src/components/organisms/Kiosk.re.mjs:8699
 msgid "Challenge"
 msgstr "チャレンジ"
 
-#: src/components/organisms/Kiosk.re.mjs:4414
+#: src/components/organisms/Kiosk.re.mjs:4721
 msgid "Check"
 msgstr "チェック"
 
 #: src/components/organisms/Kiosk.re.mjs:1812
-#: src/components/organisms/Kiosk.re.mjs:4410
-#: src/components/organisms/Kiosk.re.mjs:4418
+#: src/components/organisms/Kiosk.re.mjs:4717
+#: src/components/organisms/Kiosk.re.mjs:4725
 msgid "Check call"
 msgstr "チェックコール"
 
-#: src/components/organisms/Kiosk.re.mjs:8013
+#: src/components/organisms/Kiosk.re.mjs:8320
 msgid "Check call review"
 msgstr "チェックコールの確認"
 
-#: src/components/organisms/Kiosk.re.mjs:8343
+#: src/components/organisms/Kiosk.re.mjs:8650
 msgid "Checking tracker…"
 msgstr "トラッカーを確認中…"
 
@@ -284,7 +316,7 @@ msgstr "トラッカーを確認中…"
 msgid "Choose a PIN"
 msgstr "PINを設定"
 
-#: src/components/organisms/Kiosk.re.mjs:3408
+#: src/components/organisms/Kiosk.re.mjs:3712
 msgid ""
 "Choose which connected camera the kiosk uses. The change applies "
 "immediately, including to a running session."
@@ -292,16 +324,16 @@ msgstr ""
 "キオスクが使用する接続済みカメラを選択します。変更は即時に適用され、実行中の"
 "セッションにも反映されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:4391
+#: src/components/organisms/Kiosk.re.mjs:4698
 msgid "Clip"
 msgstr "クリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:6844
+#: src/components/organisms/Kiosk.re.mjs:7151
 msgid "Clip {0}"
 msgstr "クリップ {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6628
-#: src/components/organisms/Kiosk.re.mjs:7072
+#: src/components/organisms/Kiosk.re.mjs:6935
+#: src/components/organisms/Kiosk.re.mjs:7379
 msgid "Clip deleted"
 msgstr "クリップを削除しました"
 
@@ -309,79 +341,79 @@ msgstr "クリップを削除しました"
 msgid "Clip last rally"
 msgstr "直前のラリーをクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:6663
-#: src/components/organisms/Kiosk.re.mjs:7110
-#: src/components/organisms/Kiosk.re.mjs:7994
+#: src/components/organisms/Kiosk.re.mjs:6970
+#: src/components/organisms/Kiosk.re.mjs:7417
+#: src/components/organisms/Kiosk.re.mjs:8301
 msgid "Clip playback"
 msgstr "クリップ再生"
 
-#: src/components/organisms/Kiosk.re.mjs:5404
+#: src/components/organisms/Kiosk.re.mjs:5711
 msgid "Clip position"
 msgstr "クリップ位置"
 
-#: src/components/organisms/Kiosk.re.mjs:4387
-#: src/components/organisms/Kiosk.re.mjs:4395
+#: src/components/organisms/Kiosk.re.mjs:4694
+#: src/components/organisms/Kiosk.re.mjs:4702
 msgid "Clip rally"
 msgstr "ラリーをクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:10314
+#: src/components/organisms/Kiosk.re.mjs:10666
 msgid "Clip saved"
 msgstr "クリップを保存しました"
 
-#: src/components/organisms/Kiosk.re.mjs:4559
+#: src/components/organisms/Kiosk.re.mjs:4866
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr ""
 "クリップを保存しました — コートのキャリブレーションは保存されていません: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:4555
+#: src/components/organisms/Kiosk.re.mjs:4862
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr "クリップを保存しました — コートのキャリブレーションは準備中でした"
 
-#: src/components/organisms/Kiosk.re.mjs:10314
+#: src/components/organisms/Kiosk.re.mjs:10666
 msgid "Clip saved · live capture continues"
 msgstr "クリップ保存済み · ライブキャプチャ継続中"
 
-#: src/components/organisms/Kiosk.re.mjs:4557
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Clip saved with its court calibration"
 msgstr "コートのキャリブレーションとともにクリップを保存しました"
 
-#: src/components/organisms/Kiosk.re.mjs:5152
-#: src/components/organisms/Kiosk.re.mjs:5273
+#: src/components/organisms/Kiosk.re.mjs:5459
+#: src/components/organisms/Kiosk.re.mjs:5580
 msgid "Clip shared"
 msgstr "クリップを共有しました"
 
-#: src/components/organisms/Kiosk.re.mjs:3823
+#: src/components/organisms/Kiosk.re.mjs:4130
 msgid "CLIPPING UNAVAILABLE"
 msgstr "クリップ作成不可"
 
-#: src/components/organisms/Kiosk.re.mjs:4387
+#: src/components/organisms/Kiosk.re.mjs:4694
 msgid "Clipping…"
 msgstr "クリップを作成中…"
 
-#: src/components/organisms/Kiosk.re.mjs:4033
-#: src/components/organisms/Kiosk.re.mjs:4110
+#: src/components/organisms/Kiosk.re.mjs:4340
+#: src/components/organisms/Kiosk.re.mjs:4417
 msgid "Clips"
 msgstr "クリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:6226
+#: src/components/organisms/Kiosk.re.mjs:6533
 msgid "Clips are joined in the order they happened."
 msgstr "クリップは発生した順に結合されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:6291
+#: src/components/organisms/Kiosk.re.mjs:6598
 msgid "Clips to include"
 msgstr "含めるクリップ"
 
 #: src/components/organisms/Kiosk.re.mjs:2257
-#: src/components/organisms/Kiosk.re.mjs:4137
-#: src/components/organisms/Kiosk.re.mjs:4254
-#: src/components/organisms/Kiosk.re.mjs:4659
-#: src/components/organisms/Kiosk.re.mjs:5881
-#: src/components/organisms/Kiosk.re.mjs:6236
-#: src/components/organisms/Kiosk.re.mjs:6342
+#: src/components/organisms/Kiosk.re.mjs:4444
+#: src/components/organisms/Kiosk.re.mjs:4561
+#: src/components/organisms/Kiosk.re.mjs:4966
+#: src/components/organisms/Kiosk.re.mjs:6188
+#: src/components/organisms/Kiosk.re.mjs:6543
+#: src/components/organisms/Kiosk.re.mjs:6649
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/organisms/Kiosk.re.mjs:3719
+#: src/components/organisms/Kiosk.re.mjs:4026
 msgid "Close camera controls"
 msgstr "カメラ操作を閉じる"
 
@@ -389,11 +421,11 @@ msgstr "カメラ操作を閉じる"
 msgid "Close check call"
 msgstr "チェックコールを閉じる"
 
-#: src/components/organisms/Kiosk.re.mjs:4092
+#: src/components/organisms/Kiosk.re.mjs:4399
 msgid "Close clips"
 msgstr "クリップを閉じる"
 
-#: src/components/organisms/Kiosk.re.mjs:3389
+#: src/components/organisms/Kiosk.re.mjs:3688
 msgid "Close settings"
 msgstr "設定を閉じる"
 
@@ -401,15 +433,15 @@ msgstr "設定を閉じる"
 msgid "Close stream QR"
 msgstr "配信QRを閉じる"
 
-#: src/components/organisms/Kiosk.re.mjs:3620
+#: src/components/organisms/Kiosk.re.mjs:3924
 msgid "COMING SOON"
 msgstr "近日公開"
 
-#: src/components/organisms/Kiosk.re.mjs:3313
+#: src/components/organisms/Kiosk.re.mjs:3611
 msgid "Connect reader"
 msgstr "リーダーを接続"
 
-#: src/components/organisms/Kiosk.re.mjs:3314
+#: src/components/organisms/Kiosk.re.mjs:3612
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -421,27 +453,27 @@ msgstr "コピーしました"
 msgid "Copy URL"
 msgstr "URLをコピー"
 
-#: src/components/organisms/Kiosk.re.mjs:10323
+#: src/components/organisms/Kiosk.re.mjs:10675
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "クリップを作成できませんでした — バッファーは録画を継続しています"
 
-#: src/components/organisms/Kiosk.re.mjs:3912
+#: src/components/organisms/Kiosk.re.mjs:4219
 msgid "COURT"
 msgstr "コート"
 
-#: src/components/organisms/Kiosk.re.mjs:8311
+#: src/components/organisms/Kiosk.re.mjs:8618
 msgid "Court calibrated ({0}x{1})"
 msgstr "コートをキャリブレーション済み（{0}×{1}）"
 
-#: src/components/organisms/Kiosk.re.mjs:8307
+#: src/components/organisms/Kiosk.re.mjs:8614
 msgid "Court not set up — the session opens Court setup first"
 msgstr "コートが未設定 — セッションは最初にコート設定を開きます"
 
-#: src/components/organisms/Kiosk.re.mjs:3916
+#: src/components/organisms/Kiosk.re.mjs:4223
 msgid "Court setup"
 msgstr "コート設定"
 
-#: src/components/organisms/Kiosk.re.mjs:8357
+#: src/components/organisms/Kiosk.re.mjs:8664
 msgid "Courtside Kiosk"
 msgstr "コートサイドキオスク"
 
@@ -449,10 +481,10 @@ msgstr "コートサイドキオスク"
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "ローリング映像バッファからクリーンで共有可能なクリップを作成します。"
 
-#: src/components/organisms/Kiosk.re.mjs:4897
-#: src/components/organisms/Kiosk.re.mjs:5531
-#: src/components/organisms/Kiosk.re.mjs:6090
-#: src/components/organisms/Kiosk.re.mjs:7038
+#: src/components/organisms/Kiosk.re.mjs:5204
+#: src/components/organisms/Kiosk.re.mjs:5838
+#: src/components/organisms/Kiosk.re.mjs:6397
+#: src/components/organisms/Kiosk.re.mjs:7345
 msgid "Delete"
 msgstr "削除"
 
@@ -460,7 +492,7 @@ msgstr "削除"
 msgid "Delete a digit"
 msgstr "1桁削除"
 
-#: src/components/organisms/Kiosk.re.mjs:6534
+#: src/components/organisms/Kiosk.re.mjs:6841
 msgid ""
 "Delete any you don't want, then export the rest. Clips stay on this device "
 "until you delete them."
@@ -468,7 +500,7 @@ msgstr ""
 "不要なものを削除して、残りをエクスポートしてください。クリップは削除するまで"
 "この端末に保存されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:6534
+#: src/components/organisms/Kiosk.re.mjs:6841
 msgid ""
 "Delete any you don't want, then export the rest. Clips that aren't exported "
 "are deleted when the session ends."
@@ -476,25 +508,25 @@ msgstr ""
 "不要なものを削除して、残りをエクスポートしてください。エクスポートされなかっ"
 "たクリップはセッション終了時に削除されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:4886
-#: src/components/organisms/Kiosk.re.mjs:6079
+#: src/components/organisms/Kiosk.re.mjs:5193
+#: src/components/organisms/Kiosk.re.mjs:6386
 msgid "Delete it from this device?"
 msgstr "この端末から削除しますか？"
 
-#: src/components/organisms/Kiosk.re.mjs:4886
-#: src/components/organisms/Kiosk.re.mjs:6079
+#: src/components/organisms/Kiosk.re.mjs:5193
+#: src/components/organisms/Kiosk.re.mjs:6386
 msgid "Delete the {0} from this device?"
 msgstr "{0}をこの端末から削除しますか？"
 
-#: src/components/organisms/Kiosk.re.mjs:4917
+#: src/components/organisms/Kiosk.re.mjs:5224
 msgid "Delete the exported clips"
 msgstr "エクスポート済みのクリップを削除"
 
-#: src/components/organisms/Kiosk.re.mjs:6980
+#: src/components/organisms/Kiosk.re.mjs:7287
 msgid "Deselect all"
 msgstr "すべて選択解除"
 
-#: src/components/organisms/Kiosk.re.mjs:8323
+#: src/components/organisms/Kiosk.re.mjs:8630
 msgid "dev attestation"
 msgstr "開発用アテステーション"
 
@@ -504,12 +536,12 @@ msgstr ""
 "開発用アテステーション（デバッグビルド）: トラッカーは --dev-attest で実行す"
 "る必要があります。"
 
-#: src/components/organisms/Kiosk.re.mjs:5320
-#: src/components/organisms/Kiosk.re.mjs:6112
+#: src/components/organisms/Kiosk.re.mjs:5627
+#: src/components/organisms/Kiosk.re.mjs:6419
 msgid "Done"
 msgstr "完了"
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6454
 msgid "Download · {0}"
 msgstr "ダウンロード · {0}"
 
@@ -517,11 +549,11 @@ msgstr "ダウンロード · {0}"
 msgid "Download debug JSON"
 msgstr "デバッグJSONをダウンロード"
 
-#: src/components/organisms/Kiosk.re.mjs:6065
+#: src/components/organisms/Kiosk.re.mjs:6372
 msgid "Downloaded"
 msgstr "ダウンロード済み"
 
-#: src/components/organisms/Kiosk.re.mjs:6309
+#: src/components/organisms/Kiosk.re.mjs:6616
 msgid "Draw the ball's path behind it"
 msgstr "ボールの軌跡を後ろに描画"
 
@@ -529,7 +561,7 @@ msgstr "ボールの軌跡を後ろに描画"
 msgid "Drop shot analysis"
 msgstr "ドロップショット分析"
 
-#: src/components/organisms/Kiosk.re.mjs:5564
+#: src/components/organisms/Kiosk.re.mjs:5871
 msgid "Drop shot placement"
 msgstr "ドロップショットの配置"
 
@@ -537,24 +569,24 @@ msgstr "ドロップショットの配置"
 msgid "Earlier"
 msgstr "以前"
 
-#: src/components/organisms/Kiosk.re.mjs:4337
+#: src/components/organisms/Kiosk.re.mjs:4644
 msgid "End"
 msgstr "終了"
 
-#: src/components/organisms/Kiosk.re.mjs:5753
+#: src/components/organisms/Kiosk.re.mjs:6060
 msgid "End & analyze"
 msgstr "終了して分析"
 
-#: src/components/organisms/Kiosk.re.mjs:7188
+#: src/components/organisms/Kiosk.re.mjs:7495
 msgid "End and delete clips"
 msgstr "終了してクリップを削除"
 
-#: src/components/organisms/Kiosk.re.mjs:4333
-#: src/components/organisms/Kiosk.re.mjs:4341
+#: src/components/organisms/Kiosk.re.mjs:4640
+#: src/components/organisms/Kiosk.re.mjs:4648
 msgid "End session"
 msgstr "セッションを終了"
 
-#: src/components/organisms/Kiosk.re.mjs:7168
+#: src/components/organisms/Kiosk.re.mjs:7475
 msgid "End session?"
 msgstr "セッションを終了しますか？"
 
@@ -562,7 +594,7 @@ msgstr "セッションを終了しますか？"
 msgid "End the session when you have collected enough shots."
 msgstr "十分なショットを収集したらセッションを終了してください。"
 
-#: src/components/organisms/Kiosk.re.mjs:7636
+#: src/components/organisms/Kiosk.re.mjs:7943
 msgid "Ended"
 msgstr "終了"
 
@@ -575,7 +607,7 @@ msgid "Enter the PIN."
 msgstr "PINを入力してください。"
 
 #: src/components/organisms/Kiosk.re.mjs:3123
-#: src/components/organisms/Kiosk.re.mjs:4296
+#: src/components/organisms/Kiosk.re.mjs:4603
 msgid "Every rally"
 msgstr "すべてのラリー"
 
@@ -584,16 +616,16 @@ msgid "Every rally the camera detects is kept; the hot ones are marked."
 msgstr ""
 "カメラが検出したすべてのラリーを保存し、盛り上がった場面にマークを付けます。"
 
-#: src/components/organisms/Kiosk.re.mjs:7053
+#: src/components/organisms/Kiosk.re.mjs:7360
 msgid "Export"
 msgstr "エクスポート"
 
-#: src/components/organisms/Kiosk.re.mjs:6515
+#: src/components/organisms/Kiosk.re.mjs:6822
 msgid "Export clips"
 msgstr "クリップをエクスポート"
 
-#: src/components/organisms/Kiosk.re.mjs:6570
-#: src/components/organisms/Kiosk.re.mjs:6871
+#: src/components/organisms/Kiosk.re.mjs:6877
+#: src/components/organisms/Kiosk.re.mjs:7178
 msgid "Exported"
 msgstr "エクスポート済み"
 
@@ -601,15 +633,15 @@ msgstr "エクスポート済み"
 msgid "FELICA CARD · TEST"
 msgstr "FeliCaカード · テスト"
 
-#: src/components/organisms/Kiosk.re.mjs:3353
+#: src/components/organisms/Kiosk.re.mjs:3651
 msgid "FELICA READER (TEST)"
 msgstr "FeliCaリーダー（テスト）"
 
-#: src/components/organisms/Kiosk.re.mjs:4181
+#: src/components/organisms/Kiosk.re.mjs:4488
 msgid "Filter clips"
 msgstr "クリップを絞り込む"
 
-#: src/components/organisms/Kiosk.re.mjs:5688
+#: src/components/organisms/Kiosk.re.mjs:5995
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "最も鮮明なカメラの瞬間を検索し、結果を準備しています。"
 
@@ -629,11 +661,11 @@ msgstr "{1}秒の{3}キッチンのキッチンヒット{0}（{2}cm）へ移動"
 msgid "Guided Access is on: the device stays in this app."
 msgstr "アクセスガイドがオン：デバイスはこのアプリのままになります。"
 
-#: src/components/organisms/Kiosk.re.mjs:5475
+#: src/components/organisms/Kiosk.re.mjs:5782
 msgid "Heat"
 msgstr "ヒート"
 
-#: src/components/organisms/Kiosk.re.mjs:3783
+#: src/components/organisms/Kiosk.re.mjs:4090
 msgid "HEAT"
 msgstr "ヒート"
 
@@ -641,21 +673,26 @@ msgstr "ヒート"
 msgid "HEAT DEBUG"
 msgstr "ヒートデバッグ"
 
-#: src/components/organisms/Kiosk.re.mjs:4168
-#: src/components/organisms/Kiosk.re.mjs:6560
-#: src/components/organisms/Kiosk.re.mjs:6861
+#: src/components/organisms/Kiosk.re.mjs:3343
+#: src/components/organisms/Kiosk.re.mjs:3389
+msgid "Help improve ball tracking?"
+msgstr "ボールトラッキングの改善に協力しますか？"
+
+#: src/components/organisms/Kiosk.re.mjs:4475
+#: src/components/organisms/Kiosk.re.mjs:6867
+#: src/components/organisms/Kiosk.re.mjs:7168
 msgid "Hot"
 msgstr "ホット"
 
-#: src/components/organisms/Kiosk.re.mjs:3804
+#: src/components/organisms/Kiosk.re.mjs:4111
 msgid "HOT"
 msgstr "ホット"
 
-#: src/components/organisms/Kiosk.re.mjs:4296
+#: src/components/organisms/Kiosk.re.mjs:4603
 msgid "Hot · {0}"
 msgstr "ホット · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:6352
 msgid "Hot clips only"
 msgstr "ホットクリップのみ"
 
@@ -667,29 +704,29 @@ msgstr "ヒートによるホット"
 msgid "Hot rallies"
 msgstr "ホットラリー"
 
-#: src/components/organisms/Kiosk.re.mjs:10329
+#: src/components/organisms/Kiosk.re.mjs:10681
 msgid "Hot rally kept"
 msgstr "ホットラリーを保存しました"
 
-#: src/components/organisms/Kiosk.re.mjs:6177
+#: src/components/organisms/Kiosk.re.mjs:6484
 msgid "Joining {0}…"
 msgstr "{0}に参加中…"
 
-#: src/components/organisms/Kiosk.re.mjs:4906
-#: src/components/organisms/Kiosk.re.mjs:6100
+#: src/components/organisms/Kiosk.re.mjs:5213
+#: src/components/organisms/Kiosk.re.mjs:6407
 msgid "Keep"
 msgstr "保存"
 
-#: src/components/organisms/Kiosk.re.mjs:8097
+#: src/components/organisms/Kiosk.re.mjs:8404
 msgid "Keep every rally as a clip"
 msgstr "すべてのラリーをクリップとして保存"
 
-#: src/components/organisms/Kiosk.re.mjs:7152
-#: src/components/organisms/Kiosk.re.mjs:7196
+#: src/components/organisms/Kiosk.re.mjs:7459
+#: src/components/organisms/Kiosk.re.mjs:7503
 msgid "Keep playing"
 msgstr "プレーを続ける"
 
-#: src/components/organisms/Kiosk.re.mjs:8097
+#: src/components/organisms/Kiosk.re.mjs:8404
 msgid "Keep rallies hotter than {0}"
 msgstr "ヒート{0}以上のラリーを保存"
 
@@ -701,19 +738,19 @@ msgstr "キオスクモード"
 msgid "KIOSK MODE"
 msgstr "キオスクモード"
 
-#: src/components/organisms/Kiosk.re.mjs:10426
+#: src/components/organisms/Kiosk.re.mjs:10814
 msgid "Kiosk mode is on."
 msgstr "キオスクモードがオンです。"
 
-#: src/components/organisms/Kiosk.re.mjs:3375
+#: src/components/organisms/Kiosk.re.mjs:3674
 msgid "KIOSK SETTINGS"
 msgstr "キオスク設定"
 
-#: src/components/organisms/Kiosk.re.mjs:3541
+#: src/components/organisms/Kiosk.re.mjs:3845
 msgid "KITCHEN"
 msgstr "キッチン"
 
-#: src/components/organisms/Kiosk.re.mjs:5602
+#: src/components/organisms/Kiosk.re.mjs:5909
 msgid "Kitchen accuracy"
 msgstr "キッチン精度"
 
@@ -721,7 +758,7 @@ msgstr "キッチン精度"
 msgid "Kitchen contacts"
 msgstr "キッチン内の接触"
 
-#: src/components/organisms/Kiosk.re.mjs:5591
+#: src/components/organisms/Kiosk.re.mjs:5898
 msgid "LANDING HEATMAP"
 msgstr "着地ヒートマップ"
 
@@ -738,43 +775,47 @@ msgstr "ラストシーン"
 msgid "LENS"
 msgstr "レンズ"
 
-#: src/components/organisms/Kiosk.re.mjs:3429
+#: src/components/organisms/Kiosk.re.mjs:3733
 msgid "Let the browser pick the default device"
 msgstr "ブラウザにデフォルトデバイスを選択させる"
 
-#: src/components/organisms/Kiosk.re.mjs:4304
+#: src/components/organisms/Kiosk.re.mjs:4611
 msgid "Level"
 msgstr "レベル"
 
-#: src/components/organisms/Kiosk.re.mjs:3705
+#: src/components/organisms/Kiosk.re.mjs:3543
+msgid "Licences"
+msgstr "ライセンス"
+
+#: src/components/organisms/Kiosk.re.mjs:4012
 msgid "LIVE CAMERA"
 msgstr "ライブカメラ"
 
-#: src/components/organisms/Kiosk.re.mjs:10108
+#: src/components/organisms/Kiosk.re.mjs:10460
 msgid "Live game"
 msgstr "ライブゲーム"
 
-#: src/components/organisms/Kiosk.re.mjs:9811
+#: src/components/organisms/Kiosk.re.mjs:10163
 msgid "Live rolling session"
 msgstr "ライブローリングセッション"
 
-#: src/components/organisms/Kiosk.re.mjs:9991
+#: src/components/organisms/Kiosk.re.mjs:10343
 msgid "Live session"
 msgstr "ライブセッション"
 
-#: src/components/organisms/Kiosk.re.mjs:8033
+#: src/components/organisms/Kiosk.re.mjs:8340
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "ライブセッション継続中 · バッファ録画中"
 
-#: src/components/organisms/Kiosk.re.mjs:10317
+#: src/components/organisms/Kiosk.re.mjs:10669
 msgid "Live session ended"
 msgstr "ライブセッション終了"
 
-#: src/components/organisms/Kiosk.re.mjs:6968
+#: src/components/organisms/Kiosk.re.mjs:7275
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/components/organisms/Kiosk.re.mjs:3582
+#: src/components/organisms/Kiosk.re.mjs:3886
 msgid "Local"
 msgstr "ローカル"
 
@@ -786,7 +827,7 @@ msgstr "コートに固定"
 msgid "Locked on the court"
 msgstr "コートに固定済み"
 
-#: src/components/organisms/Kiosk.re.mjs:6594
+#: src/components/organisms/Kiosk.re.mjs:6901
 msgid "Manual clip {number}"
 msgstr "手動クリップ {number}"
 
@@ -811,8 +852,8 @@ msgid "More clips"
 msgstr "その他のクリップ"
 
 #: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:5442
-#: src/components/organisms/Kiosk.re.mjs:7394
+#: src/components/organisms/Kiosk.re.mjs:5749
+#: src/components/organisms/Kiosk.re.mjs:7701
 msgid "Next frame"
 msgstr "次のフレーム"
 
@@ -820,15 +861,15 @@ msgstr "次のフレーム"
 msgid "Next rally: {0}"
 msgstr "次のラリー: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10140
+#: src/components/organisms/Kiosk.re.mjs:10492
 msgid "No action selection is needed before starting."
 msgstr "開始前にアクションを選択する必要はありません。"
 
-#: src/components/organisms/Kiosk.re.mjs:3656
+#: src/components/organisms/Kiosk.re.mjs:3960
 msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "カメラなし：チャレンジはサーバー上の固定テストクリップで実行されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:3484
+#: src/components/organisms/Kiosk.re.mjs:3788
 msgid ""
 "No cameras detected. Connect a camera or allow camera access, then reopen "
 "settings."
@@ -836,7 +877,7 @@ msgstr ""
 "カメラが検出されませんでした。カメラを接続するかカメラへのアクセスを許可して"
 "から、設定を再度開いてください。"
 
-#: src/components/organisms/Kiosk.re.mjs:6538
+#: src/components/organisms/Kiosk.re.mjs:6845
 msgid "No clips in this session yet."
 msgstr "このセッションにはまだクリップがありません。"
 
@@ -852,22 +893,27 @@ msgstr "バッファされた映像内でバウンスは検出されませんで
 msgid "No later rally"
 msgstr "次のラリーはありません"
 
-#: src/components/organisms/Kiosk.re.mjs:6825
+#: src/components/organisms/Kiosk.re.mjs:7132
 msgid ""
 "No saved clips. The clips a session makes stay here until you delete them."
 msgstr ""
 "保存されたクリップはありません。セッションで作成されたクリップは、削除するま"
 "でここに残ります。"
 
-#: src/components/organisms/Kiosk.re.mjs:6265
+#: src/components/organisms/Kiosk.re.mjs:6572
 msgid "None yet"
 msgstr "まだありません"
 
+#: src/components/organisms/Kiosk.re.mjs:3370
+msgid "Not now"
+msgstr "後で"
+
 #: src/components/organisms/Kiosk.re.mjs:2776
 #: src/components/organisms/Kiosk.re.mjs:3247
-#: src/components/organisms/Kiosk.re.mjs:4363
-#: src/components/organisms/Kiosk.re.mjs:8125
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:3451
+#: src/components/organisms/Kiosk.re.mjs:4670
+#: src/components/organisms/Kiosk.re.mjs:8432
+#: src/components/organisms/Kiosk.re.mjs:10407
 msgid "OFF"
 msgstr "オフ"
 
@@ -877,13 +923,14 @@ msgstr "OK"
 
 #: src/components/organisms/Kiosk.re.mjs:2776
 #: src/components/organisms/Kiosk.re.mjs:3247
-#: src/components/organisms/Kiosk.re.mjs:4363
-#: src/components/organisms/Kiosk.re.mjs:8125
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:3451
+#: src/components/organisms/Kiosk.re.mjs:4670
+#: src/components/organisms/Kiosk.re.mjs:8432
+#: src/components/organisms/Kiosk.re.mjs:10407
 msgid "ON"
 msgstr "オン"
 
-#: src/components/organisms/Kiosk.re.mjs:3586
+#: src/components/organisms/Kiosk.re.mjs:3890
 msgid "On-device rolling buffer and clip processing"
 msgstr "デバイス上でのローリングバッファーとクリップ処理"
 
@@ -899,21 +946,21 @@ msgstr "最も白熱したポイントのみ"
 msgid "Open"
 msgstr "開く"
 
-#: src/components/organisms/Kiosk.re.mjs:3898
-#: src/components/organisms/Kiosk.re.mjs:8367
-#: src/components/organisms/Kiosk.re.mjs:10286
+#: src/components/organisms/Kiosk.re.mjs:4205
+#: src/components/organisms/Kiosk.re.mjs:8674
+#: src/components/organisms/Kiosk.re.mjs:10638
 msgid "Open kiosk settings"
 msgstr "キオスク設定を開く"
 
-#: src/components/organisms/Kiosk.re.mjs:4421
+#: src/components/organisms/Kiosk.re.mjs:4728
 msgid "Opens the last rally"
 msgstr "最後のラリーを開く"
 
-#: src/components/organisms/Kiosk.re.mjs:10425
+#: src/components/organisms/Kiosk.re.mjs:10813
 msgid "Operator PIN"
 msgstr "オペレーターPIN"
 
-#: src/components/organisms/Kiosk.re.mjs:4698
+#: src/components/organisms/Kiosk.re.mjs:5005
 msgid "Original"
 msgstr "オリジナル"
 
@@ -928,40 +975,40 @@ msgstr ""
 "検出されたバウンスをバッファ映像に重ねて表示し、任意のものを再生できます。"
 
 #: src/components/organisms/Kiosk.re.mjs:1919
-#: src/components/organisms/Kiosk.re.mjs:5415
-#: src/components/organisms/Kiosk.re.mjs:7362
+#: src/components/organisms/Kiosk.re.mjs:5722
+#: src/components/organisms/Kiosk.re.mjs:7669
 msgid "Pause"
 msgstr "一時停止"
 
-#: src/components/organisms/Kiosk.re.mjs:7645
+#: src/components/organisms/Kiosk.re.mjs:7952
 msgid "Paused"
 msgstr "一時停止中"
 
-#: src/components/organisms/Kiosk.re.mjs:5647
+#: src/components/organisms/Kiosk.re.mjs:5954
 msgid "Peak ball speed"
 msgstr "ボール最高速度"
 
-#: src/components/organisms/Kiosk.re.mjs:10260
+#: src/components/organisms/Kiosk.re.mjs:10612
 msgid "Pickleball camera kiosk"
 msgstr "ピックルボール カメラキオスク"
 
 #: src/components/organisms/Kiosk.re.mjs:1919
-#: src/components/organisms/Kiosk.re.mjs:5415
-#: src/components/organisms/Kiosk.re.mjs:7362
-#: src/components/organisms/Kiosk.re.mjs:7813
+#: src/components/organisms/Kiosk.re.mjs:5722
+#: src/components/organisms/Kiosk.re.mjs:7669
+#: src/components/organisms/Kiosk.re.mjs:8120
 msgid "Play"
 msgstr "再生"
 
-#: src/components/organisms/Kiosk.re.mjs:6894
+#: src/components/organisms/Kiosk.re.mjs:7201
 msgid "Play {label}"
 msgstr "{label}を再生"
 
-#: src/components/organisms/Kiosk.re.mjs:8433
-#: src/components/organisms/Kiosk.re.mjs:9966
+#: src/components/organisms/Kiosk.re.mjs:8740
+#: src/components/organisms/Kiosk.re.mjs:10318
 msgid "Play a saved video"
 msgstr "保存した動画を再生"
 
-#: src/components/organisms/Kiosk.re.mjs:5640
+#: src/components/organisms/Kiosk.re.mjs:5947
 msgid "Play serve replay"
 msgstr "サーブリプレイを再生"
 
@@ -979,15 +1026,15 @@ msgstr ""
 "このコートのライブ配信を開くには、スマートフォンのカメラをコードに向けてくだ"
 "さい。"
 
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:5387
-#: src/components/organisms/Kiosk.re.mjs:6166
+#: src/components/organisms/Kiosk.re.mjs:4981
+#: src/components/organisms/Kiosk.re.mjs:5694
+#: src/components/organisms/Kiosk.re.mjs:6473
 msgid "Preparing video…"
 msgstr "動画を準備中…"
 
 #: src/components/organisms/Kiosk.re.mjs:1934
-#: src/components/organisms/Kiosk.re.mjs:5430
-#: src/components/organisms/Kiosk.re.mjs:7383
+#: src/components/organisms/Kiosk.re.mjs:5737
+#: src/components/organisms/Kiosk.re.mjs:7690
 msgid "Previous frame"
 msgstr "前のフレーム"
 
@@ -995,11 +1042,21 @@ msgstr "前のフレーム"
 msgid "Previous rally: {0}"
 msgstr "前のラリー: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:3563
+#: src/components/organisms/Kiosk.re.mjs:3428
+msgid "PRIVACY"
+msgstr "プライバシー"
+
+#: src/components/organisms/Kiosk.re.mjs:3384
+#: src/components/organisms/Kiosk.re.mjs:3471
+#: src/components/organisms/Kiosk.re.mjs:3548
+msgid "Privacy policy"
+msgstr "プライバシーポリシー"
+
+#: src/components/organisms/Kiosk.re.mjs:3867
 msgid "PROCESSING MODE"
 msgstr "処理モード"
 
-#: src/components/organisms/Kiosk.re.mjs:6881
+#: src/components/organisms/Kiosk.re.mjs:7188
 msgid "QR"
 msgstr "QR"
 
@@ -1014,30 +1071,30 @@ msgid "Rallies to keep"
 msgstr "保存するラリー数"
 
 #: src/components/organisms/Kiosk.re.mjs:1447
-#: src/components/organisms/Kiosk.re.mjs:6844
+#: src/components/organisms/Kiosk.re.mjs:7151
 msgid "Rally {0}"
 msgstr "ラリー{0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5211
+#: src/components/organisms/Kiosk.re.mjs:5518
 msgid "RALLY CLIP"
 msgstr "ラリークリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:8384
+#: src/components/organisms/Kiosk.re.mjs:8691
 msgid "Rally clips"
 msgstr "ラリークリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:3545
+#: src/components/organisms/Kiosk.re.mjs:3849
 msgid ""
 "Reads the players' shoes against the kitchens. Needs on-device tracking."
 msgstr ""
 "キッチンに対するプレーヤーのシューズを読み取ります。デバイス内トラッキングが"
 "必要です。"
 
-#: src/components/organisms/Kiosk.re.mjs:5211
+#: src/components/organisms/Kiosk.re.mjs:5518
 msgid "RECENT CLIP"
 msgstr "最近のクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:7813
+#: src/components/organisms/Kiosk.re.mjs:8120
 msgid "Replay"
 msgstr "リプレイ"
 
@@ -1045,56 +1102,56 @@ msgstr "リプレイ"
 msgid "Replay bounce {0} at {1} seconds"
 msgstr "{1}秒のバウンド{0}をリプレイ"
 
-#: src/components/organisms/Kiosk.re.mjs:7838
+#: src/components/organisms/Kiosk.re.mjs:8145
 msgid "Reset"
 msgstr "リセット"
 
 #: src/components/organisms/Kiosk.re.mjs:3055
-#: src/components/organisms/Kiosk.re.mjs:3502
+#: src/components/organisms/Kiosk.re.mjs:3806
 msgid "RESOLUTION · FRAME RATE"
 msgstr "解像度・フレームレート"
 
-#: src/components/organisms/Kiosk.re.mjs:3335
+#: src/components/organisms/Kiosk.re.mjs:3633
 msgid "Retry"
 msgstr "再試行"
 
-#: src/components/organisms/Kiosk.re.mjs:7180
+#: src/components/organisms/Kiosk.re.mjs:7487
 msgid "Review & export clips"
 msgstr "クリップの確認と書き出し"
 
-#: src/components/organisms/Kiosk.re.mjs:6482
-#: src/components/organisms/Kiosk.re.mjs:8043
+#: src/components/organisms/Kiosk.re.mjs:6789
+#: src/components/organisms/Kiosk.re.mjs:8350
 msgid "Review clips"
 msgstr "クリップを確認"
 
-#: src/components/organisms/Kiosk.re.mjs:4208
+#: src/components/organisms/Kiosk.re.mjs:4515
 msgid "Review Clips"
 msgstr "クリップを確認"
 
-#: src/components/organisms/Kiosk.re.mjs:4421
+#: src/components/organisms/Kiosk.re.mjs:4728
 msgid "Reviews the last seconds of play"
 msgstr "直近数秒のプレーを確認します"
 
-#: src/components/organisms/Kiosk.re.mjs:4420
+#: src/components/organisms/Kiosk.re.mjs:4727
 msgid "Reviews the rally in play"
 msgstr "進行中のラリーを確認します"
 
-#: src/components/organisms/Kiosk.re.mjs:10002
+#: src/components/organisms/Kiosk.re.mjs:10354
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "オプションのYouTubeストリーミング付きローリングキャプチャ。"
 
 #: src/components/organisms/Kiosk.re.mjs:2930
-#: src/components/organisms/Kiosk.re.mjs:5373
-#: src/components/organisms/Kiosk.re.mjs:5500
-#: src/components/organisms/Kiosk.re.mjs:5515
+#: src/components/organisms/Kiosk.re.mjs:5680
+#: src/components/organisms/Kiosk.re.mjs:5807
+#: src/components/organisms/Kiosk.re.mjs:5822
 msgid "Save"
 msgstr "保存"
 
-#: src/components/organisms/Kiosk.re.mjs:6221
+#: src/components/organisms/Kiosk.re.mjs:6528
 msgid "Save as one video"
 msgstr "1本の動画として保存"
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6454
 msgid "Save to Photos · {0}"
 msgstr "写真に保存・{0}"
 
@@ -1102,21 +1159,22 @@ msgstr "写真に保存・{0}"
 msgid "Saved"
 msgstr "保存済み"
 
-#: src/components/organisms/Kiosk.re.mjs:6964
-#: src/components/organisms/Kiosk.re.mjs:8283
+#: src/components/organisms/Kiosk.re.mjs:7271
+#: src/components/organisms/Kiosk.re.mjs:8590
 msgid "Saved clips"
 msgstr "保存したクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:5172
-#: src/components/organisms/Kiosk.re.mjs:6065
+#: src/components/organisms/Kiosk.re.mjs:5479
+#: src/components/organisms/Kiosk.re.mjs:6372
 msgid "Saved to Photos"
 msgstr "写真に保存しました"
 
-#: src/components/organisms/Kiosk.re.mjs:5172
+#: src/components/organisms/Kiosk.re.mjs:5479
 msgid "Saved with ball trails"
 msgstr "ボールの軌跡付きで保存"
 
 #: src/components/organisms/Kiosk.re.mjs:2930
+#: src/components/organisms/Kiosk.re.mjs:3361
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -1132,43 +1190,47 @@ msgstr "スキャンして視聴"
 msgid "Scrub {rallyLine}"
 msgstr "{rallyLine}をスクラブ"
 
-#: src/components/organisms/Kiosk.re.mjs:6996
+#: src/components/organisms/Kiosk.re.mjs:7303
 msgid "Select"
 msgstr "選択"
 
-#: src/components/organisms/Kiosk.re.mjs:10002
+#: src/components/organisms/Kiosk.re.mjs:10354
 msgid "Select a mode, then start capture."
 msgstr "モードを選択してからキャプチャを開始してください。"
 
-#: src/components/organisms/Kiosk.re.mjs:6980
+#: src/components/organisms/Kiosk.re.mjs:7287
 msgid "Select all"
 msgstr "すべて選択"
 
-#: src/components/organisms/Kiosk.re.mjs:7027
+#: src/components/organisms/Kiosk.re.mjs:7334
 msgid "Select clips"
 msgstr "クリップを選択"
 
-#: src/components/organisms/Kiosk.re.mjs:10202
+#: src/components/organisms/Kiosk.re.mjs:10554
 msgid "Select one before starting the camera."
 msgstr "カメラを起動する前にいずれかを選択してください。"
 
-#: src/components/organisms/Kiosk.re.mjs:10008
+#: src/components/organisms/Kiosk.re.mjs:10360
 msgid "SELECTED ANALYSIS"
 msgstr "選択中の分析"
 
-#: src/components/organisms/Kiosk.re.mjs:7095
+#: src/components/organisms/Kiosk.re.mjs:7402
 msgid "Selected clips"
 msgstr "選択したクリップ"
 
-#: src/components/organisms/Kiosk.re.mjs:5636
+#: src/components/organisms/Kiosk.re.mjs:3440
+msgid "Send training images"
+msgstr "学習用画像を送信"
+
+#: src/components/organisms/Kiosk.re.mjs:5943
 msgid "Serve 04 · Clean read"
 msgstr "サーブ 04 · 正常読取"
 
-#: src/components/organisms/Kiosk.re.mjs:5635
+#: src/components/organisms/Kiosk.re.mjs:5942
 msgid "Serve detected"
 msgstr "サーブ検出"
 
-#: src/components/organisms/Kiosk.re.mjs:5639
+#: src/components/organisms/Kiosk.re.mjs:5946
 msgid "Serve replay"
 msgstr "サーブリプレイ"
 
@@ -1176,28 +1238,28 @@ msgstr "サーブリプレイ"
 msgid "Serve speed analysis"
 msgstr "サーブ速度分析"
 
-#: src/components/organisms/Kiosk.re.mjs:10008
+#: src/components/organisms/Kiosk.re.mjs:10360
 msgid "SESSION SETUP"
 msgstr "セッション設定"
 
-#: src/components/organisms/Kiosk.re.mjs:3379
+#: src/components/organisms/Kiosk.re.mjs:3678
 msgid "Settings"
 msgstr "設定"
 
-#: src/components/organisms/Kiosk.re.mjs:5257
-#: src/components/organisms/Kiosk.re.mjs:5373
+#: src/components/organisms/Kiosk.re.mjs:5564
+#: src/components/organisms/Kiosk.re.mjs:5680
 msgid "Share"
 msgstr "共有"
 
-#: src/components/organisms/Kiosk.re.mjs:10046
+#: src/components/organisms/Kiosk.re.mjs:10398
 msgid "Show a viewer QR code during the session"
 msgstr "セッション中に視聴者用QRコードを表示する"
 
-#: src/components/organisms/Kiosk.re.mjs:3936
+#: src/components/organisms/Kiosk.re.mjs:4243
 msgid "Show stream QR code"
 msgstr "配信QRコードを表示"
 
-#: src/components/organisms/Kiosk.re.mjs:3357
+#: src/components/organisms/Kiosk.re.mjs:3655
 msgid ""
 "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
 "a phone with one set as its Express Transit card pops up the card ID."
@@ -1205,15 +1267,15 @@ msgstr ""
 "USB接続のSony RC-S300。交通系ICカード（Suica、PASMO、ICOCAなど）や、エクスプ"
 "レスカードに設定したスマートフォンをかざすと、カードIDが表示されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:5462
+#: src/components/organisms/Kiosk.re.mjs:5769
 msgid "Sound off"
 msgstr "音声オフ"
 
-#: src/components/organisms/Kiosk.re.mjs:5462
+#: src/components/organisms/Kiosk.re.mjs:5769
 msgid "Sound on"
 msgstr "音声オン"
 
-#: src/components/organisms/Kiosk.re.mjs:10076
+#: src/components/organisms/Kiosk.re.mjs:10428
 msgid "Start analysis"
 msgstr "分析を開始"
 
@@ -1221,43 +1283,43 @@ msgstr "分析を開始"
 msgid "Start another session"
 msgstr "別のセッションを開始"
 
-#: src/components/organisms/Kiosk.re.mjs:10076
+#: src/components/organisms/Kiosk.re.mjs:10428
 msgid "Start live session"
 msgstr "ライブセッションを開始"
 
-#: src/components/organisms/Kiosk.re.mjs:8418
+#: src/components/organisms/Kiosk.re.mjs:8725
 msgid "Start session"
 msgstr "セッションを開始"
 
-#: src/components/organisms/Kiosk.re.mjs:8418
+#: src/components/organisms/Kiosk.re.mjs:8725
 msgid "Starting…"
 msgstr "起動中…"
 
-#: src/components/organisms/Kiosk.re.mjs:10042
+#: src/components/organisms/Kiosk.re.mjs:10394
 msgid "Stream on YouTube"
 msgstr "YouTubeでストリーミング"
 
-#: src/components/organisms/Kiosk.re.mjs:3932
+#: src/components/organisms/Kiosk.re.mjs:4239
 msgid "STREAM QR"
 msgstr "配信QR"
 
-#: src/components/organisms/Kiosk.re.mjs:3627
+#: src/components/organisms/Kiosk.re.mjs:3931
 msgid "Stream to the server for processing"
 msgstr "処理のためにサーバーへストリーミング"
 
-#: src/components/organisms/Kiosk.re.mjs:3425
+#: src/components/organisms/Kiosk.re.mjs:3729
 msgid "System default camera"
 msgstr "システムデフォルトカメラ"
 
-#: src/components/organisms/Kiosk.re.mjs:10326
+#: src/components/organisms/Kiosk.re.mjs:10678
 msgid ""
-"Test clip not found — put test_challenge.mov in the dinkhunt folder (and "
+"Test clip not found — put test_challenge.mov in the tails folder (and "
 "restart nothing; it is picked up live)"
 msgstr ""
-"テストクリップが見つかりません — test_challenge.mov を dinkhunt フォルダに配"
-"置してください（再起動は不要で、即座に読み込まれます）"
+"テストクリップが見つかりません — test_challenge.mov を tails フォルダに配置し"
+"てください（再起動は不要で、即座に読み込まれます）"
 
-#: src/components/organisms/Kiosk.re.mjs:3652
+#: src/components/organisms/Kiosk.re.mjs:3956
 msgid "Test mode"
 msgstr "テストモード"
 
@@ -1265,27 +1327,35 @@ msgstr "テストモード"
 msgid "That PIN isn't right"
 msgstr "PINが正しくありません"
 
-#: src/components/organisms/Kiosk.re.mjs:4722
+#: src/components/organisms/Kiosk.re.mjs:5029
 msgid "The ball's path and its bounces drawn over the video"
 msgstr "ボールの軌道とバウンドを映像に重ねて表示"
 
-#: src/components/organisms/Kiosk.re.mjs:10188
+#: src/components/organisms/Kiosk.re.mjs:10540
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "カメラは直近のプレーを常時バッファリングし、いつでも確認できます。"
 
-#: src/components/organisms/Kiosk.re.mjs:10345
+#: src/components/organisms/Kiosk.re.mjs:10697
 msgid "The camera did not take that: {0}"
 msgstr "カメラが撮影できませんでした: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5877
+#: src/components/organisms/Kiosk.re.mjs:6184
 msgid "The camera frame could not be captured: {0}"
 msgstr "カメラ映像を取得できませんでした: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10332
+#: src/components/organisms/Kiosk.re.mjs:10684
 msgid "The camera moved — check the court's points"
 msgstr "カメラが動きました — コートのポイントを確認してください"
 
-#: src/components/organisms/Kiosk.re.mjs:8385
+#: src/components/organisms/Kiosk.re.mjs:3354
+msgid ""
+"The images are used to train and check the detectors and are kept on Pickle "
+"Tails servers. Your clips and settings stay on this device."
+msgstr ""
+"画像は検出器の学習と検証に使用され、Pickle Tailsのサーバーに保管されます。ク"
+"リップと設定はこの端末に残ります。"
+
+#: src/components/organisms/Kiosk.re.mjs:8692
 msgid "The last 20 seconds, saved with one tap."
 msgstr "直前の20秒をワンタップで保存。"
 
@@ -1297,11 +1367,11 @@ msgstr "このキオスクが検出データを送信し、コートを解析す
 msgid "The tracker can't be reached to check QR downloads."
 msgstr "トラッカーに接続できず、QRダウンロードを確認できません。"
 
-#: src/components/organisms/Kiosk.re.mjs:3618
+#: src/components/organisms/Kiosk.re.mjs:3922
 msgid "Thin client"
 msgstr "シンクライアント"
 
-#: src/components/organisms/Kiosk.re.mjs:3346
+#: src/components/organisms/Kiosk.re.mjs:3644
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
 msgstr ""
 "このブラウザはWebUSBに対応していません — このパソコンでChromeまたはEdgeをご利"
@@ -1318,7 +1388,7 @@ msgid ""
 msgstr ""
 "このトラッカーはQRダウンロード未設定です。クリップは端末に保存されます。"
 
-#: src/components/organisms/Kiosk.re.mjs:10339
+#: src/components/organisms/Kiosk.re.mjs:10691
 msgid "This video can't be played: {0}"
 msgstr "この動画は再生できません: {0}"
 
@@ -1340,19 +1410,19 @@ msgid "Track drop-shot placement and reveal landing patterns."
 msgstr "ドロップショットの配置を追跡し、着地パターンを明らかにします。"
 
 #: src/components/organisms/Kiosk.re.mjs:2901
-#: src/components/organisms/Kiosk.re.mjs:3860
+#: src/components/organisms/Kiosk.re.mjs:4167
 msgid "TRACKER"
 msgstr "トラッカー"
 
-#: src/components/organisms/Kiosk.re.mjs:3864
+#: src/components/organisms/Kiosk.re.mjs:4171
 msgid "TRACKER · STARTING…"
 msgstr "トラッカー · 起動中…"
 
-#: src/components/organisms/Kiosk.re.mjs:8331
+#: src/components/organisms/Kiosk.re.mjs:8638
 msgid "Tracker offline — {0}"
 msgstr "トラッカーがオフライン — {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:8319
+#: src/components/organisms/Kiosk.re.mjs:8626
 msgid "Tracker online"
 msgstr "トラッカーがオンライン"
 
@@ -1364,13 +1434,17 @@ msgstr "トラッカーサーバーURL"
 msgid "Turn kiosk mode off"
 msgstr "キオスクモードをオフ"
 
-#: src/components/organisms/Kiosk.re.mjs:3327
-#: src/components/organisms/Kiosk.re.mjs:3336
+#: src/components/organisms/Kiosk.re.mjs:3625
+#: src/components/organisms/Kiosk.re.mjs:3634
 msgid "Turn off"
 msgstr "オフにする"
 
-#: src/components/organisms/Kiosk.re.mjs:6635
-#: src/components/organisms/Kiosk.re.mjs:7079
+#: src/components/organisms/Kiosk.re.mjs:3465
+msgid "Turning this off also deletes any images still waiting to be sent."
+msgstr "これをオフにすると、送信待ちの画像もすべて削除されます。"
+
+#: src/components/organisms/Kiosk.re.mjs:6942
+#: src/components/organisms/Kiosk.re.mjs:7386
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -1378,15 +1452,23 @@ msgstr "元に戻す"
 msgid "Uploading your clip…"
 msgstr "クリップをアップロード中…"
 
-#: src/components/organisms/Kiosk.re.mjs:3834
+#: src/components/organisms/Kiosk.re.mjs:3515
+msgid "Version {appVersion} ({appBuild})"
+msgstr "バージョン {appVersion} ({appBuild})"
+
+#: src/components/organisms/Kiosk.re.mjs:3520
+msgid "Version unknown"
+msgstr "バージョン不明"
+
+#: src/components/organisms/Kiosk.re.mjs:4141
 msgid "VIDEO ENDED"
 msgstr "動画終了"
 
-#: src/components/organisms/Kiosk.re.mjs:7422
+#: src/components/organisms/Kiosk.re.mjs:7729
 msgid "Video playback"
 msgstr "動画再生"
 
-#: src/components/organisms/Kiosk.re.mjs:7351
+#: src/components/organisms/Kiosk.re.mjs:7658
 msgid "Video position"
 msgstr "再生位置"
 
@@ -1394,7 +1476,7 @@ msgstr "再生位置"
 msgid "VIEWING URL"
 msgstr "視聴URL"
 
-#: src/components/organisms/Kiosk.re.mjs:3323
+#: src/components/organisms/Kiosk.re.mjs:3621
 msgid "waiting for a card"
 msgstr "カードを待機中"
 
@@ -1402,24 +1484,34 @@ msgstr "カードを待機中"
 msgid "Waiting to upload…"
 msgstr "アップロード待機中…"
 
-#: src/components/organisms/Kiosk.re.mjs:8393
+#: src/components/organisms/Kiosk.re.mjs:8700
 msgid "Was it in? The last 8 seconds with every bounce marked."
 msgstr "イン？アウト？直近8秒をバウンド位置付きで表示。"
 
-#: src/components/organisms/Kiosk.re.mjs:4244
+#: src/components/organisms/Kiosk.re.mjs:4551
 msgid "What gets kept of each rally."
 msgstr "各ラリーで残す範囲。"
 
-#: src/components/organisms/Kiosk.re.mjs:3525
+#: src/components/organisms/Kiosk.re.mjs:3829
 msgid ""
 "While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
 msgstr ""
 "自動ラリーがオンの間、トラッカーが終了したラリーはクリップとして保存されま"
 "す。"
 
-#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:5025
 msgid "With ball trails"
 msgstr "ボールの軌跡つき"
+
+#: src/components/organisms/Kiosk.re.mjs:3347
+msgid ""
+"With your permission, this app sends a few still images to Pickle Tails to "
+"train its court and ball detectors. Never video. You can change this any "
+"time in Settings → Privacy."
+msgstr ""
+"ご許可いただくと、このアプリはコート検出器とボール検出器の学習のために静止画"
+"をいくつかPickle Tailsに送信します。動画は送信しません。設定 → プライバシーで"
+"いつでも変更できます。"
 
 #: src/components/organisms/Kiosk.re.mjs:2566
 msgid "Works until {0}"

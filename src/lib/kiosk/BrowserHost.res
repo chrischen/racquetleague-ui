@@ -1,6 +1,6 @@
-// The website's kiosk host (KioskHost; apps/HOST.md in the dinkhunt repo): the
+// The website's kiosk host (KioskHost; apps/HOST.md in the tails repo): the
 // camera through getUserMedia, the WebCodecs rolling buffer (CaptureSession),
-// and the dinkhunt analysis sidecar (DinkHunt) for the court, the live heat
+// and the tails analysis sidecar (Tails) for the court, the live heat
 // stream and the Challenge — the session Kiosk.res used to run itself.
 open KioskHost
 
@@ -391,14 +391,14 @@ let court: court = {
   track: None,
   suggest: async frame =>
     switch frame {
-    | Some(blob) => await DinkHunt.suggestCourt(blob)
+    | Some(blob) => await Tails.suggestCourt(blob)
     | None => Error("no camera frame to detect on")
     },
   preview: (~width, ~height, ~corners, ~frame) =>
-    DinkHunt.previewKioskCourt(~width, ~height, ~corners, ~frame?),
+    Tails.previewKioskCourt(~width, ~height, ~corners, ~frame?),
   confirm: (~width, ~height, ~corners, ~frame) =>
-    DinkHunt.setKioskCourt(~width, ~height, ~corners, ~frame?),
-  file: DinkHunt.kioskCourtFile,
+    Tails.setKioskCourt(~width, ~height, ~corners, ~frame?),
+  file: Tails.kioskCourtFile,
 }
 
 // ── A session ───────────────────────────────────────────────────────────────
@@ -464,7 +464,7 @@ let start = async (options: startOptions): result<session, startError> => {
   // when the answer arrives appended the reply latency as dead tail and —
   // capped at the ring's 20 s — cut long rallies' starts: the heated moment.)
   // The clip carries a debug record so the review can replay the heat.
-  let saveAutoClip = async (session: CaptureSession.t, span: DinkHunt.clipSpan) => {
+  let saveAutoClip = async (session: CaptureSession.t, span: Tails.clipSpan) => {
     let decidedAt = performanceNow() /. 1000.
     switch await session.takeClip(~range=(span.start, span.end)) {
     | Ok(result) => {
@@ -497,10 +497,10 @@ let start = async (options: startOptions): result<session, startError> => {
     clip: clip,
     ~streamId,
     ~videoTrack: CaptureSession.videoTrack,
-    ~focus: array<DinkHunt.bounce> => option<int>,
+    ~focus: array<Tails.bounce> => option<int>,
   ): challenge => {
     let (nativeW, nativeH) = (videoTrack.width, videoTrack.height)
-    switch await DinkHunt.challengeStreamAnalysis(
+    switch await Tails.challengeStreamAnalysis(
       ~session=streamId,
       ~start=result.startSeconds,
       ~end_=result.startSeconds +. result.durationSeconds,
@@ -569,7 +569,7 @@ let start = async (options: startOptions): result<session, startError> => {
 
   // The rallies a reply reports: each one ended reviewed and kept as
   // Auto-Rallies wants; where the rally in play started (Check call's span).
-  let keepRallies = async (session: CaptureSession.t, reply: DinkHunt.streamReply, ~streamId) => {
+  let keepRallies = async (session: CaptureSession.t, reply: Tails.streamReply, ~streamId) => {
     let rallies = RallyTake.ofReply(reply)
     inPlayStart :=
       reply.rally
@@ -597,13 +597,13 @@ let start = async (options: startOptions): result<session, startError> => {
   }
 
   // Everything a reply asks of the host, in order.
-  let consume = async (session: CaptureSession.t, reply: DinkHunt.streamReply, ~streamId) =>
+  let consume = async (session: CaptureSession.t, reply: Tails.streamReply, ~streamId) =>
     await keepRallies(session, reply, ~streamId)
 
   // One segment to the live stream, cropped like a Challenge; acts on the reply.
   let uploadSegment = async (session: CaptureSession.t, seg: CaptureSession.segment) => {
     let crop = courtCrop(~width=seg.segmentWidth, ~height=seg.segmentHeight)
-    switch await DinkHunt.streamSegment(
+    switch await Tails.streamSegment(
       seg.segmentBlob,
       ~session=streamSessionId.contents,
       ~t0=seg.segmentStartSeconds,
@@ -751,7 +751,7 @@ let start = async (options: startOptions): result<session, startError> => {
       switch KioskCourt.loadStoredPlaced(~view, ~width, ~height) {
       | Some(placed) => {
           let p = KioskCourt.solvePayload(placed, ~nativeW=width, ~nativeH=height)
-          switch await DinkHunt.setKioskCourt(~width=p.width, ~height=p.height, ~corners=p.corners, ~frame=p.frame) {
+          switch await Tails.setKioskCourt(~width=p.width, ~height=p.height, ~corners=p.corners, ~frame=p.frame) {
           | Ok(_) => ()
           | Error(message) => Js.Console.warn2("[kiosk] stored court not sent:", message)
           }
@@ -917,11 +917,11 @@ let start = async (options: startOptions): result<session, startError> => {
     if options.testMode {
       // Fixed test clip: fetch it for playback, analyze it BY NAME on the
       // server (it already holds the file — nothing to upload).
-      switch await DinkHunt.fetchTestClip() {
+      switch await Tails.fetchTestClip() {
       | Ok(blobData) => {
           let url = CaptureSession.createObjectURL(blobData)
-          let duration = await DinkHunt.urlDuration(url)
-          let analysis = await DinkHunt.testChallengeAnalysis()
+          let duration = await Tails.urlDuration(url)
+          let analysis = await Tails.testChallengeAnalysis()
           let clip = {
             url,
             view: currentView(),
@@ -991,7 +991,7 @@ let start = async (options: startOptions): result<session, startError> => {
             let crop =
               result.encoded->Option.flatMap(enc => courtCrop(~width=enc.width, ~height=enc.height))
             let (bounces, paths, frameW, frameH, fps, error) = if streamLive {
-              switch await DinkHunt.challengeStreamAnalysis(
+              switch await Tails.challengeStreamAnalysis(
                 ~session=streamSessionId.contents,
                 ~start=result.startSeconds,
                 ~end_=result.startSeconds +. result.durationSeconds,
@@ -1010,7 +1010,7 @@ let start = async (options: startOptions): result<session, startError> => {
               switch analysisBlob {
               | Error(message) => ([], [], nativeW, nativeH, 30., Some("crop failed: " ++ message))
               | Ok(blob) =>
-                switch await DinkHunt.challengeBounces(blob) {
+                switch await Tails.challengeBounces(blob) {
                 | Ok((_upload, a)) => {
                     let a = reprojectAnalysis(a, crop)
                     (a.bounces, a.paths, nativeW, nativeH, a.fps, None)
@@ -1120,7 +1120,7 @@ let start = async (options: startOptions): result<session, startError> => {
 
 // The analysis sidecar answering, and the court stored in this browser.
 let health = async (): health => {
-  service: (await DinkHunt.healthz())->Result.map(() => {version: None, devAttest: false}),
+  service: (await Tails.healthz())->Result.map(() => {version: None, devAttest: false}),
   court: switch KioskCourt.storedFrameSize(~view=KioskCourt.CameraView("")) {
   | Some((width, height)) => CourtOnFile({width, height})
   | None => NoCourt

@@ -1,4 +1,4 @@
-// The apps' bundle: kiosk-app.html → dist/kiosk-app/index.html (dinkhunt
+// The apps' bundle: kiosk-app.html → dist/kiosk-app/index.html (tails
 // apps/kiosk copies it into its web view assets). Same plugins as the website;
 // served on 5174 in development, which the app's devUrl points at.
 import { renameSync } from "node:fs";

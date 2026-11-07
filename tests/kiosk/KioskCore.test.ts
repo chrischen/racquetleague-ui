@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import * as FrameTimeline from "../../src/lib/capture/FrameTimeline.re.mjs";
 
 // The kiosk units' answers from the one implementation the native apps call
-// (dinkhunt native/kiosk-core, `kiosk_fixtures`, which keeps this copy current):
+// (tails native/kiosk-core, `kiosk_fixtures`, which keeps this copy current):
 // this page's ports must give the same. A browser lands a frame mid-interval
 // (FrameTimeline.showFrame), so the `midInterval` half of the steps is ours.
 const fixture = JSON.parse(readFileSync(join(process.cwd(), "tests/kiosk/fixtures/kiosk_core.json"), "utf8"));

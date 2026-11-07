@@ -1,8 +1,8 @@
 // The kiosk UI's contract with the platform under it (apps/HOST.md in the
-// dinkhunt repo). The UI (Kiosk.res, KioskCourtCalib.res) is the one source
+// tails repo). The UI (Kiosk.res, KioskCourtCalib.res) is the one source
 // of truth for screens and flows; a host owns everything platform-specific:
 // - BrowserHost: the website — getUserMedia, the WebCodecs rolling buffer
-//   (CaptureSession), the dinkhunt analysis sidecar for the court, the live
+//   (CaptureSession), the tails analysis sidecar for the court, the live
 //   heat stream and the Challenge.
 // - the apps' Tauri host (to come): the native camera and encoder ring, the
 //   on-device detector, the Rust tracker in-process or the cloud tracker.
@@ -134,13 +134,13 @@ type deviceExport = {
 // confirmed).
 type challenge = {
   clip: clip,
-  bounces: array<DinkHunt.bounce>,
+  bounces: array<Tails.bounce>,
   // Overlay data (empty when analysis failed): per-shot ball paths in clip
   // pixels + the clip's native frame size the pixel space refers to.
-  paths: array<array<DinkHunt.pathPoint>>,
+  paths: array<array<Tails.pathPoint>>,
   // Paddle contacts made from inside a kitchen over the clip (empty where the
   // host cannot tell, or Kitchen contacts is off).
-  kitchen: array<DinkHunt.kitchenHit>,
+  kitchen: array<Tails.kitchenHit>,
   frameW: int,
   frameH: int,
   fps: float,
@@ -151,7 +151,7 @@ type challenge = {
 }
 
 // A rally's last bounce (by time): the one a call is about.
-let lastBounce = (bounces: array<DinkHunt.bounce>): option<int> =>
+let lastBounce = (bounces: array<Tails.bounce>): option<int> =>
   bounces->Array.reduceWithIndex(None, (best, b, i) =>
     switch best {
     | Some(j) if (bounces->Array.getUnsafe(j)).t >= b.t => best
@@ -239,9 +239,9 @@ type challengeError =
 // that clip was cropped to the court's analysis region, shift them back into
 // the full frame the Challenge player overlays.
 let reprojectAnalysis = (
-  a: DinkHunt.challengeAnalysis,
+  a: Tails.challengeAnalysis,
   crop: option<ClipCrop.rect>,
-): DinkHunt.challengeAnalysis =>
+): Tails.challengeAnalysis =>
   switch crop {
   | None => a
   | Some(r) => {
@@ -260,10 +260,10 @@ let reprojectAnalysis = (
           footprint: b.footprint->Array.map(shift),
         }),
         paths: a.paths->Array.map(path =>
-          path->Array.map((pt: DinkHunt.pathPoint) => {...pt, x: pt.x +. dx, y: pt.y +. dy})
+          path->Array.map((pt: Tails.pathPoint) => {...pt, x: pt.x +. dx, y: pt.y +. dy})
         ),
         kitchen: ?a.kitchen->Option.map(ks =>
-          ks->Array.map((k: DinkHunt.kitchenHit) => {...k, pixel: shift(k.pixel)})
+          ks->Array.map((k: Tails.kitchenHit) => {...k, pixel: shift(k.pixel)})
         ),
       }
     }
@@ -291,24 +291,24 @@ type court = {
   // frame as the camera moves (each still then says where they went); none
   // stops. None: a host that does not follow.
   track: option<array<trackedPoint> => unit>,
-  suggest: option<DinkHunt.frameBlob> => promise<result<DinkHunt.courtSuggestion, string>>,
+  suggest: option<Tails.frameBlob> => promise<result<Tails.courtSuggestion, string>>,
   preview: (
     ~width: int,
     ~height: int,
-    ~corners: array<DinkHunt.courtCorner>,
-    ~frame: option<DinkHunt.courtFrame>,
-  ) => promise<result<DinkHunt.courtResult, string>>,
+    ~corners: array<Tails.courtCorner>,
+    ~frame: option<Tails.courtFrame>,
+  ) => promise<result<Tails.courtResult, string>>,
   confirm: (
     ~width: int,
     ~height: int,
-    ~corners: array<DinkHunt.courtCorner>,
-    ~frame: option<DinkHunt.courtFrame>,
-  ) => promise<result<DinkHunt.courtResult, string>>,
+    ~corners: array<Tails.courtCorner>,
+    ~frame: option<Tails.courtFrame>,
+  ) => promise<result<Tails.courtResult, string>>,
   file: (
     ~width: int,
     ~height: int,
-    ~corners: array<DinkHunt.courtCorner>,
-  ) => promise<result<DinkHunt.courtFile, string>>,
+    ~corners: array<Tails.courtCorner>,
+  ) => promise<result<Tails.courtFile, string>>,
 }
 
 // ── A session ───────────────────────────────────────────────────────────────
@@ -343,7 +343,7 @@ type events = {
   onPreview: preview => unit, // at start and whenever the feed changes (camera switch)
   onStatus: option<CaptureSession.status> => unit, // the rolling buffer; None = clipping unavailable
   onClippingReady: bool => unit,
-  onHeat: option<DinkHunt.streamReply> => unit, // the tracker's readings; None when the stream resets
+  onHeat: option<Tails.streamReply> => unit, // the tracker's readings; None when the stream resets
   onStreamError: option<string> => unit,
   onRallyClip: clip => unit, // a rally Auto-Rallies keeps, cut by the host from its buffer
   onRallyReview: challenge => unit, // a rally the tracker ended, cut and analysed (Check call's list)

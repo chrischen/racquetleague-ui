@@ -1,4 +1,4 @@
-// The apps' bundle (dinkhunt apps/kiosk loads it in a Tauri web view): the
+// The apps' bundle (tails apps/kiosk loads it in a Tauri web view): the
 // kiosk alone, outside the website's router, server and relay. English for
 // now; the catalogs are the same ones Storybook loads.
 import * as React from "react";

@@ -320,6 +320,6 @@ export const SidecarOffline: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Confirm court (6 anchored)" }));
-    await expect(await canvas.findByText("dinkhunt server unreachable at http://localhost:3003")).toBeVisible();
+    await expect(await canvas.findByText("tails server unreachable at http://localhost:3003")).toBeVisible();
   },
 };

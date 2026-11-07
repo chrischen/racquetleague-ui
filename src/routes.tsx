@@ -27,7 +27,7 @@ const mainRoutes: RouteObject[] =
       handle: "src/components/routes/MessageThreadRoute.gen.tsx",
     },
     {
-      // A court kiosk clip's QR download (dinkhunt apps/PROTOCOL.md §6): the
+      // A court kiosk clip's QR download (tails apps/PROTOCOL.md §6): the
       // QR code holds www.pkuru.com/c/<share id>.
       path: "c/:shareId",
       lazy: () => import("./components/routes/ClipShareRoute.gen"),

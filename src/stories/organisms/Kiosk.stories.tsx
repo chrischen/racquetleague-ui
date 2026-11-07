@@ -5,7 +5,7 @@ import { make as KioskStory } from "./KioskStory.gen";
 
 // COURTSIDE.AI, the full-screen courtside camera kiosk: pick a live game or
 // an analysis mode, start the camera, then clip rallies, run a Challenge
-// (bounce detection by the dinkhunt sidecar) or end an analysis for its
+// (bounce detection by the tails sidecar) or end an analysis for its
 // result. The kiosk takes no props, so each story sets up its surroundings
 // and clicks through to a state:
 // - camera: "granted" hands out a synthetic court camera (a canvas stream,
@@ -550,7 +550,7 @@ export const ChallengeSidecarOffline: Story = {
     await waitFor(() => expect(challenge).toBeEnabled(), { timeout: 15000 });
     await userEvent.click(challenge);
     await expect(
-      await canvas.findByText("dinkhunt server unreachable at http://localhost:3003", {}, { timeout: 20000 }),
+      await canvas.findByText("tails server unreachable at http://localhost:3003", {}, { timeout: 20000 }),
     ).toBeVisible();
   },
 };

@@ -231,7 +231,7 @@ type placedAnchor = {name: string, x: float, y: float, state?: string}
 let anchoredState = "anchored"
 let occludedState = "occluded"
 let restoredState = "restored"
-// Placed by the court detector's suggestion (DinkHunt.suggestCourt) and not
+// Placed by the court detector's suggestion (Tails.suggestCourt) and not
 // re-checked: feeds the solve, labels as derived, until kept or dragged.
 let autoState = "auto"
 let stateOf = (a: placedAnchor) => a.state->Option.getOr(anchoredState)
@@ -602,15 +602,15 @@ let cropRegion = (placed: array<placedAnchor>, nativeW: int, nativeH: int): opti
 type solvePayload = {
   width: int,
   height: int,
-  corners: array<DinkHunt.courtCorner>,
+  corners: array<Tails.courtCorner>,
   offset: (float, float),
   // the crop's place in the full frame: the server's optical-centre estimate
-  frame: DinkHunt.courtFrame,
+  frame: Tails.courtFrame,
 }
 
 let solvePayload = (placed: array<placedAnchor>, ~nativeW: int, ~nativeH: int): solvePayload => {
   let corners =
-    placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y, state: stateOf(a)})
+    placed->Array.map((a): Tails.courtCorner => {name: a.name, x: a.x, y: a.y, state: stateOf(a)})
   switch cropRegion(placed, nativeW, nativeH) {
   | Some(r) => {
       width: r.width,
@@ -657,7 +657,7 @@ let payloadKey = (p: solvePayload) =>
   ->Array.join(";")
 
 // ── Lens-corrected reprojection ──────────────────────────────────────────────
-// The server's solved camera (DinkHunt.kioskCamera) projects any court point
+// The server's solved camera (Tails.kioskCamera) projects any court point
 // onto the WARPED frame — the same model tools/graphql_server.KioskCamera
 // documents and lib.lens.distort_points applies:
 //   c = M·(x, y, 0) + t;  u = K·c / c_z;  warped = distort(u; lensK, k1)
@@ -680,7 +680,7 @@ let mat3 = (m: array<float>, (x, y, z): (float, float, float)): (float, float, f
 // warp (k1 < 0) r·(1 + k1·r²) turns back past r² = 1/(3|k1|): points out
 // there "fold" INTO the frame at wrong positions — exactly the clipped
 // off-screen corners — so they are reported as not visible.
-let lensProject = (cam: DinkHunt.kioskCamera, (wx, wy): (float, float)): option<(float, float)> => {
+let lensProject = (cam: Tails.kioskCamera, (wx, wy): (float, float)): option<(float, float)> => {
   let (cx, cy, cz) = mat3(cam.m, (wx, wy, 0.))
   let t = Array.getUnsafe(cam.t, _)
   let (cx, cy, cz) = (cx +. t(0), cy +. t(1), cz +. t(2))
@@ -706,7 +706,7 @@ let lensProject = (cam: DinkHunt.kioskCamera, (wx, wy): (float, float)): option<
 // A court segment as warped-pixel polylines (split where points leave the
 // model's valid range), shifted by `offset` into the native frame.
 let lensPolylines = (
-  cam: DinkHunt.kioskCamera,
+  cam: Tails.kioskCamera,
   ~offset: (float, float),
   (wa, wb): ((float, float), (float, float)),
 ): array<array<(float, float)>> => {

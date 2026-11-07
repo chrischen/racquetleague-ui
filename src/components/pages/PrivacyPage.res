@@ -4,7 +4,7 @@
 // Store listing and the app's Settings → Privacy open. Plain copy, one message
 // per paragraph so every locale can be translated; where a translation
 // differs, the English applies (said on the page). What it states is the
-// app's behaviour in dinkhunt apps/PROTOCOL.md (§3 court labels, §5 contact
+// app's behaviour in tails apps/PROTOCOL.md (§3 court labels, §5 contact
 // crops, §6 QR downloads) — change both together.
 
 open StaticDoc

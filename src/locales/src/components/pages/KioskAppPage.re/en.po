@@ -1562,7 +1562,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:10678
-msgid "Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)"
+msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3956

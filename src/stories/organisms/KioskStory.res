@@ -29,7 +29,7 @@ let withSavedVideo = (host: KioskHost.t): KioskHost.t => {
   pickVideo: Some(async () => Some(({name: "rally.mp4", uri: objectUrl(await testClip())}: KioskHost.savedVideo))),
 }
 
-@new external makeBlob: array<string> => DinkHunt.frameBlob = "Blob"
+@new external makeBlob: array<string> => Tails.frameBlob = "Blob"
 
 let withNativePreview = (host: KioskHost.t): KioskHost.t => {
   ...host,
@@ -42,7 +42,7 @@ let withNativePreview = (host: KioskHost.t): KioskHost.t => {
     ...host.court,
     still: Some(async () => Ok(courtStill())),
     // The app's detector runs on its own still; the sidecar stand-in answers any frame.
-    suggest: async _ => await DinkHunt.suggestCourt(makeBlob(["still"])),
+    suggest: async _ => await Tails.suggestCourt(makeBlob(["still"])),
   },
 }
 

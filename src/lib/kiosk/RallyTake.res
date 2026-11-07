@@ -12,11 +12,11 @@ let us = seconds => seconds *. 1_000_000.
 
 // The reply's rallies: the one in play (its kept span so far) and those that ended.
 type rallies = {
-  inPlay: option<DinkHunt.clipSpan>,
-  ended: array<DinkHunt.endedRally>,
+  inPlay: option<Tails.clipSpan>,
+  ended: array<Tails.endedRally>,
 }
 
-let ofReply = (reply: DinkHunt.streamReply): rallies => {
+let ofReply = (reply: Tails.streamReply): rallies => {
   inPlay: reply.rally
   ->Option.flatMap(rally => rally->Js.Nullable.toOption)
   ->Option.flatMap(rally => rally.keep),
@@ -39,11 +39,11 @@ let want = (take: t, rallies: rallies): option<want> =>
     afterUs: take.held->Array.last->Option.mapOr(neg_infinity, gop => gop.startUs),
   })
 
-let overlaps = (gop: CaptureSession.gop, span: DinkHunt.clipSpan) =>
+let overlaps = (gop: CaptureSession.gop, span: Tails.clipSpan) =>
   gop.endUs > us(span.start) && gop.startUs < us(span.end)
 
 // A rally that ended, with its footage.
-type ended = {rally: DinkHunt.endedRally, gops: array<CaptureSession.gop>}
+type ended = {rally: Tails.endedRally, gops: array<CaptureSession.gop>}
 
 // Fold the GOPs taken for a reply: each ended rally gets the footage of its
 // kept span; the rally in play's stays held.

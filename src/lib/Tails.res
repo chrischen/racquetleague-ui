@@ -1,5 +1,5 @@
-// Client for the dinkhunt analysis server (tools/graphql_server.py in the
-// dinkhunt repo) — assumed to run on the same machine as the kiosk for now.
+// Client for the tails analysis server (tools/graphql_server.py in the
+// tails repo) — assumed to run on the same machine as the kiosk for now.
 //
 //   POST /clips     spools a muxed MP4 from the kiosk's rolling buffer and
 //                   returns its repo-relative path (plus whether a court
@@ -49,7 +49,7 @@ let uploadClip = async (blob: CaptureSession.blob): result<clipUpload, string> =
       Error("clip upload failed (" ++ response->status->Int.toString ++ ")")
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // Whether the server answers (GET /healthz).
@@ -58,7 +58,7 @@ let healthz = async (): result<unit, string> =>
     let response = await fetch(base ++ "/healthz", {"method": "GET"})
     response->ok ? Ok() : Error("health check failed (" ++ response->status->Int.toString ++ ")")
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // The court detector's suggestion for a camera frame (tools/graphql_server.py
@@ -89,7 +89,7 @@ let suggestCourt = async (frame: frameBlob): result<courtSuggestion, string> =>
       Error("court suggestion failed (" ++ response->status->Int.toString ++ ")")
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 let groundBounces = async (video: string): result<array<bounce>, string> =>
@@ -114,7 +114,7 @@ let groundBounces = async (video: string): result<array<bounce>, string> =>
       }
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // ── Challenge analysis (bounces + the analyze.py-style overlay data) ─────────
@@ -174,7 +174,7 @@ let challengeAnalysis = async (video: string): result<challengeAnalysis, string>
       }
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // The kiosk's one-call flow: spool the buffer clip, then analyze it.
@@ -287,7 +287,7 @@ let courtRequestOnce = async (
       }
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // With the full-frame arguments first; an analysis server that predates them
@@ -361,7 +361,7 @@ let kioskCourtFile = async (~width: int, ~height: int, ~corners: array<courtCorn
       }
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 // ── Test mode (fixed clip, no camera needed) ─────────────────────────────────
@@ -397,10 +397,10 @@ let fetchTestClip = async (): result<CaptureSession.blob, string> =>
     if response->ok {
       Ok(await response->blob)
     } else {
-      Error("No test clip on the server — put test_challenge.mov in the dinkhunt repo root.")
+      Error("No test clip on the server — put test_challenge.mov in the tails repo root.")
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 let testChallengeAnalysis = (): promise<result<challengeAnalysis, string>> =>
@@ -467,7 +467,7 @@ let streamSegment = async (
       Error(body.error)
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 
 type challengeStreamGqlData = {challengeStream: challengeAnalysis}
@@ -503,6 +503,6 @@ let challengeStreamAnalysis = async (~session: string, ~start: float, ~end_: flo
       }
     }
   } catch {
-  | _ => Error("dinkhunt server unreachable at " ++ base)
+  | _ => Error("tails server unreachable at " ++ base)
   }
 

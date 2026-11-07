@@ -8,7 +8,7 @@
 //   (canvas.captureStream), plus an encoder that renders the same rally into
 //   a short video file;
 // - a stand-in for navigator.mediaDevices that hands out that stream;
-// - a stand-in for the dinkhunt analysis sidecar (the kiosk's localhost:3003
+// - a stand-in for the tails analysis sidecar (the kiosk's localhost:3003
 //   server) that answers the kiosk's fetches with fixture data, so a story
 //   can never reach (or reconfigure) a real sidecar;
 // - a stand-in for the Google Places SDK (window.google.maps.places plus the
@@ -385,11 +385,11 @@ let storedAnchors = (~camera: camera, names: array<(string, (float, float))>) =>
 
 /** What the court detector would suggest for the baseline camera: every
  landmark it sees, on the fitted court, in the `auto` state. */
-let suggestedCourt = (): DinkHunt.courtSuggestion => {
+let suggestedCourt = (): Tails.courtSuggestion => {
   let scene = makeScene(~camera=baselineCamera)
   let points =
     KioskCourtCalib.anchors->Array.filterMap(((name, _)) =>
-      project(scene, KioskCourtCalib.worldOf(name))->Option.map(((x, y)): DinkHunt.suggestedCorner => {
+      project(scene, KioskCourtCalib.worldOf(name))->Option.map(((x, y)): Tails.suggestedCorner => {
         name,
         x,
         y,
@@ -409,7 +409,7 @@ let suggestedCourt = (): DinkHunt.courtSuggestion => {
   }
 }
 
-let noSuggestion = (): DinkHunt.courtSuggestion => {
+let noSuggestion = (): Tails.courtSuggestion => {
   ok: true,
   found: false,
   confidence: "low",
@@ -555,7 +555,7 @@ let useCameraAccess = (~builtIn=false, access: cameraAccess) =>
     )
   )
 
-// ── A stand-in for the dinkhunt analysis sidecar ─────────────────────────────
+// ── A stand-in for the tails analysis sidecar ─────────────────────────────
 
 /** How the sidecar answers: `#online` with fixture results; `#offline` as if
  nothing listens on :3003; `#rejectsCourt` refuses a calibration;
@@ -824,7 +824,7 @@ let installSidecar: (
   unit => promise<blob>,
   bool => JSON.t,
   courtAnswer,
-  DinkHunt.courtSuggestion,
+  Tails.courtSuggestion,
   (~last: float, ~now: float, ~threshold: float) => JSON.t,
   (~start: float, ~end_: float) => JSON.t,
 ) => unit => unit = %raw(`
@@ -887,7 +887,7 @@ let installSidecar: (
 let useSidecar = (mode: sidecar) =>
   useInstalled(() =>
     installSidecar(
-      DinkHunt.base,
+      Tails.base,
       (mode :> string),
       testClip,
       withBounces => clipAnalysis(~withBounces),

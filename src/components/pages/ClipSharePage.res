@@ -1,7 +1,7 @@
 %%raw("import { t } from '@lingui/macro'")
 
 // The page a court kiosk clip's QR code opens (www.pkuru.com/c/<share id>;
-// dinkhunt apps/PROTOCOL.md §6): the clip, and Save — the phone's share sheet
+// tails apps/PROTOCOL.md §6): the clip, and Save — the phone's share sheet
 // (Save Video) where the browser can share a file, a download otherwise. The
 // clip's links come from the kiosk tracker, signed afresh on each visit
 // (GET /tails/v1/clips/<id>). The clip is fetched once and played from memory

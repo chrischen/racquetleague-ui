@@ -101,7 +101,7 @@ let toVideo = (timeline: t, analysisTime: float): float =>
 
 // The video time that shows frame ``k``: the MIDDLE of its display interval.
 // Browsers present the PREVIOUS frame for a seek that lands exactly on a
-// frame's timestamp (measured in WebKit and Chromium — dinkhunt
+// frame's timestamp (measured in WebKit and Chromium — tails
 // apps/tauri-spike), so seeking to the timestamp itself showed the frame
 // before and left the overlay a frame ahead of the picture.
 let showFrame = (timeline: t, k: int): float =>

@@ -190,9 +190,9 @@ export async function createServer(
     );
   }
 
-  // DinkHunt labeler UI — a prebuilt bundle linked in at image build time
+  // Tails labeler UI — a prebuilt bundle linked in at image build time
   // (scripts/copy-labeler-dist.sh -> labeler-dist/, gitignored; the labeler
-  // project itself stays isolated in ../dinkhunt). Mounted BEFORE the SSR
+  // project itself stays isolated in ../tails). Mounted BEFORE the SSR
   // catch-all so /labeler never falls through to the router. Its API is the
   // separate labeler service at /labeler-api; auth is the same-origin
   // better-auth cookie, so no token setup for browser users.

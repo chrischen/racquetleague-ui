@@ -194,7 +194,7 @@ let isKeyClick: ReactEvent.Mouse.t => bool = %raw(`e => e.detail === 0`)
 // One JPEG of the live frame at the video's own size, for the court detector:
 // waits (up to ~2 s of animation frames) for the element to have decoded a
 // frame, then hands back null when it never does or encoding fails.
-let grabFrame: (Dom.element, Nullable.t<DinkHunt.frameBlob> => unit) => unit = %raw(`
+let grabFrame: (Dom.element, Nullable.t<Tails.frameBlob> => unit) => unit = %raw(`
   (video, done) => {
     let tries = 0;
     const go = () => {
@@ -229,7 +229,7 @@ type status = Idle | Saving | Failed(string)
 // The live lens preview (the server's non-saving solve of the current
 // anchors), tagged with the payload it was solved from.
 type previewOutcome =
-  | Solved(DinkHunt.kioskCamera, string) // camera, server message
+  | Solved(Tails.kioskCamera, string) // camera, server message
   | Rejected(string) // the server refused these anchors
   | Unavailable(string) // server down / too old / no camera
 type preview = {key: string, offset: (float, float), outcome: previewOutcome}
@@ -837,7 +837,7 @@ let make = (
   } else {
     let need = lensAnchorsNeeded - anchored
     let latest = preview->Option.flatMap(p => p.key == currentKey ? Some(p.outcome) : None)
-    let fitPx = (camera: DinkHunt.kioskCamera) => Float.toFixed(camera.rmsPx, ~digits=1) ++ " px"
+    let fitPx = (camera: Tails.kioskCamera) => Float.toFixed(camera.rmsPx, ~digits=1) ++ " px"
     Some(
       switch (need > 0, isDragging || previewPending, latest) {
       | (true, _, _) => (

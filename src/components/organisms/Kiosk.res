@@ -6,13 +6,13 @@ open Util
 // The kiosk runs full screen on a courtside touch device and has two session
 // categories:
 // - Live game: rolling capture with mid-game actions (clip last rally,
-//   Challenge — bounce detection over the buffer via the dinkhunt analysis
+//   Challenge — bounce detection over the buffer via the tails analysis
 //   server) and optional YouTube streaming with a viewer QR code.
 // - Analysis: pick a mode (drop shot placement, serve speed), capture, then
 //   end the session to view the result.
 //
 // Real today: the camera feed, the rolling-buffer clip extraction
-// (lib/capture), the Challenge flow (DinkHunt.res -> localhost analysis
+// (lib/capture), the Challenge flow (Tails.res -> localhost analysis
 // server), and court calibration (KioskCourtCalib). Still mock shells:
 // analysis results and YouTube streaming — marked with TODO(kiosk).
 
@@ -881,7 +881,7 @@ module ChallengeScreen = {
   // The ball's overlay position at time ``t``: the path segment containing
   // ``t``, linearly interpolated (paths are 30Hz samples of the fitted arcs,
   // so lerp error is sub-pixel).
-  let ballAt = (paths: array<array<DinkHunt.pathPoint>>, t: float): option<(float, float)> =>
+  let ballAt = (paths: array<array<Tails.pathPoint>>, t: float): option<(float, float)> =>
     paths
     ->Array.find(path =>
       switch (path->Array.get(0), path->Array.get(path->Array.length - 1)) {
@@ -925,9 +925,9 @@ module ChallengeScreen = {
     @react.component
     let make = (
       ~label: string,
-      ~bounces: array<DinkHunt.bounce>,
-      ~at: DinkHunt.bounce => float, // a bounce's time in the video
-      ~kitchen: array<DinkHunt.kitchenHit>,
+      ~bounces: array<Tails.bounce>,
+      ~at: Tails.bounce => float, // a bounce's time in the video
+      ~kitchen: array<Tails.kitchenHit>,
       ~toVideo: float => float, // an analysis time in the video
       ~duration: float,
       ~now: float,
@@ -1115,9 +1115,9 @@ module ChallengeScreen = {
     // ball go through this mapping so they stay on the actual frame.
     let timeline = FrameTimeline.make(~frameTimes=challenge.clip.frameTimes, ~fps=challenge.fps)
     let toVideo = t => timeline->FrameTimeline.toVideo(t)
-    let bounceAt = (bounce: DinkHunt.bounce) => toVideo(bounce.t)
+    let bounceAt = (bounce: Tails.bounce) => toVideo(bounce.t)
     let selectedBounce = selected->Option.flatMap(i => challenge.bounces->Array.get(i))
-    let windowOf = (bounce: DinkHunt.bounce) => (
+    let windowOf = (bounce: Tails.bounce) => (
       Math.max(0., toVideo(bounce.t -. loopHalf)),
       Math.min(duration, toVideo(bounce.t +. loopHalf)),
     )
@@ -1194,7 +1194,7 @@ module ChallengeScreen = {
       el->play->ignore
     }
 
-    let retargetZoom = (bounce: DinkHunt.bounce) =>
+    let retargetZoom = (bounce: Tails.bounce) =>
       switch playerRef.current->Nullable.toOption {
       | Some(el) => {
           let x = bounce.pixel->Array.get(0)->Option.getOr(0.)
@@ -3049,7 +3049,7 @@ module LiveHud = {
     ~tracking: bool,
     ~autoRallies: bool,
     ~kept: int,
-    ~heat: option<DinkHunt.streamReply>,
+    ~heat: option<Tails.streamReply>,
     ~streamError: option<string>,
     ~streamingEnabled: bool,
     ~elapsed: int,
@@ -3540,7 +3540,7 @@ module LiveControls = {
 
 // Saving a clip keeps its court calibration beside it as `<name>.court.pkl` —
 // the confirmed kiosk anchors solved for the clip's own frame
-// (DinkHunt.kioskCourtFile) — so offline tools (tools/ball_trails.py,
+// (Tails.kioskCourtFile) — so offline tools (tools/ball_trails.py,
 // shotfinder.py) find the calibration next to the video. The calibration is
 // prepared when playback opens: a download started after an await falls
 // outside the tap, and Safari blocks it.
@@ -3565,7 +3565,7 @@ module ClipSave = {
   }`)
 
   let prepare = async (host: KioskHost.t, clip: clipState): sidecar => {
-    let (width, height) = await DinkHunt.urlVideoSize(clip.url)
+    let (width, height) = await Tails.urlVideoSize(clip.url)
     if width <= 0 || height <= 0 {
       NotSaved("the clip's frame size is unreadable")
     } else {
@@ -3581,7 +3581,7 @@ module ClipSave = {
         // The states as CONFIRMED (stored at confirm time): the saved clip's pkl
         // records which corners were placed, hidden or restored-unchecked.
         let corners =
-          placed->Array.map((a): DinkHunt.courtCorner => {name: a.name, x: a.x, y: a.y, state: ?a.state})
+          placed->Array.map((a): Tails.courtCorner => {name: a.name, x: a.x, y: a.y, state: ?a.state})
         switch await host.court.file(~width, ~height, ~corners) {
         | Ok({ok: true, pklBase64}) =>
           switch pklBase64->Nullable.toOption {
@@ -5488,7 +5488,7 @@ module LiveSession = {
     ~ralliesEnded: int,
     ~rallyInPlay: bool,
     ~onPickRally: challengeState => unit,
-    ~heat: option<DinkHunt.streamReply>,
+    ~heat: option<Tails.streamReply>,
     ~streamError: option<string>,
     ~onLiveAction: liveAction => unit,
     ~onReviewClip: clipState => unit,
@@ -5966,7 +5966,7 @@ module AutoRalliesSwitch = {
 }
 
 module BasicStart = {
-  // The native apps' home (dinkhunt apps/README.md, UX 1): what a session
+  // The native apps' home (tails apps/README.md, UX 1): what a session
   // offers, whether the court and the tracker are ready, Start session.
   module StatusLine = {
     type tone = Good | Warn | Bad | Pending
@@ -6285,7 +6285,7 @@ let make = (
   let rallyClipsRef: React.ref<array<clipState>> = React.useRef([])
   // Each clip's URL in the order it arrived: the end screen lists them so.
   let arrivalRef: React.ref<array<string>> = React.useRef([])
-  let (heat, setHeat) = React.useState(() => (None: option<DinkHunt.streamReply>))
+  let (heat, setHeat) = React.useState(() => (None: option<Tails.streamReply>))
   let (streamError, setStreamError) = React.useState(() => (None: option<string>))
   // The settled bounces' reviews (newest first; Check call opens the first).
   // The rallies the tracker ended, reviewed (newest first): Check call's list.
@@ -7388,7 +7388,7 @@ let make = (
         | CameraControlFailed(reason) => t`The camera did not take that: ${reason}`
         | CameraMoved => t`The camera moved — check the court's points`
         | TestClipMissing =>
-          t`Test clip not found — put test_challenge.mov in the dinkhunt folder (and restart nothing; it is picked up live)`
+          t`Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)`
         }}
       </div>
     | Some(_) | None => React.null

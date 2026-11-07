@@ -29,7 +29,7 @@ async function uploadClip(blob) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -54,7 +54,7 @@ async function healthz() {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -83,7 +83,7 @@ async function suggestCourt(frame) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -135,7 +135,7 @@ async function groundBounces(video) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -187,7 +187,7 @@ async function challengeAnalysis(video) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -291,7 +291,7 @@ async function courtRequestOnce(operation, field, fields, width, height, corners
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -364,7 +364,7 @@ async function kioskCourtFile(width, height, corners) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -400,14 +400,14 @@ async function fetchTestClip() {
     } else {
       return {
               TAG: "Error",
-              _0: "No test clip on the server — put test_challenge.mov in the dinkhunt repo root."
+              _0: "No test clip on the server — put test_challenge.mov in the tails repo root."
             };
     }
   }
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -450,7 +450,7 @@ async function streamSegment(blob, session, t0, crop, threshold) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
@@ -504,7 +504,7 @@ async function challengeStreamAnalysis(session, start, end_) {
   catch (exn){
     return {
             TAG: "Error",
-            _0: "dinkhunt server unreachable at " + base
+            _0: "tails server unreachable at " + base
           };
   }
 }
