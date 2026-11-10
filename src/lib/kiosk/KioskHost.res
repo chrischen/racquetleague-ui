@@ -57,6 +57,10 @@ type clip = {
   trails?: bool, // the host can draw the ball's trail over it (what the tracker saw)
   startedAt?: float, // when its first frame was filmed (ms since 1970); none for a joined video
   createdAt?: float, // when it was made (ms since 1970) — a kept clip's day in the library
+  // A still of it for the clip lists (the apps' clip server makes it): where
+  // there is none, a list draws a video element per clip, and the apps' web
+  // view runs out of media players with a library of clips.
+  poster?: string,
 }
 
 // A clip the host keeps beyond its session (the apps' library): the clip, the

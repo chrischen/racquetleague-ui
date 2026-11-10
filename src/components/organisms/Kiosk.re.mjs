@@ -6679,6 +6679,31 @@ var SaveRalliesSheet = {
   make: Kiosk$SaveRalliesSheet
 };
 
+function Kiosk$ClipStill(props) {
+  var clip = props.clip;
+  var poster = clip.poster;
+  if (poster !== undefined) {
+    return JsxRuntime.jsx("img", {
+                className: "pointer-events-none h-full w-full object-cover opacity-85",
+                alt: "",
+                loading: "lazy",
+                src: poster
+              });
+  } else {
+    return JsxRuntime.jsx("video", {
+                className: "pointer-events-none h-full w-full object-cover opacity-85",
+                muted: true,
+                playsInline: true,
+                preload: "metadata",
+                src: clip.url + "#t=0.1"
+              });
+  }
+}
+
+var ClipStill = {
+  make: Kiosk$ClipStill
+};
+
 function Kiosk$ReviewClips(props) {
   var onBack = props.onBack;
   var onDelete = props.onDelete;
@@ -6756,15 +6781,6 @@ function Kiosk$ReviewClips(props) {
   var unexported = shown.filter(function (clip) {
         return !exported.includes(clip.url);
       }).length;
-  var still = function (clip) {
-    return JsxRuntime.jsx("video", {
-                className: "pointer-events-none h-full w-full object-cover opacity-85",
-                muted: true,
-                playsInline: true,
-                preload: "metadata",
-                src: clip.url + "#t=0.1"
-              });
-  };
   return JsxRuntime.jsxs("div", {
               children: [
                 JsxRuntime.jsxs("header", {
@@ -6852,7 +6868,9 @@ function Kiosk$ReviewClips(props) {
                                                   children: [
                                                     JsxRuntime.jsxs("button", {
                                                           children: [
-                                                            still(clip),
+                                                            JsxRuntime.jsx(Kiosk$ClipStill, {
+                                                                  clip: clip
+                                                                }),
                                                             JsxRuntime.jsx("span", {
                                                                   children: clip.durationSeconds.toFixed(0) + "s",
                                                                   className: "absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 font-mono text-xs font-semibold text-white"
@@ -7116,15 +7134,6 @@ function Kiosk$ClipLibraryScreen(props) {
         return k.clip;
       });
   var allSelected = shown.length > 0 && chosen.length === shown.length;
-  var still = function (clip) {
-    return JsxRuntime.jsx("video", {
-                className: "pointer-events-none h-full w-full object-cover opacity-85",
-                muted: true,
-                playsInline: true,
-                preload: "metadata",
-                src: clip.url + "#t=0.1"
-              });
-  };
   var tmp;
   var exit = 0;
   if (kept !== undefined && shown.length === 0) {
@@ -7153,7 +7162,9 @@ function Kiosk$ClipLibraryScreen(props) {
                                                 children: [
                                                   JsxRuntime.jsxs("button", {
                                                         children: [
-                                                          still(clip),
+                                                          JsxRuntime.jsx(Kiosk$ClipStill, {
+                                                                clip: clip
+                                                              }),
                                                           JsxRuntime.jsx("span", {
                                                                 children: clip.durationSeconds.toFixed(0) + "s",
                                                                 className: "absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 font-mono text-xs font-semibold text-white"
@@ -10927,6 +10938,7 @@ export {
   SessionWorkspace ,
   StillCourtSetup ,
   SaveRalliesSheet ,
+  ClipStill ,
   ReviewClips ,
   ClipLibraryScreen ,
   EndSessionDialog ,

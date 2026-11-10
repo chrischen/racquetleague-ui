@@ -82,6 +82,7 @@ type clipPayload = {
   // Where to play it: the engine's clip server (loopback HTTP), which the media
   // engine streams far faster than the asset protocol; absent until it listens.
   url?: string,
+  poster?: string, // its still for the clip lists, from the same server
   duration: float,
   frameTimes: array<float>,
   capturedAt: string,
@@ -109,6 +110,7 @@ let clipOf = (payload: clipPayload, ~view, ~frameTimes=payload.frameTimes): clip
     trails: ?payload.trails,
     startedAt: ?payload.startedAt,
     createdAt: ?payload.createdAt,
+    poster: ?payload.poster,
   }
 }
 

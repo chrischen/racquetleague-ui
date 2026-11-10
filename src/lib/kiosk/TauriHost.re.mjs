@@ -109,7 +109,8 @@ function clipOf(payload, view, frameTimesOpt) {
           heat: payload.heat,
           trails: payload.trails,
           startedAt: payload.startedAt,
-          createdAt: payload.createdAt
+          createdAt: payload.createdAt,
+          poster: payload.poster
         };
 }
 

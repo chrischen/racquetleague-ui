@@ -4763,6 +4763,33 @@ module SaveRalliesSheet = {
   }
 }
 
+module ClipStill = {
+  // A clip's card image: the host's poster where it makes one (the apps), else
+  // the clip's first frame from a video element (Safari paints a frame only at
+  // a time > 0). Each video element holds a media player, and the apps' web
+  // view runs out of them with a library of clips: the cards, then the opened
+  // clip, played black.
+  @react.component
+  let make = (~clip: clipState) =>
+    switch clip.poster {
+    | Some(poster) =>
+      <img
+        src=poster
+        alt=""
+        loading=#\"lazy"
+        className="pointer-events-none h-full w-full object-cover opacity-85"
+      />
+    | None =>
+      <video
+        src={clip.url ++ "#t=0.1"}
+        muted=true
+        playsInline=true
+        preload="metadata"
+        className="pointer-events-none h-full w-full object-cover opacity-85"
+      />
+    }
+}
+
 module ReviewClips = {
   // Every clip of the session so far (oldest first), over the live view —
   // which records on underneath: play one, delete the ones you don't want
@@ -4814,15 +4841,7 @@ module ReviewClips = {
     let isExported = (clip: clipState) => exported->Array.includes(clip.url)
     let hotCount = shown->Array.filter(isHotClip(rules, _))->Array.length
     let unexported = shown->Array.filter(clip => !isExported(clip))->Array.length
-    // A clip's first frame for its card (Safari paints a frame only at a time > 0).
-    let still = (clip: clipState) =>
-      <video
-        src={clip.url ++ "#t=0.1"}
-        muted=true
-        playsInline=true
-        preload="metadata"
-        className="pointer-events-none h-full w-full object-cover opacity-85"
-      />
+    let still = (clip: clipState) => <ClipStill clip />
     <div className="relative flex h-full flex-col overflow-hidden bg-kiosk-bg text-white">
       <header
         className="flex flex-wrap items-center justify-between gap-4 border-b border-kiosk-border px-4 py-4 sm:px-8">
@@ -5048,14 +5067,7 @@ module ClipLibraryScreen = {
           : previous->Array.concat([clip.url])
       )
     let allSelected = shown->Array.length > 0 && chosen->Array.length == shown->Array.length
-    let still = (clip: clipState) =>
-      <video
-        src={clip.url ++ "#t=0.1"}
-        muted=true
-        playsInline=true
-        preload="metadata"
-        className="pointer-events-none h-full w-full object-cover opacity-85"
-      />
+    let still = (clip: clipState) => <ClipStill clip />
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-kiosk-bg text-white">
       <header
         className="flex flex-wrap items-center justify-between gap-4 border-b border-kiosk-border px-4 py-4 sm:px-8">
