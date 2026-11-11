@@ -19,8 +19,10 @@ import * as RatingSourceChip from "../molecules/RatingSourceChip.re.mjs";
 import * as PushNotifications from "../shared/PushNotifications.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as ReceivingEmailsCard from "./ReceivingEmailsCard.re.mjs";
+import * as EnableFeatureFromUrl from "./EnableFeatureFromUrl.re.mjs";
 import * as AppContext from "../layouts/appContext";
 import * as InviteSuggestionsCard from "./InviteSuggestionsCard.re.mjs";
+import * as PlayByPointConnectCard from "./PlayByPointConnectCard.re.mjs";
 import * as RescriptRelay_Fragment from "rescript-relay/src/RescriptRelay_Fragment.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as StripeOnboardingEmbed from "./StripeOnboardingEmbed";
@@ -674,6 +676,14 @@ function SettingsProfileForm(props) {
                                                           return v.profile;
                                                         })), (function (profile) {
                                                       return JsxRuntime.jsx(ReceivingEmailsCard.make, {
+                                                                  user: profile.fragmentRefs
+                                                                });
+                                                    })), null),
+                                          JsxRuntime.jsx(EnableFeatureFromUrl.make, {}),
+                                          Core__Option.getOr(Core__Option.map(Core__Option.flatMap(query.viewer, (function (v) {
+                                                          return v.profile;
+                                                        })), (function (profile) {
+                                                      return JsxRuntime.jsx(PlayByPointConnectCard.make, {
                                                                   user: profile.fragmentRefs
                                                                 });
                                                     })), null),

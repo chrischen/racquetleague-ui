@@ -655,3 +655,111 @@ msgstr "您的 Stripe 账户已关联。"
 #: src/components/organisms/SettingsProfileForm.re.mjs:350
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr "您的 Stripe 账户已连接但注册尚未完成。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Enter your PlayByPoint password."
+msgstr "请输入您的 PlayByPoint 密码。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
+msgstr "此账号已停用关联功能。如果您认为有误，请联系我们。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "请先重新关联您的 PlayByPoint 账号。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "目前无法关联 PlayByPoint。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "尝试次数过多，请一小时后再试。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint email"
+msgstr "PlayByPoint 邮箱"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint password"
+msgstr "PlayByPoint 密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Password"
+msgstr "密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
+msgstr "您的密码会在存储前加密，只有 pkuru 的同步服务能读取。这不是 PlayByPoint 官方提供的功能，Picklr 可能会屏蔽。您可以随时解除关联。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Password needed"
+msgstr "需要密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Checking…"
+msgstr "确认中…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Turned off"
+msgstr "已停用"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "您在 Picklr 的日程即将出现在您的活动中。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "正在登录 PlayByPoint 以确认您的信息…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Auto-join is on for"
+msgstr "已为以下场次开启自动加入："
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "an event"
+msgstr "活动"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Save"
+msgstr "保存"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
+msgstr "PlayByPoint 未接受您的密码，因此同步和自动加入已停止。请输入当前密码以重新关联。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link again"
+msgstr "重新关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Sync now"
+msgstr "立即同步"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Change password"
+msgstr "更改密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Unlink"
+msgstr "解除关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link"
+msgstr "关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Unlink PlayByPoint?"
+msgstr "要解除关联 PlayByPoint 吗？"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
+msgstr "您的密码和登录会话将被删除，自动加入也会停止。已同步的活动仍会保留在列表中。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership."
+msgstr "关联您用来预约 Picklr 东京丰洲的 PlayByPoint 账号。pkuru 会以您的身份登录，将您在 Picklr 的预约、课程和候补同步到您的活动中，并可在您选择的候补名额一空出时立即为您接受（限您的会员方案可免费参加的场次）。"

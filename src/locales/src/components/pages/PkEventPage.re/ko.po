@@ -2371,3 +2371,107 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "참가 신청이 관리자 승인을 기다리고 있습니다"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is already on for another session."
+msgstr "다른 세션에서 이미 자동 참가가 켜져 있습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot is being accepted on your other session right now. Try again in a minute."
+msgstr "다른 세션에서 지금 자리를 수락하는 중입니다. 1분 후 다시 시도해 주세요."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "This session has already started."
+msgstr "이 세션은 이미 시작되었습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "먼저 PlayByPoint 계정을 다시 연결해야 합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're no longer on this session's waitlist."
+msgstr "더 이상 이 세션의 대기 목록에 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot opened. Accepting it for you…"
+msgstr "자리가 났습니다. 대신 수락하는 중…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru가 Picklr에서 자리를 수락했습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "자동 참가 켜짐: 자리가 나기를 기다리는 중입니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn off"
+msgstr "끄기"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on for"
+msgstr "자동 참가 켜짐:"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "another session"
+msgstr "다른 세션"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "It can watch one session at a time."
+msgstr "한 번에 하나의 세션만 지켜볼 수 있습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Move auto-join here"
+msgstr "자동 참가를 여기로 옮기기"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're on the waitlist."
+msgstr "대기 목록에 있습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn on auto-join"
+msgstr "자동 참가 켜기"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "자동 참가를 켜기 전에 PlayByPoint 계정을 확인해야 합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Settings"
+msgstr "설정"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Picklr 계정을 연결하면 자리가 났을 때 pkuru가 대신 수락합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link PlayByPoint"
+msgstr "PlayByPoint 연결"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
+msgstr "자리가 나는 즉시 pkuru가 Picklr에서 대신 수락합니다. 멤버십으로 무료인 자리만 수락하므로 요금이 청구되지 않습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "자동 참가 중지: PlayByPoint에서 비밀번호를 받지 않았습니다. 설정에서 계정을 다시 연결하세요."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "자동 참가 중지: 이 세션은 회원님의 멤버십으로 무료가 아니며, 자동 참가는 무료 자리만 수락합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "자동 참가 중지: Picklr에서 이 세션의 대기 목록에 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "자동 참가 중지: Picklr에 이 세션이 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped."
+msgstr "자동 참가가 중지되었습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "The session started before a spot opened."
+msgstr "자리가 나기 전에 세션이 시작되었습니다."

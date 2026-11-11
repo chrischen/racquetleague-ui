@@ -150,6 +150,11 @@ function makeNode(rescript_graphql_node_SettingsProfileFormRefetchQuery) {
             {
               "args": null,
               "kind": "FragmentSpread",
+              "name": "PlayByPointConnectCard_user"
+            },
+            {
+              "args": null,
+              "kind": "FragmentSpread",
               "name": "InviteSuggestionsCard_user"
             },
             {

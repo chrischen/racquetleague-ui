@@ -34,6 +34,7 @@ import * as EventStickyFooter from "../organisms/EventStickyFooter.re.mjs";
 import * as ResponsiveTooltip from "../molecules/ResponsiveTooltip.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as StripePaymentEmbed from "../organisms/StripePaymentEmbed.re.mjs";
+import * as EventAutoJoinToggle from "../organisms/EventAutoJoinToggle.re.mjs";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
 import * as TopPlayerAwardsBanner from "./TopPlayerAwardsBanner.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
@@ -1484,6 +1485,9 @@ function PkEventPage$Inner(props) {
                                 bookings: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsx(EventBookings.make, {
                                             event: $$event.fragmentRefs
                                           }))
+                              }) : null,
+                        Caml_obj.equal($$event.shadow, true) && Core__Option.isNone($$event.deleted) ? JsxRuntime.jsx(EventAutoJoinToggle.make, {
+                                event: $$event.fragmentRefs
                               }) : null,
                         JsxRuntime.jsx(PkRSVPSection.make, {
                               event: $$event.fragmentRefs,

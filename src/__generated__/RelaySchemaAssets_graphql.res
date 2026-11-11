@@ -15,6 +15,25 @@ type enum_AuthenticationStep_input =
 
 
 @live @unboxed
+type enum_AutoJoinStatus = 
+  | Accepting
+  | Cancelled
+  | Expired
+  | Joined
+  | Watching
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_AutoJoinStatus_input = 
+  | Accepting
+  | Cancelled
+  | Expired
+  | Joined
+  | Watching
+
+
+@live @unboxed
 type enum_CourtType = 
   | @as("indoor") Indoor
   | @as("outdoor") Outdoor
@@ -62,6 +81,17 @@ type enum_DuprSubmissionStatus_input =
 
 
 @live @unboxed
+type enum_Feature = 
+  | PlayByPointLink
+  | FutureAddedValue(string)
+
+
+@live
+type enum_Feature_input = 
+  | PlayByPointLink
+
+
+@live @unboxed
 type enum_Gender = 
   | @as("female") Female
   | @as("male") Male
@@ -102,6 +132,23 @@ type enum_InviteFit_input =
   | @as("balanced") Balanced
   | @as("unbalanced") Unbalanced
   | @as("unknown") Unknown
+
+
+@live @unboxed
+type enum_PlayByPointLinkStatus = 
+  | Active
+  | Disabled
+  | NeedsReauth
+  | Pending
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_PlayByPointLinkStatus_input = 
+  | Active
+  | Disabled
+  | NeedsReauth
+  | Pending
 
 
 @live @unboxed
@@ -312,6 +359,18 @@ and input_ConnectDuprInput_nullable = {
 }
 
 @live
+and input_ConnectPlayByPointInput = {
+  email: string,
+  password: string,
+}
+
+@live
+and input_ConnectPlayByPointInput_nullable = {
+  email: string,
+  password: string,
+}
+
+@live
 and input_CoordsInput = {
   lat: float,
   lng: float,
@@ -475,6 +534,16 @@ and input_DoublesMatchInput_nullable = {
   losers: array<string>,
   score?: Js.Null.t<array<float>>,
   winners: array<string>,
+}
+
+@live
+and input_EnableFeatureInput = {
+  feature: enum_Feature_input,
+}
+
+@live
+and input_EnableFeatureInput_nullable = {
+  feature: enum_Feature_input,
 }
 
 @live
@@ -721,6 +790,20 @@ and input_SetAvailabilityDaysInput_nullable = {
   activityId: string,
   days: array<input_AvailabilityDayInput_nullable>,
   location?: Js.Null.t<input_LocationInput_nullable>,
+}
+
+@live
+and input_SetEventAutoJoinInput = {
+  enabled: bool,
+  eventId: string,
+  move?: bool,
+}
+
+@live
+and input_SetEventAutoJoinInput_nullable = {
+  enabled: bool,
+  eventId: string,
+  move?: Js.Null.t<bool>,
 }
 
 @live

@@ -55,6 +55,7 @@ module EventQuery = %relay(`
       ...EventBookings_event
       ...EventMergeNotes_event
       ...ClubNotifyButton_event
+      ...EventAutoJoinToggle_event
       details
       maxRsvps
       minRating
@@ -1215,6 +1216,11 @@ module Inner = {
             />
           | _ => React.null
           }}
+          /* Auto-join from a Picklr session's waitlist (a venue's session is
+           a shadow event) */
+          {event.shadow == Some(true) && event.deleted->Option.isNone
+            ? <EventAutoJoinToggle event=event.fragmentRefs />
+            : React.null}
           /* Participants */
           <PkRSVPSection
             event={event.fragmentRefs}

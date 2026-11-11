@@ -2309,3 +2309,107 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "您的報名正在等待管理員審核"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is already on for another session."
+msgstr "自動加入已在另一個場次開啟。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot is being accepted on your other session right now. Try again in a minute."
+msgstr "您的另一個場次正在接受空出的名額，請一分鐘後再試。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "This session has already started."
+msgstr "此場次已開始。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "請先重新連結您的 PlayByPoint 帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're no longer on this session's waitlist."
+msgstr "您已不在此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot opened. Accepting it for you…"
+msgstr "有名額空出，正在為您接受…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru 已在 Picklr 為您接受名額。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "自動加入已開啟：正在等待名額空出。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn off"
+msgstr "關閉"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on for"
+msgstr "已為以下場次開啟自動加入："
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "another session"
+msgstr "另一個場次"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "It can watch one session at a time."
+msgstr "一次只能為一個場次開啟。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Move auto-join here"
+msgstr "將自動加入改到這裡"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're on the waitlist."
+msgstr "您在候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn on auto-join"
+msgstr "開啟自動加入"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "開啟自動加入前，需要先處理您的 PlayByPoint 帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Settings"
+msgstr "設定"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "連結您的 Picklr 帳號，名額空出時 pkuru 就能為您接受。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link PlayByPoint"
+msgstr "連結 PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
+msgstr "名額一空出，pkuru 就會在 Picklr 為您接受。只會接受您的會員方案可免費參加的名額，因此不會產生費用。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "自動加入已停止：PlayByPoint 未接受您的密碼。請在設定中重新連結帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "自動加入已停止：此場次在您的會員方案下並非免費，自動加入只接受免費名額。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "自動加入已停止：您已不在 Picklr 此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "自動加入已停止：Picklr 已不再列出此場次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped."
+msgstr "自動加入已停止。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "The session started before a spot opened."
+msgstr "在名額空出前場次已開始。"

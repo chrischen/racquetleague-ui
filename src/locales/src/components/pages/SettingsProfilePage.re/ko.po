@@ -681,3 +681,111 @@ msgstr "Stripe 계정이 연결되었습니다."
 #: src/components/organisms/SettingsProfileForm.re.mjs:350
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr "Stripe 계정이 연결되었지만 등록이 아직 완료되지 않았습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Enter your PlayByPoint password."
+msgstr "PlayByPoint 비밀번호를 입력하세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
+msgstr "이 계정은 연결이 해제되어 있습니다. 오류라고 생각되면 문의해 주세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "먼저 PlayByPoint 계정을 다시 연결해야 합니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "지금은 PlayByPoint를 연결할 수 없습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "시도 횟수가 너무 많습니다. 1시간 후 다시 시도해 주세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint email"
+msgstr "PlayByPoint 이메일"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint password"
+msgstr "PlayByPoint 비밀번호"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Password"
+msgstr "비밀번호"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
+msgstr "비밀번호는 암호화되어 저장되며 pkuru 동기화 서비스만 읽을 수 있습니다. PlayByPoint가 공식 제공하는 기능이 아니므로 Picklr가 차단할 수 있습니다. 언제든지 연결을 해제할 수 있습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Password needed"
+msgstr "비밀번호 필요"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Turned off"
+msgstr "꺼짐"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Picklr 일정이 곧 이벤트에 표시됩니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "PlayByPoint에 로그인해 정보를 확인하는 중…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Auto-join is on for"
+msgstr "자동 참가 켜짐:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "an event"
+msgstr "이벤트"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Save"
+msgstr "저장"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
+msgstr "PlayByPoint에서 비밀번호를 받지 않아 동기화와 자동 참가가 중지되었습니다. 현재 비밀번호를 입력해 다시 연결하세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link again"
+msgstr "다시 연결"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Sync now"
+msgstr "지금 동기화"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Unlink"
+msgstr "연결 해제"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link"
+msgstr "연결"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Unlink PlayByPoint?"
+msgstr "PlayByPoint 연결을 해제할까요?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
+msgstr "비밀번호와 세션이 삭제되고 자동 참가가 중지됩니다. 이미 동기화된 이벤트는 목록에 남습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership."
+msgstr "Picklr 도쿄 도요스 예약에 사용하는 PlayByPoint 계정을 연결하세요. pkuru가 회원님으로 로그인해 Picklr 예약, 프로그램, 대기 목록을 이벤트에 반영하고, 선택한 대기 목록에 자리가 나는 즉시 대신 수락할 수 있습니다(멤버십으로 무료인 세션에 한함)."

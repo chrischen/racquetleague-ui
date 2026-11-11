@@ -121,6 +121,20 @@ type AuthorizePaymentResult implements HasErrors {
   payment: Payment
 }
 
+"""
+Where auto-join stands on one event. Watching: waiting for a place to
+ open. Accepting: a place opened and is being accepted. Joined: a place was
+ accepted. Expired: the session started before a place opened. Cancelled:
+ turned off.
+"""
+enum AutoJoinStatus {
+  Accepting
+  Cancelled
+  Expired
+  Joined
+  Watching
+}
+
 input AutocompleteLocationInput {
   formattedAddress: String!
   lat: Float!
@@ -327,6 +341,14 @@ input ConnectDuprInput {
      refreshed without making the player log in again.
   """
   refreshToken: String!
+}
+
+input ConnectPlayByPointInput {
+  """The email the PlayByPoint (Picklr) account signs in with."""
+  email: String!
+
+  """Its password, sealed before it is stored."""
+  password: String!
 }
 
 type Coords {
@@ -644,6 +666,18 @@ type DuprSubmitSummary {
   withdrawn: Int!
 }
 
+input EnableFeatureInput {
+  """The feature to turn on."""
+  feature: Feature!
+}
+
+type EnableFeatureResult implements HasErrors {
+  errors: [Error!]
+
+  """The viewer, whose `features` shows the change."""
+  viewer: User
+}
+
 type Error {
   message: String!
 }
@@ -777,6 +811,13 @@ type Event implements Node {
    filter goes by it.
   """
   topCourtDupr: Float
+
+  """
+  Auto-join for the viewer on this event, or null when signed out or when
+   PlayByPoint linking isn't turned on for them (`User.features`). Resolved per
+   event: ask for it on a single event rather than a list.
+  """
+  viewerAutoJoin: EventAutoJoin
   viewerHasRsvp: Boolean
   viewerIsAdmin: Boolean!
   viewerIsBanned: Boolean
@@ -789,6 +830,48 @@ type Event implements Node {
    so a row of the events list and its calendar entry say the same thing.
   """
   viewerRsvpStatus: RsvpStatus
+}
+
+"""Auto-join on one event, for the viewer."""
+type EventAutoJoin {
+  """
+  Whether it can be turned on (or is on) here: the viewer is on this
+   Picklr session's waitlist, it has not started, and their PlayByPoint link
+   is active.
+  """
+  available: Boolean!
+
+  """
+  Another event that holds the viewer's one auto-join. Turning it on here
+   needs `move`.
+  """
+  elsewhereEvent: Event
+
+  """
+  Why it stopped, as an error code: NOT_FREE (the viewer's membership
+   pays for this session; auto-join only takes free places), NOT_WAITLISTED,
+   SESSION_GONE, PROGRAM_CLOSED, SESSION_NOT_FOUND, LOGIN_REJECTED.
+  """
+  error: String
+
+  """This event's watch, if auto-join was ever on for it."""
+  status: AutoJoinStatus
+
+  """
+  Why not, as an error code: NOT_LINKED, LINK_NOT_ACTIVE,
+   NOT_PICKLR_SESSION, NOT_WAITLISTED, EVENT_STARTED, NOT_FOUND.
+  """
+  unavailableReason: String
+}
+
+type EventAutoJoinResult implements HasErrors {
+  errors: [Error!]
+
+  """The event, whose `viewerAutoJoin` shows the change."""
+  event: Event
+
+  """The viewer, whose `playByPointLink.autoJoinEvent` shows it."""
+  viewer: User
 }
 
 """A court booking an event was made from (an imported booking email)."""
@@ -898,6 +981,14 @@ type EventRsvpEdge {
 
   """The item at the end of the edge."""
   node: Rsvp
+}
+
+"""
+A feature hidden unless turned on for the viewer. PlayByPointLink:
+ linking a PlayByPoint (Picklr) account, and waitlist auto-join.
+"""
+enum Feature {
+  PlayByPointLink
 }
 
 enum Gender {
@@ -1412,8 +1503,8 @@ type MembershipEdge {
 
 input MergeEventsInput {
   """
-  The one whose title and settings (host, level, price, capacity rule,
-     visibility) the merged event takes.
+  The one whose title and settings (host, level, price, capacity, Smart
+     RSVP, visibility) the merged event takes.
   """
   basisEventId: ID!
 
@@ -1534,6 +1625,16 @@ type Mutation {
    to, and the ratings are read server-side.
   """
   connectDupr(input: ConnectDuprInput!): DuprResult!
+
+  """
+  Link the viewer's PlayByPoint (Picklr) account. The link starts Pending
+   and becomes Active once pkuru has signed in with it (or NeedsReauth if
+   Picklr refuses the password). Connecting again replaces the
+   stored password. Error codes: INVALID_EMAIL, INVALID_PASSWORD, RATE_LIMITED
+   (5 an hour), LINK_DISABLED, NOT_CONFIGURED, NOT_AVAILABLE (not turned on
+   for the viewer, see `User.features`), NOT_LOGGED_IN.
+  """
+  connectPlayByPoint(input: ConnectPlayByPointInput!): PlayByPointResult!
   createActivitySubscription(input: CreateActivitySubscriptionInput!): ActivitySubscriptionMutationResult!
   createClub(input: CreateClubInput!): CreateClubResult!
   createEvent(input: CreateEventInput!): MutationResult2!
@@ -1591,6 +1692,20 @@ type Mutation {
   disconnectDupr: DuprResult!
 
   """
+  Unlink the viewer's PlayByPoint account: its password and session are
+   deleted and auto-join stops. Events already synced stay.
+  """
+  disconnectPlayByPoint: PlayByPointResult!
+
+  """
+  Turns a hidden feature on for the viewer, for good. The settings page does
+   this when opened with `?feature=<name>`, e.g. `?feature=playByPointLink`.
+   Only features a user may turn on for themselves. Error codes: NOT_SELF_SERVE,
+   NOT_LOGGED_IN.
+  """
+  enableFeature(input: EnableFeatureInput!): EnableFeatureResult!
+
+  """
   Runs Smart RSVP's admission pass for one event right now — the way
      admissions happen today: the pending list is evaluated against the event's
      current going list and the free seats are filled. Only an organizer of the
@@ -1625,17 +1740,18 @@ type Mutation {
 
   """
   Merge a club's events into a new one, which `unmergeEvents` can undo: it
-   takes the basis's title, host and settings, covers all their times, gets the
-   most capacity in use at once, and the basis's details followed by the
-   others'. Each attendee gets one place on it, a copy of their best one (join
-   time and all); the originals stay on the events, which are hidden and lead
-   to it. Their chat, match results and court bookings stay with them too, and
-   its page links back to each. A card a player attached to a priced event
-   comes with their copy, for the organizer's charge on the merged event; a
-   collected payment can't be copied, so events where the organizer has charged
-   someone can't be merged until it's refunded. The viewer
-   must be a full member of the club. Nobody is notified (the organizer can
-   message people); the merged event's activity feed records the merge.
+   takes the basis's title, host and settings, its capacity included (the host
+   raises it if more should fit), covers all their times, and gets the basis's
+   details followed by the others'. Each attendee gets one place on it, a copy
+   of their best one (join time and all); the originals stay on the events,
+   which are hidden and lead to it. Their chat, match results and court
+   bookings stay with them too, and its page links back to each. A card a
+   player attached to a priced event comes with their copy, for the organizer's
+   charge on the merged event; a collected payment can't be copied, so events
+   where the organizer has charged someone can't be merged until it's refunded.
+   The viewer must be a full member of the club. Nobody is notified (the
+   organizer can message people); the merged event's activity feed records the
+   merge.
    Only events of one club, at one venue and for one sport, whose times overlap
    or meet with no gap. Anyone confirmed on an event other than the basis is
    placed by the merged event's join gate as a new RSVP would be: those it
@@ -1703,6 +1819,21 @@ type Mutation {
   sendDirectMessage(input: SendDirectMessageInput!): SendDirectMessageResult!
   setAvailabilityDay(input: SetAvailabilityDayInput!): SetAvailabilityDayResult!
   setAvailabilityDays(input: SetAvailabilityDaysInput!): SetAvailabilityDaysResult!
+
+  """
+  Turn auto-join on or off for one waitlisted Picklr session: when Picklr
+   offers the viewer the place (the Accept button on their waitlist entry),
+   pkuru accepts it at once, and only if the session is free with their
+   membership (otherwise the watch stops with NOT_FREE, see
+   `viewerAutoJoin.error`). Only one event at a time: with another on,
+   this fails with AUTO_JOIN_ALREADY_ACTIVE unless `move` switches it here
+   (never while the other's place is being accepted: AUTO_JOIN_BUSY). Other
+   error codes: NOT_AVAILABLE (turning it on when PlayByPoint linking isn't
+   turned on for the viewer; turning it off always works), NOT_LINKED,
+   LINK_NOT_ACTIVE, NOT_PICKLR_SESSION, NOT_WAITLISTED, EVENT_STARTED,
+   NOT_FOUND, INVALID_EVENT, NOT_LOGGED_IN.
+  """
+  setEventAutoJoin(input: SetEventAutoJoinInput!): EventAutoJoinResult!
   setMembershipAdmin(input: SetMembershipAdminInput!): SetMembershipAdminResult!
 
   """
@@ -1746,6 +1877,12 @@ type Mutation {
    be.
   """
   submitEventMatchesToDupr(eventId: ID!, passOver: [String!]): DuprSubmitResult!
+
+  """
+  Read the viewer's Picklr schedule again soon. Does nothing within a
+   minute of the last read. Error codes: NOT_LINKED, LINK_NOT_ACTIVE.
+  """
+  syncPlayByPointNow: PlayByPointResult!
   unbanUserFromClub(input: UnbanUserFromClubInput!): UnbanUserFromClubResult!
   uncancelEvent(eventId: ID!): MutationResult2!
 
@@ -1888,6 +2025,45 @@ type Payment {
 
   """Set once the fee has been charged (or, for a legacy hold, authorized)."""
   stripePaymentIntentId: String
+}
+
+"""The viewer's linked PlayByPoint account (Picklr)."""
+type PlayByPointLink {
+  """The one event whose waitlist auto-join is watching, if any."""
+  autoJoinEvent: Event
+
+  """The email the account signs in with."""
+  email: String!
+
+  """
+  The last problem, as an error code: LOGIN_REJECTED (Picklr refused the
+   password), SITE_ERROR (Picklr couldn't be reached; it is tried again).
+  """
+  error: String
+
+  """When the Picklr schedule was last read."""
+  lastSyncedAt: Datetime
+  status: PlayByPointLinkStatus!
+}
+
+"""
+Where a PlayByPoint link stands. Pending: stored, being verified by
+ signing in. Active: signed in; the schedule syncs and auto-join can be on.
+ NeedsReauth: Picklr refused the password; connect again with the current
+ one. Disabled: turned off by pkuru.
+"""
+enum PlayByPointLinkStatus {
+  Active
+  Disabled
+  NeedsReauth
+  Pending
+}
+
+type PlayByPointResult implements HasErrors {
+  errors: [Error!]
+
+  """The viewer, whose `playByPointLink` shows the change."""
+  viewer: User
 }
 
 input PredictMatchInput {
@@ -2209,6 +2385,14 @@ type SetAvailabilityDaysResult implements HasErrors {
   errors: [Error!]
 }
 
+input SetEventAutoJoinInput {
+  enabled: Boolean!
+  eventId: ID!
+
+  """Switch auto-join here from the event that holds it."""
+  move: Boolean
+}
+
 """
 `isAdmin` grants full-member rights: creating and editing the club's events.
 """
@@ -2436,6 +2620,12 @@ type User implements Node {
   effectiveRating(activitySlug: String!, clubId: ID, clubSlug: String, namespace: String): ResolvedRating
   email: String
   eventRating(eventId: ID!): Rating
+
+  """
+  Features turned on for this user that are hidden from everyone else by
+   default. Only the user sees their own: for anyone else this is empty.
+  """
+  features: [Feature!]!
   fullName: String
   gender: Gender
   id: ID!
@@ -2443,6 +2633,13 @@ type User implements Node {
   lineUsername: String
   locale: String
   picture: String
+
+  """
+  The viewer's linked PlayByPoint account, or null. Only the viewer sees
+   their own. Reading it while the last sync is over 5 minutes old asks for
+   another, so opening pkuru brings the Picklr schedule up to date.
+  """
+  playByPointLink: PlayByPointLink
   rating(activitySlug: String!, clubId: ID, clubSlug: String, namespace: String): Rating
 
   """
@@ -2520,6 +2717,13 @@ type Viewer {
    email (or while the server is not configured for inbound email).
   """
   eventsInboxAddress: String
+
+  """
+  The viewer's notifications, newest first: at most the latest 50, or
+   `first` when fewer. A private message they received is a notification too;
+   the conversation itself is `viewer.directMessages`. `after` and `before` are
+   accepted but not yet used: there is no paging.
+  """
   inbox(after: String, before: String, first: Int): EventMessageConnection
   profile: User
 

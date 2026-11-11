@@ -2120,3 +2120,107 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:460
 msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't take {refusedBrand} cards. Save a different card to hold your spot; the organizer charges {unpaidFee} after the event."
 msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is already on for another session."
+msgstr "Auto-join is already on for another session."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot is being accepted on your other session right now. Try again in a minute."
+msgstr "A spot is being accepted on your other session right now. Try again in a minute."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "This session has already started."
+msgstr "This session has already started."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Your PlayByPoint account needs to be linked again first."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're no longer on this session's waitlist."
+msgstr "You're no longer on this session's waitlist."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot opened. Accepting it for you…"
+msgstr "A spot opened. Accepting it for you…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru accepted a spot for you on Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "Auto-join is on: waiting for a spot to open."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn off"
+msgstr "Turn off"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on for"
+msgstr "Auto-join is on for"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "another session"
+msgstr "another session"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "It can watch one session at a time."
+msgstr "It can watch one session at a time."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Move auto-join here"
+msgstr "Move auto-join here"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're on the waitlist."
+msgstr "You're on the waitlist."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn on auto-join"
+msgstr "Turn on auto-join"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "Your PlayByPoint account needs attention before auto-join can be turned on."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Settings"
+msgstr "Settings"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Link your Picklr account to have pkuru accept a spot for you when one opens."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link PlayByPoint"
+msgstr "Link PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
+msgstr "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "Auto-join stopped: Picklr no longer lists this session."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped."
+msgstr "Auto-join stopped."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "The session started before a spot opened."
+msgstr "The session started before a spot opened."

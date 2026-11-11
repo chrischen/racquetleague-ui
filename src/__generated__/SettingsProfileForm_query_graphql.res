@@ -21,7 +21,7 @@ module Types = {
     @live id: string,
     lineUsername: option<string>,
     selfRating: option<float>,
-    fragmentRefs: RescriptRelay.fragmentRefs<[ | #InviteSuggestionsCard_user | #ReceivingEmailsCard_user]>,
+    fragmentRefs: RescriptRelay.fragmentRefs<[ | #InviteSuggestionsCard_user | #PlayByPointConnectCard_user | #ReceivingEmailsCard_user]>,
   }
   and fragment_viewer_user = {
     stripeAccountId: option<string>,
@@ -196,6 +196,11 @@ type operationType = RescriptRelay.fragmentNode<relayOperationNode>
               "args": null,
               "kind": "FragmentSpread",
               "name": "ReceivingEmailsCard_user"
+            },
+            {
+              "args": null,
+              "kind": "FragmentSpread",
+              "name": "PlayByPointConnectCard_user"
             },
             {
               "args": null,

@@ -2401,3 +2401,107 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is already on for another session."
+msgstr "Tự động tham gia đang bật cho một buổi khác."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot is being accepted on your other session right now. Try again in a minute."
+msgstr "Đang nhận chỗ cho buổi khác của bạn. Vui lòng thử lại sau một phút."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "This session has already started."
+msgstr "Buổi này đã bắt đầu."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Bạn cần liên kết lại tài khoản PlayByPoint trước."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're no longer on this session's waitlist."
+msgstr "Bạn không còn trong danh sách chờ của buổi này."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "A spot opened. Accepting it for you…"
+msgstr "Đã có chỗ trống. Đang nhận chỗ cho bạn…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru đã nhận chỗ cho bạn trên Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "Tự động tham gia đang bật: đang chờ có chỗ trống."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn off"
+msgstr "Tắt"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join is on for"
+msgstr "Tự động tham gia đang bật cho"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "another session"
+msgstr "một buổi khác"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "It can watch one session at a time."
+msgstr "Chỉ có thể theo dõi một buổi mỗi lần."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Move auto-join here"
+msgstr "Chuyển tự động tham gia sang đây"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "You're on the waitlist."
+msgstr "Bạn đang trong danh sách chờ."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Turn on auto-join"
+msgstr "Bật tự động tham gia"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "Tài khoản PlayByPoint của bạn cần được xử lý trước khi bật tự động tham gia."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Liên kết tài khoản Picklr để pkuru nhận chỗ cho bạn khi có chỗ trống."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Link PlayByPoint"
+msgstr "Liên kết PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
+msgstr "pkuru nhận chỗ cho bạn trên Picklr ngay khi có chỗ trống. Chỉ nhận những chỗ miễn phí với gói thành viên của bạn, nên bạn không bao giờ bị tính phí."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "Đã dừng tự động tham gia: PlayByPoint không chấp nhận mật khẩu của bạn. Hãy liên kết lại tài khoản trong phần cài đặt."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "Đã dừng tự động tham gia: buổi này không miễn phí với gói thành viên của bạn, và tự động tham gia chỉ nhận chỗ miễn phí."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "Đã dừng tự động tham gia: bạn không còn trong danh sách chờ của buổi này trên Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "Đã dừng tự động tham gia: Picklr không còn liệt kê buổi này."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "Auto-join stopped."
+msgstr "Đã dừng tự động tham gia."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "The session started before a spot opened."
+msgstr "Buổi đã bắt đầu trước khi có chỗ trống."

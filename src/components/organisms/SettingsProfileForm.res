@@ -52,6 +52,7 @@ module QueryFragment = %relay(`
         email
         selfRating
         ...ReceivingEmailsCard_user
+        ...PlayByPointConnectCard_user
         ...InviteSuggestionsCard_user
         dupr {
           duprId
@@ -386,6 +387,11 @@ let make = (~query) => {
         {query.viewer
         ->Option.flatMap(v => v.profile)
         ->Option.map(profile => <ReceivingEmailsCard user={profile.fragmentRefs} />)
+        ->Option.getOr(React.null)}
+        <EnableFeatureFromUrl />
+        {query.viewer
+        ->Option.flatMap(v => v.profile)
+        ->Option.map(profile => <PlayByPointConnectCard user={profile.fragmentRefs} />)
         ->Option.getOr(React.null)}
         <DuprConnectCard
           query={query.fragmentRefs}
