@@ -44,9 +44,8 @@ import { cast, me, tokyoAt } from "./_invites-world.mjs";
 // there, and ?stay=1 keeps the old page, with its note.
 //
 // A merge works as on the server (src/rl/event/Merge.re): it makes a new event
-// with the basis's title, host and settings, spanning all their times, with
-// the most capacity in use at once and the basis's details followed by the
-// others'. Each person's best place is copied onto it; the events are hidden
+// with the basis's title, host and settings (capacity included), spanning all
+// their times, with the basis's details followed by the others'. Each person's best place is copied onto it; the events are hidden
 // (out of the schedule, leading to it) and keep their places and bookings,
 // which the new event's page lists. A copy from an event other than the basis
 // is placed as a new RSVP: below its level, pending. Undoing deletes the new
@@ -277,20 +276,6 @@ const schedule = ({ level = null } = {}) =>
     .filter((e) => level == null || (levelTagOf(e) != null && levelOf(levelTagOf(e)) >= level - 0.001))
     .sort(byStart);
 
-// The most capacity in use at once; ends before starts at the same moment,
-// so back-to-back events don't add up.
-function peakCapacity(selected) {
-  const points = selected.flatMap((e) => [
-    [ms(e.startDate), e.maxRsvps],
-    [ms(e.endDate), -e.maxRsvps],
-  ]);
-  points.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  let running = 0;
-  let peak = 0;
-  for (const [, delta] of points) peak = Math.max(peak, (running += delta));
-  return peak;
-}
-
 // Sorted by start, each begins no later than the latest end so far.
 function contiguous(selected) {
   let latestEnd = null;
@@ -381,7 +366,7 @@ function merge({ eventIds, basisEventId }) {
     location: basis.location,
     activity: basis.activity,
     rsvps: copies,
-    maxRsvps: peakCapacity(selected),
+    maxRsvps: basis.maxRsvps,
     details: combineDetails([basis, ...others]),
     price: basis.price,
     tags: basis.tags,

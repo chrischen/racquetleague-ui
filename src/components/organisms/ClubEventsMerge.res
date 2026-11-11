@@ -4,10 +4,10 @@
    select mode (ClubEventsList) they tick events; this bar shows how many,
    and Merge makes a new event from them at once - asking first only which
    one's title and settings it takes, when their titles differ. The merged
-   event covers all their times, and its capacity is the most in use at once
-   (events at the same time add up; back-to-back ones don't). Everyone moves
-   onto it, details are combined, and the others' pages lead to it; their
-   chat stays with them. A merge is easy to take back: the page then shows
+   event covers all their times and keeps that event's capacity: whether more
+   should fit is the host's to change afterwards. Everyone moves onto it,
+   details are combined, and the others' pages lead to it; their chat stays
+   with them. A merge is easy to take back: the page then shows
    Undo (Undo below), as the merged event's page does (EventMergeNotes).
 
    The rules the API applies (src/rl/event/Merge.re) are checked here first,
@@ -88,28 +88,6 @@ let problemOf = (events: array<candidate>): option<problem> => {
     None
   }
 }
-
-/* The largest total capacity in use at any one moment; None, no limit, if
-   any event has none. */
-let peakCapacity = (events: array<candidate>): option<int> =>
-  if events->Array.some(e => e.maxRsvps->Option.isNone) {
-    None
-  } else {
-    let points =
-      events->Array.flatMap(e => {
-        let c = e.maxRsvps->Option.getOr(0)
-        [(ms(e.startDate), c), (ms(e.endDate), -c)]
-      })
-    // At the same moment, ends before starts: back-to-back events don't add.
-    let sorted = points->Array.toSorted(((t1, d1), (t2, d2)) =>
-      t1 == t2 ? Int.toFloat(d1 - d2) : t1 -. t2
-    )
-    let (_, peak) = sorted->Array.reduce((0, 0), ((running, peak), (_, d)) => {
-      let running = running + d
-      (running, Math.Int.max(peak, running))
-    })
-    Some(peak)
-  }
 
 @react.component
 let make = (
@@ -300,7 +278,8 @@ let make = (
             </dd>
             <dt className="text-gray-500 dark:text-gray-400"> {t`Capacity`} </dt>
             <dd className="font-mono text-gray-900 dark:text-gray-100">
-              {switch peakCapacity(selected) {
+              // The chosen event's: a merge never changes capacity.
+              {switch ordered->Array.find(e => Some(e.id) == basis)->Option.flatMap(e => e.maxRsvps) {
               | Some(n) => n->Int.toString->React.string
               | None => t`No limit`
               }}

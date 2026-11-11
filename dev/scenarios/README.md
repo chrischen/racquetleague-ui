@@ -150,9 +150,9 @@ chooser (shown only when the selected events' titles differ) and its Undo:
 | The old page itself, where its chat stays | `/__dev/scenario/merge-events?to=/events/Event_doubles-night-court-2%3Fstay%3D1` |
 
 A merge answers the way the server does (`src/rl/event/Merge.re` in the
-backend). It makes a new event with the basis's title, host and settings,
-spanning all the merged events' times. Its capacity is the most in use at
-once, and the basis's details come first, followed by the others'. Each
+backend). It makes a new event with the basis's title, host and settings
+(capacity included), spanning all the merged events' times. The basis's
+details come first, followed by the others'. Each
 person's best place is copied onto it; the merged events drop out of the
 schedule, keep their places and bookings (which the new event lists) and lead
 to it. Undo deletes the new event and its copies and brings the others back as

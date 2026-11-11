@@ -97,47 +97,6 @@ function problemOf(events) {
   }
 }
 
-function peakCapacity(events) {
-  if (events.some(function (e) {
-          return Core__Option.isNone(e.maxRsvps);
-        })) {
-    return ;
-  }
-  var points = events.flatMap(function (e) {
-        var c = Core__Option.getOr(e.maxRsvps, 0);
-        return [
-                [
-                  e.startDate.getTime(),
-                  c
-                ],
-                [
-                  e.endDate.getTime(),
-                  -c | 0
-                ]
-              ];
-      });
-  var sorted = points.toSorted(function (param, param$1) {
-        var t2 = param$1[0];
-        var t1 = param[0];
-        if (t1 === t2) {
-          return param[1] - param$1[1] | 0;
-        } else {
-          return t1 - t2;
-        }
-      });
-  var match = Core__Array.reduce(sorted, [
-        0,
-        0
-      ], (function (param, param$1) {
-          var running = param[0] + param$1[1] | 0;
-          return [
-                  running,
-                  Math.max(param[1], running)
-                ];
-        }));
-  return match[1];
-}
-
 function ClubEventsMerge(props) {
   var onMerged = props.onMerged;
   var onCancel = props.onCancel;
@@ -416,7 +375,11 @@ function ClubEventsMerge(props) {
                                       className: "space-y-2"
                                     }),
                                 Core__Option.getOr(Core__Option.map(span, (function (param) {
-                                            var n = peakCapacity(selected);
+                                            var n = Core__Option.flatMap(ordered.find(function (e) {
+                                                      return Caml_obj.equal(e.id, basis);
+                                                    }), (function (e) {
+                                                    return e.maxRsvps;
+                                                  }));
                                             return JsxRuntime.jsxs("dl", {
                                                         children: [
                                                           JsxRuntime.jsx("dt", {
@@ -572,7 +535,6 @@ export {
   byStart ,
   contiguous ,
   problemOf ,
-  peakCapacity ,
   make ,
   Undo ,
 }
