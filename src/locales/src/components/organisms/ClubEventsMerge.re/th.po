@@ -20,40 +20,40 @@ msgid ""
 msgstr ""
 "มีการสร้างกิจกรรมที่เหมือนกับกิจกรรมเดิมขึ้นมาแล้ว ให้ยกเลิกกิจกรรมนั้นก่อน แล้วจึงเลิกทำการรวม"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "จำนวนที่รับ"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "ปิด"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
 msgstr ""
 "ผู้จัดมีกิจกรรมที่เหมือนกับกิจกรรมที่จะรวมอยู่แล้ว ให้ใช้ชื่อของกิจกรรมอื่น หรือยกเลิกกิจกรรมนั้นก่อน"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "รวม"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "รวม {0} กิจกรรมแล้ว"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "ไม่จำกัด"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr "มีกิจกรรมที่ถูกยกเลิกหรือรวมไปแล้ว กรุณารีเฟรชแล้วลองอีกครั้ง"
@@ -62,35 +62,35 @@ msgstr "มีกิจกรรมที่ถูกยกเลิกหรื
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "เฉพาะผู้จัดและสมาชิกเต็มตัวของคลับเท่านั้นที่เลิกทำการรวมนี้ได้"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่รวมกิจกรรมได้"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "เลือกกิจกรรมอย่างน้อยสองรายการเพื่อรวม"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "เลือกแล้ว: {0}"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
 msgstr "มีคนถูกเรียกเก็บเงินในกิจกรรมหนึ่งแล้ว ให้คืนเงินก่อน แล้วจึงรวม"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "ใช้ชื่อและการตั้งค่าจาก"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -98,24 +98,24 @@ msgstr ""
 "กิจกรรมที่รวมแล้วจะใช้ชื่อ ผู้จัด และการตั้งค่าของกิจกรรมหนึ่ง ทุกคนจะย้ายไปที่นั่น "
 "และเลิกทำได้ภายหลัง"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
 msgstr "มีช่วงว่างระหว่างกิจกรรมเหล่านี้ รวมได้เฉพาะกิจกรรมที่เวลาซ้อนกันหรือต่อเนื่องกันเท่านั้น"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "กิจกรรมเหล่านี้อยู่คนละสถานที่"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "กิจกรรมเหล่านี้เป็นกีฬาต่างประเภทกัน"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "มีบางกิจกรรมที่ไม่ใช่ของคลับนี้"
 
@@ -132,15 +132,15 @@ msgstr ""
 "กิจกรรมที่รวมนี้ถูกใช้งานไปแล้ว — มีคนเข้าร่วมหรือออก มีการเรียกเก็บเงิน บันทึกผลแล้ว "
 "หรือคอร์ทเปลี่ยน — จึงแยกกลับไม่ได้ ให้แก้ไขหรือยกเลิกแทน"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "เวลา"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "เลิกทำ"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "ใช้ชื่อและการตั้งค่าใด?"
 

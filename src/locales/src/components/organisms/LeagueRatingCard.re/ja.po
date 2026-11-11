@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 00:22+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
+msgstr "順位表に使用される保守的なレーティング"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
+msgstr "表示レーティング"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid ""
+"Displayed rating {displayedText}, calculated from skill estimate {muText} "
+"minus uncertainty adjustment {adjustmentText}. Maximum inactivity "
+"uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+"表示レーティング {displayedText} は、スキル推定値 {muText} から不確実性調整 "
+"{adjustmentText} を差し引いて算出されます。不活動による不確実性が最大になる"
+"と、表示レーティングは {maxPenaltyText} まで下がります。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid ""
+"During inactivity, uncertainty can increase and move the displayed rating "
+"toward the max uncertainty marker. Playing rated matches reduces that "
+"uncertainty again."
+msgstr ""
+"不活動の期間が続くと不確実性が増加し、表示レーティングが最大不確実性のマー"
+"カーに近づきます。レーティング対象の試合をプレーすると、不確実性は再び減少し"
+"ます。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr "推定DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr "推定DUPR {duprLabelText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
+msgstr "推定DUPR {duprSummaryText} はスキル推定値に対応しています。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr "このレーティングの仕組み"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid ""
+"If you stop competing, your rating will decay back to a maximum of this point"
+msgstr "試合に出なくなると、レーティングは最大でこの地点まで低下します"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr "リーグレーティング"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr "最大不確実性 {maxPenaltyText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr "新しい推定値"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr "未同期"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
+msgid "NR"
+msgstr "NR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
+msgstr "公式DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr "OpenSkill シグマ {sigmaText}。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
+msgid "provisional"
+msgstr "暫定"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
+msgstr "暫定"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr "レーティングの不確実性"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
+msgstr "シングルス {singlesText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr "スキル推定値"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr "同期済み"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
+msgstr "形になりつつある"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid ""
+"This is the level you will be tested against when the organizer arranges "
+"matches."
+msgstr "主催者が試合を組む際に、この レベルを基準に対戦が決まります。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid ""
+"This is the uncertain portion of your rating. It shrinks with more matches "
+"played."
+msgstr ""
+"これはレーティングの不確実な部分です。試合数が増えるほど小さくなります。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr "不確実性による差し引き"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
+msgstr "十分に確立"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid ""
+"Your displayed rating is deliberately cautious. OpenSkill starts with the "
+"skill estimate and subtracts three times the uncertainty, so results become "
+"less conservative as the system learns more."
+msgstr ""
+"表示レーティングは意図的に控えめです。OpenSkill はスキル推定値から不確実性の3"
+"倍を差し引くため、システムの学習が進むにつれて控えめさが和らぎます。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr "あなたのMMR {muText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
+msgstr "あなたのレーティング {displayedText}"

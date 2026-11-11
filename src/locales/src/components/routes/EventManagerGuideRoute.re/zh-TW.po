@@ -29,19 +29,43 @@ msgid ""
 "level."
 msgstr "：團隊根據技能平衡，但球員不嚴格按級別分開。"
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+msgid ""
+": when this is on, women, who are often rated lower, get a turn on the top "
+"court now and then. The round is drawn as usual, then the two strongest "
+"women playing join the two strongest men on court 1, a man and a woman on "
+"each team. Nobody plays who wouldn't have, and the other courts are drawn as "
+"usual. It happens every 2nd round when there are two or more women per court "
+"checked in, otherwise every 3rd, and never with fewer than two. If the top "
+"court would not be an even game, the round stays as drawn and the next round "
+"tries again. These rounds are marked Mixed top court. A round you reset "
+"keeps the format you chose. It is on for new events; turn it off in the Draw "
+"Generator."
+msgstr ""
+"：開啟後，通常評分較低的女性球員會不時輪到第一場地。該輪照常抽籤，接著上場的"
+"兩位最強女性會與兩位最強男性同在 1 號場地，每隊各一男一女。不會有原本不上場的"
+"人上場，其他場地照常抽籤。每個場地報到的女性有兩位或以上時，每 2 輪一次，否則"
+"每 3 輪一次；少於兩位時則不會發生。若第一場地無法湊成實力相當的對局，該輪維持"
+"原抽籤結果，下一輪再試。這些輪次會標示為「混合第一場地」。重設的輪次會沿用你"
+"所選的賽制。新活動預設開啟；可在抽籤產生器中關閉。"
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:141
 msgid "Adjust Seeds"
 msgstr "調整種子"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:225
+msgid "Automatic mixed doubles rounds"
+msgstr "自動混合雙打輪次"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:165
 msgid "Blue dot indicates the team that has service in the match."
 msgstr "藍點表示在比賽中擁有發球權的隊伍。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:368
+#: src/components/pages/EventManagerGuidePage.re.mjs:376
 msgid "button at the bottom of the page to submit all results to the server."
 msgstr "頁面底部的按鈕將所有結果提交到服務器。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:313
+#: src/components/pages/EventManagerGuidePage.re.mjs:321
 msgid "Click a player's name to toggle check-in status."
 msgstr "點擊球員姓名以切換簽到狀態。"
 
@@ -49,7 +73,7 @@ msgstr "點擊球員姓名以切換簽到狀態。"
 msgid "Competitive"
 msgstr "競技模式"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:412
+#: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
 msgstr "使用賽事管理器運行賽事的完整指南。"
 
@@ -57,7 +81,7 @@ msgstr "使用賽事管理器運行賽事的完整指南。"
 msgid "Create fixed teams or anti-teams (players who shouldn't play together)."
 msgstr "創建固定團隊或反團隊（不應一起比賽的球員）。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:231
+#: src/components/pages/EventManagerGuidePage.re.mjs:239
 msgid "Each round has several management options:"
 msgstr "每一輪都有幾個管理選項："
 
@@ -65,17 +89,17 @@ msgstr "每一輪都有幾個管理選項："
 msgid "Edit player details like name, gender, or payment status."
 msgstr "編輯球員詳細信息，如姓名、性別或付款狀態。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:354
+#: src/components/pages/EventManagerGuidePage.re.mjs:362
 msgid ""
 "Enter scores directly on the match cards. Tap to select a winner, or press "
 "and hold to input the score as well."
 msgstr "直接在比賽卡上輸入分數。點擊選擇獲勝者，或按住以輸入分數。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:350
+#: src/components/pages/EventManagerGuidePage.re.mjs:358
 msgid "Entering Results & Syncing"
 msgstr "輸入結果和同步"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:408
+#: src/components/pages/EventManagerGuidePage.re.mjs:416
 msgid "Event Manager Guide"
 msgstr "賽事管理器指南"
 
@@ -95,7 +119,7 @@ msgstr "生成籤表"
 msgid "Here is a guide to the icons used in the Event Manager:"
 msgstr "以下是賽事管理器中使用的圖示指南："
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:321
+#: src/components/pages/EventManagerGuidePage.re.mjs:329
 msgid "icon to edit player details (Name, Gender, Paid status)."
 msgstr "圖示編輯球員詳細信息（姓名、性別、付款狀態）。"
 
@@ -115,7 +139,7 @@ msgstr ""
 "的比賽。建議這樣做是為了根據新數據優化未來的輪次。在循環賽模式下，除非您手動"
 "更改，否則未來的輪次不會改變。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:308
+#: src/components/pages/EventManagerGuidePage.re.mjs:316
 msgid "Manage players directly from the Check-in list:"
 msgstr "直接從簽到列表管理球員："
 
@@ -131,15 +155,15 @@ msgstr "手動調整賽事的球員評分。"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:395
+#: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."
 msgstr "注意：如果您清除瀏覽器數據，本地賽事數據將丟失。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:385
+#: src/components/pages/EventManagerGuidePage.re.mjs:393
 msgid "Offline Mode"
 msgstr "離線模式"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:358
+#: src/components/pages/EventManagerGuidePage.re.mjs:366
 msgid "Once matches are complete, use the"
 msgstr "比賽完成後，使用"
 
@@ -147,7 +171,7 @@ msgstr "比賽完成後，使用"
 msgid "Player Check-in"
 msgstr "球員報到"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:304
+#: src/components/pages/EventManagerGuidePage.re.mjs:312
 msgid "Player Management"
 msgstr "球員管理"
 
@@ -155,11 +179,11 @@ msgstr "球員管理"
 msgid "Player Settings"
 msgstr "球員設定"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:241
+#: src/components/pages/EventManagerGuidePage.re.mjs:249
 msgid "Rebalance"
 msgstr "重新平衡"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:248
+#: src/components/pages/EventManagerGuidePage.re.mjs:256
 msgid ""
 "Regenerates the current round with the same players but moves players around "
 "to balance the skill level of each court. This will aggressively optimize "
@@ -175,11 +199,11 @@ msgstr ""
 msgid "Reset"
 msgstr "重置"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:286
+#: src/components/pages/EventManagerGuidePage.re.mjs:294
 msgid "Reset (All)"
 msgstr "重置（全部）"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:265
+#: src/components/pages/EventManagerGuidePage.re.mjs:273
 msgid "Reset (Mixed)"
 msgstr "重置（混合）"
 
@@ -187,15 +211,24 @@ msgstr "重置（混合）"
 msgid "Reset a round to the original draw if you changed something."
 msgstr "如果您進行了更改，請將輪次重置為原始抽籤。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:272
-msgid "Resets the round and attempts to create mixed-gender pairs."
-msgstr "重置輪次並嘗試創建混合性別配對。"
+#: src/components/pages/EventManagerGuidePage.re.mjs:280
+msgid ""
+"Resets the round as mixed doubles: a woman on each team, starting with court "
+"1 and going down the courts until the women run out. With Competitive+, the "
+"strongest men and women play court 1, the next strongest court 2, and so on. "
+"Players who sat out last round still play first. The round stays mixed when "
+"later rounds are regenerated."
+msgstr ""
+"將該輪重設為混合雙打：每隊一位女性，從第 1 號球場開始依序往下排，直到女性人數"
+"用完為止。使用 Competitive+ 時，實力最強的男女會排在第 1 號球場，次強的排第 "
+"2 號球場，依此類推。上一輪輪空的球員仍會優先上場。之後重新產生輪次時，該輪仍"
+"維持混雙。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:293
+#: src/components/pages/EventManagerGuidePage.re.mjs:301
 msgid "Resets the round to the original matches."
 msgstr "將輪次重置為原始比賽。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#: src/components/pages/EventManagerGuidePage.re.mjs:235
 msgid "Round Management"
 msgstr "輪次管理"
 
@@ -203,7 +236,7 @@ msgstr "輪次管理"
 msgid "Round-Robin"
 msgstr "循環賽"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:376
+#: src/components/pages/EventManagerGuidePage.re.mjs:384
 msgid "Scores are not saved permanently until you Sync."
 msgstr "在同步之前，分數不會永久保存。"
 
@@ -211,7 +244,7 @@ msgstr "在同步之前，分數不會永久保存。"
 msgid "Service Indicator"
 msgstr "發球指示器"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:364
+#: src/components/pages/EventManagerGuidePage.re.mjs:372
 msgid "Sync Scores"
 msgstr "同步比分"
 
@@ -221,18 +254,18 @@ msgid ""
 "strategies:"
 msgstr "抽籤生成器允許您根據不同的策略創建比賽："
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:389
+#: src/components/pages/EventManagerGuidePage.re.mjs:397
 msgid ""
 "The Event Manager works offline! All data is saved locally to your device."
 msgstr "賽事管理器離線工作！所有數據都本地保存在您的設備上。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:339
+#: src/components/pages/EventManagerGuidePage.re.mjs:347
 msgid ""
 "to adjust player ratings (seeds) for the event. This affects matchmaking but "
 "not their permanent rating."
 msgstr "調整賽事的球員評分（種子）。這會影響匹配，但不會影響他們的永久評分。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:330
+#: src/components/pages/EventManagerGuidePage.re.mjs:338
 msgid ""
 "to create Teams (always play together) or Anti-Teams (never play together on "
 "the same court)."
@@ -242,12 +275,12 @@ msgstr "創建團隊（總是一起比賽）或反團隊（從不在同一場地
 msgid "Toggle player attendance. Green means checked in."
 msgstr "切換球員出勤狀態。綠色表示已簽到。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:326
-#: src/components/pages/EventManagerGuidePage.re.mjs:335
+#: src/components/pages/EventManagerGuidePage.re.mjs:334
+#: src/components/pages/EventManagerGuidePage.re.mjs:343
 msgid "Use"
 msgstr "使用"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:317
+#: src/components/pages/EventManagerGuidePage.re.mjs:325
 msgid "Use the"
 msgstr "使用"
 
@@ -257,13 +290,29 @@ msgid ""
 "court."
 msgstr "您還可以調整場地數量。系統要求每個場地 4 名球員。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:392
+#: src/components/pages/EventManagerGuidePage.re.mjs:400
 msgid ""
 "You can run an entire event without internet. Just make sure to Sync Scores "
 "when you have a connection again to save the results."
 msgstr ""
 "您可以在沒有互聯網的情況下運行整個賽事。只需確保在再次連接時同步分數以保存結"
 "果。"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#~ msgid ""
+#~ ": when this is on, some rounds are drawn as mixed doubles, marked Mixed "
+#~ "next to the round number. It depends on the women checked in: every 2nd "
+#~ "round when there are enough women for every court, every 3rd round when "
+#~ "there are enough for the top court, and never with fewer than two. A "
+#~ "mixed round mixes court 1 first and goes down the courts until the women "
+#~ "run out. A round you reset keeps the format you chose. It is on for new "
+#~ "events; turn it off in the Draw Generator."
+#~ msgstr ""
+#~ "：開啟此選項時，部分輪次會排成混合雙打，並在輪次號碼旁標示「混雙」。這取決"
+#~ "於報到的女性人數：若人數足以排滿所有球場，則每 2 輪一次；若僅足以排滿首席"
+#~ "球場，則每 3 輪一次；少於兩人時則不會安排。混雙輪次會先從第 1 號球場開始"
+#~ "排，依序往下直到女性人數用完為止。重設的輪次會保留你所選的形式。新活動預設"
+#~ "為開啟；可在對戰表產生器中關閉。"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:41
 #~ msgid "Entering Results"
@@ -272,3 +321,7 @@ msgstr ""
 #: src/components/pages/EventManagerGuidePage.re.mjs:65
 #~ msgid "Generate new draws or rebalance the current round."
 #~ msgstr "生成新的抽籤或重新平衡當前輪次。"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:272
+#~ msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgstr "重置輪次並嘗試創建混合性別配對。"

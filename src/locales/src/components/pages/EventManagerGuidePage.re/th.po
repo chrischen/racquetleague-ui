@@ -29,19 +29,45 @@ msgid ""
 "level."
 msgstr ": ทีมมีความสมดุลตามทักษะ แต่ผู้เล่นไม่ได้ถูกแยกตามระดับอย่างเคร่งครัด"
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+msgid ""
+": when this is on, women, who are often rated lower, get a turn on the top "
+"court now and then. The round is drawn as usual, then the two strongest "
+"women playing join the two strongest men on court 1, a man and a woman on "
+"each team. Nobody plays who wouldn't have, and the other courts are drawn as "
+"usual. It happens every 2nd round when there are two or more women per court "
+"checked in, otherwise every 3rd, and never with fewer than two. If the top "
+"court would not be an even game, the round stays as drawn and the next round "
+"tries again. These rounds are marked Mixed top court. A round you reset "
+"keeps the format you chose. It is on for new events; turn it off in the Draw "
+"Generator."
+msgstr ""
+": เมื่อเปิดใช้งาน ผู้หญิงซึ่งมักมีเรตติ้งต่ำกว่าจะได้ลงเล่นคอร์ตบนเป็นครั้งคราว "
+"รอบจะถูกจับสลากตามปกติ "
+"จากนั้นผู้หญิงที่เก่งที่สุดสองคนที่ลงเล่นจะไปร่วมกับผู้ชายที่เก่งที่สุดสองคนบนคอร์ต 1 "
+"โดยแต่ละทีมมีชายหนึ่งหญิงหนึ่ง ไม่มีใครได้เล่นเพิ่มโดยที่เดิมไม่ได้เล่น และคอร์ตอื่น ๆ จับสลากตามปกติ "
+"จะเกิดขึ้นทุกรอบที่ 2 เมื่อมีผู้หญิงเช็คอินตั้งแต่สองคนต่อคอร์ตขึ้นไป มิฉะนั้นทุกรอบที่ 3 "
+"และจะไม่เกิดขึ้นเลยหากมีน้อยกว่าสองคน หากคอร์ตบนจะไม่เป็นเกมที่สูสี รอบนั้นจะคงไว้ตามที่จับสลาก "
+"และจะลองใหม่ในรอบถัดไป รอบเหล่านี้จะมีเครื่องหมาย คอร์ตบนแบบผสม "
+"รอบที่คุณรีเซ็ตจะคงรูปแบบที่คุณเลือกไว้ ตัวเลือกนี้เปิดอยู่สำหรับอีเวนต์ใหม่ ปิดได้ในตัวสร้างสาย"
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:141
 msgid "Adjust Seeds"
 msgstr "ปรับอันดับ"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:225
+msgid "Automatic mixed doubles rounds"
+msgstr "รอบคู่ผสมอัตโนมัติ"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:165
 msgid "Blue dot indicates the team that has service in the match."
 msgstr "จุดสีน้ำเงินแสดงทีมที่มีสิทธิ์เสิร์ฟในการแข่งขัน"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:368
+#: src/components/pages/EventManagerGuidePage.re.mjs:376
 msgid "button at the bottom of the page to submit all results to the server."
 msgstr "ปุ่มที่ด้านล่างของหน้าเพื่อส่งผลลัพธ์ทั้งหมดไปยังเซิร์ฟเวอร์"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:313
+#: src/components/pages/EventManagerGuidePage.re.mjs:321
 msgid "Click a player's name to toggle check-in status."
 msgstr "คลิกชื่อผู้เล่นเพื่อสลับสถานะเช็คอิน"
 
@@ -49,7 +75,7 @@ msgstr "คลิกชื่อผู้เล่นเพื่อสลับ
 msgid "Competitive"
 msgstr "แข่งขัน"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:412
+#: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
 msgstr "คู่มือฉบับสมบูรณ์สำหรับการจัดกิจกรรมด้วยตัวจัดการกิจกรรม"
 
@@ -57,7 +83,7 @@ msgstr "คู่มือฉบับสมบูรณ์สำหรับก
 msgid "Create fixed teams or anti-teams (players who shouldn't play together)."
 msgstr "สร้างทีมถาวรหรือทีมตรงข้าม (ผู้เล่นที่ไม่ควรเล่นด้วยกัน)"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:231
+#: src/components/pages/EventManagerGuidePage.re.mjs:239
 msgid "Each round has several management options:"
 msgstr "แต่ละรอบมีตัวเลือกการจัดการหลายอย่าง:"
 
@@ -65,17 +91,17 @@ msgstr "แต่ละรอบมีตัวเลือกการจัด
 msgid "Edit player details like name, gender, or payment status."
 msgstr "แก้ไขรายละเอียดผู้เล่น เช่น ชื่อ เพศ หรือสถานะการชำระเงิน"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:354
+#: src/components/pages/EventManagerGuidePage.re.mjs:362
 msgid ""
 "Enter scores directly on the match cards. Tap to select a winner, or press "
 "and hold to input the score as well."
 msgstr "ป้อนคะแนนโดยตรงบนการ์ดการแข่งขัน แตะเพื่อเลือกผู้ชนะ หรือกดค้างไว้เพื่อป้อนคะแนนด้วย"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:350
+#: src/components/pages/EventManagerGuidePage.re.mjs:358
 msgid "Entering Results & Syncing"
 msgstr "การป้อนผลลัพธ์และการซิงค์"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:408
+#: src/components/pages/EventManagerGuidePage.re.mjs:416
 msgid "Event Manager Guide"
 msgstr "คู่มือตัวจัดการกิจกรรม"
 
@@ -95,7 +121,7 @@ msgstr "การสร้างการจับคู่"
 msgid "Here is a guide to the icons used in the Event Manager:"
 msgstr "นี่คือคู่มือสำหรับไอคอนที่ใช้ในตัวจัดการกิจกรรม:"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:321
+#: src/components/pages/EventManagerGuidePage.re.mjs:329
 msgid "icon to edit player details (Name, Gender, Paid status)."
 msgstr "ไอคอนเพื่อแก้ไขรายละเอียดผู้เล่น (ชื่อ เพศ สถานะการชำระเงิน)"
 
@@ -116,7 +142,7 @@ msgstr ""
 "แนะนำให้ทำเช่นนี้เพื่อปรับปรุงรอบในอนาคตให้เหมาะสมตามข้อมูลใหม่ ในโหมดพบกันหมด "
 "รอบในอนาคตจะไม่เปลี่ยนแปลงเว้นแต่คุณจะเปลี่ยนด้วยตนเอง"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:308
+#: src/components/pages/EventManagerGuidePage.re.mjs:316
 msgid "Manage players directly from the Check-in list:"
 msgstr "จัดการผู้เล่นโดยตรงจากรายการเช็คอิน:"
 
@@ -132,15 +158,15 @@ msgstr "ปรับคะแนนผู้เล่นสำหรับกิ
 msgid "Mixed"
 msgstr "ผสม"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:395
+#: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."
 msgstr "หมายเหตุ: หากคุณล้างข้อมูลเบราว์เซอร์ ข้อมูลกิจกรรมในเครื่องจะสูญหาย"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:385
+#: src/components/pages/EventManagerGuidePage.re.mjs:393
 msgid "Offline Mode"
 msgstr "โหมดออฟไลน์"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:358
+#: src/components/pages/EventManagerGuidePage.re.mjs:366
 msgid "Once matches are complete, use the"
 msgstr "เมื่อการแข่งขันเสร็จสิ้น ให้ใช้"
 
@@ -148,7 +174,7 @@ msgstr "เมื่อการแข่งขันเสร็จสิ้น
 msgid "Player Check-in"
 msgstr "เช็คอินผู้เล่น"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:304
+#: src/components/pages/EventManagerGuidePage.re.mjs:312
 msgid "Player Management"
 msgstr "การจัดการผู้เล่น"
 
@@ -156,11 +182,11 @@ msgstr "การจัดการผู้เล่น"
 msgid "Player Settings"
 msgstr "การตั้งค่าผู้เล่น"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:241
+#: src/components/pages/EventManagerGuidePage.re.mjs:249
 msgid "Rebalance"
 msgstr "ปรับสมดุลใหม่"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:248
+#: src/components/pages/EventManagerGuidePage.re.mjs:256
 msgid ""
 "Regenerates the current round with the same players but moves players around "
 "to balance the skill level of each court. This will aggressively optimize "
@@ -176,11 +202,11 @@ msgstr ""
 msgid "Reset"
 msgstr "รีเซ็ต"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:286
+#: src/components/pages/EventManagerGuidePage.re.mjs:294
 msgid "Reset (All)"
 msgstr "รีเซ็ต (ทั้งหมด)"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:265
+#: src/components/pages/EventManagerGuidePage.re.mjs:273
 msgid "Reset (Mixed)"
 msgstr "รีเซ็ต (ผสม)"
 
@@ -188,15 +214,24 @@ msgstr "รีเซ็ต (ผสม)"
 msgid "Reset a round to the original draw if you changed something."
 msgstr "รีเซ็ตรอบกลับไปเป็นการจับคู่เดิมหากคุณเปลี่ยนแปลงบางอย่าง"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:272
-msgid "Resets the round and attempts to create mixed-gender pairs."
-msgstr "รีเซ็ตรอบและพยายามสร้างคู่ผสมชายหญิง"
+#: src/components/pages/EventManagerGuidePage.re.mjs:280
+msgid ""
+"Resets the round as mixed doubles: a woman on each team, starting with court "
+"1 and going down the courts until the women run out. With Competitive+, the "
+"strongest men and women play court 1, the next strongest court 2, and so on. "
+"Players who sat out last round still play first. The round stays mixed when "
+"later rounds are regenerated."
+msgstr ""
+"รีเซ็ตรอบนี้เป็นคู่ผสม: แต่ละทีมมีผู้เล่นหญิงหนึ่งคน เริ่มจากสนาม 1 "
+"แล้วไล่ลงไปตามสนามจนกว่าผู้เล่นหญิงจะหมด เมื่อใช้ Competitive+ "
+"ผู้เล่นชายและหญิงที่เก่งที่สุดจะเล่นสนาม 1 รองลงมาเล่นสนาม 2 ไล่ไปเรื่อย ๆ "
+"ผู้เล่นที่พักในรอบที่แล้วจะยังได้ลงเล่นก่อน รอบนี้จะยังคงเป็นคู่ผสมแม้จะสร้างรอบถัดไปใหม่"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:293
+#: src/components/pages/EventManagerGuidePage.re.mjs:301
 msgid "Resets the round to the original matches."
 msgstr "รีเซ็ตรอบกลับไปเป็นการแข่งขันเดิม"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#: src/components/pages/EventManagerGuidePage.re.mjs:235
 msgid "Round Management"
 msgstr "การจัดการรอบ"
 
@@ -204,7 +239,7 @@ msgstr "การจัดการรอบ"
 msgid "Round-Robin"
 msgstr "รอบโรบิน"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:376
+#: src/components/pages/EventManagerGuidePage.re.mjs:384
 msgid "Scores are not saved permanently until you Sync."
 msgstr "คะแนนจะไม่ถูกบันทึกอย่างถาวรจนกว่าคุณจะซิงค์"
 
@@ -212,7 +247,7 @@ msgstr "คะแนนจะไม่ถูกบันทึกอย่าง
 msgid "Service Indicator"
 msgstr "ตัวบอกสิทธิ์เสิร์ฟ"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:364
+#: src/components/pages/EventManagerGuidePage.re.mjs:372
 msgid "Sync Scores"
 msgstr "ซิงค์คะแนน"
 
@@ -222,12 +257,12 @@ msgid ""
 "strategies:"
 msgstr "ตัวสร้างการจับคู่ช่วยให้คุณสร้างการแข่งขันตามกลยุทธ์ต่างๆ:"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:389
+#: src/components/pages/EventManagerGuidePage.re.mjs:397
 msgid ""
 "The Event Manager works offline! All data is saved locally to your device."
 msgstr "ตัวจัดการกิจกรรมทำงานแบบออฟไลน์! ข้อมูลทั้งหมดจะถูกบันทึกไว้ในอุปกรณ์ของคุณ"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:339
+#: src/components/pages/EventManagerGuidePage.re.mjs:347
 msgid ""
 "to adjust player ratings (seeds) for the event. This affects matchmaking but "
 "not their permanent rating."
@@ -235,7 +270,7 @@ msgstr ""
 "เพื่อปรับคะแนนผู้เล่น (อันดับ) สำหรับกิจกรรม "
 "สิ่งนี้ส่งผลต่อการจับคู่แต่ไม่ส่งผลต่อคะแนนถาวรของพวกเขา"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:330
+#: src/components/pages/EventManagerGuidePage.re.mjs:338
 msgid ""
 "to create Teams (always play together) or Anti-Teams (never play together on "
 "the same court)."
@@ -245,12 +280,12 @@ msgstr "เพื่อสร้างทีม (เล่นด้วยกั�
 msgid "Toggle player attendance. Green means checked in."
 msgstr "สลับการเข้าร่วมของผู้เล่น สีเขียวหมายถึงเช็คอินแล้ว"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:326
-#: src/components/pages/EventManagerGuidePage.re.mjs:335
+#: src/components/pages/EventManagerGuidePage.re.mjs:334
+#: src/components/pages/EventManagerGuidePage.re.mjs:343
 msgid "Use"
 msgstr "ใช้"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:317
+#: src/components/pages/EventManagerGuidePage.re.mjs:325
 msgid "Use the"
 msgstr "ใช้"
 
@@ -260,7 +295,7 @@ msgid ""
 "court."
 msgstr "คุณยังสามารถปรับจำนวนสนามได้ ระบบต้องการผู้เล่น 4 คนต่อสนาม"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:392
+#: src/components/pages/EventManagerGuidePage.re.mjs:400
 msgid ""
 "You can run an entire event without internet. Just make sure to Sync Scores "
 "when you have a connection again to save the results."
@@ -268,6 +303,27 @@ msgstr ""
 "คุณสามารถจัดกิจกรรมทั้งหมดได้โดยไม่ต้องใช้อินเทอร์เน็ต "
 "เพียงตรวจสอบให้แน่ใจว่าได้ซิงค์คะแนนเมื่อคุณมีการเชื่อมต่ออีกครั้งเพื่อบันทึกผลลัพธ์"
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#~ msgid ""
+#~ ": when this is on, some rounds are drawn as mixed doubles, marked Mixed "
+#~ "next to the round number. It depends on the women checked in: every 2nd "
+#~ "round when there are enough women for every court, every 3rd round when "
+#~ "there are enough for the top court, and never with fewer than two. A "
+#~ "mixed round mixes court 1 first and goes down the courts until the women "
+#~ "run out. A round you reset keeps the format you chose. It is on for new "
+#~ "events; turn it off in the Draw Generator."
+#~ msgstr ""
+#~ ": เมื่อเปิดใช้งาน บางรอบจะจัดเป็นคู่ผสม โดยมีคำว่า ผสม กำกับไว้ข้างหมายเลขรอบ "
+#~ "ทั้งนี้ขึ้นอยู่กับจำนวนผู้เล่นหญิงที่เช็กอิน: ทุก ๆ รอบที่ 2 เมื่อมีผู้เล่นหญิงพอสำหรับทุกสนาม ทุก ๆ "
+#~ "รอบที่ 3 เมื่อมีพอสำหรับสนามบนสุด และจะไม่จัดเลยหากมีน้อยกว่าสองคน "
+#~ "รอบคู่ผสมจะเริ่มผสมที่สนาม 1 ก่อน แล้วไล่ลงไปตามสนามจนกว่าผู้เล่นหญิงจะหมด "
+#~ "รอบที่คุณรีเซ็ตจะคงรูปแบบที่คุณเลือกไว้ ระบบจะเปิดใช้งานสำหรับอีเวนต์ใหม่ "
+#~ "หากต้องการปิดให้ไปที่ตัวสร้างสายการแข่ง"
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:65
 #~ msgid "Generate new draws or rebalance the current round."
 #~ msgstr "สร้างการจับคู่ใหม่หรือปรับสมดุลรอบปัจจุบัน"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:272
+#~ msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgstr "รีเซ็ตรอบและพยายามสร้างคู่ผสมชายหญิง"

@@ -63,6 +63,10 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr ""
+
 #: src/components/pages/DefaultLayoutMap.re.mjs:238
 #: src/components/pages/DefaultLayoutMap.re.mjs:308
 msgid "Rankings"
@@ -71,3 +75,7 @@ msgstr ""
 #: src/components/organisms/NavViewer.re.mjs:77
 #~ msgid "Settings"
 #~ msgstr ""
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr ""

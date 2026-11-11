@@ -21,15 +21,15 @@ msgstr "...โหลดแมทช์ก่อนหน้า"
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:808
+#: src/components/pages/LeaguePlayerPage.re.mjs:818
 msgid "All Clubs"
 msgstr "ทุกสโมสร"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:788
+#: src/components/pages/LeaguePlayerPage.re.mjs:798
 msgid "Back to league"
 msgstr "กลับไปที่ลีก"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:413
+#: src/components/pages/LeaguePlayerPage.re.mjs:423
 msgid "Balanced partner tendency"
 msgstr "แนวโน้มความสมดุลกับคู่เล่น"
 
@@ -37,60 +37,100 @@ msgstr "แนวโน้มความสมดุลกับคู่เล
 msgid "BEAT"
 msgstr "ชนะ"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:485
+#: src/components/pages/LeaguePlayerPage.re.mjs:495
 msgid "Best Doubles Partners"
 msgstr "คู่ดับเบิลที่ดีที่สุด"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:916
-msgid "Current Rating"
-msgstr "เรตติ้งปัจจุบัน"
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
+msgstr "เรตติงแบบระมัดระวังที่ใช้สำหรับตารางอันดับ"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:954
+#: src/components/pages/LeaguePlayerPage.re.mjs:931
 msgid "Days at #1"
 msgstr "วันที่อันดับ 1"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:55
-msgid "doubles"
-msgstr "คู่"
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
+msgstr "เรตติงที่แสดง"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid ""
+"Displayed rating {displayedText}, calculated from skill estimate {muText} "
+"minus uncertainty adjustment {adjustmentText}. Maximum inactivity "
+"uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+"เรตติงที่แสดง {displayedText} คำนวณจากค่าประเมินฝีมือ {muText} "
+"ลบด้วยค่าปรับความไม่แน่นอน {adjustmentText} หากไม่ได้ลงแข่งจนความไม่แน่นอนสูงสุด "
+"เรตติงที่แสดงจะลดลงเหลือ {maxPenaltyText}"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:527
 msgid "DRAW"
 msgstr "เสมอ"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:933
-msgid "DUPR"
-msgstr "DUPR"
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid ""
+"During inactivity, uncertainty can increase and move the displayed rating "
+"toward the max uncertainty marker. Playing rated matches reduces that "
+"uncertainty again."
+msgstr ""
+"ในช่วงที่ไม่ได้ลงแข่ง "
+"ความไม่แน่นอนอาจเพิ่มขึ้นและดึงเรตติงที่แสดงเข้าใกล้เครื่องหมายความไม่แน่นอนสูงสุด "
+"การลงแข่งแบบมีเรตติงจะช่วยลดความไม่แน่นอนอีกครั้ง"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:410
+#: src/components/pages/LeaguePlayerPage.re.mjs:420
 msgid "Elevates weaker partners"
 msgstr "ยกระดับคู่เล่นที่อ่อนแอกว่า"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:388
-#: src/components/pages/LeaguePlayerPage.re.mjs:983
-#: src/components/pages/LeaguePlayerPage.re.mjs:1029
-#: src/components/pages/LeaguePlayerPage.re.mjs:1082
-#: src/components/pages/LeaguePlayerPage.re.mjs:1135
-#: src/components/pages/LeaguePlayerPage.re.mjs:1229
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr "DUPR โดยประมาณ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr "DUPR โดยประมาณ {duprLabelText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:960
+#: src/components/pages/LeaguePlayerPage.re.mjs:1006
+#: src/components/pages/LeaguePlayerPage.re.mjs:1059
+#: src/components/pages/LeaguePlayerPage.re.mjs:1112
+#: src/components/pages/LeaguePlayerPage.re.mjs:1206
 msgid "Estimated DUPR"
 msgstr "DUPR ที่คาดการณ์"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
+msgstr "DUPR โดยประมาณ {duprSummaryText} สอดคล้องกับค่าประเมินฝีมือ"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:700
 msgid "Even"
 msgstr "สมดุล"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1209
+#: src/components/pages/LeaguePlayerPage.re.mjs:1186
 msgid "Gym"
 msgstr "โรงยิม"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1194
+#: src/components/pages/LeaguePlayerPage.re.mjs:1171
 msgid "Hard Court"
 msgstr "คอร์ตแข็ง"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr "เรตติงนี้ทำงานอย่างไร"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid ""
+"If you stop competing, your rating will decay back to a maximum of this point"
+msgstr "หากคุณหยุดลงแข่ง เรตติงของคุณจะลดลงได้มากที่สุดถึงจุดนี้"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr "เรตติงลีก"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:755
 msgid "Load more matches..."
 msgstr "โหลดแมทช์เพิ่มเติม..."
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1304
+#: src/components/pages/LeaguePlayerPage.re.mjs:1281
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
@@ -98,75 +138,115 @@ msgstr "กำลังโหลด..."
 msgid "LOSS"
 msgstr "แพ้"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1044
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr "ความไม่แน่นอนสูงสุด {maxPenaltyText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1021
 msgid "Men's Doubles"
 msgstr "ดับเบิลชาย"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:904
+#: src/components/pages/LeaguePlayerPage.re.mjs:914
 msgid "Message"
 msgstr "ข้อความ"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1097
+#: src/components/pages/LeaguePlayerPage.re.mjs:1074
 msgid "Mixed Doubles"
 msgstr "ดับเบิลผสม"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:505
-#: src/components/pages/LeaguePlayerPage.re.mjs:579
-#: src/components/pages/LeaguePlayerPage.re.mjs:653
-#: src/components/pages/LeaguePlayerPage.re.mjs:727
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr "ค่าประเมินใหม่"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:515
+#: src/components/pages/LeaguePlayerPage.re.mjs:589
+#: src/components/pages/LeaguePlayerPage.re.mjs:663
+#: src/components/pages/LeaguePlayerPage.re.mjs:737
 msgid "No data for this category"
 msgstr "ไม่มีข้อมูลสำหรับหมวดหมู่นี้"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:26
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr "ยังไม่ซิงค์"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
 msgid "NR"
 msgstr "NR"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:431
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
+msgstr "DUPR อย่างเป็นทางการ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr "ค่าซิกมา OpenSkill {sigmaText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:441
 msgid "Performs better in gyms"
 msgstr "เล่นได้ดีกว่าในโรงยิม"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:428
+#: src/components/pages/LeaguePlayerPage.re.mjs:438
 msgid "Performs better on hard courts"
 msgstr "เล่นได้ดีกว่าบนคอร์ตพื้นแข็ง"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:406
+#: src/components/pages/LeaguePlayerPage.re.mjs:416
 msgid "Performs better with stronger partners"
 msgstr "เล่นได้ดีขึ้นเมื่อคู่เล่นเก่งกว่า"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:518
-#: src/components/pages/LeaguePlayerPage.re.mjs:592
-#: src/components/pages/LeaguePlayerPage.re.mjs:666
-#: src/components/pages/LeaguePlayerPage.re.mjs:740
+#: src/components/pages/LeaguePlayerPage.re.mjs:528
+#: src/components/pages/LeaguePlayerPage.re.mjs:602
+#: src/components/pages/LeaguePlayerPage.re.mjs:676
+#: src/components/pages/LeaguePlayerPage.re.mjs:750
 msgid "Predicted"
 msgstr "คาดการณ์"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:37
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
 msgid "provisional"
+msgstr "ชั่วคราว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
 msgstr "ชั่วคราว"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:176
 msgid "Rating History"
 msgstr "ประวัติเรตติ้ง"
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr "ความไม่แน่นอนของเรตติง"
+
 #: src/components/molecules/RatingGraph.re.mjs:70
 msgid "Rating:"
 msgstr "คะแนน:"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1295
+#: src/components/pages/LeaguePlayerPage.re.mjs:1272
 msgid "Recent Matches"
 msgstr "การแข่งขันล่าสุด"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:852
+#: src/components/pages/LeaguePlayerPage.re.mjs:862
 msgid "Showing stats from {selectedClubName} only"
 msgstr "แสดงสถิติจาก {selectedClubName} เท่านั้น"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:69
-msgid "singles"
-msgstr "เดี่ยว"
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
+msgstr "เดี่ยว {singlesText}"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:633
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr "ค่าประเมินฝีมือ"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:643
 msgid "Strong Against"
 msgstr "ได้เปรียบ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr "ซิงค์แล้ว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
+msgstr "กำลังก่อตัว"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:180
 msgid ""
@@ -174,29 +254,79 @@ msgid ""
 "higher confidence."
 msgstr "พื้นที่แรเงาแสดงถึงความไม่แน่นอนของเรตติ้ง แถบที่แคบกว่าบ่งบอกถึงความมั่นใจที่สูงขึ้น"
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid ""
+"This is the level you will be tested against when the organizer arranges "
+"matches."
+msgstr "นี่คือระดับที่คุณจะถูกวัดเมื่อผู้จัดจัดแมตช์การแข่งขัน"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid ""
+"This is the uncertain portion of your rating. It shrinks with more matches "
+"played."
+msgstr "นี่คือส่วนที่ยังไม่แน่นอนของเรตติงคุณ ซึ่งจะลดลงเมื่อลงแข่งมากขึ้น"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr "ความไม่แน่นอนที่หักไว้"
+
 #: src/components/organisms/MatchHistoryList.re.mjs:671
 msgid "Upset"
 msgstr "ผลลัพธ์ที่คาดไม่ถึง"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:707
+#: src/components/pages/LeaguePlayerPage.re.mjs:717
 msgid "Weak Against"
 msgstr "เสียเปรียบ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
+msgstr "มั่นคงแล้ว"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:525
 msgid "WIN"
 msgstr "ชนะ"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1150
+#: src/components/pages/LeaguePlayerPage.re.mjs:1127
 msgid "Women's Doubles"
 msgstr "ดับเบิลหญิง"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:997
+#: src/components/pages/LeaguePlayerPage.re.mjs:974
 msgid "Women's Rating"
 msgstr "เรตติ้งหญิง"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:559
+#: src/components/pages/LeaguePlayerPage.re.mjs:569
 msgid "Worst Doubles Partners"
 msgstr "คู่ดับเบิลที่แย่ที่สุด"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid ""
+"Your displayed rating is deliberately cautious. OpenSkill starts with the "
+"skill estimate and subtracts three times the uncertainty, so results become "
+"less conservative as the system learns more."
+msgstr ""
+"เรตติงที่แสดงของคุณถูกตั้งให้ระมัดระวังไว้ก่อน OpenSkill "
+"เริ่มจากค่าประเมินฝีมือแล้วลบด้วยสามเท่าของความไม่แน่นอน "
+"ดังนั้นผลลัพธ์จะระมัดระวังน้อยลงเมื่อระบบเรียนรู้มากขึ้น"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr "MMR ของคุณ {muText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
+msgstr "เรตติงของคุณ {displayedText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:916
+#~ msgid "Current Rating"
+#~ msgstr "เรตติ้งปัจจุบัน"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:55
+#~ msgid "doubles"
+#~ msgstr "คู่"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:933
+#~ msgid "DUPR"
+#~ msgstr "DUPR"
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:131
 #~ msgid "Female"
@@ -236,3 +366,7 @@ msgstr "คู่ดับเบิลที่แย่ที่สุด"
 #: src/components/organisms/MatchList.re.mjs:292
 #~ msgid "Score:"
 #~ msgstr "คะแนน:"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:69
+#~ msgid "singles"
+#~ msgstr "เดี่ยว"

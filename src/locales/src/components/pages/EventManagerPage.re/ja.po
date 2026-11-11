@@ -17,8 +17,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -26,7 +26,7 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0}にコートを割り当てられませんでした"
 
-#: src/components/organisms/EventManager.re.mjs:2187
+#: src/components/organisms/EventManager.re.mjs:2311
 msgid ""
 "{0} deleted matches are more than 7 days old, so they stay on the server and "
 "in ratings."
@@ -34,7 +34,7 @@ msgstr ""
 "削除された試合のうち{0}件は7日以上前のものため、サーバーとレーティングに残り"
 "ます。"
 
-#: src/components/organisms/EventManager.re.mjs:2192
+#: src/components/organisms/EventManager.re.mjs:2316
 msgid ""
 "{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
 "there. Only the event's owner can do that; this device tries again at its "
@@ -44,7 +44,7 @@ msgstr ""
 "続けます。取り消せるのはイベントの所有者のみで、このデバイスは次回の同期時に"
 "再試行します。"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "{0} deleted matches to remove from the server"
 msgstr "サーバーから削除する削除済み試合 {0} 件"
 
@@ -82,6 +82,10 @@ msgstr "{0}が再び休みます"
 msgid "{0} sits out two rounds running — there are more players than seats"
 msgstr "{0}が2ラウンド連続で休みます — 席よりプレイヤーが多いです"
 
+#: src/components/molecules/SolverWarnings.re.mjs:50
+msgid "{0} team up without a woman: not enough women to mix this court"
+msgstr "{0} は女性なしのチーム：このコートをミックスにするには女性が足りません"
+
 #: src/components/molecules/SolverWarnings.re.mjs:57
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0}は必須としてマークされましたが、席がありませんでした"
@@ -91,7 +95,7 @@ msgstr "{0}は必須としてマークされましたが、席がありません
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -104,7 +108,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "¥"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "1 deleted match to remove from the server"
 msgstr "サーバーから削除する削除済み試合 1 件"
 
@@ -112,7 +116,7 @@ msgstr "サーバーから削除する削除済み試合 1 件"
 msgid "A deleted match"
 msgstr "削除された試合"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "進行中のラウンド"
@@ -157,7 +161,7 @@ msgstr "プレイヤーシードを調整"
 msgid "Advance to Next Round"
 msgstr "次のラウンドへ進む"
 
-#: src/components/organisms/EventManager.re.mjs:2937
+#: src/components/organisms/EventManager.re.mjs:3070
 msgid "Advance to Round {0}"
 msgstr "ラウンド{0}に進む"
 
@@ -173,7 +177,7 @@ msgstr "アレックス・ジョンソン"
 msgid "All checked-in players are already in this round"
 msgstr "チェックイン済みのプレイヤーは全員このラウンドに参加しています"
 
-#: src/components/organisms/EventManager.re.mjs:2766
+#: src/components/organisms/EventManager.re.mjs:2896
 msgid "all up to date"
 msgstr "すべて最新"
 
@@ -189,11 +193,15 @@ msgstr "アンチチーム"
 msgid "Any mix is fine"
 msgstr "どの組み合わせでも可"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "自動ミックスダブルスラウンド"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "最近の対戦を避ける"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "バランスドラウンドロビン"
 
@@ -223,15 +231,15 @@ msgstr "キャリブレーション中"
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:486
+#: src/components/organisms/EventManager.re.mjs:488
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/organisms/EventManager.re.mjs:540
+#: src/components/organisms/EventManager.re.mjs:542
 msgid "Changes aren't being saved"
 msgstr "変更は保存されていません"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "クラシック総当たり抽選"
 
@@ -255,11 +263,11 @@ msgstr "セルフチェックイン画面を閉じる"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "競争力"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "競技+"
 
@@ -267,7 +275,7 @@ msgstr "競技+"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/EventManager.re.mjs:366
+#: src/components/organisms/EventManager.re.mjs:368
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -296,7 +304,7 @@ msgstr "コート{0}"
 msgid "Court {0} - Editing"
 msgstr "コート{0} - 編集中"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "コート数："
 
@@ -332,19 +340,19 @@ msgstr "カスタム"
 msgid "Customize from here"
 msgstr "ここからカスタマイズ"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: OFF"
 msgstr "デバッグ：オフ"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: ON"
 msgstr "デバッグ：オン"
 
-#: src/components/organisms/EventManager.re.mjs:493
+#: src/components/organisms/EventManager.re.mjs:495
 msgid "Delete all data"
 msgstr "すべてのデータを削除"
 
-#: src/components/organisms/EventManager.re.mjs:422
+#: src/components/organisms/EventManager.re.mjs:424
 msgid "Delete all saved event data?"
 msgstr "保存済みのイベントデータをすべて削除しますか？"
 
@@ -374,9 +382,9 @@ msgstr "この試合を削除しますか？"
 msgid "Deterministic"
 msgstr "決定論的"
 
-#: src/components/organisms/EventManager.re.mjs:305
-#: src/components/organisms/EventManager.re.mjs:578
-#: src/components/organisms/EventManager.re.mjs:2839
+#: src/components/organisms/EventManager.re.mjs:307
+#: src/components/organisms/EventManager.re.mjs:580
+#: src/components/organisms/EventManager.re.mjs:2971
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -431,7 +439,7 @@ msgstr "チーム名を入力"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "同点 — 引き分けとして記録されます"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -443,7 +451,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "イベントチェックイン"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -451,7 +459,7 @@ msgstr ""
 "全員がローテーション：毎ラウンド新鮮なパートナーと対戦相手、多様性のための"
 "ミックスが必要になるまで最も競争力のある対戦を優先します。"
 
-#: src/components/organisms/EventManager.re.mjs:480
+#: src/components/organisms/EventManager.re.mjs:482
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 "このデバイスに保存されているすべてのデータは、すでにサーバーと同期されていま"
@@ -459,7 +467,7 @@ msgstr ""
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3281
+#: src/components/organisms/EventManager.re.mjs:3417
 msgid "Export History"
 msgstr "履歴をエクスポート"
 
@@ -471,10 +479,6 @@ msgstr "フォールバック：{0}がグループ外でペアになっていま
 msgid "Fallback: {0} share a court despite an avoid rule"
 msgstr "フォールバック：{0}が回避ルールにもかかわらず同じコートになっています"
 
-#: src/components/molecules/SolverWarnings.re.mjs:50
-msgid "Fallback: {0} team up without a woman in a mixed round"
-msgstr "フォールバック：{0}が混合ラウンドで女性なしでチームを組んでいます"
-
 #: src/components/organisms/PlayerSettingsModal.re.mjs:136
 msgid "Female"
 msgstr "女性"
@@ -483,11 +487,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "無料"
 
-#: src/components/organisms/EventManager.re.mjs:558
+#: src/components/organisms/EventManager.re.mjs:560
 msgid "Free up space"
 msgstr "空き容量を確保"
 
-#: src/components/organisms/EventManager.re.mjs:314
+#: src/components/organisms/EventManager.re.mjs:316
 msgid "Free Up Space"
 msgstr "空き容量を確保"
 
@@ -495,18 +499,18 @@ msgstr "空き容量を確保"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "新しい対戦でチーム分けを決定します。分け方が不均等になる場合があります"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
 msgstr ""
 "毎ラウンド新鮮で多彩な対戦、各試合のチームはスキルでバランスが取れています。"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "全画面表示"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -518,16 +522,16 @@ msgstr ""
 msgid "Gender"
 msgstr "性別"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "生成"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "組み合わせを生成"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/molecules/DrawGenerator.re.mjs:407
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -552,7 +556,7 @@ msgstr "ゲスト名（1行に1名）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "スキャンできない場合は、クラブページからイベントを探してください。"
 
-#: src/components/organisms/EventManager.re.mjs:3317
+#: src/components/organisms/EventManager.re.mjs:3453
 msgid "Help"
 msgstr "ヘルプ"
 
@@ -562,7 +566,7 @@ msgstr "インポート"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3291
+#: src/components/organisms/EventManager.re.mjs:3427
 msgid "Import History"
 msgstr "履歴をインポート"
 
@@ -622,7 +626,7 @@ msgstr "男性"
 msgid "Manage teams"
 msgstr "チーム管理"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr "試合"
@@ -631,7 +635,7 @@ msgstr "試合"
 msgid "Match style"
 msgstr "試合スタイル"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "試合"
@@ -648,9 +652,18 @@ msgstr "インポートする試合"
 msgid "Mix players"
 msgstr "プレイヤーをミックス"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "混合"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "ミックス · {courtTotal}コート中{mixedOfTotal}コート"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "ミックストップコート"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -664,7 +677,7 @@ msgstr "μ"
 msgid "Name"
 msgstr "名前"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr ""
 "{1}{courtText}には{0}人のプレイヤーが必要です。現在{2}人がチェックイン済みで"
@@ -674,7 +687,7 @@ msgstr ""
 msgid "New Anti-Team"
 msgstr "新しいアンチチーム"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "新しいシード — 異なる試合を生成"
 
@@ -710,7 +723,7 @@ msgstr "チームがまだありません"
 msgid "Not paid"
 msgstr "未払い"
 
-#: src/components/organisms/EventManager.re.mjs:345
+#: src/components/organisms/EventManager.re.mjs:347
 msgid "Not saved"
 msgstr "未保存"
 
@@ -726,11 +739,21 @@ msgstr "未送信"
 msgid "Not waited for: the matches after it are sent."
 msgstr "待たずに続行中：この試合の後の試合は送信されます。"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"ときどき、上位2名の女性がコート1で上位2名の男性とプレーします（人数が揃う場合"
+"のみ）。コートあたり2名以上の女性がチェックインしている場合は2ラウンドごと、"
+"それ以外は3ラウンドごとです。他のコートは通常どおり抽選されます。"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "オフ"
 
-#: src/components/organisms/EventManager.re.mjs:866
+#: src/components/organisms/EventManager.re.mjs:868
 msgid ""
 "Only the event's owner and its club's full members can sync its results."
 msgstr "イベントの主催者とクラブの正会員のみが結果を同期できます。"
@@ -761,12 +784,12 @@ msgstr ""
 msgid "Opponent variety"
 msgstr "対戦相手の多様性"
 
-#: src/components/organisms/EventManager.re.mjs:2835
+#: src/components/organisms/EventManager.re.mjs:2967
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 "オプティマイザー利用不可 — このドローには標準マッチメイキングを使用しました。"
 
-#: src/components/organisms/EventManager.re.mjs:450
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Other events on this device"
 msgstr "このデバイス上の他のイベント"
 
@@ -815,7 +838,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr "選手はすべてのクラブを通じたグローバル評価からスタートします。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -827,7 +850,7 @@ msgstr ""
 msgid "please login before managing the session"
 msgstr "セッションを管理する前にログインしてください"
 
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Preparing optimizer…"
 msgstr "オプティマイザーを準備中…"
 
@@ -847,7 +870,7 @@ msgstr "前のラウンド"
 msgid "Print"
 msgstr "印刷"
 
-#: src/components/organisms/EventManager.re.mjs:2723
+#: src/components/organisms/EventManager.re.mjs:2853
 msgid "Print Draws"
 msgstr "トーナメント表を印刷"
 
@@ -879,7 +902,7 @@ msgstr ""
 msgid "Rebalance match"
 msgstr "試合を再調整"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "現在のプレイヤーでこのラウンドを再調整"
 
@@ -887,7 +910,7 @@ msgstr "現在のプレイヤーでこのラウンドを再調整"
 msgid "refused"
 msgstr "拒否"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "ラウンドを再生成しますか？"
 
@@ -903,15 +926,15 @@ msgstr "プレイヤーを交代"
 msgid "Replacing:"
 msgstr "交代するプレイヤー："
 
-#: src/components/organisms/EventManager.re.mjs:3300
+#: src/components/organisms/EventManager.re.mjs:3436
 msgid "Reset Storage"
 msgstr "ストレージをリセット"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "チェックイン済みの全プレイヤーでこのラウンドをリセット"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "混合ペアでこのラウンドをリセット"
 
@@ -919,7 +942,7 @@ msgstr "混合ペアでこのラウンドをリセット"
 msgid "Reset to preset"
 msgstr "プリセットにリセット"
 
-#: src/components/organisms/EventManager.re.mjs:570
+#: src/components/organisms/EventManager.re.mjs:572
 msgid "Retry"
 msgstr "再試行"
 
@@ -927,22 +950,22 @@ msgstr "再試行"
 msgid "Rotate skill bands together"
 msgstr "スキルバンドをまとめてローテーション"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "ラウンド{0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "総当たり戦"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "総当たり戦"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "スキルでバランスされたチームによる総当たり戦。"
 
@@ -982,11 +1005,11 @@ msgstr "シード調整を保存"
 msgid "Save Team"
 msgstr "チームを保存"
 
-#: src/components/organisms/EventManager.re.mjs:359
+#: src/components/organisms/EventManager.re.mjs:361
 msgid "Saved"
 msgstr "保存済み"
 
-#: src/components/organisms/EventManager.re.mjs:353
+#: src/components/organisms/EventManager.re.mjs:355
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -1002,11 +1025,11 @@ msgstr ""
 "スコア済みの試合とレーティング調整のみ。別のデバイスの「履歴をインポート」に"
 "貼り付けてください。"
 
-#: src/components/organisms/EventManager.re.mjs:2678
+#: src/components/organisms/EventManager.re.mjs:2808
 msgid "Scores Synced!"
 msgstr "スコアを同期しました！"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "シード："
 
@@ -1066,7 +1089,7 @@ msgstr "スキップ（既に存在）"
 msgid "Skipped, players not in this event"
 msgstr "スキップ（このイベントにいない選手）"
 
-#: src/components/organisms/EventManager.re.mjs:2301
+#: src/components/organisms/EventManager.re.mjs:2425
 msgid ""
 "Some edited matches are more than 7 days old and can no longer be changed, "
 "so the server keeps their original result."
@@ -1082,31 +1105,31 @@ msgstr "コートを埋めるためにルールを一部調整しました"
 msgid "Something changed. Reload and try again."
 msgstr "変更がありました。再読み込みしてお試しください。"
 
-#: src/components/organisms/EventManager.re.mjs:3264
+#: src/components/organisms/EventManager.re.mjs:3400
 msgid "Sports Event Draws"
 msgstr "スポーツイベントのドロー"
 
-#: src/components/organisms/EventManager.re.mjs:283
+#: src/components/organisms/EventManager.re.mjs:285
 msgid "Storage Almost Full"
 msgstr "ストレージがほぼいっぱい"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "戦略"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "戦略："
 
-#: src/components/organisms/EventManager.re.mjs:2690
+#: src/components/organisms/EventManager.re.mjs:2820
 msgid "Sync Failed"
 msgstr "同期に失敗しました"
 
-#: src/components/organisms/EventManager.re.mjs:2654
+#: src/components/organisms/EventManager.re.mjs:2784
 msgid "Sync Scores"
 msgstr "スコアを同期"
 
-#: src/components/organisms/EventManager.re.mjs:2760
+#: src/components/organisms/EventManager.re.mjs:2890
 msgid "synced"
 msgstr "同期済み"
 
@@ -1114,7 +1137,7 @@ msgstr "同期済み"
 msgid "Synced scores from this event are sent to DUPR."
 msgstr "このイベントの同期済みスコアはDUPRに送信されます。"
 
-#: src/components/organisms/EventManager.re.mjs:2666
+#: src/components/organisms/EventManager.re.mjs:2796
 msgid "Syncing... {0}%"
 msgstr "同期中... {0}%"
 
@@ -1186,11 +1209,11 @@ msgstr ""
 "これらの値はレーティングに基づいて自動的に設定されています。手動で調整するに"
 "は現在のミックスを固定してください — このイベントへの自動適応が停止されます。"
 
-#: src/components/organisms/EventManager.re.mjs:778
+#: src/components/organisms/EventManager.re.mjs:780
 msgid "this club"
 msgstr "このクラブ"
 
-#: src/components/organisms/EventManager.re.mjs:429
+#: src/components/organisms/EventManager.re.mjs:431
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1204,11 +1227,11 @@ msgstr ""
 msgid "This event isn't marked as a DUPR event."
 msgstr "このイベントはDUPRイベントに設定されていません。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "すべての今後のラウンドを削除して新しい試合を生成します"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
@@ -1216,7 +1239,7 @@ msgstr ""
 "これらのスコアはサーバーに届いていません。削除前にこのイベントを同期してくだ"
 "さい。同期しない場合、データは失われます。"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1228,7 +1251,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "狭いバンド"
 
-#: src/components/organisms/EventManager.re.mjs:2762
+#: src/components/organisms/EventManager.re.mjs:2892
 msgid "to sync"
 msgstr "同期する"
 
@@ -1240,20 +1263,20 @@ msgstr "トーナメント表"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:439
 msgid "Unsynced scores in this event"
 msgstr "このイベントの未同期スコア"
 
-#: src/components/organisms/EventManager.re.mjs:463
+#: src/components/organisms/EventManager.re.mjs:465
 msgid "Unsynced scores in those events"
 msgstr "これらのイベントの未同期スコア"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "今後のラウンドを更新"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "以降のラウンドを更新"
 
@@ -1302,7 +1325,7 @@ msgstr "DUPRから取り下げました。"
 msgid "withdrew {0}"
 msgstr "{0}件を取り下げ"
 
-#: src/components/organisms/EventManager.re.mjs:522
+#: src/components/organisms/EventManager.re.mjs:524
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1311,7 +1334,7 @@ msgstr ""
 "をご利用の場合は通常のウィンドウに切り替えてください。そうでない場合はサイト"
 "データを許可してページをリロードしてください。"
 
-#: src/components/organisms/EventManager.re.mjs:525
+#: src/components/organisms/EventManager.re.mjs:527
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
@@ -1319,7 +1342,7 @@ msgstr ""
 "ブラウザのストレージ容量が不足しています。古いイベントデータを削除して空き容"
 "量を確保してから、再試行してください。"
 
-#: src/components/organisms/EventManager.re.mjs:528
+#: src/components/organisms/EventManager.re.mjs:530
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1328,7 +1351,7 @@ msgstr ""
 "ください。問題が続く場合は、スコアが同期されるまでページの更新を避けてくださ"
 "い。"
 
-#: src/components/organisms/EventManager.re.mjs:290
+#: src/components/organisms/EventManager.re.mjs:292
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1423,12 +1446,25 @@ msgstr ""
 #~ msgid "Event Manager"
 #~ msgstr "イベントマネージャーアイコン"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "チェックイン済みの女性が全コートをミックスできる場合は2ラウンドごと、トッ"
+#~ "プコートのみミックスできる場合は3ラウンドごと。コートはコート1から順にミッ"
+#~ "クスされます。"
+
 #: src/components/organisms/EventManager.re.mjs:394
 #, fuzzy
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr ""
 #~ "このデバイスに保存されているすべてのデータは、すでにサーバーと同期されてい"
 #~ "ます。"
+
+#: src/components/molecules/SolverWarnings.re.mjs:50
+#~ msgid "Fallback: {0} team up without a woman in a mixed round"
+#~ msgstr "フォールバック：{0}が混合ラウンドで女性なしでチームを組んでいます"
 
 #: src/components/molecules/DrawGenerator.re.mjs:62
 #~ msgid "Generate Initial Draws"

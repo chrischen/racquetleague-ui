@@ -964,6 +964,10 @@ msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
 msgid "Players"
 msgstr "Người chơi"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "Chính sách quyền riêng tư"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "Sự kiện riêng tư"
@@ -1062,6 +1066,10 @@ msgstr "Luôn cập nhật tin tức"
 #: src/components/molecules/AIResponseCard.re.mjs:181
 msgid "Suggested Events"
 msgstr "Sự kiện được đề xuất"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "Hỗ trợ"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:262
 msgid "Sync calendar"

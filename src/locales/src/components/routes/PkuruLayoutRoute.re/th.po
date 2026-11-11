@@ -952,6 +952,10 @@ msgstr "แผนที่ความพร้อมของผู้เล่
 msgid "Players"
 msgstr "หาผู้เล่น"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "นโยบายความเป็นส่วนตัว"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "กิจกรรมส่วนตัว"
@@ -1049,6 +1053,10 @@ msgstr "ติดตามทุกความเคลื่อนไหว"
 #: src/components/molecules/AIResponseCard.re.mjs:181
 msgid "Suggested Events"
 msgstr "กิจกรรมที่แนะนำ"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "ฝ่ายสนับสนุน"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:262
 msgid "Sync calendar"

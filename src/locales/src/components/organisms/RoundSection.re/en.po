@@ -13,16 +13,16 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 msgid "ACTIVE ROUND"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgstr ""
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr ""
 
@@ -80,12 +80,24 @@ msgstr ""
 msgid "Losing Team (Team {0})"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:532
+msgid "Mixed"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
 msgstr ""
 
 #: src/components/molecules/PlayerReplaceModal.re.mjs:99
@@ -100,7 +112,7 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr ""
 
@@ -116,16 +128,16 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 msgid "Round {0}"
 msgstr ""
 

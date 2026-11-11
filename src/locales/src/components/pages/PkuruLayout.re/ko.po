@@ -963,6 +963,10 @@ msgstr "플레이어 가용성 히트맵"
 msgid "Players"
 msgstr "플레이어"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "개인정보 처리방침"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "비공개 이벤트"
@@ -1060,6 +1064,10 @@ msgstr "최신 소식 받아보기"
 #: src/components/molecules/AIResponseCard.re.mjs:181
 msgid "Suggested Events"
 msgstr "추천 이벤트"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "지원"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:262
 msgid "Sync calendar"

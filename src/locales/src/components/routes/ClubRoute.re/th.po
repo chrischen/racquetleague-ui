@@ -13,59 +13,99 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "{0} open"
 msgstr "{0} เปิด"
 
-#: src/components/pages/ClubPage.re.mjs:107
+#: src/components/pages/ClubPage.re.mjs:246
 msgid "Active players"
 msgstr "ผู้เล่นที่ใช้งานอยู่"
 
-#: src/components/pages/ClubPage.re.mjs:977
+#: src/components/pages/ClubPage.re.mjs:226
+msgid "Add a description of the club"
+msgstr "เพิ่มคำอธิบายของคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:1177
 msgid "Add Court"
 msgstr "เพิ่มสนาม"
 
-#: src/components/pages/ClubPage.re.mjs:833
+#: src/components/pages/ClubPage.re.mjs:1005
 msgid "All clubs"
 msgstr "สโมสรทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:170
+#: src/components/pages/ClubPage.re.mjs:309
 msgid "All levels"
 msgstr "ทุกระดับ"
 
-#: src/components/pages/ClubPage.re.mjs:800
+#: src/components/pages/ClubPage.re.mjs:972
 msgid "Booking email"
 msgstr "อีเมลสำหรับจอง"
 
-#: src/components/pages/ClubPage.re.mjs:685
+#: src/components/molecules/EditableInline.re.mjs:53
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/components/pages/ClubPage.re.mjs:857
 msgid "Cancel Request"
 msgstr "ยกเลิกคำขอ"
 
-#: src/components/pages/ClubPage.re.mjs:376
+#: src/components/pages/ClubPage.re.mjs:515
 msgid "Check back when the club publishes its next schedule."
 msgstr "กลับมาตรวจสอบเมื่อสโมสรเผยแพร่ตารางเวลาถัดไป"
 
-#: src/components/pages/ClubPage.re.mjs:111
+#: src/components/pages/ClubPage.re.mjs:199
+msgid "Club description"
+msgstr "คำอธิบายคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:250
 msgid "Club level"
 msgstr "ระดับสโมสร"
 
-#: src/components/pages/ClubPage.re.mjs:1006
+#: src/components/pages/ClubPage.re.mjs:149
+msgid "Club name"
+msgstr "ชื่อคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:1206
 msgid "club not found"
 msgstr "ไม่พบคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copy"
 msgstr "คัดลอก"
 
-#: src/components/pages/ClubPage.re.mjs:937
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Done editing"
+msgstr "แก้ไขเสร็จแล้ว"
+
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr "แก้ไข"
+
+#: src/components/pages/ClubPage.re.mjs:191
+msgid "Edit club description"
+msgstr "แก้ไขคำอธิบายคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:141
+msgid "Edit club name"
+msgstr "แก้ไขชื่อคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Edit in place"
+msgstr "แก้ไขในหน้านี้"
+
+#: src/components/pages/ClubPage.re.mjs:1036
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "ช่องที่แก้ไขได้จะถูกไฮไลต์ คลิกเพื่อแก้ไข"
+
+#: src/components/pages/ClubPage.re.mjs:1137
 msgid "Exempt club members from event fees"
 msgstr "ยกเว้นค่าธรรมเนียมกิจกรรมสำหรับสมาชิกคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:808
+#: src/components/pages/ClubPage.re.mjs:980
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -75,45 +115,45 @@ msgstr ""
 "แล้วการจองแต่ละครั้งจะกลายเป็นกิจกรรมในคลับนี้โดยมีคุณเป็นผู้จอง "
 "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่เพิ่มกิจกรรมด้วยวิธีนี้ได้"
 
-#: src/components/pages/ClubPage.re.mjs:173
-#: src/components/pages/ClubPage.re.mjs:174
+#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:313
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/pages/ClubPage.re.mjs:327
+#: src/components/pages/ClubPage.re.mjs:466
 msgid "Friday"
 msgstr "วันศุกร์"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "Full"
 msgstr "เต็ม"
 
-#: src/components/pages/ClubPage.re.mjs:386
-#: src/components/pages/ClubPage.re.mjs:429
+#: src/components/pages/ClubPage.re.mjs:525
+#: src/components/pages/ClubPage.re.mjs:568
 msgid "Full club schedule"
 msgstr "ตารางสโมสรทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:732
+#: src/components/pages/ClubPage.re.mjs:904
 msgid "Join Club"
 msgstr "เข้าร่วมคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:590
 msgid "Leaderboard"
 msgstr "กระดานผู้นำ"
 
-#: src/components/pages/ClubPage.re.mjs:660
+#: src/components/pages/ClubPage.re.mjs:832
 msgid "Leave club"
 msgstr "ออกจากคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:875
+#: src/components/pages/ClubPage.re.mjs:1075
 msgid "Manage Members"
 msgstr "จัดการสมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:655
+#: src/components/pages/ClubPage.re.mjs:827
 msgid "Member"
 msgstr "สมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -121,19 +161,19 @@ msgstr ""
 "สมาชิกสามารถเข้าร่วมกิจกรรมที่มีค่าธรรมเนียมได้โดยไม่ต้องบันทึกบัตร ผู้เล่นอื่นๆ จะชำระเงินเข้าบัญชี "
 "Stripe ของคุณตามปกติ"
 
-#: src/components/pages/ClubPage.re.mjs:315
+#: src/components/pages/ClubPage.re.mjs:454
 msgid "Monday"
 msgstr "วันจันทร์"
 
-#: src/components/pages/ClubPage.re.mjs:337
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Next {dayName}"
 msgstr "สัปดาห์หน้า{dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:608
 msgid "No ratings yet"
 msgstr "ยังไม่มีเรตติ้ง"
 
-#: src/components/pages/ClubPage.re.mjs:372
+#: src/components/pages/ClubPage.re.mjs:511
 msgid "No upcoming events"
 msgstr "ไม่มีกิจกรรมที่กำลังจะมาถึง"
 
@@ -141,7 +181,7 @@ msgstr "ไม่มีกิจกรรมที่กำลังจะมา
 msgid "Open Play"
 msgstr "โอเพ่นเพลย์"
 
-#: src/components/pages/ClubPage.re.mjs:815
+#: src/components/pages/ClubPage.re.mjs:987
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -151,67 +191,83 @@ msgstr ""
 "แล้วอีเมลยืนยันจะกลายเป็นกิจกรรมในคลับนี้โดยนับให้เจ้าของคลับ "
 "ใครก็ตามที่มีที่อยู่นี้สามารถเพิ่มกิจกรรมได้ จึงควรแชร์เฉพาะกับคนที่คุณไว้ใจเท่านั้น"
 
-#: src/components/pages/ClubPage.re.mjs:899
+#: src/components/pages/ClubPage.re.mjs:1099
 msgid "Payments"
 msgstr "การชำระเงิน"
 
-#: src/components/pages/ClubPage.re.mjs:680
+#: src/components/pages/ClubPage.re.mjs:852
 msgid "Request pending"
 msgstr "คำขอรอดำเนินการ"
 
-#: src/components/pages/ClubPage.re.mjs:711
+#: src/components/pages/ClubPage.re.mjs:883
 msgid "Request to join"
 msgstr "ขอเข้าร่วม"
 
-#: src/components/pages/ClubPage.re.mjs:117
+#: src/components/pages/ClubPage.re.mjs:256
 msgid "Retention"
 msgstr "การรักษาสมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:330
+#: src/components/pages/ClubPage.re.mjs:469
 msgid "Saturday"
 msgstr "วันเสาร์"
 
-#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:192
+msgid "Save description"
+msgstr "บันทึกคำอธิบาย"
+
+#: src/components/pages/ClubPage.re.mjs:142
+msgid "Save name"
+msgstr "บันทึกชื่อ"
+
+#: src/components/pages/ClubPage.re.mjs:451
 msgid "Sunday"
 msgstr "วันอาทิตย์"
 
-#: src/components/pages/ClubPage.re.mjs:324
+#: src/components/pages/ClubPage.re.mjs:719
+msgid "The change couldn't be saved. Try again."
+msgstr "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง"
+
+#: src/components/pages/ClubPage.re.mjs:463
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
 
-#: src/components/pages/ClubPage.re.mjs:299
+#: src/components/pages/ClubPage.re.mjs:438
 msgid "Today"
 msgstr "วันนี้"
 
-#: src/components/pages/ClubPage.re.mjs:304
+#: src/components/pages/ClubPage.re.mjs:443
 msgid "Tomorrow"
 msgstr "พรุ่งนี้"
 
-#: src/components/pages/ClubPage.re.mjs:103
+#: src/components/pages/ClubPage.re.mjs:242
 msgid "Total members"
 msgstr "สมาชิกทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:318
+#: src/components/pages/ClubPage.re.mjs:457
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
-#: src/components/pages/ClubPage.re.mjs:964
+#: src/components/pages/ClubPage.re.mjs:1164
 msgid "Upcoming Events"
 msgstr "กิจกรรมที่กำลังจะมาถึง"
 
-#: src/components/pages/ClubPage.re.mjs:461
+#: src/components/pages/ClubPage.re.mjs:600
 msgid "View All"
 msgstr "ดูทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:321
+#: src/components/pages/ClubPage.re.mjs:460
 msgid "Wednesday"
 msgstr "วันพุธ"
 
-#: src/components/pages/ClubPage.re.mjs:336
+#: src/components/pages/ClubPage.re.mjs:207
+msgid "What the club plays, when and where, and who it's for"
+msgstr "คลับเล่นแบบไหน เล่นเมื่อไหร่ ที่ไหน และเหมาะกับใคร"
+
+#: src/components/pages/ClubPage.re.mjs:475
 msgid "Yesterday"
 msgstr "เมื่อวาน"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "

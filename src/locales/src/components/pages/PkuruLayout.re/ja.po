@@ -961,6 +961,10 @@ msgstr "プレイヤーの空き時間ヒートマップ"
 msgid "Players"
 msgstr " プレイヤー"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "プライベートイベント"
@@ -1059,6 +1063,10 @@ msgstr "最新情報をチェック"
 #: src/components/molecules/AIResponseCard.re.mjs:181
 msgid "Suggested Events"
 msgstr "提案されたイベント"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "サポート"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:262
 msgid "Sync calendar"

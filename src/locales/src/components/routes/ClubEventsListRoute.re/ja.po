@@ -73,15 +73,15 @@ msgstr "練習試合"
 msgid "all level"
 msgstr "全レベル"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "...more"
 msgstr "...もっと見る"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:885
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· {0} pending"
 msgstr "· {0} 保留中"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:883
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "· +{0} waitlist"
 msgstr "· +{0} 補欠"
 
@@ -90,8 +90,8 @@ msgstr "· +{0} 補欠"
 msgid "· peak {0}–{1}"
 msgstr "· ピーク {0}–{1}"
 
-#: src/components/organisms/PkEventRow.re.mjs:748
-#: src/components/organisms/PkEventRow.re.mjs:833
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
 msgid "[missing title]"
 msgstr "[タイトルがありません]"
 
@@ -107,11 +107,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0} characters left"
 msgstr "残り{0}文字"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:788
+#: src/components/organisms/PkRSVPSection.re.mjs:819
 msgid "{0} charged"
 msgstr "{0}件請求済み"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "{0} confirmed"
 msgstr "{0}件確定"
 
@@ -130,7 +130,7 @@ msgstr "{0}件の連続空き枠"
 msgid "{0} court"
 msgstr "{0}コート"
 
-#: src/components/molecules/EventBookings.re.mjs:48
+#: src/components/molecules/EventBookings.re.mjs:49
 msgid "{0} court reservations"
 msgstr "コート予約 {0}件"
 
@@ -149,7 +149,7 @@ msgstr "{0}件のイベント"
 msgid "{0} events"
 msgstr "{0}件のイベント"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:880
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "{0} joined"
 msgstr "{0} 参加済み"
 
@@ -189,7 +189,7 @@ msgstr "{0}人のプレイヤー"
 msgid "{0} players"
 msgstr "{0}人のプレイヤー"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "{0}件拒否"
 
@@ -249,7 +249,7 @@ msgstr ""
 msgid "{openingCount, plural, one {{0}} other {{1}}}"
 msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:659
+#: src/components/organisms/EventStickyFooter.re.mjs:669
 msgid "{position} in queue"
 msgstr "待ち{position}番目"
 
@@ -265,19 +265,19 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← 前へ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1016
+#: src/components/organisms/PkRSVPSection.re.mjs:1088
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ スキル"
 
-#: src/components/molecules/EventBookings.re.mjs:53
+#: src/components/molecules/EventBookings.re.mjs:54
 msgid "1 court reservation"
 msgstr "コート予約 1件"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
 msgstr "参加枠の確保にはカードの登録が必要です"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:980
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -305,31 +305,31 @@ msgstr "アクティビティが必要です"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "ひとことメッセージを追加 — 招待に表示されます。"
 
-#: src/components/pages/PkEventPage.re.mjs:666
+#: src/components/pages/PkEventPage.re.mjs:773
 msgid "Add details participants should know before arriving"
 msgstr "参加者が到着前に知っておくべき詳細を追加"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:856
+#: src/components/organisms/PkRSVPSection.re.mjs:887
 msgid "Add player"
 msgstr "プレーヤーを追加"
 
-#: src/components/organisms/ClubEventsList.re.mjs:602
+#: src/components/organisms/ClubEventsList.re.mjs:597
 msgid "Add to {dayName}"
 msgstr "{dayName}に追加"
 
-#: src/components/organisms/ClubEventsList.re.mjs:599
+#: src/components/organisms/ClubEventsList.re.mjs:594
 msgid "Add to next {dayName}"
 msgstr "次の{dayName}に追加"
 
-#: src/components/organisms/ClubEventsList.re.mjs:554
+#: src/components/organisms/ClubEventsList.re.mjs:549
 msgid "Add to today"
 msgstr "今日に追加"
 
-#: src/components/organisms/ClubEventsList.re.mjs:561
+#: src/components/organisms/ClubEventsList.re.mjs:556
 msgid "Add to tomorrow"
 msgstr "明日に追加"
 
-#: src/components/organisms/ClubEventsList.re.mjs:595
+#: src/components/organisms/ClubEventsList.re.mjs:590
 msgid "Add to yesterday"
 msgstr "昨日に追加"
 
@@ -347,7 +347,8 @@ msgid "Afternoon"
 msgstr "午後"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "全レベル"
 
@@ -358,6 +359,10 @@ msgid ""
 msgstr ""
 "元のイベントと同じ内容のイベントがその後作成されています。先にそれをキャンセ"
 "ルしてから、統合を元に戻してください。"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
+msgstr "レベル不問"
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:242
 msgid "Anything members should know: what to bring, who it's for…"
@@ -419,7 +424,7 @@ msgstr "イベント全体に参加可能"
 msgid "Back to event"
 msgstr "イベントに戻る"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:566
+#: src/components/organisms/PkRSVPSection.re.mjs:590
 msgid "balanced"
 msgstr "バランス"
 
@@ -440,7 +445,15 @@ msgstr "自己紹介"
 msgid "Biography is required"
 msgstr "自己紹介は必須です"
 
-#: src/components/molecules/EventBookings.re.mjs:130
+#: src/components/molecules/EventBookings.re.mjs:229
+msgid ""
+"Booked a court for this event? Forward its reservation email to this address "
+"from your own email, and the court is added here with you as its booker."
+msgstr ""
+"このイベントのコートを予約しましたか？自分のメールから予約確認メールをこのア"
+"ドレスに転送すると、あなたを予約者としてコートがここに追加されます。"
+
+#: src/components/molecules/EventBookings.re.mjs:131
 msgid "booked by"
 msgstr "予約者"
 
@@ -452,17 +465,18 @@ msgstr "次に通知できる日時:"
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
+#: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:392
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/pages/PkEventPage.re.mjs:1075
+#: src/components/pages/PkEventPage.re.mjs:1218
 msgid "cancel event"
 msgstr "イベントをキャンセル"
 
@@ -470,20 +484,20 @@ msgstr "イベントをキャンセル"
 msgid "Cancel invite"
 msgstr "招待をキャンセル"
 
-#: src/components/organisms/PkEventRow.re.mjs:752
+#: src/components/organisms/PkEventRow.re.mjs:740
 msgid "Canceled"
 msgstr "キャンセル済み"
 
-#: src/components/pages/PkEventPage.re.mjs:360
+#: src/components/pages/PkEventPage.re.mjs:398
 msgid "CANCELED"
 msgstr "キャンセル"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:638
-#: src/components/organisms/EventStickyFooter.re.mjs:761
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
 msgid "Cancellation deadline"
 msgstr "キャンセル期限"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:769
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Cancellation deadline passed."
 msgstr "キャンセル期限を過ぎています。"
 
@@ -494,11 +508,19 @@ msgstr ""
 "キャンセル期限を過ぎています。キャンセルするには、このページで主催者に連絡し"
 "てください。"
 
-#: src/components/pages/PkEventPage.re.mjs:1039
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+msgid ""
+"Cancellation deadline passed. You joined just now, so you can still leave "
+"for {minutes} min."
+msgstr ""
+"キャンセル期限は過ぎています。たった今参加したため、あと{minutes}分間は退出で"
+"きます。"
+
+#: src/components/pages/PkEventPage.re.mjs:1182
 msgid "Cannot access variable \\\"title\\\""
 msgstr "変数 \\\"title\\\" にアクセスできません"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "定員"
 
@@ -510,7 +532,7 @@ msgstr "支払いを確定"
 msgid "Card on file"
 msgstr "登録済みカード"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:456
+#: src/components/organisms/EventStickyFooter.re.mjs:457
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
 "{unpaidFee} after the event."
@@ -522,16 +544,16 @@ msgstr ""
 msgid "Change times"
 msgstr "時間を変更"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:834
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "保存済みカード{cardCount}枚に合計{chargeAmountLabel}を請求しますか？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:800
+#: src/components/organisms/PkRSVPSection.re.mjs:831
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "保存済みカード1枚に合計{chargeAmountLabel}を請求しますか？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:868
-#: src/components/organisms/PkRSVPSection.re.mjs:903
+#: src/components/organisms/PkRSVPSection.re.mjs:899
+#: src/components/organisms/PkRSVPSection.re.mjs:975
 msgid "Charge all payments"
 msgstr "すべての支払いを請求"
 
@@ -543,24 +565,24 @@ msgstr "請求に失敗しました"
 msgid "Charge payment"
 msgstr "支払いを請求"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:782
+#: src/components/organisms/PkRSVPSection.re.mjs:813
 msgid "Charging…"
 msgstr "請求中…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:786
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
 msgstr "参加する"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:782
+#: src/components/organisms/EventStickyFooter.re.mjs:792
 msgid "Claim spot · {0}"
 msgstr "スポットを予約 · {0}"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 msgid "Clear"
 msgstr "クリア"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1305
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid "Clear preview"
 msgstr "プレビューをクリア"
 
@@ -641,7 +663,7 @@ msgstr "確認"
 msgid "Confirm move"
 msgstr "移動を確認"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:366
 msgid "Confirm payment"
 msgstr "支払いを確認"
 
@@ -649,21 +671,26 @@ msgstr "支払いを確認"
 msgid "Confirm your payment"
 msgstr "支払いを確認してください"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "Confirmed"
 msgstr "確認済み"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1103
+#: src/components/organisms/PkRSVPSection.re.mjs:1175
 msgid "Confirmed · {0}"
 msgstr "確定 · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/molecules/EventBookings.re.mjs:255
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1202
 msgid "copy event"
 msgstr "イベントをコピー"
+
+#: src/components/molecules/EventBookings.re.mjs:247
+msgid "Copy the forwarding address"
+msgstr "転送用アドレスをコピー"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
@@ -682,8 +709,8 @@ msgstr "プロフィールを保存できませんでした。もう一度お試
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "DUPRに接続できませんでした。しばらくしてからもう一度お試しください。"
 
-#: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1412
+#: src/components/molecules/EventBookings.re.mjs:102
+#: src/components/organisms/PkRSVPSection.re.mjs:1484
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 msgid "Court"
 msgstr "コート"
@@ -696,20 +723,20 @@ msgstr "コート{0}"
 msgid "Court {0} - Editing"
 msgstr "コート{0} - 編集中"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservation"
 msgstr "コート予約"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservations"
 msgstr "コート予約"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:788
+#: src/components/pages/PkEventPage.re.mjs:895
 msgid "Courts"
 msgstr "コート"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "Courts available"
 msgstr "利用可能なコート"
 
@@ -729,8 +756,8 @@ msgstr "イベントを作成"
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com またはDUPRアプリで作成できます"
 
-#: src/components/organisms/PkEventRow.re.mjs:625
-#: src/components/organisms/EventStickyFooter.re.mjs:824
+#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "辞退する"
 
@@ -743,7 +770,7 @@ msgstr "招待を辞退"
 msgid "declined"
 msgstr "辞退済み"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1463
+#: src/components/organisms/PkRSVPSection.re.mjs:1535
 msgid "Declined · {0}"
 msgstr "辞退 · {0}"
 
@@ -769,7 +796,7 @@ msgstr "DUPRの連携を解除"
 msgid "Disconnect DUPR?"
 msgstr "DUPRの連携を解除しますか？"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -785,11 +812,11 @@ msgstr "表示名は必須です"
 msgid "Don't have a DUPR account?"
 msgstr "DUPRアカウントをお持ちではありませんか？"
 
-#: src/components/organisms/ClubEventsList.re.mjs:499
+#: src/components/organisms/ClubEventsList.re.mjs:494
 msgid "Done"
 msgstr "完了"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Done editing"
 msgstr "編集を完了"
 
@@ -797,8 +824,8 @@ msgstr "編集を完了"
 msgid "doubles"
 msgstr "ダブルス"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:990
-#: src/components/organisms/PkRSVPSection.re.mjs:1007
+#: src/components/organisms/PkRSVPSection.re.mjs:1062
+#: src/components/organisms/PkRSVPSection.re.mjs:1079
 #: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
@@ -808,7 +835,7 @@ msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPRでサインインを完了できませんでした。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:299
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -877,7 +904,7 @@ msgstr ""
 "イベントに参加できません。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:297
+#: src/components/organisms/PkRSVPSection.re.mjs:306
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
@@ -888,31 +915,42 @@ msgstr ""
 msgid "DUPR settings"
 msgstr "DUPR設定"
 
+#: src/components/molecules/EditableInline.re.mjs:28
 #: src/components/molecules/EditableSection.re.mjs:41
 msgid "Edit"
 msgstr "編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1052
+#: src/components/organisms/PkRSVPSection.re.mjs:912
+msgid "Edit capacity"
+msgstr "定員を編集"
+
+#: src/components/pages/PkEventPage.re.mjs:1195
 msgid "edit event"
 msgstr "イベントを編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:424
+msgid "Edit event title"
+msgstr "イベント名を編集"
+
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Edit in place"
 msgstr "その場で編集"
+
+#: src/components/pages/PkEventPage.re.mjs:529
+msgid "Edit level"
+msgstr "レベルを編集"
 
 #: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "試合を編集"
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:777
 msgid "Edit notes from the host"
 msgstr "主催者からのメモを編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1109
-msgid "Editable fields are highlighted below. Click one to edit it."
-msgstr ""
-"編集可能な項目は以下でハイライト表示されています。クリックして編集してくださ"
-"い。"
+#: src/components/pages/PkEventPage.re.mjs:1252
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "編集可能な項目がハイライトされています。クリックして編集してください。"
 
 #: src/components/molecules/EditableSection.re.mjs:73
 msgid "Editing"
@@ -946,12 +984,12 @@ msgstr "試合のスコアを入力"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "同点 — 引き分けとして記録されます"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Evaluating pending requests…"
 msgstr "保留中のリクエストを評価しています…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:562
-#: src/components/organisms/PkRSVPSection.re.mjs:656
+#: src/components/organisms/PkRSVPSection.re.mjs:586
+#: src/components/organisms/PkRSVPSection.re.mjs:680
 msgid "even"
 msgstr "均等"
 
@@ -973,17 +1011,25 @@ msgstr "イベントチャット"
 msgid "event date is required"
 msgstr "イベント日付が必要です"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:108
+#: src/components/molecules/EventFiltersToolbar.re.mjs:135
 msgid "Event filters"
 msgstr "イベントフィルター"
 
-#: src/components/pages/PkEventPage.re.mjs:1503
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "イベントレベル"
+
+#: src/components/pages/PkEventPage.re.mjs:1662
 msgid "Event not found"
 msgstr "イベントが見つかりません"
 
 #: src/components/atoms/EventTag.re.mjs:58
 msgid "Event tag: {tag}"
 msgstr "イベントタグ: {tag}"
+
+#: src/components/pages/PkEventPage.re.mjs:432
+msgid "Event title"
+msgstr "イベントタイトル"
 
 #: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
@@ -1005,7 +1051,7 @@ msgid "Everyone reviewed"
 msgstr "全員確認済み"
 
 #: src/components/organisms/PkEventRow.re.mjs:147
-#: src/components/organisms/EventStickyFooter.re.mjs:263
+#: src/components/organisms/EventStickyFooter.re.mjs:265
 msgid "External event"
 msgstr "外部イベント"
 
@@ -1023,11 +1069,11 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "イベントの更新と通知用です。確認用のリンクをメールでお送りします。"
 
-#: src/components/pages/PkEventPage.re.mjs:414
+#: src/components/pages/PkEventPage.re.mjs:498
 msgid "Free"
 msgstr "無料"
 
-#: src/components/organisms/ClubEventsList.re.mjs:585
+#: src/components/organisms/ClubEventsList.re.mjs:580
 msgid "Friday"
 msgstr "金曜日"
 
@@ -1044,7 +1090,7 @@ msgstr "性別未提供"
 msgid "Google Calendar"
 msgstr "Google カレンダー"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Hide location details"
 msgstr "開催場所の詳細を隠す"
 
@@ -1060,7 +1106,7 @@ msgstr "この時間帯にイベントを主催する"
 msgid "Host event"
 msgstr "イベントを主催"
 
-#: src/components/pages/PkEventPage.re.mjs:338
+#: src/components/pages/PkEventPage.re.mjs:376
 msgid "Hosted by"
 msgstr "主催者"
 
@@ -1068,7 +1114,7 @@ msgstr "主催者"
 msgid "How other players will see you"
 msgstr "他のプレイヤーへの表示"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:471
+#: src/components/organisms/EventStickyFooter.re.mjs:472
 msgid ""
 "If you have paid another way, the organizer can approve your request "
 "manually."
@@ -1134,7 +1180,7 @@ msgid ""
 msgstr ""
 "今は保存のみで請求はされません。主催者がイベント後に参加費を請求します。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
@@ -1142,11 +1188,11 @@ msgstr ""
 "主催者は、統合後のイベントと同じ内容のイベントをすでに持っています。別のイベ"
 "ントのタイトルを使うか、先にそのイベントをキャンセルしてください。"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
 msgstr "参加"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:268
+#: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "{externalSource2}で参加"
 
@@ -1154,15 +1200,15 @@ msgstr "{externalSource2}で参加"
 msgid "Join this event to take part in the chat"
 msgstr "チャットに参加するにはこのイベントに参加してください"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Join waitlist"
 msgstr "キャンセル待ちに登録"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:779
+#: src/components/organisms/EventStickyFooter.re.mjs:789
 msgid "Join waitlist (#{0})"
 msgstr "キャンセル待ちに参加 (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:483
+#: src/components/organisms/EventStickyFooter.re.mjs:484
 msgid "Join with saved card"
 msgstr "保存したカードで参加"
 
@@ -1178,7 +1224,7 @@ msgstr "ウェイトリストから参加"
 msgid "joined the event"
 msgstr "参加しました"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:481
+#: src/components/organisms/EventStickyFooter.re.mjs:482
 msgid "Joining..."
 msgstr "参加中..."
 
@@ -1206,21 +1252,21 @@ msgstr "前回のラウンド"
 msgid "Last synced"
 msgstr "最終同期"
 
-#: src/components/organisms/PkEventRow.re.mjs:626
+#: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr "退出"
 
-#: src/components/organisms/PkEventRow.re.mjs:1018
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:882
+#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "イベントを退出"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
 msgstr "キャンセル待ちを取り消す"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:732
+#: src/components/organisms/EventStickyFooter.re.mjs:742
 msgid "Leaving..."
 msgstr "キャンセル中..."
 
@@ -1228,18 +1274,23 @@ msgstr "キャンセル中..."
 msgid "left the event"
 msgstr "離れました"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "less"
 msgstr "閉じる"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
+#: src/components/pages/PkEventPage.re.mjs:541
 msgid "Level"
 msgstr "レベル"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:742
-#: src/components/organisms/PkRSVPSection.re.mjs:763
+#: src/components/organisms/PkRSVPSection.re.mjs:766
+#: src/components/organisms/PkRSVPSection.re.mjs:787
 msgid "LEVEL RESTRICTION"
 msgstr "レベル制限"
+
+#: src/components/pages/PkEventPage.re.mjs:546
+msgid "Level: {levelNames}"
+msgstr "レベル：{levelNames}"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1265,15 +1316,15 @@ msgstr "アカウントを連携しています…"
 msgid "Loading DUPR…"
 msgstr "DUPRを読み込み中…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:365
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:485
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/components/pages/PkEventPage.re.mjs:512
+#: src/components/pages/PkEventPage.re.mjs:619
 msgid "Location"
 msgstr "場所"
 
@@ -1303,7 +1354,11 @@ msgstr "参加可能にする"
 msgid "Matches will be submitted to DUPR."
 msgstr "試合結果はDUPRに提出されます。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:999
+#: src/components/organisms/PkRSVPSection.re.mjs:920
+msgid "Max players"
+msgstr "最大人数"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1071
 msgid "MEDIAN"
 msgstr "中央値"
 
@@ -1311,12 +1366,12 @@ msgstr "中央値"
 msgid "Members notified:"
 msgstr "通知したメンバー数:"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "統合"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "{0}件のイベントを統合しました"
 
@@ -1340,15 +1395,11 @@ msgstr "このイベントの全員にメッセージを送信"
 msgid "Message everyone in this event…"
 msgstr "このイベントの全員にメッセージを送信…"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "最低イベントレベル"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:569
+#: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "混合"
 
-#: src/components/organisms/ClubEventsList.re.mjs:573
+#: src/components/organisms/ClubEventsList.re.mjs:568
 msgid "Monday"
 msgstr "月曜日"
 
@@ -1365,7 +1416,7 @@ msgstr "午前"
 msgid "Move to Pending List"
 msgstr "保留リストに移動"
 
-#: src/components/organisms/ClubEventsList.re.mjs:598
+#: src/components/organisms/ClubEventsList.re.mjs:593
 msgid "Next {dayName}"
 msgstr "来週{dayName}"
 
@@ -1381,11 +1432,12 @@ msgstr "{venue}にはイベント全時間帯をカバーするコートがあ�
 msgid "No court is currently available for an entire selected window."
 msgstr "現在、選択した時間帯全体で利用可能なコートはありません。"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "No courts available"
 msgstr "利用可能なコートがありません"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "制限なし"
 
@@ -1415,7 +1467,7 @@ msgstr "プレイヤーが見つかりません"
 msgid "No restriction on skill level. Open to all players."
 msgstr "スキルレベルに制限なし。すべてのプレイヤーに開放。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:837
 msgid "No saved cards are waiting to be charged."
 msgstr "請求待ちの保存済みカードはありません。"
 
@@ -1450,8 +1502,8 @@ msgstr "未評価"
 msgid "Note (optional)"
 msgstr "メモ（任意）"
 
-#: src/components/pages/PkEventPage.re.mjs:669
-#: src/components/pages/PkEventPage.re.mjs:678
+#: src/components/pages/PkEventPage.re.mjs:776
+#: src/components/pages/PkEventPage.re.mjs:785
 msgid "Notes from the host"
 msgstr "ホストからのメモ"
 
@@ -1467,11 +1519,11 @@ msgstr "クラブに通知する"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "On waitlist"
 msgstr "キャンセル待ち中"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
@@ -1494,7 +1546,7 @@ msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信され
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "この統合を元に戻せるのは、主催者とクラブの正会員だけです。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "イベントを統合できるのは、クラブのオーナーと正会員だけです。"
 
@@ -1505,7 +1557,7 @@ msgid ""
 msgstr ""
 "クラブに通知できるのは、イベントの主催者とクラブのオーナー・正会員だけです。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:276
+#: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
 msgstr "{externalSource2}を開く"
 
@@ -1513,7 +1565,7 @@ msgstr "{externalSource2}を開く"
 msgid "Open invite actions for {0}"
 msgstr "{0}の招待アクションを開く"
 
-#: src/components/molecules/EventBookings.re.mjs:144
+#: src/components/molecules/EventBookings.re.mjs:145
 msgid "Open on {0}"
 msgstr "{0}で開く"
 
@@ -1522,7 +1574,7 @@ msgstr "{0}で開く"
 msgid "Open Play"
 msgstr "オープンプレー"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "空きスポット"
 
@@ -1538,11 +1590,11 @@ msgstr "この時間の他の会場"
 msgid "Other times at {venue}"
 msgstr "{venue}の他の時間帯"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:850
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
 msgstr "参加者"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:495
+#: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
 msgstr "{payAmount}を支払う"
 
@@ -1562,7 +1614,7 @@ msgstr "支払いを請求しました"
 msgid "Payment failed"
 msgstr "支払いに失敗しました"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "Payment required to confirm your spot"
 msgstr "スポットを確定するには支払いが必要です"
 
@@ -1570,11 +1622,11 @@ msgstr "スポットを確定するには支払いが必要です"
 msgid "Pending"
 msgstr "保留中"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1240
+#: src/components/organisms/PkRSVPSection.re.mjs:1312
 msgid "Pending · {0}"
 msgstr "保留中 · {0}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:599
+#: src/components/organisms/EventStickyFooter.re.mjs:600
 msgid "Pending approval"
 msgstr "承認待ち"
 
@@ -1586,7 +1638,7 @@ msgstr "イベントを主催する時間帯を選択"
 msgid "pkuru"
 msgstr "ピックル"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "キャンセル待ちに登録中…"
 
@@ -1612,19 +1664,19 @@ msgstr "DUPR 2.0〜8.0のプレーヤーレベル分布。最上位コートのD
 msgid "players"
 msgstr "プレイヤー"
 
-#: src/components/pages/PkEventPage.re.mjs:641
+#: src/components/pages/PkEventPage.re.mjs:748
 msgid "Playoff Draft"
 msgstr "プレーオフドラフト"
 
-#: src/components/pages/PkEventPage.re.mjs:616
+#: src/components/pages/PkEventPage.re.mjs:723
 msgid "Presented by"
 msgstr "提供："
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Preview Smart RSVP"
 msgstr "スマートRSVPをプレビュー"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Previewing…"
 msgstr "プレビュー中…"
 
@@ -1681,12 +1733,12 @@ msgstr "競技レーティングやDUPRに提出されないレクリエーシ�
 msgid "Refresh"
 msgstr "更新"
 
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 msgid "Refresh event details"
 msgstr "イベント詳細を更新"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "更新中…"
@@ -1728,11 +1780,11 @@ msgstr "このRSVPを削除"
 msgid "Repeat"
 msgstr "繰り返し"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:746
+#: src/components/organisms/PkRSVPSection.re.mjs:770
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "必要なDUPR: {minDuprStr}以上"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:767
+#: src/components/organisms/PkRSVPSection.re.mjs:791
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "参加にはDUPR {minDuprStr}以上が必要です"
 
@@ -1756,7 +1808,7 @@ msgstr "結果は競技レーティングに提出されます。"
 msgid "Retry charge"
 msgstr "請求を再試行"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1256
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Review {0} pending requests with swipe cards"
 msgstr "スワイプカードで{0}件の保留中リクエストを審査"
 
@@ -1781,7 +1833,7 @@ msgstr "ラウンドロビン組み合わせ"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Run Smart RSVP now"
 msgstr "今すぐスマートRSVPを実行"
 
@@ -1789,7 +1841,7 @@ msgstr "今すぐスマートRSVPを実行"
 msgid "Same as your last invite. Write this one for them."
 msgstr "前回の招待と同じ内容です。今回は相手に合わせて書きましょう。"
 
-#: src/components/organisms/ClubEventsList.re.mjs:588
+#: src/components/organisms/ClubEventsList.re.mjs:583
 msgid "Saturday"
 msgstr "土曜日"
 
@@ -1801,18 +1853,26 @@ msgstr "保存"
 msgid "Save a card to claim your spot"
 msgstr "カードを登録して参加枠を確保"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
 #: src/components/organisms/StripePaymentEmbed.re.mjs:195
 msgid "Save a different card"
 msgstr "別のカードを保存"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:489
+#: src/components/organisms/PkRSVPSection.re.mjs:913
+msgid "Save capacity"
+msgstr "定員を保存"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:490
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr "カードを保存"
 
-#: src/components/pages/PkEventPage.re.mjs:671
+#: src/components/pages/PkEventPage.re.mjs:530
+msgid "Save level"
+msgstr "レベルを保存"
+
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Save notes"
 msgstr "メモを保存"
 
@@ -1824,20 +1884,24 @@ msgstr "プロフィールを保存"
 msgid "Save Score"
 msgstr "スコアを保存"
 
+#: src/components/pages/PkEventPage.re.mjs:425
+msgid "Save title"
+msgstr "タイトルを保存"
+
 #: src/components/organisms/ClubEventsList.re.mjs:259
 msgid "Select {0}"
 msgstr "{0}を選択"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "統合するイベントを2つ以上選んでください。"
 
-#: src/components/organisms/ClubEventsList.re.mjs:499
+#: src/components/organisms/ClubEventsList.re.mjs:494
 msgid "Select to merge"
 msgstr "選択して統合"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "選択中: {0}"
 
@@ -1875,7 +1939,7 @@ msgstr "送信済み"
 msgid "Set your time"
 msgstr "時間を設定"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Share"
 msgstr "共有"
 
@@ -1891,7 +1955,7 @@ msgstr ""
 msgid "Show less"
 msgstr "折りたたむ"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Show location details"
 msgstr "開催場所の詳細を表示"
 
@@ -1927,22 +1991,22 @@ msgstr "スキップ"
 msgid "Skip {0}"
 msgstr "{0}をスキップ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:717
+#: src/components/organisms/PkRSVPSection.re.mjs:741
 msgid "SMART RSVP"
 msgstr "スマートRSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1303
+#: src/components/organisms/PkRSVPSection.re.mjs:1375
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "スマートRSVPは保留中のリクエスト{1}件のうち{0}件を承認します（以下にマーク表"
 "示）。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Smart Waitlist"
 msgstr "スマートキャンセル待ち"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
@@ -1952,7 +2016,7 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
@@ -1960,7 +2024,7 @@ msgstr "問題が発生しました。もう一度お試しください。"
 msgid "SORTED BY START TIME"
 msgstr "開始時間順"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1060
+#: src/components/organisms/PkRSVPSection.re.mjs:1132
 msgid "SPREAD"
 msgstr "ばらつき"
 
@@ -1972,7 +2036,7 @@ msgstr ""
 "Stripeを読み込めませんでした。接続を確認するか、コンテンツブロッカーをオフに"
 "してもう一度お試しください。"
 
-#: src/components/organisms/ClubEventsList.re.mjs:570
+#: src/components/organisms/ClubEventsList.re.mjs:565
 msgid "Sunday"
 msgstr "日曜日"
 
@@ -1988,7 +2052,7 @@ msgstr "左スワイプで保留 · 右スワイプで承認"
 msgid "Swipe left to skip · right to invite"
 msgstr "左にスワイプでスキップ・右にスワイプで招待"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1254
+#: src/components/organisms/PkRSVPSection.re.mjs:1326
 msgid "Swipe review"
 msgstr "スワイプ審査"
 
@@ -1996,7 +2060,7 @@ msgstr "スワイプ審査"
 msgid "sync calendar"
 msgstr "カレンダー同期"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "タイトルと設定を引き継ぐイベント"
 
@@ -2041,6 +2105,10 @@ msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 "カードフォームを読み込めませんでした。これを閉じて、もう一度お試しください。"
 
+#: src/components/pages/PkEventPage.re.mjs:922
+msgid "The change couldn't be saved. Try again."
+msgstr "変更を保存できませんでした。もう一度お試しください。"
+
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr ""
@@ -2068,7 +2136,7 @@ msgstr ""
 "この試合はこのラウンドから削除されます。ラウンドリセットアイコンを使用して、"
 "元々予定されていた試合を復元できます。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -2088,7 +2156,7 @@ msgstr "メモが長すぎます。"
 msgid "The notification couldn't be sent. Please try again."
 msgstr "通知を送信できませんでした。もう一度お試しください。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge {declinedAmount} to your saved card. Save a "
 "different card so they can collect the fee; your spot is held meanwhile."
@@ -2096,7 +2164,7 @@ msgstr ""
 "主催者は保存されたカードに{declinedAmount}を請求できませんでした。料金を回収"
 "できるよう別のカードを保存してください。その間、参加枠は確保されています。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge your saved card. Save a different card so "
 "they can collect the fee; your spot is held meanwhile."
@@ -2104,7 +2172,7 @@ msgstr ""
 "主催者は保存されたカードに請求できませんでした。料金を回収できるよう別のカー"
 "ドを保存してください。その間、参加枠は確保されています。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge {priceStr} to your saved card, but your bank "
 "asked to verify it was you (3-D Secure). Your spot is held meanwhile."
@@ -2112,7 +2180,7 @@ msgstr ""
 "主催者が保存されたカードに{priceStr}を請求しようとしましたが、銀行から本人確"
 "認（3Dセキュア）が求められました。その間、参加枠は確保されています。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge your saved card, but your bank asked to verify "
 "it was you (3-D Secure). Your spot is held meanwhile."
@@ -2124,8 +2192,8 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "支払いを確認できませんでした"
 
-#: src/components/organisms/PkEventRow.re.mjs:1019
-#: src/components/organisms/EventStickyFooter.re.mjs:883
+#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -2133,8 +2201,8 @@ msgstr ""
 "キャンセル待ちのプレイヤーがいます。退出すると、あなたの枠は次の人に渡されま"
 "す。よろしいですか？"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
@@ -2142,21 +2210,21 @@ msgstr ""
 "イベントの間に空き時間があります。時間が重なるか、続いているイベントだけを統"
 "合できます。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "会場が異なるイベントが含まれています。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "競技が異なるイベントが含まれています。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "このクラブ以外のイベントが含まれています。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:721
+#: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -2179,7 +2247,7 @@ msgstr ""
 "このイベントには{amountLabel}の参加費があるため、枠の確保にはカードの登録が必"
 "要です。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:462
+#: src/components/organisms/EventStickyFooter.re.mjs:463
 msgid ""
 "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
 "organizer charges the fee after the event."
@@ -2226,11 +2294,11 @@ msgstr ""
 "イベントが別の会場に移動され、すでにRSVP済みの全員のスケジュールが変更されま"
 "す。もう一度タップして確認してください。"
 
-#: src/components/pages/PkEventPage.re.mjs:1175
+#: src/components/pages/PkEventPage.re.mjs:1322
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "この主催者は{blockedBrandNames}のカードをご利用いただけません。"
 
-#: src/components/pages/PkEventPage.re.mjs:945
+#: src/components/pages/PkEventPage.re.mjs:1088
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2243,13 +2311,13 @@ msgid "This player"
 msgstr "このプレーヤー"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
-#: src/components/organisms/PkRSVPSection.re.mjs:293
+#: src/components/organisms/PkRSVPSection.re.mjs:302
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
 msgstr ""
 "このプレイヤーはDUPRを連携していないため、DUPRイベントに参加できません。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
-#: src/components/organisms/PkRSVPSection.re.mjs:295
+#: src/components/organisms/PkRSVPSection.re.mjs:304
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "このプレイヤーはDUPR+会員ではないため、DUPR+イベントに参加できません。"
 
@@ -2271,11 +2339,11 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "あなたにぴったりだと思って誘いました。"
 
-#: src/components/organisms/ClubEventsList.re.mjs:582
+#: src/components/organisms/ClubEventsList.re.mjs:577
 msgid "Thursday"
 msgstr "木曜日"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "時間"
 
@@ -2284,20 +2352,20 @@ msgid "title is required"
 msgstr "タイトルが必要です"
 
 #: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/ClubEventsList.re.mjs:551
+#: src/components/organisms/ClubEventsList.re.mjs:546
 msgid "Today"
 msgstr "今日"
 
 #: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/ClubEventsList.re.mjs:558
+#: src/components/organisms/ClubEventsList.re.mjs:553
 msgid "Tomorrow"
 msgstr "明日"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:982
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "TOP 6 AVG"
 msgstr "上位6平均"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:945
+#: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "トップコートのDUPR"
 
@@ -2305,15 +2373,15 @@ msgstr "トップコートのDUPR"
 msgid "Try again"
 msgstr "もう一度試す"
 
-#: src/components/organisms/ClubEventsList.re.mjs:576
+#: src/components/organisms/ClubEventsList.re.mjs:571
 msgid "Tuesday"
 msgstr "火曜日"
 
-#: src/components/pages/PkEventPage.re.mjs:1064
+#: src/components/pages/PkEventPage.re.mjs:1207
 msgid "uncancel event"
 msgstr "イベントをキャンセル解除"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -2329,8 +2397,8 @@ msgstr "がイベントの詳細を更新しました"
 msgid "Upper intermediate and above"
 msgstr "中上級以上"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Use a different card"
 msgstr "別のカードを使用"
 
@@ -2350,7 +2418,7 @@ msgstr "時間を使用"
 msgid "View all {totalCountStr} updates"
 msgstr "{totalCountStr}件の更新をすべて表示"
 
-#: src/components/pages/PkEventPage.re.mjs:588
+#: src/components/pages/PkEventPage.re.mjs:695
 msgid "View all events at this location"
 msgstr "この会場のすべてのイベントを表示"
 
@@ -2362,7 +2430,7 @@ msgstr "イベントを見る"
 msgid "View Full Draws"
 msgstr "組み合わせを見る"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View less"
 msgstr "表示を減らす"
 
@@ -2374,7 +2442,7 @@ msgstr "メッセージのスレッドを見る"
 msgid "View message thread with {name}"
 msgstr "{name}さんとのメッセージのスレッドを見る"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View more"
 msgstr "もっと見る"
 
@@ -2405,11 +2473,11 @@ msgstr "プレーヤーの支払い認証（3Dセキュア）を待っていま�
 msgid "Waiting for your bank…"
 msgstr "銀行の応答を待っています…"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Waitlist"
 msgstr "キャンセル待ち"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1244
 msgid "Waitlist · {0}"
 msgstr "キャンセル待ち · {0}"
 
@@ -2437,7 +2505,7 @@ msgstr "イベント参加に必要な情報を入力してください"
 msgid "We're short a player — can you make it?"
 msgstr "人数が足りません — 参加できますか？"
 
-#: src/components/organisms/ClubEventsList.re.mjs:579
+#: src/components/organisms/ClubEventsList.re.mjs:574
 msgid "Wednesday"
 msgstr "水曜日"
 
@@ -2449,7 +2517,7 @@ msgstr "週末"
 msgid "When can you play {dayWord}?"
 msgstr "{dayWord}はいつプレーできますか？"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "どのタイトルと設定にしますか？"
 
@@ -2457,21 +2525,21 @@ msgstr "どのタイトルと設定にしますか？"
 msgid "Winning Team (Team {0})"
 msgstr "勝利チーム（チーム{0}）"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdraw request"
 msgstr "リクエストを取り消す"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "取り消し中..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1348
+#: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
 msgstr "承認されます"
 
-#: src/components/organisms/ClubEventsList.re.mjs:594
+#: src/components/organisms/ClubEventsList.re.mjs:589
 msgid "Yesterday"
 msgstr "昨日"
 
@@ -2487,7 +2555,7 @@ msgstr ""
 msgid "You want to play {dayWord}"
 msgstr "{dayWord}にプレーしたい"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "参加済み"
 
@@ -2511,11 +2579,11 @@ msgstr ""
 "「確認」を押して銀行の手順に従ってください。その後カードに請求され、認証済み"
 "のカードとして次回のイベントでも使用できます。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:335
+#: src/components/organisms/EventStickyFooter.re.mjs:336
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "カード発行会社がこの支払いの確認を求めています"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:408
+#: src/components/organisms/EventStickyFooter.re.mjs:409
 msgid "Your card was declined"
 msgstr "カードが拒否されました"
 
@@ -2525,7 +2593,7 @@ msgid ""
 "back."
 msgstr "DUPRレーティングはここで使用されなくなり、自己評価の選択に戻ります。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
@@ -2534,11 +2602,11 @@ msgstr ""
 "{viewerDuprLo} ～ {viewerDuprHi}）は最低基準を下回っています。保留リストに追"
 "加されます。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:603
+#: src/components/organisms/EventStickyFooter.re.mjs:604
 msgid "Your request is waiting for the organizer's approval"
 msgstr "リクエストは主催者の承認待ちです"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:460
+#: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid ""
 "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
 "take {refusedBrand} cards. Save a different card to hold your spot; the "
@@ -2639,6 +2707,12 @@ msgstr ""
 #~ msgid "Deposit required to confirm your spot"
 #~ msgstr "スポットを確定するにはデポジットが必要です"
 
+#: src/components/pages/PkEventPage.re.mjs:1109
+#~ msgid "Editable fields are highlighted below. Click one to edit it."
+#~ msgstr ""
+#~ "編集可能な項目は以下でハイライト表示されています。クリックして編集してくだ"
+#~ "さい。"
+
 #: src/components/organisms/ProfileModal.re.mjs:303
 #~ msgid "Email cannot be changed"
 #~ msgstr "メールアドレスは変更できません"
@@ -2689,6 +2763,10 @@ msgstr ""
 #: src/components/pages/PkEventPage.re.mjs:366
 #~ msgid "min"
 #~ msgstr "分"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "最低イベントレベル"
 
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
 #~ msgid ""

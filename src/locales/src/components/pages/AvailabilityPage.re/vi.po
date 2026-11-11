@@ -88,9 +88,13 @@ msgstr "Thêm khung giờ ở trên"
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "Tất cả cấp độ"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
+msgstr "Mọi trình độ"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -108,7 +112,7 @@ msgstr "Tiểu sử là bắt buộc"
 msgid "Change"
 msgstr "Thay đổi"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
 msgid "Clear"
 msgstr "Xóa"
@@ -200,6 +204,10 @@ msgstr "Cần có email"
 msgid "Event filters"
 msgstr "Bộ lọc sự kiện"
 
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "Trình độ sự kiện"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
 msgid "Events"
 msgstr "Các sự kiện"
@@ -265,10 +273,6 @@ msgstr "Địa điểm:"
 msgid "Male"
 msgstr "Nam"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "Cấp độ sự kiện tối thiểu"
-
 #: src/components/molecules/LocationFilter.re.mjs:90
 msgid "Near me"
 msgstr "Gần tôi"
@@ -285,7 +289,7 @@ msgstr "Không phải bây giờ"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "Còn chỗ trống"
 
@@ -492,6 +496,10 @@ msgstr "Giờ của bạn"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr "Khớp giờ của tôi"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "Cấp độ sự kiện tối thiểu"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"

@@ -26,6 +26,14 @@ msgstr "クラブ"
 msgid "login with Line"
 msgstr "Lineでログイン"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "サポート"
+
 #: src/components/organisms/NavViewer.re.mjs:65
 #~ msgid "My Clubs"
 #~ msgstr "私のサークル"

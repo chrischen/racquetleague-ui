@@ -26,6 +26,14 @@ msgstr "俱樂部"
 msgid "login with Line"
 msgstr "使用 Line 登入"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "隱私權政策"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "支援"
+
 #: src/components/organisms/NavViewer.re.mjs:65
 #~ msgid "My Clubs"
 #~ msgstr "我的俱樂部"

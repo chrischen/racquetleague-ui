@@ -13,8 +13,8 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PkEventRow.re.mjs:748
-#: src/components/organisms/PkEventRow.re.mjs:833
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
 msgid "[missing title]"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:752
+#: src/components/organisms/PkEventRow.re.mjs:740
 msgid "Canceled"
 msgstr ""
 
@@ -83,7 +83,7 @@ msgstr ""
 msgid "Could not save your profile. Please try again."
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Invited"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
 msgstr ""
 
@@ -180,11 +180,11 @@ msgstr ""
 msgid "Keep your player profile accurate and useful to the community."
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:626
+#: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1018
+#: src/components/organisms/PkEventRow.re.mjs:1008
 msgid "Leave event"
 msgstr ""
 
@@ -317,7 +317,7 @@ msgstr ""
 msgid "The invitation couldn't be declined. Try again."
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1019
+#: src/components/organisms/PkEventRow.re.mjs:1009
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "Upper intermediate and above"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Waitlist"
 msgstr ""
 

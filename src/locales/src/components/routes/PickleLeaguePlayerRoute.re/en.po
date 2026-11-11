@@ -21,15 +21,15 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:808
+#: src/components/pages/LeaguePlayerPage.re.mjs:818
 msgid "All Clubs"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:788
+#: src/components/pages/LeaguePlayerPage.re.mjs:798
 msgid "Back to league"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:413
+#: src/components/pages/LeaguePlayerPage.re.mjs:423
 msgid "Balanced partner tendency"
 msgstr ""
 
@@ -37,41 +37,68 @@ msgstr ""
 msgid "BEAT"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:485
+#: src/components/pages/LeaguePlayerPage.re.mjs:495
 msgid "Best Doubles Partners"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:916
-msgid "Current Rating"
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:954
+#: src/components/pages/LeaguePlayerPage.re.mjs:916
+#~ msgid "Current Rating"
+#~ msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:931
 msgid "Days at #1"
 msgstr ""
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:55
-msgid "doubles"
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
 msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "Displayed rating {displayedText}, calculated from skill estimate {muText} minus uncertainty adjustment {adjustmentText}. Maximum inactivity uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:55
+#~ msgid "doubles"
+#~ msgstr ""
 
 #: src/components/organisms/MatchHistoryList.re.mjs:527
 msgid "DRAW"
 msgstr ""
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:933
-msgid "DUPR"
+#~ msgid "DUPR"
+#~ msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid "During inactivity, uncertainty can increase and move the displayed rating toward the max uncertainty marker. Playing rated matches reduces that uncertainty again."
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:410
+#: src/components/pages/LeaguePlayerPage.re.mjs:420
 msgid "Elevates weaker partners"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:388
-#: src/components/pages/LeaguePlayerPage.re.mjs:983
-#: src/components/pages/LeaguePlayerPage.re.mjs:1029
-#: src/components/pages/LeaguePlayerPage.re.mjs:1082
-#: src/components/pages/LeaguePlayerPage.re.mjs:1135
-#: src/components/pages/LeaguePlayerPage.re.mjs:1229
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:960
+#: src/components/pages/LeaguePlayerPage.re.mjs:1006
+#: src/components/pages/LeaguePlayerPage.re.mjs:1059
+#: src/components/pages/LeaguePlayerPage.re.mjs:1112
+#: src/components/pages/LeaguePlayerPage.re.mjs:1206
 msgid "Estimated DUPR"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
 msgstr ""
 
 #: src/components/organisms/MatchHistoryList.re.mjs:700
@@ -82,12 +109,20 @@ msgstr ""
 #~ msgid "Female"
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1209
+#: src/components/pages/LeaguePlayerPage.re.mjs:1186
 msgid "Gym"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1194
+#: src/components/pages/LeaguePlayerPage.re.mjs:1171
 msgid "Hard Court"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid "If you stop competing, your rating will decay back to a maximum of this point"
 msgstr ""
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:1115
@@ -98,6 +133,10 @@ msgstr ""
 #~ msgid "Indoor Court (Outdoor Ball)"
 #~ msgstr ""
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr ""
+
 #: src/components/organisms/MatchHistoryList.re.mjs:755
 msgid "Load more matches..."
 msgstr ""
@@ -106,7 +145,7 @@ msgstr ""
 #~ msgid "Loading rankings..."
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1304
+#: src/components/pages/LeaguePlayerPage.re.mjs:1281
 msgid "Loading..."
 msgstr ""
 
@@ -123,42 +162,62 @@ msgstr ""
 #~ msgid "Match History"
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1044
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1021
 msgid "Men's Doubles"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:904
+#: src/components/pages/LeaguePlayerPage.re.mjs:914
 msgid "Message"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1097
+#: src/components/pages/LeaguePlayerPage.re.mjs:1074
 msgid "Mixed Doubles"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:505
-#: src/components/pages/LeaguePlayerPage.re.mjs:579
-#: src/components/pages/LeaguePlayerPage.re.mjs:653
-#: src/components/pages/LeaguePlayerPage.re.mjs:727
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:515
+#: src/components/pages/LeaguePlayerPage.re.mjs:589
+#: src/components/pages/LeaguePlayerPage.re.mjs:663
+#: src/components/pages/LeaguePlayerPage.re.mjs:737
 msgid "No data for this category"
 msgstr ""
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:26
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
 msgid "NR"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
 msgstr ""
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:772
 #~ msgid "only"
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:431
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:441
 msgid "Performs better in gyms"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:428
+#: src/components/pages/LeaguePlayerPage.re.mjs:438
 msgid "Performs better on hard courts"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:406
+#: src/components/pages/LeaguePlayerPage.re.mjs:416
 msgid "Performs better with stronger partners"
 msgstr ""
 
@@ -167,15 +226,19 @@ msgstr ""
 #~ msgid "Player Profile Page"
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:518
-#: src/components/pages/LeaguePlayerPage.re.mjs:592
-#: src/components/pages/LeaguePlayerPage.re.mjs:666
-#: src/components/pages/LeaguePlayerPage.re.mjs:740
+#: src/components/pages/LeaguePlayerPage.re.mjs:528
+#: src/components/pages/LeaguePlayerPage.re.mjs:602
+#: src/components/pages/LeaguePlayerPage.re.mjs:676
+#: src/components/pages/LeaguePlayerPage.re.mjs:750
 msgid "Predicted"
 msgstr ""
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:37
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
 msgid "provisional"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
 msgstr ""
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:212
@@ -187,11 +250,15 @@ msgstr ""
 msgid "Rating History"
 msgstr ""
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr ""
+
 #: src/components/molecules/RatingGraph.re.mjs:70
 msgid "Rating:"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1295
+#: src/components/pages/LeaguePlayerPage.re.mjs:1272
 msgid "Recent Matches"
 msgstr ""
 
@@ -203,42 +270,86 @@ msgstr ""
 #~ msgid "Showing stats from"
 #~ msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:852
+#: src/components/pages/LeaguePlayerPage.re.mjs:862
 msgid "Showing stats from {selectedClubName} only"
 msgstr ""
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
-msgid "singles"
+#~ msgid "singles"
+#~ msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:633
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr ""
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:643
 msgid "Strong Against"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
 msgstr ""
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:180
 msgid "The shaded area represents rating uncertainty. Narrower bands indicate higher confidence."
 msgstr ""
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid "This is the level you will be tested against when the organizer arranges matches."
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid "This is the uncertain portion of your rating. It shrinks with more matches played."
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr ""
+
 #: src/components/organisms/MatchHistoryList.re.mjs:671
 msgid "Upset"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:707
+#: src/components/pages/LeaguePlayerPage.re.mjs:717
 msgid "Weak Against"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
 msgstr ""
 
 #: src/components/organisms/MatchHistoryList.re.mjs:525
 msgid "WIN"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1150
+#: src/components/pages/LeaguePlayerPage.re.mjs:1127
 msgid "Women's Doubles"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:997
+#: src/components/pages/LeaguePlayerPage.re.mjs:974
 msgid "Women's Rating"
 msgstr ""
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:559
+#: src/components/pages/LeaguePlayerPage.re.mjs:569
 msgid "Worst Doubles Partners"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid "Your displayed rating is deliberately cautious. OpenSkill starts with the skill estimate and subtracts three times the uncertainty, so results become less conservative as the system learns more."
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr ""
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
 msgstr ""

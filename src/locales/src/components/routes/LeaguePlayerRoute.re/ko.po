@@ -21,15 +21,15 @@ msgstr "...이전 경기 불러오기"
 msgid "All"
 msgstr "전체"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:808
+#: src/components/pages/LeaguePlayerPage.re.mjs:818
 msgid "All Clubs"
 msgstr "전체 클럽"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:788
+#: src/components/pages/LeaguePlayerPage.re.mjs:798
 msgid "Back to league"
 msgstr "리그로 돌아가기"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:413
+#: src/components/pages/LeaguePlayerPage.re.mjs:423
 msgid "Balanced partner tendency"
 msgstr "균형잡힌 파트너 경향"
 
@@ -37,60 +37,99 @@ msgstr "균형잡힌 파트너 경향"
 msgid "BEAT"
 msgstr "승리"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:485
+#: src/components/pages/LeaguePlayerPage.re.mjs:495
 msgid "Best Doubles Partners"
 msgstr "최고의 복식 파트너"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:916
-msgid "Current Rating"
-msgstr "현재 레이팅"
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
+msgstr "순위 산정에 사용되는 보수적 레이팅"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:954
+#: src/components/pages/LeaguePlayerPage.re.mjs:931
 msgid "Days at #1"
 msgstr "#1 유지 일수"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:55
-msgid "doubles"
-msgstr "복식"
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
+msgstr "표시 레이팅"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid ""
+"Displayed rating {displayedText}, calculated from skill estimate {muText} "
+"minus uncertainty adjustment {adjustmentText}. Maximum inactivity "
+"uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+"표시 레이팅 {displayedText}은(는) 실력 추정치 {muText}에서 불확실성 조정값 "
+"{adjustmentText}을(를) 뺀 값입니다. 비활동 불확실성이 최대치일 경우 표시 레이"
+"팅은 {maxPenaltyText}까지 낮아집니다."
 
 #: src/components/organisms/MatchHistoryList.re.mjs:527
 msgid "DRAW"
 msgstr "무승부"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:933
-msgid "DUPR"
-msgstr "DUPR"
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid ""
+"During inactivity, uncertainty can increase and move the displayed rating "
+"toward the max uncertainty marker. Playing rated matches reduces that "
+"uncertainty again."
+msgstr ""
+"활동하지 않으면 불확실성이 커져 표시 레이팅이 최대 불확실성 표시선 쪽으로 이"
+"동합니다. 레이팅 경기를 하면 불확실성이 다시 줄어듭니다."
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:410
+#: src/components/pages/LeaguePlayerPage.re.mjs:420
 msgid "Elevates weaker partners"
 msgstr "약한 파트너를 끌어올림"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:388
-#: src/components/pages/LeaguePlayerPage.re.mjs:983
-#: src/components/pages/LeaguePlayerPage.re.mjs:1029
-#: src/components/pages/LeaguePlayerPage.re.mjs:1082
-#: src/components/pages/LeaguePlayerPage.re.mjs:1135
-#: src/components/pages/LeaguePlayerPage.re.mjs:1229
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr "예상 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr "예상 DUPR {duprLabelText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:960
+#: src/components/pages/LeaguePlayerPage.re.mjs:1006
+#: src/components/pages/LeaguePlayerPage.re.mjs:1059
+#: src/components/pages/LeaguePlayerPage.re.mjs:1112
+#: src/components/pages/LeaguePlayerPage.re.mjs:1206
 msgid "Estimated DUPR"
 msgstr "예상 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
+msgstr "예상 DUPR {duprSummaryText}은(는) 실력 추정치에 해당합니다."
 
 #: src/components/organisms/MatchHistoryList.re.mjs:700
 msgid "Even"
 msgstr "균등"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1209
+#: src/components/pages/LeaguePlayerPage.re.mjs:1186
 msgid "Gym"
 msgstr "체육관"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1194
+#: src/components/pages/LeaguePlayerPage.re.mjs:1171
 msgid "Hard Court"
 msgstr "하드 코트"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr "레이팅 산정 방식"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid ""
+"If you stop competing, your rating will decay back to a maximum of this point"
+msgstr "경기를 중단하면 레이팅이 최대 이 지점까지 하락합니다"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr "리그 레이팅"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:755
 msgid "Load more matches..."
 msgstr "경기 더 불러오기..."
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1304
+#: src/components/pages/LeaguePlayerPage.re.mjs:1281
 msgid "Loading..."
 msgstr "로딩 중..."
 
@@ -98,75 +137,115 @@ msgstr "로딩 중..."
 msgid "LOSS"
 msgstr "패"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1044
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr "최대 불확실성 {maxPenaltyText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1021
 msgid "Men's Doubles"
 msgstr "남자 복식"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:904
+#: src/components/pages/LeaguePlayerPage.re.mjs:914
 msgid "Message"
 msgstr "메시지"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1097
+#: src/components/pages/LeaguePlayerPage.re.mjs:1074
 msgid "Mixed Doubles"
 msgstr "혼합 복식"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:505
-#: src/components/pages/LeaguePlayerPage.re.mjs:579
-#: src/components/pages/LeaguePlayerPage.re.mjs:653
-#: src/components/pages/LeaguePlayerPage.re.mjs:727
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr "새 추정치"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:515
+#: src/components/pages/LeaguePlayerPage.re.mjs:589
+#: src/components/pages/LeaguePlayerPage.re.mjs:663
+#: src/components/pages/LeaguePlayerPage.re.mjs:737
 msgid "No data for this category"
 msgstr "이 카테고리의 데이터 없음"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:26
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr "동기화 안 됨"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
 msgid "NR"
 msgstr "NR"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:431
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
+msgstr "공식 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr "OpenSkill 시그마 {sigmaText}."
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:441
 msgid "Performs better in gyms"
 msgstr "체육관에서 더 좋은 경기력을 보임"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:428
+#: src/components/pages/LeaguePlayerPage.re.mjs:438
 msgid "Performs better on hard courts"
 msgstr "하드 코트에서 더 좋은 경기력을 보임"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:406
+#: src/components/pages/LeaguePlayerPage.re.mjs:416
 msgid "Performs better with stronger partners"
 msgstr "강한 파트너와 더 잘 수행함"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:518
-#: src/components/pages/LeaguePlayerPage.re.mjs:592
-#: src/components/pages/LeaguePlayerPage.re.mjs:666
-#: src/components/pages/LeaguePlayerPage.re.mjs:740
+#: src/components/pages/LeaguePlayerPage.re.mjs:528
+#: src/components/pages/LeaguePlayerPage.re.mjs:602
+#: src/components/pages/LeaguePlayerPage.re.mjs:676
+#: src/components/pages/LeaguePlayerPage.re.mjs:750
 msgid "Predicted"
 msgstr "예측"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:37
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
 msgid "provisional"
 msgstr "잠정"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
+msgstr "임시"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:176
 msgid "Rating History"
 msgstr "레이팅 기록"
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr "레이팅 불확실성"
+
 #: src/components/molecules/RatingGraph.re.mjs:70
 msgid "Rating:"
 msgstr "평점:"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1295
+#: src/components/pages/LeaguePlayerPage.re.mjs:1272
 msgid "Recent Matches"
 msgstr "최근 경기"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:852
+#: src/components/pages/LeaguePlayerPage.re.mjs:862
 msgid "Showing stats from {selectedClubName} only"
 msgstr "{selectedClubName}의 통계만 표시"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:69
-msgid "singles"
-msgstr "단식"
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
+msgstr "단식 {singlesText}"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:633
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr "실력 추정치"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:643
 msgid "Strong Against"
 msgstr "강점 상대"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr "동기화됨"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
+msgstr "형성 중"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:180
 msgid ""
@@ -175,29 +254,78 @@ msgid ""
 msgstr ""
 "음영 영역은 레이팅 불확실성을 나타냅니다. 좁은 띠일수록 신뢰도가 높습니다."
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid ""
+"This is the level you will be tested against when the organizer arranges "
+"matches."
+msgstr "주최자가 경기를 배정할 때 기준이 되는 실력 수준입니다."
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid ""
+"This is the uncertain portion of your rating. It shrinks with more matches "
+"played."
+msgstr "레이팅 중 불확실한 부분입니다. 경기를 많이 할수록 줄어듭니다."
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr "차감된 불확실성"
+
 #: src/components/organisms/MatchHistoryList.re.mjs:671
 msgid "Upset"
 msgstr "이변"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:707
+#: src/components/pages/LeaguePlayerPage.re.mjs:717
 msgid "Weak Against"
 msgstr "약점 상대"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
+msgstr "충분히 확립됨"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:525
 msgid "WIN"
 msgstr "승"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1150
+#: src/components/pages/LeaguePlayerPage.re.mjs:1127
 msgid "Women's Doubles"
 msgstr "여자 복식"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:997
+#: src/components/pages/LeaguePlayerPage.re.mjs:974
 msgid "Women's Rating"
 msgstr "여자 등급"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:559
+#: src/components/pages/LeaguePlayerPage.re.mjs:569
 msgid "Worst Doubles Partners"
 msgstr "최악의 복식 파트너"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid ""
+"Your displayed rating is deliberately cautious. OpenSkill starts with the "
+"skill estimate and subtracts three times the uncertainty, so results become "
+"less conservative as the system learns more."
+msgstr ""
+"표시 레이팅은 의도적으로 보수적으로 계산됩니다. OpenSkill은 실력 추정치에서 "
+"불확실성의 3배를 빼므로, 시스템이 더 많이 학습할수록 보수성이 줄어듭니다."
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr "내 MMR {muText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
+msgstr "내 레이팅 {displayedText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:916
+#~ msgid "Current Rating"
+#~ msgstr "현재 레이팅"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:55
+#~ msgid "doubles"
+#~ msgstr "복식"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:933
+#~ msgid "DUPR"
+#~ msgstr "DUPR"
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:1115
 #~ msgid "Indoor Court (Indoor Ball)"
@@ -206,3 +334,7 @@ msgstr "최악의 복식 파트너"
 #: src/components/pages/LeaguePlayerPage.re.mjs:1100
 #~ msgid "Indoor Court (Outdoor Ball)"
 #~ msgstr "실내 코트 (실외 공)"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:69
+#~ msgid "singles"
+#~ msgstr "단식"

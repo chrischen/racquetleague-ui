@@ -17,8 +17,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -26,13 +26,13 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} ไม่สามารถจัดสนามได้"
 
-#: src/components/organisms/EventManager.re.mjs:2187
+#: src/components/organisms/EventManager.re.mjs:2311
 msgid ""
 "{0} deleted matches are more than 7 days old, so they stay on the server and "
 "in ratings."
 msgstr "แมตช์ที่ถูกลบ {0} รายการมีอายุเกิน 7 วัน จึงยังคงอยู่บนเซิร์ฟเวอร์และในคะแนนเรตติ้ง"
 
-#: src/components/organisms/EventManager.re.mjs:2192
+#: src/components/organisms/EventManager.re.mjs:2316
 msgid ""
 "{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
 "there. Only the event's owner can do that; this device tries again at its "
@@ -41,7 +41,7 @@ msgstr ""
 "แมตช์ที่ลบแล้ว {0} รายการยังอยู่ใน DUPR จึงจะยังคงอยู่จนกว่าจะถูกถอนออกที่นั่น "
 "เฉพาะเจ้าของอีเวนต์เท่านั้นที่ทำได้ อุปกรณ์นี้จะลองอีกครั้งในการซิงค์ครั้งถัดไป"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "{0} deleted matches to remove from the server"
 msgstr "แมตช์ที่ลบแล้ว {0} รายการที่ต้องลบออกจากเซิร์ฟเวอร์"
 
@@ -79,6 +79,10 @@ msgstr "{0} พักรอบนี้อีกครั้ง"
 msgid "{0} sits out two rounds running — there are more players than seats"
 msgstr "{0} พักสองรอบติดต่อกัน — มีผู้เล่นมากกว่าที่นั่ง"
 
+#: src/components/molecules/SolverWarnings.re.mjs:50
+msgid "{0} team up without a woman: not enough women to mix this court"
+msgstr "{0} จับคู่กันโดยไม่มีผู้หญิง: ผู้หญิงไม่พอที่จะจัดคู่ผสมในคอร์ตนี้"
+
 #: src/components/molecules/SolverWarnings.re.mjs:57
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} ถูกกำหนดให้ต้องเล่น แต่ไม่มีที่นั่งว่าง"
@@ -88,7 +92,7 @@ msgstr "{0} ถูกกำหนดให้ต้องเล่น แต่�
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -101,7 +105,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "฿"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "1 deleted match to remove from the server"
 msgstr "แมตช์ที่ลบแล้ว 1 รายการที่ต้องลบออกจากเซิร์ฟเวอร์"
 
@@ -109,7 +113,7 @@ msgstr "แมตช์ที่ลบแล้ว 1 รายการที่
 msgid "A deleted match"
 msgstr "แมตช์ที่ถูกลบ"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "รอบปัจจุบัน"
@@ -154,7 +158,7 @@ msgstr "ปรับซีดผู้เล่น"
 msgid "Advance to Next Round"
 msgstr "ไปยังรอบถัดไป"
 
-#: src/components/organisms/EventManager.re.mjs:2937
+#: src/components/organisms/EventManager.re.mjs:3070
 msgid "Advance to Round {0}"
 msgstr "ไปยังรอบ {0}"
 
@@ -170,7 +174,7 @@ msgstr "อเล็กซ์ จอห์นสัน"
 msgid "All checked-in players are already in this round"
 msgstr "ผู้เล่นที่เช็คอินแล้วมีอยู่ในรอบนี้ทั้งหมดแล้ว"
 
-#: src/components/organisms/EventManager.re.mjs:2766
+#: src/components/organisms/EventManager.re.mjs:2896
 msgid "all up to date"
 msgstr "ทุกอย่างเป็นปัจจุบัน"
 
@@ -186,11 +190,15 @@ msgstr "แอนตี้ทีม"
 msgid "Any mix is fine"
 msgstr "ส่วนผสมใดก็ได้"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "รอบคู่ผสมอัตโนมัติ"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "หลีกเลี่ยงการพบกันซ้ำเร็วๆ นี้"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "Balanced Round Robin"
 
@@ -220,15 +228,15 @@ msgstr "กำลังปรับเทียบ"
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:486
+#: src/components/organisms/EventManager.re.mjs:488
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/EventManager.re.mjs:540
+#: src/components/organisms/EventManager.re.mjs:542
 msgid "Changes aren't being saved"
 msgstr "การเปลี่ยนแปลงไม่ได้ถูกบันทึก"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "การจับสลากแบบรอบโรบินคลาสสิก"
 
@@ -252,11 +260,11 @@ msgstr "ปิดจอแสดงผลการเช็คอินด้ว
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "แข่งขัน"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "แข่งขัน+"
 
@@ -264,7 +272,7 @@ msgstr "แข่งขัน+"
 msgid "Confirm"
 msgstr "ยืนยัน"
 
-#: src/components/organisms/EventManager.re.mjs:366
+#: src/components/organisms/EventManager.re.mjs:368
 msgid "Connecting…"
 msgstr "กำลังเชื่อมต่อ…"
 
@@ -293,7 +301,7 @@ msgstr "คอร์ต {0}"
 msgid "Court {0} - Editing"
 msgstr "สนาม {0} - กำลังแก้ไข"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "คอร์ท:"
 
@@ -329,19 +337,19 @@ msgstr "กำหนดเอง"
 msgid "Customize from here"
 msgstr "ปรับแต่งจากนี้"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: OFF"
 msgstr "ดีบัก: ปิด"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: ON"
 msgstr "ดีบัก: เปิด"
 
-#: src/components/organisms/EventManager.re.mjs:493
+#: src/components/organisms/EventManager.re.mjs:495
 msgid "Delete all data"
 msgstr "ลบข้อมูลทั้งหมด"
 
-#: src/components/organisms/EventManager.re.mjs:422
+#: src/components/organisms/EventManager.re.mjs:424
 msgid "Delete all saved event data?"
 msgstr "ลบข้อมูลอีเวนต์ที่บันทึกทั้งหมด?"
 
@@ -371,9 +379,9 @@ msgstr "ลบการแข่งขันนี้หรือไม่?"
 msgid "Deterministic"
 msgstr "กำหนดแน่นอน"
 
-#: src/components/organisms/EventManager.re.mjs:305
-#: src/components/organisms/EventManager.re.mjs:578
-#: src/components/organisms/EventManager.re.mjs:2839
+#: src/components/organisms/EventManager.re.mjs:307
+#: src/components/organisms/EventManager.re.mjs:580
+#: src/components/organisms/EventManager.re.mjs:2971
 msgid "Dismiss"
 msgstr "ปิด"
 
@@ -427,7 +435,7 @@ msgstr "ป้อนชื่อทีม"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "คะแนนเท่ากัน — จะถูกบันทึกเป็นเสมอ"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -439,7 +447,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "เช็คอินกิจกรรม"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -447,13 +455,13 @@ msgstr ""
 "ทุกคนหมุนเวียน: คู่ใหม่และคู่แข่งใหม่ทุกรอบ โดยเลือกการแข่งขันที่ดุเดือดที่สุดก่อน "
 "จนกว่าความหลากหลายจะบังคับให้ผสม"
 
-#: src/components/organisms/EventManager.re.mjs:480
+#: src/components/organisms/EventManager.re.mjs:482
 msgid "Everything stored on this device is already synced to the server."
 msgstr "ทุกอย่างที่จัดเก็บบนอุปกรณ์นี้ได้ซิงค์กับเซิร์ฟเวอร์แล้ว"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3281
+#: src/components/organisms/EventManager.re.mjs:3417
 msgid "Export History"
 msgstr "ส่งออกประวัติ"
 
@@ -465,10 +473,6 @@ msgstr "สำรอง: {0} จับคู่นอกกลุ่มของ
 msgid "Fallback: {0} share a court despite an avoid rule"
 msgstr "สำรอง: {0} ใช้สนามร่วมกันแม้มีกฎหลีกเลี่ยง"
 
-#: src/components/molecules/SolverWarnings.re.mjs:50
-msgid "Fallback: {0} team up without a woman in a mixed round"
-msgstr "สำรอง: {0} ร่วมทีมโดยไม่มีผู้หญิงในรอบมิกซ์"
-
 #: src/components/organisms/PlayerSettingsModal.re.mjs:136
 msgid "Female"
 msgstr "หญิง"
@@ -477,11 +481,11 @@ msgstr "หญิง"
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/organisms/EventManager.re.mjs:558
+#: src/components/organisms/EventManager.re.mjs:560
 msgid "Free up space"
 msgstr "เพิ่มพื้นที่ว่าง"
 
-#: src/components/organisms/EventManager.re.mjs:314
+#: src/components/organisms/EventManager.re.mjs:316
 msgid "Free Up Space"
 msgstr "เพิ่มพื้นที่ว่าง"
 
@@ -489,17 +493,17 @@ msgstr "เพิ่มพื้นที่ว่าง"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "การจับคู่ใหม่เป็นตัวกำหนดการแบ่งทีม โดยการแบ่งอาจไม่เท่ากัน"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
 msgstr "แมตช์หลากหลายและสดใหม่ทุกรอบ โดยจัดทีมให้สมดุลตามทักษะ"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "โหมดเต็มจอ"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -509,16 +513,16 @@ msgstr "รอบในอนาคตมีคะแนนที่ป้อน
 msgid "Gender"
 msgstr "เพศ"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "สร้าง"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "สร้างคู่แข่ง"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/molecules/DrawGenerator.re.mjs:407
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Generating…"
 msgstr "กำลังสร้าง…"
 
@@ -543,7 +547,7 @@ msgstr "ชื่อแขก (หนึ่งชื่อต่อบรรท�
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "สแกนไม่ได้ใช่ไหม? ลองค้นหากิจกรรมจากหน้าคลับ"
 
-#: src/components/organisms/EventManager.re.mjs:3317
+#: src/components/organisms/EventManager.re.mjs:3453
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
@@ -553,7 +557,7 @@ msgstr "นำเข้า"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3291
+#: src/components/organisms/EventManager.re.mjs:3427
 msgid "Import History"
 msgstr "นำเข้าประวัติ"
 
@@ -612,7 +616,7 @@ msgstr "ชาย"
 msgid "Manage teams"
 msgstr "จัดการทีม"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr "คู่แข่ง"
@@ -621,7 +625,7 @@ msgstr "คู่แข่ง"
 msgid "Match style"
 msgstr "รูปแบบแมตช์"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "คู่แข่ง"
@@ -638,9 +642,18 @@ msgstr "แมตช์ที่จะนำเข้า"
 msgid "Mix players"
 msgstr "ผสมผู้เล่น"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "ผสม"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "ผสม · {mixedOfTotal} จาก {courtTotal} คอร์ต"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "คอร์ตบนแบบผสม"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -654,7 +667,7 @@ msgstr "μ"
 msgid "Name"
 msgstr "ชื่อ"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "ต้องการผู้เล่น {0} คนสำหรับ {1} {courtText} ปัจจุบันเช็คอินแล้ว {2} คน"
 
@@ -662,7 +675,7 @@ msgstr "ต้องการผู้เล่น {0} คนสำหรับ 
 msgid "New Anti-Team"
 msgstr "แอนตี้ทีมใหม่"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "สุ่มใหม่ — จัดแมตช์แตกต่างออกไป"
 
@@ -698,7 +711,7 @@ msgstr "ยังไม่มีทีม"
 msgid "Not paid"
 msgstr "ยังไม่ได้ชำระ"
 
-#: src/components/organisms/EventManager.re.mjs:345
+#: src/components/organisms/EventManager.re.mjs:347
 msgid "Not saved"
 msgstr "ไม่ได้บันทึก"
 
@@ -714,11 +727,21 @@ msgstr "ยังไม่ส่ง"
 msgid "Not waited for: the matches after it are sent."
 msgstr "ไม่รอแมตช์นี้: แมตช์ที่ตามมาจะถูกส่ง"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"เป็นครั้งคราว ผู้หญิงที่เก่งที่สุดสองคนจะได้เล่นคอร์ต 1 ร่วมกับผู้ชายที่เก่งที่สุดสองคน หากทำให้เกมสูสี: "
+"ทุก ๆ รอบที่ 2 เมื่อมีผู้หญิงเช็คอินตั้งแต่สองคนต่อคอร์ตขึ้นไป มิฉะนั้นทุก ๆ รอบที่ 3 "
+"ส่วนคอร์ตอื่นจะจับสลากตามปกติ"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "ปิด"
 
-#: src/components/organisms/EventManager.re.mjs:866
+#: src/components/organisms/EventManager.re.mjs:868
 msgid ""
 "Only the event's owner and its club's full members can sync its results."
 msgstr "เฉพาะเจ้าของอีเวนต์และสมาชิกเต็มรูปแบบของคลับเท่านั้นที่สามารถซิงค์ผลการแข่งขันได้"
@@ -745,11 +768,11 @@ msgstr "เปิดกล้องโทรศัพท์ สแกนโค�
 msgid "Opponent variety"
 msgstr "ความหลากหลายของคู่แข่ง"
 
-#: src/components/organisms/EventManager.re.mjs:2835
+#: src/components/organisms/EventManager.re.mjs:2967
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "ไม่สามารถใช้ตัวเพิ่มประสิทธิภาพได้ — ใช้การจับคู่มาตรฐานแทน"
 
-#: src/components/organisms/EventManager.re.mjs:450
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Other events on this device"
 msgstr "อีเวนต์อื่นในอุปกรณ์นี้"
 
@@ -798,7 +821,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr "ผู้เล่นเริ่มต้นด้วยคะแนนระดับโลกของตนจากทุกสโมสร"
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -808,7 +831,7 @@ msgstr "ผู้เล่นจะถูกแบ่งเป็นกลุ่
 msgid "please login before managing the session"
 msgstr "กรุณาล็อคอินก่อนจัดการเซสชั่น"
 
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Preparing optimizer…"
 msgstr "กำลังเตรียมตัวเพิ่มประสิทธิภาพ…"
 
@@ -828,7 +851,7 @@ msgstr "รอบก่อนหน้า"
 msgid "Print"
 msgstr "พิมพ์"
 
-#: src/components/organisms/EventManager.re.mjs:2723
+#: src/components/organisms/EventManager.re.mjs:2853
 msgid "Print Draws"
 msgstr "พิมพ์ตารางการแข่งขัน"
 
@@ -858,7 +881,7 @@ msgstr "คะแนนตั้งแล้ว {percent}% — ส่วนผ�
 msgid "Rebalance match"
 msgstr "ปรับสมดุลการแข่งขัน"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "ปรับสมดุลรอบนี้ด้วยผู้เล่นปัจจุบัน"
 
@@ -866,7 +889,7 @@ msgstr "ปรับสมดุลรอบนี้ด้วยผู้เล
 msgid "refused"
 msgstr "ถูกปฏิเสธ"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "สร้างรอบใหม่?"
 
@@ -882,15 +905,15 @@ msgstr "เปลี่ยนผู้เล่น"
 msgid "Replacing:"
 msgstr "กำลังเปลี่ยน:"
 
-#: src/components/organisms/EventManager.re.mjs:3300
+#: src/components/organisms/EventManager.re.mjs:3436
 msgid "Reset Storage"
 msgstr "รีเซ็ตที่เก็บข้อมูล"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "รีเซ็ตรอบนี้ด้วยผู้เล่นที่เช็คอินทั้งหมด"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "รีเซ็ตรอบนี้ด้วยคู่ผสมเพศ"
 
@@ -898,7 +921,7 @@ msgstr "รีเซ็ตรอบนี้ด้วยคู่ผสมเพ
 msgid "Reset to preset"
 msgstr "รีเซ็ตเป็นค่าตั้งต้น"
 
-#: src/components/organisms/EventManager.re.mjs:570
+#: src/components/organisms/EventManager.re.mjs:572
 msgid "Retry"
 msgstr "ลองอีกครั้ง"
 
@@ -906,22 +929,22 @@ msgstr "ลองอีกครั้ง"
 msgid "Rotate skill bands together"
 msgstr "หมุนกลุ่มระดับทักษะพร้อมกัน"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "รอบ {0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "รอบโรบิน"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "รอบโรบิน"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "รอบโรบินกับทีมที่สมดุลตามทักษะ"
 
@@ -959,11 +982,11 @@ msgstr "บันทึกการปรับซีด"
 msgid "Save Team"
 msgstr "บันทึกทีม"
 
-#: src/components/organisms/EventManager.re.mjs:359
+#: src/components/organisms/EventManager.re.mjs:361
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
-#: src/components/organisms/EventManager.re.mjs:353
+#: src/components/organisms/EventManager.re.mjs:355
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
 
@@ -977,11 +1000,11 @@ msgid ""
 "on another device."
 msgstr "เฉพาะแมตช์ที่บันทึกคะแนนแล้วและการปรับเรตติ้ง วางข้อมูลนี้ในเมนูนำเข้าประวัติบนอุปกรณ์อื่น"
 
-#: src/components/organisms/EventManager.re.mjs:2678
+#: src/components/organisms/EventManager.re.mjs:2808
 msgid "Scores Synced!"
 msgstr "ซิงค์คะแนนเรียบร้อยแล้ว!"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "ซีด:"
 
@@ -1041,7 +1064,7 @@ msgstr "ข้าม เพราะมีอยู่แล้ว"
 msgid "Skipped, players not in this event"
 msgstr "ข้าม เพราะผู้เล่นไม่ได้อยู่ในอีเวนต์นี้"
 
-#: src/components/organisms/EventManager.re.mjs:2301
+#: src/components/organisms/EventManager.re.mjs:2425
 msgid ""
 "Some edited matches are more than 7 days old and can no longer be changed, "
 "so the server keeps their original result."
@@ -1057,31 +1080,31 @@ msgstr "ต้องผ่อนปรนกฎบางข้อเพื่อ
 msgid "Something changed. Reload and try again."
 msgstr "มีบางอย่างเปลี่ยนแปลง โหลดใหม่แล้วลองอีกครั้ง"
 
-#: src/components/organisms/EventManager.re.mjs:3264
+#: src/components/organisms/EventManager.re.mjs:3400
 msgid "Sports Event Draws"
 msgstr "ตารางการแข่งขันกีฬา"
 
-#: src/components/organisms/EventManager.re.mjs:283
+#: src/components/organisms/EventManager.re.mjs:285
 msgid "Storage Almost Full"
 msgstr "พื้นที่จัดเก็บใกล้เต็ม"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "กลยุทธ์"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "กลยุทธ์:"
 
-#: src/components/organisms/EventManager.re.mjs:2690
+#: src/components/organisms/EventManager.re.mjs:2820
 msgid "Sync Failed"
 msgstr "ซิงค์ล้มเหลว"
 
-#: src/components/organisms/EventManager.re.mjs:2654
+#: src/components/organisms/EventManager.re.mjs:2784
 msgid "Sync Scores"
 msgstr "ซิงค์คะแนน"
 
-#: src/components/organisms/EventManager.re.mjs:2760
+#: src/components/organisms/EventManager.re.mjs:2890
 msgid "synced"
 msgstr "ซิงค์แล้ว"
 
@@ -1089,7 +1112,7 @@ msgstr "ซิงค์แล้ว"
 msgid "Synced scores from this event are sent to DUPR."
 msgstr "คะแนนที่ซิงค์จากอีเวนต์นี้จะถูกส่งไปยัง DUPR"
 
-#: src/components/organisms/EventManager.re.mjs:2666
+#: src/components/organisms/EventManager.re.mjs:2796
 msgid "Syncing... {0}%"
 msgstr "กำลังซิงค์... {0}%"
 
@@ -1159,11 +1182,11 @@ msgstr ""
 "ค่าเหล่านี้ปรับตามเรตติ้งโดยอัตโนมัติ หากต้องการปรับด้วยตนเอง ให้ล็อกการผสมปัจจุบัน — "
 "ระบบจะหยุดปรับตัวสำหรับอีเวนต์นี้"
 
-#: src/components/organisms/EventManager.re.mjs:778
+#: src/components/organisms/EventManager.re.mjs:780
 msgid "this club"
 msgstr "สโมสรนี้"
 
-#: src/components/organisms/EventManager.re.mjs:429
+#: src/components/organisms/EventManager.re.mjs:431
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1176,17 +1199,17 @@ msgstr ""
 msgid "This event isn't marked as a DUPR event."
 msgstr "อีเวนต์นี้ไม่ได้ถูกกำหนดเป็นอีเวนต์ DUPR"
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "จะลบรอบถัดไปทั้งหมดและสร้างแมตช์ใหม่"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
 msgstr "คะแนนเหล่านั้นยังไม่ถึงเซิร์ฟเวอร์ ซิงค์อีเวนต์นี้ก่อนลบ มิฉะนั้นคะแนนจะสูญหาย"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1198,7 +1221,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "กลุ่มระดับทักษะแคบ"
 
-#: src/components/organisms/EventManager.re.mjs:2762
+#: src/components/organisms/EventManager.re.mjs:2892
 msgid "to sync"
 msgstr "ที่จะซิงค์"
 
@@ -1210,20 +1233,20 @@ msgstr "ตารางการแข่งขัน"
 msgid "Undo"
 msgstr "เลิกทำ"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:439
 msgid "Unsynced scores in this event"
 msgstr "คะแนนที่ยังไม่ได้ซิงค์ในอีเวนต์นี้"
 
-#: src/components/organisms/EventManager.re.mjs:463
+#: src/components/organisms/EventManager.re.mjs:465
 msgid "Unsynced scores in those events"
 msgstr "คะแนนที่ยังไม่ได้ซิงค์ในอีเวนต์เหล่านั้น"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "อัปเดตรอบถัดไป"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "อัปเดตรอบด้านล่าง"
 
@@ -1272,7 +1295,7 @@ msgstr "ถอนออกจาก DUPR แล้ว"
 msgid "withdrew {0}"
 msgstr "ถอนออก {0} รายการ"
 
-#: src/components/organisms/EventManager.re.mjs:522
+#: src/components/organisms/EventManager.re.mjs:524
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1280,13 +1303,13 @@ msgstr ""
 "เบราว์เซอร์ของคุณบล็อกการจัดเก็บข้อมูลสำหรับเว็บไซต์นี้ หากคุณอยู่ในหน้าต่างส่วนตัว "
 "ให้เปลี่ยนไปใช้หน้าต่างปกติ มิฉะนั้นให้อนุญาตข้อมูลเว็บไซต์แล้วโหลดใหม่"
 
-#: src/components/organisms/EventManager.re.mjs:525
+#: src/components/organisms/EventManager.re.mjs:527
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
 msgstr "เบราว์เซอร์ของคุณพื้นที่จัดเก็บเต็มแล้ว ล้างข้อมูลอีเวนต์เก่าเพื่อเพิ่มพื้นที่ว่าง แล้วลองอีกครั้ง"
 
-#: src/components/organisms/EventManager.re.mjs:528
+#: src/components/organisms/EventManager.re.mjs:530
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1294,7 +1317,7 @@ msgstr ""
 "เบราว์เซอร์ของคุณปฏิเสธการบันทึกอีเวนต์นี้ โหลดหน้าใหม่หรือลองอีกครั้ง หากยังล้มเหลวอยู่ "
 "ให้หลีกเลี่ยงการรีเฟรชจนกว่าคะแนนจะถูกซิงค์"
 
-#: src/components/organisms/EventManager.re.mjs:290
+#: src/components/organisms/EventManager.re.mjs:292
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1387,10 +1410,22 @@ msgstr ""
 #~ msgid "Event Manager"
 #~ msgstr "ไอคอนตัวจัดการกิจกรรม"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "ทุกๆ รอบที่ 2 เมื่อผู้หญิงที่เช็คอินเพียงพอสำหรับคู่ผสมทุกคอร์ต และทุกๆ รอบที่ 3 "
+#~ "เมื่อเพียงพอสำหรับคอร์ตบนสุด จัดคู่ผสมเริ่มจากคอร์ต 1 ลงไป"
+
 #: src/components/organisms/EventManager.re.mjs:394
 #, fuzzy
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr "ทุกอย่างที่จัดเก็บบนอุปกรณ์นี้ได้ซิงค์กับเซิร์ฟเวอร์แล้ว"
+
+#: src/components/molecules/SolverWarnings.re.mjs:50
+#~ msgid "Fallback: {0} team up without a woman in a mixed round"
+#~ msgstr "สำรอง: {0} ร่วมทีมโดยไม่มีผู้หญิงในรอบมิกซ์"
 
 #: src/components/molecules/DrawGenerator.re.mjs:62
 #~ msgid "Generate Initial Draws"

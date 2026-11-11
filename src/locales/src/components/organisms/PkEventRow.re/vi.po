@@ -13,8 +13,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PkEventRow.re.mjs:748
-#: src/components/organisms/PkEventRow.re.mjs:833
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
 msgid "[missing title]"
 msgstr "[tiêu đề bị thiếu]"
 
@@ -48,7 +48,7 @@ msgstr "Tiểu sử là bắt buộc"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/PkEventRow.re.mjs:752
+#: src/components/organisms/PkEventRow.re.mjs:740
 msgid "Canceled"
 msgstr "Đã hủy"
 
@@ -82,7 +82,7 @@ msgstr "Xác nhận"
 msgid "Could not save your profile. Please try again."
 msgstr "Không thể lưu hồ sơ của bạn. Vui lòng thử lại."
 
-#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr "Từ chối"
 
@@ -166,7 +166,7 @@ msgstr "Trung cấp+"
 msgid "Invited"
 msgstr "Đã mời"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
 msgstr "Tham gia"
 
@@ -178,11 +178,11 @@ msgstr "Đã tham gia"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "Giữ hồ sơ cầu thủ của bạn chính xác và hữu ích cho cộng đồng."
 
-#: src/components/organisms/PkEventRow.re.mjs:626
+#: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr "Rời"
 
-#: src/components/organisms/PkEventRow.re.mjs:1018
+#: src/components/organisms/PkEventRow.re.mjs:1008
 msgid "Leave event"
 msgstr "Rời sự kiện"
 
@@ -318,7 +318,7 @@ msgstr ""
 msgid "The invitation couldn't be declined. Try again."
 msgstr "Không thể từ chối lời mời. Hãy thử lại."
 
-#: src/components/organisms/PkEventRow.re.mjs:1019
+#: src/components/organisms/PkEventRow.re.mjs:1009
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -342,7 +342,7 @@ msgstr "Lời mời này không còn hiệu lực."
 msgid "Upper intermediate and above"
 msgstr "Trung cấp cao trở lên"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Waitlist"
 msgstr "Danh sách chờ"
 

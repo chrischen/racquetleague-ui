@@ -26,6 +26,14 @@ msgstr "สโมสร"
 msgid "login with Line"
 msgstr "เข้าสู่ระบบด้วย Line"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "นโยบายความเป็นส่วนตัว"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "ฝ่ายสนับสนุน"
+
 #: src/components/organisms/NavViewer.re.mjs:65
 #~ msgid "My Clubs"
 #~ msgstr "คลับของฉัน"

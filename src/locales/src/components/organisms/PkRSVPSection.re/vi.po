@@ -13,11 +13,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:885
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· {0} pending"
 msgstr "· {0} đang chờ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:883
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "· +{0} waitlist"
 msgstr "· +{0} chờ đợi"
 
@@ -25,11 +25,11 @@ msgstr "· +{0} chờ đợi"
 msgid "{0} characters left"
 msgstr "Còn {0} ký tự"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:788
+#: src/components/organisms/PkRSVPSection.re.mjs:819
 msgid "{0} charged"
 msgstr "Đã tính phí {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:880
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "{0} joined"
 msgstr "{0} đã tham gia"
 
@@ -37,7 +37,7 @@ msgstr "{0} đã tham gia"
 msgid "{0} more characters needed"
 msgstr "Cần thêm {0} ký tự"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "Đã từ chối {0}"
 
@@ -49,11 +49,11 @@ msgstr ""
 "{name} đã thanh toán {paid}. Hoàn tiền và xóa họ khỏi sự kiện, hoặc giữ "
 "khoản thanh toán và hủy đăng ký của họ mà không hoàn tiền."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1016
+#: src/components/organisms/PkRSVPSection.re.mjs:1088
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ KỸ NĂNG"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:980
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -73,7 +73,7 @@ msgstr "Giới thiệu"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "Thêm lời nhắn riêng — họ sẽ thấy nó trong lời mời."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:856
+#: src/components/organisms/PkRSVPSection.re.mjs:887
 msgid "Add player"
 msgstr "Thêm người chơi"
 
@@ -122,7 +122,7 @@ msgstr "Rảnh suốt sự kiện"
 msgid "Back to event"
 msgstr "Quay lại sự kiện"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:566
+#: src/components/organisms/PkRSVPSection.re.mjs:590
 msgid "balanced"
 msgstr "cân bằng"
 
@@ -138,6 +138,7 @@ msgstr "Người mới bắt đầu"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
+#: src/components/molecules/EditableInline.re.mjs:53
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -153,16 +154,16 @@ msgstr "Thu tiền thanh toán"
 msgid "Card on file"
 msgstr "Thẻ đã lưu"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:834
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "Tính phí {cardCount} thẻ đã lưu, tổng cộng {chargeAmountLabel}?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:800
+#: src/components/organisms/PkRSVPSection.re.mjs:831
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "Tính phí 1 thẻ đã lưu, tổng cộng {chargeAmountLabel}?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:868
-#: src/components/organisms/PkRSVPSection.re.mjs:903
+#: src/components/organisms/PkRSVPSection.re.mjs:899
+#: src/components/organisms/PkRSVPSection.re.mjs:975
 msgid "Charge all payments"
 msgstr "Tính phí tất cả khoản thanh toán"
 
@@ -174,11 +175,11 @@ msgstr "Thu tiền thất bại"
 msgid "Charge payment"
 msgstr "Thu tiền thanh toán"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:782
+#: src/components/organisms/PkRSVPSection.re.mjs:813
 msgid "Charging…"
 msgstr "Đang tính phí…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1305
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid "Clear preview"
 msgstr "Xóa bản xem trước"
 
@@ -206,11 +207,11 @@ msgstr "Xếp hạng được tính toán"
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1103
+#: src/components/organisms/PkRSVPSection.re.mjs:1175
 msgid "Confirmed · {0}"
 msgstr "Đã xác nhận · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1412
+#: src/components/organisms/PkRSVPSection.re.mjs:1484
 msgid "Court"
 msgstr "Sân"
 
@@ -218,17 +219,17 @@ msgstr "Sân"
 msgid "declined"
 msgstr "đã từ chối"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1463
+#: src/components/organisms/PkRSVPSection.re.mjs:1535
 msgid "Declined · {0}"
 msgstr "Đã từ chối · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:990
-#: src/components/organisms/PkRSVPSection.re.mjs:1007
+#: src/components/organisms/PkRSVPSection.re.mjs:1062
+#: src/components/organisms/PkRSVPSection.re.mjs:1079
 msgid "DUPR"
 msgstr "DUPR"
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:299
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -241,19 +242,27 @@ msgid "DUPR level key"
 msgstr "Chú giải trình độ DUPR"
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:297
+#: src/components/organisms/PkRSVPSection.re.mjs:306
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
 "DUPR hạn chế người chơi này tham gia các trận có tính điểm, nên họ không thể "
 "tham gia sự kiện DUPR."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:912
+msgid "Edit capacity"
+msgstr "Sửa sức chứa"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Evaluating pending requests…"
 msgstr "Đang xét các yêu cầu đang chờ…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:562
-#: src/components/organisms/PkRSVPSection.re.mjs:656
+#: src/components/organisms/PkRSVPSection.re.mjs:586
+#: src/components/organisms/PkRSVPSection.re.mjs:680
 msgid "even"
 msgstr "đồng đều"
 
@@ -324,8 +333,8 @@ msgstr "Giữ {0} đang chờ"
 msgid "Keep payment"
 msgstr "Giữ khoản thanh toán"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:742
-#: src/components/organisms/PkRSVPSection.re.mjs:763
+#: src/components/organisms/PkRSVPSection.re.mjs:766
+#: src/components/organisms/PkRSVPSection.re.mjs:787
 msgid "LEVEL RESTRICTION"
 msgstr "GIỚI HẠN TRÌNH ĐỘ"
 
@@ -333,7 +342,11 @@ msgstr "GIỚI HẠN TRÌNH ĐỘ"
 msgid "Male"
 msgstr "Nam"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:999
+#: src/components/organisms/PkRSVPSection.re.mjs:920
+msgid "Max players"
+msgstr "Số người chơi tối đa"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1071
 msgid "MEDIAN"
 msgstr "TRUNG VỊ"
 
@@ -341,7 +354,7 @@ msgstr "TRUNG VỊ"
 msgid "Message"
 msgstr "Tin nhắn"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:569
+#: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "đa dạng"
 
@@ -349,6 +362,10 @@ msgstr "đa dạng"
 #: src/components/organisms/RsvpOptions.re.mjs:471
 msgid "Move to Pending List"
 msgstr "Chuyển vào danh sách chờ duyệt"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:930
+msgid "No limit"
+msgstr "Không giới hạn"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:261
 msgid "No message left with the request"
@@ -358,7 +375,7 @@ msgstr "Không có tin nhắn kèm theo yêu cầu"
 msgid "No players found"
 msgstr "Không tìm thấy người chơi"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:837
 msgid "No saved cards are waiting to be charged."
 msgstr "Không có thẻ đã lưu nào đang chờ tính phí."
 
@@ -374,7 +391,7 @@ msgstr "Chưa được xếp hạng"
 msgid "Open invite actions for {0}"
 msgstr "Mở tùy chọn mời cho {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:850
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
 msgstr "Người tham gia"
 
@@ -386,7 +403,7 @@ msgstr "Thanh toán đã được ủy quyền"
 msgid "Payment charged"
 msgstr "Đã thu tiền"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1240
+#: src/components/organisms/PkRSVPSection.re.mjs:1312
 msgid "Pending · {0}"
 msgstr "Đang chờ · {0}"
 
@@ -394,7 +411,7 @@ msgstr "Đang chờ · {0}"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "Đang thêm vào danh sách chờ…"
 
@@ -404,11 +421,11 @@ msgstr ""
 "Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. DUPR cao nhất của sân là "
 "{0}."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Preview Smart RSVP"
 msgstr "Xem trước Smart RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Previewing…"
 msgstr "Đang xem trước…"
 
@@ -445,11 +462,11 @@ msgstr "Xóa khỏi sự kiện"
 msgid "Remove this RSVP"
 msgstr "Xóa RSVP này"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:746
+#: src/components/organisms/PkRSVPSection.re.mjs:770
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "Yêu cầu: DUPR {minDuprStr}+"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:767
+#: src/components/organisms/PkRSVPSection.re.mjs:791
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "Cần DUPR {minDuprStr}+ để tham gia"
 
@@ -457,7 +474,7 @@ msgstr "Cần DUPR {minDuprStr}+ để tham gia"
 msgid "Retry charge"
 msgstr "Thử thu tiền lại"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1256
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Review {0} pending requests with swipe cards"
 msgstr "Xem xét {0} yêu cầu đang chờ bằng thẻ vuốt"
 
@@ -469,13 +486,17 @@ msgstr "Xem {0} người chơi tiềm năng bằng thẻ vuốt"
 msgid "Review requests"
 msgstr "Xem xét yêu cầu"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Run Smart RSVP now"
 msgstr "Chạy Smart RSVP ngay"
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "Same as your last invite. Write this one for them."
 msgstr "Giống lời mời trước của bạn. Hãy viết riêng cho họ."
+
+#: src/components/organisms/PkRSVPSection.re.mjs:913
+msgid "Save capacity"
+msgstr "Lưu sức chứa"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
@@ -506,22 +527,22 @@ msgstr "BỎ QUA"
 msgid "Skip {0}"
 msgstr "Bỏ qua {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:717
+#: src/components/organisms/PkRSVPSection.re.mjs:741
 msgid "SMART RSVP"
 msgstr "RSVP THÔNG MINH"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1303
+#: src/components/organisms/PkRSVPSection.re.mjs:1375
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "Smart RSVP sẽ chấp nhận {0} trong {1} yêu cầu đang chờ: các yêu cầu đó được "
 "đánh dấu bên dưới."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Smart Waitlist"
 msgstr "Danh sách chờ thông minh"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1060
+#: src/components/organisms/PkRSVPSection.re.mjs:1132
 msgid "SPREAD"
 msgstr "ĐỘ PHÂN TÁN"
 
@@ -537,11 +558,11 @@ msgstr "Vuốt trái để giữ chờ · phải để duyệt"
 msgid "Swipe left to skip · right to invite"
 msgstr "Vuốt trái để bỏ qua · phải để mời"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1254
+#: src/components/organisms/PkRSVPSection.re.mjs:1326
 msgid "Swipe review"
 msgstr "Xem xét bằng vuốt"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:721
+#: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -555,12 +576,12 @@ msgid "This player"
 msgstr "Người chơi này"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
-#: src/components/organisms/PkRSVPSection.re.mjs:293
+#: src/components/organisms/PkRSVPSection.re.mjs:302
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
 msgstr "Người chơi này chưa liên kết DUPR nên không thể tham gia sự kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
-#: src/components/organisms/PkRSVPSection.re.mjs:295
+#: src/components/organisms/PkRSVPSection.re.mjs:304
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr ""
 "Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện "
@@ -578,15 +599,15 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "Thấy bạn rất hợp với trận này."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:982
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "TOP 6 AVG"
 msgstr "TB TOP 6"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:945
+#: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "DUPR sân cao nhất"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View less"
 msgstr "Thu gọn"
 
@@ -598,7 +619,7 @@ msgstr "Xem cuộc trò chuyện"
 msgid "View message thread with {name}"
 msgstr "Xem cuộc trò chuyện với {name}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View more"
 msgstr "Xem thêm"
 
@@ -619,7 +640,7 @@ msgstr "Đang chờ người chơi xác thực thanh toán"
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "Đang chờ người chơi xác thực thanh toán (3-D Secure)"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1244
 msgid "Waitlist · {0}"
 msgstr "Danh sách chờ · {0}"
 
@@ -627,11 +648,11 @@ msgstr "Danh sách chờ · {0}"
 msgid "We're short a player — can you make it?"
 msgstr "Bọn mình thiếu một người — bạn tham gia được không?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1348
+#: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
 msgstr "Sẽ được chấp nhận"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

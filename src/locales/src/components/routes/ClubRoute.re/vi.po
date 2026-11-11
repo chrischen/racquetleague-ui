@@ -13,59 +13,99 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "{0} open"
 msgstr "{0} mở"
 
-#: src/components/pages/ClubPage.re.mjs:107
+#: src/components/pages/ClubPage.re.mjs:246
 msgid "Active players"
 msgstr "Người chơi tích cực"
 
-#: src/components/pages/ClubPage.re.mjs:977
+#: src/components/pages/ClubPage.re.mjs:226
+msgid "Add a description of the club"
+msgstr "Thêm mô tả cho câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:1177
 msgid "Add Court"
 msgstr "Thêm sân"
 
-#: src/components/pages/ClubPage.re.mjs:833
+#: src/components/pages/ClubPage.re.mjs:1005
 msgid "All clubs"
 msgstr "Tất cả câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:170
+#: src/components/pages/ClubPage.re.mjs:309
 msgid "All levels"
 msgstr "Tất cả cấp độ"
 
-#: src/components/pages/ClubPage.re.mjs:800
+#: src/components/pages/ClubPage.re.mjs:972
 msgid "Booking email"
 msgstr "Email đặt sân"
 
-#: src/components/pages/ClubPage.re.mjs:685
+#: src/components/molecules/EditableInline.re.mjs:53
+msgid "Cancel"
+msgstr "Hủy"
+
+#: src/components/pages/ClubPage.re.mjs:857
 msgid "Cancel Request"
 msgstr "Hủy yêu cầu"
 
-#: src/components/pages/ClubPage.re.mjs:376
+#: src/components/pages/ClubPage.re.mjs:515
 msgid "Check back when the club publishes its next schedule."
 msgstr "Hãy quay lại khi câu lạc bộ công bố lịch tiếp theo."
 
-#: src/components/pages/ClubPage.re.mjs:111
+#: src/components/pages/ClubPage.re.mjs:199
+msgid "Club description"
+msgstr "Mô tả câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:250
 msgid "Club level"
 msgstr "Cấp độ câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:1006
+#: src/components/pages/ClubPage.re.mjs:149
+msgid "Club name"
+msgstr "Tên câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:1206
 msgid "club not found"
 msgstr "không tìm thấy câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copy"
 msgstr "Sao chép"
 
-#: src/components/pages/ClubPage.re.mjs:937
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Done editing"
+msgstr "Xong chỉnh sửa"
+
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#: src/components/pages/ClubPage.re.mjs:191
+msgid "Edit club description"
+msgstr "Sửa mô tả câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:141
+msgid "Edit club name"
+msgstr "Sửa tên câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Edit in place"
+msgstr "Chỉnh sửa tại chỗ"
+
+#: src/components/pages/ClubPage.re.mjs:1036
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "Các trường có thể sửa được tô sáng. Nhấn vào một trường để sửa."
+
+#: src/components/pages/ClubPage.re.mjs:1137
 msgid "Exempt club members from event fees"
 msgstr "Miễn phí sự kiện cho thành viên câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:808
+#: src/components/pages/ClubPage.re.mjs:980
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -76,45 +116,45 @@ msgstr ""
 "Chỉ chủ câu lạc bộ và thành viên chính thức mới có thể thêm sự kiện theo "
 "cách này."
 
-#: src/components/pages/ClubPage.re.mjs:173
-#: src/components/pages/ClubPage.re.mjs:174
+#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:313
 msgid "Free"
 msgstr "Miễn phí"
 
-#: src/components/pages/ClubPage.re.mjs:327
+#: src/components/pages/ClubPage.re.mjs:466
 msgid "Friday"
 msgstr "Thứ Sáu"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "Full"
 msgstr "Đầy"
 
-#: src/components/pages/ClubPage.re.mjs:386
-#: src/components/pages/ClubPage.re.mjs:429
+#: src/components/pages/ClubPage.re.mjs:525
+#: src/components/pages/ClubPage.re.mjs:568
 msgid "Full club schedule"
 msgstr "Lịch đầy đủ của câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:732
+#: src/components/pages/ClubPage.re.mjs:904
 msgid "Join Club"
 msgstr "Gia nhập câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:590
 msgid "Leaderboard"
 msgstr "Bảng xếp hạng"
 
-#: src/components/pages/ClubPage.re.mjs:660
+#: src/components/pages/ClubPage.re.mjs:832
 msgid "Leave club"
 msgstr "Rời câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:875
+#: src/components/pages/ClubPage.re.mjs:1075
 msgid "Manage Members"
 msgstr "Quản lý thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:655
+#: src/components/pages/ClubPage.re.mjs:827
 msgid "Member"
 msgstr "Thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -122,19 +162,19 @@ msgstr ""
 "Thành viên tham gia các sự kiện có phí mà không cần lưu thẻ. Những người "
 "khác vẫn thanh toán vào tài khoản Stripe của bạn như bình thường."
 
-#: src/components/pages/ClubPage.re.mjs:315
+#: src/components/pages/ClubPage.re.mjs:454
 msgid "Monday"
 msgstr "Thứ Hai"
 
-#: src/components/pages/ClubPage.re.mjs:337
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Next {dayName}"
 msgstr "{dayName} tới"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:608
 msgid "No ratings yet"
 msgstr "Chưa có xếp hạng"
 
-#: src/components/pages/ClubPage.re.mjs:372
+#: src/components/pages/ClubPage.re.mjs:511
 msgid "No upcoming events"
 msgstr "Không có sự kiện sắp tới"
 
@@ -142,7 +182,7 @@ msgstr "Không có sự kiện sắp tới"
 msgid "Open Play"
 msgstr "Open Play"
 
-#: src/components/pages/ClubPage.re.mjs:815
+#: src/components/pages/ClubPage.re.mjs:987
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -153,67 +193,83 @@ msgstr ""
 "kỳ ai có địa chỉ này đều có thể thêm sự kiện, vì vậy chỉ chia sẻ với người "
 "bạn tin tưởng."
 
-#: src/components/pages/ClubPage.re.mjs:899
+#: src/components/pages/ClubPage.re.mjs:1099
 msgid "Payments"
 msgstr "Thanh toán"
 
-#: src/components/pages/ClubPage.re.mjs:680
+#: src/components/pages/ClubPage.re.mjs:852
 msgid "Request pending"
 msgstr "Yêu cầu đang chờ xử lý"
 
-#: src/components/pages/ClubPage.re.mjs:711
+#: src/components/pages/ClubPage.re.mjs:883
 msgid "Request to join"
 msgstr "Yêu cầu gia nhập"
 
-#: src/components/pages/ClubPage.re.mjs:117
+#: src/components/pages/ClubPage.re.mjs:256
 msgid "Retention"
 msgstr "Tỷ lệ giữ chân"
 
-#: src/components/pages/ClubPage.re.mjs:330
+#: src/components/pages/ClubPage.re.mjs:469
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
-#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:192
+msgid "Save description"
+msgstr "Lưu mô tả"
+
+#: src/components/pages/ClubPage.re.mjs:142
+msgid "Save name"
+msgstr "Lưu tên"
+
+#: src/components/pages/ClubPage.re.mjs:451
 msgid "Sunday"
 msgstr "Chủ Nhật"
 
-#: src/components/pages/ClubPage.re.mjs:324
+#: src/components/pages/ClubPage.re.mjs:719
+msgid "The change couldn't be saved. Try again."
+msgstr "Không thể lưu thay đổi. Hãy thử lại."
+
+#: src/components/pages/ClubPage.re.mjs:463
 msgid "Thursday"
 msgstr "Thứ Năm"
 
-#: src/components/pages/ClubPage.re.mjs:299
+#: src/components/pages/ClubPage.re.mjs:438
 msgid "Today"
 msgstr "Hôm nay"
 
-#: src/components/pages/ClubPage.re.mjs:304
+#: src/components/pages/ClubPage.re.mjs:443
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-#: src/components/pages/ClubPage.re.mjs:103
+#: src/components/pages/ClubPage.re.mjs:242
 msgid "Total members"
 msgstr "Tổng số thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:318
+#: src/components/pages/ClubPage.re.mjs:457
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
-#: src/components/pages/ClubPage.re.mjs:964
+#: src/components/pages/ClubPage.re.mjs:1164
 msgid "Upcoming Events"
 msgstr "Sự kiện sắp tới"
 
-#: src/components/pages/ClubPage.re.mjs:461
+#: src/components/pages/ClubPage.re.mjs:600
 msgid "View All"
 msgstr "Xem tất cả"
 
-#: src/components/pages/ClubPage.re.mjs:321
+#: src/components/pages/ClubPage.re.mjs:460
 msgid "Wednesday"
 msgstr "Thứ Tư"
 
-#: src/components/pages/ClubPage.re.mjs:336
+#: src/components/pages/ClubPage.re.mjs:207
+msgid "What the club plays, when and where, and who it's for"
+msgstr "Câu lạc bộ chơi gì, khi nào, ở đâu và dành cho ai"
+
+#: src/components/pages/ClubPage.re.mjs:475
 msgid "Yesterday"
 msgstr "Hôm qua"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "

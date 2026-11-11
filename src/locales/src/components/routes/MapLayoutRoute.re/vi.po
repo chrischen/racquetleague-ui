@@ -51,10 +51,18 @@ msgstr "Pickleball"
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "Chính sách quyền riêng tư"
+
 #: src/components/pages/DefaultLayoutMap.re.mjs:238
 #: src/components/pages/DefaultLayoutMap.re.mjs:308
 msgid "Rankings"
 msgstr "Bảng xếp hạng"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "Hỗ trợ"
 
 #: src/components/organisms/NavViewer.re.mjs:65
 #~ msgid "My Clubs"

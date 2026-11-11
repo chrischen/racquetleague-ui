@@ -67,6 +67,10 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr ""
+
 #: src/components/pages/DefaultLayoutMap.re.mjs:214
 #: src/components/pages/DefaultLayoutMap.re.mjs:279
 #~ msgid "Racquet League"
@@ -80,6 +84,10 @@ msgstr ""
 #: src/components/organisms/NavViewer.re.mjs:77
 #~ msgid "Settings"
 #~ msgstr ""
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr ""
 
 #: src/components/pages/DefaultLayoutMap.re.mjs:89
 #~ msgid "Switch to English"

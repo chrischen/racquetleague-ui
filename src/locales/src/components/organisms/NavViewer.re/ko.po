@@ -26,6 +26,14 @@ msgstr "클럽"
 msgid "login with Line"
 msgstr "Line으로 로그인"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "개인정보 처리방침"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "지원"
+
 #: src/components/organisms/NavViewer.re.mjs:65
 #~ msgid "My Clubs"
 #~ msgstr "내 클럽"

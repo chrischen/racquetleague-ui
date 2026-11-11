@@ -17,16 +17,16 @@ msgstr ""
 msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 #~ msgid "Everyone moves to the merged event, and their details are combined. The other events' pages will lead to it; their chat stays on them."
 #~ msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid "Its host already has an event just like the merged one would be. Take another event's title, or cancel that one first."
 msgstr ""
 
@@ -42,8 +42,8 @@ msgstr ""
 #~ msgid "Keep the title and settings from"
 #~ msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr ""
 
@@ -51,15 +51,15 @@ msgstr ""
 #~ msgid "Merge these events?"
 #~ msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
 
@@ -67,7 +67,7 @@ msgstr ""
 msgid "Only its host and the club's full members can undo this merge."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr ""
 
@@ -75,16 +75,16 @@ msgstr ""
 #~ msgid "Players the event you're keeping wouldn't admit as new RSVPs (its level, Smart RSVP, its price) go on its pending list."
 #~ msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid "Someone has been charged for one of these events. Refund the charge first, then merge."
 msgstr ""
 
@@ -93,11 +93,11 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr ""
 
@@ -105,26 +105,26 @@ msgstr ""
 #~ msgid "The host of the event you're keeping has another just like it in this selection. Keep the earlier one instead."
 #~ msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid "The merged event takes one event's title, host and settings; everyone moves onto it. You can undo it afterwards."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid "There's a gap between these events. Only events that overlap or follow on directly can be merged."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr ""
 
@@ -136,14 +136,14 @@ msgstr ""
 msgid "This merged event has been used since — people joined or left, someone was charged, results were entered or its courts changed — so it can't be split back. Edit or cancel it instead."
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr ""
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr ""

@@ -1,119 +1,200 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-11-03 20:58+0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: ja\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
 "PO-Revision-Date: \n"
-"Last-Translator: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
 "Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: src/components/pages/SupportPage.re.mjs:60
-msgid "A tripod or mount with a view of the whole court, and power for long sessions."
-msgstr ""
+msgid ""
+"A tripod or mount with a view of the whole court, and power for long "
+"sessions."
+msgstr "コート全体を見渡せる三脚やマウントと、長時間の利用のための電源。"
 
 #: src/components/pages/SupportPage.re.mjs:98
-msgid "Almost always it is the camera. Check that the whole court is in the picture and that the device has not moved since court setup; zoom in so the ball is not tiny; avoid filming into the sun or in poor light; and redo court setup if any point is off its line."
+msgid ""
+"Almost always it is the camera. Check that the whole court is in the picture "
+"and that the device has not moved since court setup; zoom in so the ball is "
+"not tiny; avoid filming into the sun or in poor light; and redo court setup "
+"if any point is off its line."
 msgstr ""
+"ほとんどの場合はカメラが原因です。コート全体が画面に入っているか、コート設定"
+"後にデバイスが動いていないかを確認し、ボールが小さすぎないようズームしてくだ"
+"さい。逆光や暗い場所での撮影は避け、ラインからずれている点があればコート設定"
+"をやり直してください。"
 
 #: src/components/pages/SupportPage.re.mjs:57
 msgid "An iPhone or iPad with iOS 17 or later."
-msgstr ""
+msgstr "iOS 17 以降の iPhone または iPad。"
 
 #: src/components/pages/SupportPage.re.mjs:79
-msgid "Check call shows the last rally with every bounce marked, and flags close line calls and kitchen faults for review. It flags whenever in doubt: it helps you review a call, it does not replace a referee."
+msgid ""
+"Check call shows the last rally with every bounce marked, and flags close "
+"line calls and kitchen faults for review. It flags whenever in doubt: it "
+"helps you review a call, it does not replace a referee."
 msgstr ""
+"判定チェックでは、直近のラリーをすべてのバウンド位置付きで表示し、際どいライ"
+"ンコールやキッチンフォルトを確認用にフラグします。迷う場合は常にフラグを立て"
+"ます。判定の確認を助けるものであり、審判の代わりではありません。"
 
 #: src/components/pages/SupportPage.re.mjs:128
-msgid "Clips on the device: in Saved clips, or by deleting the app. Kiosk clip links expire after 7 days by themselves. For images sent to improve the detection, or an uploaded clip you want removed sooner, email us."
+msgid ""
+"Clips on the device: in Saved clips, or by deleting the app. Kiosk clip "
+"links expire after 7 days by themselves. For images sent to improve the "
+"detection, or an uploaded clip you want removed sooner, email us."
 msgstr ""
+"デバイス上のクリップ: 保存済みクリップから削除するか、アプリを削除してくださ"
+"い。キオスクのクリップリンクは7日後に自動で期限切れになります。検出改善のため"
+"に送信された画像や、早めに削除したいアップロード済みクリップについては、メー"
+"ルでご連絡ください。"
 
 #: src/components/pages/SupportPage.re.mjs:131
 msgid "Contact"
-msgstr ""
+msgstr "お問い合わせ"
 
 #: src/components/pages/SupportPage.re.mjs:73
-msgid "Court setup: the app suggests the court's corners and line points. Drag any that are off the lines, then confirm. The court is remembered for that camera position, and if the device moves the app asks you to check it again."
+msgid ""
+"Court setup: the app suggests the court's corners and line points. Drag any "
+"that are off the lines, then confirm. The court is remembered for that "
+"camera position, and if the device moves the app asks you to check it again."
 msgstr ""
+"コート設定: アプリがコートの角とライン上の点を提案します。ラインからずれてい"
+"るものをドラッグして調整し、確定してください。コートはそのカメラ位置について"
+"記憶され、デバイスが動いた場合はアプリが再確認を求めます。"
 
 #: src/components/pages/SupportPage.re.mjs:134
-msgid "Email us at {contactEmail}. Please include the device model, the iOS version and what you were doing when it went wrong."
+msgid ""
+"Email us at {contactEmail}. Please include the device model, the iOS version "
+"and what you were doing when it went wrong."
 msgstr ""
+"{contactEmail} までメールしてください。デバイスの機種、iOS のバージョン、不具"
+"合が起きたときの操作内容を記載してください。"
 
 #: src/components/pages/SupportPage.re.mjs:124
 msgid "How do I delete my data?"
-msgstr ""
+msgstr "データを削除するには?"
 
 #: src/components/pages/SupportPage.re.mjs:110
 msgid "Is my video uploaded?"
-msgstr ""
+msgstr "動画はアップロードされますか?"
 
 #: src/components/pages/SupportPage.re.mjs:85
-msgid "Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN that guards the settings, ending a session, court setup and deleting clips. Each kept clip shows a QR code that opens a page where players can save it for 7 days. Keep the device in the app with iOS Guided Access (Settings → Accessibility → Guided Access, then triple-click the side or top button)."
+msgid ""
+"Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN "
+"that guards the settings, ending a session, court setup and deleting clips. "
+"Each kept clip shows a QR code that opens a page where players can save it "
+"for 7 days. Keep the device in the app with iOS Guided Access (Settings → "
+"Accessibility → Guided Access, then triple-click the side or top button)."
 msgstr ""
+"キオスクモードは、コートに据え置くデバイス向けです。設定 → キオスクモードで "
+"PIN を設定すると、設定・セッション終了・コート設定・クリップ削除が保護されま"
+"す。保存した各クリップには QR コードが表示され、プレーヤーは開いたページから7"
+"日間クリップを保存できます。iOS のアクセスガイド（設定 → アクセシビリティ → "
+"アクセスガイド、その後サイドボタンまたはトップボタンを3回押す）でアプリを固定"
+"してください。"
 
 #: src/components/pages/SupportPage.re.mjs:70
-msgid "Mount the device in landscape behind one baseline, high enough to see the whole court up to the far baseline. Zoom in so the court fills the picture rather than sky and fences: the ball needs to be clearly visible."
+msgid ""
+"Mount the device in landscape behind one baseline, high enough to see the "
+"whole court up to the far baseline. Zoom in so the court fills the picture "
+"rather than sky and fences: the ball needs to be clearly visible."
 msgstr ""
+"デバイスは横向きで、一方のベースラインの後方に、反対側のベースラインまでコー"
+"ト全体が見える高さに設置してください。空やフェンスではなくコートが画面いっぱ"
+"いになるようズームします。ボールがはっきり見えることが必要です。"
 
 #: src/components/pages/SupportPage.re.mjs:114
-msgid "No. Ball, court and player detection run on the device, and video is never sent. Two things can leave the device, both by choice: a few still images to improve the detection, if you allowed it (Settings → Privacy), and rally clips, if the device's operator turned on kiosk mode."
+msgid ""
+"No. Ball, court and player detection run on the device, and video is never "
+"sent. Two things can leave the device, both by choice: a few still images to "
+"improve the detection, if you allowed it (Settings → Privacy), and rally "
+"clips, if the device's operator turned on kiosk mode."
 msgstr ""
+"いいえ。ボール・コート・プレーヤーの検出はデバイス上で実行され、動画が送信さ"
+"れることはありません。デバイスの外に出る可能性があるのは2つだけで、いずれも任"
+"意です: 許可した場合（設定 → プライバシー）の検出改善用の数枚の静止画像と、デ"
+"バイスの運用者がキオスクモードを有効にした場合のラリークリップです。"
 
 #: src/components/pages/SupportPage.re.mjs:106
-msgid "Open the iOS Settings app → Privacy & Security → Camera and allow Pickle Tails."
+msgid ""
+"Open the iOS Settings app → Privacy & Security → Camera and allow Pickle "
+"Tails."
 msgstr ""
+"iOS の設定アプリ → プライバシーとセキュリティ → カメラ を開き、Pickle Tails "
+"を許可してください。"
 
 #: src/components/pages/SupportPage.re.mjs:37
 #: src/components/pages/SupportPage.re.mjs:46
 msgid "Pickle Tails support"
-msgstr ""
+msgstr "Pickle Tails サポート"
 
 #: src/components/pages/SupportPage.re.mjs:49
-msgid "Pickle Tails turns an iPhone or iPad on a mount into a court camera. It follows the ball, calls where it bounced, keeps rally clips with the ball's trail and, in kiosk mode, hands players their clips by QR code. Everything that looks at the picture runs on the device."
+msgid ""
+"Pickle Tails turns an iPhone or iPad on a mount into a court camera. It "
+"follows the ball, calls where it bounced, keeps rally clips with the ball's "
+"trail and, in kiosk mode, hands players their clips by QR code. Everything "
+"that looks at the picture runs on the device."
 msgstr ""
+"Pickle Tails は、マウントに設置した iPhone や iPad をコートカメラに変えます。"
+"ボールを追跡し、バウンド位置を判定し、ボールの軌跡付きのラリークリップを保存"
+"し、キオスクモードでは QR コードでプレーヤーにクリップを渡します。映像を解析"
+"する処理はすべてデバイス上で動作します。"
 
 #: src/components/pages/SupportPage.re.mjs:90
 msgid "Questions"
-msgstr ""
+msgstr "よくある質問"
 
 #: src/components/pages/SupportPage.re.mjs:119
 msgid "Read the privacy policy"
-msgstr ""
+msgstr "プライバシーポリシーを読む"
 
 #: src/components/pages/SupportPage.re.mjs:82
-msgid "Saved clips lists everything kept. Save puts a clip in Photos and Share opens the share sheet; exports carry the pkuru.com mark and, where the app followed the rally, the ball's trail."
+msgid ""
+"Saved clips lists everything kept. Save puts a clip in Photos and Share "
+"opens the share sheet; exports carry the pkuru.com mark and, where the app "
+"followed the rally, the ball's trail."
 msgstr ""
+"「保存したクリップ」には保存したすべてが表示されます。「保存」はクリップを写"
+"真アプリに追加し、「共有」は共有シートを開きます。書き出したクリップには "
+"pkuru.com のマークが入り、アプリがラリーを追跡できた場合はボールの軌跡も表示"
+"されます。"
 
 #: src/components/pages/SupportPage.re.mjs:65
 msgid "Setting up"
-msgstr ""
+msgstr "セットアップ"
 
 #: src/components/pages/SupportPage.re.mjs:40
 msgid "Setting up Pickle Tails at a court, and answers to common questions."
-msgstr ""
+msgstr "コートでの Pickle Tails のセットアップ方法と、よくある質問への回答。"
 
 #: src/components/pages/SupportPage.re.mjs:76
-msgid "Start a session. Clip rally keeps the rally that just happened; Auto-Rallies keeps every rally, or only the hot ones, by itself."
+msgid ""
+"Start a session. Clip rally keeps the rally that just happened; Auto-Rallies "
+"keeps every rally, or only the hot ones, by itself."
 msgstr ""
+"セッションを開始しましょう。「ラリーをクリップ」は直前のラリーを保存し、「自"
+"動ラリー」はすべてのラリー、または白熱したラリーだけを自動で保存します。"
 
 #: src/components/pages/SupportPage.re.mjs:94
 msgid "The app finds no bounces, or the trail is wrong."
-msgstr ""
+msgstr "バウンドが検出されない、または軌跡が正しくない。"
 
 #: src/components/pages/SupportPage.re.mjs:102
 msgid "The app says camera access is off."
-msgstr ""
+msgstr "カメラへのアクセスがオフだと表示される。"
 
 #: src/components/pages/SupportPage.re.mjs:139
 msgid "Third-party notices"
-msgstr ""
+msgstr "サードパーティに関する通知"
 
 #: src/components/pages/SupportPage.re.mjs:52
 msgid "What you need"
-msgstr ""
+msgstr "必要なもの"

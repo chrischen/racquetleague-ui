@@ -13,16 +13,16 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 msgid "ACTIVE ROUND"
 msgstr "진행 중 라운드"
 
@@ -68,7 +68,7 @@ msgstr "경기 점수 입력"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "전체 화면 보기"
 
@@ -80,13 +80,25 @@ msgstr "지난 라운드"
 msgid "Losing Team (Team {0})"
 msgstr "패배 팀 (팀 {0})"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr "경기"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
 msgstr "경기"
+
+#: src/components/organisms/RoundSection.re.mjs:532
+msgid "Mixed"
+msgstr "혼합"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "혼복 · 코트 {courtTotal}개 중 {mixedOfTotal}개"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "혼복 상위 코트"
 
 #: src/components/molecules/PlayerReplaceModal.re.mjs:99
 msgid "No available players"
@@ -100,7 +112,7 @@ msgstr "점수 없음"
 msgid "Rebalance match"
 msgstr "경기 재조정"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "현재 플레이어로 이 라운드 재조정"
 
@@ -116,16 +128,16 @@ msgstr "플레이어 교체"
 msgid "Replacing:"
 msgstr "교체 중:"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "체크인한 모든 플레이어로 이 라운드 초기화"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "혼합 성별 페어로 이 라운드 초기화"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 msgid "Round {0}"
 msgstr "라운드 {0}"
 

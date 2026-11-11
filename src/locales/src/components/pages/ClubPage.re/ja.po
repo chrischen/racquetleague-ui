@@ -13,59 +13,99 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "{0} open"
 msgstr "{0} オープン"
 
-#: src/components/pages/ClubPage.re.mjs:107
+#: src/components/pages/ClubPage.re.mjs:246
 msgid "Active players"
 msgstr "アクティブプレイヤー"
 
-#: src/components/pages/ClubPage.re.mjs:977
+#: src/components/pages/ClubPage.re.mjs:226
+msgid "Add a description of the club"
+msgstr "クラブの説明を追加"
+
+#: src/components/pages/ClubPage.re.mjs:1177
 msgid "Add Court"
 msgstr "コートを追加"
 
-#: src/components/pages/ClubPage.re.mjs:833
+#: src/components/pages/ClubPage.re.mjs:1005
 msgid "All clubs"
 msgstr "すべてのクラブ"
 
-#: src/components/pages/ClubPage.re.mjs:170
+#: src/components/pages/ClubPage.re.mjs:309
 msgid "All levels"
 msgstr "全レベル"
 
-#: src/components/pages/ClubPage.re.mjs:800
+#: src/components/pages/ClubPage.re.mjs:972
 msgid "Booking email"
 msgstr "予約用メールアドレス"
 
-#: src/components/pages/ClubPage.re.mjs:685
+#: src/components/molecules/EditableInline.re.mjs:53
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/components/pages/ClubPage.re.mjs:857
 msgid "Cancel Request"
 msgstr "リクエストをキャンセル"
 
-#: src/components/pages/ClubPage.re.mjs:376
+#: src/components/pages/ClubPage.re.mjs:515
 msgid "Check back when the club publishes its next schedule."
 msgstr "クラブが次のスケジュールを公開したら確認してください。"
 
-#: src/components/pages/ClubPage.re.mjs:111
+#: src/components/pages/ClubPage.re.mjs:199
+msgid "Club description"
+msgstr "クラブの説明"
+
+#: src/components/pages/ClubPage.re.mjs:250
 msgid "Club level"
 msgstr "クラブレベル"
 
-#: src/components/pages/ClubPage.re.mjs:1006
+#: src/components/pages/ClubPage.re.mjs:149
+msgid "Club name"
+msgstr "クラブ名"
+
+#: src/components/pages/ClubPage.re.mjs:1206
 msgid "club not found"
 msgstr "サークルが見つかりません"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copy"
 msgstr "コピー"
 
-#: src/components/pages/ClubPage.re.mjs:937
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Done editing"
+msgstr "編集を完了"
+
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr "編集"
+
+#: src/components/pages/ClubPage.re.mjs:191
+msgid "Edit club description"
+msgstr "クラブの説明を編集"
+
+#: src/components/pages/ClubPage.re.mjs:141
+msgid "Edit club name"
+msgstr "クラブ名を編集"
+
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Edit in place"
+msgstr "その場で編集"
+
+#: src/components/pages/ClubPage.re.mjs:1036
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "編集可能な項目がハイライトされています。クリックして編集してください。"
+
+#: src/components/pages/ClubPage.re.mjs:1137
 msgid "Exempt club members from event fees"
 msgstr "クラブメンバーをイベント参加費の対象外にする"
 
-#: src/components/pages/ClubPage.re.mjs:808
+#: src/components/pages/ClubPage.re.mjs:980
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -75,45 +115,45 @@ msgstr ""
 "このクラブのイベントが作成され、あなたが予約者として記録されます。この方法で"
 "イベントを追加できるのは、クラブのオーナーと正会員だけです。"
 
-#: src/components/pages/ClubPage.re.mjs:173
-#: src/components/pages/ClubPage.re.mjs:174
+#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:313
 msgid "Free"
 msgstr "無料"
 
-#: src/components/pages/ClubPage.re.mjs:327
+#: src/components/pages/ClubPage.re.mjs:466
 msgid "Friday"
 msgstr "金曜日"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "Full"
 msgstr "満員"
 
-#: src/components/pages/ClubPage.re.mjs:386
-#: src/components/pages/ClubPage.re.mjs:429
+#: src/components/pages/ClubPage.re.mjs:525
+#: src/components/pages/ClubPage.re.mjs:568
 msgid "Full club schedule"
 msgstr "クラブの全スケジュール"
 
-#: src/components/pages/ClubPage.re.mjs:732
+#: src/components/pages/ClubPage.re.mjs:904
 msgid "Join Club"
 msgstr "サークルに参加"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:590
 msgid "Leaderboard"
 msgstr "リーダーボード"
 
-#: src/components/pages/ClubPage.re.mjs:660
+#: src/components/pages/ClubPage.re.mjs:832
 msgid "Leave club"
 msgstr "サークルを退会"
 
-#: src/components/pages/ClubPage.re.mjs:875
+#: src/components/pages/ClubPage.re.mjs:1075
 msgid "Manage Members"
 msgstr "メンバー管理"
 
-#: src/components/pages/ClubPage.re.mjs:655
+#: src/components/pages/ClubPage.re.mjs:827
 msgid "Member"
 msgstr "メンバー"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -121,19 +161,19 @@ msgstr ""
 "メンバーはカードを登録せずに有料イベントに参加できます。それ以外の方は通常ど"
 "おりStripeアカウントへお支払いいただきます。"
 
-#: src/components/pages/ClubPage.re.mjs:315
+#: src/components/pages/ClubPage.re.mjs:454
 msgid "Monday"
 msgstr "月曜日"
 
-#: src/components/pages/ClubPage.re.mjs:337
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Next {dayName}"
 msgstr "来週{dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:608
 msgid "No ratings yet"
 msgstr "まだレーティングがありません"
 
-#: src/components/pages/ClubPage.re.mjs:372
+#: src/components/pages/ClubPage.re.mjs:511
 msgid "No upcoming events"
 msgstr "今後のイベントはありません"
 
@@ -141,7 +181,7 @@ msgstr "今後のイベントはありません"
 msgid "Open Play"
 msgstr "オープンプレー"
 
-#: src/components/pages/ClubPage.re.mjs:815
+#: src/components/pages/ClubPage.re.mjs:987
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -152,67 +192,83 @@ msgstr ""
 "のアドレスを知っている人は誰でもイベントを追加できるため、信頼できる人とだけ"
 "共有してください。"
 
-#: src/components/pages/ClubPage.re.mjs:899
+#: src/components/pages/ClubPage.re.mjs:1099
 msgid "Payments"
 msgstr "お支払い"
 
-#: src/components/pages/ClubPage.re.mjs:680
+#: src/components/pages/ClubPage.re.mjs:852
 msgid "Request pending"
 msgstr "リクエスト保留中"
 
-#: src/components/pages/ClubPage.re.mjs:711
+#: src/components/pages/ClubPage.re.mjs:883
 msgid "Request to join"
 msgstr "参加をリクエスト"
 
-#: src/components/pages/ClubPage.re.mjs:117
+#: src/components/pages/ClubPage.re.mjs:256
 msgid "Retention"
 msgstr "継続率"
 
-#: src/components/pages/ClubPage.re.mjs:330
+#: src/components/pages/ClubPage.re.mjs:469
 msgid "Saturday"
 msgstr "土曜日"
 
-#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:192
+msgid "Save description"
+msgstr "説明を保存"
+
+#: src/components/pages/ClubPage.re.mjs:142
+msgid "Save name"
+msgstr "名前を保存"
+
+#: src/components/pages/ClubPage.re.mjs:451
 msgid "Sunday"
 msgstr "日曜日"
 
-#: src/components/pages/ClubPage.re.mjs:324
+#: src/components/pages/ClubPage.re.mjs:719
+msgid "The change couldn't be saved. Try again."
+msgstr "変更を保存できませんでした。もう一度お試しください。"
+
+#: src/components/pages/ClubPage.re.mjs:463
 msgid "Thursday"
 msgstr "木曜日"
 
-#: src/components/pages/ClubPage.re.mjs:299
+#: src/components/pages/ClubPage.re.mjs:438
 msgid "Today"
 msgstr "今日"
 
-#: src/components/pages/ClubPage.re.mjs:304
+#: src/components/pages/ClubPage.re.mjs:443
 msgid "Tomorrow"
 msgstr "明日"
 
-#: src/components/pages/ClubPage.re.mjs:103
+#: src/components/pages/ClubPage.re.mjs:242
 msgid "Total members"
 msgstr "総メンバー数"
 
-#: src/components/pages/ClubPage.re.mjs:318
+#: src/components/pages/ClubPage.re.mjs:457
 msgid "Tuesday"
 msgstr "火曜日"
 
-#: src/components/pages/ClubPage.re.mjs:964
+#: src/components/pages/ClubPage.re.mjs:1164
 msgid "Upcoming Events"
 msgstr "今後のイベント"
 
-#: src/components/pages/ClubPage.re.mjs:461
+#: src/components/pages/ClubPage.re.mjs:600
 msgid "View All"
 msgstr "すべて表示"
 
-#: src/components/pages/ClubPage.re.mjs:321
+#: src/components/pages/ClubPage.re.mjs:460
 msgid "Wednesday"
 msgstr "水曜日"
 
-#: src/components/pages/ClubPage.re.mjs:336
+#: src/components/pages/ClubPage.re.mjs:207
+msgid "What the club plays, when and where, and who it's for"
+msgstr "クラブのプレー内容、日時と場所、対象となる人"
+
+#: src/components/pages/ClubPage.re.mjs:475
 msgid "Yesterday"
 msgstr "昨日"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "

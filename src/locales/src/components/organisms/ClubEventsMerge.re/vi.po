@@ -21,20 +21,20 @@ msgstr ""
 "Đã có một sự kiện giống hệt một trong các sự kiện gốc được tạo sau đó. Hãy "
 "hủy nó trước rồi hoàn tác việc gộp."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "Số chỗ"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
@@ -42,20 +42,20 @@ msgstr ""
 "Người tổ chức đã có một sự kiện giống hệt sự kiện sau khi gộp. Hãy lấy tiêu "
 "đề của sự kiện khác, hoặc hủy sự kiện đó trước."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "Gộp"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "Đã gộp {0} sự kiện"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "Không giới hạn"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
@@ -67,20 +67,20 @@ msgstr ""
 "Chỉ người tổ chức và thành viên chính thức của câu lạc bộ mới có thể hoàn "
 "tác việc gộp này."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "Chỉ chủ câu lạc bộ và thành viên chính thức mới có thể gộp sự kiện."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "Chọn ít nhất hai sự kiện để gộp."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "Đã chọn: {0}"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
@@ -89,15 +89,15 @@ msgstr ""
 "gộp."
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "Lấy tiêu đề và cài đặt từ"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -105,8 +105,8 @@ msgstr ""
 "Sự kiện sau khi gộp lấy tiêu đề, người tổ chức và cài đặt của một sự kiện; "
 "mọi người chuyển sang đó. Bạn có thể hoàn tác sau."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
@@ -114,17 +114,17 @@ msgstr ""
 "Giữa các sự kiện này có khoảng trống. Chỉ có thể gộp các sự kiện trùng giờ "
 "hoặc nối tiếp nhau."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "Các sự kiện này ở địa điểm khác nhau."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "Các sự kiện này thuộc các môn thể thao khác nhau."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "Không phải tất cả sự kiện đều thuộc câu lạc bộ này."
 
@@ -142,15 +142,15 @@ msgstr ""
 "người bị thu tiền, đã nhập kết quả hoặc sân thay đổi — nên không thể tách "
 "lại. Hãy chỉnh sửa hoặc hủy nó."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "Thời gian"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "Hoàn tác"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "Dùng tiêu đề và cài đặt nào?"
 

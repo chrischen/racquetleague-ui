@@ -13,16 +13,16 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 msgid "ACTIVE ROUND"
 msgstr "VÒNG ĐANG DIỄN RA"
 
@@ -68,7 +68,7 @@ msgstr "Nhập điểm số trận đấu"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "Xem Toàn Màn Hình"
 
@@ -80,13 +80,25 @@ msgstr "Vòng cuối"
 msgid "Losing Team (Team {0})"
 msgstr "Đội thua (Đội {0})"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr "trận đấu"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
 msgstr "trận đấu"
+
+#: src/components/organisms/RoundSection.re.mjs:532
+msgid "Mixed"
+msgstr "Hỗn hợp"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "Hỗn hợp · {mixedOfTotal}/{courtTotal} sân"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "Sân đầu hỗn hợp"
 
 #: src/components/molecules/PlayerReplaceModal.re.mjs:99
 msgid "No available players"
@@ -100,7 +112,7 @@ msgstr "Không có điểm"
 msgid "Rebalance match"
 msgstr "Cân bằng lại trận đấu"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "Cân bằng lại vòng này với người chơi hiện tại"
 
@@ -116,16 +128,16 @@ msgstr "Thay thế người chơi"
 msgid "Replacing:"
 msgstr "Đang thay thế:"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "Đặt lại vòng này với tất cả người chơi đã check-in"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "Đặt lại vòng này với các cặp nam nữ hỗn hợp"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 msgid "Round {0}"
 msgstr "Vòng {0}"
 

@@ -21,15 +21,15 @@ msgstr "...加载之前的比赛"
 msgid "All"
 msgstr "全部"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:808
+#: src/components/pages/LeaguePlayerPage.re.mjs:818
 msgid "All Clubs"
 msgstr "所有俱乐部"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:788
+#: src/components/pages/LeaguePlayerPage.re.mjs:798
 msgid "Back to league"
 msgstr "返回联赛"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:413
+#: src/components/pages/LeaguePlayerPage.re.mjs:423
 msgid "Balanced partner tendency"
 msgstr "搭档倾向均衡"
 
@@ -37,60 +37,99 @@ msgstr "搭档倾向均衡"
 msgid "BEAT"
 msgstr "击败"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:485
+#: src/components/pages/LeaguePlayerPage.re.mjs:495
 msgid "Best Doubles Partners"
 msgstr "最佳双打搭档"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:916
-msgid "Current Rating"
-msgstr "当前评分"
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
+msgstr "用于排名的保守评分"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:954
+#: src/components/pages/LeaguePlayerPage.re.mjs:931
 msgid "Days at #1"
 msgstr "位居第一的天数"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:55
-msgid "doubles"
-msgstr "双打"
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
+msgstr "显示评分"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid ""
+"Displayed rating {displayedText}, calculated from skill estimate {muText} "
+"minus uncertainty adjustment {adjustmentText}. Maximum inactivity "
+"uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+"显示评分 {displayedText}，由技术水平估值 {muText} 减去不确定性调整 "
+"{adjustmentText} 得出。在不确定性达到最大时，显示评分会降至 "
+"{maxPenaltyText}。"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:527
 msgid "DRAW"
 msgstr "平局"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:933
-msgid "DUPR"
-msgstr "DUPR"
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid ""
+"During inactivity, uncertainty can increase and move the displayed rating "
+"toward the max uncertainty marker. Playing rated matches reduces that "
+"uncertainty again."
+msgstr ""
+"长期不参赛会使不确定性上升，显示评分将向最大不确定性标记靠近。参加计分比赛可"
+"再次降低不确定性。"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:410
+#: src/components/pages/LeaguePlayerPage.re.mjs:420
 msgid "Elevates weaker partners"
 msgstr "能提升较弱搭档的水平"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:388
-#: src/components/pages/LeaguePlayerPage.re.mjs:983
-#: src/components/pages/LeaguePlayerPage.re.mjs:1029
-#: src/components/pages/LeaguePlayerPage.re.mjs:1082
-#: src/components/pages/LeaguePlayerPage.re.mjs:1135
-#: src/components/pages/LeaguePlayerPage.re.mjs:1229
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr "预计 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr "预估 DUPR {duprLabelText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:960
+#: src/components/pages/LeaguePlayerPage.re.mjs:1006
+#: src/components/pages/LeaguePlayerPage.re.mjs:1059
+#: src/components/pages/LeaguePlayerPage.re.mjs:1112
+#: src/components/pages/LeaguePlayerPage.re.mjs:1206
 msgid "Estimated DUPR"
 msgstr "预估 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
+msgstr "预估 DUPR {duprSummaryText} 对应该技术水平估值。"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:700
 msgid "Even"
 msgstr "势均力敌"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1209
+#: src/components/pages/LeaguePlayerPage.re.mjs:1186
 msgid "Gym"
 msgstr "室内球馆"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1194
+#: src/components/pages/LeaguePlayerPage.re.mjs:1171
 msgid "Hard Court"
 msgstr "硬地球场"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr "评分机制说明"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid ""
+"If you stop competing, your rating will decay back to a maximum of this point"
+msgstr "若你停止参赛，评分最多会衰减至此点"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr "联赛评分"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:755
 msgid "Load more matches..."
 msgstr "加载更多比赛..."
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1304
+#: src/components/pages/LeaguePlayerPage.re.mjs:1281
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -98,75 +137,115 @@ msgstr "加载中..."
 msgid "LOSS"
 msgstr "负"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1044
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr "最大不确定性 {maxPenaltyText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:1021
 msgid "Men's Doubles"
 msgstr "男子双打"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:904
+#: src/components/pages/LeaguePlayerPage.re.mjs:914
 msgid "Message"
 msgstr "消息"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1097
+#: src/components/pages/LeaguePlayerPage.re.mjs:1074
 msgid "Mixed Doubles"
 msgstr "混合双打"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:505
-#: src/components/pages/LeaguePlayerPage.re.mjs:579
-#: src/components/pages/LeaguePlayerPage.re.mjs:653
-#: src/components/pages/LeaguePlayerPage.re.mjs:727
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr "新估值"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:515
+#: src/components/pages/LeaguePlayerPage.re.mjs:589
+#: src/components/pages/LeaguePlayerPage.re.mjs:663
+#: src/components/pages/LeaguePlayerPage.re.mjs:737
 msgid "No data for this category"
 msgstr "此类别没有数据"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:26
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr "未同步"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
 msgid "NR"
 msgstr "无评级"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:431
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
+msgstr "官方 DUPR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr "OpenSkill sigma {sigmaText}。"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:441
 msgid "Performs better in gyms"
 msgstr "在室内球馆表现更佳"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:428
+#: src/components/pages/LeaguePlayerPage.re.mjs:438
 msgid "Performs better on hard courts"
 msgstr "在硬地球场表现更佳"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:406
+#: src/components/pages/LeaguePlayerPage.re.mjs:416
 msgid "Performs better with stronger partners"
 msgstr "与较强搭档配合时表现更佳"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:518
-#: src/components/pages/LeaguePlayerPage.re.mjs:592
-#: src/components/pages/LeaguePlayerPage.re.mjs:666
-#: src/components/pages/LeaguePlayerPage.re.mjs:740
+#: src/components/pages/LeaguePlayerPage.re.mjs:528
+#: src/components/pages/LeaguePlayerPage.re.mjs:602
+#: src/components/pages/LeaguePlayerPage.re.mjs:676
+#: src/components/pages/LeaguePlayerPage.re.mjs:750
 msgid "Predicted"
 msgstr "预测"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:37
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
 msgid "provisional"
+msgstr "临时"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
 msgstr "临时"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:176
 msgid "Rating History"
 msgstr "评分历史"
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr "评分不确定性"
+
 #: src/components/molecules/RatingGraph.re.mjs:70
 msgid "Rating:"
 msgstr "评分："
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1295
+#: src/components/pages/LeaguePlayerPage.re.mjs:1272
 msgid "Recent Matches"
 msgstr "最近比赛"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:852
+#: src/components/pages/LeaguePlayerPage.re.mjs:862
 msgid "Showing stats from {selectedClubName} only"
 msgstr "仅显示来自 {selectedClubName} 的统计数据"
 
-#: src/components/molecules/DuprRatingBadge.re.mjs:69
-msgid "singles"
-msgstr "单打"
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
+msgstr "单打 {singlesText}"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:633
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr "技术水平估值"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:643
 msgid "Strong Against"
 msgstr "强势对阵"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr "已同步"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
+msgstr "逐渐成形"
 
 #: src/components/organisms/RatingGraphWrapper.re.mjs:180
 msgid ""
@@ -174,29 +253,78 @@ msgid ""
 "higher confidence."
 msgstr "阴影区域表示评分的不确定性。较窄的带表示更高的置信度。"
 
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid ""
+"This is the level you will be tested against when the organizer arranges "
+"matches."
+msgstr "这是主办方安排比赛时用来衡量你的水平。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid ""
+"This is the uncertain portion of your rating. It shrinks with more matches "
+"played."
+msgstr "这是评分中不确定的部分，随着比赛场次增加而减小。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr "不确定性扣减"
+
 #: src/components/organisms/MatchHistoryList.re.mjs:671
 msgid "Upset"
 msgstr "爆冷"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:707
+#: src/components/pages/LeaguePlayerPage.re.mjs:717
 msgid "Weak Against"
 msgstr "弱势对阵"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
+msgstr "已充分确立"
 
 #: src/components/organisms/MatchHistoryList.re.mjs:525
 msgid "WIN"
 msgstr "胜"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:1150
+#: src/components/pages/LeaguePlayerPage.re.mjs:1127
 msgid "Women's Doubles"
 msgstr "女子双打"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:997
+#: src/components/pages/LeaguePlayerPage.re.mjs:974
 msgid "Women's Rating"
 msgstr "女子评分"
 
-#: src/components/pages/LeaguePlayerPage.re.mjs:559
+#: src/components/pages/LeaguePlayerPage.re.mjs:569
 msgid "Worst Doubles Partners"
 msgstr "最差双打搭档"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid ""
+"Your displayed rating is deliberately cautious. OpenSkill starts with the "
+"skill estimate and subtracts three times the uncertainty, so results become "
+"less conservative as the system learns more."
+msgstr ""
+"你的显示评分刻意偏保守。OpenSkill 以技术水平估值为基础，减去三倍的不确定性，"
+"因此随着系统了解更多，结果会逐渐不再那么保守。"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr "你的 MMR {muText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
+msgstr "你的评分 {displayedText}"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:916
+#~ msgid "Current Rating"
+#~ msgstr "当前评分"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:55
+#~ msgid "doubles"
+#~ msgstr "双打"
+
+#: src/components/pages/LeaguePlayerPage.re.mjs:933
+#~ msgid "DUPR"
+#~ msgstr "DUPR"
 
 #: src/components/pages/LeaguePlayerPage.re.mjs:131
 #~ msgid "Female"
@@ -236,3 +364,7 @@ msgstr "最差双打搭档"
 #: src/components/organisms/MatchList.re.mjs:292
 #~ msgid "Score:"
 #~ msgstr "比分："
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:69
+#~ msgid "singles"
+#~ msgstr "单打"

@@ -951,6 +951,10 @@ msgstr "球員可用性熱力圖"
 msgid "Players"
 msgstr "尋找球員"
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr "隱私權政策"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1046
 msgid "Private event"
 msgstr "私人活動"
@@ -1048,6 +1052,10 @@ msgstr "掌握最新動態"
 #: src/components/molecules/AIResponseCard.re.mjs:181
 msgid "Suggested Events"
 msgstr "建議的活動"
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr "支援"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:262
 msgid "Sync calendar"

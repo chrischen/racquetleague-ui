@@ -13,59 +13,99 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "{0} open"
 msgstr "{0} 열림"
 
-#: src/components/pages/ClubPage.re.mjs:107
+#: src/components/pages/ClubPage.re.mjs:246
 msgid "Active players"
 msgstr "활동 중인 플레이어"
 
-#: src/components/pages/ClubPage.re.mjs:977
+#: src/components/pages/ClubPage.re.mjs:226
+msgid "Add a description of the club"
+msgstr "클럽 소개를 입력하세요"
+
+#: src/components/pages/ClubPage.re.mjs:1177
 msgid "Add Court"
 msgstr "코트 추가"
 
-#: src/components/pages/ClubPage.re.mjs:833
+#: src/components/pages/ClubPage.re.mjs:1005
 msgid "All clubs"
 msgstr "모든 클럽"
 
-#: src/components/pages/ClubPage.re.mjs:170
+#: src/components/pages/ClubPage.re.mjs:309
 msgid "All levels"
 msgstr "모든 레벨"
 
-#: src/components/pages/ClubPage.re.mjs:800
+#: src/components/pages/ClubPage.re.mjs:972
 msgid "Booking email"
 msgstr "예약 이메일"
 
-#: src/components/pages/ClubPage.re.mjs:685
+#: src/components/molecules/EditableInline.re.mjs:53
+msgid "Cancel"
+msgstr "취소"
+
+#: src/components/pages/ClubPage.re.mjs:857
 msgid "Cancel Request"
 msgstr "요청 취소"
 
-#: src/components/pages/ClubPage.re.mjs:376
+#: src/components/pages/ClubPage.re.mjs:515
 msgid "Check back when the club publishes its next schedule."
 msgstr "클럽이 다음 일정을 게시하면 다시 확인하세요."
 
-#: src/components/pages/ClubPage.re.mjs:111
+#: src/components/pages/ClubPage.re.mjs:199
+msgid "Club description"
+msgstr "클럽 소개"
+
+#: src/components/pages/ClubPage.re.mjs:250
 msgid "Club level"
 msgstr "클럽 레벨"
 
-#: src/components/pages/ClubPage.re.mjs:1006
+#: src/components/pages/ClubPage.re.mjs:149
+msgid "Club name"
+msgstr "클럽 이름"
+
+#: src/components/pages/ClubPage.re.mjs:1206
 msgid "club not found"
 msgstr "클럽을 찾을 수 없습니다"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copied!"
 msgstr "복사됨!"
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copy"
 msgstr "복사"
 
-#: src/components/pages/ClubPage.re.mjs:937
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Done editing"
+msgstr "편집 완료"
+
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr "편집"
+
+#: src/components/pages/ClubPage.re.mjs:191
+msgid "Edit club description"
+msgstr "클럽 소개 수정"
+
+#: src/components/pages/ClubPage.re.mjs:141
+msgid "Edit club name"
+msgstr "클럽 이름 수정"
+
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Edit in place"
+msgstr "바로 편집"
+
+#: src/components/pages/ClubPage.re.mjs:1036
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "수정 가능한 항목이 강조 표시됩니다. 클릭해 수정하세요."
+
+#: src/components/pages/ClubPage.re.mjs:1137
 msgid "Exempt club members from event fees"
 msgstr "클럽 회원 이벤트 참가비 면제"
 
-#: src/components/pages/ClubPage.re.mjs:808
+#: src/components/pages/ClubPage.re.mjs:980
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -75,45 +115,45 @@ msgstr ""
 "이벤트로 등록되고, 본인이 예약자로 표시됩니다. 이 방법으로 이벤트를 추가할 "
 "수 있는 사람은 클럽 소유자와 정회원뿐입니다."
 
-#: src/components/pages/ClubPage.re.mjs:173
-#: src/components/pages/ClubPage.re.mjs:174
+#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:313
 msgid "Free"
 msgstr "무료"
 
-#: src/components/pages/ClubPage.re.mjs:327
+#: src/components/pages/ClubPage.re.mjs:466
 msgid "Friday"
 msgstr "금요일"
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "Full"
 msgstr "마감"
 
-#: src/components/pages/ClubPage.re.mjs:386
-#: src/components/pages/ClubPage.re.mjs:429
+#: src/components/pages/ClubPage.re.mjs:525
+#: src/components/pages/ClubPage.re.mjs:568
 msgid "Full club schedule"
 msgstr "전체 클럽 일정"
 
-#: src/components/pages/ClubPage.re.mjs:732
+#: src/components/pages/ClubPage.re.mjs:904
 msgid "Join Club"
 msgstr "클럽 가입"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:590
 msgid "Leaderboard"
 msgstr "리더보드"
 
-#: src/components/pages/ClubPage.re.mjs:660
+#: src/components/pages/ClubPage.re.mjs:832
 msgid "Leave club"
 msgstr "클럽 나가기"
 
-#: src/components/pages/ClubPage.re.mjs:875
+#: src/components/pages/ClubPage.re.mjs:1075
 msgid "Manage Members"
 msgstr "멤버 관리"
 
-#: src/components/pages/ClubPage.re.mjs:655
+#: src/components/pages/ClubPage.re.mjs:827
 msgid "Member"
 msgstr "회원"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -121,19 +161,19 @@ msgstr ""
 "회원은 카드를 등록하지 않고 유료 이벤트에 참가할 수 있습니다. 그 외 참가자는 "
 "평소처럼 Stripe 계정으로 결제합니다."
 
-#: src/components/pages/ClubPage.re.mjs:315
+#: src/components/pages/ClubPage.re.mjs:454
 msgid "Monday"
 msgstr "월요일"
 
-#: src/components/pages/ClubPage.re.mjs:337
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Next {dayName}"
 msgstr "다음 {dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:608
 msgid "No ratings yet"
 msgstr "아직 레이팅이 없습니다"
 
-#: src/components/pages/ClubPage.re.mjs:372
+#: src/components/pages/ClubPage.re.mjs:511
 msgid "No upcoming events"
 msgstr "예정된 이벤트 없음"
 
@@ -141,7 +181,7 @@ msgstr "예정된 이벤트 없음"
 msgid "Open Play"
 msgstr "오픈 플레이"
 
-#: src/components/pages/ClubPage.re.mjs:815
+#: src/components/pages/ClubPage.re.mjs:987
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -151,67 +191,83 @@ msgstr ""
 "트가 되며, 클럽 소유자에게 귀속됩니다. 이 주소를 아는 사람은 누구나 이벤트를 "
 "추가할 수 있으니 신뢰하는 사람과만 공유하세요."
 
-#: src/components/pages/ClubPage.re.mjs:899
+#: src/components/pages/ClubPage.re.mjs:1099
 msgid "Payments"
 msgstr "결제"
 
-#: src/components/pages/ClubPage.re.mjs:680
+#: src/components/pages/ClubPage.re.mjs:852
 msgid "Request pending"
 msgstr "요청 대기 중"
 
-#: src/components/pages/ClubPage.re.mjs:711
+#: src/components/pages/ClubPage.re.mjs:883
 msgid "Request to join"
 msgstr "가입 요청"
 
-#: src/components/pages/ClubPage.re.mjs:117
+#: src/components/pages/ClubPage.re.mjs:256
 msgid "Retention"
 msgstr "유지율"
 
-#: src/components/pages/ClubPage.re.mjs:330
+#: src/components/pages/ClubPage.re.mjs:469
 msgid "Saturday"
 msgstr "토요일"
 
-#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:192
+msgid "Save description"
+msgstr "소개 저장"
+
+#: src/components/pages/ClubPage.re.mjs:142
+msgid "Save name"
+msgstr "이름 저장"
+
+#: src/components/pages/ClubPage.re.mjs:451
 msgid "Sunday"
 msgstr "일요일"
 
-#: src/components/pages/ClubPage.re.mjs:324
+#: src/components/pages/ClubPage.re.mjs:719
+msgid "The change couldn't be saved. Try again."
+msgstr "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
+
+#: src/components/pages/ClubPage.re.mjs:463
 msgid "Thursday"
 msgstr "목요일"
 
-#: src/components/pages/ClubPage.re.mjs:299
+#: src/components/pages/ClubPage.re.mjs:438
 msgid "Today"
 msgstr "오늘"
 
-#: src/components/pages/ClubPage.re.mjs:304
+#: src/components/pages/ClubPage.re.mjs:443
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/components/pages/ClubPage.re.mjs:103
+#: src/components/pages/ClubPage.re.mjs:242
 msgid "Total members"
 msgstr "총 회원 수"
 
-#: src/components/pages/ClubPage.re.mjs:318
+#: src/components/pages/ClubPage.re.mjs:457
 msgid "Tuesday"
 msgstr "화요일"
 
-#: src/components/pages/ClubPage.re.mjs:964
+#: src/components/pages/ClubPage.re.mjs:1164
 msgid "Upcoming Events"
 msgstr "예정된 이벤트"
 
-#: src/components/pages/ClubPage.re.mjs:461
+#: src/components/pages/ClubPage.re.mjs:600
 msgid "View All"
 msgstr "전체 보기"
 
-#: src/components/pages/ClubPage.re.mjs:321
+#: src/components/pages/ClubPage.re.mjs:460
 msgid "Wednesday"
 msgstr "수요일"
 
-#: src/components/pages/ClubPage.re.mjs:336
+#: src/components/pages/ClubPage.re.mjs:207
+msgid "What the club plays, when and where, and who it's for"
+msgstr "클럽의 경기 방식, 시간과 장소, 대상"
+
+#: src/components/pages/ClubPage.re.mjs:475
 msgid "Yesterday"
 msgstr "어제"
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "

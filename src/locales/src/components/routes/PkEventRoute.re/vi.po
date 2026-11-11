@@ -13,15 +13,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "...more"
 msgstr "...thêm"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:885
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· {0} pending"
 msgstr "· {0} đang chờ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:883
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "· +{0} waitlist"
 msgstr "· +{0} chờ đợi"
 
@@ -34,11 +34,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0} characters left"
 msgstr "Còn {0} ký tự"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:788
+#: src/components/organisms/PkRSVPSection.re.mjs:819
 msgid "{0} charged"
 msgstr "Đã tính phí {0}"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "{0} confirmed"
 msgstr "{0} đã xác nhận"
 
@@ -55,7 +55,7 @@ msgstr "{0} khoảng trống liên tiếp"
 msgid "{0} court"
 msgstr "{0} sân"
 
-#: src/components/molecules/EventBookings.re.mjs:48
+#: src/components/molecules/EventBookings.re.mjs:49
 msgid "{0} court reservations"
 msgstr "{0} lượt đặt sân"
 
@@ -64,7 +64,7 @@ msgstr "{0} lượt đặt sân"
 msgid "{0} courts"
 msgstr "{0} sân"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:880
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "{0} joined"
 msgstr "{0} đã tham gia"
 
@@ -80,7 +80,7 @@ msgstr "{0} địa điểm"
 msgid "{0} more characters needed"
 msgstr "Cần thêm {0} ký tự"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "Đã từ chối {0}"
 
@@ -126,23 +126,23 @@ msgstr ""
 msgid "{openingCount, plural, one {{0}} other {{1}}}"
 msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:659
+#: src/components/organisms/EventStickyFooter.re.mjs:669
 msgid "{position} in queue"
 msgstr "Vị trí {position} trong hàng chờ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1016
+#: src/components/organisms/PkRSVPSection.re.mjs:1088
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ KỸ NĂNG"
 
-#: src/components/molecules/EventBookings.re.mjs:53
+#: src/components/molecules/EventBookings.re.mjs:54
 msgid "1 court reservation"
 msgstr "1 lượt đặt sân"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
 msgstr "Cần có thẻ để giữ chỗ cho bạn"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:980
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -166,11 +166,11 @@ msgstr "Môn thể thao"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "Thêm lời nhắn riêng — họ sẽ thấy nó trong lời mời."
 
-#: src/components/pages/PkEventPage.re.mjs:666
+#: src/components/pages/PkEventPage.re.mjs:773
 msgid "Add details participants should know before arriving"
 msgstr "Thêm chi tiết mà người tham gia cần biết trước khi đến"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:856
+#: src/components/organisms/PkRSVPSection.re.mjs:887
 msgid "Add player"
 msgstr "Thêm người chơi"
 
@@ -182,6 +182,11 @@ msgstr "Nâng cao"
 #: src/components/atoms/EventTag.re.mjs:38
 msgid "Advanced players"
 msgstr "Người chơi nâng cao"
+
+#: src/components/atoms/LevelTagPills.re.mjs:57
+#: src/components/pages/PkEventPage.re.mjs:353
+msgid "All levels"
+msgstr "Tất cả cấp độ"
 
 #: src/components/molecules/EventUnmerge.re.mjs:39
 msgid ""
@@ -243,7 +248,7 @@ msgstr "Rảnh suốt sự kiện"
 msgid "Back to event"
 msgstr "Quay lại sự kiện"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:566
+#: src/components/organisms/PkRSVPSection.re.mjs:590
 msgid "balanced"
 msgstr "cân bằng"
 
@@ -264,7 +269,15 @@ msgstr "Tiểu sử"
 msgid "Biography is required"
 msgstr "Tiểu sử là bắt buộc"
 
-#: src/components/molecules/EventBookings.re.mjs:130
+#: src/components/molecules/EventBookings.re.mjs:229
+msgid ""
+"Booked a court for this event? Forward its reservation email to this address "
+"from your own email, and the court is added here with you as its booker."
+msgstr ""
+"Đã đặt sân cho sự kiện này? Chuyển tiếp email xác nhận đặt sân đến địa chỉ "
+"này từ email của chính bạn, và sân sẽ được thêm vào đây với bạn là người đặt."
+
+#: src/components/molecules/EventBookings.re.mjs:131
 msgid "booked by"
 msgstr "người đặt"
 
@@ -275,6 +288,7 @@ msgstr "Có thể thông báo lại:"
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
+#: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
@@ -283,7 +297,7 @@ msgstr "Có thể thông báo lại:"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/pages/PkEventPage.re.mjs:1075
+#: src/components/pages/PkEventPage.re.mjs:1218
 msgid "cancel event"
 msgstr "hủy sự kiện"
 
@@ -291,16 +305,16 @@ msgstr "hủy sự kiện"
 msgid "Cancel invite"
 msgstr "Hủy lời mời"
 
-#: src/components/pages/PkEventPage.re.mjs:360
+#: src/components/pages/PkEventPage.re.mjs:398
 msgid "CANCELED"
 msgstr "ĐÃ HỦY"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:638
-#: src/components/organisms/EventStickyFooter.re.mjs:761
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
 msgid "Cancellation deadline"
 msgstr "Hạn hủy"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:769
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Cancellation deadline passed."
 msgstr "Đã quá hạn hủy."
 
@@ -309,7 +323,14 @@ msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "Đã quá hạn hủy. Liên hệ ban tổ chức trên trang này để hủy."
 
-#: src/components/pages/PkEventPage.re.mjs:1039
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+msgid ""
+"Cancellation deadline passed. You joined just now, so you can still leave "
+"for {minutes} min."
+msgstr ""
+"Đã qua hạn hủy. Bạn vừa tham gia nên vẫn có thể rời đi trong {minutes} phút."
+
+#: src/components/pages/PkEventPage.re.mjs:1182
 msgid "Cannot access variable \\\"title\\\""
 msgstr "Không thể truy cập biến \\\"title\\\""
 
@@ -321,7 +342,7 @@ msgstr "Thu tiền thanh toán"
 msgid "Card on file"
 msgstr "Thẻ đã lưu"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:456
+#: src/components/organisms/EventStickyFooter.re.mjs:457
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
 "{unpaidFee} after the event."
@@ -329,16 +350,16 @@ msgstr ""
 "Thẻ đã lưu: {cardLabel}. Hiện chưa bị tính phí: ban tổ chức sẽ thu "
 "{unpaidFee} sau sự kiện."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:834
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "Tính phí {cardCount} thẻ đã lưu, tổng cộng {chargeAmountLabel}?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:800
+#: src/components/organisms/PkRSVPSection.re.mjs:831
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "Tính phí 1 thẻ đã lưu, tổng cộng {chargeAmountLabel}?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:868
-#: src/components/organisms/PkRSVPSection.re.mjs:903
+#: src/components/organisms/PkRSVPSection.re.mjs:899
+#: src/components/organisms/PkRSVPSection.re.mjs:975
 msgid "Charge all payments"
 msgstr "Tính phí tất cả khoản thanh toán"
 
@@ -350,20 +371,20 @@ msgstr "Thu tiền thất bại"
 msgid "Charge payment"
 msgstr "Thu tiền thanh toán"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:782
+#: src/components/organisms/PkRSVPSection.re.mjs:813
 msgid "Charging…"
 msgstr "Đang tính phí…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:786
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
 msgstr "Đặt chỗ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:782
+#: src/components/organisms/EventStickyFooter.re.mjs:792
 msgid "Claim spot · {0}"
 msgstr "Đăng ký chỗ · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1305
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid "Clear preview"
 msgstr "Xóa bản xem trước"
 
@@ -444,7 +465,7 @@ msgstr "Xác nhận"
 msgid "Confirm move"
 msgstr "Xác nhận di chuyển"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:366
 msgid "Confirm payment"
 msgstr "Xác nhận thanh toán"
 
@@ -452,21 +473,26 @@ msgstr "Xác nhận thanh toán"
 msgid "Confirm your payment"
 msgstr "Xác nhận thanh toán của bạn"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "Confirmed"
 msgstr "Đã xác nhận"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1103
+#: src/components/organisms/PkRSVPSection.re.mjs:1175
 msgid "Confirmed · {0}"
 msgstr "Đã xác nhận · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/molecules/EventBookings.re.mjs:255
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1202
 msgid "copy event"
 msgstr "sao chép sự kiện"
+
+#: src/components/molecules/EventBookings.re.mjs:247
+msgid "Copy the forwarding address"
+msgstr "Sao chép địa chỉ chuyển tiếp"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
@@ -485,8 +511,8 @@ msgstr "Không thể lưu hồ sơ của bạn. Vui lòng thử lại."
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "Không kết nối được DUPR. Vui lòng thử lại sau giây lát."
 
-#: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1412
+#: src/components/molecules/EventBookings.re.mjs:102
+#: src/components/organisms/PkRSVPSection.re.mjs:1484
 msgid "Court"
 msgstr "Sân"
 
@@ -498,20 +524,20 @@ msgstr "Sân {0}"
 msgid "Court {0} - Editing"
 msgstr "Sân {0} - Đang chỉnh sửa"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservation"
 msgstr "Đặt sân"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservations"
 msgstr "Đặt sân"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:788
+#: src/components/pages/PkEventPage.re.mjs:895
 msgid "Courts"
 msgstr "Sân"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "Courts available"
 msgstr "Sân còn trống"
 
@@ -527,7 +553,7 @@ msgstr "Tạo sự kiện"
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "Tạo tài khoản tại mydupr.com hoặc trong ứng dụng DUPR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:824
+#: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "Từ chối"
 
@@ -540,7 +566,7 @@ msgstr "Từ chối lời mời"
 msgid "declined"
 msgstr "đã từ chối"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1463
+#: src/components/organisms/PkRSVPSection.re.mjs:1535
 msgid "Declined · {0}"
 msgstr "Đã từ chối · {0}"
 
@@ -578,7 +604,7 @@ msgstr "Cần có tên hiển thị"
 msgid "Don't have a DUPR account?"
 msgstr "Chưa có tài khoản DUPR?"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Done editing"
 msgstr "Xong chỉnh sửa"
 
@@ -586,8 +612,8 @@ msgstr "Xong chỉnh sửa"
 msgid "doubles"
 msgstr "đôi"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:990
-#: src/components/organisms/PkRSVPSection.re.mjs:1007
+#: src/components/organisms/PkRSVPSection.re.mjs:1062
+#: src/components/organisms/PkRSVPSection.re.mjs:1079
 #: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
@@ -597,7 +623,7 @@ msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR không thể hoàn tất việc đăng nhập."
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:299
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -667,7 +693,7 @@ msgstr ""
 "không thể tham gia sự kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:297
+#: src/components/organisms/PkRSVPSection.re.mjs:306
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
@@ -678,31 +704,42 @@ msgstr ""
 msgid "DUPR settings"
 msgstr "Cài đặt DUPR"
 
+#: src/components/molecules/EditableInline.re.mjs:28
 #: src/components/molecules/EditableSection.re.mjs:41
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
-#: src/components/pages/PkEventPage.re.mjs:1052
+#: src/components/organisms/PkRSVPSection.re.mjs:912
+msgid "Edit capacity"
+msgstr "Sửa sức chứa"
+
+#: src/components/pages/PkEventPage.re.mjs:1195
 msgid "edit event"
 msgstr "chỉnh sửa sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:424
+msgid "Edit event title"
+msgstr "Sửa tên sự kiện"
+
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Edit in place"
 msgstr "Chỉnh sửa tại chỗ"
+
+#: src/components/pages/PkEventPage.re.mjs:529
+msgid "Edit level"
+msgstr "Sửa trình độ"
 
 #: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "Chỉnh sửa trận đấu"
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:777
 msgid "Edit notes from the host"
 msgstr "Chỉnh sửa ghi chú từ người tổ chức"
 
-#: src/components/pages/PkEventPage.re.mjs:1109
-msgid "Editable fields are highlighted below. Click one to edit it."
-msgstr ""
-"Các trường có thể chỉnh sửa được đánh dấu bên dưới. Nhấn vào một trường để "
-"chỉnh sửa."
+#: src/components/pages/PkEventPage.re.mjs:1252
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "Các trường có thể sửa được tô sáng. Nhấn vào một trường để sửa."
 
 #: src/components/molecules/EditableSection.re.mjs:73
 msgid "Editing"
@@ -732,12 +769,12 @@ msgstr "Nhập điểm số trận đấu"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Evaluating pending requests…"
 msgstr "Đang xét các yêu cầu đang chờ…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:562
-#: src/components/organisms/PkRSVPSection.re.mjs:656
+#: src/components/organisms/PkRSVPSection.re.mjs:586
+#: src/components/organisms/PkRSVPSection.re.mjs:680
 msgid "even"
 msgstr "đồng đều"
 
@@ -746,13 +783,17 @@ msgstr "đồng đều"
 msgid "Event chat"
 msgstr "Trò chuyện sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1561
+#: src/components/pages/PkEventPage.re.mjs:1720
 msgid "Event not found"
 msgstr "Không tìm thấy sự kiện"
 
 #: src/components/atoms/EventTag.re.mjs:58
 msgid "Event tag: {tag}"
 msgstr "Thẻ sự kiện: {tag}"
+
+#: src/components/pages/PkEventPage.re.mjs:432
+msgid "Event title"
+msgstr "Tiêu đề sự kiện"
 
 #: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
@@ -766,7 +807,7 @@ msgstr "Mọi thành viên đã có trong sự kiện này nên không ai đư�
 msgid "Everyone reviewed"
 msgstr "Đã xem tất cả"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:263
+#: src/components/organisms/EventStickyFooter.re.mjs:265
 msgid "External event"
 msgstr "Sự kiện bên ngoài"
 
@@ -782,7 +823,7 @@ msgstr ""
 "Dùng cho cập nhật sự kiện và thông báo. Chúng tôi sẽ gửi email liên kết để "
 "xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:414
+#: src/components/pages/PkEventPage.re.mjs:498
 msgid "Free"
 msgstr "Miễn phí"
 
@@ -795,7 +836,7 @@ msgstr "Giới tính"
 msgid "Gender not provided"
 msgstr "Chưa cung cấp giới tính"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Hide location details"
 msgstr "Ẩn chi tiết địa điểm"
 
@@ -803,7 +844,7 @@ msgstr "Ẩn chi tiết địa điểm"
 msgid "Highly skilled players"
 msgstr "Người chơi trình độ cao"
 
-#: src/components/pages/PkEventPage.re.mjs:338
+#: src/components/pages/PkEventPage.re.mjs:376
 msgid "Hosted by"
 msgstr "Tổ chức bởi"
 
@@ -811,7 +852,7 @@ msgstr "Tổ chức bởi"
 msgid "How other players will see you"
 msgstr "Cách người chơi khác nhìn thấy bạn"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:471
+#: src/components/organisms/EventStickyFooter.re.mjs:472
 msgid ""
 "If you have paid another way, the organizer can approve your request "
 "manually."
@@ -875,7 +916,7 @@ msgid ""
 msgstr ""
 "Thẻ chỉ được lưu, chưa bị tính phí: ban tổ chức sẽ thu phí sau sự kiện."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:268
+#: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "Tham gia trên {externalSource2}"
 
@@ -883,15 +924,15 @@ msgstr "Tham gia trên {externalSource2}"
 msgid "Join this event to take part in the chat"
 msgstr "Tham gia sự kiện này để trò chuyện"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Join waitlist"
 msgstr "Vào danh sách chờ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:779
+#: src/components/organisms/EventStickyFooter.re.mjs:789
 msgid "Join waitlist (#{0})"
 msgstr "Vào danh sách chờ (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:483
+#: src/components/organisms/EventStickyFooter.re.mjs:484
 msgid "Join with saved card"
 msgstr "Tham gia bằng thẻ đã lưu"
 
@@ -903,7 +944,7 @@ msgstr "tham gia từ danh sách chờ"
 msgid "joined the event"
 msgstr "đã tham gia sự kiện"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:481
+#: src/components/organisms/EventStickyFooter.re.mjs:482
 msgid "Joining..."
 msgstr "Đang tham gia..."
 
@@ -931,16 +972,16 @@ msgstr "Vòng cuối"
 msgid "Last synced"
 msgstr "Đồng bộ lần cuối"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:882
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "Rời sự kiện"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
 msgstr "Rời danh sách chờ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:732
+#: src/components/organisms/EventStickyFooter.re.mjs:742
 msgid "Leaving..."
 msgstr "Đang rời..."
 
@@ -948,18 +989,23 @@ msgstr "Đang rời..."
 msgid "left the event"
 msgstr "đã rời sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "less"
 msgstr "thu gọn"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
+#: src/components/pages/PkEventPage.re.mjs:541
 msgid "Level"
 msgstr "Trình độ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:742
-#: src/components/organisms/PkRSVPSection.re.mjs:763
+#: src/components/organisms/PkRSVPSection.re.mjs:766
+#: src/components/organisms/PkRSVPSection.re.mjs:787
 msgid "LEVEL RESTRICTION"
 msgstr "GIỚI HẠN TRÌNH ĐỘ"
+
+#: src/components/pages/PkEventPage.re.mjs:546
+msgid "Level: {levelNames}"
+msgstr "Trình độ: {levelNames}"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -985,15 +1031,15 @@ msgstr "Đang liên kết tài khoản của bạn…"
 msgid "Loading DUPR…"
 msgstr "Đang tải DUPR…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:365
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:485
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Loading..."
 msgstr "Đang tải..."
 
-#: src/components/pages/PkEventPage.re.mjs:512
+#: src/components/pages/PkEventPage.re.mjs:619
 msgid "Location"
 msgstr "Địa điểm"
 
@@ -1019,7 +1065,11 @@ msgstr "Nam"
 msgid "Matches will be submitted to DUPR."
 msgstr "Kết quả trận đấu sẽ được gửi lên DUPR."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:999
+#: src/components/organisms/PkRSVPSection.re.mjs:920
+msgid "Max players"
+msgstr "Số người chơi tối đa"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1071
 msgid "MEDIAN"
 msgstr "TRUNG VỊ"
 
@@ -1047,7 +1097,7 @@ msgstr "Nhắn tin cho mọi người trong sự kiện này"
 msgid "Message everyone in this event…"
 msgstr "Nhắn tin cho mọi người trong sự kiện này…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:569
+#: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "đa dạng"
 
@@ -1064,9 +1114,13 @@ msgstr "Chưa có hoạt động"
 msgid "No court at {venue} covers the full event window."
 msgstr "Không có sân nào tại {venue} đáp ứng toàn bộ khung thời gian sự kiện."
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "No courts available"
 msgstr "Không có sân nào"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:930
+msgid "No limit"
+msgstr "Không giới hạn"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:261
 msgid "No message left with the request"
@@ -1096,7 +1150,7 @@ msgstr "Không tìm thấy người chơi"
 msgid "No restriction on skill level. Open to all players."
 msgstr "Không giới hạn trình độ. Mở cửa cho tất cả mọi người."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:837
 msgid "No saved cards are waiting to be charged."
 msgstr "Không có thẻ đã lưu nào đang chờ tính phí."
 
@@ -1131,8 +1185,8 @@ msgstr "Chưa được xếp hạng"
 msgid "Note (optional)"
 msgstr "Ghi chú (không bắt buộc)"
 
-#: src/components/pages/PkEventPage.re.mjs:669
-#: src/components/pages/PkEventPage.re.mjs:678
+#: src/components/pages/PkEventPage.re.mjs:776
+#: src/components/pages/PkEventPage.re.mjs:785
 msgid "Notes from the host"
 msgstr "Ghi chú từ người tổ chức"
 
@@ -1148,7 +1202,7 @@ msgstr "Thông báo cho câu lạc bộ"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "On waitlist"
 msgstr "Đang trong danh sách chờ"
 
@@ -1180,7 +1234,7 @@ msgstr ""
 "Chỉ người tổ chức sự kiện, chủ câu lạc bộ và thành viên chính thức mới có "
 "thể thông báo cho câu lạc bộ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:276
+#: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
 msgstr "Mở {externalSource2}"
 
@@ -1188,7 +1242,7 @@ msgstr "Mở {externalSource2}"
 msgid "Open invite actions for {0}"
 msgstr "Mở tùy chọn mời cho {0}"
 
-#: src/components/molecules/EventBookings.re.mjs:144
+#: src/components/molecules/EventBookings.re.mjs:145
 msgid "Open on {0}"
 msgstr "Mở trên {0}"
 
@@ -1200,11 +1254,11 @@ msgstr "Địa điểm khác vào thời gian này"
 msgid "Other times at {venue}"
 msgstr "Thời gian khác tại {venue}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:850
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
 msgstr "Người tham gia"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:495
+#: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
 msgstr "Thanh toán {payAmount}"
 
@@ -1224,15 +1278,15 @@ msgstr "Đã thu tiền"
 msgid "Payment failed"
 msgstr "Thanh toán thất bại"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "Payment required to confirm your spot"
 msgstr "Cần thanh toán để xác nhận chỗ của bạn"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1240
+#: src/components/organisms/PkRSVPSection.re.mjs:1312
 msgid "Pending · {0}"
 msgstr "Đang chờ · {0}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:599
+#: src/components/organisms/EventStickyFooter.re.mjs:600
 msgid "Pending approval"
 msgstr "Chờ phê duyệt"
 
@@ -1240,7 +1294,7 @@ msgstr "Chờ phê duyệt"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "Đang thêm vào danh sách chờ…"
 
@@ -1250,19 +1304,19 @@ msgstr ""
 "Phân bố trình độ người chơi từ DUPR 2.0 đến 8.0. DUPR cao nhất của sân là "
 "{0}."
 
-#: src/components/pages/PkEventPage.re.mjs:641
+#: src/components/pages/PkEventPage.re.mjs:748
 msgid "Playoff Draft"
 msgstr "Vòng Chung Kết Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:616
+#: src/components/pages/PkEventPage.re.mjs:723
 msgid "Presented by"
 msgstr "Được tài trợ bởi"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Preview Smart RSVP"
 msgstr "Xem trước Smart RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Previewing…"
 msgstr "Đang xem trước…"
 
@@ -1315,12 +1369,12 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
 
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 msgid "Refresh event details"
 msgstr "Làm mới chi tiết sự kiện"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 msgid "Refreshing…"
 msgstr "Đang làm mới…"
 
@@ -1352,11 +1406,11 @@ msgstr "Xóa RSVP này"
 msgid "Repeat"
 msgstr "Lặp lại"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:746
+#: src/components/organisms/PkRSVPSection.re.mjs:770
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "Yêu cầu: DUPR {minDuprStr}+"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:767
+#: src/components/organisms/PkRSVPSection.re.mjs:791
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "Cần DUPR {minDuprStr}+ để tham gia"
 
@@ -1381,7 +1435,7 @@ msgstr "Kết quả sẽ được tính vào xếp hạng thi đấu."
 msgid "Retry charge"
 msgstr "Thử thu tiền lại"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1256
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Review {0} pending requests with swipe cards"
 msgstr "Xem xét {0} yêu cầu đang chờ bằng thẻ vuốt"
 
@@ -1406,7 +1460,7 @@ msgstr "Bốc thăm Round Robin"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Run Smart RSVP now"
 msgstr "Chạy Smart RSVP ngay"
 
@@ -1422,18 +1476,26 @@ msgstr "Lưu"
 msgid "Save a card to claim your spot"
 msgstr "Lưu thẻ để nhận chỗ của bạn"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
 #: src/components/organisms/StripePaymentEmbed.re.mjs:195
 msgid "Save a different card"
 msgstr "Lưu thẻ khác"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:489
+#: src/components/organisms/PkRSVPSection.re.mjs:913
+msgid "Save capacity"
+msgstr "Lưu sức chứa"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:490
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr "Lưu thẻ"
 
-#: src/components/pages/PkEventPage.re.mjs:671
+#: src/components/pages/PkEventPage.re.mjs:530
+msgid "Save level"
+msgstr "Lưu trình độ"
+
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Save notes"
 msgstr "Lưu ghi chú"
 
@@ -1444,6 +1506,10 @@ msgstr "Lưu hồ sơ"
 #: src/components/organisms/ScoreModal.re.mjs:276
 msgid "Save Score"
 msgstr "Lưu điểm số"
+
+#: src/components/pages/PkEventPage.re.mjs:425
+msgid "Save title"
+msgstr "Lưu tiêu đề"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
@@ -1475,7 +1541,7 @@ msgstr "Đang gửi…"
 msgid "sent"
 msgstr "đã gửi"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Share"
 msgstr "Chia sẻ"
 
@@ -1491,7 +1557,7 @@ msgstr ""
 msgid "Show less"
 msgstr "Thu gọn"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Show location details"
 msgstr "Hiện chi tiết địa điểm"
 
@@ -1523,18 +1589,18 @@ msgstr "BỎ QUA"
 msgid "Skip {0}"
 msgstr "Bỏ qua {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:717
+#: src/components/organisms/PkRSVPSection.re.mjs:741
 msgid "SMART RSVP"
 msgstr "RSVP THÔNG MINH"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1303
+#: src/components/organisms/PkRSVPSection.re.mjs:1375
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "Smart RSVP sẽ chấp nhận {0} trong {1} yêu cầu đang chờ: các yêu cầu đó được "
 "đánh dấu bên dưới."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Smart Waitlist"
 msgstr "Danh sách chờ thông minh"
 
@@ -1543,7 +1609,7 @@ msgstr "Danh sách chờ thông minh"
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1060
+#: src/components/organisms/PkRSVPSection.re.mjs:1132
 msgid "SPREAD"
 msgstr "ĐỘ PHÂN TÁN"
 
@@ -1567,7 +1633,7 @@ msgstr "Vuốt trái để giữ chờ · phải để duyệt"
 msgid "Swipe left to skip · right to invite"
 msgstr "Vuốt trái để bỏ qua · phải để mời"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1254
+#: src/components/organisms/PkRSVPSection.re.mjs:1326
 msgid "Swipe review"
 msgstr "Xem xét bằng vuốt"
 
@@ -1607,6 +1673,10 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "Không thể tải biểu mẫu thẻ. Hãy đóng cửa sổ này và thử lại."
 
+#: src/components/pages/PkEventPage.re.mjs:922
+msgid "The change couldn't be saved. Try again."
+msgstr "Không thể lưu thay đổi. Hãy thử lại."
+
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr ""
@@ -1645,7 +1715,7 @@ msgstr "Ghi chú quá dài."
 msgid "The notification couldn't be sent. Please try again."
 msgstr "Không gửi được thông báo. Vui lòng thử lại."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge {declinedAmount} to your saved card. Save a "
 "different card so they can collect the fee; your spot is held meanwhile."
@@ -1653,7 +1723,7 @@ msgstr ""
 "Người tổ chức không thể thu {declinedAmount} từ thẻ đã lưu của bạn. Hãy lưu "
 "một thẻ khác để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge your saved card. Save a different card so "
 "they can collect the fee; your spot is held meanwhile."
@@ -1661,7 +1731,7 @@ msgstr ""
 "Người tổ chức không thể thu tiền từ thẻ đã lưu của bạn. Hãy lưu một thẻ khác "
 "để họ thu phí; trong lúc đó chỗ của bạn vẫn được giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge {priceStr} to your saved card, but your bank "
 "asked to verify it was you (3-D Secure). Your spot is held meanwhile."
@@ -1670,7 +1740,7 @@ msgstr ""
 "yêu cầu xác minh đúng là bạn (3-D Secure). Trong lúc đó chỗ của bạn vẫn được "
 "giữ."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge your saved card, but your bank asked to verify "
 "it was you (3-D Secure). Your spot is held meanwhile."
@@ -1682,7 +1752,7 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "Không thể xác nhận khoản thanh toán"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:883
+#: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -1690,7 +1760,7 @@ msgstr ""
 "Có người trong danh sách chờ. Nếu bạn rời đi, chỗ của bạn sẽ được nhường cho "
 "người tiếp theo. Bạn có chắc không?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:721
+#: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -1713,7 +1783,7 @@ msgid ""
 "This event has a {amountLabel} fee, so a card is required to hold your spot."
 msgstr "Sự kiện này có phí {amountLabel}, nên cần có thẻ để giữ chỗ cho bạn."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:462
+#: src/components/organisms/EventStickyFooter.re.mjs:463
 msgid ""
 "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
 "organizer charges the fee after the event."
@@ -1763,11 +1833,11 @@ msgstr ""
 "Thao tác này sẽ chuyển sự kiện sang địa điểm khác và đổi lịch cho tất cả "
 "người đã RSVP. Nhấn lại để xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:1175
+#: src/components/pages/PkEventPage.re.mjs:1322
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "Nhà tổ chức này không chấp nhận thẻ {blockedBrandNames}."
 
-#: src/components/pages/PkEventPage.re.mjs:945
+#: src/components/pages/PkEventPage.re.mjs:1088
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -1780,12 +1850,12 @@ msgid "This player"
 msgstr "Người chơi này"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
-#: src/components/organisms/PkRSVPSection.re.mjs:293
+#: src/components/organisms/PkRSVPSection.re.mjs:302
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
 msgstr "Người chơi này chưa liên kết DUPR nên không thể tham gia sự kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
-#: src/components/organisms/PkRSVPSection.re.mjs:295
+#: src/components/organisms/PkRSVPSection.re.mjs:304
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr ""
 "Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện "
@@ -1808,11 +1878,11 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "Thấy bạn rất hợp với trận này."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:982
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "TOP 6 AVG"
 msgstr "TB TOP 6"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:945
+#: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "DUPR sân cao nhất"
 
@@ -1820,7 +1890,7 @@ msgstr "DUPR sân cao nhất"
 msgid "Try again"
 msgstr "Thử lại"
 
-#: src/components/pages/PkEventPage.re.mjs:1064
+#: src/components/pages/PkEventPage.re.mjs:1207
 msgid "uncancel event"
 msgstr "khôi phục sự kiện"
 
@@ -1836,8 +1906,8 @@ msgstr "đã cập nhật chi tiết sự kiện"
 msgid "Upper intermediate and above"
 msgstr "Trung cấp cao trở lên"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Use a different card"
 msgstr "Dùng thẻ khác"
 
@@ -1857,7 +1927,7 @@ msgstr "Dùng thời gian này"
 msgid "View all {totalCountStr} updates"
 msgstr "Xem tất cả {totalCountStr} cập nhật"
 
-#: src/components/pages/PkEventPage.re.mjs:588
+#: src/components/pages/PkEventPage.re.mjs:695
 msgid "View all events at this location"
 msgstr "Xem tất cả sự kiện tại địa điểm này"
 
@@ -1869,7 +1939,7 @@ msgstr "Xem sự kiện"
 msgid "View Full Draws"
 msgstr "Xem bốc thăm đầy đủ"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View less"
 msgstr "Thu gọn"
 
@@ -1881,7 +1951,7 @@ msgstr "Xem cuộc trò chuyện"
 msgid "View message thread with {name}"
 msgstr "Xem cuộc trò chuyện với {name}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View more"
 msgstr "Xem thêm"
 
@@ -1912,7 +1982,7 @@ msgstr "Đang chờ người chơi xác thực thanh toán (3-D Secure)"
 msgid "Waiting for your bank…"
 msgstr "Đang chờ ngân hàng của bạn…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1244
 msgid "Waitlist · {0}"
 msgstr "Danh sách chờ · {0}"
 
@@ -1941,17 +2011,17 @@ msgstr "Bọn mình thiếu một người — bạn tham gia được không?"
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdraw request"
 msgstr "Rút yêu cầu"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "Đang hủy..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1348
+#: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
 msgstr "Sẽ được chấp nhận"
 
@@ -1963,7 +2033,7 @@ msgstr ""
 "Bạn đã từ chối chia sẻ dữ liệu DUPR nên không có gì được liên kết. Hãy đăng "
 "nhập lại và chọn Ủy quyền để liên kết."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "Bạn đã tham gia"
 
@@ -1987,11 +2057,11 @@ msgstr ""
 "thẻ đã lưu. Nhấn Xác nhận và làm theo hướng dẫn của ngân hàng; sau đó thẻ sẽ "
 "bị trừ tiền và vẫn được lưu, đã xác minh, cho các sự kiện tiếp theo."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:335
+#: src/components/organisms/EventStickyFooter.re.mjs:336
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "Đơn vị phát hành thẻ cần bạn xác nhận khoản thanh toán này"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:408
+#: src/components/organisms/EventStickyFooter.re.mjs:409
 msgid "Your card was declined"
 msgstr "Thẻ của bạn bị từ chối"
 
@@ -2003,7 +2073,7 @@ msgstr ""
 "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
 "lại."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
@@ -2012,11 +2082,11 @@ msgstr ""
 "{viewerDuprHi}) thấp hơn mức tối thiểu. Bạn sẽ được đặt vào danh sách chờ "
 "duyệt."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:603
+#: src/components/organisms/EventStickyFooter.re.mjs:604
 msgid "Your request is waiting for the organizer's approval"
 msgstr "Yêu cầu của bạn đang chờ ban tổ chức duyệt"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:460
+#: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid ""
 "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
 "take {refusedBrand} cards. Save a different card to hold your spot; the "
@@ -2106,6 +2176,12 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:180
 #~ msgid "Deposit required to confirm your spot"
 #~ msgstr "Yêu cầu đặt cọc để xác nhận chỗ của bạn"
+
+#: src/components/pages/PkEventPage.re.mjs:1109
+#~ msgid "Editable fields are highlighted below. Click one to edit it."
+#~ msgstr ""
+#~ "Các trường có thể chỉnh sửa được đánh dấu bên dưới. Nhấn vào một trường "
+#~ "để chỉnh sửa."
 
 #: src/components/organisms/ProfileModal.re.mjs:303
 #~ msgid "Email cannot be changed"

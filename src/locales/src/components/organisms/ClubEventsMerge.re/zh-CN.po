@@ -19,20 +19,20 @@ msgid ""
 "first, then undo the merge."
 msgstr "之后已创建了一个与原活动相同的活动。请先取消它，再撤销合并。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "名额"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "关闭"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
@@ -40,20 +40,20 @@ msgstr ""
 "其主办者已有一个与合并后活动相同的活动。请改用另一个活动的标题，或先取消那个"
 "活动。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "合并"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "已合并 {0} 个活动"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "无限制"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr "其中有活动已取消或已合并。请刷新后重试。"
@@ -62,35 +62,35 @@ msgstr "其中有活动已取消或已合并。请刷新后重试。"
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "只有主办者和俱乐部正式会员可以撤销此合并。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "只有俱乐部所有者和正式会员可以合并其活动。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "请至少选择两个要合并的活动。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "已选：{0}"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
 msgstr "其中一个活动已有人被扣款。请先退款，再合并。"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "出现错误，请重试。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "沿用哪个活动的标题和设置"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -98,24 +98,24 @@ msgstr ""
 "合并后的活动沿用其中一个活动的标题、主办者和设置，所有人都会移到它上面。之后"
 "可以撤销。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
 msgstr "这些活动之间有空档。只有时间重叠或紧接着的活动才能合并。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "这些活动的场馆不同。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "这些活动的运动项目不同。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "其中有活动不属于此俱乐部。"
 
@@ -132,15 +132,15 @@ msgstr ""
 "此合并活动之后已被使用（有人加入或离开、有人被扣款、录入了结果或场地有变），"
 "无法拆回。请改为编辑或取消它。"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "时间"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "撤销"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "使用哪个标题和设置？"
 

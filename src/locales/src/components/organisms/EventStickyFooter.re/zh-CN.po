@@ -13,11 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:659
+#: src/components/organisms/EventStickyFooter.re.mjs:669
 msgid "{position} in queue"
 msgstr "队列第 {position} 位"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
 msgstr "需绑定银行卡以保留名额"
 
@@ -43,12 +43,12 @@ msgstr "简介为必填项"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:638
-#: src/components/organisms/EventStickyFooter.re.mjs:761
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
 msgid "Cancellation deadline"
 msgstr "取消截止时间"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:769
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Cancellation deadline passed."
 msgstr "取消截止日期已过。"
 
@@ -57,19 +57,25 @@ msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "取消截止日期已过。请在此页面联系组织者取消。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:456
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+msgid ""
+"Cancellation deadline passed. You joined just now, so you can still leave "
+"for {minutes} min."
+msgstr "取消截止时间已过。你刚刚加入，因此仍可在 {minutes} 分钟内退出。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:457
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
 "{unpaidFee} after the event."
 msgstr ""
 "已绑定卡：{cardLabel}。现在不会扣款：主办方将在活动结束后收取 {unpaidFee}。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:786
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
 msgstr "报名参加"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:782
+#: src/components/organisms/EventStickyFooter.re.mjs:792
 msgid "Claim spot · {0}"
 msgstr "占位 · {0}"
 
@@ -98,7 +104,7 @@ msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个
 msgid "Confirm"
 msgstr "确认"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:366
 msgid "Confirm payment"
 msgstr "确认付款"
 
@@ -119,7 +125,7 @@ msgstr "无法连接 DUPR，请稍后重试。"
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "可在 mydupr.com 或 DUPR 应用中创建"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:824
+#: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "拒绝"
 
@@ -234,7 +240,7 @@ msgstr ""
 msgid "Email is required"
 msgstr "请输入电子邮件"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:263
+#: src/components/organisms/EventStickyFooter.re.mjs:265
 msgid "External event"
 msgstr "外部活动"
 
@@ -255,7 +261,7 @@ msgstr "性别"
 msgid "How other players will see you"
 msgstr "其他球员看到您的方式"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:471
+#: src/components/organisms/EventStickyFooter.re.mjs:472
 msgid ""
 "If you have paid another way, the organizer can approve your request "
 "manually."
@@ -269,23 +275,23 @@ msgstr "中级"
 msgid "Intermediate+"
 msgstr "中级+"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:268
+#: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "在 {externalSource2} 上加入"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Join waitlist"
 msgstr "加入候补名单"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:779
+#: src/components/organisms/EventStickyFooter.re.mjs:789
 msgid "Join waitlist (#{0})"
 msgstr "加入候补名单 (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:483
+#: src/components/organisms/EventStickyFooter.re.mjs:484
 msgid "Join with saved card"
 msgstr "使用已保存的卡加入"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:481
+#: src/components/organisms/EventStickyFooter.re.mjs:482
 msgid "Joining..."
 msgstr "正在加入…"
 
@@ -297,16 +303,16 @@ msgstr "保持您的球员档案准确，为社区提供有用信息。"
 msgid "Last synced"
 msgstr "上次同步"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:882
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "退出活动"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
 msgstr "退出候补名单"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:732
+#: src/components/organisms/EventStickyFooter.re.mjs:742
 msgid "Leaving..."
 msgstr "离开中..."
 
@@ -338,11 +344,11 @@ msgstr "正在关联账号…"
 msgid "Loading DUPR…"
 msgstr "正在加载 DUPR…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:365
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:485
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Loading..."
 msgstr "加载中..."
 
@@ -369,7 +375,7 @@ msgstr "暂不"
 msgid "NR"
 msgstr "无评级"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "On waitlist"
 msgstr "候补中"
 
@@ -379,19 +385,19 @@ msgid ""
 "again."
 msgstr "仅限 DUPR+ 会员参加此活动。请在 DUPR App 中开通 DUPR+ 后再试一次。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:276
+#: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
 msgstr "打开 {externalSource2}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:495
+#: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
 msgstr "支付 {payAmount}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "Payment required to confirm your spot"
 msgstr "需完成付款以确认您的名额"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:599
+#: src/components/organisms/EventStickyFooter.re.mjs:600
 msgid "Pending approval"
 msgstr "待审批"
 
@@ -416,12 +422,12 @@ msgstr ""
 "本赛事成绩将发送至 DUPR，因此只有已关联 DUPR 账号的球员才能参加。在下方关联你"
 "的账号即可加入。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
 msgid "Save a different card"
 msgstr "保存其他银行卡"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:489
+#: src/components/organisms/EventStickyFooter.re.mjs:490
 msgid "Save card"
 msgstr "保存银行卡"
 
@@ -476,7 +482,7 @@ msgstr "活动组织者将看到你已拒绝。如果仍有名额，你之后还
 msgid "The invitation couldn't be declined. Try again."
 msgstr "无法拒绝此邀请，请重试。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge {declinedAmount} to your saved card. Save a "
 "different card so they can collect the fee; your spot is held meanwhile."
@@ -484,7 +490,7 @@ msgstr ""
 "组织者无法从你保存的银行卡扣款 {declinedAmount}。请保存其他银行卡以便收取费"
 "用；在此期间会为你保留名额。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge your saved card. Save a different card so "
 "they can collect the fee; your spot is held meanwhile."
@@ -492,7 +498,7 @@ msgstr ""
 "组织者无法从你保存的银行卡扣款。请保存其他银行卡以便收取费用；在此期间会为你"
 "保留名额。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge {priceStr} to your saved card, but your bank "
 "asked to verify it was you (3-D Secure). Your spot is held meanwhile."
@@ -500,7 +506,7 @@ msgstr ""
 "组织者尝试从你保存的银行卡扣款 {priceStr}，但你的银行要求验证身份（3-D "
 "Secure）。在此期间会为你保留名额。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge your saved card, but your bank asked to verify "
 "it was you (3-D Secure). Your spot is held meanwhile."
@@ -508,13 +514,13 @@ msgstr ""
 "组织者尝试从你保存的银行卡扣款，但你的银行要求验证身份（3-D Secure）。在此期"
 "间会为你保留名额。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:883
+#: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
 msgstr "候补名单中有球员。如果您退出，您的位置将会给下一位。确定吗？"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:462
+#: src/components/organisms/EventStickyFooter.re.mjs:463
 msgid ""
 "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
 "organizer charges the fee after the event."
@@ -538,8 +544,8 @@ msgstr "这是 DUPR+ 活动"
 msgid "Try again"
 msgstr "再试一次"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Use a different card"
 msgstr "使用其他银行卡"
 
@@ -551,13 +557,13 @@ msgstr "无法确认你的 DUPR 账号"
 msgid "We need a few details before you can join this event"
 msgstr "在您参加此活动之前，我们需要一些信息"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdraw request"
 msgstr "撤回申请"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "撤回中..."
 
@@ -567,15 +573,15 @@ msgid ""
 "and choose Authorize to link."
 msgstr "您拒绝共享 DUPR 数据，因此未进行任何关联。请重新登录并选择"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "已报名"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:335
+#: src/components/organisms/EventStickyFooter.re.mjs:336
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "你的发卡行需要你确认这笔付款"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:408
+#: src/components/organisms/EventStickyFooter.re.mjs:409
 msgid "Your card was declined"
 msgstr "你的银行卡被拒绝"
 
@@ -585,11 +591,11 @@ msgid ""
 "back."
 msgstr "此处将不再使用你的 DUPR 评级，自评分选择器将恢复显示。"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:603
+#: src/components/organisms/EventStickyFooter.re.mjs:604
 msgid "Your request is waiting for the organizer's approval"
 msgstr "你的申请正在等待主办方批准"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:460
+#: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid ""
 "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
 "take {refusedBrand} cards. Save a different card to hold your spot; the "

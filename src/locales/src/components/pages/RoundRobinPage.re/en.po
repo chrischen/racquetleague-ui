@@ -17,8 +17,8 @@ msgstr ""
 #~ msgid "{0, plural, one {player} other {players}}"
 #~ msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr ""
 
@@ -45,7 +45,7 @@ msgstr ""
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -58,7 +58,7 @@ msgstr ""
 msgid "$"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr ""
@@ -156,6 +156,10 @@ msgstr ""
 #~ msgid "Auto is adjusting these values — freeze the current mix to adjust them manually. Auto stops adapting for this event."
 #~ msgstr ""
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr ""
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr ""
@@ -164,7 +168,7 @@ msgstr ""
 #~ msgid "Balance teams"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr ""
 
@@ -204,7 +208,7 @@ msgstr ""
 #~ msgid "Check in at least 4 players to start generating matches"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr ""
 
@@ -225,11 +229,11 @@ msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr ""
 
@@ -249,7 +253,7 @@ msgstr ""
 msgid "Court {0} - Editing"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr ""
 
@@ -367,7 +371,7 @@ msgstr ""
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid "Evenly matched games within a skill band. While ratings are still new it mixes players to learn them first, then bands as the rankings settle."
 msgstr ""
 
@@ -375,7 +379,11 @@ msgstr ""
 msgid "Event check-in"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid "Every 2nd round when the checked-in women can mix every court, every 3rd round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid "Everyone rotates: fresh partners and opponents every round, taking the most competitive matchups first until variety forces mixing."
 msgstr ""
 
@@ -391,15 +399,15 @@ msgstr ""
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid "Fresh, varied matchups every round, with each match's teams balanced by skill."
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid "Future rounds have scores entered. Regenerating will delete these scores. Are you sure?"
 msgstr ""
 
@@ -407,15 +415,15 @@ msgstr ""
 msgid "Gender"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
+#: src/components/molecules/DrawGenerator.re.mjs:407
 msgid "Generating…"
 msgstr ""
 
@@ -483,7 +491,7 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr ""
 
@@ -491,7 +499,7 @@ msgstr ""
 msgid "Match style"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
 msgstr ""
 
@@ -499,8 +507,17 @@ msgstr ""
 msgid "Mix players"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
 msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
@@ -515,7 +532,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr ""
 
@@ -523,7 +540,7 @@ msgstr ""
 msgid "New Anti-Team"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr ""
 
@@ -562,6 +579,10 @@ msgstr ""
 #: src/components/organisms/FullScreenRoundView.re.mjs:151
 #~ msgid "Not Playing This Round"
 #~ msgstr ""
+
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid "Now and then the two strongest women play court 1 with the two strongest men, if that makes an even game: every 2nd round with two or more women per court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
@@ -619,7 +640,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid "Players will be divided into similar skill level groups that round-robin with teams balanced by skill."
 msgstr ""
 
@@ -667,11 +688,11 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr ""
 
@@ -687,11 +708,11 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr ""
 
@@ -707,13 +728,13 @@ msgstr ""
 msgid "Rotate skill bands together"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr ""
 
@@ -721,11 +742,11 @@ msgstr ""
 msgid "Round Robin Tournament"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr ""
 
@@ -766,7 +787,7 @@ msgstr ""
 #~ msgid "Seed from {0} ratings"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr ""
 
@@ -810,11 +831,11 @@ msgstr ""
 #~ msgid "Starts with varied, balanced matchups to calibrate ratings, then shifts to competitive skill-banded play as rankings settle."
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr ""
 
@@ -867,7 +888,7 @@ msgstr ""
 msgid "These values are following the ratings automatically. Freeze the current mix to adjust them by hand — it will stop adapting for this event."
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr ""
 
@@ -875,12 +896,12 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr ""
 

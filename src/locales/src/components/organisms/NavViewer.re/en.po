@@ -34,6 +34,14 @@ msgstr ""
 #~ msgid "My Events"
 #~ msgstr ""
 
+#: src/components/organisms/NavViewer.re.mjs:72
+msgid "Privacy Policy"
+msgstr ""
+
 #: src/components/organisms/NavViewer.re.mjs:77
 #~ msgid "Settings"
 #~ msgstr ""
+
+#: src/components/organisms/NavViewer.re.mjs:78
+msgid "Support"
+msgstr ""

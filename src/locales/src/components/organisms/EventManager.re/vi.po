@@ -17,8 +17,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -26,7 +26,7 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} không thể được xếp sân"
 
-#: src/components/organisms/EventManager.re.mjs:2187
+#: src/components/organisms/EventManager.re.mjs:2311
 msgid ""
 "{0} deleted matches are more than 7 days old, so they stay on the server and "
 "in ratings."
@@ -34,7 +34,7 @@ msgstr ""
 "{0} trận đã xóa cũ hơn 7 ngày, nên vẫn được giữ trên máy chủ và trong điểm "
 "xếp hạng."
 
-#: src/components/organisms/EventManager.re.mjs:2192
+#: src/components/organisms/EventManager.re.mjs:2316
 msgid ""
 "{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
 "there. Only the event's owner can do that; this device tries again at its "
@@ -44,7 +44,7 @@ msgstr ""
 "được rút khỏi đó. Chỉ chủ sở hữu sự kiện mới có thể làm việc này; thiết bị "
 "này sẽ thử lại ở lần đồng bộ tiếp theo."
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "{0} deleted matches to remove from the server"
 msgstr "{0} trận đã xóa cần gỡ khỏi máy chủ"
 
@@ -82,6 +82,10 @@ msgstr "{0} lại ngồi ngoài"
 msgid "{0} sits out two rounds running — there are more players than seats"
 msgstr "{0} ngồi ngoài hai vòng liên tiếp — số người chơi nhiều hơn số chỗ"
 
+#: src/components/molecules/SolverWarnings.re.mjs:50
+msgid "{0} team up without a woman: not enough women to mix this court"
+msgstr "{0} ghép đội không có nữ: không đủ nữ để ghép đôi nam nữ ở sân này"
+
 #: src/components/molecules/SolverWarnings.re.mjs:57
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} được đánh dấu là bắt buộc nhưng không có chỗ trống"
@@ -91,7 +95,7 @@ msgstr "{0} được đánh dấu là bắt buộc nhưng không có chỗ trố
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -104,7 +108,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "$"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "1 deleted match to remove from the server"
 msgstr "1 trận đã xóa cần gỡ khỏi máy chủ"
 
@@ -112,7 +116,7 @@ msgstr "1 trận đã xóa cần gỡ khỏi máy chủ"
 msgid "A deleted match"
 msgstr "Một trận đã xoá"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "VÒNG ĐANG DIỄN RA"
@@ -157,7 +161,7 @@ msgstr "Điều chỉnh hạt giống người chơi"
 msgid "Advance to Next Round"
 msgstr "Tiến lên vòng tiếp theo"
 
-#: src/components/organisms/EventManager.re.mjs:2937
+#: src/components/organisms/EventManager.re.mjs:3070
 msgid "Advance to Round {0}"
 msgstr "Tiến lên vòng {0}"
 
@@ -173,7 +177,7 @@ msgstr "Alex Johnson"
 msgid "All checked-in players are already in this round"
 msgstr "Tất cả người chơi đã check-in đều ở trong vòng này"
 
-#: src/components/organisms/EventManager.re.mjs:2766
+#: src/components/organisms/EventManager.re.mjs:2896
 msgid "all up to date"
 msgstr "đã cập nhật"
 
@@ -189,11 +193,15 @@ msgstr "Các đội phản"
 msgid "Any mix is fine"
 msgstr "Mọi tổ hợp đều được"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "Vòng đôi nam nữ tự động"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "Tránh lặp lại gần đây"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "Vòng Robin Cân Bằng"
 
@@ -223,15 +231,15 @@ msgstr "Đang hiệu chỉnh"
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:486
+#: src/components/organisms/EventManager.re.mjs:488
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/EventManager.re.mjs:540
+#: src/components/organisms/EventManager.re.mjs:542
 msgid "Changes aren't being saved"
 msgstr "Các thay đổi chưa được lưu"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "Bốc thăm round-robin cổ điển"
 
@@ -255,11 +263,11 @@ msgstr "Đóng màn hình tự check-in"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "Thi đấu"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "Cạnh tranh+"
 
@@ -267,7 +275,7 @@ msgstr "Cạnh tranh+"
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/organisms/EventManager.re.mjs:366
+#: src/components/organisms/EventManager.re.mjs:368
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
@@ -296,7 +304,7 @@ msgstr "SÂN {0}"
 msgid "Court {0} - Editing"
 msgstr "Sân {0} - Đang chỉnh sửa"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "Các sân:"
 
@@ -332,19 +340,19 @@ msgstr "Tùy chỉnh"
 msgid "Customize from here"
 msgstr "Tùy chỉnh từ đây"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: OFF"
 msgstr "Gỡ lỗi: TẮT"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: ON"
 msgstr "Gỡ lỗi: BẬT"
 
-#: src/components/organisms/EventManager.re.mjs:493
+#: src/components/organisms/EventManager.re.mjs:495
 msgid "Delete all data"
 msgstr "Xóa tất cả dữ liệu"
 
-#: src/components/organisms/EventManager.re.mjs:422
+#: src/components/organisms/EventManager.re.mjs:424
 msgid "Delete all saved event data?"
 msgstr "Xóa tất cả dữ liệu sự kiện đã lưu?"
 
@@ -374,9 +382,9 @@ msgstr "Xóa trận đấu này?"
 msgid "Deterministic"
 msgstr "Xác định"
 
-#: src/components/organisms/EventManager.re.mjs:305
-#: src/components/organisms/EventManager.re.mjs:578
-#: src/components/organisms/EventManager.re.mjs:2839
+#: src/components/organisms/EventManager.re.mjs:307
+#: src/components/organisms/EventManager.re.mjs:580
+#: src/components/organisms/EventManager.re.mjs:2971
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
@@ -431,7 +439,7 @@ msgstr "Nhập tên đội"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "Điểm số bằng nhau — trận này sẽ được ghi nhận là hòa"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -444,7 +452,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "Check-in sự kiện"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -452,13 +460,13 @@ msgstr ""
 "Mọi người luân phiên: đối tác và đối thủ mới mỗi vòng, ưu tiên các trận đấu "
 "cạnh tranh nhất trước cho đến khi sự đa dạng buộc phải pha trộn."
 
-#: src/components/organisms/EventManager.re.mjs:480
+#: src/components/organisms/EventManager.re.mjs:482
 msgid "Everything stored on this device is already synced to the server."
 msgstr "Mọi thứ được lưu trên thiết bị này đã được đồng bộ lên máy chủ."
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3281
+#: src/components/organisms/EventManager.re.mjs:3417
 msgid "Export History"
 msgstr "Xuất lịch sử"
 
@@ -470,10 +478,6 @@ msgstr "Dự phòng: {0} được ghép cặp ngoài nhóm của họ"
 msgid "Fallback: {0} share a court despite an avoid rule"
 msgstr "Dự phòng: {0} cùng sân dù có quy tắc tránh"
 
-#: src/components/molecules/SolverWarnings.re.mjs:50
-msgid "Fallback: {0} team up without a woman in a mixed round"
-msgstr "Dự phòng: {0} cùng đội mà không có phụ nữ trong vòng hỗn hợp"
-
 #: src/components/organisms/PlayerSettingsModal.re.mjs:136
 msgid "Female"
 msgstr "Nữ"
@@ -482,11 +486,11 @@ msgstr "Nữ"
 msgid "Free"
 msgstr "Miễn phí"
 
-#: src/components/organisms/EventManager.re.mjs:558
+#: src/components/organisms/EventManager.re.mjs:560
 msgid "Free up space"
 msgstr "Giải phóng dung lượng"
 
-#: src/components/organisms/EventManager.re.mjs:314
+#: src/components/organisms/EventManager.re.mjs:316
 msgid "Free Up Space"
 msgstr "Giải Phóng Dung Lượng"
 
@@ -494,7 +498,7 @@ msgstr "Giải Phóng Dung Lượng"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "Trận đấu mới quyết định cách chia đội; chia đội có thể không đều"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
@@ -502,11 +506,11 @@ msgstr ""
 "Các trận đấu mới mẻ, đa dạng mỗi vòng, với đội mỗi trận được cân bằng theo "
 "kỹ năng."
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "Xem Toàn Màn Hình"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -518,16 +522,16 @@ msgstr ""
 msgid "Gender"
 msgstr "Giới tính"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "Tạo"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "Tạo bốc thăm"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/molecules/DrawGenerator.re.mjs:407
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Generating…"
 msgstr "Đang tạo…"
 
@@ -552,7 +556,7 @@ msgstr "Tên khách (mỗi tên một dòng)"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "Gặp sự cố khi quét mã? Hãy thử tìm sự kiện từ trang câu lạc bộ."
 
-#: src/components/organisms/EventManager.re.mjs:3317
+#: src/components/organisms/EventManager.re.mjs:3453
 msgid "Help"
 msgstr "Trợ giúp"
 
@@ -562,7 +566,7 @@ msgstr "Nhập"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3291
+#: src/components/organisms/EventManager.re.mjs:3427
 msgid "Import History"
 msgstr "Nhập lịch sử"
 
@@ -622,7 +626,7 @@ msgstr "Nam"
 msgid "Manage teams"
 msgstr "Quản lý đội"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr "trận đấu"
@@ -631,7 +635,7 @@ msgstr "trận đấu"
 msgid "Match style"
 msgstr "Hình thức trận đấu"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "trận đấu"
@@ -648,9 +652,18 @@ msgstr "Trận cần nhập"
 msgid "Mix players"
 msgstr "Pha trộn người chơi"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "Hỗn hợp"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "Hỗn hợp · {mixedOfTotal}/{courtTotal} sân"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "Sân đầu hỗn hợp"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -664,7 +677,7 @@ msgstr "mu"
 msgid "Name"
 msgstr "Tên"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "Cần {0} người chơi cho {1} {courtText}. Hiện có {2} đã check-in."
 
@@ -672,7 +685,7 @@ msgstr "Cần {0} người chơi cho {1} {courtText}. Hiện có {2} đã check-
 msgid "New Anti-Team"
 msgstr "Đội phản mới"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "Seed mới — tạo ra các trận đấu khác nhau"
 
@@ -708,7 +721,7 @@ msgstr "Chưa có đội"
 msgid "Not paid"
 msgstr "Chưa thanh toán"
 
-#: src/components/organisms/EventManager.re.mjs:345
+#: src/components/organisms/EventManager.re.mjs:347
 msgid "Not saved"
 msgstr "Chưa lưu"
 
@@ -724,11 +737,22 @@ msgstr "Chưa gửi"
 msgid "Not waited for: the matches after it are sent."
 msgstr "Không chờ trận này: các trận sau nó vẫn được gửi."
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"Thỉnh thoảng hai nữ mạnh nhất chơi ở sân 1 cùng hai nam mạnh nhất, nếu điều "
+"đó tạo ra trận đấu cân sức: cứ 2 vòng một lần khi có từ hai nữ trở lên mỗi "
+"sân đã điểm danh, nếu không thì cứ 3 vòng một lần. Các sân còn lại được bốc "
+"như thường lệ."
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "Tắt"
 
-#: src/components/organisms/EventManager.re.mjs:866
+#: src/components/organisms/EventManager.re.mjs:868
 msgid ""
 "Only the event's owner and its club's full members can sync its results."
 msgstr ""
@@ -759,12 +783,12 @@ msgstr "Mở camera điện thoại, quét mã này và tham gia sự kiện."
 msgid "Opponent variety"
 msgstr "Đa dạng đối thủ"
 
-#: src/components/organisms/EventManager.re.mjs:2835
+#: src/components/organisms/EventManager.re.mjs:2967
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 "Trình tối ưu không khả dụng — đã dùng ghép cặp tiêu chuẩn cho lịch này."
 
-#: src/components/organisms/EventManager.re.mjs:450
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Other events on this device"
 msgstr "Các sự kiện khác trên thiết bị này"
 
@@ -815,7 +839,7 @@ msgid "Players start on their global rating across all clubs."
 msgstr ""
 "Người chơi bắt đầu với xếp hạng toàn cầu của họ trên tất cả các câu lạc bộ."
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -823,7 +847,7 @@ msgstr ""
 "Người chơi sẽ được chia thành các nhóm trình độ tương tự theo hình thức "
 "round-robin với các đội cân bằng theo kỹ năng."
 
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Preparing optimizer…"
 msgstr "Đang chuẩn bị trình tối ưu…"
 
@@ -843,7 +867,7 @@ msgstr "Vòng trước"
 msgid "Print"
 msgstr "In"
 
-#: src/components/organisms/EventManager.re.mjs:2723
+#: src/components/organisms/EventManager.re.mjs:2853
 msgid "Print Draws"
 msgstr "In Bảng Đấu"
 
@@ -875,7 +899,7 @@ msgstr ""
 msgid "Rebalance match"
 msgstr "Cân bằng lại trận đấu"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "Cân bằng lại vòng này với người chơi hiện tại"
 
@@ -883,7 +907,7 @@ msgstr "Cân bằng lại vòng này với người chơi hiện tại"
 msgid "refused"
 msgstr "bị từ chối"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "Tái tạo vòng?"
 
@@ -899,15 +923,15 @@ msgstr "Thay thế người chơi"
 msgid "Replacing:"
 msgstr "Đang thay thế:"
 
-#: src/components/organisms/EventManager.re.mjs:3300
+#: src/components/organisms/EventManager.re.mjs:3436
 msgid "Reset Storage"
 msgstr "Đặt lại bộ nhớ"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "Đặt lại vòng này với tất cả người chơi đã check-in"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "Đặt lại vòng này với các cặp nam nữ hỗn hợp"
 
@@ -915,7 +939,7 @@ msgstr "Đặt lại vòng này với các cặp nam nữ hỗn hợp"
 msgid "Reset to preset"
 msgstr "Đặt lại về cài đặt sẵn"
 
-#: src/components/organisms/EventManager.re.mjs:570
+#: src/components/organisms/EventManager.re.mjs:572
 msgid "Retry"
 msgstr "Thử lại"
 
@@ -923,22 +947,22 @@ msgstr "Thử lại"
 msgid "Rotate skill bands together"
 msgstr "Xoay nhóm kỹ năng cùng nhau"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "Vòng {0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "Vòng tròn"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "Round-Robin"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "Round-Robin với các đội cân bằng theo kỹ năng."
 
@@ -978,11 +1002,11 @@ msgstr "Lưu điều chỉnh hạt giống"
 msgid "Save Team"
 msgstr "Lưu đội"
 
-#: src/components/organisms/EventManager.re.mjs:359
+#: src/components/organisms/EventManager.re.mjs:361
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/components/organisms/EventManager.re.mjs:353
+#: src/components/organisms/EventManager.re.mjs:355
 msgid "Saving…"
 msgstr "Đang lưu…"
 
@@ -998,11 +1022,11 @@ msgstr ""
 "Chỉ gồm các trận đã ghi điểm và điều chỉnh xếp hạng. Dán nội dung này vào "
 "Nhập lịch sử trên thiết bị khác."
 
-#: src/components/organisms/EventManager.re.mjs:2678
+#: src/components/organisms/EventManager.re.mjs:2808
 msgid "Scores Synced!"
 msgstr "Điểm số đã được đồng bộ!"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "Hạt giống:"
 
@@ -1062,7 +1086,7 @@ msgstr "Đã bỏ qua, đã có ở đây"
 msgid "Skipped, players not in this event"
 msgstr "Đã bỏ qua, người chơi không thuộc sự kiện này"
 
-#: src/components/organisms/EventManager.re.mjs:2301
+#: src/components/organisms/EventManager.re.mjs:2425
 msgid ""
 "Some edited matches are more than 7 days old and can no longer be changed, "
 "so the server keeps their original result."
@@ -1078,31 +1102,31 @@ msgstr "Một số quy tắc đã phải linh hoạt để lấp đầy các sâ
 msgid "Something changed. Reload and try again."
 msgstr "Có thay đổi. Hãy tải lại và thử lại."
 
-#: src/components/organisms/EventManager.re.mjs:3264
+#: src/components/organisms/EventManager.re.mjs:3400
 msgid "Sports Event Draws"
 msgstr "Kết Quả Sự Kiện Thể Thao"
 
-#: src/components/organisms/EventManager.re.mjs:283
+#: src/components/organisms/EventManager.re.mjs:285
 msgid "Storage Almost Full"
 msgstr "Bộ Nhớ Gần Đầy"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "chiến lược"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "Chiến lược:"
 
-#: src/components/organisms/EventManager.re.mjs:2690
+#: src/components/organisms/EventManager.re.mjs:2820
 msgid "Sync Failed"
 msgstr "Đồng bộ thất bại"
 
-#: src/components/organisms/EventManager.re.mjs:2654
+#: src/components/organisms/EventManager.re.mjs:2784
 msgid "Sync Scores"
 msgstr "Đồng bộ điểm số"
 
-#: src/components/organisms/EventManager.re.mjs:2760
+#: src/components/organisms/EventManager.re.mjs:2890
 msgid "synced"
 msgstr "đã đồng bộ"
 
@@ -1110,7 +1134,7 @@ msgstr "đã đồng bộ"
 msgid "Synced scores from this event are sent to DUPR."
 msgstr "Tỉ số đã đồng bộ của sự kiện này được gửi tới DUPR."
 
-#: src/components/organisms/EventManager.re.mjs:2666
+#: src/components/organisms/EventManager.re.mjs:2796
 msgid "Syncing... {0}%"
 msgstr "Đang đồng bộ... {0}%"
 
@@ -1181,11 +1205,11 @@ msgstr ""
 "Các giá trị này đang tự động theo xếp hạng. Hãy cố định cách phân chia hiện "
 "tại để điều chỉnh thủ công — hệ thống sẽ ngừng thích ứng cho sự kiện này."
 
-#: src/components/organisms/EventManager.re.mjs:778
+#: src/components/organisms/EventManager.re.mjs:780
 msgid "this club"
 msgstr "câu lạc bộ này"
 
-#: src/components/organisms/EventManager.re.mjs:429
+#: src/components/organisms/EventManager.re.mjs:431
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1199,11 +1223,11 @@ msgstr ""
 msgid "This event isn't marked as a DUPR event."
 msgstr "Sự kiện này không được đánh dấu là sự kiện DUPR."
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "Điều này sẽ xóa tất cả các vòng tiếp theo và tạo trận đấu mới"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
@@ -1211,7 +1235,7 @@ msgstr ""
 "Các điểm số đó chưa đến được máy chủ. Hãy đồng bộ sự kiện này trước khi xóa, "
 "nếu không chúng sẽ bị mất."
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1223,7 +1247,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "Dải trình độ hẹp"
 
-#: src/components/organisms/EventManager.re.mjs:2762
+#: src/components/organisms/EventManager.re.mjs:2892
 msgid "to sync"
 msgstr "cần đồng bộ"
 
@@ -1235,20 +1259,20 @@ msgstr "Bảng Đấu Giải Đấu"
 msgid "Undo"
 msgstr "Hoàn tác"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:439
 msgid "Unsynced scores in this event"
 msgstr "Điểm số chưa đồng bộ trong sự kiện này"
 
-#: src/components/organisms/EventManager.re.mjs:463
+#: src/components/organisms/EventManager.re.mjs:465
 msgid "Unsynced scores in those events"
 msgstr "Điểm số chưa đồng bộ trong các sự kiện đó"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "Cập nhật các vòng tiếp theo"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "Cập nhật các vòng bên dưới"
 
@@ -1297,7 +1321,7 @@ msgstr "Đã rút khỏi DUPR."
 msgid "withdrew {0}"
 msgstr "đã rút {0}"
 
-#: src/components/organisms/EventManager.re.mjs:522
+#: src/components/organisms/EventManager.re.mjs:524
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1306,7 +1330,7 @@ msgstr ""
 "dùng cửa sổ riêng tư, hãy chuyển sang cửa sổ thường; nếu không, hãy cho phép "
 "dữ liệu trang web và tải lại."
 
-#: src/components/organisms/EventManager.re.mjs:525
+#: src/components/organisms/EventManager.re.mjs:527
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
@@ -1314,7 +1338,7 @@ msgstr ""
 "Trình duyệt của bạn đã hết dung lượng lưu trữ. Hãy xóa dữ liệu sự kiện cũ để "
 "giải phóng dung lượng, rồi thử lại."
 
-#: src/components/organisms/EventManager.re.mjs:528
+#: src/components/organisms/EventManager.re.mjs:530
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1322,7 +1346,7 @@ msgstr ""
 "Trình duyệt của bạn từ chối lưu sự kiện này. Hãy tải lại trang hoặc thử lại "
 "— nếu vẫn thất bại, tránh làm mới trang cho đến khi điểm số được đồng bộ."
 
-#: src/components/organisms/EventManager.re.mjs:290
+#: src/components/organisms/EventManager.re.mjs:292
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1387,10 +1411,22 @@ msgstr ""
 #~ "thanh trượt nào sẽ chuyển sự kiện này sang hỗn hợp tùy chỉnh. Thời gian "
 #~ "thi đấu công bằng và luân phiên luôn được áp dụng và không thể giảm xuống."
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "Mỗi vòng thứ 2 khi số nữ đã điểm danh đủ ghép mọi sân, mỗi vòng thứ 3 khi "
+#~ "chỉ đủ ghép sân đầu. Các sân được ghép từ sân 1 trở xuống."
+
 #: src/components/organisms/EventManager.re.mjs:394
 #, fuzzy
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr "Mọi thứ được lưu trên thiết bị này đã được đồng bộ lên máy chủ."
+
+#: src/components/molecules/SolverWarnings.re.mjs:50
+#~ msgid "Fallback: {0} team up without a woman in a mixed round"
+#~ msgstr "Dự phòng: {0} cùng đội mà không có phụ nữ trong vòng hỗn hợp"
 
 #: src/components/organisms/FullScreenRoundView.re.mjs:151
 #~ msgid "Not Playing This Round"

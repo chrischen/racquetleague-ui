@@ -13,11 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:659
+#: src/components/organisms/EventStickyFooter.re.mjs:669
 msgid "{position} in queue"
 msgstr "อันดับ {position} ในคิว"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
 msgstr "ต้องมีบัตรเพื่อจองสิทธิ์ของคุณ"
 
@@ -43,12 +43,12 @@ msgstr "กรุณากรอกประวัติย่อ"
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:638
-#: src/components/organisms/EventStickyFooter.re.mjs:761
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
 msgid "Cancellation deadline"
 msgstr "กำหนดเวลายกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:769
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Cancellation deadline passed."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว"
 
@@ -57,7 +57,13 @@ msgid ""
 "Cancellation deadline passed. Contact the organizer on this page to cancel."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว ติดต่อผู้จัดงานที่หน้านี้เพื่อยกเลิก"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:456
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+msgid ""
+"Cancellation deadline passed. You joined just now, so you can still leave "
+"for {minutes} min."
+msgstr "เลยกำหนดเวลายกเลิกแล้ว แต่คุณเพิ่งเข้าร่วม จึงยังออกได้ภายใน {minutes} นาที"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:457
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
 "{unpaidFee} after the event."
@@ -65,12 +71,12 @@ msgstr ""
 "บัตรที่บันทึกไว้: {cardLabel} ยังไม่มีการเรียกเก็บเงินตอนนี้ ผู้จัดจะเรียกเก็บ {unpaidFee} "
 "หลังจบกิจกรรม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:786
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
 msgstr "จองที่"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:782
+#: src/components/organisms/EventStickyFooter.re.mjs:792
 msgid "Claim spot · {0}"
 msgstr "จองสปอต · {0}"
 
@@ -99,7 +105,7 @@ msgstr "กรอกข้อมูลโปรไฟล์ให้ครบก
 msgid "Confirm"
 msgstr "ยืนยัน"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:366
 msgid "Confirm payment"
 msgstr "ยืนยันการชำระเงิน"
 
@@ -120,7 +126,7 @@ msgstr "เชื่อมต่อ DUPR ไม่ได้ กรุณาล�
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "สร้างบัญชีได้ที่ mydupr.com หรือในแอป DUPR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:824
+#: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "ปฏิเสธ"
 
@@ -235,7 +241,7 @@ msgstr "ที่อยู่อีเมลนี้ไม่ว่าง ก�
 msgid "Email is required"
 msgstr "ต้องกรอกอีเมล"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:263
+#: src/components/organisms/EventStickyFooter.re.mjs:265
 msgid "External event"
 msgstr "กิจกรรมภายนอก"
 
@@ -256,7 +262,7 @@ msgstr "เพศ"
 msgid "How other players will see you"
 msgstr "สิ่งที่ผู้เล่นคนอื่นจะเห็น"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:471
+#: src/components/organisms/EventStickyFooter.re.mjs:472
 msgid ""
 "If you have paid another way, the organizer can approve your request "
 "manually."
@@ -270,23 +276,23 @@ msgstr "ระดับกลาง"
 msgid "Intermediate+"
 msgstr "ระดับกลาง+"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:268
+#: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "เข้าร่วมผ่าน {externalSource2}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Join waitlist"
 msgstr "เข้าร่วมรายการรอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:779
+#: src/components/organisms/EventStickyFooter.re.mjs:789
 msgid "Join waitlist (#{0})"
 msgstr "เข้าร่วมรายชื่อคอย (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:483
+#: src/components/organisms/EventStickyFooter.re.mjs:484
 msgid "Join with saved card"
 msgstr "เข้าร่วมด้วยบัตรที่บันทึกไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:481
+#: src/components/organisms/EventStickyFooter.re.mjs:482
 msgid "Joining..."
 msgstr "กำลังเข้าร่วม..."
 
@@ -298,16 +304,16 @@ msgstr "รักษาโปรไฟล์นักกีฬาของคุ
 msgid "Last synced"
 msgstr "ซิงค์ล่าสุด"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:882
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
 msgstr "ออกจากรายชื่อรอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:732
+#: src/components/organisms/EventStickyFooter.re.mjs:742
 msgid "Leaving..."
 msgstr "กำลังออก..."
 
@@ -339,11 +345,11 @@ msgstr "กำลังเชื่อมต่อบัญชีของคุ
 msgid "Loading DUPR…"
 msgstr "กำลังโหลด DUPR…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:365
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:485
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
@@ -370,7 +376,7 @@ msgstr "ไม่ใช่ตอนนี้"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "On waitlist"
 msgstr "อยู่ในรายชื่อรอ"
 
@@ -381,19 +387,19 @@ msgid ""
 msgstr ""
 "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมอีเวนต์นี้ได้ สมัคร DUPR+ ในแอป DUPR แล้วลองอีกครั้ง"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:276
+#: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
 msgstr "เปิด {externalSource2}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:495
+#: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
 msgstr "ชำระ {payAmount}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "Payment required to confirm your spot"
 msgstr "ต้องชำระเงินเพื่อยืนยันที่นั่งของคุณ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:599
+#: src/components/organisms/EventStickyFooter.re.mjs:600
 msgid "Pending approval"
 msgstr "รอการอนุมัติ"
 
@@ -418,12 +424,12 @@ msgstr ""
 "ผลการแข่งขันจากอีเวนต์นี้จะถูกส่งไปยัง DUPR ดังนั้นเฉพาะผู้เล่นที่เชื่อมต่อบัญชี DUPR "
 "แล้วจึงจะเข้าร่วมได้ เชื่อมต่อบัญชีของคุณด้านล่าง แล้วคุณก็พร้อมเข้าร่วม"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
 msgid "Save a different card"
 msgstr "บันทึกบัตรใบอื่น"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:489
+#: src/components/organisms/EventStickyFooter.re.mjs:490
 msgid "Save card"
 msgstr "บันทึกบัตร"
 
@@ -479,7 +485,7 @@ msgstr "ผู้จัดงานจะเห็นว่าคุณปฏิ
 msgid "The invitation couldn't be declined. Try again."
 msgstr "ไม่สามารถปฏิเสธคำเชิญนี้ได้ ลองอีกครั้ง"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge {declinedAmount} to your saved card. Save a "
 "different card so they can collect the fee; your spot is held meanwhile."
@@ -487,7 +493,7 @@ msgstr ""
 "ผู้จัดไม่สามารถเรียกเก็บ {declinedAmount} จากบัตรที่คุณบันทึกไว้ได้ "
 "กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge your saved card. Save a different card so "
 "they can collect the fee; your spot is held meanwhile."
@@ -495,7 +501,7 @@ msgstr ""
 "ผู้จัดไม่สามารถเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ได้ "
 "กรุณาบันทึกบัตรใบอื่นเพื่อให้เรียกเก็บค่าธรรมเนียมได้ ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge {priceStr} to your saved card, but your bank "
 "asked to verify it was you (3-D Secure). Your spot is held meanwhile."
@@ -503,7 +509,7 @@ msgstr ""
 "ผู้จัดพยายามเรียกเก็บ {priceStr} จากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D "
 "Secure) ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge your saved card, but your bank asked to verify "
 "it was you (3-D Secure). Your spot is held meanwhile."
@@ -511,13 +517,13 @@ msgstr ""
 "ผู้จัดพยายามเรียกเก็บเงินจากบัตรที่คุณบันทึกไว้ แต่ธนาคารของคุณขอให้ยืนยันตัวตน (3-D Secure) "
 "ระหว่างนี้ที่นั่งของคุณถูกจองไว้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:883
+#: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
 msgstr "มีผู้เล่นในรายชื่อคอย ถ้าคุณออก ที่ของคุณจะถูกให้กับคนถัดไป คุณแน่ใจหรือไม่?"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:462
+#: src/components/organisms/EventStickyFooter.re.mjs:463
 msgid ""
 "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
 "organizer charges the fee after the event."
@@ -541,8 +547,8 @@ msgstr "นี่คืออีเวนต์ DUPR+"
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Use a different card"
 msgstr "ใช้บัตรอื่น"
 
@@ -554,13 +560,13 @@ msgstr "ไม่สามารถยืนยันบัญชี DUPR ขอ
 msgid "We need a few details before you can join this event"
 msgstr "เราต้องการข้อมูลบางอย่างก่อนที่คุณจะเข้าร่วมกิจกรรมนี้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdraw request"
 msgstr "ยกเลิกคำขอ"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "กำลังยกเลิก..."
 
@@ -572,15 +578,15 @@ msgstr ""
 "คุณปฏิเสธการแชร์ข้อมูล DUPR ของคุณ จึงไม่มีการเชื่อมโยงใดๆ ลงชื่อเข้าใช้อีกครั้งและเลือก "
 "\"อนุญาต\" เพื่อเชื่อมโยง"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "คุณเข้าร่วมแล้ว"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:335
+#: src/components/organisms/EventStickyFooter.re.mjs:336
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "ผู้ออกบัตรของคุณต้องการให้คุณยืนยันการชำระเงินนี้"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:408
+#: src/components/organisms/EventStickyFooter.re.mjs:409
 msgid "Your card was declined"
 msgstr "บัตรของคุณถูกปฏิเสธ"
 
@@ -590,11 +596,11 @@ msgid ""
 "back."
 msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ของคุณที่นี่ และตัวเลือกประเมินเรตติ้งด้วยตนเองจะกลับมา"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:603
+#: src/components/organisms/EventStickyFooter.re.mjs:604
 msgid "Your request is waiting for the organizer's approval"
 msgstr "คำขอของคุณกำลังรอการอนุมัติจากผู้จัด"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:460
+#: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid ""
 "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
 "take {refusedBrand} cards. Save a different card to hold your spot; the "

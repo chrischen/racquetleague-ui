@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 00:22+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:321
+msgid "Conservative rating used for standings"
+msgstr "เรตติงแบบระมัดระวังที่ใช้สำหรับตารางอันดับ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:340
+msgid "displayed rating"
+msgstr "เรตติงที่แสดง"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid ""
+"Displayed rating {displayedText}, calculated from skill estimate {muText} "
+"minus uncertainty adjustment {adjustmentText}. Maximum inactivity "
+"uncertainty would lower the displayed rating to {maxPenaltyText}."
+msgstr ""
+"เรตติงที่แสดง {displayedText} คำนวณจากค่าประเมินฝีมือ {muText} "
+"ลบด้วยค่าปรับความไม่แน่นอน {adjustmentText} หากไม่ได้ลงแข่งจนความไม่แน่นอนสูงสุด "
+"เรตติงที่แสดงจะลดลงเหลือ {maxPenaltyText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:565
+msgid ""
+"During inactivity, uncertainty can increase and move the displayed rating "
+"toward the max uncertainty marker. Playing rated matches reduces that "
+"uncertainty again."
+msgstr ""
+"ในช่วงที่ไม่ได้ลงแข่ง "
+"ความไม่แน่นอนอาจเพิ่มขึ้นและดึงเรตติงที่แสดงเข้าใกล้เครื่องหมายความไม่แน่นอนสูงสุด "
+"การลงแข่งแบบมีเรตติงจะช่วยลดความไม่แน่นอนอีกครั้ง"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:277
+msgid "Est. DUPR"
+msgstr "DUPR โดยประมาณ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:367
+msgid "Est. DUPR {duprLabelText}"
+msgstr "DUPR โดยประมาณ {duprLabelText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:207
+msgid "Estimated DUPR {duprSummaryText} corresponds to the skill estimate."
+msgstr "DUPR โดยประมาณ {duprSummaryText} สอดคล้องกับค่าประเมินฝีมือ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:539
+msgid "How this rating works"
+msgstr "เรตติงนี้ทำงานอย่างไร"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:393
+msgid ""
+"If you stop competing, your rating will decay back to a maximum of this point"
+msgstr "หากคุณหยุดลงแข่ง เรตติงของคุณจะลดลงได้มากที่สุดถึงจุดนี้"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:316
+msgid "League rating"
+msgstr "เรตติงลีก"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:385
+msgid "Max uncertainty {maxPenaltyText}"
+msgstr "ความไม่แน่นอนสูงสุด {maxPenaltyText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:49
+msgid "New estimate"
+msgstr "ค่าประเมินใหม่"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:244
+msgid "Not synced"
+msgstr "ยังไม่ซิงค์"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:220
+msgid "NR"
+msgstr "NR"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:290
+msgid "Official DUPR"
+msgstr "DUPR อย่างเป็นทางการ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:211
+msgid "OpenSkill sigma {sigmaText}."
+msgstr "ค่าซิกมา OpenSkill {sigmaText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:259
+msgid "provisional"
+msgstr "ชั่วคราว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:229
+msgid "Provisional"
+msgstr "ชั่วคราว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:431
+msgid "Rating uncertainty"
+msgstr "ความไม่แน่นอนของเรตติง"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:255
+msgid "Singles {singlesText}"
+msgstr "เดี่ยว {singlesText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:503
+msgid "Skill estimate"
+msgstr "ค่าประเมินฝีมือ"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:237
+msgid "Synced"
+msgstr "ซิงค์แล้ว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:47
+msgid "Taking shape"
+msgstr "กำลังก่อตัว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:483
+msgid ""
+"This is the level you will be tested against when the organizer arranges "
+"matches."
+msgstr "นี่คือระดับที่คุณจะถูกวัดเมื่อผู้จัดจัดแมตช์การแข่งขัน"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:450
+msgid ""
+"This is the uncertain portion of your rating. It shrinks with more matches "
+"played."
+msgstr "นี่คือส่วนที่ยังไม่แน่นอนของเรตติงคุณ ซึ่งจะลดลงเมื่อลงแข่งมากขึ้น"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:518
+msgid "Uncertainty held back"
+msgstr "ความไม่แน่นอนที่หักไว้"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:45
+msgid "Well established"
+msgstr "มั่นคงแล้ว"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:562
+msgid ""
+"Your displayed rating is deliberately cautious. OpenSkill starts with the "
+"skill estimate and subtracts three times the uncertainty, so results become "
+"less conservative as the system learns more."
+msgstr ""
+"เรตติงที่แสดงของคุณถูกตั้งให้ระมัดระวังไว้ก่อน OpenSkill "
+"เริ่มจากค่าประเมินฝีมือแล้วลบด้วยสามเท่าของความไม่แน่นอน "
+"ดังนั้นผลลัพธ์จะระมัดระวังน้อยลงเมื่อระบบเรียนรู้มากขึ้น"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:477
+msgid "Your MMR {muText}"
+msgstr "MMR ของคุณ {muText}"
+
+#: src/components/organisms/LeagueRatingCard.re.mjs:358
+msgid "Your rating {displayedText}"
+msgstr "เรตติงของคุณ {displayedText}"

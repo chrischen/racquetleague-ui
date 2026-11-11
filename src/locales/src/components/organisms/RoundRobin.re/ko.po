@@ -13,8 +13,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -41,7 +41,7 @@ msgstr "{0}개의 평점"
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -54,7 +54,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "$"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "진행 중 라운드"
@@ -127,11 +127,15 @@ msgstr "안티팀"
 msgid "Any mix is fine"
 msgstr "어떤 조합이든 괜찮음"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "자동 혼합 복식 라운드"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "최근 중복 방지"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "균형 라운드 로빈"
 
@@ -163,7 +167,7 @@ msgstr "보정 중"
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "클래식 라운드 로빈 대진"
 
@@ -184,11 +188,11 @@ msgstr "셀프 체크인 화면 닫기"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "경쟁"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "경쟁+"
 
@@ -208,7 +212,7 @@ msgstr "코트 {0}"
 msgid "Court {0} - Editing"
 msgstr "코트 {0} - 편집 중"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "코트:"
 
@@ -319,7 +323,7 @@ msgstr "팀 이름 입력"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -331,7 +335,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "이벤트 체크인"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -351,17 +355,17 @@ msgstr "무료"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "새로운 매치업으로 팀을 구성하며, 팀이 불균등할 수 있습니다"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
 msgstr "매 라운드 새롭고 다양한 매치업, 각 경기 팀은 실력별로 균형을 맞춥니다."
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "전체 화면 보기"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -373,15 +377,15 @@ msgstr ""
 msgid "Gender"
 msgstr "성별"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "생성"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "대진 생성"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
+#: src/components/molecules/DrawGenerator.re.mjs:407
 msgid "Generating…"
 msgstr "생성 중…"
 
@@ -441,7 +445,7 @@ msgstr "남성"
 msgid "Manage teams"
 msgstr "팀 관리"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr "경기"
 
@@ -449,7 +453,7 @@ msgstr "경기"
 msgid "Match style"
 msgstr "경기 방식"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
 msgstr "경기"
 
@@ -457,9 +461,18 @@ msgstr "경기"
 msgid "Mix players"
 msgstr "선수 혼합"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "혼합"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "혼복 · 코트 {courtTotal}개 중 {mixedOfTotal}개"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "혼복 상위 코트"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -473,7 +486,7 @@ msgstr "뮤"
 msgid "Name"
 msgstr "이름"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} {courtText}에 {0}명의 플레이어가 필요합니다. 현재 {2}명 체크인."
 
@@ -481,7 +494,7 @@ msgstr "{1} {courtText}에 {0}명의 플레이어가 필요합니다. 현재 {2}
 msgid "New Anti-Team"
 msgstr "새 안티팀"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "새 시드 — 다른 경기를 배정합니다"
 
@@ -512,6 +525,17 @@ msgstr "아직 팀이 없습니다"
 #: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr "미납"
+
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"가끔 가장 실력이 좋은 여성 2명이 가장 실력이 좋은 남성 2명과 1번 코트에서 경"
+"기합니다. 균형 잡힌 경기가 되는 경우에만 적용되며, 코트당 체크인한 여성이 2"
+"명 이상이면 2라운드마다, 그렇지 않으면 3라운드마다 적용됩니다. 나머지 코트는 "
+"평소대로 배정됩니다."
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
@@ -567,7 +591,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr "플레이어는 모든 클럽에 걸친 글로벌 평점으로 시작합니다."
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -614,11 +638,11 @@ msgstr ""
 msgid "Rebalance match"
 msgstr "경기 재조정"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "현재 플레이어로 이 라운드 재조정"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "라운드를 재생성하시겠습니까?"
 
@@ -634,11 +658,11 @@ msgstr "플레이어 교체"
 msgid "Replacing:"
 msgstr "교체 중:"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "체크인한 모든 플레이어로 이 라운드 초기화"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "혼합 성별 페어로 이 라운드 초기화"
 
@@ -650,13 +674,13 @@ msgstr "프리셋으로 초기화"
 msgid "Rotate skill bands together"
 msgstr "실력 밴드 함께 로테이션"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "라운드 {0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "라운드 로빈"
 
@@ -664,11 +688,11 @@ msgstr "라운드 로빈"
 msgid "Round Robin Tournament"
 msgstr "라운드 로빈 토너먼트"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "라운드 로빈"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "실력이 균형잡힌 팀으로 라운드 로빈."
 
@@ -700,7 +724,7 @@ msgstr "팀 저장"
 msgid "Scan to check in"
 msgstr "스캔하여 체크인"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "시드:"
 
@@ -728,11 +752,11 @@ msgstr "실력 밴딩"
 msgid "Skill: {0}"
 msgstr "실력: {0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "전략"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "전략:"
 
@@ -793,7 +817,7 @@ msgstr ""
 "이 값들은 레이팅을 자동으로 따르고 있습니다. 현재 혼합을 고정하면 수동으로 조"
 "정할 수 있으며, 이 이벤트에 대한 적응이 중지됩니다."
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "향후 모든 라운드가 삭제되고 새 경기가 생성됩니다"
 
@@ -801,12 +825,12 @@ msgstr "향후 모든 라운드가 삭제되고 새 경기가 생성됩니다"
 msgid "Tight bands"
 msgstr "촘촘한 밴드"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "향후 라운드 업데이트"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "아래 라운드 업데이트"
 
@@ -877,6 +901,15 @@ msgstr "이 기능을 사용하기에는 브라우저가 너무 오래되었습�
 #~ "각 전략은 최적화된 프로필을 사용합니다. 슬라이더를 조정하면 이벤트가 사용"
 #~ "자 지정 혼합으로 전환됩니다. 공정 플레이 시간과 로테이션은 항상 적용되며 "
 #~ "낮출 수 없습니다."
+
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "체크인한 여성이 모든 코트를 혼합할 수 있으면 2라운드마다, 상위 코트만 혼합"
+#~ "할 수 있으면 3라운드마다 진행됩니다. 코트는 1번 코트부터 순서대로 혼합됩니"
+#~ "다."
 
 #: src/components/organisms/FullScreenRoundView.re.mjs:151
 #~ msgid "Not Playing This Round"

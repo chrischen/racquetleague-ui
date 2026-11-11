@@ -33,19 +33,47 @@ msgstr ""
 ": 팀은 실력으로 균형잡히지만, 플레이어가 수준에 따라 엄격히 분리되지는 않습니"
 "다."
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+msgid ""
+": when this is on, women, who are often rated lower, get a turn on the top "
+"court now and then. The round is drawn as usual, then the two strongest "
+"women playing join the two strongest men on court 1, a man and a woman on "
+"each team. Nobody plays who wouldn't have, and the other courts are drawn as "
+"usual. It happens every 2nd round when there are two or more women per court "
+"checked in, otherwise every 3rd, and never with fewer than two. If the top "
+"court would not be an even game, the round stays as drawn and the next round "
+"tries again. These rounds are marked Mixed top court. A round you reset "
+"keeps the format you chose. It is on for new events; turn it off in the Draw "
+"Generator."
+msgstr ""
+": 이 기능을 켜면 보통 더 낮은 등급을 받는 여성도 가끔 상위 코트에서 경기할 기"
+"회를 얻습니다. 라운드는 평소대로 배정된 뒤, 출전 중인 가장 실력이 좋은 여성 2"
+"명이 가장 실력이 좋은 남성 2명과 함께 1번 코트에 배치되며 각 팀에 남성 1명과 "
+"여성 1명이 들어갑니다. 원래 출전하지 않았을 사람은 출전하지 않으며, 나머지 코"
+"트는 평소대로 배정됩니다. 코트당 체크인한 여성이 2명 이상이면 2라운드마다, 그"
+"렇지 않으면 3라운드마다 적용되고, 2명 미만이면 적용되지 않습니다. 상위 코트"
+"가 균형 잡힌 경기가 되지 않으면 해당 라운드는 원래대로 유지되고 다음 라운드에"
+"서 다시 시도합니다. 이런 라운드에는 혼복 상위 코트 표시가 붙습니다. 초기화한 "
+"라운드는 선택한 형식을 그대로 유지합니다. 새 이벤트에서는 기본으로 켜져 있으"
+"며, 대진 생성기에서 끌 수 있습니다."
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:141
 msgid "Adjust Seeds"
 msgstr "시드 조정"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:225
+msgid "Automatic mixed doubles rounds"
+msgstr "자동 혼합 복식 라운드"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:165
 msgid "Blue dot indicates the team that has service in the match."
 msgstr "파란 점은 경기에서 서비스권을 가진 팀을 나타냅니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:368
+#: src/components/pages/EventManagerGuidePage.re.mjs:376
 msgid "button at the bottom of the page to submit all results to the server."
 msgstr "페이지 하단의 버튼으로 모든 결과를 서버에 제출합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:313
+#: src/components/pages/EventManagerGuidePage.re.mjs:321
 msgid "Click a player's name to toggle check-in status."
 msgstr "플레이어 이름을 클릭하여 체크인 상태를 전환합니다."
 
@@ -53,7 +81,7 @@ msgstr "플레이어 이름을 클릭하여 체크인 상태를 전환합니다.
 msgid "Competitive"
 msgstr "경쟁"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:412
+#: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
 msgstr "이벤트 관리자로 이벤트를 진행하는 완전 가이드."
 
@@ -61,7 +89,7 @@ msgstr "이벤트 관리자로 이벤트를 진행하는 완전 가이드."
 msgid "Create fixed teams or anti-teams (players who shouldn't play together)."
 msgstr "고정 팀 또는 안티팀(함께 경기하면 안 되는 플레이어)을 만드세요."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:231
+#: src/components/pages/EventManagerGuidePage.re.mjs:239
 msgid "Each round has several management options:"
 msgstr "각 라운드에는 여러 관리 옵션이 있습니다:"
 
@@ -69,7 +97,7 @@ msgstr "각 라운드에는 여러 관리 옵션이 있습니다:"
 msgid "Edit player details like name, gender, or payment status."
 msgstr "이름, 성별 또는 결제 상태와 같은 플레이어 세부 정보를 편집합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:354
+#: src/components/pages/EventManagerGuidePage.re.mjs:362
 msgid ""
 "Enter scores directly on the match cards. Tap to select a winner, or press "
 "and hold to input the score as well."
@@ -77,11 +105,11 @@ msgstr ""
 "경기 카드에 직접 점수를 입력하세요. 탭하여 승자를 선택하거나, 길게 눌러 점수"
 "도 입력합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:350
+#: src/components/pages/EventManagerGuidePage.re.mjs:358
 msgid "Entering Results & Syncing"
 msgstr "결과 입력 & 동기화"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:408
+#: src/components/pages/EventManagerGuidePage.re.mjs:416
 msgid "Event Manager Guide"
 msgstr "이벤트 관리자 가이드"
 
@@ -101,7 +129,7 @@ msgstr "대진 생성 중"
 msgid "Here is a guide to the icons used in the Event Manager:"
 msgstr "이벤트 관리자에서 사용되는 아이콘 가이드입니다:"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:321
+#: src/components/pages/EventManagerGuidePage.re.mjs:329
 msgid "icon to edit player details (Name, Gender, Paid status)."
 msgstr "플레이어 세부 정보(이름, 성별, 결제 상태) 편집 아이콘."
 
@@ -122,7 +150,7 @@ msgstr ""
 "해 권장됩니다. 라운드 로빈 모드에서는 수동으로 변경하지 않는 한 향후 라운드"
 "가 변경되지 않습니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:308
+#: src/components/pages/EventManagerGuidePage.re.mjs:316
 msgid "Manage players directly from the Check-in list:"
 msgstr "체크인 목록에서 직접 플레이어를 관리합니다:"
 
@@ -138,15 +166,15 @@ msgstr "이벤트를 위한 플레이어 레이팅을 수동으로 조정합니�
 msgid "Mixed"
 msgstr "혼합"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:395
+#: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."
 msgstr "참고: 브라우저 데이터를 지우면 로컬 이벤트 데이터가 손실됩니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:385
+#: src/components/pages/EventManagerGuidePage.re.mjs:393
 msgid "Offline Mode"
 msgstr "오프라인 모드"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:358
+#: src/components/pages/EventManagerGuidePage.re.mjs:366
 msgid "Once matches are complete, use the"
 msgstr "경기가 완료되면"
 
@@ -154,7 +182,7 @@ msgstr "경기가 완료되면"
 msgid "Player Check-in"
 msgstr "플레이어 체크인"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:304
+#: src/components/pages/EventManagerGuidePage.re.mjs:312
 msgid "Player Management"
 msgstr "플레이어 관리"
 
@@ -162,11 +190,11 @@ msgstr "플레이어 관리"
 msgid "Player Settings"
 msgstr "플레이어 설정"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:241
+#: src/components/pages/EventManagerGuidePage.re.mjs:249
 msgid "Rebalance"
 msgstr "재조정"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:248
+#: src/components/pages/EventManagerGuidePage.re.mjs:256
 msgid ""
 "Regenerates the current round with the same players but moves players around "
 "to balance the skill level of each court. This will aggressively optimize "
@@ -183,11 +211,11 @@ msgstr ""
 msgid "Reset"
 msgstr "초기화"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:286
+#: src/components/pages/EventManagerGuidePage.re.mjs:294
 msgid "Reset (All)"
 msgstr "초기화 (전체)"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:265
+#: src/components/pages/EventManagerGuidePage.re.mjs:273
 msgid "Reset (Mixed)"
 msgstr "초기화 (혼합)"
 
@@ -195,15 +223,25 @@ msgstr "초기화 (혼합)"
 msgid "Reset a round to the original draw if you changed something."
 msgstr "변경한 경우 라운드를 원래 대진으로 초기화합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:272
-msgid "Resets the round and attempts to create mixed-gender pairs."
-msgstr "라운드를 초기화하고 혼합 성별 페어를 만들려고 시도합니다."
+#: src/components/pages/EventManagerGuidePage.re.mjs:280
+msgid ""
+"Resets the round as mixed doubles: a woman on each team, starting with court "
+"1 and going down the courts until the women run out. With Competitive+, the "
+"strongest men and women play court 1, the next strongest court 2, and so on. "
+"Players who sat out last round still play first. The round stays mixed when "
+"later rounds are regenerated."
+msgstr ""
+"라운드를 혼합 복식으로 재설정합니다. 각 팀에 여성 한 명씩, 1번 코트부터 시작"
+"해 여성이 모두 배정될 때까지 아래 코트로 내려갑니다. Competitive+에서는 가장 "
+"실력이 좋은 남성과 여성이 1번 코트, 그다음 선수들이 2번 코트 순으로 배정됩니"
+"다. 지난 라운드에 쉬었던 선수가 먼저 출전합니다. 이후 라운드를 다시 생성해도 "
+"해당 라운드는 혼합 복식으로 유지됩니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:293
+#: src/components/pages/EventManagerGuidePage.re.mjs:301
 msgid "Resets the round to the original matches."
 msgstr "라운드를 원래 경기로 초기화합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#: src/components/pages/EventManagerGuidePage.re.mjs:235
 msgid "Round Management"
 msgstr "라운드 관리"
 
@@ -211,7 +249,7 @@ msgstr "라운드 관리"
 msgid "Round-Robin"
 msgstr "라운드 로빈"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:376
+#: src/components/pages/EventManagerGuidePage.re.mjs:384
 msgid "Scores are not saved permanently until you Sync."
 msgstr "동기화하기 전까지 점수는 영구적으로 저장되지 않습니다."
 
@@ -219,7 +257,7 @@ msgstr "동기화하기 전까지 점수는 영구적으로 저장되지 않습�
 msgid "Service Indicator"
 msgstr "서비스 표시"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:364
+#: src/components/pages/EventManagerGuidePage.re.mjs:372
 msgid "Sync Scores"
 msgstr "점수 동기화"
 
@@ -229,14 +267,14 @@ msgid ""
 "strategies:"
 msgstr "대진 생성기를 사용하면 다양한 전략을 기반으로 경기를 만들 수 있습니다:"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:389
+#: src/components/pages/EventManagerGuidePage.re.mjs:397
 msgid ""
 "The Event Manager works offline! All data is saved locally to your device."
 msgstr ""
 "이벤트 관리자는 오프라인에서 작동합니다! 모든 데이터가 기기에 로컬로 저장됩니"
 "다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:339
+#: src/components/pages/EventManagerGuidePage.re.mjs:347
 msgid ""
 "to adjust player ratings (seeds) for the event. This affects matchmaking but "
 "not their permanent rating."
@@ -244,7 +282,7 @@ msgstr ""
 "이벤트를 위한 플레이어 레이팅(시드)을 조정합니다. 이것은 매치메이킹에 영향을 "
 "주지만 영구 레이팅에는 영향을 주지 않습니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:330
+#: src/components/pages/EventManagerGuidePage.re.mjs:338
 msgid ""
 "to create Teams (always play together) or Anti-Teams (never play together on "
 "the same court)."
@@ -256,12 +294,12 @@ msgstr ""
 msgid "Toggle player attendance. Green means checked in."
 msgstr "플레이어 참석 여부를 전환합니다. 초록색은 체크인을 의미합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:326
-#: src/components/pages/EventManagerGuidePage.re.mjs:335
+#: src/components/pages/EventManagerGuidePage.re.mjs:334
+#: src/components/pages/EventManagerGuidePage.re.mjs:343
 msgid "Use"
 msgstr "사용"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:317
+#: src/components/pages/EventManagerGuidePage.re.mjs:325
 msgid "Use the"
 msgstr "사용"
 
@@ -272,10 +310,32 @@ msgid ""
 msgstr ""
 "코트 수도 조정할 수 있습니다. 시스템은 코트당 4명의 플레이어가 필요합니다."
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:392
+#: src/components/pages/EventManagerGuidePage.re.mjs:400
 msgid ""
 "You can run an entire event without internet. Just make sure to Sync Scores "
 "when you have a connection again to save the results."
 msgstr ""
 "인터넷 없이 전체 이벤트를 진행할 수 있습니다. 결과를 저장하려면 연결이 다시 "
 "되면 점수를 동기화하세요."
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#~ msgid ""
+#~ ": when this is on, some rounds are drawn as mixed doubles, marked Mixed "
+#~ "next to the round number. It depends on the women checked in: every 2nd "
+#~ "round when there are enough women for every court, every 3rd round when "
+#~ "there are enough for the top court, and never with fewer than two. A "
+#~ "mixed round mixes court 1 first and goes down the courts until the women "
+#~ "run out. A round you reset keeps the format you chose. It is on for new "
+#~ "events; turn it off in the Draw Generator."
+#~ msgstr ""
+#~ ": 이 기능을 켜면 일부 라운드가 혼합 복식으로 배정되며, 라운드 번호 옆에 "
+#~ "Mixed로 표시됩니다. 체크인한 여성 수에 따라 달라집니다. 모든 코트를 채울 "
+#~ "만큼 여성이 있으면 2라운드마다, 상위 코트를 채울 만큼이면 3라운드마다 배정"
+#~ "되며, 두 명 미만이면 배정되지 않습니다. 혼합 라운드는 1번 코트부터 혼합하"
+#~ "고 여성이 모두 배정될 때까지 아래 코트로 내려갑니다. 재설정한 라운드는 선"
+#~ "택한 방식을 그대로 유지합니다. 새 이벤트에서는 기본으로 켜져 있으며, 대진 "
+#~ "생성기에서 끌 수 있습니다."
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:272
+#~ msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgstr "라운드를 초기화하고 혼합 성별 페어를 만들려고 시도합니다."

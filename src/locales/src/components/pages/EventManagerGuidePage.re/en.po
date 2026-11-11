@@ -25,15 +25,27 @@ msgstr ""
 msgid ": Teams are balanced by skill, but players are not strictly separated by level."
 msgstr ""
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#~ msgid ": when this is on, some rounds are drawn as mixed doubles, marked Mixed next to the round number. It depends on the women checked in: every 2nd round when there are enough women for every court, every 3rd round when there are enough for the top court, and never with fewer than two. A mixed round mixes court 1 first and goes down the courts until the women run out. A round you reset keeps the format you chose. It is on for new events; turn it off in the Draw Generator."
+#~ msgstr ""
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+msgid ": when this is on, women, who are often rated lower, get a turn on the top court now and then. The round is drawn as usual, then the two strongest women playing join the two strongest men on court 1, a man and a woman on each team. Nobody plays who wouldn't have, and the other courts are drawn as usual. It happens every 2nd round when there are two or more women per court checked in, otherwise every 3rd, and never with fewer than two. If the top court would not be an even game, the round stays as drawn and the next round tries again. These rounds are marked Mixed top court. A round you reset keeps the format you chose. It is on for new events; turn it off in the Draw Generator."
+msgstr ""
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:141
 msgid "Adjust Seeds"
+msgstr ""
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:225
+msgid "Automatic mixed doubles rounds"
 msgstr ""
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:165
 msgid "Blue dot indicates the team that has service in the match."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:368
+#: src/components/pages/EventManagerGuidePage.re.mjs:376
 msgid "button at the bottom of the page to submit all results to the server."
 msgstr ""
 
@@ -41,7 +53,7 @@ msgstr ""
 #~ msgid "Check-in / Check-out"
 #~ msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:313
+#: src/components/pages/EventManagerGuidePage.re.mjs:321
 msgid "Click a player's name to toggle check-in status."
 msgstr ""
 
@@ -49,7 +61,7 @@ msgstr ""
 msgid "Competitive"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:412
+#: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
 msgstr ""
 
@@ -61,7 +73,7 @@ msgstr ""
 msgid "Create fixed teams or anti-teams (players who shouldn't play together)."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:231
+#: src/components/pages/EventManagerGuidePage.re.mjs:239
 msgid "Each round has several management options:"
 msgstr ""
 
@@ -69,7 +81,7 @@ msgstr ""
 msgid "Edit player details like name, gender, or payment status."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:354
+#: src/components/pages/EventManagerGuidePage.re.mjs:362
 msgid "Enter scores directly on the match cards. Tap to select a winner, or press and hold to input the score as well."
 msgstr ""
 
@@ -77,11 +89,11 @@ msgstr ""
 #~ msgid "Entering Results"
 #~ msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:350
+#: src/components/pages/EventManagerGuidePage.re.mjs:358
 msgid "Entering Results & Syncing"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:408
+#: src/components/pages/EventManagerGuidePage.re.mjs:416
 msgid "Event Manager Guide"
 msgstr ""
 
@@ -113,7 +125,7 @@ msgstr ""
 #~ msgid "How to use Event Manager"
 #~ msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:321
+#: src/components/pages/EventManagerGuidePage.re.mjs:329
 msgid "icon to edit player details (Name, Gender, Paid status)."
 msgstr ""
 
@@ -133,7 +145,7 @@ msgstr ""
 #~ msgid "In the Queue screen, select players to access special options:\\n          \\n• **Create Team**: Link two players who always want to play together (Fixed Pair).\\n          \\n• **Anti-Team**: Prevent two players from being paired together.\\n          \\n• **Set Gender**: Override gender for Mixed Doubles matchmaking."
 #~ msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:308
+#: src/components/pages/EventManagerGuidePage.re.mjs:316
 msgid "Manage players directly from the Check-in list:"
 msgstr ""
 
@@ -149,15 +161,15 @@ msgstr ""
 msgid "Mixed"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:395
+#: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:385
+#: src/components/pages/EventManagerGuidePage.re.mjs:393
 msgid "Offline Mode"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:358
+#: src/components/pages/EventManagerGuidePage.re.mjs:366
 msgid "Once matches are complete, use the"
 msgstr ""
 
@@ -165,7 +177,7 @@ msgstr ""
 msgid "Player Check-in"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:304
+#: src/components/pages/EventManagerGuidePage.re.mjs:312
 msgid "Player Management"
 msgstr ""
 
@@ -177,11 +189,11 @@ msgstr ""
 msgid "Player Settings"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:241
+#: src/components/pages/EventManagerGuidePage.re.mjs:249
 msgid "Rebalance"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:248
+#: src/components/pages/EventManagerGuidePage.re.mjs:256
 msgid "Regenerates the current round with the same players but moves players around to balance the skill level of each court. This will aggressively optimize each court to have the highest chance of having a tie, but may not divide the court by level groups. Useful if you replace a player and need the matches to be balanced again."
 msgstr ""
 
@@ -189,11 +201,11 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:286
+#: src/components/pages/EventManagerGuidePage.re.mjs:294
 msgid "Reset (All)"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:265
+#: src/components/pages/EventManagerGuidePage.re.mjs:273
 msgid "Reset (Mixed)"
 msgstr ""
 
@@ -202,14 +214,18 @@ msgid "Reset a round to the original draw if you changed something."
 msgstr ""
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:272
-msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgstr ""
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:280
+msgid "Resets the round as mixed doubles: a woman on each team, starting with court 1 and going down the courts until the women run out. With Competitive+, the strongest men and women play court 1, the next strongest court 2, and so on. Players who sat out last round still play first. The round stays mixed when later rounds are regenerated."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:293
+#: src/components/pages/EventManagerGuidePage.re.mjs:301
 msgid "Resets the round to the original matches."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#: src/components/pages/EventManagerGuidePage.re.mjs:235
 msgid "Round Management"
 msgstr ""
 
@@ -217,7 +233,7 @@ msgstr ""
 msgid "Round-Robin"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:376
+#: src/components/pages/EventManagerGuidePage.re.mjs:384
 msgid "Scores are not saved permanently until you Sync."
 msgstr ""
 
@@ -225,7 +241,7 @@ msgstr ""
 msgid "Service Indicator"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:364
+#: src/components/pages/EventManagerGuidePage.re.mjs:372
 msgid "Sync Scores"
 msgstr ""
 
@@ -237,15 +253,15 @@ msgstr ""
 #~ msgid "The Event Manager uses several icons to help you navigate and manage your event:\\n          \\n• **Gear Icon**: Access settings to change the number of courts, match generation strategy, and view match history.\\n          \\n• **Checkmark/User Icon**: Used for checking players in and out of the session. Green indicates checked in.\\n          \\n• **List/Queue Icon**: View the list of available players and select them for the next round.\\n          \\n• **Play/Matches Icon**: View active matches and enter results.\\n          \\n• **Trash Icon**: Delete a match (careful, this cannot be undone in some modes)."
 #~ msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:389
+#: src/components/pages/EventManagerGuidePage.re.mjs:397
 msgid "The Event Manager works offline! All data is saved locally to your device."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:339
+#: src/components/pages/EventManagerGuidePage.re.mjs:347
 msgid "to adjust player ratings (seeds) for the event. This affects matchmaking but not their permanent rating."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:330
+#: src/components/pages/EventManagerGuidePage.re.mjs:338
 msgid "to create Teams (always play together) or Anti-Teams (never play together on the same court)."
 msgstr ""
 
@@ -261,12 +277,12 @@ msgstr ""
 msgid "Toggle player attendance. Green means checked in."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:326
-#: src/components/pages/EventManagerGuidePage.re.mjs:335
+#: src/components/pages/EventManagerGuidePage.re.mjs:334
+#: src/components/pages/EventManagerGuidePage.re.mjs:343
 msgid "Use"
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:317
+#: src/components/pages/EventManagerGuidePage.re.mjs:325
 msgid "Use the"
 msgstr ""
 
@@ -278,7 +294,7 @@ msgstr ""
 msgid "You can also adjust the number of courts. The system requires 4 players per court."
 msgstr ""
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:392
+#: src/components/pages/EventManagerGuidePage.re.mjs:400
 msgid "You can run an entire event without internet. Just make sure to Sync Scores when you have a connection again to save the results."
 msgstr ""
 

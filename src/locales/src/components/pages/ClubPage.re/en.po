@@ -61,7 +61,7 @@ msgstr ""
 #~ msgid "{0} minutes"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "{0} open"
 msgstr ""
 
@@ -94,15 +94,19 @@ msgstr ""
 #~ msgid "Active members"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:107
+#: src/components/pages/ClubPage.re.mjs:246
 msgid "Active players"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:226
+msgid "Add a description of the club"
 msgstr ""
 
 #: src/components/organisms/AddEventButton.re.mjs:79
 #~ msgid "Add an Event"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:977
+#: src/components/pages/ClubPage.re.mjs:1177
 msgid "Add Court"
 msgstr ""
 
@@ -110,11 +114,11 @@ msgstr ""
 #~ msgid "AI Assistant"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:833
+#: src/components/pages/ClubPage.re.mjs:1005
 msgid "All clubs"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:170
+#: src/components/pages/ClubPage.re.mjs:309
 msgid "All levels"
 msgstr ""
 
@@ -130,15 +134,19 @@ msgstr ""
 #~ msgid "Badminton every thursday next month at Akabane Elementary 7-9pm."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:800
+#: src/components/pages/ClubPage.re.mjs:972
 msgid "Booking email"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:685
+#: src/components/molecules/EditableInline.re.mjs:53
+msgid "Cancel"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:857
 msgid "Cancel Request"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:376
+#: src/components/pages/ClubPage.re.mjs:515
 msgid "Check back when the club publishes its next schedule."
 msgstr ""
 
@@ -158,19 +166,27 @@ msgstr ""
 #~ msgid "club"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:111
+#: src/components/pages/ClubPage.re.mjs:199
+msgid "Club description"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:250
 msgid "Club level"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1006
+#: src/components/pages/ClubPage.re.mjs:149
+msgid "Club name"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:1206
 msgid "club not found"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copied!"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:760
+#: src/components/pages/ClubPage.re.mjs:932
 msgid "Copy"
 msgstr ""
 
@@ -203,6 +219,30 @@ msgstr ""
 #~ msgid "details"
 #~ msgstr ""
 
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Done editing"
+msgstr ""
+
+#: src/components/molecules/EditableInline.re.mjs:28
+msgid "Edit"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:191
+msgid "Edit club description"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:141
+msgid "Edit club name"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:1055
+msgid "Edit in place"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:1036
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr ""
+
 #: src/components/organisms/CreateEventsButton.re.mjs:117
 #~ msgid "Error creating events. Please try again."
 #~ msgstr ""
@@ -211,7 +251,7 @@ msgstr ""
 #~ msgid "Event Details"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:937
+#: src/components/pages/ClubPage.re.mjs:1137
 msgid "Exempt club members from event fees"
 msgstr ""
 
@@ -219,25 +259,25 @@ msgstr ""
 #~ msgid "filtering by date"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:808
+#: src/components/pages/ClubPage.re.mjs:980
 msgid "Forward court booking confirmations from your own email to this address, and each booking becomes an event in this club with you as its booker. Only the club's owner and full members can add events this way."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:173
-#: src/components/pages/ClubPage.re.mjs:174
+#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:313
 msgid "Free"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:327
+#: src/components/pages/ClubPage.re.mjs:466
 msgid "Friday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:252
+#: src/components/pages/ClubPage.re.mjs:391
 msgid "Full"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:386
-#: src/components/pages/ClubPage.re.mjs:429
+#: src/components/pages/ClubPage.re.mjs:525
+#: src/components/pages/ClubPage.re.mjs:568
 msgid "Full club schedule"
 msgstr ""
 
@@ -249,7 +289,7 @@ msgstr ""
 #~ msgid "I couldn't process that request. Please try again."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:732
+#: src/components/pages/ClubPage.re.mjs:904
 msgid "Join Club"
 msgstr ""
 
@@ -261,11 +301,11 @@ msgstr ""
 #~ msgid "joined"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:590
 msgid "Leaderboard"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:660
+#: src/components/pages/ClubPage.re.mjs:832
 msgid "Leave club"
 msgstr ""
 
@@ -286,19 +326,19 @@ msgstr ""
 #~ msgid "Location:"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:875
+#: src/components/pages/ClubPage.re.mjs:1075
 msgid "Manage Members"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:655
+#: src/components/pages/ClubPage.re.mjs:827
 msgid "Member"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid "Members join priced events without saving a card. Everyone else pays to your Stripe account as usual."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:315
+#: src/components/pages/ClubPage.re.mjs:454
 msgid "Monday"
 msgstr ""
 
@@ -310,15 +350,15 @@ msgstr ""
 #~ msgid "New"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:337
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Next {dayName}"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:608
 msgid "No ratings yet"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:372
+#: src/components/pages/ClubPage.re.mjs:511
 msgid "No upcoming events"
 msgstr ""
 
@@ -326,7 +366,7 @@ msgstr ""
 msgid "Open Play"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:815
+#: src/components/pages/ClubPage.re.mjs:987
 msgid "Or give this address to a booking site in place of an email, and its confirmations become events in this club, credited to the club owner. Anyone who has it can add events, so share it only with people you trust."
 msgstr ""
 
@@ -334,7 +374,7 @@ msgstr ""
 #~ msgid "page not found"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:899
+#: src/components/pages/ClubPage.re.mjs:1099
 msgid "Payments"
 msgstr ""
 
@@ -354,20 +394,28 @@ msgstr ""
 #~ msgid "Reply"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:680
+#: src/components/pages/ClubPage.re.mjs:852
 msgid "Request pending"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:711
+#: src/components/pages/ClubPage.re.mjs:883
 msgid "Request to join"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:117
+#: src/components/pages/ClubPage.re.mjs:256
 msgid "Retention"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:330
+#: src/components/pages/ClubPage.re.mjs:469
 msgid "Saturday"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:192
+msgid "Save description"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:142
+msgid "Save name"
 msgstr ""
 
 #: src/components/organisms/ClubEventsList.re.mjs:399
@@ -386,7 +434,7 @@ msgstr ""
 #~ msgid "Suggested Events"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:312
+#: src/components/pages/ClubPage.re.mjs:451
 msgid "Sunday"
 msgstr ""
 
@@ -394,7 +442,11 @@ msgstr ""
 #~ msgid "Tell me the time and place of your event, or any other details. You can also let me know the details to include and I can even add the translations."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:324
+#: src/components/pages/ClubPage.re.mjs:719
+msgid "The change couldn't be saved. Try again."
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:463
 msgid "Thursday"
 msgstr ""
 
@@ -406,27 +458,27 @@ msgstr ""
 #~ msgid "Title:"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:299
+#: src/components/pages/ClubPage.re.mjs:438
 msgid "Today"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:304
+#: src/components/pages/ClubPage.re.mjs:443
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:103
+#: src/components/pages/ClubPage.re.mjs:242
 msgid "Total members"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:318
+#: src/components/pages/ClubPage.re.mjs:457
 msgid "Tuesday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:964
+#: src/components/pages/ClubPage.re.mjs:1164
 msgid "Upcoming Events"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:461
+#: src/components/pages/ClubPage.re.mjs:600
 msgid "View All"
 msgstr ""
 
@@ -434,14 +486,18 @@ msgstr ""
 #~ msgid "waitlist"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:321
+#: src/components/pages/ClubPage.re.mjs:460
 msgid "Wednesday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:336
+#: src/components/pages/ClubPage.re.mjs:207
+msgid "What the club plays, when and where, and who it's for"
+msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs:475
 msgid "Yesterday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:941
+#: src/components/pages/ClubPage.re.mjs:1141
 msgid "Your club has no connected Stripe account, so members always join without paying and other players' cards are only kept on file. Connect Stripe in your profile settings to charge event fees."
 msgstr ""

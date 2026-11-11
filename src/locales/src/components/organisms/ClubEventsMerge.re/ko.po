@@ -21,20 +21,20 @@ msgstr ""
 "원래 이벤트와 같은 이벤트가 이후 만들어졌습니다. 먼저 그 이벤트를 취소한 뒤 "
 "통합을 되돌리세요."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "정원"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "닫기"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
@@ -42,20 +42,20 @@ msgstr ""
 "주최자가 통합될 이벤트와 같은 이벤트를 이미 갖고 있습니다. 다른 이벤트의 제목"
 "을 쓰거나 먼저 그 이벤트를 취소하세요."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "통합"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "이벤트 {0}개를 통합했습니다"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "제한 없음"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
@@ -65,20 +65,20 @@ msgstr ""
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "이 통합은 주최자와 클럽 정회원만 되돌릴 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "클럽 소유자와 정회원만 이벤트를 통합할 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "통합할 이벤트를 두 개 이상 선택하세요."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "선택됨: {0}"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
@@ -86,15 +86,15 @@ msgstr ""
 "이 이벤트 중 하나에서 결제가 청구되었습니다. 먼저 환불한 뒤 통합하세요."
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "제목과 설정을 가져올 이벤트"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -102,8 +102,8 @@ msgstr ""
 "통합된 이벤트는 한 이벤트의 제목, 주최자, 설정을 이어받고 모두 그 이벤트로 옮"
 "겨집니다. 나중에 되돌릴 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
@@ -111,17 +111,17 @@ msgstr ""
 "이벤트 사이에 빈 시간이 있습니다. 시간이 겹치거나 바로 이어지는 이벤트만 통합"
 "할 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "장소가 다른 이벤트가 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "종목이 다른 이벤트가 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
 
@@ -138,15 +138,15 @@ msgstr ""
 "이 통합 이벤트는 이후 사용되었습니다(참가 또는 탈퇴, 결제 청구, 결과 입력, 코"
 "트 변경 등). 되돌릴 수 없으니 수정하거나 취소하세요."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "시간"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "되돌리기"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "어떤 제목과 설정으로 할까요?"
 

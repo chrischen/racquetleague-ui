@@ -88,9 +88,13 @@ msgstr "在上方添加时间段"
 msgid "Advanced"
 msgstr "高级"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "所有级别"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
+msgstr "任意水平"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -108,7 +112,7 @@ msgstr "简介为必填项"
 msgid "Change"
 msgstr "更改"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
 msgid "Clear"
 msgstr "清除"
@@ -197,6 +201,10 @@ msgstr "请输入电子邮件"
 msgid "Event filters"
 msgstr "活动筛选"
 
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "活动水平"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
 msgid "Events"
 msgstr "活动"
@@ -258,10 +266,6 @@ msgstr "地点："
 msgid "Male"
 msgstr "男性"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "最低活动级别"
-
 #: src/components/molecules/LocationFilter.re.mjs:90
 msgid "Near me"
 msgstr "附近"
@@ -278,7 +282,7 @@ msgstr "暂不"
 msgid "NR"
 msgstr "无评级"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "空余名额"
 
@@ -481,6 +485,10 @@ msgstr "我的时间"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr "匹配我的时间"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "最低活动级别"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"

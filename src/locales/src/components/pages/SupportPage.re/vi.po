@@ -1,119 +1,203 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-11-03 20:58+0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: vi\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
 #: src/components/pages/SupportPage.re.mjs:60
-msgid "A tripod or mount with a view of the whole court, and power for long sessions."
+msgid ""
+"A tripod or mount with a view of the whole court, and power for long "
+"sessions."
 msgstr ""
+"Một chân máy hoặc giá gắn có thể nhìn bao quát cả sân, và nguồn điện cho các "
+"buổi chơi dài."
 
 #: src/components/pages/SupportPage.re.mjs:98
-msgid "Almost always it is the camera. Check that the whole court is in the picture and that the device has not moved since court setup; zoom in so the ball is not tiny; avoid filming into the sun or in poor light; and redo court setup if any point is off its line."
+msgid ""
+"Almost always it is the camera. Check that the whole court is in the picture "
+"and that the device has not moved since court setup; zoom in so the ball is "
+"not tiny; avoid filming into the sun or in poor light; and redo court setup "
+"if any point is off its line."
 msgstr ""
+"Hầu như luôn là do camera. Hãy kiểm tra xem cả sân có nằm trong khung hình "
+"không và thiết bị có bị xê dịch kể từ khi thiết lập sân không; phóng to để "
+"bóng không quá nhỏ; tránh quay ngược sáng hoặc trong điều kiện thiếu sáng; "
+"và thiết lập lại sân nếu có điểm nào lệch khỏi vạch."
 
 #: src/components/pages/SupportPage.re.mjs:57
 msgid "An iPhone or iPad with iOS 17 or later."
-msgstr ""
+msgstr "Một iPhone hoặc iPad chạy iOS 17 trở lên."
 
 #: src/components/pages/SupportPage.re.mjs:79
-msgid "Check call shows the last rally with every bounce marked, and flags close line calls and kitchen faults for review. It flags whenever in doubt: it helps you review a call, it does not replace a referee."
+msgid ""
+"Check call shows the last rally with every bounce marked, and flags close "
+"line calls and kitchen faults for review. It flags whenever in doubt: it "
+"helps you review a call, it does not replace a referee."
 msgstr ""
+"Kiểm tra pha bóng hiển thị lượt đánh gần nhất với mọi điểm chạm đất được "
+"đánh dấu, đồng thời gắn cờ các tình huống bóng sát vạch và lỗi vùng bếp để "
+"xem lại. Ứng dụng gắn cờ mỗi khi có nghi ngờ: nó giúp bạn xem lại tình huống "
+"chứ không thay thế trọng tài."
 
 #: src/components/pages/SupportPage.re.mjs:128
-msgid "Clips on the device: in Saved clips, or by deleting the app. Kiosk clip links expire after 7 days by themselves. For images sent to improve the detection, or an uploaded clip you want removed sooner, email us."
+msgid ""
+"Clips on the device: in Saved clips, or by deleting the app. Kiosk clip "
+"links expire after 7 days by themselves. For images sent to improve the "
+"detection, or an uploaded clip you want removed sooner, email us."
 msgstr ""
+"Clip trên thiết bị: trong mục Clip đã lưu, hoặc bằng cách xóa ứng dụng. Liên "
+"kết clip ở chế độ ki-ốt tự hết hạn sau 7 ngày. Với hình ảnh đã gửi để cải "
+"thiện nhận diện, hoặc một clip đã tải lên mà bạn muốn xóa sớm hơn, hãy gửi "
+"email cho chúng tôi."
 
 #: src/components/pages/SupportPage.re.mjs:131
 msgid "Contact"
-msgstr ""
+msgstr "Liên hệ"
 
 #: src/components/pages/SupportPage.re.mjs:73
-msgid "Court setup: the app suggests the court's corners and line points. Drag any that are off the lines, then confirm. The court is remembered for that camera position, and if the device moves the app asks you to check it again."
+msgid ""
+"Court setup: the app suggests the court's corners and line points. Drag any "
+"that are off the lines, then confirm. The court is remembered for that "
+"camera position, and if the device moves the app asks you to check it again."
 msgstr ""
+"Thiết lập sân: ứng dụng gợi ý các góc và điểm vạch của sân. Hãy kéo những "
+"điểm bị lệch khỏi vạch, rồi xác nhận. Sân sẽ được ghi nhớ cho vị trí camera "
+"đó, và nếu thiết bị bị xê dịch, ứng dụng sẽ yêu cầu bạn kiểm tra lại."
 
 #: src/components/pages/SupportPage.re.mjs:134
-msgid "Email us at {contactEmail}. Please include the device model, the iOS version and what you were doing when it went wrong."
+msgid ""
+"Email us at {contactEmail}. Please include the device model, the iOS version "
+"and what you were doing when it went wrong."
 msgstr ""
+"Gửi email cho chúng tôi tại {contactEmail}. Vui lòng nêu rõ kiểu thiết bị, "
+"phiên bản iOS và bạn đang làm gì khi xảy ra lỗi."
 
 #: src/components/pages/SupportPage.re.mjs:124
 msgid "How do I delete my data?"
-msgstr ""
+msgstr "Làm sao để xóa dữ liệu của tôi?"
 
 #: src/components/pages/SupportPage.re.mjs:110
 msgid "Is my video uploaded?"
-msgstr ""
+msgstr "Video của tôi có được tải lên không?"
 
 #: src/components/pages/SupportPage.re.mjs:85
-msgid "Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN that guards the settings, ending a session, court setup and deleting clips. Each kept clip shows a QR code that opens a page where players can save it for 7 days. Keep the device in the app with iOS Guided Access (Settings → Accessibility → Guided Access, then triple-click the side or top button)."
+msgid ""
+"Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN "
+"that guards the settings, ending a session, court setup and deleting clips. "
+"Each kept clip shows a QR code that opens a page where players can save it "
+"for 7 days. Keep the device in the app with iOS Guided Access (Settings → "
+"Accessibility → Guided Access, then triple-click the side or top button)."
 msgstr ""
+"Chế độ ki-ốt dành cho thiết bị đặt cố định tại sân: Cài đặt → Chế độ ki-ốt "
+"cho phép đặt mã PIN bảo vệ phần cài đặt, việc kết thúc buổi chơi, thiết lập "
+"sân và xóa clip. Mỗi clip được giữ lại sẽ hiển thị mã QR mở ra trang để "
+"người chơi lưu clip trong 7 ngày. Hãy giữ thiết bị trong ứng dụng bằng tính "
+"năng Truy cập có hướng dẫn của iOS (Cài đặt → Trợ năng → Truy cập có hướng "
+"dẫn, rồi bấm ba lần nút cạnh bên hoặc nút nguồn)."
 
 #: src/components/pages/SupportPage.re.mjs:70
-msgid "Mount the device in landscape behind one baseline, high enough to see the whole court up to the far baseline. Zoom in so the court fills the picture rather than sky and fences: the ball needs to be clearly visible."
+msgid ""
+"Mount the device in landscape behind one baseline, high enough to see the "
+"whole court up to the far baseline. Zoom in so the court fills the picture "
+"rather than sky and fences: the ball needs to be clearly visible."
 msgstr ""
+"Gắn thiết bị theo chiều ngang phía sau một đường biên cuối sân, đủ cao để "
+"thấy toàn bộ sân đến đường biên cuối bên kia. Phóng to để sân chiếm trọn "
+"khung hình thay vì bầu trời và hàng rào: bóng cần được nhìn thấy rõ ràng."
 
 #: src/components/pages/SupportPage.re.mjs:114
-msgid "No. Ball, court and player detection run on the device, and video is never sent. Two things can leave the device, both by choice: a few still images to improve the detection, if you allowed it (Settings → Privacy), and rally clips, if the device's operator turned on kiosk mode."
+msgid ""
+"No. Ball, court and player detection run on the device, and video is never "
+"sent. Two things can leave the device, both by choice: a few still images to "
+"improve the detection, if you allowed it (Settings → Privacy), and rally "
+"clips, if the device's operator turned on kiosk mode."
 msgstr ""
+"Không. Việc nhận diện bóng, sân và người chơi đều chạy trên thiết bị, và "
+"video không bao giờ được gửi đi. Chỉ hai thứ có thể rời khỏi thiết bị, và "
+"đều do bạn chọn: một vài ảnh tĩnh để cải thiện nhận diện, nếu bạn cho phép "
+"(Cài đặt → Quyền riêng tư), và các clip pha bóng, nếu người vận hành thiết "
+"bị bật chế độ ki-ốt."
 
 #: src/components/pages/SupportPage.re.mjs:106
-msgid "Open the iOS Settings app → Privacy & Security → Camera and allow Pickle Tails."
+msgid ""
+"Open the iOS Settings app → Privacy & Security → Camera and allow Pickle "
+"Tails."
 msgstr ""
+"Mở ứng dụng Cài đặt của iOS → Quyền riêng tư & Bảo mật → Camera và cho phép "
+"Pickle Tails."
 
 #: src/components/pages/SupportPage.re.mjs:37
 #: src/components/pages/SupportPage.re.mjs:46
 msgid "Pickle Tails support"
-msgstr ""
+msgstr "Hỗ trợ Pickle Tails"
 
 #: src/components/pages/SupportPage.re.mjs:49
-msgid "Pickle Tails turns an iPhone or iPad on a mount into a court camera. It follows the ball, calls where it bounced, keeps rally clips with the ball's trail and, in kiosk mode, hands players their clips by QR code. Everything that looks at the picture runs on the device."
+msgid ""
+"Pickle Tails turns an iPhone or iPad on a mount into a court camera. It "
+"follows the ball, calls where it bounced, keeps rally clips with the ball's "
+"trail and, in kiosk mode, hands players their clips by QR code. Everything "
+"that looks at the picture runs on the device."
 msgstr ""
+"Pickle Tails biến một chiếc iPhone hoặc iPad gắn trên giá đỡ thành camera "
+"sân đấu. Ứng dụng theo dõi bóng, xác định điểm chạm đất, lưu các clip pha "
+"bóng kèm đường bay của bóng và, ở chế độ ki-ốt, trao clip cho người chơi qua "
+"mã QR. Mọi xử lý hình ảnh đều chạy trên thiết bị."
 
 #: src/components/pages/SupportPage.re.mjs:90
 msgid "Questions"
-msgstr ""
+msgstr "Câu hỏi"
 
 #: src/components/pages/SupportPage.re.mjs:119
 msgid "Read the privacy policy"
-msgstr ""
+msgstr "Đọc chính sách bảo mật"
 
 #: src/components/pages/SupportPage.re.mjs:82
-msgid "Saved clips lists everything kept. Save puts a clip in Photos and Share opens the share sheet; exports carry the pkuru.com mark and, where the app followed the rally, the ball's trail."
+msgid ""
+"Saved clips lists everything kept. Save puts a clip in Photos and Share "
+"opens the share sheet; exports carry the pkuru.com mark and, where the app "
+"followed the rally, the ball's trail."
 msgstr ""
+"Mục Clip đã lưu liệt kê mọi clip được giữ lại. Lưu sẽ đưa clip vào Ảnh, còn "
+"Chia sẻ sẽ mở bảng chia sẻ; các bản xuất có kèm dấu pkuru.com và, nếu ứng "
+"dụng theo dõi được pha bóng, cả vệt đường bóng."
 
 #: src/components/pages/SupportPage.re.mjs:65
 msgid "Setting up"
-msgstr ""
+msgstr "Thiết lập"
 
 #: src/components/pages/SupportPage.re.mjs:40
 msgid "Setting up Pickle Tails at a court, and answers to common questions."
-msgstr ""
+msgstr "Thiết lập Pickle Tails tại sân và giải đáp các câu hỏi thường gặp."
 
 #: src/components/pages/SupportPage.re.mjs:76
-msgid "Start a session. Clip rally keeps the rally that just happened; Auto-Rallies keeps every rally, or only the hot ones, by itself."
+msgid ""
+"Start a session. Clip rally keeps the rally that just happened; Auto-Rallies "
+"keeps every rally, or only the hot ones, by itself."
 msgstr ""
+"Bắt đầu một phiên chơi. Cắt pha bóng giữ lại pha bóng vừa diễn ra; Tự động "
+"pha bóng tự giữ lại mọi pha bóng, hoặc chỉ những pha hay nhất."
 
 #: src/components/pages/SupportPage.re.mjs:94
 msgid "The app finds no bounces, or the trail is wrong."
-msgstr ""
+msgstr "Ứng dụng không phát hiện cú nảy nào, hoặc vệt bóng bị sai."
 
 #: src/components/pages/SupportPage.re.mjs:102
 msgid "The app says camera access is off."
-msgstr ""
+msgstr "Ứng dụng báo quyền truy cập máy ảnh đang tắt."
 
 #: src/components/pages/SupportPage.re.mjs:139
 msgid "Third-party notices"
-msgstr ""
+msgstr "Thông báo của bên thứ ba"
 
 #: src/components/pages/SupportPage.re.mjs:52
 msgid "What you need"
-msgstr ""
+msgstr "Những thứ bạn cần"

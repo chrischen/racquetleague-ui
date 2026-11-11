@@ -88,8 +88,12 @@ msgstr "เพิ่มช่วงเวลาด้านบน"
 msgid "Advanced"
 msgstr "ขั้นสูง"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
+msgstr "ทุกระดับ"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
 msgstr "ทุกระดับ"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
@@ -108,7 +112,7 @@ msgstr "กรุณากรอกประวัติย่อ"
 msgid "Change"
 msgstr "เปลี่ยน"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
 msgid "Clear"
 msgstr "ล้าง"
@@ -195,6 +199,10 @@ msgstr "ต้องกรอกอีเมล"
 msgid "Event filters"
 msgstr "ตัวกรองกิจกรรม"
 
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "ระดับของอีเวนต์"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
 msgid "Events"
 msgstr "กิจกรรม"
@@ -256,10 +264,6 @@ msgstr "สถานที่:"
 msgid "Male"
 msgstr "ชาย"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "ระดับกิจกรรมขั้นต่ำ"
-
 #: src/components/molecules/LocationFilter.re.mjs:90
 msgid "Near me"
 msgstr "ใกล้ฉัน"
@@ -276,7 +280,7 @@ msgstr "ไม่ใช่ตอนนี้"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "ที่นั่งว่าง"
 
@@ -479,6 +483,10 @@ msgstr "เวลาของคุณ"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr "ตรงกับเวลาของฉัน"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "ระดับกิจกรรมขั้นต่ำ"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"

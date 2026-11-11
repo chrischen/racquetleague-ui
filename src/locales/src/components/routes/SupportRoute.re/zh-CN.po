@@ -1,119 +1,175 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-11-03 20:58+0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: zh-CN\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
 "PO-Revision-Date: \n"
-"Last-Translator: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
 "Language-Team: \n"
-"Plural-Forms: \n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: src/components/pages/SupportPage.re.mjs:60
-msgid "A tripod or mount with a view of the whole court, and power for long sessions."
-msgstr ""
+msgid ""
+"A tripod or mount with a view of the whole court, and power for long "
+"sessions."
+msgstr "一个能看到整个球场的三脚架或支架，以及长时间使用所需的电源。"
 
 #: src/components/pages/SupportPage.re.mjs:98
-msgid "Almost always it is the camera. Check that the whole court is in the picture and that the device has not moved since court setup; zoom in so the ball is not tiny; avoid filming into the sun or in poor light; and redo court setup if any point is off its line."
+msgid ""
+"Almost always it is the camera. Check that the whole court is in the picture "
+"and that the device has not moved since court setup; zoom in so the ball is "
+"not tiny; avoid filming into the sun or in poor light; and redo court setup "
+"if any point is off its line."
 msgstr ""
+"几乎总是摄像头的问题。请检查整个球场是否都在画面中，以及设备在完成球场设置后"
+"是否移动过；放大画面，使球不至于太小；避免逆光拍摄或在光线不足时拍摄；若有任"
+"何点偏离了线，请重新进行球场设置。"
 
 #: src/components/pages/SupportPage.re.mjs:57
 msgid "An iPhone or iPad with iOS 17 or later."
-msgstr ""
+msgstr "运行 iOS 17 或更高版本的 iPhone 或 iPad。"
 
 #: src/components/pages/SupportPage.re.mjs:79
-msgid "Check call shows the last rally with every bounce marked, and flags close line calls and kitchen faults for review. It flags whenever in doubt: it helps you review a call, it does not replace a referee."
+msgid ""
+"Check call shows the last rally with every bounce marked, and flags close "
+"line calls and kitchen faults for review. It flags whenever in doubt: it "
+"helps you review a call, it does not replace a referee."
 msgstr ""
+"核对判罚会显示上一回合并标出每一次落点，并将接近边线的判罚和厨房区违例标记出"
+"来供你复核。只要存疑它就会标记：它帮助你复核判罚，但不能取代裁判。"
 
 #: src/components/pages/SupportPage.re.mjs:128
-msgid "Clips on the device: in Saved clips, or by deleting the app. Kiosk clip links expire after 7 days by themselves. For images sent to improve the detection, or an uploaded clip you want removed sooner, email us."
-msgstr ""
+msgid ""
+"Clips on the device: in Saved clips, or by deleting the app. Kiosk clip "
+"links expire after 7 days by themselves. For images sent to improve the "
+"detection, or an uploaded clip you want removed sooner, email us."
+msgstr "设备上的片段：在"
 
 #: src/components/pages/SupportPage.re.mjs:131
 msgid "Contact"
-msgstr ""
+msgstr "联系"
 
 #: src/components/pages/SupportPage.re.mjs:73
-msgid "Court setup: the app suggests the court's corners and line points. Drag any that are off the lines, then confirm. The court is remembered for that camera position, and if the device moves the app asks you to check it again."
+msgid ""
+"Court setup: the app suggests the court's corners and line points. Drag any "
+"that are off the lines, then confirm. The court is remembered for that "
+"camera position, and if the device moves the app asks you to check it again."
 msgstr ""
+"球场设置：应用会建议球场的角点和边线点。将偏离线条的点拖动到位，然后确认。该"
+"球场会与该摄像机位置一并记住；如果设备移动了，应用会请你重新检查。"
 
 #: src/components/pages/SupportPage.re.mjs:134
-msgid "Email us at {contactEmail}. Please include the device model, the iOS version and what you were doing when it went wrong."
+msgid ""
+"Email us at {contactEmail}. Please include the device model, the iOS version "
+"and what you were doing when it went wrong."
 msgstr ""
+"请发邮件至 {contactEmail}。请附上设备型号、iOS 版本以及出错时你正在进行的操"
+"作。"
 
 #: src/components/pages/SupportPage.re.mjs:124
 msgid "How do I delete my data?"
-msgstr ""
+msgstr "如何删除我的数据？"
 
 #: src/components/pages/SupportPage.re.mjs:110
 msgid "Is my video uploaded?"
-msgstr ""
+msgstr "我的视频会被上传吗？"
 
 #: src/components/pages/SupportPage.re.mjs:85
-msgid "Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN that guards the settings, ending a session, court setup and deleting clips. Each kept clip shows a QR code that opens a page where players can save it for 7 days. Keep the device in the app with iOS Guided Access (Settings → Accessibility → Guided Access, then triple-click the side or top button)."
-msgstr ""
+msgid ""
+"Kiosk mode is for a device left at a court: Settings → Kiosk mode sets a PIN "
+"that guards the settings, ending a session, court setup and deleting clips. "
+"Each kept clip shows a QR code that opens a page where players can save it "
+"for 7 days. Keep the device in the app with iOS Guided Access (Settings → "
+"Accessibility → Guided Access, then triple-click the side or top button)."
+msgstr "自助模式适用于放在球场边的设备：在"
 
 #: src/components/pages/SupportPage.re.mjs:70
-msgid "Mount the device in landscape behind one baseline, high enough to see the whole court up to the far baseline. Zoom in so the court fills the picture rather than sky and fences: the ball needs to be clearly visible."
+msgid ""
+"Mount the device in landscape behind one baseline, high enough to see the "
+"whole court up to the far baseline. Zoom in so the court fills the picture "
+"rather than sky and fences: the ball needs to be clearly visible."
 msgstr ""
+"将设备横向安装在一侧底线后方，高度足以看到直至对面底线的整个球场。放大画面，"
+"让球场而非天空和围栏占满画面：球必须清晰可见。"
 
 #: src/components/pages/SupportPage.re.mjs:114
-msgid "No. Ball, court and player detection run on the device, and video is never sent. Two things can leave the device, both by choice: a few still images to improve the detection, if you allowed it (Settings → Privacy), and rally clips, if the device's operator turned on kiosk mode."
+msgid ""
+"No. Ball, court and player detection run on the device, and video is never "
+"sent. Two things can leave the device, both by choice: a few still images to "
+"improve the detection, if you allowed it (Settings → Privacy), and rally "
+"clips, if the device's operator turned on kiosk mode."
 msgstr ""
+"不会。球、球场和球员的识别都在设备上运行，视频绝不会被发送。只有两类内容可能"
+"离开设备，且都由你选择：少量用于改进识别的静态图像（若你已允许，见"
 
 #: src/components/pages/SupportPage.re.mjs:106
-msgid "Open the iOS Settings app → Privacy & Security → Camera and allow Pickle Tails."
-msgstr ""
+msgid ""
+"Open the iOS Settings app → Privacy & Security → Camera and allow Pickle "
+"Tails."
+msgstr "打开 iOS"
 
 #: src/components/pages/SupportPage.re.mjs:37
 #: src/components/pages/SupportPage.re.mjs:46
 msgid "Pickle Tails support"
-msgstr ""
+msgstr "Pickle Tails 支持"
 
 #: src/components/pages/SupportPage.re.mjs:49
-msgid "Pickle Tails turns an iPhone or iPad on a mount into a court camera. It follows the ball, calls where it bounced, keeps rally clips with the ball's trail and, in kiosk mode, hands players their clips by QR code. Everything that looks at the picture runs on the device."
+msgid ""
+"Pickle Tails turns an iPhone or iPad on a mount into a court camera. It "
+"follows the ball, calls where it bounced, keeps rally clips with the ball's "
+"trail and, in kiosk mode, hands players their clips by QR code. Everything "
+"that looks at the picture runs on the device."
 msgstr ""
+"Pickle Tails 可将支架上的 iPhone 或 iPad 变成球场摄像机。它会跟踪球、判定落点"
+"位置、保存带有球轨迹的回合片段，并在自助模式下通过二维码把片段交给球员。所有"
+"画面分析都在设备上运行。"
 
 #: src/components/pages/SupportPage.re.mjs:90
 msgid "Questions"
-msgstr ""
+msgstr "常见问题"
 
 #: src/components/pages/SupportPage.re.mjs:119
 msgid "Read the privacy policy"
-msgstr ""
+msgstr "阅读隐私政策"
 
 #: src/components/pages/SupportPage.re.mjs:82
-msgid "Saved clips lists everything kept. Save puts a clip in Photos and Share opens the share sheet; exports carry the pkuru.com mark and, where the app followed the rally, the ball's trail."
-msgstr ""
+msgid ""
+"Saved clips lists everything kept. Save puts a clip in Photos and Share "
+"opens the share sheet; exports carry the pkuru.com mark and, where the app "
+"followed the rally, the ball's trail."
+msgstr "已保存片段中列出所有保留的内容。"
 
 #: src/components/pages/SupportPage.re.mjs:65
 msgid "Setting up"
-msgstr ""
+msgstr "设置"
 
 #: src/components/pages/SupportPage.re.mjs:40
 msgid "Setting up Pickle Tails at a court, and answers to common questions."
-msgstr ""
+msgstr "在球场上设置 Pickle Tails，以及常见问题解答。"
 
 #: src/components/pages/SupportPage.re.mjs:76
-msgid "Start a session. Clip rally keeps the rally that just happened; Auto-Rallies keeps every rally, or only the hot ones, by itself."
-msgstr ""
+msgid ""
+"Start a session. Clip rally keeps the rally that just happened; Auto-Rallies "
+"keeps every rally, or only the hot ones, by itself."
+msgstr "开始一场比赛。"
 
 #: src/components/pages/SupportPage.re.mjs:94
 msgid "The app finds no bounces, or the trail is wrong."
-msgstr ""
+msgstr "应用未检测到任何弹跳，或轨迹有误。"
 
 #: src/components/pages/SupportPage.re.mjs:102
 msgid "The app says camera access is off."
-msgstr ""
+msgstr "应用提示相机权限未开启。"
 
 #: src/components/pages/SupportPage.re.mjs:139
 msgid "Third-party notices"
-msgstr ""
+msgstr "第三方声明"
 
 #: src/components/pages/SupportPage.re.mjs:52
 msgid "What you need"
-msgstr ""
+msgstr "所需条件"

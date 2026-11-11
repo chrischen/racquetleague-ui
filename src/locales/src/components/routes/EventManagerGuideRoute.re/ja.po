@@ -33,19 +33,47 @@ msgstr ""
 "：スキルによってチームバランスが調整されますが、プレイヤーはレベルによって厳"
 "密に分けられません。"
 
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+msgid ""
+": when this is on, women, who are often rated lower, get a turn on the top "
+"court now and then. The round is drawn as usual, then the two strongest "
+"women playing join the two strongest men on court 1, a man and a woman on "
+"each team. Nobody plays who wouldn't have, and the other courts are drawn as "
+"usual. It happens every 2nd round when there are two or more women per court "
+"checked in, otherwise every 3rd, and never with fewer than two. If the top "
+"court would not be an even game, the round stays as drawn and the next round "
+"tries again. These rounds are marked Mixed top court. A round you reset "
+"keeps the format you chose. It is on for new events; turn it off in the Draw "
+"Generator."
+msgstr ""
+"：これをオンにすると、評価が低めになりがちな女性もときどきトップコートでプ"
+"レーできます。ラウンドは通常どおり抽選され、その後、出場中の上位2名の女性が"
+"コート1で上位2名の男性に加わり、各チームに男性1名と女性1名が入ります。本来出"
+"場しない人がプレーすることはなく、他のコートは通常どおり抽選されます。コート"
+"あたり2名以上の女性がチェックインしている場合は2ラウンドごと、それ以外は3ラウ"
+"ンドごとに行われ、2名未満の場合は行われません。トップコートの人数が揃わない場"
+"合は抽選どおりのラウンドとなり、次のラウンドで再試行します。これらのラウンド"
+"には「ミックストップコート」と表示されます。リセットしたラウンドは選択した形"
+"式を維持します。新しいイベントではオンになっています。ドロージェネレーターで"
+"オフにできます。"
+
 #: src/components/pages/EventManagerGuidePage.re.mjs:141
 msgid "Adjust Seeds"
 msgstr "シード調整"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:225
+msgid "Automatic mixed doubles rounds"
+msgstr "自動ミックスダブルスラウンド"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:165
 msgid "Blue dot indicates the team that has service in the match."
 msgstr "青い点は、試合でサービス権を持つチームを示します。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:368
+#: src/components/pages/EventManagerGuidePage.re.mjs:376
 msgid "button at the bottom of the page to submit all results to the server."
 msgstr "ページ下部のボタンを使用して、すべての結果をサーバーに送信します。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:313
+#: src/components/pages/EventManagerGuidePage.re.mjs:321
 msgid "Click a player's name to toggle check-in status."
 msgstr "プレイヤー名をクリックしてチェックインステータスを切り替えます。"
 
@@ -53,7 +81,7 @@ msgstr "プレイヤー名をクリックしてチェックインステータス
 msgid "Competitive"
 msgstr "競争力"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:412
+#: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
 msgstr "イベントマネージャーでイベントを実行するための完全なガイド。"
 
@@ -63,7 +91,7 @@ msgstr ""
 "固定チームまたはアンチチーム（一緒にプレイすべきでないプレイヤー）を作成しま"
 "す。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:231
+#: src/components/pages/EventManagerGuidePage.re.mjs:239
 msgid "Each round has several management options:"
 msgstr "各ラウンドにはいくつかの管理オプションがあります："
 
@@ -71,7 +99,7 @@ msgstr "各ラウンドにはいくつかの管理オプションがあります
 msgid "Edit player details like name, gender, or payment status."
 msgstr "名前、性別、支払い状況などのプレイヤー詳細を編集します。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:354
+#: src/components/pages/EventManagerGuidePage.re.mjs:362
 msgid ""
 "Enter scores directly on the match cards. Tap to select a winner, or press "
 "and hold to input the score as well."
@@ -79,11 +107,11 @@ msgstr ""
 "マッチカードに直接スコアを入力します。タップして勝者を選択するか、長押しして"
 "スコアも入力します。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:350
+#: src/components/pages/EventManagerGuidePage.re.mjs:358
 msgid "Entering Results & Syncing"
 msgstr "結果の入力と同期"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:408
+#: src/components/pages/EventManagerGuidePage.re.mjs:416
 msgid "Event Manager Guide"
 msgstr "イベントマネージャーガイド"
 
@@ -103,7 +131,7 @@ msgstr "ドローの生成"
 msgid "Here is a guide to the icons used in the Event Manager:"
 msgstr "イベントマネージャーで使用されるアイコンのガイドです："
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:321
+#: src/components/pages/EventManagerGuidePage.re.mjs:329
 msgid "icon to edit player details (Name, Gender, Paid status)."
 msgstr ""
 "アイコンを使用して、プレイヤーの詳細（名前、性別、支払い状況）を編集します。"
@@ -125,7 +153,7 @@ msgstr ""
 "のラウンドを最適化するために、これをお勧めします。総当たり戦モードでは、手動"
 "で変更しない限り、将来のラウンドは変更されません。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:308
+#: src/components/pages/EventManagerGuidePage.re.mjs:316
 msgid "Manage players directly from the Check-in list:"
 msgstr "チェックインリストから直接プレイヤーを管理します："
 
@@ -141,15 +169,15 @@ msgstr "イベントのプレイヤーレーティングを手動で調整しま
 msgid "Mixed"
 msgstr "混合"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:395
+#: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."
 msgstr "注：ブラウザデータを消去すると、ローカルイベントデータは失われます。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:385
+#: src/components/pages/EventManagerGuidePage.re.mjs:393
 msgid "Offline Mode"
 msgstr "オフラインモード"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:358
+#: src/components/pages/EventManagerGuidePage.re.mjs:366
 msgid "Once matches are complete, use the"
 msgstr "マッチが完了したら、"
 
@@ -157,7 +185,7 @@ msgstr "マッチが完了したら、"
 msgid "Player Check-in"
 msgstr "プレイヤーチェックイン"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:304
+#: src/components/pages/EventManagerGuidePage.re.mjs:312
 msgid "Player Management"
 msgstr "プレイヤー管理"
 
@@ -165,11 +193,11 @@ msgstr "プレイヤー管理"
 msgid "Player Settings"
 msgstr "プレイヤー設定"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:241
+#: src/components/pages/EventManagerGuidePage.re.mjs:249
 msgid "Rebalance"
 msgstr "再調整"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:248
+#: src/components/pages/EventManagerGuidePage.re.mjs:256
 msgid ""
 "Regenerates the current round with the same players but moves players around "
 "to balance the skill level of each court. This will aggressively optimize "
@@ -187,11 +215,11 @@ msgstr ""
 msgid "Reset"
 msgstr "リセット"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:286
+#: src/components/pages/EventManagerGuidePage.re.mjs:294
 msgid "Reset (All)"
 msgstr "リセット（すべて）"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:265
+#: src/components/pages/EventManagerGuidePage.re.mjs:273
 msgid "Reset (Mixed)"
 msgstr "リセット（ミックス）"
 
@@ -199,15 +227,25 @@ msgstr "リセット（ミックス）"
 msgid "Reset a round to the original draw if you changed something."
 msgstr "何かを変更した場合、ラウンドを元のドローにリセットします。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:272
-msgid "Resets the round and attempts to create mixed-gender pairs."
-msgstr "ラウンドをリセットし、男女混合ペアの作成を試みます。"
+#: src/components/pages/EventManagerGuidePage.re.mjs:280
+msgid ""
+"Resets the round as mixed doubles: a woman on each team, starting with court "
+"1 and going down the courts until the women run out. With Competitive+, the "
+"strongest men and women play court 1, the next strongest court 2, and so on. "
+"Players who sat out last round still play first. The round stays mixed when "
+"later rounds are regenerated."
+msgstr ""
+"ラウンドをミックスダブルスとしてリセットします：各チームに女性1人を配置し、"
+"コート1から順に、女性がいなくなるまで下のコートへ進みます。Competitive+では、"
+"最も強い男性と女性がコート1、次に強い組がコート2というように配置されます。前"
+"のラウンドで待機した選手は引き続き優先的にプレーします。以降のラウンドを再生"
+"成しても、このラウンドはミックスのまま維持されます。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:293
+#: src/components/pages/EventManagerGuidePage.re.mjs:301
 msgid "Resets the round to the original matches."
 msgstr "ラウンドを元のマッチにリセットします。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#: src/components/pages/EventManagerGuidePage.re.mjs:235
 msgid "Round Management"
 msgstr "ラウンド管理"
 
@@ -215,7 +253,7 @@ msgstr "ラウンド管理"
 msgid "Round-Robin"
 msgstr "総当たり戦"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:376
+#: src/components/pages/EventManagerGuidePage.re.mjs:384
 msgid "Scores are not saved permanently until you Sync."
 msgstr "同期するまで、スコアは恒久的に保存されません。"
 
@@ -223,7 +261,7 @@ msgstr "同期するまで、スコアは恒久的に保存されません。"
 msgid "Service Indicator"
 msgstr "サービスインジケーター"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:364
+#: src/components/pages/EventManagerGuidePage.re.mjs:372
 msgid "Sync Scores"
 msgstr "スコアを同期"
 
@@ -235,14 +273,14 @@ msgstr ""
 "ドロージェネレーターを使用すると、さまざまな戦略に基づいてマッチを作成できま"
 "す："
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:389
+#: src/components/pages/EventManagerGuidePage.re.mjs:397
 msgid ""
 "The Event Manager works offline! All data is saved locally to your device."
 msgstr ""
 "イベントマネージャーはオフラインで動作します！すべてのデータはデバイスにロー"
 "カルに保存されます。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:339
+#: src/components/pages/EventManagerGuidePage.re.mjs:347
 msgid ""
 "to adjust player ratings (seeds) for the event. This affects matchmaking but "
 "not their permanent rating."
@@ -250,7 +288,7 @@ msgstr ""
 "して、イベントのプレイヤーレーティング（シード）を調整します。これはマッチメ"
 "イキングに影響しますが、恒久的なレーティングには影響しません。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:330
+#: src/components/pages/EventManagerGuidePage.re.mjs:338
 msgid ""
 "to create Teams (always play together) or Anti-Teams (never play together on "
 "the same court)."
@@ -262,12 +300,12 @@ msgstr ""
 msgid "Toggle player attendance. Green means checked in."
 msgstr "プレイヤーの出欠を切り替えます。緑色はチェックイン済みを意味します。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:326
-#: src/components/pages/EventManagerGuidePage.re.mjs:335
+#: src/components/pages/EventManagerGuidePage.re.mjs:334
+#: src/components/pages/EventManagerGuidePage.re.mjs:343
 msgid "Use"
 msgstr "を使用"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:317
+#: src/components/pages/EventManagerGuidePage.re.mjs:325
 msgid "Use the"
 msgstr "を使用"
 
@@ -279,13 +317,31 @@ msgstr ""
 "コート数を調整することもできます。システムにはコートごとに4人のプレイヤーが必"
 "要です。"
 
-#: src/components/pages/EventManagerGuidePage.re.mjs:392
+#: src/components/pages/EventManagerGuidePage.re.mjs:400
 msgid ""
 "You can run an entire event without internet. Just make sure to Sync Scores "
 "when you have a connection again to save the results."
 msgstr ""
 "インターネットなしでイベント全体を実行できます。結果を保存するために、接続が"
 "復旧したら必ずスコアを同期してください。"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:227
+#~ msgid ""
+#~ ": when this is on, some rounds are drawn as mixed doubles, marked Mixed "
+#~ "next to the round number. It depends on the women checked in: every 2nd "
+#~ "round when there are enough women for every court, every 3rd round when "
+#~ "there are enough for the top court, and never with fewer than two. A "
+#~ "mixed round mixes court 1 first and goes down the courts until the women "
+#~ "run out. A round you reset keeps the format you chose. It is on for new "
+#~ "events; turn it off in the Draw Generator."
+#~ msgstr ""
+#~ "：オンにすると、一部のラウンドがミックスダブルスとして組まれ、ラウンド番号"
+#~ "の横に「ミックス」と表示されます。チェックイン済みの女性の人数によります："
+#~ "全コート分の女性がいる場合は2ラウンドごと、トップコート分だけいる場合は3ラ"
+#~ "ウンドごと、2人未満の場合は組まれません。ミックスラウンドはコート1から順に"
+#~ "ミックスにし、女性がいなくなるまで下のコートへ進みます。リセットしたラウン"
+#~ "ドは選択した形式を維持します。新しいイベントではオンになっています。オフに"
+#~ "するにはドロー生成機能で変更してください。"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:41
 #~ msgid "Entering Results"
@@ -294,3 +350,7 @@ msgstr ""
 #: src/components/pages/EventManagerGuidePage.re.mjs:65
 #~ msgid "Generate new draws or rebalance the current round."
 #~ msgstr "新しいドローを生成するか、現在のラウンドを再調整します。"
+
+#: src/components/pages/EventManagerGuidePage.re.mjs:272
+#~ msgid "Resets the round and attempts to create mixed-gender pairs."
+#~ msgstr "ラウンドをリセットし、男女混合ペアの作成を試みます。"

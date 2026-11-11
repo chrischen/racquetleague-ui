@@ -13,8 +13,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -41,7 +41,7 @@ msgstr "{0} 个评分"
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -54,7 +54,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "$"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "进行中的回合"
@@ -127,11 +127,15 @@ msgstr "反对队"
 msgid "Any mix is fine"
 msgstr "任意组合均可"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "自动混双轮次"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "避免近期重复对阵"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "平衡循环赛"
 
@@ -163,7 +167,7 @@ msgstr "校准中"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "经典循环赛抽签"
 
@@ -184,11 +188,11 @@ msgstr "关闭自助签到显示"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "竞技模式"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "竞技+"
 
@@ -208,7 +212,7 @@ msgstr "球场 {0}"
 msgid "Court {0} - Editing"
 msgstr "场地 {0} - 编辑中"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "场地数："
 
@@ -319,7 +323,7 @@ msgstr "输入队伍名称"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "比分相同 — 将记录为平局"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -331,7 +335,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "活动签到"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -351,17 +355,17 @@ msgstr "免费"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "以新鲜对阵决定分队方式；分队可能不均等"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
 msgstr "每轮对阵新鲜多样，每场比赛按技术水平均衡分队。"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "全屏查看"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -371,15 +375,15 @@ msgstr "未来轮次已输入分数。重新生成将会删除这些分数。您
 msgid "Gender"
 msgstr "性别"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "生成"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "生成对战表"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
+#: src/components/molecules/DrawGenerator.re.mjs:407
 msgid "Generating…"
 msgstr "生成中……"
 
@@ -439,7 +443,7 @@ msgstr "男性"
 msgid "Manage teams"
 msgstr "管理队伍"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 msgid "match"
 msgstr "场比赛"
 
@@ -447,7 +451,7 @@ msgstr "场比赛"
 msgid "Match style"
 msgstr "比赛模式"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 msgid "matches"
 msgstr "场比赛"
 
@@ -455,9 +459,18 @@ msgstr "场比赛"
 msgid "Mix players"
 msgstr "混合球员"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "混合"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "混合 · {courtTotal} 片场地中的 {mixedOfTotal} 片"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "混合主场"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -471,7 +484,7 @@ msgstr "μ"
 msgid "Name"
 msgstr "名字"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} 个{courtText}需要 {0} 名球员。目前已报到 {2} 人。"
 
@@ -479,7 +492,7 @@ msgstr "{1} 个{courtText}需要 {0} 名球员。目前已报到 {2} 人。"
 msgid "New Anti-Team"
 msgstr "新反对队"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "新随机种子——生成不同对阵"
 
@@ -510,6 +523,16 @@ msgstr "还没有队伍"
 #: src/components/organisms/PlayerCheckin.re.mjs:327
 msgid "Not paid"
 msgstr "未支付"
+
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"时不时地，两位最强女选手会与两位最强男选手在 1 号场地比赛，前提是能组成均衡的"
+"对局：每片场地签到女选手达两人或以上时，每 2 轮一次，否则每 3 轮一次。其他场"
+"地照常抽签。"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
@@ -564,7 +587,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr "球员从其跨所有俱乐部的全球评分开始。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -608,11 +631,11 @@ msgstr "评分已稳定 {percent}%——组合将随分数录入自动调整。"
 msgid "Rebalance match"
 msgstr "重新平衡比赛"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "用当前球员重新平衡这个回合"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "重新生成轮次？"
 
@@ -628,11 +651,11 @@ msgstr "替换球员"
 msgid "Replacing:"
 msgstr "替换："
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "用所有已报到的球员重置这个回合"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "使用混合性别配对重置此轮"
 
@@ -644,13 +667,13 @@ msgstr "重置为预设"
 msgid "Rotate skill bands together"
 msgstr "技能分组同步轮换"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "第 {0} 回合"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "循环赛"
 
@@ -658,11 +681,11 @@ msgstr "循环赛"
 msgid "Round Robin Tournament"
 msgstr "循环赛抽签"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "循环赛"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "技能平衡队伍的循环赛。"
 
@@ -694,7 +717,7 @@ msgstr "保存队伍"
 msgid "Scan to check in"
 msgstr "扫码签到"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "种子："
 
@@ -722,11 +745,11 @@ msgstr "技能分组"
 msgid "Skill: {0}"
 msgstr "技能：{0}"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "策略"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "策略："
 
@@ -785,7 +808,7 @@ msgstr ""
 "这些数值正在自动跟随评分调整。冻结当前配置以手动调整——冻结后将停止对本赛事的"
 "自适应。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "这将删除所有未来回合并生成新比赛"
 
@@ -793,12 +816,12 @@ msgstr "这将删除所有未来回合并生成新比赛"
 msgid "Tight bands"
 msgstr "紧密分组"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "更新未来回合"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "更新以下回合"
 
@@ -881,6 +904,14 @@ msgstr "您的浏览器版本过低，无法使用此功能。"
 #~ msgstr ""
 #~ "每种策略使用预设配置；调整任意滑块将切换为自定义混合模式。上场时间公平性与"
 #~ "轮换规则始终强制执行，不可降低。"
+
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "当已签到女性可混合所有场地时，每 2 轮一次；仅能混合首个场地时，每 3 轮一"
+#~ "次。从 1 号场地开始依次混合。"
 
 #: src/components/organisms/RoundRobin.re.mjs:451
 #, fuzzy

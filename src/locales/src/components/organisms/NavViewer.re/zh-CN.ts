@@ -1,1 +1,1 @@
-/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"2WXhLW\":\"（退出登录）\",\"j7xUUn\":\"俱乐部\",\"GCkpYm\":\"使用 Line 登录\",\"QejCSM\":\"我的俱乐部\",\"dNSt+v\":\"我的活动\",\"Tz0i8g\":\"设置\"}");
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"2WXhLW\":\"（退出登录）\",\"j7xUUn\":\"俱乐部\",\"GCkpYm\":\"使用 Line 登录\",\"LcET2C\":\"隐私政策\",\"XYLcNv\":\"支持\",\"QejCSM\":\"我的俱乐部\",\"dNSt+v\":\"我的活动\",\"Tz0i8g\":\"设置\"}");

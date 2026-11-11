@@ -1,1 +1,1 @@
-/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"2WXhLW\":\"(로그아웃)\",\"j7xUUn\":\"클럽\",\"GCkpYm\":\"Line으로 로그인\",\"QejCSM\":\"내 클럽\"}");
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages:Messages=JSON.parse("{\"2WXhLW\":\"(로그아웃)\",\"j7xUUn\":\"클럽\",\"GCkpYm\":\"Line으로 로그인\",\"LcET2C\":\"개인정보 처리방침\",\"XYLcNv\":\"지원\",\"QejCSM\":\"내 클럽\"}");

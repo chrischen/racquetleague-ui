@@ -13,8 +13,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/PkEventRow.re.mjs:748
-#: src/components/organisms/PkEventRow.re.mjs:833
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
 msgid "[missing title]"
 msgstr "[ไม่มีหัวข้อ]"
 
@@ -48,7 +48,7 @@ msgstr "กรุณากรอกประวัติย่อ"
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/organisms/PkEventRow.re.mjs:752
+#: src/components/organisms/PkEventRow.re.mjs:740
 msgid "Canceled"
 msgstr "ยกเลิกแล้ว"
 
@@ -80,7 +80,7 @@ msgstr "ยืนยัน"
 msgid "Could not save your profile. Please try again."
 msgstr "ไม่สามารถบันทึกโปรไฟล์ได้ กรุณาลองอีกครั้ง"
 
-#: src/components/organisms/PkEventRow.re.mjs:625
+#: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr "ปฏิเสธ"
 
@@ -160,7 +160,7 @@ msgstr "ระดับกลาง+"
 msgid "Invited"
 msgstr "เชิญแล้ว"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
 msgstr "เข้าร่วม"
 
@@ -172,11 +172,11 @@ msgstr "เข้าร่วมแล้ว"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "รักษาโปรไฟล์นักกีฬาของคุณให้ถูกต้องและเป็นประโยชน์ต่อชุมชน"
 
-#: src/components/organisms/PkEventRow.re.mjs:626
+#: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr "ออก"
 
-#: src/components/organisms/PkEventRow.re.mjs:1018
+#: src/components/organisms/PkEventRow.re.mjs:1008
 msgid "Leave event"
 msgstr "ออกจากกิจกรรม"
 
@@ -306,7 +306,7 @@ msgstr "ผู้จัดงานจะเห็นว่าคุณปฏิ
 msgid "The invitation couldn't be declined. Try again."
 msgstr "ไม่สามารถปฏิเสธคำเชิญนี้ได้ ลองอีกครั้ง"
 
-#: src/components/organisms/PkEventRow.re.mjs:1019
+#: src/components/organisms/PkEventRow.re.mjs:1009
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -326,7 +326,7 @@ msgstr "คำเชิญนี้ปิดรับแล้ว"
 msgid "Upper intermediate and above"
 msgstr "ระดับกลางขั้นบนขึ้นไป"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Waitlist"
 msgstr "รายชื่อคอย"
 

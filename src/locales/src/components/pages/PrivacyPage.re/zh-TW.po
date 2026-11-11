@@ -1,175 +1,297 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-11-03 20:58+0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: zh-TW\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 20:58+0800\n"
 "PO-Revision-Date: \n"
-"Last-Translator: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
 "Language-Team: \n"
-"Plural-Forms: \n"
+"Language: zh-TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: src/components/pages/PrivacyPage.re.mjs:170
-msgid "Any change will be posted on this page with a new effective date. This policy is written in English; where a translation differs, the English text applies."
+msgid ""
+"Any change will be posted on this page with a new effective date. This "
+"policy is written in English; where a translation differs, the English text "
+"applies."
 msgstr ""
+"任何變更都會連同新的生效日期公布於本頁。本政策以英文撰寫；若譯文有出入，概以"
+"英文版為準。"
 
 #: src/components/pages/PrivacyPage.re.mjs:93
-msgid "Anyone who has the link can watch and download the clip until it expires. Clips are deleted automatically 7 days after they are uploaded. A device identifier (derived from the app's attestation key) is stored with each clip; no names or other personal details are attached. If you play at a court with a Pickle Tails kiosk, its operator chose to turn this on: ask them if you do not want your rally shared. Outside kiosk mode, no clip is uploaded."
+msgid ""
+"Anyone who has the link can watch and download the clip until it expires. "
+"Clips are deleted automatically 7 days after they are uploaded. A device "
+"identifier (derived from the app's attestation key) is stored with each "
+"clip; no names or other personal details are attached. If you play at a "
+"court with a Pickle Tails kiosk, its operator chose to turn this on: ask "
+"them if you do not want your rally shared. Outside kiosk mode, no clip is "
+"uploaded."
 msgstr ""
+"任何取得連結的人都可以在片段到期前觀看並下載。片段會在上傳 7 天後自動刪除。每"
+"個片段會隨附一組裝置識別碼（由應用程式的認證金鑰衍生）；不會附上姓名或其他個"
+"人資料。若您在設有 Pickle Tails 自助機的球場打球，代表其營運者選擇開啟此功"
+"能：如果您不希望分享自己的對打片段，請告知對方。在非自助機模式下，不會上傳任"
+"何片段。"
 
 #: src/components/pages/PrivacyPage.re.mjs:99
-msgid "Before the app talks to our service, it proves that it is a genuine copy of Pickle Tails with Apple's App Attest. Our service keeps the identifier and public key of the attestation key Apple issued to your copy of the app, and a counter. This identifier is not linked to your Apple ID, your name or anything else about you; it only lets the service recognise a copy of the app it has seen before."
+msgid ""
+"Before the app talks to our service, it proves that it is a genuine copy of "
+"Pickle Tails with Apple's App Attest. Our service keeps the identifier and "
+"public key of the attestation key Apple issued to your copy of the app, and "
+"a counter. This identifier is not linked to your Apple ID, your name or "
+"anything else about you; it only lets the service recognise a copy of the "
+"app it has seen before."
 msgstr ""
+"在應用程式與我們的服務通訊前，它會透過 Apple 的 App Attest 證明自己是正版的 "
+"Pickle Tails。我們的服務會保存 Apple 核發給您這份應用程式的認證金鑰識別碼與公"
+"開金鑰，以及一組計數器。此識別碼不會與您的 Apple ID、姓名或任何關於您的資料連"
+"結；它只讓服務辨識出曾經見過的應用程式副本。"
 
 #: src/components/pages/PrivacyPage.re.mjs:167
 msgid "Changes to this policy"
-msgstr ""
+msgstr "本政策的變更"
 
 #: src/components/pages/PrivacyPage.re.mjs:142
 msgid "Children"
-msgstr ""
+msgstr "兒童"
 
 #: src/components/pages/PrivacyPage.re.mjs:159
 msgid "Clip links from kiosk mode expire after 7 days by themselves."
-msgstr ""
+msgstr "自助機模式產生的片段連結會在 7 天後自行失效。"
 
 #: src/components/pages/PrivacyPage.re.mjs:133
-msgid "Clips, court setups and settings are stored on the device and stay there until you delete them, in Saved clips or by deleting the app."
+msgid ""
+"Clips, court setups and settings are stored on the device and stay there "
+"until you delete them, in Saved clips or by deleting the app."
 msgstr ""
+"片段、球場設定與各項設定都儲存在裝置上，直到您在「已儲存的片段」中刪除或移除"
+"應用程式為止。"
 
 #: src/components/pages/PrivacyPage.re.mjs:173
 msgid "Contact"
-msgstr ""
+msgstr "聯絡"
 
 #: src/components/pages/PrivacyPage.re.mjs:76
-msgid "Contact images. After a Check call (or an Auto-Rallies review), for each ball contact the app found: up to nine small crops (256 pixels square at most) around the ball from the frames at that moment, and one copy of the whole frame reduced to 640 pixels wide."
+msgid ""
+"Contact images. After a Check call (or an Auto-Rallies review), for each "
+"ball contact the app found: up to nine small crops (256 pixels square at "
+"most) around the ball from the frames at that moment, and one copy of the "
+"whole frame reduced to 640 pixels wide."
 msgstr ""
+"觸球影像。在執行「判定」（或自動對打回顧）後，針對應用程式找到的每次觸球：最"
+"多九張該時刻畫面中球周圍的小裁切圖（最大 256 像素見方），以及一張縮小為 640 "
+"像素寬的完整畫面。"
 
 #: src/components/pages/PrivacyPage.re.mjs:73
-msgid "Court photos. When you place or correct the court's points during setup, one photo of the court from the camera, with the positions of the points you placed and the camera's lens parameters."
+msgid ""
+"Court photos. When you place or correct the court's points during setup, one "
+"photo of the court from the camera, with the positions of the points you "
+"placed and the camera's lens parameters."
 msgstr ""
+"球場照片。當您在設定期間標定或校正球場標記點時，會保存一張相機拍攝的球場照"
+"片，連同您標定的點位置與相機鏡頭參數。"
 
 #: src/components/pages/PrivacyPage.re.mjs:156
 msgid "Delete clips on the device in Saved clips."
-msgstr ""
+msgstr "在「已儲存的片段」中刪除裝置上的片段。"
 
 #: src/components/pages/PrivacyPage.re.mjs:53
-msgid "Effective {effectiveDate}. Pickle Tails is run by pkuru.com (Like.fm, Inc.)."
+msgid ""
+"Effective {effectiveDate}. Pickle Tails is run by pkuru.com (Like.fm, Inc.)."
 msgstr ""
+"自 {effectiveDate} 起生效。Pickle Tails 由 pkuru.com（Like.fm, Inc.）營運。"
 
 #: src/components/pages/PrivacyPage.re.mjs:62
-msgid "Everything that looks at the camera picture runs on the device itself: finding the ball, the court lines and the players, following them, and working out where the ball bounced. The app does not stream or upload video. The only things that ever leave the device are described below; each is off until you or the device's operator turns it on."
+msgid ""
+"Everything that looks at the camera picture runs on the device itself: "
+"finding the ball, the court lines and the players, following them, and "
+"working out where the ball bounced. The app does not stream or upload video. "
+"The only things that ever leave the device are described below; each is off "
+"until you or the device's operator turns it on."
 msgstr ""
+"所有處理相機畫面的運算都在裝置本機執行：尋找球、球場線與球員、追蹤它們，以及"
+"判斷球的落點。應用程式不會串流或上傳影片。唯一會離開裝置的資料如下所述；每一"
+"項在您或裝置營運者開啟前都處於關閉狀態。"
 
 #: src/components/pages/PrivacyPage.re.mjs:65
 msgid "Helping improve the detection, if you choose"
-msgstr ""
+msgstr "協助改善偵測（可自行選擇）"
 
 #: src/components/pages/PrivacyPage.re.mjs:84
-msgid "If you say no, none of these images are sent and the app works the same. Turning the setting off later also deletes any images still waiting on the device to be sent."
+msgid ""
+"If you say no, none of these images are sent and the app works the same. "
+"Turning the setting off later also deletes any images still waiting on the "
+"device to be sent."
 msgstr ""
+"若您選擇不同意，這些影像都不會傳送，應用程式運作也不受影響。之後關閉此設定，"
+"也會刪除裝置上尚待傳送的任何影像。"
 
 #: src/components/pages/PrivacyPage.re.mjs:87
 msgid "Kiosk mode and QR downloads"
-msgstr ""
+msgstr "自助機模式與 QR 碼下載"
 
 #: src/components/pages/PrivacyPage.re.mjs:90
-msgid "Kiosk mode is for a device set up at a court for players to use. The device's operator turns it on in Settings and protects the controls with a PIN. In kiosk mode, every rally clip the app keeps is rendered with the ball's trail and the pkuru.com mark and uploaded to cloud storage (Amazon S3, Tokyo region). Each clip gets a link, shown on the screen as a QR code, which opens a page on pkuru.com where the clip can be watched and saved."
+msgid ""
+"Kiosk mode is for a device set up at a court for players to use. The "
+"device's operator turns it on in Settings and protects the controls with a "
+"PIN. In kiosk mode, every rally clip the app keeps is rendered with the "
+"ball's trail and the pkuru.com mark and uploaded to cloud storage (Amazon "
+"S3, Tokyo region). Each clip gets a link, shown on the screen as a QR code, "
+"which opens a page on pkuru.com where the clip can be watched and saved."
 msgstr ""
+"自助機模式適用於架設在球場供球員使用的裝置。裝置營運者在「設定」中開啟它，並"
+"以 PIN 碼保護各項控制。在自助機模式下，應用程式保留的每個對打片段都會繪製球的"
+"軌跡與 pkuru.com 標記，並上傳至雲端儲存空間（Amazon S3，東京區域）。每個片段"
+"都會取得一個連結，以 QR 碼顯示在畫面上，開啟後會前往 pkuru.com 的頁面觀看與儲"
+"存該片段。"
 
 #: src/components/pages/PrivacyPage.re.mjs:107
 msgid "No accounts and no sign-in."
-msgstr ""
+msgstr "沒有帳號，也不需登入。"
 
 #: src/components/pages/PrivacyPage.re.mjs:110
 msgid "No advertising and no advertising identifier."
-msgstr ""
+msgstr "沒有廣告，也沒有廣告識別碼。"
 
 #: src/components/pages/PrivacyPage.re.mjs:113
 msgid "No analytics or usage tracking in the app."
-msgstr ""
+msgstr "應用程式內沒有分析或使用情形追蹤。"
 
 #: src/components/pages/PrivacyPage.re.mjs:119
 msgid "No selling of data."
-msgstr ""
+msgstr "不販售任何資料。"
 
 #: src/components/pages/PrivacyPage.re.mjs:116
 msgid "No tracking across other apps or websites."
-msgstr ""
+msgstr "不會跨其他應用程式或網站追蹤。"
 
 #: src/components/pages/PrivacyPage.re.mjs:130
 msgid "On your device"
-msgstr ""
+msgstr "在您的裝置上"
 
 #: src/components/pages/PrivacyPage.re.mjs:124
 msgid "Photos and saved videos"
-msgstr ""
+msgstr "照片與已儲存的影片"
 
 #: src/components/pages/PrivacyPage.re.mjs:56
-msgid "Pickle Tails is an iPhone and iPad app that films a pickleball court, follows the ball, calls where it bounced and keeps rally clips. This policy says what the app does with the camera, what leaves your device and when. In short: the video stays on your device unless you choose otherwise, and there are no accounts, no advertising and no analytics."
+msgid ""
+"Pickle Tails is an iPhone and iPad app that films a pickleball court, "
+"follows the ball, calls where it bounced and keeps rally clips. This policy "
+"says what the app does with the camera, what leaves your device and when. In "
+"short: the video stays on your device unless you choose otherwise, and there "
+"are no accounts, no advertising and no analytics."
 msgstr ""
+"Pickle Tails 是一款 iPhone 與 iPad 應用程式，可拍攝匹克球場、追蹤球、判定落點"
+"並保留對打片段。本政策說明應用程式如何使用相機、哪些資料會離開您的裝置以及何"
+"時發生。簡而言之：除非您另行選擇，影片都留在您的裝置上，而且沒有帳號、沒有廣"
+"告、沒有分析。"
 
 #: src/components/pages/PrivacyPage.re.mjs:145
-msgid "Pickle Tails is not directed at children, and we do not knowingly collect personal information from children."
+msgid ""
+"Pickle Tails is not directed at children, and we do not knowingly collect "
+"personal information from children."
 msgstr ""
+"Pickle Tails 並非針對兒童設計，我們也不會在知情的情況下蒐集兒童的個人資訊。"
 
 #: src/components/pages/PrivacyPage.re.mjs:41
 #: src/components/pages/PrivacyPage.re.mjs:50
 msgid "Pickle Tails privacy policy"
-msgstr ""
+msgstr "Pickle Tails 隱私權政策"
 
 #: src/components/pages/PrivacyPage.re.mjs:176
 msgid "pkuru.com is run by Like.fm, Inc."
-msgstr ""
+msgstr "pkuru.com 由 Like.fm, Inc. 營運。"
 
 #: src/components/pages/PrivacyPage.re.mjs:96
 msgid "Proving the app is genuine"
-msgstr ""
+msgstr "驗證應用程式的真偽"
 
 #: src/components/pages/PrivacyPage.re.mjs:136
 msgid "Server logs"
-msgstr ""
+msgstr "伺服器記錄"
 
 #: src/components/pages/PrivacyPage.re.mjs:127
-msgid "The app adds to your photo library only when you tap Save on a clip; it never reads your library. Playing a saved video uses the system's picker, so the app sees only the video you choose."
+msgid ""
+"The app adds to your photo library only when you tap Save on a clip; it "
+"never reads your library. Playing a saved video uses the system's picker, so "
+"the app sees only the video you choose."
 msgstr ""
+"只有在你對某段影片點選「儲存」時，應用程式才會寫入你的照片圖庫；它從不讀取你"
+"的圖庫。播放已儲存的影片時會使用系統選取器，因此應用程式只會看到你選擇的那部"
+"影片。"
 
 #: src/components/pages/PrivacyPage.re.mjs:59
 msgid "The video stays on the device"
-msgstr ""
+msgstr "影片只留在裝置上"
 
 #: src/components/pages/PrivacyPage.re.mjs:81
-msgid "These images can show the court and the people on it. We use them for one purpose: to train and check the models that find the ball, the court and the players. They are stored on our servers with the identifier of your copy of the app's attestation key (see “Proving the app is genuine”), which is how we can find them if you ask us to delete them. We keep them as long as they are needed for training and checking the models. We do not sell them, share them with other companies or use them for advertising."
+msgid ""
+"These images can show the court and the people on it. We use them for one "
+"purpose: to train and check the models that find the ball, the court and the "
+"players. They are stored on our servers with the identifier of your copy of "
+"the app's attestation key (see “Proving the app is genuine”), which is how "
+"we can find them if you ask us to delete them. We keep them as long as they "
+"are needed for training and checking the models. We do not sell them, share "
+"them with other companies or use them for advertising."
 msgstr ""
+"這些影像可能會拍到球場與場上的人。我們只用於一個目的：訓練並檢驗辨識球、球場"
+"與球員的模型。它們會連同你這份應用程式的證明金鑰識別碼一起儲存在我們的伺服器"
+"上（請見「驗證應用程式的真偽」），我們便能在你要求刪除時找到它們。我們只在訓"
+"練與檢驗模型所需的期間內保留。我們不會販售、不會提供給其他公司，也不會用於廣"
+"告。"
 
 #: src/components/pages/PrivacyPage.re.mjs:162
-msgid "To have images or an uploaded clip deleted from our servers, or to use any other right you have over your data where you live (such as access, correction or objection), email {contactEmail}. For a clip, send its link; for images, tell us roughly when and where they were taken."
+msgid ""
+"To have images or an uploaded clip deleted from our servers, or to use any "
+"other right you have over your data where you live (such as access, "
+"correction or objection), email {contactEmail}. For a clip, send its link; "
+"for images, tell us roughly when and where they were taken."
 msgstr ""
+"若要從我們的伺服器刪除影像或已上傳的片段，或行使你所在地法律賦予的其他權利"
+"（例如查閱、更正或反對），請寄信至 {contactEmail}。若為片段，請附上其連結；若"
+"為影像，請大致告知拍攝的時間與地點。"
 
 #: src/components/pages/PrivacyPage.re.mjs:153
 msgid "Turn the detection images off at any time in Settings → Privacy."
-msgstr ""
+msgstr "你隨時可在「設定 → 隱私權」中關閉偵測影像。"
 
 #: src/components/pages/PrivacyPage.re.mjs:44
-msgid "What the Pickle Tails app does with the camera, what leaves the device, and when."
+msgid ""
+"What the Pickle Tails app does with the camera, what leaves the device, and "
+"when."
 msgstr ""
+"Pickle Tails 應用程式如何使用相機、有哪些資料離開裝置，以及在什麼時候。"
 
 #: src/components/pages/PrivacyPage.re.mjs:102
 msgid "What we do not do"
-msgstr ""
+msgstr "我們不會做的事"
 
 #: src/components/pages/PrivacyPage.re.mjs:139
-msgid "When the app or a clip page talks to our servers, the servers keep ordinary request logs (the time, the network address the request came from and what was asked for) for a short time, to keep the service running and to find faults."
+msgid ""
+"When the app or a clip page talks to our servers, the servers keep ordinary "
+"request logs (the time, the network address the request came from and what "
+"was asked for) for a short time, to keep the service running and to find "
+"faults."
 msgstr ""
+"當應用程式或片段網頁與我們的伺服器通訊時，伺服器會短暫保留一般的請求記錄（時"
+"間、請求來源的網路位址及請求內容），以維持服務運作並排查故障。"
 
 #: src/components/pages/PrivacyPage.re.mjs:68
-msgid "When you first open the app, it asks whether you want to help improve its ball and court detection. You can change your answer at any time in Settings → Privacy. If you say yes, the app sends two kinds of still images to our tracker service at {trackerUrl}:"
+msgid ""
+"When you first open the app, it asks whether you want to help improve its "
+"ball and court detection. You can change your answer at any time in Settings "
+"→ Privacy. If you say yes, the app sends two kinds of still images to our "
+"tracker service at {trackerUrl}:"
 msgstr ""
+"首次開啟應用程式時，它會詢問你是否願意協助改進球與球場的偵測。你隨時可在「設"
+"定 → 隱私權」中更改答案。若你同意，應用程式會將兩類靜態影像傳送到我們位於 "
+"{trackerUrl} 的追蹤服務："
 
 #: src/components/pages/PrivacyPage.re.mjs:148
 msgid "Your choices and rights"
-msgstr ""
+msgstr "你的選擇與權利"

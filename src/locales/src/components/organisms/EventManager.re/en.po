@@ -21,8 +21,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr ""
 
@@ -30,15 +30,15 @@ msgstr ""
 msgid "{0} could not be given a court"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2187
+#: src/components/organisms/EventManager.re.mjs:2311
 msgid "{0} deleted matches are more than 7 days old, so they stay on the server and in ratings."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2192
+#: src/components/organisms/EventManager.re.mjs:2316
 msgid "{0} deleted matches are still in DUPR, so they stay until they are withdrawn there. Only the event's owner can do that; this device tries again at its next sync."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "{0} deleted matches to remove from the server"
 msgstr ""
 
@@ -80,6 +80,10 @@ msgstr ""
 msgid "{0} sits out two rounds running — there are more players than seats"
 msgstr ""
 
+#: src/components/molecules/SolverWarnings.re.mjs:50
+msgid "{0} team up without a woman: not enough women to mix this court"
+msgstr ""
+
 #: src/components/molecules/SolverWarnings.re.mjs:57
 msgid "{0} was marked as required but there was no seat"
 msgstr ""
@@ -89,7 +93,7 @@ msgstr ""
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -102,7 +106,7 @@ msgstr ""
 msgid "$"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "1 deleted match to remove from the server"
 msgstr ""
 
@@ -110,7 +114,7 @@ msgstr ""
 msgid "A deleted match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr ""
@@ -159,7 +163,7 @@ msgstr ""
 msgid "Advance to Next Round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2937
+#: src/components/organisms/EventManager.re.mjs:3070
 msgid "Advance to Round {0}"
 msgstr ""
 
@@ -175,7 +179,7 @@ msgstr ""
 msgid "All checked-in players are already in this round"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2766
+#: src/components/organisms/EventManager.re.mjs:2896
 msgid "all up to date"
 msgstr ""
 
@@ -212,6 +216,10 @@ msgstr ""
 #~ msgid "Auto is adjusting these values — freeze the current mix to adjust them manually. Auto stops adapting for this event."
 #~ msgstr ""
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr ""
+
 #: src/components/organisms/EventManager.re.mjs:824
 #~ msgid "Available Courts:"
 #~ msgstr ""
@@ -224,7 +232,7 @@ msgstr ""
 #~ msgid "Balance teams"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr ""
 
@@ -258,11 +266,11 @@ msgstr ""
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:486
+#: src/components/organisms/EventManager.re.mjs:488
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:540
+#: src/components/organisms/EventManager.re.mjs:542
 msgid "Changes aren't being saved"
 msgstr ""
 
@@ -270,7 +278,7 @@ msgstr ""
 #~ msgid "Classic random round-robin draws"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr ""
 
@@ -294,11 +302,11 @@ msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr ""
 
@@ -306,7 +314,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:366
+#: src/components/organisms/EventManager.re.mjs:368
 msgid "Connecting…"
 msgstr ""
 
@@ -335,7 +343,7 @@ msgstr ""
 msgid "Court {0} - Editing"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr ""
 
@@ -375,15 +383,15 @@ msgstr ""
 msgid "Customize from here"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: OFF"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: ON"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:493
+#: src/components/organisms/EventManager.re.mjs:495
 msgid "Delete all data"
 msgstr ""
 
@@ -391,7 +399,7 @@ msgstr ""
 #~ msgid "delete all rounds below"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:422
+#: src/components/organisms/EventManager.re.mjs:424
 msgid "Delete all saved event data?"
 msgstr ""
 
@@ -421,9 +429,9 @@ msgstr ""
 msgid "Deterministic"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:305
-#: src/components/organisms/EventManager.re.mjs:578
-#: src/components/organisms/EventManager.re.mjs:2839
+#: src/components/organisms/EventManager.re.mjs:307
+#: src/components/organisms/EventManager.re.mjs:580
+#: src/components/organisms/EventManager.re.mjs:2971
 msgid "Dismiss"
 msgstr ""
 
@@ -480,7 +488,7 @@ msgstr ""
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid "Evenly matched games within a skill band. While ratings are still new it mixes players to learn them first, then bands as the rankings settle."
 msgstr ""
 
@@ -492,7 +500,11 @@ msgstr ""
 #~ msgid "Event Manager"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid "Every 2nd round when the checked-in women can mix every court, every 3rd round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid "Everyone rotates: fresh partners and opponents every round, taking the most competitive matchups first until variety forces mixing."
 msgstr ""
 
@@ -500,13 +512,13 @@ msgstr ""
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:480
+#: src/components/organisms/EventManager.re.mjs:482
 msgid "Everything stored on this device is already synced to the server."
 msgstr ""
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3281
+#: src/components/organisms/EventManager.re.mjs:3417
 msgid "Export History"
 msgstr ""
 
@@ -519,8 +531,8 @@ msgid "Fallback: {0} share a court despite an avoid rule"
 msgstr ""
 
 #: src/components/molecules/SolverWarnings.re.mjs:50
-msgid "Fallback: {0} team up without a woman in a mixed round"
-msgstr ""
+#~ msgid "Fallback: {0} team up without a woman in a mixed round"
+#~ msgstr ""
 
 #: src/components/organisms/PlayerSettingsModal.re.mjs:136
 msgid "Female"
@@ -530,11 +542,11 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:558
+#: src/components/organisms/EventManager.re.mjs:560
 msgid "Free up space"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:314
+#: src/components/organisms/EventManager.re.mjs:316
 msgid "Free Up Space"
 msgstr ""
 
@@ -542,15 +554,15 @@ msgstr ""
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid "Fresh, varied matchups every round, with each match's teams balanced by skill."
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid "Future rounds have scores entered. Regenerating will delete these scores. Are you sure?"
 msgstr ""
 
@@ -558,11 +570,11 @@ msgstr ""
 msgid "Gender"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr ""
 
@@ -574,8 +586,8 @@ msgstr ""
 #~ msgid "Generate matches for {0} players across {1} {courtText}"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/molecules/DrawGenerator.re.mjs:407
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Generating…"
 msgstr ""
 
@@ -600,7 +612,7 @@ msgstr ""
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3317
+#: src/components/organisms/EventManager.re.mjs:3453
 msgid "Help"
 msgstr ""
 
@@ -610,7 +622,7 @@ msgstr ""
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3291
+#: src/components/organisms/EventManager.re.mjs:3427
 msgid "Import History"
 msgstr ""
 
@@ -662,7 +674,7 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr ""
@@ -671,7 +683,7 @@ msgstr ""
 msgid "Match style"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr ""
@@ -692,8 +704,17 @@ msgstr ""
 #~ msgid "Mix players of different levels in matches but still split stronger players to balance teams."
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr ""
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
 msgstr ""
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
@@ -708,7 +729,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr ""
 
@@ -716,7 +737,7 @@ msgstr ""
 msgid "New Anti-Team"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr ""
 
@@ -756,7 +777,7 @@ msgstr ""
 #~ msgid "Not Playing This Round"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:345
+#: src/components/organisms/EventManager.re.mjs:347
 msgid "Not saved"
 msgstr ""
 
@@ -772,6 +793,10 @@ msgstr ""
 msgid "Not waited for: the matches after it are sent."
 msgstr ""
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid "Now and then the two strongest women play court 1 with the two strongest men, if that makes an even game: every 2nd round with two or more women per court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr ""
@@ -780,7 +805,7 @@ msgstr ""
 #~ msgid "Only the event's organizers can send results to DUPR."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:866
+#: src/components/organisms/EventManager.re.mjs:868
 msgid "Only the event's owner and its club's full members can sync its results."
 msgstr ""
 
@@ -808,11 +833,11 @@ msgstr ""
 #~ msgid "Optimised draws that prioritise evenly matched games within a skill band."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2835
+#: src/components/organisms/EventManager.re.mjs:2967
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:450
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Other events on this device"
 msgstr ""
 
@@ -860,7 +885,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid "Players will be divided into similar skill level groups that round-robin with teams balanced by skill."
 msgstr ""
 
@@ -868,7 +893,7 @@ msgstr ""
 #~ msgid "Players will be divided into similar skill level groups that round-robin."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Preparing optimizer…"
 msgstr ""
 
@@ -892,7 +917,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2723
+#: src/components/organisms/EventManager.re.mjs:2853
 msgid "Print Draws"
 msgstr ""
 
@@ -924,7 +949,7 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr ""
 
@@ -932,7 +957,7 @@ msgstr ""
 msgid "refused"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr ""
 
@@ -956,15 +981,15 @@ msgstr ""
 msgid "Replacing:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3300
+#: src/components/organisms/EventManager.re.mjs:3436
 msgid "Reset Storage"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr ""
 
@@ -976,7 +1001,7 @@ msgstr ""
 #~ msgid "Reset to slider"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:570
+#: src/components/organisms/EventManager.re.mjs:572
 msgid "Retry"
 msgstr ""
 
@@ -984,22 +1009,22 @@ msgstr ""
 msgid "Rotate skill bands together"
 msgstr ""
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr ""
 
@@ -1035,11 +1060,11 @@ msgstr ""
 msgid "Save Team"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:359
+#: src/components/organisms/EventManager.re.mjs:361
 msgid "Saved"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:353
+#: src/components/organisms/EventManager.re.mjs:355
 msgid "Saving…"
 msgstr ""
 
@@ -1056,7 +1081,7 @@ msgstr ""
 msgid "Scored matches and rating adjustments only. Paste this into Import History on another device."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2678
+#: src/components/organisms/EventManager.re.mjs:2808
 msgid "Scores Synced!"
 msgstr ""
 
@@ -1064,7 +1089,7 @@ msgstr ""
 #~ msgid "Seed from {0} ratings"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr ""
 
@@ -1132,7 +1157,7 @@ msgstr ""
 msgid "Skipped, players not in this event"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2301
+#: src/components/organisms/EventManager.re.mjs:2425
 msgid "Some edited matches are more than 7 days old and can no longer be changed, so the server keeps their original result."
 msgstr ""
 
@@ -1148,7 +1173,7 @@ msgstr ""
 #~ msgid "Split each match into its most even teams"
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:3264
+#: src/components/organisms/EventManager.re.mjs:3400
 msgid "Sports Event Draws"
 msgstr ""
 
@@ -1160,27 +1185,27 @@ msgstr ""
 #~ msgid "Starts with varied, balanced matchups to calibrate ratings, then shifts to competitive skill-banded play as rankings settle."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:283
+#: src/components/organisms/EventManager.re.mjs:285
 msgid "Storage Almost Full"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2690
+#: src/components/organisms/EventManager.re.mjs:2820
 msgid "Sync Failed"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2654
+#: src/components/organisms/EventManager.re.mjs:2784
 msgid "Sync Scores"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2760
+#: src/components/organisms/EventManager.re.mjs:2890
 msgid "synced"
 msgstr ""
 
@@ -1188,7 +1213,7 @@ msgstr ""
 msgid "Synced scores from this event are sent to DUPR."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2666
+#: src/components/organisms/EventManager.re.mjs:2796
 msgid "Syncing... {0}%"
 msgstr ""
 
@@ -1246,11 +1271,11 @@ msgstr ""
 msgid "These values are following the ratings automatically. Freeze the current mix to adjust them by hand — it will stop adapting for this event."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:778
+#: src/components/organisms/EventManager.re.mjs:780
 msgid "this club"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:429
+#: src/components/organisms/EventManager.re.mjs:431
 msgid "This deletes the saved data for every event on this device, including this one. Events already synced to the server can be reopened; anything unsynced cannot be recovered."
 msgstr ""
 
@@ -1266,7 +1291,7 @@ msgstr ""
 #~ msgid "This will"
 #~ msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr ""
 
@@ -1274,11 +1299,11 @@ msgstr ""
 #~ msgid "Those scores have not reached the server. Open each event and sync it before deleting, or they will be lost."
 #~ msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid "Those scores have not reached the server. Sync this event before deleting, or they will be lost."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid "Those scores have not reached the server. Sync this event, and open each other event and sync it, before deleting — otherwise they are lost."
 msgstr ""
 
@@ -1286,7 +1311,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:2762
+#: src/components/organisms/EventManager.re.mjs:2892
 msgid "to sync"
 msgstr ""
 
@@ -1298,20 +1323,20 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:439
 msgid "Unsynced scores in this event"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:463
+#: src/components/organisms/EventManager.re.mjs:465
 msgid "Unsynced scores in those events"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr ""
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr ""
 
@@ -1358,18 +1383,18 @@ msgstr ""
 msgid "withdrew {0}"
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:522
+#: src/components/organisms/EventManager.re.mjs:524
 msgid "Your browser is blocking storage for this site. If you're in a private window, switch to a normal one; otherwise allow site data and reload."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:525
+#: src/components/organisms/EventManager.re.mjs:527
 msgid "Your browser is out of storage space. Clear old event data to free up space, then retry."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:528
+#: src/components/organisms/EventManager.re.mjs:530
 msgid "Your browser refused to save this event. Reload the page or retry — if it keeps failing, avoid refreshing until scores are synced."
 msgstr ""
 
-#: src/components/organisms/EventManager.re.mjs:290
+#: src/components/organisms/EventManager.re.mjs:292
 msgid "Your browser storage is {0}% full. The app may lose data if storage runs out. Freeing space clears saved data for every event on this device — you'll get a chance to review what that removes."
 msgstr ""

@@ -88,8 +88,12 @@ msgstr "위에서 시간 창 추가"
 msgid "Advanced"
 msgstr "고급"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
+msgstr "모든 레벨"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
 msgstr "모든 레벨"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
@@ -108,7 +112,7 @@ msgstr "자기소개를 입력해주세요"
 msgid "Change"
 msgstr "변경"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
 msgid "Clear"
 msgstr "지우기"
@@ -197,6 +201,10 @@ msgstr "이메일이 필요합니다"
 msgid "Event filters"
 msgstr "이벤트 필터"
 
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "이벤트 레벨"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
 msgid "Events"
 msgstr "이벤트"
@@ -258,10 +266,6 @@ msgstr "장소:"
 msgid "Male"
 msgstr "남성"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "최소 이벤트 레벨"
-
 #: src/components/molecules/LocationFilter.re.mjs:90
 msgid "Near me"
 msgstr "내 근처"
@@ -278,7 +282,7 @@ msgstr "나중에"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "빈 자리"
 
@@ -483,6 +487,10 @@ msgstr "내 시간"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr "내 시간에 맞추기"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "최소 이벤트 레벨"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"

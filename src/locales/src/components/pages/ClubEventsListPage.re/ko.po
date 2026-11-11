@@ -73,15 +73,15 @@ msgstr "친선"
 msgid "all level"
 msgstr "모든 레벨"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "...more"
 msgstr "...더 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:885
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· {0} pending"
 msgstr "· {0} 대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:883
+#: src/components/organisms/PkRSVPSection.re.mjs:806
 msgid "· +{0} waitlist"
 msgstr "· +{0} 대기자"
 
@@ -90,8 +90,8 @@ msgstr "· +{0} 대기자"
 msgid "· peak {0}–{1}"
 msgstr "· 피크 {0}–{1}"
 
-#: src/components/organisms/PkEventRow.re.mjs:748
-#: src/components/organisms/PkEventRow.re.mjs:833
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
 msgid "[missing title]"
 msgstr "[제목 없음]"
 
@@ -107,11 +107,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0} characters left"
 msgstr "{0}자 남음"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:788
+#: src/components/organisms/PkRSVPSection.re.mjs:819
 msgid "{0} charged"
 msgstr "{0}건 결제 완료"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "{0} confirmed"
 msgstr "{0}건 확정"
 
@@ -130,7 +130,7 @@ msgstr "연속 {0}개 공석"
 msgid "{0} court"
 msgstr "{0}코트"
 
-#: src/components/molecules/EventBookings.re.mjs:48
+#: src/components/molecules/EventBookings.re.mjs:49
 msgid "{0} court reservations"
 msgstr "코트 예약 {0}건"
 
@@ -149,7 +149,7 @@ msgstr "{0}개 이벤트"
 msgid "{0} events"
 msgstr "{0}개 이벤트"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:880
+#: src/components/organisms/PkRSVPSection.re.mjs:803
 msgid "{0} joined"
 msgstr "{0} 참가함"
 
@@ -189,7 +189,7 @@ msgstr "{0}명"
 msgid "{0} players"
 msgstr "{0}명"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:789
+#: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "{0}건 거절됨"
 
@@ -249,7 +249,7 @@ msgstr ""
 msgid "{openingCount, plural, one {{0}} other {{1}}}"
 msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:659
+#: src/components/organisms/EventStickyFooter.re.mjs:669
 msgid "{position} in queue"
 msgstr "대기열 {position}번"
 
@@ -265,19 +265,19 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← 이전"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1016
+#: src/components/organisms/PkRSVPSection.re.mjs:1088
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 스킬"
 
-#: src/components/molecules/EventBookings.re.mjs:53
+#: src/components/molecules/EventBookings.re.mjs:54
 msgid "1 court reservation"
 msgstr "코트 예약 1건"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
 msgstr "자리를 확보하려면 카드 등록이 필요합니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:908
+#: src/components/organisms/PkRSVPSection.re.mjs:980
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -305,31 +305,31 @@ msgstr "종목이 필요합니다"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "개인 메시지를 남겨보세요 — 초대장에 표시됩니다."
 
-#: src/components/pages/PkEventPage.re.mjs:666
+#: src/components/pages/PkEventPage.re.mjs:773
 msgid "Add details participants should know before arriving"
 msgstr "참가자가 도착 전에 알아야 할 세부 정보를 추가하세요"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:856
+#: src/components/organisms/PkRSVPSection.re.mjs:887
 msgid "Add player"
 msgstr "선수 추가"
 
-#: src/components/organisms/ClubEventsList.re.mjs:602
+#: src/components/organisms/ClubEventsList.re.mjs:597
 msgid "Add to {dayName}"
 msgstr "{dayName}에 추가"
 
-#: src/components/organisms/ClubEventsList.re.mjs:599
+#: src/components/organisms/ClubEventsList.re.mjs:594
 msgid "Add to next {dayName}"
 msgstr "다음 {dayName}에 추가"
 
-#: src/components/organisms/ClubEventsList.re.mjs:554
+#: src/components/organisms/ClubEventsList.re.mjs:549
 msgid "Add to today"
 msgstr "오늘에 추가"
 
-#: src/components/organisms/ClubEventsList.re.mjs:561
+#: src/components/organisms/ClubEventsList.re.mjs:556
 msgid "Add to tomorrow"
 msgstr "내일에 추가"
 
-#: src/components/organisms/ClubEventsList.re.mjs:595
+#: src/components/organisms/ClubEventsList.re.mjs:590
 msgid "Add to yesterday"
 msgstr "어제에 추가"
 
@@ -347,7 +347,8 @@ msgid "Afternoon"
 msgstr "오후"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "모든 레벨"
 
@@ -358,6 +359,10 @@ msgid ""
 msgstr ""
 "원래 이벤트와 같은 이벤트가 이후 만들어졌습니다. 먼저 그 이벤트를 취소한 뒤 "
 "통합을 되돌리세요."
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
+msgstr "모든 레벨"
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:242
 msgid "Anything members should know: what to bring, who it's for…"
@@ -419,7 +424,7 @@ msgstr "전체 이벤트 참가 가능"
 msgid "Back to event"
 msgstr "이벤트로 돌아가기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:566
+#: src/components/organisms/PkRSVPSection.re.mjs:590
 msgid "balanced"
 msgstr "균형"
 
@@ -440,7 +445,15 @@ msgstr "자기소개"
 msgid "Biography is required"
 msgstr "자기소개를 입력해주세요"
 
-#: src/components/molecules/EventBookings.re.mjs:130
+#: src/components/molecules/EventBookings.re.mjs:229
+msgid ""
+"Booked a court for this event? Forward its reservation email to this address "
+"from your own email, and the court is added here with you as its booker."
+msgstr ""
+"이 이벤트의 코트를 예약하셨나요? 본인 이메일에서 예약 확인 메일을 이 주소로 "
+"전달하면, 본인을 예약자로 하여 코트가 여기에 추가됩니다."
+
+#: src/components/molecules/EventBookings.re.mjs:131
 msgid "booked by"
 msgstr "예약자"
 
@@ -452,17 +465,18 @@ msgstr "다시 알릴 수 있는 시간:"
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/RsvpOptions.re.mjs:389
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
+#: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:392
-#: src/components/organisms/ClubEventsMerge.re.mjs:336
-#: src/components/organisms/ClubEventsMerge.re.mjs:453
+#: src/components/organisms/ClubEventsMerge.re.mjs:295
+#: src/components/organisms/ClubEventsMerge.re.mjs:416
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/pages/PkEventPage.re.mjs:1075
+#: src/components/pages/PkEventPage.re.mjs:1218
 msgid "cancel event"
 msgstr "이벤트 취소"
 
@@ -470,20 +484,20 @@ msgstr "이벤트 취소"
 msgid "Cancel invite"
 msgstr "초대 취소"
 
-#: src/components/organisms/PkEventRow.re.mjs:752
+#: src/components/organisms/PkEventRow.re.mjs:740
 msgid "Canceled"
 msgstr "취소됨"
 
-#: src/components/pages/PkEventPage.re.mjs:360
+#: src/components/pages/PkEventPage.re.mjs:398
 msgid "CANCELED"
 msgstr "취소됨"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:638
-#: src/components/organisms/EventStickyFooter.re.mjs:761
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
 msgid "Cancellation deadline"
 msgstr "취소 마감일"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:769
+#: src/components/organisms/EventStickyFooter.re.mjs:779
 msgid "Cancellation deadline passed."
 msgstr "취소 마감일이 지났습니다."
 
@@ -493,11 +507,19 @@ msgid ""
 msgstr ""
 "취소 마감 시간이 지났습니다. 취소하려면 이 페이지에서 주최자에게 연락하세요."
 
-#: src/components/pages/PkEventPage.re.mjs:1039
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+msgid ""
+"Cancellation deadline passed. You joined just now, so you can still leave "
+"for {minutes} min."
+msgstr ""
+"취소 마감이 지났습니다. 방금 참가하셨으므로 {minutes}분 동안은 나갈 수 있습니"
+"다."
+
+#: src/components/pages/PkEventPage.re.mjs:1182
 msgid "Cannot access variable \\\"title\\\""
 msgstr "변수 \\\"title\\\"에 접근할 수 없습니다"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:431
+#: src/components/organisms/ClubEventsMerge.re.mjs:394
 msgid "Capacity"
 msgstr "정원"
 
@@ -509,7 +531,7 @@ msgstr "결제 승인"
 msgid "Card on file"
 msgstr "등록된 카드"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:456
+#: src/components/organisms/EventStickyFooter.re.mjs:457
 msgid ""
 "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
 "{unpaidFee} after the event."
@@ -521,16 +543,16 @@ msgstr ""
 msgid "Change times"
 msgstr "시간 변경"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:834
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "저장된 카드 {cardCount}장, 총 {chargeAmountLabel}을(를) 결제할까요?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:800
+#: src/components/organisms/PkRSVPSection.re.mjs:831
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "저장된 카드 1장, 총 {chargeAmountLabel}을(를) 결제할까요?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:868
-#: src/components/organisms/PkRSVPSection.re.mjs:903
+#: src/components/organisms/PkRSVPSection.re.mjs:899
+#: src/components/organisms/PkRSVPSection.re.mjs:975
 msgid "Charge all payments"
 msgstr "모든 결제 청구"
 
@@ -542,24 +564,24 @@ msgstr "결제 실패"
 msgid "Charge payment"
 msgstr "결제 청구"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:782
+#: src/components/organisms/PkRSVPSection.re.mjs:813
 msgid "Charging…"
 msgstr "결제 중…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:786
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
 msgstr "자리 확보"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:782
+#: src/components/organisms/EventStickyFooter.re.mjs:792
 msgid "Claim spot · {0}"
 msgstr "참가 신청 · {0}"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 msgid "Clear"
 msgstr "지우기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1305
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid "Clear preview"
 msgstr "미리보기 지우기"
 
@@ -638,7 +660,7 @@ msgstr "확인"
 msgid "Confirm move"
 msgstr "이동 확인"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:365
+#: src/components/organisms/EventStickyFooter.re.mjs:366
 msgid "Confirm payment"
 msgstr "결제 확인"
 
@@ -646,21 +668,26 @@ msgstr "결제 확인"
 msgid "Confirm your payment"
 msgstr "결제를 확인하세요"
 
-#: src/components/molecules/EventBookings.re.mjs:93
+#: src/components/molecules/EventBookings.re.mjs:94
 msgid "Confirmed"
 msgstr "확인됨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1103
+#: src/components/organisms/PkRSVPSection.re.mjs:1175
 msgid "Confirmed · {0}"
 msgstr "확인됨 · {0}"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/molecules/EventBookings.re.mjs:255
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Copied!"
 msgstr "복사됨!"
 
-#: src/components/pages/PkEventPage.re.mjs:1059
+#: src/components/pages/PkEventPage.re.mjs:1202
 msgid "copy event"
 msgstr "이벤트 복사"
+
+#: src/components/molecules/EventBookings.re.mjs:247
+msgid "Copy the forwarding address"
+msgstr "전달 주소 복사"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:73
 msgid "Could not save your card"
@@ -679,8 +706,8 @@ msgstr "프로필을 저장하지 못했습니다. 다시 시도해주세요."
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "DUPR에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
-#: src/components/molecules/EventBookings.re.mjs:101
-#: src/components/organisms/PkRSVPSection.re.mjs:1412
+#: src/components/molecules/EventBookings.re.mjs:102
+#: src/components/organisms/PkRSVPSection.re.mjs:1484
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
 msgid "Court"
 msgstr "코트"
@@ -693,20 +720,20 @@ msgstr "코트 {0}"
 msgid "Court {0} - Editing"
 msgstr "코트 {0} - 편집 중"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservation"
 msgstr "코트 예약"
 
-#: src/components/molecules/EventBookings.re.mjs:89
+#: src/components/molecules/EventBookings.re.mjs:90
 msgid "Court reservations"
 msgstr "코트 예약"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:788
+#: src/components/pages/PkEventPage.re.mjs:895
 msgid "Courts"
 msgstr "코트"
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "Courts available"
 msgstr "이용 가능한 코트"
 
@@ -726,8 +753,8 @@ msgstr "이벤트 만들기"
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 
-#: src/components/organisms/PkEventRow.re.mjs:625
-#: src/components/organisms/EventStickyFooter.re.mjs:824
+#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "거절"
 
@@ -740,7 +767,7 @@ msgstr "초대 거절"
 msgid "declined"
 msgstr "거절함"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1463
+#: src/components/organisms/PkRSVPSection.re.mjs:1535
 msgid "Declined · {0}"
 msgstr "거절함 · {0}"
 
@@ -766,7 +793,7 @@ msgstr "DUPR 연결 해제"
 msgid "Disconnect DUPR?"
 msgstr "DUPR 연결을 해제할까요?"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:545
+#: src/components/organisms/ClubEventsMerge.re.mjs:508
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -782,11 +809,11 @@ msgstr "표시 이름이 필요합니다"
 msgid "Don't have a DUPR account?"
 msgstr "DUPR 계정이 없으신가요?"
 
-#: src/components/organisms/ClubEventsList.re.mjs:499
+#: src/components/organisms/ClubEventsList.re.mjs:494
 msgid "Done"
 msgstr "완료"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Done editing"
 msgstr "편집 완료"
 
@@ -794,8 +821,8 @@ msgstr "편집 완료"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:990
-#: src/components/organisms/PkRSVPSection.re.mjs:1007
+#: src/components/organisms/PkRSVPSection.re.mjs:1062
+#: src/components/organisms/PkRSVPSection.re.mjs:1079
 #: src/components/organisms/DuprConnectCard.re.mjs:505
 msgid "DUPR"
 msgstr "DUPR"
@@ -805,7 +832,7 @@ msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR 로그인을 완료하지 못했습니다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:299
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -874,7 +901,7 @@ msgstr ""
 "다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:297
+#: src/components/organisms/PkRSVPSection.re.mjs:306
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
@@ -885,29 +912,42 @@ msgstr ""
 msgid "DUPR settings"
 msgstr "DUPR 설정"
 
+#: src/components/molecules/EditableInline.re.mjs:28
 #: src/components/molecules/EditableSection.re.mjs:41
 msgid "Edit"
 msgstr "편집"
 
-#: src/components/pages/PkEventPage.re.mjs:1052
+#: src/components/organisms/PkRSVPSection.re.mjs:912
+msgid "Edit capacity"
+msgstr "정원 수정"
+
+#: src/components/pages/PkEventPage.re.mjs:1195
 msgid "edit event"
 msgstr "이벤트 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:1093
+#: src/components/pages/PkEventPage.re.mjs:424
+msgid "Edit event title"
+msgstr "이벤트 제목 수정"
+
+#: src/components/pages/PkEventPage.re.mjs:1236
 msgid "Edit in place"
 msgstr "바로 편집"
+
+#: src/components/pages/PkEventPage.re.mjs:529
+msgid "Edit level"
+msgstr "레벨 수정"
 
 #: src/components/organisms/MatchCard.re.mjs:475
 msgid "Edit match"
 msgstr "경기 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:670
+#: src/components/pages/PkEventPage.re.mjs:777
 msgid "Edit notes from the host"
 msgstr "주최자 안내사항 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:1109
-msgid "Editable fields are highlighted below. Click one to edit it."
-msgstr "편집 가능한 항목이 아래에 강조 표시됩니다. 편집할 항목을 클릭하세요."
+#: src/components/pages/PkEventPage.re.mjs:1252
+msgid "Editable fields are highlighted. Click one to edit it."
+msgstr "수정 가능한 항목이 강조 표시됩니다. 클릭해 수정하세요."
 
 #: src/components/molecules/EditableSection.re.mjs:73
 msgid "Editing"
@@ -941,12 +981,12 @@ msgstr "경기 점수 입력"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Evaluating pending requests…"
 msgstr "대기 중인 요청 평가 중…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:562
-#: src/components/organisms/PkRSVPSection.re.mjs:656
+#: src/components/organisms/PkRSVPSection.re.mjs:586
+#: src/components/organisms/PkRSVPSection.re.mjs:680
 msgid "even"
 msgstr "균등"
 
@@ -968,17 +1008,25 @@ msgstr "이벤트 채팅"
 msgid "event date is required"
 msgstr "이벤트 날짜가 필요합니다"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:108
+#: src/components/molecules/EventFiltersToolbar.re.mjs:135
 msgid "Event filters"
 msgstr "이벤트 필터"
 
-#: src/components/pages/PkEventPage.re.mjs:1503
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "이벤트 레벨"
+
+#: src/components/pages/PkEventPage.re.mjs:1662
 msgid "Event not found"
 msgstr "이벤트를 찾을 수 없습니다"
 
 #: src/components/atoms/EventTag.re.mjs:58
 msgid "Event tag: {tag}"
 msgstr "이벤트 태그: {tag}"
+
+#: src/components/pages/PkEventPage.re.mjs:432
+msgid "Event title"
+msgstr "이벤트 제목"
 
 #: src/components/organisms/PkEventMessages.re.mjs:218
 msgid "Event updated"
@@ -998,7 +1046,7 @@ msgid "Everyone reviewed"
 msgstr "모두 검토 완료"
 
 #: src/components/organisms/PkEventRow.re.mjs:147
-#: src/components/organisms/EventStickyFooter.re.mjs:263
+#: src/components/organisms/EventStickyFooter.re.mjs:265
 msgid "External event"
 msgstr "외부 이벤트"
 
@@ -1016,11 +1064,11 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "이벤트 업데이트 및 알림용입니다. 확인 링크를 이메일로 보내 드립니다."
 
-#: src/components/pages/PkEventPage.re.mjs:414
+#: src/components/pages/PkEventPage.re.mjs:498
 msgid "Free"
 msgstr "무료"
 
-#: src/components/organisms/ClubEventsList.re.mjs:585
+#: src/components/organisms/ClubEventsList.re.mjs:580
 msgid "Friday"
 msgstr "금요일"
 
@@ -1037,7 +1085,7 @@ msgstr "성별 미제공"
 msgid "Google Calendar"
 msgstr "Google 캘린더"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Hide location details"
 msgstr "위치 상세 정보 숨기기"
 
@@ -1053,7 +1101,7 @@ msgstr "이 시간에 이벤트 주최하기"
 msgid "Host event"
 msgstr "이벤트 주최"
 
-#: src/components/pages/PkEventPage.re.mjs:338
+#: src/components/pages/PkEventPage.re.mjs:376
 msgid "Hosted by"
 msgstr "주최자"
 
@@ -1061,7 +1109,7 @@ msgstr "주최자"
 msgid "How other players will see you"
 msgstr "다른 플레이어에게 보여지는 모습"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:471
+#: src/components/organisms/EventStickyFooter.re.mjs:472
 msgid ""
 "If you have paid another way, the organizer can approve your request "
 "manually."
@@ -1129,7 +1177,7 @@ msgstr ""
 "지금은 저장만 되고 결제되지 않으며, 행사 종료 후 주최자가 참가비를 청구합니"
 "다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:232
+#: src/components/organisms/ClubEventsMerge.re.mjs:191
 msgid ""
 "Its host already has an event just like the merged one would be. Take "
 "another event's title, or cancel that one first."
@@ -1137,11 +1185,11 @@ msgstr ""
 "주최자가 통합될 이벤트와 같은 이벤트를 이미 갖고 있습니다. 다른 이벤트의 제목"
 "을 쓰거나 먼저 그 이벤트를 취소하세요."
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
 msgstr "참가"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:268
+#: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "{externalSource2}에서 참가"
 
@@ -1149,15 +1197,15 @@ msgstr "{externalSource2}에서 참가"
 msgid "Join this event to take part in the chat"
 msgstr "채팅에 참여하려면 이 이벤트에 참가하세요"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:931
+#: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Join waitlist"
 msgstr "대기자 명단 등록"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:779
+#: src/components/organisms/EventStickyFooter.re.mjs:789
 msgid "Join waitlist (#{0})"
 msgstr "대기자 명단 등록 (#{0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:483
+#: src/components/organisms/EventStickyFooter.re.mjs:484
 msgid "Join with saved card"
 msgstr "저장된 카드로 참가"
 
@@ -1173,7 +1221,7 @@ msgstr "대기자 명단에서 참가"
 msgid "joined the event"
 msgstr "이벤트에 참가했습니다"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:481
+#: src/components/organisms/EventStickyFooter.re.mjs:482
 msgid "Joining..."
 msgstr "참가 중..."
 
@@ -1201,21 +1249,21 @@ msgstr "지난 라운드"
 msgid "Last synced"
 msgstr "마지막 동기화"
 
-#: src/components/organisms/PkEventRow.re.mjs:626
+#: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr "나가기"
 
-#: src/components/organisms/PkEventRow.re.mjs:1018
-#: src/components/organisms/EventStickyFooter.re.mjs:733
-#: src/components/organisms/EventStickyFooter.re.mjs:882
+#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "이벤트 나가기"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:733
+#: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
 msgstr "대기 명단에서 나가기"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:732
+#: src/components/organisms/EventStickyFooter.re.mjs:742
 msgid "Leaving..."
 msgstr "나가는 중..."
 
@@ -1223,18 +1271,23 @@ msgstr "나가는 중..."
 msgid "left the event"
 msgstr "이벤트에서 나갔습니다"
 
-#: src/components/pages/PkEventPage.re.mjs:557
+#: src/components/pages/PkEventPage.re.mjs:664
 msgid "less"
 msgstr "간략히"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
+#: src/components/pages/PkEventPage.re.mjs:541
 msgid "Level"
 msgstr "레벨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:742
-#: src/components/organisms/PkRSVPSection.re.mjs:763
+#: src/components/organisms/PkRSVPSection.re.mjs:766
+#: src/components/organisms/PkRSVPSection.re.mjs:787
 msgid "LEVEL RESTRICTION"
 msgstr "레벨 제한"
+
+#: src/components/pages/PkEventPage.re.mjs:546
+msgid "Level: {levelNames}"
+msgstr "레벨: {levelNames}"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1260,15 +1313,15 @@ msgstr "계정 연결 중…"
 msgid "Loading DUPR…"
 msgstr "DUPR 불러오는 중…"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:365
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:485
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Loading..."
 msgstr "로딩 중..."
 
-#: src/components/pages/PkEventPage.re.mjs:512
+#: src/components/pages/PkEventPage.re.mjs:619
 msgid "Location"
 msgstr "장소"
 
@@ -1298,7 +1351,11 @@ msgstr "가능 표시"
 msgid "Matches will be submitted to DUPR."
 msgstr "경기 결과가 DUPR에 제출됩니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:999
+#: src/components/organisms/PkRSVPSection.re.mjs:920
+msgid "Max players"
+msgstr "최대 인원"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1071
 msgid "MEDIAN"
 msgstr "중간값"
 
@@ -1306,12 +1363,12 @@ msgstr "중간값"
 msgid "Members notified:"
 msgstr "알림 받은 회원:"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:344
-#: src/components/organisms/ClubEventsMerge.re.mjs:463
+#: src/components/organisms/ClubEventsMerge.re.mjs:303
+#: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
 msgstr "통합"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:510
+#: src/components/organisms/ClubEventsMerge.re.mjs:473
 msgid "Merged {0} events"
 msgstr "이벤트 {0}개를 통합했습니다"
 
@@ -1335,15 +1392,11 @@ msgstr "이 이벤트의 모든 참가자에게 메시지 보내기"
 msgid "Message everyone in this event…"
 msgstr "이 이벤트의 모든 참가자에게 메시지 보내기…"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "최소 이벤트 레벨"
-
-#: src/components/organisms/PkRSVPSection.re.mjs:569
+#: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "혼합"
 
-#: src/components/organisms/ClubEventsList.re.mjs:573
+#: src/components/organisms/ClubEventsList.re.mjs:568
 msgid "Monday"
 msgstr "월요일"
 
@@ -1360,7 +1413,7 @@ msgstr "오전"
 msgid "Move to Pending List"
 msgstr "대기 목록으로 이동"
 
-#: src/components/organisms/ClubEventsList.re.mjs:598
+#: src/components/organisms/ClubEventsList.re.mjs:593
 msgid "Next {dayName}"
 msgstr "다음 {dayName}"
 
@@ -1376,11 +1429,12 @@ msgstr "{venue}에는 전체 이벤트 시간을 커버하는 코트가 없습�
 msgid "No court is currently available for an entire selected window."
 msgstr "현재 선택한 전체 시간대에 이용 가능한 코트가 없습니다."
 
-#: src/components/pages/PkEventPage.re.mjs:480
+#: src/components/pages/PkEventPage.re.mjs:587
 msgid "No courts available"
 msgstr "사용 가능한 코트 없음"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:435
+#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "제한 없음"
 
@@ -1409,7 +1463,7 @@ msgstr "플레이어를 찾을 수 없습니다"
 msgid "No restriction on skill level. Open to all players."
 msgstr "실력 제한 없음. 모든 플레이어 환영."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:837
 msgid "No saved cards are waiting to be charged."
 msgstr "결제 대기 중인 저장된 카드가 없습니다."
 
@@ -1444,8 +1498,8 @@ msgstr "아직 평가되지 않음"
 msgid "Note (optional)"
 msgstr "메모 (선택)"
 
-#: src/components/pages/PkEventPage.re.mjs:669
-#: src/components/pages/PkEventPage.re.mjs:678
+#: src/components/pages/PkEventPage.re.mjs:776
+#: src/components/pages/PkEventPage.re.mjs:785
 msgid "Notes from the host"
 msgstr "주최자 메모"
 
@@ -1461,11 +1515,11 @@ msgstr "클럽 회원에게 알리기"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "On waitlist"
 msgstr "대기 중"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:234
+#: src/components/organisms/ClubEventsMerge.re.mjs:193
 msgid ""
 "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
@@ -1487,7 +1541,7 @@ msgstr "DUPR+ 회원만 참여할 수 있습니다. 경기 결과는 DUPR에 제
 msgid "Only its host and the club's full members can undo this merge."
 msgstr "이 통합은 주최자와 클럽 정회원만 되돌릴 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:226
+#: src/components/organisms/ClubEventsMerge.re.mjs:185
 msgid "Only the club's owner and full members can merge its events."
 msgstr "클럽 소유자와 정회원만 이벤트를 통합할 수 있습니다."
 
@@ -1497,7 +1551,7 @@ msgid ""
 "club."
 msgstr "이벤트 주최자와 클럽 소유자 및 정회원만 클럽에 알릴 수 있습니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:276
+#: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
 msgstr "{externalSource2} 열기"
 
@@ -1505,7 +1559,7 @@ msgstr "{externalSource2} 열기"
 msgid "Open invite actions for {0}"
 msgstr "{0}의 초대 작업 열기"
 
-#: src/components/molecules/EventBookings.re.mjs:144
+#: src/components/molecules/EventBookings.re.mjs:145
 msgid "Open on {0}"
 msgstr "{0}에서 열기"
 
@@ -1514,7 +1568,7 @@ msgstr "{0}에서 열기"
 msgid "Open Play"
 msgstr "오픈 플레이"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "빈 자리"
 
@@ -1530,11 +1584,11 @@ msgstr "이 시간대의 다른 장소"
 msgid "Other times at {venue}"
 msgstr "{venue}의 다른 시간대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:850
+#: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
 msgstr "참가자"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:495
+#: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
 msgstr "{payAmount} 결제"
 
@@ -1554,7 +1608,7 @@ msgstr "결제 완료"
 msgid "Payment failed"
 msgstr "결제 실패"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:507
+#: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "Payment required to confirm your spot"
 msgstr "자리 확정을 위해 결제가 필요합니다"
 
@@ -1562,11 +1616,11 @@ msgstr "자리 확정을 위해 결제가 필요합니다"
 msgid "Pending"
 msgstr "대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1240
+#: src/components/organisms/PkRSVPSection.re.mjs:1312
 msgid "Pending · {0}"
 msgstr "대기 중 · {0}"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:599
+#: src/components/organisms/EventStickyFooter.re.mjs:600
 msgid "Pending approval"
 msgstr "승인 대기 중"
 
@@ -1578,7 +1632,7 @@ msgstr "이벤트를 주최할 시간대를 선택하세요"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
 
@@ -1605,19 +1659,19 @@ msgstr ""
 msgid "players"
 msgstr "플레이어"
 
-#: src/components/pages/PkEventPage.re.mjs:641
+#: src/components/pages/PkEventPage.re.mjs:748
 msgid "Playoff Draft"
 msgstr "플레이오프 드래프트"
 
-#: src/components/pages/PkEventPage.re.mjs:616
+#: src/components/pages/PkEventPage.re.mjs:723
 msgid "Presented by"
 msgstr "제공"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Preview Smart RSVP"
 msgstr "스마트 RSVP 미리보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1281
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
@@ -1674,12 +1728,12 @@ msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 �
 msgid "Refresh"
 msgstr "새로 고침"
 
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 msgid "Refresh event details"
 msgstr "이벤트 세부 정보 새로 고침"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1301
+#: src/components/pages/PkEventPage.re.mjs:1448
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "새로 고침 중…"
@@ -1721,11 +1775,11 @@ msgstr "이 RSVP 제거"
 msgid "Repeat"
 msgstr "반복"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:746
+#: src/components/organisms/PkRSVPSection.re.mjs:770
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "필수: DUPR {minDuprStr}+"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:767
+#: src/components/organisms/PkRSVPSection.re.mjs:791
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "참가하려면 DUPR {minDuprStr}+ 필요"
 
@@ -1749,7 +1803,7 @@ msgstr "결과가 경쟁 레이팅에 제출됩니다."
 msgid "Retry charge"
 msgstr "결제 재시도"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1256
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Review {0} pending requests with swipe cards"
 msgstr "스와이프 카드로 대기 중인 요청 {0}건 검토"
 
@@ -1774,7 +1828,7 @@ msgstr "라운드 로빈 대진"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1273
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
 msgid "Run Smart RSVP now"
 msgstr "지금 스마트 RSVP 실행"
 
@@ -1782,7 +1836,7 @@ msgstr "지금 스마트 RSVP 실행"
 msgid "Same as your last invite. Write this one for them."
 msgstr "지난 초대와 동일합니다. 이번엔 새로 작성해 보세요."
 
-#: src/components/organisms/ClubEventsList.re.mjs:588
+#: src/components/organisms/ClubEventsList.re.mjs:583
 msgid "Saturday"
 msgstr "토요일"
 
@@ -1794,18 +1848,26 @@ msgstr "저장"
 msgid "Save a card to claim your spot"
 msgstr "자리를 확보하려면 카드를 저장하세요"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:429
-#: src/components/organisms/EventStickyFooter.re.mjs:487
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
 #: src/components/organisms/StripePaymentEmbed.re.mjs:195
 msgid "Save a different card"
 msgstr "다른 카드 저장"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:489
+#: src/components/organisms/PkRSVPSection.re.mjs:913
+msgid "Save capacity"
+msgstr "정원 저장"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:490
 #: src/components/organisms/StripePaymentEmbed.re.mjs:96
 msgid "Save card"
 msgstr "카드 저장"
 
-#: src/components/pages/PkEventPage.re.mjs:671
+#: src/components/pages/PkEventPage.re.mjs:530
+msgid "Save level"
+msgstr "레벨 저장"
+
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Save notes"
 msgstr "안내사항 저장"
 
@@ -1817,20 +1879,24 @@ msgstr "프로필 저장"
 msgid "Save Score"
 msgstr "점수 저장"
 
+#: src/components/pages/PkEventPage.re.mjs:425
+msgid "Save title"
+msgstr "제목 저장"
+
 #: src/components/organisms/ClubEventsList.re.mjs:259
 msgid "Select {0}"
 msgstr "{0} 선택"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:205
-#: src/components/organisms/ClubEventsMerge.re.mjs:230
+#: src/components/organisms/ClubEventsMerge.re.mjs:164
+#: src/components/organisms/ClubEventsMerge.re.mjs:189
 msgid "Select at least two events to merge."
 msgstr "통합할 이벤트를 두 개 이상 선택하세요."
 
-#: src/components/organisms/ClubEventsList.re.mjs:499
+#: src/components/organisms/ClubEventsList.re.mjs:494
 msgid "Select to merge"
 msgstr "선택해서 통합"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:315
+#: src/components/organisms/ClubEventsMerge.re.mjs:274
 msgid "Selected: {0}"
 msgstr "선택됨: {0}"
 
@@ -1868,7 +1934,7 @@ msgstr "전송됨"
 msgid "Set your time"
 msgstr "시간을 설정하세요"
 
-#: src/components/pages/PkEventPage.re.mjs:393
+#: src/components/pages/PkEventPage.re.mjs:477
 msgid "Share"
 msgstr "공유"
 
@@ -1884,7 +1950,7 @@ msgstr ""
 msgid "Show less"
 msgstr "간략히 보기"
 
-#: src/components/pages/PkEventPage.re.mjs:482
+#: src/components/pages/PkEventPage.re.mjs:589
 msgid "Show location details"
 msgstr "위치 상세 정보 보기"
 
@@ -1920,22 +1986,22 @@ msgstr "건너뛰기"
 msgid "Skip {0}"
 msgstr "{0} 건너뛰기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:717
+#: src/components/organisms/PkRSVPSection.re.mjs:741
 msgid "SMART RSVP"
 msgstr "스마트 RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1303
+#: src/components/organisms/PkRSVPSection.re.mjs:1375
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "스마트 RSVP가 대기 중인 요청 {1}건 중 {0}건을 수락합니다. 아래에 표시되어 있"
 "습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1290
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Smart Waitlist"
 msgstr "스마트 대기자 명단"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:218
+#: src/components/organisms/ClubEventsMerge.re.mjs:177
 msgid ""
 "Someone has been charged for one of these events. Refund the charge first, "
 "then merge."
@@ -1944,7 +2010,7 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
-#: src/components/organisms/ClubEventsMerge.re.mjs:236
+#: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 
@@ -1952,7 +2018,7 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "SORTED BY START TIME"
 msgstr "시작 시간 순 정렬"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1060
+#: src/components/organisms/PkRSVPSection.re.mjs:1132
 msgid "SPREAD"
 msgstr "분산"
 
@@ -1964,7 +2030,7 @@ msgstr ""
 "Stripe를 불러오지 못했습니다. 연결 상태를 확인하거나 콘텐츠 차단 기능을 끈 "
 "후 다시 시도하세요."
 
-#: src/components/organisms/ClubEventsList.re.mjs:570
+#: src/components/organisms/ClubEventsList.re.mjs:565
 msgid "Sunday"
 msgstr "일요일"
 
@@ -1980,7 +2046,7 @@ msgstr "왼쪽으로 스와이프하면 대기 유지 · 오른쪽으로 스와�
 msgid "Swipe left to skip · right to invite"
 msgstr "왼쪽으로 스와이프하여 건너뛰기 · 오른쪽으로 초대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1254
+#: src/components/organisms/PkRSVPSection.re.mjs:1326
 msgid "Swipe review"
 msgstr "스와이프 검토"
 
@@ -1988,7 +2054,7 @@ msgstr "스와이프 검토"
 msgid "sync calendar"
 msgstr "캘린더 동기화"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:381
+#: src/components/organisms/ClubEventsMerge.re.mjs:340
 msgid "Take the title and settings from"
 msgstr "제목과 설정을 가져올 이벤트"
 
@@ -2032,6 +2098,10 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "카드 양식을 불러올 수 없습니다. 닫은 후 다시 시도하세요."
 
+#: src/components/pages/PkEventPage.re.mjs:922
+msgid "The change couldn't be saved. Try again."
+msgstr "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
+
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr "최근에 이 이벤트를 클럽에 알렸습니다. 나중에 다시 시도해 주세요."
@@ -2057,7 +2127,7 @@ msgstr ""
 "경기가 이 라운드에서 제거됩니다. 라운드 초기화 아이콘으로 원래 예정된 경기를 "
 "복원할 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:374
+#: src/components/organisms/ClubEventsMerge.re.mjs:333
 msgid ""
 "The merged event takes one event's title, host and settings; everyone moves "
 "onto it. You can undo it afterwards."
@@ -2077,7 +2147,7 @@ msgstr "메모가 너무 깁니다."
 msgid "The notification couldn't be sent. Please try again."
 msgstr "알림을 보내지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge {declinedAmount} to your saved card. Save a "
 "different card so they can collect the fee; your spot is held meanwhile."
@@ -2085,7 +2155,7 @@ msgstr ""
 "주최자가 저장된 카드로 {declinedAmount}을(를) 청구하지 못했습니다. 요금을 받"
 "을 수 있도록 다른 카드를 저장하세요. 그동안 자리는 유지됩니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:417
+#: src/components/organisms/EventStickyFooter.re.mjs:418
 msgid ""
 "The organizer could not charge your saved card. Save a different card so "
 "they can collect the fee; your spot is held meanwhile."
@@ -2093,7 +2163,7 @@ msgstr ""
 "주최자가 저장된 카드로 청구하지 못했습니다. 요금을 받을 수 있도록 다른 카드"
 "를 저장하세요. 그동안 자리는 유지됩니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge {priceStr} to your saved card, but your bank "
 "asked to verify it was you (3-D Secure). Your spot is held meanwhile."
@@ -2101,7 +2171,7 @@ msgstr ""
 "주최자가 저장된 카드로 {priceStr}을(를) 청구하려 했지만, 은행에서 본인 확인"
 "(3-D Secure)을 요청했습니다. 그동안 자리는 유지됩니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:344
+#: src/components/organisms/EventStickyFooter.re.mjs:345
 msgid ""
 "The organizer tried to charge your saved card, but your bank asked to verify "
 "it was you (3-D Secure). Your spot is held meanwhile."
@@ -2113,8 +2183,8 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "결제를 확인할 수 없습니다"
 
-#: src/components/organisms/PkEventRow.re.mjs:1019
-#: src/components/organisms/EventStickyFooter.re.mjs:883
+#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -2122,8 +2192,8 @@ msgstr ""
 "대기자 명단에 플레이어가 있습니다. 나가면 자리가 다음 사람에게 넘어갑니다. 확"
 "실합니까?"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:211
-#: src/components/organisms/ClubEventsMerge.re.mjs:228
+#: src/components/organisms/ClubEventsMerge.re.mjs:170
+#: src/components/organisms/ClubEventsMerge.re.mjs:187
 msgid ""
 "There's a gap between these events. Only events that overlap or follow on "
 "directly can be merged."
@@ -2131,21 +2201,21 @@ msgstr ""
 "이벤트 사이에 빈 시간이 있습니다. 시간이 겹치거나 바로 이어지는 이벤트만 통합"
 "할 수 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:207
-#: src/components/organisms/ClubEventsMerge.re.mjs:224
+#: src/components/organisms/ClubEventsMerge.re.mjs:166
+#: src/components/organisms/ClubEventsMerge.re.mjs:183
 msgid "These events are at different venues."
 msgstr "장소가 다른 이벤트가 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:209
-#: src/components/organisms/ClubEventsMerge.re.mjs:222
+#: src/components/organisms/ClubEventsMerge.re.mjs:168
+#: src/components/organisms/ClubEventsMerge.re.mjs:181
 msgid "These events are for different sports."
 msgstr "종목이 다른 이벤트가 있습니다."
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:220
+#: src/components/organisms/ClubEventsMerge.re.mjs:179
 msgid "These events don't all belong to this club."
 msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:721
+#: src/components/organisms/PkRSVPSection.re.mjs:745
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -2168,7 +2238,7 @@ msgstr ""
 "이 행사는 참가비 {amountLabel}이(가) 있어 자리 확보를 위해 카드 등록이 필요합"
 "니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:462
+#: src/components/organisms/EventStickyFooter.re.mjs:463
 msgid ""
 "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
 "organizer charges the fee after the event."
@@ -2215,11 +2285,11 @@ msgstr ""
 "이 작업은 이벤트를 다른 장소로 이동하고 이미 참석 확인한 모든 참가자의 일정"
 "을 변경합니다. 다시 탭하여 확인하세요."
 
-#: src/components/pages/PkEventPage.re.mjs:1175
+#: src/components/pages/PkEventPage.re.mjs:1322
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "이 주최자는 {blockedBrandNames} 카드를 받지 않습니다."
 
-#: src/components/pages/PkEventPage.re.mjs:945
+#: src/components/pages/PkEventPage.re.mjs:1088
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2232,12 +2302,12 @@ msgid "This player"
 msgstr "이 참가자"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
-#: src/components/organisms/PkRSVPSection.re.mjs:293
+#: src/components/organisms/PkRSVPSection.re.mjs:302
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
 msgstr "이 플레이어는 DUPR을 연결하지 않아 DUPR 이벤트에 참여할 수 없습니다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:193
-#: src/components/organisms/PkRSVPSection.re.mjs:295
+#: src/components/organisms/PkRSVPSection.re.mjs:304
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "이 플레이어는 DUPR+ 회원이 아니어서 DUPR+ 이벤트에 참여할 수 없습니다."
 
@@ -2259,11 +2329,11 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "이 경기에 잘 맞으실 것 같아요."
 
-#: src/components/organisms/ClubEventsList.re.mjs:582
+#: src/components/organisms/ClubEventsList.re.mjs:577
 msgid "Thursday"
 msgstr "목요일"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:423
+#: src/components/organisms/ClubEventsMerge.re.mjs:386
 msgid "Time"
 msgstr "시간"
 
@@ -2272,20 +2342,20 @@ msgid "title is required"
 msgstr "제목이 필요합니다"
 
 #: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/ClubEventsList.re.mjs:551
+#: src/components/organisms/ClubEventsList.re.mjs:546
 msgid "Today"
 msgstr "오늘"
 
 #: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/ClubEventsList.re.mjs:558
+#: src/components/organisms/ClubEventsList.re.mjs:553
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:982
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
 msgid "TOP 6 AVG"
 msgstr "상위6평균"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:945
+#: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "최고 코트 DUPR"
 
@@ -2293,15 +2363,15 @@ msgstr "최고 코트 DUPR"
 msgid "Try again"
 msgstr "다시 시도"
 
-#: src/components/organisms/ClubEventsList.re.mjs:576
+#: src/components/organisms/ClubEventsList.re.mjs:571
 msgid "Tuesday"
 msgstr "화요일"
 
-#: src/components/pages/PkEventPage.re.mjs:1064
+#: src/components/pages/PkEventPage.re.mjs:1207
 msgid "uncancel event"
 msgstr "이벤트 취소 해제"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:525
+#: src/components/organisms/ClubEventsMerge.re.mjs:488
 msgid "Undo"
 msgstr "되돌리기"
 
@@ -2317,8 +2387,8 @@ msgstr "님이 이벤트 세부 정보를 업데이트했습니다"
 msgid "Upper intermediate and above"
 msgstr "중상급 이상"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:353
-#: src/components/organisms/EventStickyFooter.re.mjs:528
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
 msgid "Use a different card"
 msgstr "다른 카드 사용"
 
@@ -2338,7 +2408,7 @@ msgstr "시간 사용"
 msgid "View all {totalCountStr} updates"
 msgstr "업데이트 {totalCountStr}개 모두 보기"
 
-#: src/components/pages/PkEventPage.re.mjs:588
+#: src/components/pages/PkEventPage.re.mjs:695
 msgid "View all events at this location"
 msgstr "이 장소의 모든 이벤트 보기"
 
@@ -2350,7 +2420,7 @@ msgstr "이벤트 보기"
 msgid "View Full Draws"
 msgstr "전체 대진 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View less"
 msgstr "간략히 보기"
 
@@ -2362,7 +2432,7 @@ msgstr "메시지 스레드 보기"
 msgid "View message thread with {name}"
 msgstr "{name}님과의 메시지 스레드 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:956
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
 msgid "View more"
 msgstr "더 보기"
 
@@ -2393,11 +2463,11 @@ msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 msgid "Waiting for your bank…"
 msgstr "은행 응답 대기 중…"
 
-#: src/components/organisms/PkEventRow.re.mjs:627
+#: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Waitlist"
 msgstr "대기자 명단"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1172
+#: src/components/organisms/PkRSVPSection.re.mjs:1244
 msgid "Waitlist · {0}"
 msgstr "대기자 명단 · {0}"
 
@@ -2425,7 +2495,7 @@ msgstr "이 이벤트에 참가하기 전에 몇 가지 정보가 필요합니�
 msgid "We're short a player — can you make it?"
 msgstr "한 명이 부족해요 — 와주실 수 있나요?"
 
-#: src/components/organisms/ClubEventsList.re.mjs:579
+#: src/components/organisms/ClubEventsList.re.mjs:574
 msgid "Wednesday"
 msgstr "수요일"
 
@@ -2437,7 +2507,7 @@ msgstr "주말"
 msgid "When can you play {dayWord}?"
 msgstr "{dayWord}에 언제 플레이할 수 있나요?"
 
-#: src/components/organisms/ClubEventsMerge.re.mjs:371
+#: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "어떤 제목과 설정으로 할까요?"
 
@@ -2445,21 +2515,21 @@ msgstr "어떤 제목과 설정으로 할까요?"
 msgid "Winning Team (Team {0})"
 msgstr "승리 팀 (팀 {0})"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdraw request"
 msgstr "요청 취소"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:518
-#: src/components/organisms/EventStickyFooter.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "취소 중..."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1348
+#: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
 msgstr "수락 예정"
 
-#: src/components/organisms/ClubEventsList.re.mjs:594
+#: src/components/organisms/ClubEventsList.re.mjs:589
 msgid "Yesterday"
 msgstr "어제"
 
@@ -2475,7 +2545,7 @@ msgstr ""
 msgid "You want to play {dayWord}"
 msgstr "{dayWord}에 플레이를 원합니다"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:721
+#: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "참가 완료"
 
@@ -2499,11 +2569,11 @@ msgstr ""
 "합니다. 확인을 누르고 은행 안내에 따르세요. 이후 카드에 청구되며, 인증된 상태"
 "로 저장되어 다음 이벤트에도 사용됩니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:335
+#: src/components/organisms/EventStickyFooter.re.mjs:336
 msgid "Your card issuer needs you to confirm this payment"
 msgstr "카드사에서 이 결제의 확인을 요구합니다"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:408
+#: src/components/organisms/EventStickyFooter.re.mjs:409
 msgid "Your card was declined"
 msgstr "카드가 거절되었습니다"
 
@@ -2514,7 +2584,7 @@ msgid ""
 msgstr ""
 "DUPR 레이팅이 더 이상 사용되지 않으며 자가 평가 선택이 다시 표시됩니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:750
+#: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."
@@ -2522,11 +2592,11 @@ msgstr ""
 "귀하의 레이팅 {viewerOrdinal2Str} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}）이 최솟값보다 낮습니다. 대기 목록에 추가됩니다."
 
-#: src/components/organisms/EventStickyFooter.re.mjs:603
+#: src/components/organisms/EventStickyFooter.re.mjs:604
 msgid "Your request is waiting for the organizer's approval"
 msgstr "주최자의 승인을 기다리는 중입니다"
 
-#: src/components/organisms/EventStickyFooter.re.mjs:460
+#: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid ""
 "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
 "take {refusedBrand} cards. Save a different card to hold your spot; the "
@@ -2627,6 +2697,11 @@ msgstr ""
 #~ msgid "Deposit required to confirm your spot"
 #~ msgstr "자리 확정을 위해 보증금이 필요합니다"
 
+#: src/components/pages/PkEventPage.re.mjs:1109
+#~ msgid "Editable fields are highlighted below. Click one to edit it."
+#~ msgstr ""
+#~ "편집 가능한 항목이 아래에 강조 표시됩니다. 편집할 항목을 클릭하세요."
+
 #: src/components/organisms/ProfileModal.re.mjs:303
 #~ msgid "Email cannot be changed"
 #~ msgstr "이메일은 변경할 수 없습니다"
@@ -2657,6 +2732,10 @@ msgstr ""
 #: src/components/pages/PkEventPage.re.mjs:366
 #~ msgid "min"
 #~ msgstr "분"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "최소 이벤트 레벨"
 
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
 #~ msgid ""

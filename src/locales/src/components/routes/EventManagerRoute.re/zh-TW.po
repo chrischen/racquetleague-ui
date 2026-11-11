@@ -17,8 +17,8 @@ msgstr ""
 msgid "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 msgstr "{\\\"format\\\":\\\"pkuru-event-history\\\", ...}"
 
-#: src/components/organisms/RoundSection.re.mjs:548
-#: src/components/organisms/RoundSection.re.mjs:658
+#: src/components/organisms/RoundSection.re.mjs:585
+#: src/components/organisms/RoundSection.re.mjs:696
 msgid "{0} {matchText}"
 msgstr "{0} {matchText}"
 
@@ -26,13 +26,13 @@ msgstr "{0} {matchText}"
 msgid "{0} could not be given a court"
 msgstr "{0} 無法被分配到場地"
 
-#: src/components/organisms/EventManager.re.mjs:2187
+#: src/components/organisms/EventManager.re.mjs:2311
 msgid ""
 "{0} deleted matches are more than 7 days old, so they stay on the server and "
 "in ratings."
 msgstr "有 {0} 場已刪除的比賽超過 7 天，因此仍會保留在伺服器上並計入評分。"
 
-#: src/components/organisms/EventManager.re.mjs:2192
+#: src/components/organisms/EventManager.re.mjs:2316
 msgid ""
 "{0} deleted matches are still in DUPR, so they stay until they are withdrawn "
 "there. Only the event's owner can do that; this device tries again at its "
@@ -41,7 +41,7 @@ msgstr ""
 "有 {0} 場已刪除的比賽仍存在於 DUPR 中，必須在該處撤回後才會移除。只有活動擁有"
 "者才能執行此操作；本裝置將於下次同步時再試一次。"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "{0} deleted matches to remove from the server"
 msgstr "{0} 筆已刪除的比賽待從伺服器移除"
 
@@ -79,6 +79,10 @@ msgstr "{0} 再次輪空"
 msgid "{0} sits out two rounds running — there are more players than seats"
 msgstr "{0} 連續兩輪輪空——球員人數多於座位數"
 
+#: src/components/molecules/SolverWarnings.re.mjs:50
+msgid "{0} team up without a woman: not enough women to mix this court"
+msgstr "{0} 組隊中沒有女性：女性人數不足，無法混合此球場"
+
 #: src/components/molecules/SolverWarnings.re.mjs:57
 msgid "{0} was marked as required but there was no seat"
 msgstr "{0} 被標記為必要但沒有空位"
@@ -88,7 +92,7 @@ msgstr "{0} 被標記為必要但沒有空位"
 msgid "{count, plural, one {{0}} other {{1}}}"
 msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RoundSection.re.mjs:177
+#: src/components/organisms/RoundSection.re.mjs:179
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
@@ -101,7 +105,7 @@ msgstr "{previewCount, plural, one {{0}} other {{1}}}"
 msgid "$"
 msgstr "$"
 
-#: src/components/organisms/EventManager.re.mjs:2745
+#: src/components/organisms/EventManager.re.mjs:2875
 msgid "1 deleted match to remove from the server"
 msgstr "1 筆已刪除的比賽待從伺服器移除"
 
@@ -109,7 +113,7 @@ msgstr "1 筆已刪除的比賽待從伺服器移除"
 msgid "A deleted match"
 msgstr "已刪除的比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:531
+#: src/components/organisms/RoundSection.re.mjs:568
 #: src/components/organisms/FullScreenRoundView.re.mjs:37
 msgid "ACTIVE ROUND"
 msgstr "進行中的回合"
@@ -154,7 +158,7 @@ msgstr "調整球員種子"
 msgid "Advance to Next Round"
 msgstr "前進至下一回合"
 
-#: src/components/organisms/EventManager.re.mjs:2937
+#: src/components/organisms/EventManager.re.mjs:3070
 msgid "Advance to Round {0}"
 msgstr "前往第 {0} 輪"
 
@@ -170,7 +174,7 @@ msgstr "亞歷克斯·約翰遜"
 msgid "All checked-in players are already in this round"
 msgstr "所有已報到的球員都已在這個回合中"
 
-#: src/components/organisms/EventManager.re.mjs:2766
+#: src/components/organisms/EventManager.re.mjs:2896
 msgid "all up to date"
 msgstr "全部已更新"
 
@@ -186,11 +190,15 @@ msgstr "反對隊"
 msgid "Any mix is fine"
 msgstr "任意組合皆可"
 
+#: src/components/molecules/DrawGenerator.re.mjs:286
+msgid "Automatic mixed doubles rounds"
+msgstr "自動混合雙打輪次"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:450
 msgid "Avoid recent repeats"
 msgstr "避免近期重複對陣"
 
-#: src/components/molecules/DrawGenerator.re.mjs:88
+#: src/components/molecules/DrawGenerator.re.mjs:90
 msgid "Balanced Round Robin"
 msgstr "均衡循環賽"
 
@@ -220,15 +228,15 @@ msgstr "校準中"
 #: src/components/organisms/TeamManagementModal.re.mjs:200
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:130
 #: src/components/organisms/EventStateImportModal.re.mjs:135
-#: src/components/organisms/EventManager.re.mjs:486
+#: src/components/organisms/EventManager.re.mjs:488
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/organisms/EventManager.re.mjs:540
+#: src/components/organisms/EventManager.re.mjs:542
 msgid "Changes aren't being saved"
 msgstr "變更未儲存"
 
-#: src/components/molecules/DrawGenerator.re.mjs:110
+#: src/components/molecules/DrawGenerator.re.mjs:112
 msgid "Classic round-robin draws"
 msgstr "經典循環賽抽籤"
 
@@ -252,11 +260,11 @@ msgstr "關閉自助報到顯示"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:226
 #: src/components/molecules/SolverWeightsPanel.re.mjs:246
-#: src/components/molecules/DrawGenerator.re.mjs:99
+#: src/components/molecules/DrawGenerator.re.mjs:101
 msgid "Competitive"
 msgstr "競技模式"
 
-#: src/components/molecules/DrawGenerator.re.mjs:93
+#: src/components/molecules/DrawGenerator.re.mjs:95
 msgid "Competitive+"
 msgstr "競技+"
 
@@ -264,7 +272,7 @@ msgstr "競技+"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/components/organisms/EventManager.re.mjs:366
+#: src/components/organisms/EventManager.re.mjs:368
 msgid "Connecting…"
 msgstr "連線中…"
 
@@ -293,7 +301,7 @@ msgstr "球場 {0}"
 msgid "Court {0} - Editing"
 msgstr "場地 {0} - 編輯中"
 
-#: src/components/molecules/DrawGenerator.re.mjs:144
+#: src/components/molecules/DrawGenerator.re.mjs:146
 msgid "Courts:"
 msgstr "場地數："
 
@@ -329,19 +337,19 @@ msgstr "自訂"
 msgid "Customize from here"
 msgstr "從此處自訂"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: OFF"
 msgstr "調試：關閉"
 
-#: src/components/organisms/EventManager.re.mjs:3329
+#: src/components/organisms/EventManager.re.mjs:3465
 msgid "Debug: ON"
 msgstr "調試：開啟"
 
-#: src/components/organisms/EventManager.re.mjs:493
+#: src/components/organisms/EventManager.re.mjs:495
 msgid "Delete all data"
 msgstr "刪除所有資料"
 
-#: src/components/organisms/EventManager.re.mjs:422
+#: src/components/organisms/EventManager.re.mjs:424
 msgid "Delete all saved event data?"
 msgstr "刪除所有已儲存的賽事資料？"
 
@@ -371,9 +379,9 @@ msgstr "刪除這場比賽？"
 msgid "Deterministic"
 msgstr "確定性"
 
-#: src/components/organisms/EventManager.re.mjs:305
-#: src/components/organisms/EventManager.re.mjs:578
-#: src/components/organisms/EventManager.re.mjs:2839
+#: src/components/organisms/EventManager.re.mjs:307
+#: src/components/organisms/EventManager.re.mjs:580
+#: src/components/organisms/EventManager.re.mjs:2971
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -427,7 +435,7 @@ msgstr "輸入隊伍名稱"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
-#: src/components/molecules/DrawGenerator.re.mjs:94
+#: src/components/molecules/DrawGenerator.re.mjs:96
 msgid ""
 "Evenly matched games within a skill band. While ratings are still new it "
 "mixes players to learn them first, then bands as the rankings settle."
@@ -439,7 +447,7 @@ msgstr ""
 msgid "Event check-in"
 msgstr "活動報到"
 
-#: src/components/molecules/DrawGenerator.re.mjs:84
+#: src/components/molecules/DrawGenerator.re.mjs:86
 msgid ""
 "Everyone rotates: fresh partners and opponents every round, taking the most "
 "competitive matchups first until variety forces mixing."
@@ -447,13 +455,13 @@ msgstr ""
 "全員輪換：每輪皆有全新搭檔與對手，優先安排最具競爭性的對陣，直到多樣性需求促"
 "使混合分配。"
 
-#: src/components/organisms/EventManager.re.mjs:480
+#: src/components/organisms/EventManager.re.mjs:482
 msgid "Everything stored on this device is already synced to the server."
 msgstr "此裝置上儲存的所有內容已同步至伺服器。"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:359
 #: src/components/organisms/EventStateExportModal.re.mjs:64
-#: src/components/organisms/EventManager.re.mjs:3281
+#: src/components/organisms/EventManager.re.mjs:3417
 msgid "Export History"
 msgstr "匯出紀錄"
 
@@ -465,10 +473,6 @@ msgstr "備用方案：{0} 被配對至所屬組別以外"
 msgid "Fallback: {0} share a court despite an avoid rule"
 msgstr "備用方案：{0} 共享場地，儘管有迴避規則"
 
-#: src/components/molecules/SolverWarnings.re.mjs:50
-msgid "Fallback: {0} team up without a woman in a mixed round"
-msgstr "備用方案：{0} 在混合輪中組隊但隊中無女性球員"
-
 #: src/components/organisms/PlayerSettingsModal.re.mjs:136
 msgid "Female"
 msgstr "女性"
@@ -477,11 +481,11 @@ msgstr "女性"
 msgid "Free"
 msgstr "免費"
 
-#: src/components/organisms/EventManager.re.mjs:558
+#: src/components/organisms/EventManager.re.mjs:560
 msgid "Free up space"
 msgstr "釋放空間"
 
-#: src/components/organisms/EventManager.re.mjs:314
+#: src/components/organisms/EventManager.re.mjs:316
 msgid "Free Up Space"
 msgstr "釋放空間"
 
@@ -489,17 +493,17 @@ msgstr "釋放空間"
 msgid "Fresh matchups decide how teams split; splits can be uneven"
 msgstr "以新對陣決定隊伍分配；分配可能不均"
 
-#: src/components/molecules/DrawGenerator.re.mjs:89
+#: src/components/molecules/DrawGenerator.re.mjs:91
 msgid ""
 "Fresh, varied matchups every round, with each match's teams balanced by "
 "skill."
 msgstr "每輪全新多樣化對陣，每場比賽均依技術水準平衡分隊。"
 
-#: src/components/organisms/RoundSection.re.mjs:539
+#: src/components/organisms/RoundSection.re.mjs:576
 msgid "Full Screen View"
 msgstr "全螢幕檢視"
 
-#: src/components/molecules/DrawGenerator.re.mjs:287
+#: src/components/molecules/DrawGenerator.re.mjs:326
 msgid ""
 "Future rounds have scores entered. Regenerating will delete these scores. "
 "Are you sure?"
@@ -509,16 +513,16 @@ msgstr "未來輪次已輸入分數。重新生成將會刪除這些分數。您
 msgid "Gender"
 msgstr "性別"
 
-#: src/components/molecules/DrawGenerator.re.mjs:240
+#: src/components/molecules/DrawGenerator.re.mjs:242
 msgid "Generate"
 msgstr "生成"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Generate Draws"
 msgstr "生成對戰表"
 
-#: src/components/molecules/DrawGenerator.re.mjs:368
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/molecules/DrawGenerator.re.mjs:407
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Generating…"
 msgstr "生成中…"
 
@@ -543,7 +547,7 @@ msgstr "訪客姓名（每行一個）"
 msgid "Having trouble scanning? Try to find the event from the club page."
 msgstr "掃描有問題嗎？請嘗試從俱樂部頁面尋找活動。"
 
-#: src/components/organisms/EventManager.re.mjs:3317
+#: src/components/organisms/EventManager.re.mjs:3453
 msgid "Help"
 msgstr "說明"
 
@@ -553,7 +557,7 @@ msgstr "匯入"
 
 #: src/components/organisms/DuprSubmissionPanel.re.mjs:461
 #: src/components/organisms/EventStateImportModal.re.mjs:82
-#: src/components/organisms/EventManager.re.mjs:3291
+#: src/components/organisms/EventManager.re.mjs:3427
 msgid "Import History"
 msgstr "匯入紀錄"
 
@@ -613,7 +617,7 @@ msgstr "男性"
 msgid "Manage teams"
 msgstr "管理隊伍"
 
-#: src/components/organisms/RoundSection.re.mjs:178
+#: src/components/organisms/RoundSection.re.mjs:180
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "match"
 msgstr "場比賽"
@@ -622,7 +626,7 @@ msgstr "場比賽"
 msgid "Match style"
 msgstr "比賽模式"
 
-#: src/components/organisms/RoundSection.re.mjs:179
+#: src/components/organisms/RoundSection.re.mjs:181
 #: src/components/organisms/PrintableDraws.re.mjs:89
 msgid "matches"
 msgstr "場比賽"
@@ -639,9 +643,18 @@ msgstr "要匯入的比賽"
 msgid "Mix players"
 msgstr "混合球員"
 
-#: src/components/molecules/DrawGenerator.re.mjs:104
+#: src/components/organisms/RoundSection.re.mjs:532
+#: src/components/molecules/DrawGenerator.re.mjs:106
 msgid "Mixed"
 msgstr "混合"
+
+#: src/components/organisms/RoundSection.re.mjs:536
+msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"
+msgstr "混合 · {courtTotal} 個場地中的 {mixedOfTotal} 個"
+
+#: src/components/organisms/RoundSection.re.mjs:540
+msgid "Mixed top court"
+msgstr "混合第一場地"
 
 #: src/components/molecules/SolverWeightsPanel.re.mjs:443
 msgid "Most even always"
@@ -655,7 +668,7 @@ msgstr "μ"
 msgid "Name"
 msgstr "名稱"
 
-#: src/components/molecules/DrawGenerator.re.mjs:267
+#: src/components/molecules/DrawGenerator.re.mjs:306
 msgid "Need {0} players for {1} {courtText}. Currently {2} checked in."
 msgstr "{1} 個{courtText}需要 {0} 名球員。目前已報到 {2} 人。"
 
@@ -663,7 +676,7 @@ msgstr "{1} 個{courtText}需要 {0} 名球員。目前已報到 {2} 人。"
 msgid "New Anti-Team"
 msgstr "新反對隊"
 
-#: src/components/molecules/DrawGenerator.re.mjs:217
+#: src/components/molecules/DrawGenerator.re.mjs:219
 msgid "New seed — deals different matches"
 msgstr "新種子——產生不同對陣組合"
 
@@ -699,7 +712,7 @@ msgstr "還沒有隊伍"
 msgid "Not paid"
 msgstr "未付款"
 
-#: src/components/organisms/EventManager.re.mjs:345
+#: src/components/organisms/EventManager.re.mjs:347
 msgid "Not saved"
 msgstr "未儲存"
 
@@ -715,11 +728,21 @@ msgstr "未傳送"
 msgid "Not waited for: the matches after it are sent."
 msgstr "不再等待：其後的比賽會照常傳送。"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+msgid ""
+"Now and then the two strongest women play court 1 with the two strongest "
+"men, if that makes an even game: every 2nd round with two or more women per "
+"court checked in, otherwise every 3rd. The other courts are drawn as usual."
+msgstr ""
+"若能湊成實力相當的對局，實力最強的兩位女性會不時與實力最強的兩位男性同在 1 號"
+"場地比賽：每個場地報到的女性有兩位或以上時，每 2 輪一次，否則每 3 輪一次。其"
+"他場地照常抽籤。"
+
 #: src/components/molecules/SolverWeightsPanel.re.mjs:525
 msgid "Off"
 msgstr "關閉"
 
-#: src/components/organisms/EventManager.re.mjs:866
+#: src/components/organisms/EventManager.re.mjs:868
 msgid ""
 "Only the event's owner and its club's full members can sync its results."
 msgstr "只有活動的擁有者及其俱樂部的正式會員才能同步賽果。"
@@ -746,11 +769,11 @@ msgstr "開啟手機相機，掃描此碼並加入活動。"
 msgid "Opponent variety"
 msgstr "對手多樣性"
 
-#: src/components/organisms/EventManager.re.mjs:2835
+#: src/components/organisms/EventManager.re.mjs:2967
 msgid "Optimizer unavailable — used standard matchmaking for this draw."
 msgstr "最佳化工具無法使用——此籤表改用標準配對機制。"
 
-#: src/components/organisms/EventManager.re.mjs:450
+#: src/components/organisms/EventManager.re.mjs:452
 msgid "Other events on this device"
 msgstr "此裝置上的其他賽事"
 
@@ -799,7 +822,7 @@ msgstr ""
 msgid "Players start on their global rating across all clubs."
 msgstr "球員以其跨所有俱樂部的全域評分作為起始分。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:100
+#: src/components/molecules/DrawGenerator.re.mjs:102
 msgid ""
 "Players will be divided into similar skill level groups that round-robin "
 "with teams balanced by skill."
@@ -809,7 +832,7 @@ msgstr "球員將被分為技能水平相似的組別，以技能平衡的隊伍
 msgid "please login before managing the session"
 msgstr "請在管理會話之前登入"
 
-#: src/components/organisms/EventManager.re.mjs:2126
+#: src/components/organisms/EventManager.re.mjs:2250
 msgid "Preparing optimizer…"
 msgstr "正在準備最佳化工具…"
 
@@ -829,7 +852,7 @@ msgstr "上一回合"
 msgid "Print"
 msgstr "列印"
 
-#: src/components/organisms/EventManager.re.mjs:2723
+#: src/components/organisms/EventManager.re.mjs:2853
 msgid "Print Draws"
 msgstr "列印賽程"
 
@@ -859,7 +882,7 @@ msgstr "評分已穩定 {percent}% — 組合將隨比分更新自動調整。"
 msgid "Rebalance match"
 msgstr "重新平衡比賽"
 
-#: src/components/organisms/RoundSection.re.mjs:567
+#: src/components/organisms/RoundSection.re.mjs:604
 msgid "Rebalance this round with current players"
 msgstr "用當前球員重新平衡這個回合"
 
@@ -867,7 +890,7 @@ msgstr "用當前球員重新平衡這個回合"
 msgid "refused"
 msgstr "已拒絕"
 
-#: src/components/molecules/DrawGenerator.re.mjs:286
+#: src/components/molecules/DrawGenerator.re.mjs:325
 msgid "Regenerate Rounds?"
 msgstr "重新生成輪次？"
 
@@ -883,15 +906,15 @@ msgstr "替換球員"
 msgid "Replacing:"
 msgstr "替換："
 
-#: src/components/organisms/EventManager.re.mjs:3300
+#: src/components/organisms/EventManager.re.mjs:3436
 msgid "Reset Storage"
 msgstr "重置儲存空間"
 
-#: src/components/organisms/RoundSection.re.mjs:624
+#: src/components/organisms/RoundSection.re.mjs:661
 msgid "Reset this round with all checked-in players"
 msgstr "用所有已報到的球員重置這個回合"
 
-#: src/components/organisms/RoundSection.re.mjs:599
+#: src/components/organisms/RoundSection.re.mjs:636
 msgid "Reset this round with mixed gender pairs"
 msgstr "使用混合性別配對重置此輪"
 
@@ -899,7 +922,7 @@ msgstr "使用混合性別配對重置此輪"
 msgid "Reset to preset"
 msgstr "重設為預設"
 
-#: src/components/organisms/EventManager.re.mjs:570
+#: src/components/organisms/EventManager.re.mjs:572
 msgid "Retry"
 msgstr "重試"
 
@@ -907,22 +930,22 @@ msgstr "重試"
 msgid "Rotate skill bands together"
 msgstr "技術級距一同輪換"
 
-#: src/components/organisms/RoundSection.re.mjs:527
-#: src/components/organisms/RoundSection.re.mjs:654
+#: src/components/organisms/RoundSection.re.mjs:563
+#: src/components/organisms/RoundSection.re.mjs:691
 #: src/components/organisms/PrintableDraws.re.mjs:84
 #: src/components/organisms/FullScreenRoundView.re.mjs:33
 msgid "Round {0}"
 msgstr "第 {0} 回合"
 
-#: src/components/molecules/DrawGenerator.re.mjs:83
+#: src/components/molecules/DrawGenerator.re.mjs:85
 msgid "Round Robin"
 msgstr "循環賽"
 
-#: src/components/molecules/DrawGenerator.re.mjs:109
+#: src/components/molecules/DrawGenerator.re.mjs:111
 msgid "Round-Robin"
 msgstr "循環賽"
 
-#: src/components/molecules/DrawGenerator.re.mjs:105
+#: src/components/molecules/DrawGenerator.re.mjs:107
 msgid "Round-Robin with teams balanced by skill."
 msgstr "技能平衡隊伍的循環賽。"
 
@@ -961,11 +984,11 @@ msgstr "儲存種子調整"
 msgid "Save Team"
 msgstr "儲存隊伍"
 
-#: src/components/organisms/EventManager.re.mjs:359
+#: src/components/organisms/EventManager.re.mjs:361
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/components/organisms/EventManager.re.mjs:353
+#: src/components/organisms/EventManager.re.mjs:355
 msgid "Saving…"
 msgstr "儲存中…"
 
@@ -979,11 +1002,11 @@ msgid ""
 "on another device."
 msgstr "僅包含已計分的比賽與評分調整。請將此內容貼到另一部裝置的「匯入紀錄」。"
 
-#: src/components/organisms/EventManager.re.mjs:2678
+#: src/components/organisms/EventManager.re.mjs:2808
 msgid "Scores Synced!"
 msgstr "比分已同步！"
 
-#: src/components/molecules/DrawGenerator.re.mjs:205
+#: src/components/molecules/DrawGenerator.re.mjs:207
 msgid "Seed:"
 msgstr "種子："
 
@@ -1043,7 +1066,7 @@ msgstr "已略過，這裡已存在"
 msgid "Skipped, players not in this event"
 msgstr "已略過，球員不在此活動中"
 
-#: src/components/organisms/EventManager.re.mjs:2301
+#: src/components/organisms/EventManager.re.mjs:2425
 msgid ""
 "Some edited matches are more than 7 days old and can no longer be changed, "
 "so the server keeps their original result."
@@ -1057,31 +1080,31 @@ msgstr "為填滿球場，部分規則須彈性調整"
 msgid "Something changed. Reload and try again."
 msgstr "資料已變更，請重新載入後再試。"
 
-#: src/components/organisms/EventManager.re.mjs:3264
+#: src/components/organisms/EventManager.re.mjs:3400
 msgid "Sports Event Draws"
 msgstr "運動賽事籤表"
 
-#: src/components/organisms/EventManager.re.mjs:283
+#: src/components/organisms/EventManager.re.mjs:285
 msgid "Storage Almost Full"
 msgstr "儲存空間即將滿"
 
-#: src/components/molecules/DrawGenerator.re.mjs:371
+#: src/components/molecules/DrawGenerator.re.mjs:410
 msgid "strategy"
 msgstr "策略"
 
-#: src/components/molecules/DrawGenerator.re.mjs:180
+#: src/components/molecules/DrawGenerator.re.mjs:182
 msgid "Strategy:"
 msgstr "策略："
 
-#: src/components/organisms/EventManager.re.mjs:2690
+#: src/components/organisms/EventManager.re.mjs:2820
 msgid "Sync Failed"
 msgstr "同步失敗"
 
-#: src/components/organisms/EventManager.re.mjs:2654
+#: src/components/organisms/EventManager.re.mjs:2784
 msgid "Sync Scores"
 msgstr "同步比分"
 
-#: src/components/organisms/EventManager.re.mjs:2760
+#: src/components/organisms/EventManager.re.mjs:2890
 msgid "synced"
 msgstr "已同步"
 
@@ -1089,7 +1112,7 @@ msgstr "已同步"
 msgid "Synced scores from this event are sent to DUPR."
 msgstr "本賽事已同步的比分會傳送至 DUPR。"
 
-#: src/components/organisms/EventManager.re.mjs:2666
+#: src/components/organisms/EventManager.re.mjs:2796
 msgid "Syncing... {0}%"
 msgstr "同步中... {0}%"
 
@@ -1158,11 +1181,11 @@ msgstr ""
 "這些數值正在自動跟隨評分調整。凍結目前的配置以手動調整——凍結後將停止為此賽事"
 "自動適應。"
 
-#: src/components/organisms/EventManager.re.mjs:778
+#: src/components/organisms/EventManager.re.mjs:780
 msgid "this club"
 msgstr "本俱樂部"
 
-#: src/components/organisms/EventManager.re.mjs:429
+#: src/components/organisms/EventManager.re.mjs:431
 msgid ""
 "This deletes the saved data for every event on this device, including this "
 "one. Events already synced to the server can be reopened; anything unsynced "
@@ -1175,17 +1198,17 @@ msgstr ""
 msgid "This event isn't marked as a DUPR event."
 msgstr "此賽事未標記為 DUPR 賽事。"
 
-#: src/components/molecules/DrawGenerator.re.mjs:310
+#: src/components/molecules/DrawGenerator.re.mjs:349
 msgid "This will delete all future rounds and generate new matches"
 msgstr "這將刪除所有未來回合並生成新比賽"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event before deleting, "
 "or they will be lost."
 msgstr "這些比分尚未上傳至伺服器。請在刪除前先同步本賽事，否則資料將會遺失。"
 
-#: src/components/organisms/EventManager.re.mjs:477
+#: src/components/organisms/EventManager.re.mjs:479
 msgid ""
 "Those scores have not reached the server. Sync this event, and open each "
 "other event and sync it, before deleting — otherwise they are lost."
@@ -1197,7 +1220,7 @@ msgstr ""
 msgid "Tight bands"
 msgstr "緊密分組"
 
-#: src/components/organisms/EventManager.re.mjs:2762
+#: src/components/organisms/EventManager.re.mjs:2892
 msgid "to sync"
 msgstr "待同步"
 
@@ -1209,20 +1232,20 @@ msgstr "錦標賽賽程"
 msgid "Undo"
 msgstr "復原"
 
-#: src/components/organisms/EventManager.re.mjs:437
+#: src/components/organisms/EventManager.re.mjs:439
 msgid "Unsynced scores in this event"
 msgstr "本賽事中未同步的比分"
 
-#: src/components/organisms/EventManager.re.mjs:463
+#: src/components/organisms/EventManager.re.mjs:465
 msgid "Unsynced scores in those events"
 msgstr "那些賽事中未同步的比分"
 
-#: src/components/molecules/DrawGenerator.re.mjs:363
+#: src/components/molecules/DrawGenerator.re.mjs:402
 msgid "Update Future Rounds"
 msgstr "更新未來回合"
 
-#: src/components/molecules/DrawGenerator.re.mjs:278
-#: src/components/molecules/DrawGenerator.re.mjs:298
+#: src/components/molecules/DrawGenerator.re.mjs:317
+#: src/components/molecules/DrawGenerator.re.mjs:337
 msgid "Update Rounds Below"
 msgstr "更新以下回合"
 
@@ -1271,7 +1294,7 @@ msgstr "已從 DUPR 撤回。"
 msgid "withdrew {0}"
 msgstr "已撤回 {0} 筆"
 
-#: src/components/organisms/EventManager.re.mjs:522
+#: src/components/organisms/EventManager.re.mjs:524
 msgid ""
 "Your browser is blocking storage for this site. If you're in a private "
 "window, switch to a normal one; otherwise allow site data and reload."
@@ -1279,13 +1302,13 @@ msgstr ""
 "您的瀏覽器封鎖了此網站的儲存空間。若您使用的是無痕視窗，請切換至一般視窗；否"
 "則請允許網站資料存取並重新載入。"
 
-#: src/components/organisms/EventManager.re.mjs:525
+#: src/components/organisms/EventManager.re.mjs:527
 msgid ""
 "Your browser is out of storage space. Clear old event data to free up space, "
 "then retry."
 msgstr "您的瀏覽器儲存空間不足。請清除舊的賽事資料以釋放空間，然後重試。"
 
-#: src/components/organisms/EventManager.re.mjs:528
+#: src/components/organisms/EventManager.re.mjs:530
 msgid ""
 "Your browser refused to save this event. Reload the page or retry — if it "
 "keeps failing, avoid refreshing until scores are synced."
@@ -1293,7 +1316,7 @@ msgstr ""
 "您的瀏覽器拒絕儲存本賽事。請重新載入頁面或重試——若持續失敗，請避免重新整理，"
 "直到比分同步完成。"
 
-#: src/components/organisms/EventManager.re.mjs:290
+#: src/components/organisms/EventManager.re.mjs:292
 msgid ""
 "Your browser storage is {0}% full. The app may lose data if storage runs "
 "out. Freeing space clears saved data for every event on this device — you'll "
@@ -1386,10 +1409,22 @@ msgstr ""
 #~ msgid "Event Manager"
 #~ msgstr "賽事管理器圖示"
 
+#: src/components/molecules/DrawGenerator.re.mjs:292
+#~ msgid ""
+#~ "Every 2nd round when the checked-in women can mix every court, every 3rd "
+#~ "round when they can mix the top court. Courts are mixed from court 1 down."
+#~ msgstr ""
+#~ "當已報到的女性人數足以混合所有球場時，每 2 輪一次；僅能混合頂級球場時，每 "
+#~ "3 輪一次。球場由第 1 號球場開始依序混合。"
+
 #: src/components/organisms/EventManager.re.mjs:394
 #, fuzzy
 #~ msgid "Everything stored for those events is already synced to the server."
 #~ msgstr "此裝置上儲存的所有內容已同步至伺服器。"
+
+#: src/components/molecules/SolverWarnings.re.mjs:50
+#~ msgid "Fallback: {0} team up without a woman in a mixed round"
+#~ msgstr "備用方案：{0} 在混合輪中組隊但隊中無女性球員"
 
 #: src/components/molecules/DrawGenerator.re.mjs:62
 #~ msgid "Generate Initial Draws"

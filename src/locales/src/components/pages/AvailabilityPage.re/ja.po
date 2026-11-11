@@ -88,9 +88,13 @@ msgstr "上に時間枠を追加してください"
 msgid "Advanced"
 msgstr "詳細設定"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:42
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "全レベル"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+msgid "Any level"
+msgstr "レベル不問"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -108,7 +112,7 @@ msgstr "自己紹介は必須です"
 msgid "Change"
 msgstr "変更"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:76
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
 msgid "Clear"
 msgstr "クリア"
@@ -199,6 +203,10 @@ msgstr "メールアドレスは必須です"
 msgid "Event filters"
 msgstr "イベントフィルター"
 
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+msgid "Event level"
+msgstr "イベントレベル"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
 msgid "Events"
 msgstr "イベント"
@@ -262,10 +270,6 @@ msgstr "場所:"
 msgid "Male"
 msgstr "男性"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:36
-msgid "Minimum event level"
-msgstr "最低イベントレベル"
-
 #: src/components/molecules/LocationFilter.re.mjs:90
 msgid "Near me"
 msgstr "現在地付近"
@@ -282,7 +286,7 @@ msgstr "後で"
 msgid "NR"
 msgstr "NR"
 
-#: src/components/molecules/EventFiltersToolbar.re.mjs:24
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "空きスポット"
 
@@ -487,6 +491,10 @@ msgstr "あなたの時間"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr "自分の時間に合わせる"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "最低イベントレベル"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"
