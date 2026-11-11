@@ -10,8 +10,8 @@ import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as DirectMessage from "../../lib/DirectMessage.re.mjs";
 import * as CombinedRating from "../../lib/CombinedRating.re.mjs";
-import * as DuprRatingBadge from "../molecules/DuprRatingBadge.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
+import * as LeagueRatingCard from "../organisms/LeagueRatingCard.re.mjs";
 import * as MatchHistoryList from "../organisms/MatchHistoryList.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -378,24 +378,34 @@ function LeaguePlayerPage$PlayerContent(props) {
   var selectedClubName = Core__Option.map(selectedClub, (function (c) {
           return c.name;
         }));
-  var tmp = activitySlug === "pickleball" ? Core__Option.getOr(Core__Option.map(Core__Option.flatMap(statsData.rating, (function (r) {
-                    return r.mu;
-                  })), (function (mu) {
-                var dupr = Rating.guessDupr(mu);
-                return JsxRuntime.jsxs("div", {
-                            children: [
-                              JsxRuntime.jsx("div", {
-                                    children: t`Estimated DUPR`,
-                                    className: "text-sm text-gray-500 mb-1"
-                                  }),
-                              JsxRuntime.jsx("div", {
-                                    children: dupr.toFixed(2),
-                                    className: "text-2xl font-semibold text-gray-900"
-                                  })
-                            ]
-                          });
-              })), null) : null;
-  var link = statsData.dupr;
+  var match$5 = statsData.rating;
+  var tmp;
+  if (match$5 !== undefined) {
+    var mu = match$5.mu;
+    if (mu !== undefined) {
+      var sigma = match$5.sigma;
+      tmp = sigma !== undefined ? JsxRuntime.jsx("div", {
+              children: JsxRuntime.jsx(LeagueRatingCard.make, {
+                    mu: mu,
+                    sigma: sigma,
+                    estimatedDupr: activitySlug === "pickleball" ? Rating.guessDupr(mu) : undefined,
+                    officialDupr: Core__Option.map(statsData.dupr, (function (link) {
+                            return {
+                                    doubles: link.doubles,
+                                    doublesReliable: CombinedRating.duprEstablished(link.doublesReliability, link.doublesReliable),
+                                    singles: link.singles,
+                                    singlesReliable: link.singlesReliable
+                                  };
+                          }))
+                  }),
+              className: "mb-6"
+            }) : null;
+    } else {
+      tmp = null;
+    }
+  } else {
+    tmp = null;
+  }
   var stats = statsData.leagueUserStats;
   var tmp$1;
   if (stats !== undefined) {
@@ -414,14 +424,14 @@ function LeaguePlayerPage$PlayerContent(props) {
               ]
           )
       ) : undefined;
-    var match$5 = stats.hardcourtDelta;
-    var match$6 = stats.hardcourtDeltaSe;
-    var match$7 = stats.gymDelta;
-    var match$8 = stats.gymDeltaSe;
+    var match$6 = stats.hardcourtDelta;
+    var match$7 = stats.hardcourtDeltaSe;
+    var match$8 = stats.gymDelta;
+    var match$9 = stats.gymDeltaSe;
     var surfaceBadge;
-    if (match$5 !== undefined && match$6 !== undefined && match$7 !== undefined && match$8 !== undefined) {
-      var pref = match$5 - match$7;
-      var se = Math.sqrt(match$6 * match$6 + match$8 * match$8);
+    if (match$6 !== undefined && match$7 !== undefined && match$8 !== undefined && match$9 !== undefined) {
+      var pref = match$6 - match$8;
+      var se = Math.sqrt(match$7 * match$7 + match$9 * match$9);
       surfaceBadge = se > 0.0 && Math.abs(pref / se) >= 1.0 ? (
           pref > 0.0 ? [
               "🏟️",
@@ -466,9 +476,9 @@ function LeaguePlayerPage$PlayerContent(props) {
   var stats$2 = statsData.leagueUserStats;
   var tmp$2;
   if (stats$2 !== undefined) {
-    var match$9 = stats$2.bestPartners;
+    var match$10 = stats$2.bestPartners;
     var tmp$3;
-    if (match$9.length !== 0) {
+    if (match$10.length !== 0) {
       var filtered = pickEntries(stats$2.bestPartners, stats$2.mdBestPartners, stats$2.wdBestPartners, stats$2.xdBestPartners, bestPartnersFilter);
       var mfEntries = stats$2.mfBestPartners.slice(0, 3);
       tmp$3 = JsxRuntime.jsxs("div", {
@@ -540,9 +550,9 @@ function LeaguePlayerPage$PlayerContent(props) {
     } else {
       tmp$3 = null;
     }
-    var match$10 = stats$2.worstPartners;
+    var match$11 = stats$2.worstPartners;
     var tmp$4;
-    if (match$10.length !== 0) {
+    if (match$11.length !== 0) {
       var filtered$1 = pickEntries(stats$2.worstPartners, stats$2.mdWorstPartners, stats$2.wdWorstPartners, stats$2.xdWorstPartners, worstPartnersFilter);
       var mfEntries$1 = stats$2.mfWorstPartners.slice(0, 3);
       tmp$4 = JsxRuntime.jsxs("div", {
@@ -614,9 +624,9 @@ function LeaguePlayerPage$PlayerContent(props) {
     } else {
       tmp$4 = null;
     }
-    var match$11 = stats$2.bestOpponents;
+    var match$12 = stats$2.bestOpponents;
     var tmp$5;
-    if (match$11.length !== 0) {
+    if (match$12.length !== 0) {
       var filtered$2 = pickEntries(stats$2.bestOpponents, stats$2.mdBestOpponents, stats$2.wdBestOpponents, stats$2.xdBestOpponents, bestOpponentsFilter);
       var mfEntries$2 = stats$2.mfBestOpponents.slice(0, 3);
       tmp$5 = JsxRuntime.jsxs("div", {
@@ -688,9 +698,9 @@ function LeaguePlayerPage$PlayerContent(props) {
     } else {
       tmp$5 = null;
     }
-    var match$12 = stats$2.worstOpponents;
+    var match$13 = stats$2.worstOpponents;
     var tmp$6;
-    if (match$12.length !== 0) {
+    if (match$13.length !== 0) {
       var filtered$3 = pickEntries(stats$2.worstOpponents, stats$2.mdWorstOpponents, stats$2.wdWorstOpponents, stats$2.xdWorstOpponents, worstOpponentsFilter);
       var mfEntries$3 = stats$2.mfWorstOpponents.slice(0, 3);
       tmp$6 = JsxRuntime.jsxs("div", {
@@ -908,60 +918,26 @@ function LeaguePlayerPage$PlayerContent(props) {
                                                     ],
                                                     className: "mb-2 flex flex-wrap items-center justify-between gap-3"
                                                   }),
-                                              JsxRuntime.jsxs("div", {
-                                                    children: [
-                                                      JsxRuntime.jsxs("div", {
-                                                            children: [
-                                                              JsxRuntime.jsx("div", {
-                                                                    children: t`Current Rating`,
-                                                                    className: "text-sm text-gray-500 mb-1"
-                                                                  }),
-                                                              JsxRuntime.jsx("div", {
-                                                                    children: Core__Option.getOr(Core__Option.flatMap(statsData.rating, (function (r) {
-                                                                                return Core__Option.map(r.ordinal, (function (__x) {
-                                                                                              return __x.toFixed(1);
-                                                                                            }));
-                                                                              })), "--"),
-                                                                    className: "text-3xl font-bold text-blue-600"
-                                                                  })
-                                                            ]
-                                                          }),
-                                                      tmp,
-                                                      link !== undefined ? JsxRuntime.jsxs("div", {
-                                                              children: [
-                                                                JsxRuntime.jsx("div", {
-                                                                      children: t`DUPR`,
-                                                                      className: "text-sm text-gray-500 mb-1"
-                                                                    }),
-                                                                JsxRuntime.jsx(DuprRatingBadge.make, {
-                                                                      doubles: link.doubles,
-                                                                      singles: link.singles,
-                                                                      doublesReliable: CombinedRating.duprEstablished(link.doublesReliability, link.doublesReliable),
-                                                                      singlesReliable: link.singlesReliable
-                                                                    })
-                                                              ],
-                                                              className: "text-gray-900"
-                                                            }) : null,
-                                                      Core__Option.getOr(Core__Option.map(Core__Option.flatMap(statsData.leagueUserStats, (function (stats) {
-                                                                      if (stats.daysNumberOne > 0.0) {
-                                                                        return stats.daysNumberOne;
-                                                                      }
-                                                                      
-                                                                    })), (function (days) {
-                                                                  return JsxRuntime.jsxs("div", {
-                                                                              children: [
-                                                                                JsxRuntime.jsx("div", {
-                                                                                      children: t`Days at #1`,
-                                                                                      className: "text-sm text-gray-500 mb-1"
-                                                                                    }),
-                                                                                JsxRuntime.jsx("div", {
-                                                                                      children: days.toFixed(1),
-                                                                                      className: "text-2xl font-semibold text-gray-900"
-                                                                                    })
-                                                                              ]
-                                                                            });
-                                                                })), null)
-                                                    ],
+                                              JsxRuntime.jsx("div", {
+                                                    children: Core__Option.getOr(Core__Option.map(Core__Option.flatMap(statsData.leagueUserStats, (function (stats) {
+                                                                    if (stats.daysNumberOne > 0.0) {
+                                                                      return stats.daysNumberOne;
+                                                                    }
+                                                                    
+                                                                  })), (function (days) {
+                                                                return JsxRuntime.jsxs("div", {
+                                                                            children: [
+                                                                              JsxRuntime.jsx("div", {
+                                                                                    children: t`Days at #1`,
+                                                                                    className: "text-sm text-gray-500 mb-1"
+                                                                                  }),
+                                                                              JsxRuntime.jsx("div", {
+                                                                                    children: days.toFixed(1),
+                                                                                    className: "text-2xl font-semibold text-gray-900"
+                                                                                  })
+                                                                            ]
+                                                                          });
+                                                              })), null),
                                                     className: "flex flex-wrap gap-6 mt-4"
                                                   })
                                             ],
@@ -972,6 +948,7 @@ function LeaguePlayerPage$PlayerContent(props) {
                                   }),
                               className: "bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6"
                             }),
+                        tmp,
                         tmp$1,
                         stats$1 !== undefined ? JsxRuntime.jsxs("div", {
                                 children: [

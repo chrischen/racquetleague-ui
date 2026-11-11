@@ -41,15 +41,14 @@ var v0 = {
   "name": "clubSlug",
   "variableName": "clubSlug"
 },
-v1 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "mu",
-  "storageKey": null
-},
-v2 = [
-  (v1/*: any*/),
+v1 = [
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "mu",
+    "storageKey": null
+  },
   {
     "alias": null,
     "args": null,
@@ -58,14 +57,14 @@ v2 = [
     "storageKey": null
   }
 ],
-v3 = {
+v2 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "id",
   "storageKey": null
 },
-v4 = [
+v3 = [
   {
     "alias": null,
     "args": null,
@@ -81,7 +80,7 @@ v4 = [
     "name": "user",
     "plural": false,
     "selections": [
-      (v3/*: any*/),
+      (v2/*: any*/),
       {
         "alias": null,
         "args": null,
@@ -160,16 +159,7 @@ return {
       "kind": "LinkedField",
       "name": "rating",
       "plural": false,
-      "selections": [
-        {
-          "alias": null,
-          "args": null,
-          "kind": "ScalarField",
-          "name": "ordinal",
-          "storageKey": null
-        },
-        (v1/*: any*/)
-      ],
+      "selections": (v1/*: any*/),
       "storageKey": null
     },
     {
@@ -180,13 +170,6 @@ return {
       "name": "dupr",
       "plural": false,
       "selections": [
-        {
-          "alias": null,
-          "args": null,
-          "kind": "ScalarField",
-          "name": "duprId",
-          "storageKey": null
-        },
         {
           "alias": null,
           "args": null,
@@ -259,7 +242,7 @@ return {
           "kind": "LinkedField",
           "name": "mdRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -283,7 +266,7 @@ return {
           "kind": "LinkedField",
           "name": "wdRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -307,7 +290,7 @@ return {
           "kind": "LinkedField",
           "name": "xdRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -331,7 +314,7 @@ return {
           "kind": "LinkedField",
           "name": "bestPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -341,7 +324,7 @@ return {
           "kind": "LinkedField",
           "name": "worstPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -351,7 +334,7 @@ return {
           "kind": "LinkedField",
           "name": "bestOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -361,7 +344,7 @@ return {
           "kind": "LinkedField",
           "name": "worstOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -371,7 +354,7 @@ return {
           "kind": "LinkedField",
           "name": "mdBestPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -381,7 +364,7 @@ return {
           "kind": "LinkedField",
           "name": "mdWorstPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -391,7 +374,7 @@ return {
           "kind": "LinkedField",
           "name": "mdBestOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -401,7 +384,7 @@ return {
           "kind": "LinkedField",
           "name": "mdWorstOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -411,7 +394,7 @@ return {
           "kind": "LinkedField",
           "name": "wdBestPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -421,7 +404,7 @@ return {
           "kind": "LinkedField",
           "name": "wdWorstPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -431,7 +414,7 @@ return {
           "kind": "LinkedField",
           "name": "wdBestOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -441,7 +424,7 @@ return {
           "kind": "LinkedField",
           "name": "wdWorstOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -451,7 +434,7 @@ return {
           "kind": "LinkedField",
           "name": "xdBestPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -461,7 +444,7 @@ return {
           "kind": "LinkedField",
           "name": "xdWorstPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -471,7 +454,7 @@ return {
           "kind": "LinkedField",
           "name": "xdBestOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -481,7 +464,7 @@ return {
           "kind": "LinkedField",
           "name": "xdWorstOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -491,7 +474,7 @@ return {
           "kind": "LinkedField",
           "name": "mfBestPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -501,7 +484,7 @@ return {
           "kind": "LinkedField",
           "name": "mfWorstPartners",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -511,7 +494,7 @@ return {
           "kind": "LinkedField",
           "name": "mfBestOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -521,7 +504,7 @@ return {
           "kind": "LinkedField",
           "name": "mfWorstOpponents",
           "plural": true,
-          "selections": (v4/*: any*/),
+          "selections": (v3/*: any*/),
           "storageKey": null
         },
         {
@@ -538,7 +521,7 @@ return {
           "kind": "LinkedField",
           "name": "genderNormalizedRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -548,7 +531,7 @@ return {
           "kind": "LinkedField",
           "name": "hardcourtRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -579,7 +562,7 @@ return {
           "kind": "LinkedField",
           "name": "gymRating",
           "plural": false,
-          "selections": (v2/*: any*/),
+          "selections": (v1/*: any*/),
           "storageKey": null
         },
         {
@@ -606,7 +589,7 @@ return {
       ],
       "storageKey": null
     },
-    (v3/*: any*/)
+    (v2/*: any*/)
   ],
   "type": "User",
   "abstractKey": null

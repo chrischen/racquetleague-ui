@@ -11,11 +11,10 @@ module UserStatsFragment = %relay(`
   @refetchable(queryName: "LeaguePlayerPageUserStatsRefetchQuery")
   {
     rating(activitySlug: $activitySlug, namespace: $namespace, clubSlug: $clubSlug) {
-      ordinal
       mu
+      sigma
     }
     dupr {
-      duprId
       doubles
       singles
       doublesReliable
@@ -625,52 +624,6 @@ module PlayerContent = {
                   : React.null}
               </div>
               <div className="flex flex-wrap gap-6 mt-4">
-                // Current Rating
-                <div>
-                  <div className="text-sm text-gray-500 mb-1"> {t`Current Rating`} </div>
-                  <div className="text-3xl font-bold text-blue-600">
-                    {statsData.rating
-                    ->Option.flatMap(r => r.ordinal->Option.map(Float.toFixed(_, ~digits=1)))
-                    ->Option.getOr("--")
-                    ->React.string}
-                  </div>
-                </div>
-                // Estimated DUPR (for pickleball only)
-                {switch activitySlug {
-                | "pickleball" =>
-                  statsData.rating
-                  ->Option.flatMap(r => r.mu)
-                  ->Option.map(mu => {
-                    let dupr = Rating.guessDupr(mu)
-                    <div>
-                      <div className="text-sm text-gray-500 mb-1"> {t`Estimated DUPR`} </div>
-                      <div className="text-2xl font-semibold text-gray-900">
-                        {dupr->Float.toFixed(~digits=2)->React.string}
-                      </div>
-                    </div>
-                  })
-                  ->Option.getOr(React.null)
-                | _ => React.null
-                }}
-                // The player's own DUPR rating, when they have linked their
-                // account. Distinct from the estimate above, which is this
-                // platform's rating expressed on the DUPR scale.
-                {switch statsData.dupr {
-                | Some(link) =>
-                  <div className="text-gray-900">
-                    <div className="text-sm text-gray-500 mb-1"> {t`DUPR`} </div>
-                    <DuprRatingBadge
-                      doubles={link.doubles}
-                      singles=?link.singles
-                      doublesReliable={CombinedRating.duprEstablished(
-                        ~reliability=link.doublesReliability,
-                        ~reliable=link.doublesReliable,
-                      )}
-                      singlesReliable={link.singlesReliable}
-                    />
-                  </div>
-                | None => React.null
-                }}
                 // Days spent as the #1 rated player of their gender pool
                 {statsData.leagueUserStats
                 ->Option.flatMap(stats =>
@@ -689,6 +642,28 @@ module PlayerContent = {
             </div>
           </div>
         </div>
+        // League rating: the ordinal the standings sort by, drawn against mu,
+        // with the estimated and synced DUPR for pickleball
+        {switch statsData.rating {
+        | Some({mu: Some(mu), sigma: Some(sigma)}) =>
+          <div className="mb-6">
+            <LeagueRatingCard
+              mu
+              sigma
+              estimatedDupr=?{activitySlug == "pickleball" ? Some(Rating.guessDupr(mu)) : None}
+              officialDupr=?{statsData.dupr->Option.map((link): LeagueRatingCard.officialDupr => {
+                doubles: link.doubles,
+                doublesReliable: CombinedRating.duprEstablished(
+                  ~reliability=link.doublesReliability,
+                  ~reliable=link.doublesReliable,
+                ),
+                singles: link.singles,
+                singlesReliable: link.singlesReliable,
+              })}
+            />
+          </div>
+        | _ => React.null
+        }}
         // Badges / Insights
         {switch statsData.leagueUserStats {
         | Some(stats) =>

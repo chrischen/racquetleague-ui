@@ -172,17 +172,18 @@ v9 = {
   "name": "mu",
   "storageKey": null
 },
-v10 = [
-  (v9/*: any*/),
-  {
-    "alias": null,
-    "args": null,
-    "kind": "ScalarField",
-    "name": "sigma",
-    "storageKey": null
-  }
-],
+v10 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "sigma",
+  "storageKey": null
+},
 v11 = [
+  (v9/*: any*/),
+  (v10/*: any*/)
+],
+v12 = [
   {
     "alias": null,
     "args": null,
@@ -289,14 +290,8 @@ return {
                 "name": "rating",
                 "plural": false,
                 "selections": [
-                  {
-                    "alias": null,
-                    "args": null,
-                    "kind": "ScalarField",
-                    "name": "ordinal",
-                    "storageKey": null
-                  },
                   (v9/*: any*/),
+                  (v10/*: any*/),
                   (v8/*: any*/)
                 ],
                 "storageKey": null
@@ -309,13 +304,6 @@ return {
                 "name": "dupr",
                 "plural": false,
                 "selections": [
-                  {
-                    "alias": null,
-                    "args": null,
-                    "kind": "ScalarField",
-                    "name": "duprId",
-                    "storageKey": null
-                  },
                   {
                     "alias": null,
                     "args": null,
@@ -388,7 +376,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mdRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -412,7 +400,7 @@ return {
                     "kind": "LinkedField",
                     "name": "wdRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -436,7 +424,7 @@ return {
                     "kind": "LinkedField",
                     "name": "xdRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -460,7 +448,7 @@ return {
                     "kind": "LinkedField",
                     "name": "bestPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -470,7 +458,7 @@ return {
                     "kind": "LinkedField",
                     "name": "worstPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -480,7 +468,7 @@ return {
                     "kind": "LinkedField",
                     "name": "bestOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -490,7 +478,7 @@ return {
                     "kind": "LinkedField",
                     "name": "worstOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -500,7 +488,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mdBestPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -510,7 +498,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mdWorstPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -520,7 +508,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mdBestOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -530,7 +518,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mdWorstOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -540,7 +528,7 @@ return {
                     "kind": "LinkedField",
                     "name": "wdBestPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -550,7 +538,7 @@ return {
                     "kind": "LinkedField",
                     "name": "wdWorstPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -560,7 +548,7 @@ return {
                     "kind": "LinkedField",
                     "name": "wdBestOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -570,7 +558,7 @@ return {
                     "kind": "LinkedField",
                     "name": "wdWorstOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -580,7 +568,7 @@ return {
                     "kind": "LinkedField",
                     "name": "xdBestPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -590,7 +578,7 @@ return {
                     "kind": "LinkedField",
                     "name": "xdWorstPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -600,7 +588,7 @@ return {
                     "kind": "LinkedField",
                     "name": "xdBestOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -610,7 +598,7 @@ return {
                     "kind": "LinkedField",
                     "name": "xdWorstOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -620,7 +608,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mfBestPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -630,7 +618,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mfWorstPartners",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -640,7 +628,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mfBestOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -650,7 +638,7 @@ return {
                     "kind": "LinkedField",
                     "name": "mfWorstOpponents",
                     "plural": true,
-                    "selections": (v11/*: any*/),
+                    "selections": (v12/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -667,7 +655,7 @@ return {
                     "kind": "LinkedField",
                     "name": "genderNormalizedRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -677,7 +665,7 @@ return {
                     "kind": "LinkedField",
                     "name": "hardcourtRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -708,7 +696,7 @@ return {
                     "kind": "LinkedField",
                     "name": "gymRating",
                     "plural": false,
-                    "selections": (v10/*: any*/),
+                    "selections": (v11/*: any*/),
                     "storageKey": null
                   },
                   {
@@ -745,12 +733,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "20360a7f19d2c5c7c977963fa27958c6",
+    "cacheID": "168a62279ad3e20e7312575f399f00fe",
     "id": null,
     "metadata": {},
     "name": "LeaguePlayerPageUserStatsRefetchQuery",
     "operationKind": "query",
-    "text": "query LeaguePlayerPageUserStatsRefetchQuery(\n  $activitySlug: String!\n  $clubSlug: String\n  $namespace: String\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...LeaguePlayerPage_userStats_1bIgST\n    id\n  }\n}\n\nfragment LeaguePlayerPage_userStats_1bIgST on User {\n  rating(activitySlug: $activitySlug, namespace: $namespace, clubSlug: $clubSlug) {\n    ordinal\n    mu\n    id\n  }\n  dupr {\n    duprId\n    doubles\n    singles\n    doublesReliable\n    singlesReliable\n    doublesReliability\n  }\n  leagueUserStats(activity: $activitySlug, namespace: \"doubles:comp\", clubSlug: $clubSlug) {\n    daysNumberOne\n    mdRating {\n      mu\n      sigma\n    }\n    mdZScore\n    mdDelta\n    wdRating {\n      mu\n      sigma\n    }\n    wdZScore\n    wdDelta\n    xdRating {\n      mu\n      sigma\n    }\n    xdZScore\n    xdDelta\n    bestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    worstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    bestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    worstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfPartnerTendency\n    genderNormalizedRating {\n      mu\n      sigma\n    }\n    hardcourtRating {\n      mu\n      sigma\n    }\n    hardcourtZScore\n    hardcourtDelta\n    hardcourtDeltaSe\n    gymRating {\n      mu\n      sigma\n    }\n    gymZScore\n    gymDelta\n    gymDeltaSe\n  }\n  id\n}\n"
+    "text": "query LeaguePlayerPageUserStatsRefetchQuery(\n  $activitySlug: String!\n  $clubSlug: String\n  $namespace: String\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...LeaguePlayerPage_userStats_1bIgST\n    id\n  }\n}\n\nfragment LeaguePlayerPage_userStats_1bIgST on User {\n  rating(activitySlug: $activitySlug, namespace: $namespace, clubSlug: $clubSlug) {\n    mu\n    sigma\n    id\n  }\n  dupr {\n    doubles\n    singles\n    doublesReliable\n    singlesReliable\n    doublesReliability\n  }\n  leagueUserStats(activity: $activitySlug, namespace: \"doubles:comp\", clubSlug: $clubSlug) {\n    daysNumberOne\n    mdRating {\n      mu\n      sigma\n    }\n    mdZScore\n    mdDelta\n    wdRating {\n      mu\n      sigma\n    }\n    wdZScore\n    wdDelta\n    xdRating {\n      mu\n      sigma\n    }\n    xdZScore\n    xdDelta\n    bestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    worstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    bestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    worstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    wdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    xdWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfBestPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfWorstPartners {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfBestOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfWorstOpponents {\n      score\n      user {\n        id\n        lineUsername\n        picture\n        gender\n      }\n    }\n    mfPartnerTendency\n    genderNormalizedRating {\n      mu\n      sigma\n    }\n    hardcourtRating {\n      mu\n      sigma\n    }\n    hardcourtZScore\n    hardcourtDelta\n    hardcourtDeltaSe\n    gymRating {\n      mu\n      sigma\n    }\n    gymZScore\n    gymDelta\n    gymDeltaSe\n  }\n  id\n}\n"
   }
 };
 })() `)
