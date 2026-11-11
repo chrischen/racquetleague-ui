@@ -6,11 +6,20 @@
    with, one row per booking with its court, times, reservation number, who
    booked it and a link to it on the booking site. A booking cancelled while
    the event goes on is struck through. The API lists bookings only to the
-   event's participants; for anyone else both render nothing. */
+   event's participants; for anyone else both render nothing. `Forward`
+   follows them with the club's forwarding address (<slug>@), where a full
+   member forwards a court they booked for the event so it's added here. */
 
 module Fragment = %relay(`
   fragment EventBookings_event on Event {
     timezone
+    endDate
+    deleted
+    # The API answers it only to the club's owner and full members, the
+    # people a forward to it is posted for.
+    club {
+      eventsForwardingAddress
+    }
     bookings {
       court
       startDate
@@ -132,5 +141,78 @@ let make = (~event) => {
         ->React.array}
       </div>
     </div>
+  }
+}
+
+@val @scope(("navigator", "clipboard"))
+external writeText: string => promise<unit> = "writeText"
+
+/* Where to forward this event's court reservations: the club's forwarding
+   address. A booking forwarded there from a full member's own email joins the
+   club's event at the same venue, sport and time, with them as its booker, so
+   it's offered only while the event is on and still to come. */
+module Forward = {
+  @react.component
+  let make = (~event) => {
+    let ts = Lingui.UtilString.t
+    let data = Fragment.use(event)
+    let (copied, setCopied) = React.useState(() => false)
+    React.useEffect(() =>
+      copied
+        ? {
+            let timer = setTimeout(() => setCopied(_ => false), 1600)
+            Some(() => clearTimeout(timer))
+          }
+        : None
+    , [copied])
+    let upcoming =
+      data.endDate
+      ->Option.map(d => d->Util.Datetime.toDate->Js.Date.getTime > Js.Date.now())
+      ->Option.getOr(false)
+    switch (data.club->Option.flatMap(c => c.eventsForwardingAddress), data.deleted, upcoming) {
+    | (Some(address), None, true) =>
+      let copy = async () =>
+        try {
+          await writeText(address)
+          setCopied(_ => true)
+        } catch {
+        | _ => setCopied(_ => false)
+        }
+      <div
+        className="mb-4 flex items-start gap-2.5 rounded-lg border border-dashed border-gray-200 px-3 py-2.5 dark:border-[#34353a]">
+        <Lucide.Forward
+          size=14
+          className="mt-0.5 flex-shrink-0 text-gray-400 dark:text-gray-500"
+          \"aria-hidden"="true"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+            {ts`Booked a court for this event? Forward its reservation email to this address from your own email, and the court is added here with you as its booker.`->React.string}
+          </p>
+          <div className="mt-1.5 flex min-w-0 items-center gap-1">
+            <code
+              title=address
+              className="min-w-0 select-all truncate rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-gray-800 dark:bg-[#191a1d] dark:text-gray-100">
+              {address->React.string}
+            </code>
+            <button
+              type_="button"
+              onClick={_ => copy()->ignore}
+              ariaLabel={ts`Copy the forwarding address`}
+              className="inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a] dark:hover:bg-[#34353a] dark:hover:text-white">
+              {copied
+                ? <Lucide.Check size=14 \"aria-hidden"="true" />
+                : <Lucide.Copy size=14 \"aria-hidden"="true" />}
+            </button>
+            {copied
+              ? <span className="font-mono text-[10px] text-gray-500 dark:text-gray-400" role="status">
+                  {ts`Copied!`->React.string}
+                </span>
+              : React.null}
+          </div>
+        </div>
+      </div>
+    | _ => React.null
+    }
   }
 }

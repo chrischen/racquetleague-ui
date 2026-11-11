@@ -1482,8 +1482,15 @@ function PkEventPage$Inner(props) {
                                 bookingsSummary: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsx(EventBookings.Summary.make, {
                                             event: $$event.fragmentRefs
                                           })),
-                                bookings: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsx(EventBookings.make, {
-                                            event: $$event.fragmentRefs
+                                bookings: Caml_option.some(Caml_obj.equal($$event.shadow, true) ? null : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                            children: [
+                                              JsxRuntime.jsx(EventBookings.make, {
+                                                    event: $$event.fragmentRefs
+                                                  }),
+                                              JsxRuntime.jsx(EventBookings.Forward.make, {
+                                                    event: $$event.fragmentRefs
+                                                  })
+                                            ]
                                           }))
                               }) : null,
                         Caml_obj.equal($$event.shadow, true) && Core__Option.isNone($$event.deleted) ? JsxRuntime.jsx(EventAutoJoinToggle.make, {

@@ -18,8 +18,14 @@ module Types = {
     startDate: Util.Datetime.t,
     url: option<string>,
   }
+  and fragment_club = {
+    eventsForwardingAddress: option<string>,
+  }
   type fragment = {
     bookings: array<fragment_bookings>,
+    club: option<fragment_club>,
+    deleted: option<Util.Datetime.t>,
+    endDate: option<Util.Datetime.t>,
     timezone: option<string>,
   }
 }
@@ -29,7 +35,7 @@ module Internal = {
   type fragmentRaw
   @live
   let fragmentConverter: Js.Dict.t<Js.Dict.t<Js.Dict.t<string>>> = %raw(
-    json`{"__root":{"bookings_startDate":{"c":"Util.Datetime"},"bookings_endDate":{"c":"Util.Datetime"}}}`
+    json`{"__root":{"endDate":{"c":"Util.Datetime"},"deleted":{"c":"Util.Datetime"},"bookings_startDate":{"c":"Util.Datetime"},"bookings_endDate":{"c":"Util.Datetime"}}}`
   )
   @live
   let fragmentConverterMap = {
@@ -57,7 +63,15 @@ type relayOperationNode
 type operationType = RescriptRelay.fragmentNode<relayOperationNode>
 
 
-let node: operationType = %raw(json` {
+let node: operationType = %raw(json` (function(){
+var v0 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "endDate",
+  "storageKey": null
+};
+return {
   "argumentDefinitions": [],
   "kind": "Fragment",
   "metadata": null,
@@ -68,6 +82,32 @@ let node: operationType = %raw(json` {
       "args": null,
       "kind": "ScalarField",
       "name": "timezone",
+      "storageKey": null
+    },
+    (v0/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "deleted",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "concreteType": "Club",
+      "kind": "LinkedField",
+      "name": "club",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "eventsForwardingAddress",
+          "storageKey": null
+        }
+      ],
       "storageKey": null
     },
     {
@@ -92,13 +132,7 @@ let node: operationType = %raw(json` {
           "name": "startDate",
           "storageKey": null
         },
-        {
-          "alias": null,
-          "args": null,
-          "kind": "ScalarField",
-          "name": "endDate",
-          "storageKey": null
-        },
+        (v0/*: any*/),
         {
           "alias": null,
           "args": null,
@@ -158,5 +192,6 @@ let node: operationType = %raw(json` {
   ],
   "type": "Event",
   "abstractKey": null
-} `)
+};
+})() `)
 

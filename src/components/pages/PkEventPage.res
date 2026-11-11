@@ -1201,15 +1201,19 @@ module Inner = {
             <EventLocationSection
               loc
               courtStatus
-              // The court bookings it was made from. The API lists them only
-              // for the event's participants; a shadow event's page is in the
-              // footer instead.
+              // The court bookings it was made from, and where to forward
+              // more. The API lists them only for the event's participants,
+              // and the forwarding address only for its club's full members;
+              // a shadow event's page is in the footer instead.
               bookingsSummary={event.shadow == Some(true)
                 ? React.null
                 : <EventBookings.Summary event=event.fragmentRefs />}
               bookings={event.shadow == Some(true)
                 ? React.null
-                : <EventBookings event=event.fragmentRefs />}
+                : <>
+                    <EventBookings event=event.fragmentRefs />
+                    <EventBookings.Forward event=event.fragmentRefs />
+                  </>}
               availability={event.viewerIsAdmin
                 ? <EventLocationAvailability event={event.fragmentRefs} genericCourtName />
                 : React.null}

@@ -6,7 +6,7 @@ import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"bookings_startDate":{"c":"Util.Datetime"},"bookings_endDate":{"c":"Util.Datetime"}}};
+var fragmentConverter = {"__root":{"endDate":{"c":"Util.Datetime"},"deleted":{"c":"Util.Datetime"},"bookings_startDate":{"c":"Util.Datetime"},"bookings_endDate":{"c":"Util.Datetime"}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -24,7 +24,15 @@ var Internal = {
 
 var Utils = {};
 
-var node = {
+var node = ((function(){
+var v0 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
+  "name": "endDate",
+  "storageKey": null
+};
+return {
   "argumentDefinitions": [],
   "kind": "Fragment",
   "metadata": null,
@@ -35,6 +43,32 @@ var node = {
       "args": null,
       "kind": "ScalarField",
       "name": "timezone",
+      "storageKey": null
+    },
+    (v0/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "deleted",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "concreteType": "Club",
+      "kind": "LinkedField",
+      "name": "club",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "eventsForwardingAddress",
+          "storageKey": null
+        }
+      ],
       "storageKey": null
     },
     {
@@ -59,13 +93,7 @@ var node = {
           "name": "startDate",
           "storageKey": null
         },
-        {
-          "alias": null,
-          "args": null,
-          "kind": "ScalarField",
-          "name": "endDate",
-          "storageKey": null
-        },
+        (v0/*: any*/),
         {
           "alias": null,
           "args": null,
@@ -126,6 +154,7 @@ var node = {
   "type": "Event",
   "abstractKey": null
 };
+})());
 
 export {
   Types ,
@@ -133,4 +162,4 @@ export {
   Utils ,
   node ,
 }
-/* RescriptRelay Not a pure module */
+/* node Not a pure module */
