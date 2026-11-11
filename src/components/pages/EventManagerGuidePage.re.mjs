@@ -218,6 +218,14 @@ function EventManagerGuidePage(props) {
                                   }),
                               JsxRuntime.jsx("p", {
                                     children: t`You can also adjust the number of courts. The system requires 4 players per court.`
+                                  }),
+                              JsxRuntime.jsxs("p", {
+                                    children: [
+                                      JsxRuntime.jsx("strong", {
+                                            children: t`Automatic mixed doubles rounds`
+                                          }),
+                                      t`: when this is on, women, who are often rated lower, get a turn on the top court now and then. The round is drawn as usual, then the two strongest women playing join the two strongest men on court 1, a man and a woman on each team. Nobody plays who wouldn't have, and the other courts are drawn as usual. It happens every 2nd round when there are two or more women per court checked in, otherwise every 3rd, and never with fewer than two. If the top court would not be an even game, the round stays as drawn and the next round tries again. These rounds are marked Mixed top court. A round you reset keeps the format you chose. It is on for new events; turn it off in the Draw Generator.`
+                                    ]
                                   })
                             ],
                             className: "space-y-3"
@@ -269,7 +277,7 @@ function EventManagerGuidePage(props) {
                                             className: "flex items-center gap-2"
                                           }),
                                       JsxRuntime.jsx("p", {
-                                            children: t`Resets the round and attempts to create mixed-gender pairs.`,
+                                            children: t`Resets the round as mixed doubles: a woman on each team, starting with court 1 and going down the courts until the women run out. With Competitive+, the strongest men and women play court 1, the next strongest court 2, and so on. Players who sat out last round still play first. The round stays mixed when later rounds are regenerated.`,
                                             className: "text-sm text-slate-600 ml-6"
                                           })
                                     ],

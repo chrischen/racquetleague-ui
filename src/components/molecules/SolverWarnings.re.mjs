@@ -47,7 +47,7 @@ function SolverWarnings(props) {
       case "BackToBackBye" :
           return t`${nameOf(playersCache, reason.playerId)} sits out again`;
       case "NotGenderMixed" :
-          return t`Fallback: ${joinNames(playersCache, reason.teamPlayerIds)} team up without a woman in a mixed round`;
+          return t`${joinNames(playersCache, reason.teamPlayerIds)} team up without a woman: not enough women to mix this court`;
       
     }
   };

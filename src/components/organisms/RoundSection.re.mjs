@@ -169,8 +169,10 @@ function RoundSection(props) {
   var playersCache = props.playersCache;
   var isPastRound = props.isPastRound;
   var isCurrentRound = props.isCurrentRound;
+  var __format = props.format;
   var roundNumber = props.roundNumber;
   var matches = props.matches;
+  var format = __format !== undefined ? __format : "Unmixed";
   var debug = __debug !== undefined ? __debug : false;
   var scoreFirst = __scoreFirst !== undefined ? __scoreFirst : false;
   var matchCount = matches.length;
@@ -517,6 +519,40 @@ function RoundSection(props) {
       });
   var setShowAllNotPlaying = match$2[1];
   var showAllNotPlaying = match$2[0];
+  var mixedCount = matches.filter(function (param) {
+        return Rating.match_is_gender_mixed(param.match);
+      }).length;
+  var mixedLabel;
+  switch (format) {
+    case "Unmixed" :
+        mixedLabel = undefined;
+        break;
+    case "Forced" :
+        if (mixedCount === matchCount) {
+          mixedLabel = t`Mixed`;
+        } else {
+          var mixedOfTotal = mixedCount.toString();
+          var courtTotal = matchCount.toString();
+          mixedLabel = t`Mixed · ${mixedOfTotal} of ${courtTotal} courts`;
+        }
+        break;
+    case "Automatic" :
+        mixedLabel = t`Mixed top court`;
+        break;
+    
+  }
+  var mixedBadge = mixedLabel !== undefined ? JsxRuntime.jsxs("span", {
+          children: [
+            JsxRuntime.jsx(LucideReact.Mars, {
+                  className: "w-3.5 h-3.5 text-blue-600 dark:text-blue-400"
+                }),
+            JsxRuntime.jsx(LucideReact.Venus, {
+                  className: "w-3.5 h-3.5 text-pink-600 dark:text-pink-400"
+                }),
+            mixedLabel
+          ],
+          className: "inline-flex flex-shrink-0 items-center gap-1 rounded-full border border-pink-200 bg-pink-50 px-2.5 py-0.5 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/30 dark:text-pink-300"
+        }) : null;
   return JsxRuntime.jsxs("div", {
               children: [
                 isCurrentRound ? JsxRuntime.jsxs("div", {
@@ -527,6 +563,7 @@ function RoundSection(props) {
                                         children: t`Round ${roundNumber.toString()}`,
                                         className: "text-xl font-bold text-blue-900 dark:text-blue-200"
                                       }),
+                                  mixedBadge,
                                   JsxRuntime.jsx("span", {
                                         children: t`ACTIVE ROUND`,
                                         className: "px-3 py-1 text-sm font-bold text-white bg-blue-600 rounded-full shadow-md"
@@ -654,6 +691,7 @@ function RoundSection(props) {
                                         children: t`Round ${roundNumber.toString()}`,
                                         className: "text-xl font-bold text-slate-800 dark:text-gray-100 flex-shrink-0"
                                       }),
+                                  mixedBadge,
                                   JsxRuntime.jsx("span", {
                                         children: t`${matchCount.toString()} ${matchText}`,
                                         className: "text-sm text-slate-500 dark:text-gray-400 flex-shrink-0"

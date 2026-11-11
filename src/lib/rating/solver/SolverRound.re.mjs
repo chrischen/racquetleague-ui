@@ -14,22 +14,29 @@ import * as HighsBindings from "./HighsBindings.re.mjs";
 function deriveTiers(weights, matchTarget, numSoftRequired, numSoftSatOut, maxPoolViolationsPerMatch, maxAntiViolationsPerMatch, maxGenderViolationsPerMatch) {
   var seats = (matchTarget << 2);
   var regularBudget = 100 * (matchTarget * CostModel.maxMatchCost(weights) + seats * CostModel.maxPlayerBenefit) + 1;
-  var throughBackToBack = regularBudget + numSoftSatOut * regularBudget;
+  var mixedRound = maxGenderViolationsPerMatch > 0;
+  var perUnmixedCourt = mixedRound ? matchTarget : 0;
+  var throughPlacement = regularBudget + perUnmixedCourt * regularBudget;
+  var unmixedTeamPenalty = throughPlacement + 1;
+  var throughTeams = throughPlacement + Math.imul(matchTarget, maxGenderViolationsPerMatch) * unmixedTeamPenalty;
+  var unmixedCourtPenalty = throughTeams + 1;
+  var throughGender = throughTeams + perUnmixedCourt * unmixedCourtPenalty;
+  var throughBackToBack = throughGender + numSoftSatOut * throughGender;
   var requiredPenalty = throughBackToBack + 1;
   var throughRequired = throughBackToBack + numSoftRequired * requiredPenalty;
-  var genderPenalty = throughRequired + 1;
-  var throughGender = throughRequired + Math.imul(matchTarget, maxGenderViolationsPerMatch) * genderPenalty;
-  var poolPenalty = throughGender + 1;
-  var throughPool = throughGender + Math.imul(matchTarget, maxPoolViolationsPerMatch) * poolPenalty;
+  var poolPenalty = throughRequired + 1;
+  var throughPool = throughRequired + Math.imul(matchTarget, maxPoolViolationsPerMatch) * poolPenalty;
   var antiTeamPenalty = throughPool + 1;
   var throughAnti = throughPool + Math.imul(matchTarget, maxAntiViolationsPerMatch) * antiTeamPenalty;
   return {
           courtReward: throughAnti + 1,
           antiTeamPenalty: antiTeamPenalty,
           poolPenalty: poolPenalty,
-          genderPenalty: genderPenalty,
+          unmixedCourtPenalty: unmixedCourtPenalty,
+          unmixedTeamPenalty: unmixedTeamPenalty,
+          unmixedPlacementUnit: regularBudget,
           requiredPenalty: requiredPenalty,
-          backToBackBenefit: regularBudget,
+          backToBackBenefit: throughGender,
           regularBudget: regularBudget
         };
 }
@@ -70,7 +77,33 @@ function enumerateWindowed(players, windowSize) {
   return out;
 }
 
-function enumerateCandidates(players) {
+function interleaveByGenderRank(sorted) {
+  var men = sorted.filter(function (p) {
+        return p.gender === "Male";
+      });
+  var women = sorted.filter(function (p) {
+        return p.gender === "Female";
+      });
+  var numMen = men.length;
+  var numWomen = women.length;
+  var out = [];
+  var i = 0;
+  var j = 0;
+  while(i < numMen || j < numWomen) {
+    var takeMan = j >= numWomen || i < numMen && i / numMen <= j / numWomen;
+    if (takeMan) {
+      out.push(men[i]);
+      i = i + 1 | 0;
+    } else {
+      out.push(women[j]);
+      j = j + 1 | 0;
+    }
+  };
+  return out;
+}
+
+function enumerateCandidates(players, genderMixedOpt) {
+  var genderMixed = genderMixedOpt !== undefined ? genderMixedOpt : false;
   var n = players.length;
   if (n <= 28) {
     return {
@@ -90,16 +123,30 @@ function enumerateCandidates(players) {
           }
           }(counts)));
       if (everyoneePlaceable || windowSize >= n) {
-        return matches;
+        return [
+                matches,
+                windowSize
+              ];
       }
       _windowSize = Math.min(n, (windowSize << 1));
       continue ;
     };
   };
-  var matches = widen(12);
-  console.warn("[SolverRound] pruned enumeration for " + n.toString() + " players: " + matches.length.toString() + " candidates");
+  var match = widen(12);
+  var matches = match[0];
+  var matches$1;
+  if (genderMixed) {
+    var seen = new Set(matches.map(Rating.Match.toPairingId));
+    var mixedWindows = enumerateWindowed(interleaveByGenderRank(sorted), match[1]).filter(function (m) {
+          return !seen.has(Rating.Match.toPairingId(m));
+        });
+    matches$1 = matches.concat(mixedWindows);
+  } else {
+    matches$1 = matches;
+  }
+  console.warn("[SolverRound] pruned enumeration for " + n.toString() + " players: " + matches$1.length.toString() + " candidates");
   return {
-          matches: matches,
+          matches: matches$1,
           pruned: true
         };
 }
@@ -166,7 +213,70 @@ function seedRound(candidates, order, mustPlayIds, target) {
   return picked;
 }
 
-function shortlistIndices(candidates, players, mustPlayIds, target, size) {
+function mixedSeedQuads(players, owedIds, matchTarget) {
+  var seats = (matchTarget << 2);
+  var owed = new Set(owedIds);
+  var isWoman = function (p) {
+    return p.gender === "Female";
+  };
+  var fewestGamesFirst = function (ps) {
+    return ps.toSorted(function (a, b) {
+                if (a.count !== b.count) {
+                  return a.count - b.count | 0;
+                } else {
+                  return b.rating.mu - a.rating.mu;
+                }
+              });
+  };
+  var rest = fewestGamesFirst(players.filter(function (p) {
+            return !owed.has(p.id);
+          }));
+  var restWomen = rest.filter(isWoman);
+  var restMen = rest.filter(function (p) {
+        return p.gender !== "Female";
+      });
+  var seated = Core__Array.filterMap(owedIds, (function (id) {
+            return players.find(function (p) {
+                        return p.id === id;
+                      });
+          })).slice(0, seats);
+  var take = function (from, n) {
+    var taken = from.slice(0, Math.max(0, n));
+    taken.forEach(function (p) {
+          seated.push(p);
+        });
+    return from.slice(taken.length, from.length);
+  };
+  var womenWanted = (matchTarget << 1) - seated.filter(isWoman).length | 0;
+  var restWomen$1 = take(restWomen, Math.min(womenWanted, seats - seated.length | 0));
+  take(restMen, seats - seated.length | 0);
+  take(restWomen$1, seats - seated.length | 0);
+  var men = Rating.Players.sortByRatingDesc(seated.filter(function (p) {
+            return p.gender !== "Female";
+          }));
+  var women = Rating.Players.sortByRatingDesc(seated.filter(isWoman));
+  var nextMan = {
+    contents: 0
+  };
+  var nextWoman = {
+    contents: 0
+  };
+  var draw = function (from, next, n) {
+    var drawn = from.slice(next.contents, next.contents + n | 0);
+    next.contents = next.contents + drawn.length | 0;
+    return drawn;
+  };
+  return Belt_Array.makeBy(seated.length / 4 | 0, (function (param) {
+                var menLeft = men.length - nextMan.contents | 0;
+                var womenLeft = women.length - nextWoman.contents | 0;
+                var numWomen = womenLeft >= 2 ? Math.max(2, 4 - menLeft | 0) : womenLeft;
+                return draw(women, nextWoman, numWomen).concat(draw(men, nextMan, 4 - numWomen | 0));
+              }));
+}
+
+function shortlistIndices(candidates, players, mustPlayIds, target, size, genderBucketsOpt, keepQuadsOpt) {
+  var genderBuckets = genderBucketsOpt !== undefined ? genderBucketsOpt : false;
+  var keepQuads = keepQuadsOpt !== undefined ? Caml_option.valFromOption(keepQuadsOpt) : new Set();
   var total = candidates.length;
   if (size <= 0 || total <= 1500) {
     return Belt_Array.makeBy(total, (function (i) {
@@ -201,6 +311,44 @@ function shortlistIndices(candidates, players, mustPlayIds, target, size) {
   seedRound(candidates, order, mustPlayIds, target).forEach(function (i) {
         keep.add(i);
       });
+  if (genderBuckets) {
+    var unmixedTeams = function (i) {
+      return candidates[i].violations.filter(function (v) {
+                  if (v.TAG === "NotGenderMixed") {
+                    return true;
+                  } else {
+                    return false;
+                  }
+                }).length;
+    };
+    var perBucket = new Map();
+    order.forEach(function (i) {
+          var bucket = unmixedTeams(i);
+          if (bucket > 0) {
+            Rating.Match.players(candidates[i].match).forEach(function (p) {
+                  var key = p.id + "|" + bucket.toString();
+                  var taken = Core__Option.getOr(perBucket.get(key), 0);
+                  if (taken < 20) {
+                    perBucket.set(key, taken + 1 | 0);
+                    keep.add(i);
+                    return ;
+                  }
+                  
+                });
+            return ;
+          }
+          
+        });
+  }
+  if (keepQuads.size > 0) {
+    candidates.forEach(function (c, i) {
+          if (keepQuads.has(Rating.Match.toStableId(c.match))) {
+            keep.add(i);
+            return ;
+          }
+          
+        });
+  }
   return Array.from(keep.values()).toSorted(function (a, b) {
               return a - b | 0;
             });
@@ -304,14 +452,48 @@ function prepare(players, rounds, weights, numCourts, prng, avoidAllPlayersOpt, 
   var buildStart = Date.now();
   assertWeightContract(weights);
   var history = CostModel.buildHistory(rounds, players);
-  var match = enumerateCandidates(players);
+  var match = enumerateCandidates(players, genderMixed);
+  var pruned = match.pruned;
   var enumerated = match.matches;
-  if (enumerated.length === 0) {
+  var mixedSeed;
+  if (genderMixed) {
+    var present = new Set(players.map(function (p) {
+              return p.id;
+            }));
+    var owed = new Set();
+    var owedIds = [];
+    requiredPlayerIds.concat(players.filter(function (p) {
+                  return history.satOutLastRound.has(p.id);
+                }).map(function (p) {
+                return p.id;
+              })).forEach(function (id) {
+          if (present.has(id) && !owed.has(id)) {
+            owed.add(id);
+            owedIds.push(id);
+            return ;
+          }
+          
+        });
+    mixedSeed = mixedSeedQuads(players, owedIds, Math.min(numCourts, numPlayers / 4 | 0));
+  } else {
+    mixedSeed = [];
+  }
+  var enumerated$1;
+  if (pruned && mixedSeed.length > 0) {
+    var seen = new Set(enumerated.map(Rating.Match.toPairingId));
+    enumerated$1 = enumerated.concat(mixedSeed.flatMap(Rating.enumerate_match_candidates).filter(function (m) {
+              return !seen.has(Rating.Match.toPairingId(m));
+            }));
+  } else {
+    enumerated$1 = enumerated;
+  }
+  var mixedSeedIds = new Set(mixedSeed.map(Rating.Team.toStableId));
+  if (enumerated$1.length === 0) {
     return ;
   }
   var pools = Rating.pool_constraint_sets(players, teamConstraints);
   var prioritySet = new Set(priorityPlayerIds);
-  var priced = enumerated.map(function (match) {
+  var priced = enumerated$1.map(function (match) {
         var noise = weights.wNoise > 0 ? SolverPrng.nextFloat(prng) : 0;
         var cost = 100 * CostModel.candidateCost(weights, history, match, noise);
         var violatedPools = poolViolatedTeams(match, pools);
@@ -406,15 +588,39 @@ function prepare(players, rounds, weights, numCourts, prng, avoidAllPlayersOpt, 
   var softRequiredIds = match$1[1];
   var mustPlayIds = match$1[0];
   var tiers = deriveTiers(weights, matchTarget, softRequiredIds.length, softSatOutIds.length, maxPoolViolationsPerMatch, maxAntiViolationsPerMatch, maxGenderViolationsPerMatch);
+  var mus = players.map(function (p) {
+          return p.rating.mu;
+        }).toSorted(function (a, b) {
+        return a - b;
+      });
+  var sumOf = function (xs) {
+    return Core__Array.reduce(xs, 0, (function (acc, x) {
+                  return acc + x;
+                }));
+  };
+  var weakestQuad = sumOf(mus.slice(0, 4));
+  var strongestQuad = sumOf(mus.slice(numPlayers - 4 | 0, numPlayers));
+  var levelOf = function (match) {
+    var span = strongestQuad - weakestQuad;
+    if (span > 0) {
+      return (Core__Array.reduce(Rating.Match.players(match), 0, (function (acc, p) {
+                      return acc + p.rating.mu;
+                    })) - weakestQuad) / span;
+    } else {
+      return 0;
+    }
+  };
   var allCandidates = priced$1.map(function (p) {
         return {
                 match: p.match,
                 cost: p.cost,
-                surcharge: p.antiViolationCount * tiers.antiTeamPenalty + p.poolViolationCount * tiers.poolPenalty + p.genderViolationCount * tiers.genderPenalty,
+                surcharge: p.antiViolationCount * tiers.antiTeamPenalty + p.poolViolationCount * tiers.poolPenalty + (
+                  p.genderViolationCount > 0 ? tiers.unmixedCourtPenalty + tiers.unmixedPlacementUnit * levelOf(p.match) : 0
+                ) + p.genderViolationCount * tiers.unmixedTeamPenalty,
                 violations: p.violations
               };
       });
-  var candidates = shortlistIndices(allCandidates, players, mustPlayIds, matchTarget, shortlistSize).map(function (i) {
+  var candidates = shortlistIndices(allCandidates, players, mustPlayIds, matchTarget, shortlistSize, genderMixed, Caml_option.some(mixedSeedIds)).map(function (i) {
         return allCandidates[i];
       });
   var softSatOutSet = new Set(softSatOutIds);
@@ -439,7 +645,7 @@ function prepare(players, rounds, weights, numCourts, prng, avoidAllPlayersOpt, 
           requiredPlayerIds: presentRequiredIds,
           mustPlayIds: mustPlayIds,
           matchTarget: matchTarget,
-          pruned: match.pruned,
+          pruned: pruned,
           buildMs: Date.now() - buildStart
         };
 }
@@ -540,7 +746,18 @@ function matchMuSum(m) {
               }));
 }
 
-function arrangeCourts(result, order, prng) {
+function unmixedTeamCount(m) {
+  return m.fallbackReasons.filter(function (reason) {
+              if (reason.TAG === "NotGenderMixed") {
+                return true;
+              } else {
+                return false;
+              }
+            }).length;
+}
+
+function arrangeCourts(result, order, prng, genderMixedOpt) {
+  var genderMixed = genderMixedOpt !== undefined ? genderMixedOpt : false;
   var matches;
   if (order === "ShuffledCourts") {
     var matches$1 = result.matches.slice();
@@ -558,7 +775,10 @@ function arrangeCourts(result, order, prng) {
           return matchMuSum(b) - matchMuSum(a);
         });
   }
-  var matches$2 = matches.map(function (m) {
+  var matches$2 = genderMixed ? matches.toSorted(function (a, b) {
+          return unmixedTeamCount(a) - unmixedTeamCount(b) | 0;
+        }) : matches;
+  var matches$3 = matches$2.map(function (m) {
         if (SolverPrng.nextFloat(prng) >= 0.5) {
           return m;
         }
@@ -572,7 +792,7 @@ function arrangeCourts(result, order, prng) {
               };
       });
   return {
-          matches: matches$2,
+          matches: matches$3,
           roundViolations: result.roundViolations,
           byePlayerIds: result.byePlayerIds,
           status: result.status,
@@ -651,7 +871,7 @@ async function generateRound(players, rounds, weights, numCourts, prng, avoidAll
     decoded = undefined;
   }
   return Core__Option.map(decoded, (function (result) {
-                return arrangeCourts(result, courtOrder, prng);
+                return arrangeCourts(result, courtOrder, prng, genderMixed);
               }));
 }
 
@@ -667,6 +887,8 @@ var defaultShortlistSize = 100;
 
 var shortlistThreshold = 1500;
 
+var genderBucketSize = 20;
+
 export {
   costScale ,
   deriveTiers ,
@@ -676,10 +898,13 @@ export {
   minCandidatesPerPlayer ,
   candidateCountsByPlayer ,
   enumerateWindowed ,
+  interleaveByGenderRank ,
   enumerateCandidates ,
   defaultShortlistSize ,
   shortlistThreshold ,
   seedRound ,
+  mixedSeedQuads ,
+  genderBucketSize ,
   shortlistIndices ,
   poolViolatedTeams ,
   splitBalanceIsFree ,
@@ -688,6 +913,7 @@ export {
   objectiveOfSelection ,
   decode ,
   matchMuSum ,
+  unmixedTeamCount ,
   arrangeCourts ,
   generateRound ,
 }

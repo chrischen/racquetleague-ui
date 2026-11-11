@@ -38,6 +38,10 @@ let make = (
   // is shown rather than hidden state. Absent for greedy-only callers.
   ~drawSeed: int=1,
   ~onNewSeed: option<unit => unit>=?,
+  // Automatic mixed-doubles rounds (MixedRounds); the switch shows when both
+  // are given.
+  ~autoMixedRounds: option<bool>=?,
+  ~onAutoMixedRoundsChange: option<bool => unit>=?,
 ) => {
   let ts = Lingui.UtilString.t
   let (isExpanded, setIsExpanded) = React.useState(() => isInitiallyExpanded)
@@ -302,6 +306,34 @@ let make = (
                     </div>
                   })
                   ->Option.getOr(React.null)}
+                  // Automatic mixed rounds
+                  {switch (autoMixedRounds, onAutoMixedRoundsChange) {
+                  | (Some(on), Some(onChange)) =>
+                    <div className="mt-3 flex flex-col items-center gap-1">
+                      <label
+                        htmlFor="auto-mixed-rounds"
+                        className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
+                        <input
+                          id="auto-mixed-rounds"
+                          type_="checkbox"
+                          checked=on
+                          onChange={e => onChange(ReactEvent.Form.target(e)["checked"])}
+                          className="h-4 w-4 rounded border-slate-300 accent-blue-600"
+                        />
+                        <span className="flex items-center gap-0.5" ariaHidden=true>
+                          <Lucide.Mars className="w-4 h-4 text-blue-600" />
+                          <Lucide.Venus className="w-4 h-4 text-pink-600" />
+                        </span>
+                        {(ts`Automatic mixed doubles rounds`)->React.string}
+                      </label>
+                      <p className="max-w-md text-center text-xs text-slate-500">
+                        {(
+                          ts`Now and then the two strongest women play court 1 with the two strongest men, if that makes an even game: every 2nd round with two or more women per court checked in, otherwise every 3rd. The other courts are drawn as usual.`
+                        )->React.string}
+                      </p>
+                    </div>
+                  | _ => React.null
+                  }}
                   // Weight configuration, only for the solver-backed presets
                   {switch (strategy->Rating.isSolverStrategy, weightConfig, onWeightConfigChange) {
                   | (true, Some(config), Some(onChange)) =>

@@ -6,9 +6,11 @@ import * as CostModel from "./CostModel.re.mjs";
 import * as Uuid from "../../uuid";
 import * as SolverPrng from "./SolverPrng.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
+import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as SolverRound from "./SolverRound.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as HighsBindings from "./HighsBindings.re.mjs";
+import * as SessionMetrics from "./SessionMetrics.re.mjs";
 
 function randomUUID(prim) {
   return Uuid.randomUUID();
@@ -27,19 +29,23 @@ var afterPaint = (function () {
   });
 });
 
-function emptyOutcome(matches) {
+function emptyOutcome(genderMixed, matches) {
   return {
           matches: matches,
           matchViolations: {},
           roundViolations: [],
           byePlayerIds: [],
-          usedSolver: false
+          usedSolver: false,
+          genderMixed: genderMixed
         };
 }
 
-function effectiveWeights(strategy, weightConfig, players, numCourts) {
+function effectiveWeights(strategy, weightConfig, players, numCourts, genderMixedOpt) {
+  var genderMixed = genderMixedOpt !== undefined ? genderMixedOpt : false;
   var base = weightConfig !== undefined ? CostModel.weightsFromConfig(weightConfig) : (
-      strategy === "SolverCompetitivePlus" ? CostModel.adaptiveWeights(players) : CostModel.weightsForStrategy(strategy)
+      strategy === "SolverCompetitivePlus" ? (
+          genderMixed ? CostModel.adaptiveWeightsAt(1) : CostModel.adaptiveWeights(players)
+        ) : CostModel.weightsForStrategy(strategy)
     );
   var mayUpgrade;
   if (weightConfig !== undefined) {
@@ -104,7 +110,137 @@ function greedyRound(availablePlayers, completedRounds, strategy, courtCount, te
   return Rating.generateRoundsRec(roundIndex + 1 | 0, 1, availablePlayers, completedRounds, strategy, courtCount, teamConstraints, avoidAllPlayers, undefined, genderMixed, startTime, roundIndex, undefined)[0];
 }
 
-async function generateRounds(numberOfRounds, availablePlayers, completedRounds, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayersOpt, requiredPlayerIdsOpt, priorityPlayerIdsOpt, genderMixedOpt, startRoundIndexOpt, seedOpt, timeLimitOpt, param) {
+function promotedCourt(seated, regular, rounds, avoidAllPlayers, teamConstraints) {
+  var strongest = function (gender) {
+    return Rating.Players.sortByRatingDesc(seated.filter(function (p) {
+                    return p.gender === gender;
+                  }));
+  };
+  var men = strongest("Male");
+  var women = strongest("Female");
+  var match = men[0];
+  var match$1 = men[1];
+  var match$2 = women[0];
+  var match$3 = women[1];
+  if (match === undefined) {
+    return ;
+  }
+  if (match$1 === undefined) {
+    return ;
+  }
+  if (match$2 === undefined) {
+    return ;
+  }
+  if (match$3 === undefined) {
+    return ;
+  }
+  var duprPerMu = SessionMetrics.muToDuprDelta(1);
+  var regularMetrics = regular.map(SessionMetrics.forMatch);
+  var widest = function (f) {
+    return Core__Array.reduce(regularMetrics, 0, (function (acc, m) {
+                  return Math.max(acc, f(m));
+                }));
+  };
+  var maxGap = Math.max(0.3 / duprPerMu, widest(function (m) {
+            return m.muGap;
+          }));
+  var maxSpread = widest(function (m) {
+        return m.spread;
+      }) + 0.5 / duprPerMu;
+  var pools = Rating.pool_constraint_sets(seated, teamConstraints);
+  var history = CostModel.buildHistory(rounds, seated);
+  var repeats = function (param) {
+    return Core__Array.reduce([
+                param[0],
+                param[1]
+              ], 0, (function (acc, team) {
+                  if (team.length !== 2) {
+                    return acc;
+                  }
+                  var a = team[0];
+                  var b = team[1];
+                  return acc + Core__Option.getOr(history.partnerCount.get(CostModel.pairId(a, b)), 0) | 0;
+                }));
+  };
+  var candidates = [
+    [
+      [
+        match,
+        match$3
+      ],
+      [
+        match$1,
+        match$2
+      ]
+    ],
+    [
+      [
+        match,
+        match$2
+      ],
+      [
+        match$1,
+        match$3
+      ]
+    ]
+  ];
+  return candidates.filter(function (court) {
+                  var metrics = SessionMetrics.forMatch(court);
+                  if (metrics.muGap <= maxGap && metrics.spread <= maxSpread && Rating.match_antiteam_violated_groups(court, avoidAllPlayers).length === 0) {
+                    return SolverRound.poolViolatedTeams(court, pools).length === 0;
+                  } else {
+                    return false;
+                  }
+                }).toSorted(function (a, b) {
+                if (repeats(a) !== repeats(b)) {
+                  return repeats(a) - repeats(b) | 0;
+                } else {
+                  return SessionMetrics.forMatch(a).muGap - SessionMetrics.forMatch(b).muGap;
+                }
+              })[0];
+}
+
+async function promoteWomen(regular, rounds, weights, prng, avoidAllPlayers, teamConstraints, timeLimit, highs, courtOrder) {
+  var regularMatches = regular.matches.map(function (m) {
+        return m.match;
+      });
+  var seated = regularMatches.flatMap(Rating.Match.players);
+  var court = promotedCourt(seated, regularMatches, rounds, avoidAllPlayers, teamConstraints);
+  if (court === undefined) {
+    return ;
+  }
+  var promoted = new Set(Rating.Match.players(court).map(function (p) {
+            return p.id;
+          }));
+  var rest = seated.filter(function (p) {
+        return !promoted.has(p.id);
+      });
+  var otherCourts = regularMatches.length - 1 | 0;
+  var redrawn = otherCourts === 0 ? [] : Core__Option.flatMap(await SolverRound.generateRound(rest, rounds, weights, otherCourts, prng, avoidAllPlayers, teamConstraints, undefined, undefined, undefined, timeLimit, Caml_option.some(highs), courtOrder, undefined), (function (result) {
+            if (result.byePlayerIds.length === 0) {
+              return result.matches;
+            }
+            
+          }));
+  return Core__Option.map(redrawn, (function (others) {
+                return {
+                        matches: [{
+                              match: court,
+                              fallbackReasons: []
+                            }].concat(others),
+                        roundViolations: regular.roundViolations,
+                        byePlayerIds: regular.byePlayerIds,
+                        status: regular.status,
+                        objective: regular.objective,
+                        candidateCount: regular.candidateCount,
+                        prunedEnumeration: regular.prunedEnumeration,
+                        buildMs: regular.buildMs,
+                        solveMs: regular.solveMs
+                      };
+              }));
+}
+
+async function generateRounds(numberOfRounds, availablePlayers, completedRounds, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayersOpt, requiredPlayerIdsOpt, priorityPlayerIdsOpt, genderMixedOpt, startRoundIndexOpt, seedOpt, timeLimitOpt, mixedRound, param) {
   var avoidAllPlayers = avoidAllPlayersOpt !== undefined ? avoidAllPlayersOpt : [];
   var requiredPlayerIds = requiredPlayerIdsOpt !== undefined ? requiredPlayerIdsOpt : [];
   var priorityPlayerIds = priorityPlayerIdsOpt !== undefined ? priorityPlayerIdsOpt : [];
@@ -112,51 +248,33 @@ async function generateRounds(numberOfRounds, availablePlayers, completedRounds,
   var startRoundIndex = startRoundIndexOpt !== undefined ? startRoundIndexOpt : 0;
   var seed = seedOpt !== undefined ? seedOpt : "round";
   var timeLimit = timeLimitOpt !== undefined ? timeLimitOpt : 1.0;
-  if (Rating.isSolverStrategy(strategy)) {
-    var weights = effectiveWeights(strategy, weightConfig, availablePlayers, courtCount);
-    var courtOrder;
-    switch (strategy) {
-      case "SolverRandomBalanced" :
-          courtOrder = "ShuffledCourts";
-          break;
-      case "SolverCompetitivePlus" :
-          courtOrder = CostModel.adaptiveBlend(CostModel.readinessRatio(availablePlayers)) < 0.5 ? "ShuffledCourts" : "CourtsByLevel";
-          break;
-      default:
-        courtOrder = "CourtsByLevel";
+  var decided = [];
+  var decide = function (roundIndex, players) {
+    if (mixedRound !== undefined) {
+      return mixedRound(roundIndex, players, decided.slice());
+    } else if (genderMixed) {
+      return "Forced";
+    } else {
+      return "Unmixed";
     }
-    var highs = await HighsBindings.load();
+  };
+  if (!Rating.isSolverStrategy(strategy) && Core__Option.isSome(mixedRound)) {
+    await yieldToBrowser();
     var outcomes = [];
-    var fellBack = Core__Option.isNone(highs);
     var players = availablePlayers;
     var accumulated = [];
     var roundsRemaining = numberOfRounds;
     var roundIndex = startRoundIndex;
-    while(roundsRemaining > 0 && players.length >= (courtCount << 2)) {
-      await yieldToBrowser();
-      var allRounds = completedRounds.concat(accumulated);
-      var prng = SolverPrng.fromSeedString(seed + "#" + roundIndex.toString());
-      var solved = highs !== undefined ? await SolverRound.generateRound(players, allRounds, weights, courtCount, prng, avoidAllPlayers, Core__Option.getOr(teamConstraints, []), requiredPlayerIds, priorityPlayerIds, genderMixed, timeLimit, Caml_option.some(Caml_option.valFromOption(highs)), courtOrder, undefined) : undefined;
-      var outcome;
-      if (solved !== undefined) {
-        var match = toEntities(solved.matches, roundCreatedAt(startTime, roundIndex));
-        outcome = {
-          matches: match[0],
-          matchViolations: match[1],
-          roundViolations: solved.roundViolations,
-          byePlayerIds: solved.byePlayerIds,
-          usedSolver: true
-        };
-      } else {
-        fellBack = true;
-        outcome = Core__Option.map(greedyRound(players, allRounds, strategy, courtCount, teamConstraints, avoidAllPlayers, genderMixed, startTime, roundIndex), emptyOutcome);
-      }
-      if (outcome !== undefined) {
-        outcomes.push(outcome);
-        accumulated = accumulated.concat([outcome.matches]);
+    while(roundsRemaining > 0) {
+      var mixed = decide(roundIndex, players) === "Forced";
+      var matches = greedyRound(players, completedRounds.concat(accumulated), strategy, courtCount, teamConstraints, avoidAllPlayers, mixed, startTime, roundIndex);
+      if (matches !== undefined) {
+        decided.push(mixed);
+        outcomes.push(emptyOutcome(mixed, matches));
+        accumulated = accumulated.concat([matches]);
         players = Rating.updatePlayerState(players, [{
                 TAG: "Round",
-                _0: outcome.matches
+                _0: matches
               }], undefined);
         roundIndex = roundIndex + 1 | 0;
         roundsRemaining = roundsRemaining - 1 | 0;
@@ -166,24 +284,133 @@ async function generateRounds(numberOfRounds, availablePlayers, completedRounds,
     };
     return {
             rounds: outcomes,
+            fellBackToGreedy: false
+          };
+  }
+  if (Rating.isSolverStrategy(strategy)) {
+    var weightsFor = function (genderMixed) {
+      return effectiveWeights(strategy, weightConfig, availablePlayers, courtCount, genderMixed);
+    };
+    var weights = weightsFor(false);
+    var mixedWeights = weightsFor(true);
+    var courtOrderFor = function (genderMixed) {
+      switch (strategy) {
+        case "SolverRandomBalanced" :
+            return "ShuffledCourts";
+        case "SolverCompetitivePlus" :
+            if (!genderMixed && CostModel.adaptiveBlend(CostModel.readinessRatio(availablePlayers)) < 0.5) {
+              return "ShuffledCourts";
+            } else {
+              return "CourtsByLevel";
+            }
+        default:
+          return "CourtsByLevel";
+      }
+    };
+    var highs = await HighsBindings.load();
+    var outcomes$1 = [];
+    var fellBack = Core__Option.isNone(highs);
+    var players$1 = availablePlayers;
+    var accumulated$1 = [];
+    var roundsRemaining$1 = numberOfRounds;
+    var roundIndex$1 = startRoundIndex;
+    while(roundsRemaining$1 > 0 && players$1.length >= (courtCount << 2)) {
+      await yieldToBrowser();
+      var allRounds = completedRounds.concat(accumulated$1);
+      var prng = SolverPrng.fromSeedString(seed + "#" + roundIndex$1.toString());
+      var format = decide(roundIndex$1, players$1);
+      var forced = format === "Forced";
+      var solved;
+      if (highs !== undefined) {
+        var h = Caml_option.valFromOption(highs);
+        var regular = await SolverRound.generateRound(players$1, allRounds, forced ? mixedWeights : weights, courtCount, prng, avoidAllPlayers, Core__Option.getOr(teamConstraints, []), requiredPlayerIds, priorityPlayerIds, forced, timeLimit, Caml_option.some(h), courtOrderFor(forced), undefined);
+        var exit = 0;
+        if (regular !== undefined && format === "Automatic") {
+          var promoted = await promoteWomen(regular, allRounds, weights, SolverPrng.fromSeedString(seed + "#" + roundIndex$1.toString() + "#promoted"), avoidAllPlayers, Core__Option.getOr(teamConstraints, []), timeLimit, h, courtOrderFor(false));
+          solved = promoted !== undefined ? [
+              promoted,
+              true
+            ] : [
+              regular,
+              false
+            ];
+        } else {
+          exit = 1;
+        }
+        if (exit === 1) {
+          solved = Core__Option.map(regular, (function(forced){
+              return function (result) {
+                return [
+                        result,
+                        forced
+                      ];
+              }
+              }(forced)));
+        }
+        
+      } else {
+        solved = undefined;
+      }
+      var outcome;
+      if (solved !== undefined) {
+        var result = solved[0];
+        var match = toEntities(result.matches, roundCreatedAt(startTime, roundIndex$1));
+        outcome = {
+          matches: match[0],
+          matchViolations: match[1],
+          roundViolations: result.roundViolations,
+          byePlayerIds: result.byePlayerIds,
+          usedSolver: true,
+          genderMixed: solved[1]
+        };
+      } else {
+        fellBack = true;
+        outcome = Core__Option.map(greedyRound(players$1, allRounds, strategy, courtCount, teamConstraints, avoidAllPlayers, forced, startTime, roundIndex$1), (function(forced){
+            return function (matches) {
+              return emptyOutcome(forced, matches);
+            }
+            }(forced)));
+      }
+      if (outcome !== undefined) {
+        decided.push(outcome.genderMixed);
+        outcomes$1.push(outcome);
+        accumulated$1 = accumulated$1.concat([outcome.matches]);
+        players$1 = Rating.updatePlayerState(players$1, [{
+                TAG: "Round",
+                _0: outcome.matches
+              }], undefined);
+        roundIndex$1 = roundIndex$1 + 1 | 0;
+        roundsRemaining$1 = roundsRemaining$1 - 1 | 0;
+      } else {
+        roundsRemaining$1 = 0;
+      }
+    };
+    return {
+            rounds: outcomes$1,
             fellBackToGreedy: fellBack
           };
   }
   await yieldToBrowser();
   return {
-          rounds: Rating.generateRounds(startRoundIndex + 1 | 0, numberOfRounds, availablePlayers, completedRounds, strategy, courtCount, teamConstraints, avoidAllPlayers, genderMixed, startTime, undefined).map(emptyOutcome),
+          rounds: Rating.generateRounds(startRoundIndex + 1 | 0, numberOfRounds, availablePlayers, completedRounds, strategy, courtCount, teamConstraints, avoidAllPlayers, genderMixed, startTime, undefined).map(function (matches) {
+                return emptyOutcome(genderMixed, matches);
+              }),
           fellBackToGreedy: false
         };
 }
 
-async function generateSingleRound(roundIndex, rounds, availablePlayers, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayersOpt, requiredPlayerIdsOpt, genderMixedOpt, seedOpt, timeLimitOpt, param) {
+async function generateSingleRound(roundIndex, rounds, availablePlayers, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayersOpt, requiredPlayerIdsOpt, genderMixedOpt, seedOpt, timeLimitOpt, format, param) {
   var avoidAllPlayers = avoidAllPlayersOpt !== undefined ? avoidAllPlayersOpt : [];
   var requiredPlayerIds = requiredPlayerIdsOpt !== undefined ? requiredPlayerIdsOpt : [];
   var genderMixed = genderMixedOpt !== undefined ? genderMixedOpt : false;
   var seed = seedOpt !== undefined ? seedOpt : "round";
   var timeLimit = timeLimitOpt !== undefined ? timeLimitOpt : 1.0;
   var roundsBeforeThis = roundIndex === 0 ? [] : rounds.slice(0, roundIndex);
-  var result = await generateRounds(1, availablePlayers, roundsBeforeThis, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayers, requiredPlayerIds, undefined, genderMixed, roundIndex, seed, timeLimit, undefined);
+  var result = await generateRounds(1, availablePlayers, roundsBeforeThis, strategy, courtCount, startTime, weightConfig, teamConstraints, avoidAllPlayers, requiredPlayerIds, undefined, genderMixed, roundIndex, seed, timeLimit, Core__Option.map(format, (function (format) {
+              return function (param, param$1, param$2) {
+                return format;
+              };
+            })), undefined);
   return result.rounds[0];
 }
 
@@ -205,6 +432,10 @@ function mergeViolations(result) {
 
 var greedyGenerateRounds = Rating.generateRounds;
 
+var maxTeamGapDupr = 0.3;
+
+var spreadAllowanceDupr = 0.5;
+
 export {
   randomUUID ,
   greedyGenerateRounds ,
@@ -215,6 +446,10 @@ export {
   roundCreatedAt ,
   toEntities ,
   greedyRound ,
+  maxTeamGapDupr ,
+  spreadAllowanceDupr ,
+  promotedCourt ,
+  promoteWomen ,
   generateRounds ,
   generateSingleRound ,
   toRounds ,

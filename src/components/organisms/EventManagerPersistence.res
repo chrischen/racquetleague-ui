@@ -687,6 +687,76 @@ let saveSolverRoundViolations = (eventId, dict) =>
   saveViolationsCell(eventId, "solverRoundViolations", dict)
 let loadSolverRoundViolations = eventId => loadViolationsCell(eventId, "solverRoundViolations")
 
+// Automatic mixed-doubles rounds (MixedRounds): on unless the organizer turned
+// them off for the event.
+let loadAutoMixedRounds = (eventId: string): bool => {
+  let eventsTable = eventStore->TinyBase.getTable("eventState")
+  eventsTable
+  ->Js.Dict.get(eventId)
+  ->Option.flatMap(row => row->Js.Dict.get("autoMixedRounds"))
+  ->Option.flatMap(v => v->Js.Json.decodeBoolean)
+  ->Option.getOr(true)
+}
+
+let saveAutoMixedRounds = (eventId: string, on: bool) => {
+  let eventsTable = eventStore->TinyBase.getTable("eventState")
+  let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
+  existingRow->Js.Dict.set("autoMixedRounds", on->Js.Json.boolean)
+  eventStore->TinyBase.setRow("eventState", eventId, existingRow)
+}
+
+// Each generated round's format, keyed by round index: whether it is mixed
+// doubles, and whether the organizer pinned that with one of the round's reset
+// buttons (regeneration keeps a pinned format; it decides the others again).
+type roundFormat = {mixed: bool, pinned: bool}
+
+let saveRoundFormats = (eventId: string, formats: Js.Dict.t<roundFormat>) => {
+  let json =
+    formats
+    ->Js.Dict.entries
+    ->Array.map(((key, {mixed, pinned})) => (
+      key,
+      Js.Dict.fromArray([
+        ("mixed", mixed->Js.Json.boolean),
+        ("pinned", pinned->Js.Json.boolean),
+      ])->Js.Json.object_,
+    ))
+    ->Js.Dict.fromArray
+    ->Js.Json.object_
+    ->Js.Json.stringify
+  let eventsTable = eventStore->TinyBase.getTable("eventState")
+  let existingRow = eventsTable->Js.Dict.get(eventId)->Option.getOr(Js.Dict.empty())
+  existingRow->Js.Dict.set("roundFormats", json->Js.Json.string)
+  eventStore->TinyBase.setRow("eventState", eventId, existingRow)
+}
+
+let loadRoundFormats = (eventId: string): Js.Dict.t<roundFormat> => {
+  let eventsTable = eventStore->TinyBase.getTable("eventState")
+  let flag = (obj, key) =>
+    obj->Js.Dict.get(key)->Option.flatMap(v => v->Js.Json.decodeBoolean)->Option.getOr(false)
+  eventsTable
+  ->Js.Dict.get(eventId)
+  ->Option.flatMap(row => row->Js.Dict.get("roundFormats"))
+  ->Option.flatMap(v => v->Js.Json.decodeString)
+  ->Option.flatMap(str =>
+    try {
+      str->Js.Json.parseExn->Js.Json.decodeObject
+    } catch {
+    | _ => None
+    }
+  )
+  ->Option.mapOr(Js.Dict.empty(), obj =>
+    obj
+    ->Js.Dict.entries
+    ->Array.filterMap(((key, json)) =>
+      json
+      ->Js.Json.decodeObject
+      ->Option.map(format => (key, {mixed: flag(format, "mixed"), pinned: flag(format, "pinned")}))
+    )
+    ->Js.Dict.fromArray
+  )
+}
+
 // Load checked-in player IDs for an event from TinyBase
 let loadCheckedInPlayerIds = (eventId: string): array<string> => {
   let eventsTable = eventStore->TinyBase.getTable("eventState")

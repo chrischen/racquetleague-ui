@@ -18,6 +18,10 @@ let query: concreteRequest = StoryFixturesMatchQuery_graphql.node->Obj.magic
 let make = (
   ~state: [#current | #repeats | #past | #upcoming | #manyWaiting]=#current,
   ~debug=false,
+  // A mixed-doubles round, marked in the header: one the reset button mixed,
+  // or an automatic one, which promotes women to the top court.
+  ~mixed=false,
+  ~automatic=false,
   ~onRebalance: option<unit => unit>=?,
   ~onRebalanceMatch: option<string => unit>=?,
   ~onReset: option<bool => unit>=?,
@@ -46,6 +50,7 @@ let make = (
   <RoundSection
     matches
     roundNumber={index + 1}
+    format={automatic ? Automatic : mixed ? Forced : Unmixed}
     isCurrentRound
     isPastRound
     playersCache

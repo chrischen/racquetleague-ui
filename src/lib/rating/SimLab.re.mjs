@@ -1369,7 +1369,7 @@ async function simulateStrategy(entry, initialPlayers, baseTruth, roles, form, p
     var exit = 0;
     switch (style) {
       case "SolverEngine" :
-          var result = await SolverRounds.generateRounds(1, presentPlayers, scoredRounds, entry.strategy, courts, startTime, entry.weightConfig, pods, undefined, undefined, undefined, undefined, round, seedString, undefined, undefined);
+          var result = await SolverRounds.generateRounds(1, presentPlayers, scoredRounds, entry.strategy, courts, startTime, entry.weightConfig, pods, undefined, undefined, undefined, undefined, round, seedString, undefined, undefined, undefined);
           match = [
             Core__Option.getOr(Core__Option.map(result.rounds[0], (function (outcome) {
                         return outcome.matches.map(function (m) {

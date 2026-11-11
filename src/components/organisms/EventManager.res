@@ -1122,6 +1122,32 @@ let make = (
       EventManagerPersistence.saveSolverRoundViolations(data.id, next)
       next
     })
+
+  // Automatic mixed-doubles rounds (MixedRounds), and each generated round's
+  // format: mixed or not, and whether a reset button pinned it.
+  let (autoMixedRounds, setAutoMixedRounds) = React.useState(() => true)
+  let (
+    roundFormats: Js.Dict.t<EventManagerPersistence.roundFormat>,
+    setRoundFormats,
+  ) = React.useState(() => Js.Dict.empty())
+  let setAndSaveRoundFormats = updater =>
+    setRoundFormats(prev => {
+      let next = updater(prev)
+      EventManagerPersistence.saveRoundFormats(data.id, next)
+      next
+    })
+  let roundIsMixed = (roundIndex: int) =>
+    roundFormats
+    ->Js.Dict.get(roundIndex->Int.toString)
+    ->Option.mapOr(false, (format: EventManagerPersistence.roundFormat) => format.mixed)
+  // How a round is redrawn: a mixed round the organizer pinned is forced, an
+  // automatic one is drawn as one again.
+  let roundFormatOf = (roundIndex: int): MixedRounds.format =>
+    switch roundFormats->Js.Dict.get(roundIndex->Int.toString) {
+    | Some({mixed: true, pinned: true}) => Forced
+    | Some({mixed: true, pinned: false}) => Automatic
+    | _ => Unmixed
+    }
   let (solverNoticeDismissed, setSolverNoticeDismissed) = React.useState(() => true)
 
   // Rating adjustment history (chronological list of adjustments with round metadata)
@@ -1248,6 +1274,10 @@ let make = (
     // by persisted match ids / round indices, so they reattach cleanly.
     setSolverMatchViolations(_ => EventManagerPersistence.loadSolverMatchViolations(data.id))
     setSolverRoundViolations(_ => EventManagerPersistence.loadSolverRoundViolations(data.id))
+
+    // Mixed rounds: the setting and the stored rounds' formats.
+    setAutoMixedRounds(_ => EventManagerPersistence.loadAutoMixedRounds(data.id))
+    setRoundFormats(_ => EventManagerPersistence.loadRoundFormats(data.id))
 
     // Solver weight overrides, if the user has adjusted them for this event.
     // The codec's version gate discards configs written before the advanced
@@ -1588,6 +1618,12 @@ let make = (
             merged->Js.Dict.set(roundIndex->Int.toString, outcome.roundViolations)
             merged
           })
+          // The organizer chose this round's format: regeneration keeps it.
+          setAndSaveRoundFormats(prev => {
+            let next = Js.Dict.fromArray(prev->Js.Dict.entries)
+            next->Js.Dict.set(roundIndex->Int.toString, {mixed: genderMixed, pinned: true})
+            next
+          })
           updateRounds(rounds =>
             rounds->Array.mapWithIndex((round, idx) => idx == roundIndex ? outcome.matches : round)
           )
@@ -1794,6 +1830,8 @@ let make = (
       ~weightConfig?,
       ~teamConstraints?,
       ~avoidAllPlayers,
+      // A mixed round stays mixed, the way it was made.
+      ~format=roundFormatOf(roundIndex),
       ~seed=data.id ++
       ":rebalance:" ++
       roundIndex->Int.toString ++
@@ -1815,6 +1853,17 @@ let make = (
           merged->Js.Dict.set(roundIndex->Int.toString, outcome.roundViolations)
           merged
         })
+        // An automatic round whose women can no longer be promoted comes back
+        // as a regular round.
+        setAndSaveRoundFormats(prev =>
+          switch prev->Js.Dict.get(roundIndex->Int.toString) {
+          | Some(format) if format.mixed && !outcome.genderMixed =>
+            let next = Js.Dict.fromArray(prev->Js.Dict.entries)
+            next->Js.Dict.set(roundIndex->Int.toString, {...format, mixed: false})
+            next
+          | _ => prev
+          }
+        )
         updateRounds(rounds =>
           rounds->Array.mapWithIndex((round, idx) => idx == roundIndex ? outcome.matches : round)
         )
@@ -1866,6 +1915,13 @@ let make = (
         ~weightConfig?,
         ~teamConstraints?,
         ~avoidAllPlayers=[],
+        // A mixed court stays mixed: any court of a button round, and the
+        // promoted top court of an automatic one.
+        ~genderMixed=switch roundFormatOf(roundIndex) {
+        | Forced => true
+        | Automatic => match->match_is_gender_mixed
+        | Unmixed => false
+        },
         ~seed=data.id ++ ":rebalance:" ++ matchId ++ ":" ++ Js.Date.now()->Float.toString,
         (),
       )
@@ -1923,11 +1979,38 @@ let make = (
   // their wasm; the legacy strategies resolve immediately inside
   // `SolverRounds.generateRounds`, which delegates straight to the greedy
   // engine for them.
+  //
+  // Each round's format is decided as it is drawn (MixedRounds.decide): a
+  // format the organizer pinned with a reset button stands, unless `keepPins`
+  // is off for a fresh draw; the rest follow the automatic mixed rounds.
   let generateRoundBlock = async (
     ~startRoundIndex: int,
     ~completedRounds: array<array<completedMatchEntity<'a>>>,
     ~numberOfRounds: int,
+    ~keepPins: bool=true,
+    // The generation this block belongs to: a superseded one draws rounds
+    // nobody applies, so it must not record their formats either.
+    ~token: int,
   ) => {
+    let formatOf = (formats, roundIndex: int): option<EventManagerPersistence.roundFormat> =>
+      formats->Js.Dict.get(roundIndex->Int.toString)
+    let pinOf = (formats, roundIndex) =>
+      keepPins
+        ? formatOf(formats, roundIndex)->Option.flatMap(format =>
+            format.pinned ? Some(format.mixed) : None
+          )
+        : None
+    let mixedBefore = Belt.Array.makeBy(startRoundIndex, i =>
+      formatOf(roundFormats, i)->Option.mapOr(false, format => format.mixed)
+    )
+    let mixedRound = (~roundIndex, ~players, ~decided) =>
+      MixedRounds.decide(
+        ~pinned=pinOf(roundFormats, roundIndex),
+        ~automatic=autoMixedRounds,
+        ~mixedBefore=mixedBefore->Array.concat(decided),
+        ~players,
+        ~courtCount,
+      )
     let result = await SolverRounds.generateRounds(
       ~numberOfRounds,
       ~availablePlayers=checkedInPlayers,
@@ -1938,10 +2021,33 @@ let make = (
       ~weightConfig?,
       ~teamConstraints?,
       ~avoidAllPlayers,
+      ~mixedRound,
       ~startRoundIndex,
       ~seed=generationSeed,
       (),
     )
+
+    // The rounds before the block keep their formats; the block's are what
+    // was drawn; rounds past it no longer exist.
+    if isLatestGeneration(token) {
+      setAndSaveRoundFormats(prev => {
+        let next =
+          prev
+          ->Js.Dict.entries
+          ->Array.filter(((key, _)) =>
+            key->Int.fromString->Option.mapOr(false, i => i < startRoundIndex)
+          )
+          ->Js.Dict.fromArray
+        result.rounds->Array.forEachWithIndex((round, offset) => {
+          let roundIndex = startRoundIndex + offset
+          next->Js.Dict.set(
+            roundIndex->Int.toString,
+            {mixed: round.genderMixed, pinned: pinOf(prev, roundIndex)->Option.isSome},
+          )
+        })
+        next
+      })
+    }
 
     // Replace, rather than merge: violations describe the rounds that exist now.
     setAndSaveSolverMatchViolations(_ => SolverRounds.mergeViolations(result))
@@ -1975,10 +2081,13 @@ let make = (
         // applied by toPlayerStateWithAdjustments.
         let pastAndCurrentRounds = rounds->Array.filterWithIndex((_, i) => i + 1 <= currentRoundInt)
 
+        // A fresh draw: formats pinned on the old rounds don't carry over.
         let newRounds = await generateRoundBlock(
           ~startRoundIndex=0,
           ~completedRounds=pastAndCurrentRounds,
           ~numberOfRounds=numberOfRoundsToGenerate,
+          ~keepPins=false,
+          ~token,
         )
         if isLatestGeneration(token) {
           updateRounds(_ => newRounds)
@@ -2003,6 +2112,7 @@ let make = (
           ~startRoundIndex=currentRoundInt,
           ~completedRounds=pastAndCurrentRounds,
           ~numberOfRounds=numberOfRoundsToGenerate,
+          ~token,
         )
 
         if isLatestGeneration(token) {
@@ -2061,6 +2171,7 @@ let make = (
           ~startRoundIndex=currentRoundInt,
           ~completedRounds=pastAndCurrentRounds,
           ~numberOfRounds=10,
+          ~token,
         )
       )
       ->Promise.thenResolve(newRounds =>
@@ -2155,6 +2266,14 @@ let make = (
       setWeightConfig(_ => None)
       EventManagerPersistence.clearWeightConfig(data.id)
     }
+  }
+
+  // Like the other generation settings, the rounds ahead are redrawn when the
+  // organizer updates them.
+  let handleAutoMixedRoundsChange = (on: bool) => {
+    setAutoMixedRounds(_ => on)
+    setIsDirty(_ => true)
+    EventManagerPersistence.saveAutoMixedRounds(data.id, on)
   }
 
   let handleWeightConfigChange = (config: CostModel.uiWeightConfig) => {
@@ -2409,6 +2528,8 @@ let make = (
     setTeamNames(_ => [])
     setAntiTeamNames(_ => [])
     setPlayerOverrides(_ => Js.Dict.empty())
+    setAutoMixedRounds(_ => true)
+    setRoundFormats(_ => Js.Dict.empty())
 
     setShowClearAllStorage(_ => false)
   }
@@ -2948,6 +3069,8 @@ let make = (
               onWeightConfigReset={handleWeightConfigReset}
               drawSeed
               onNewSeed={handleNewSeed}
+              autoMixedRounds
+              onAutoMixedRoundsChange={handleAutoMixedRoundsChange}
               isGenerating
               generatingLabel={generatingLabel}
               isInitiallyExpanded={true}
@@ -2990,6 +3113,8 @@ let make = (
                     onWeightConfigReset={handleWeightConfigReset}
                     drawSeed
                     onNewSeed={handleNewSeed}
+                    autoMixedRounds
+                    onAutoMixedRoundsChange={handleAutoMixedRoundsChange}
                     isGenerating
                     generatingLabel={generatingLabel}
                     isInitiallyExpanded={true}
@@ -3075,6 +3200,7 @@ let make = (
                         <RoundSection
                           matches={roundMatches}
                           roundNumber={roundNum}
+                          format={roundFormatOf(roundIndex)}
                           scoreFirst=isDuprEvent
                           isCurrentRound
                           isPastRound
@@ -3139,6 +3265,7 @@ let make = (
                     : <RoundSection
                         matches={roundMatches}
                         roundNumber={roundNum}
+                        format={roundFormatOf(roundIndex)}
                         scoreFirst=isDuprEvent
                         isCurrentRound
                         isPastRound
@@ -3186,6 +3313,8 @@ let make = (
                         onWeightConfigReset={handleWeightConfigReset}
                         drawSeed
                         onNewSeed={handleNewSeed}
+                        autoMixedRounds
+                        onAutoMixedRoundsChange={handleAutoMixedRoundsChange}
                         isGenerating
                         generatingLabel={generatingLabel}
                         isInitiallyExpanded={currentRoundInt == 0}

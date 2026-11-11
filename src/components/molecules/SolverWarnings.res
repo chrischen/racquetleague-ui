@@ -42,8 +42,10 @@ let make = (
       | RequiredPlayerUnseated({playerId}) =>
         ts`${nameOf(playersCache, playerId)} could not be given a court`
       | BackToBackBye({playerId}) => ts`${nameOf(playersCache, playerId)} sits out again`
+      // A mixed round mixes from court 1 down: these are the teams past the
+      // last court the available women could mix.
       | NotGenderMixed({teamPlayerIds}) =>
-        ts`Fallback: ${joinNames(playersCache, teamPlayerIds)} team up without a woman in a mixed round`
+        ts`${joinNames(playersCache, teamPlayerIds)} team up without a woman: not enough women to mix this court`
       }
 
     let describeRound = (reason: SolverTypes.violation) =>

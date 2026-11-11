@@ -9,9 +9,11 @@ import type {ConcreteRequest as $$concreteRequest} from 'relay-runtime';
 
 export type concreteRequest = $$concreteRequest;
 
-export type props<state,debug,onRebalance,onRebalanceMatch,onReset,onFullScreen,onMatchUpdated,onMatchCanceled> = {
+export type props<state,debug,mixed,automatic,onRebalance,onRebalanceMatch,onReset,onFullScreen,onMatchUpdated,onMatchCanceled> = {
   readonly state?: state; 
   readonly debug?: debug; 
+  readonly mixed?: mixed; 
+  readonly automatic?: automatic; 
   readonly onRebalance?: onRebalance; 
   readonly onRebalanceMatch?: onRebalanceMatch; 
   readonly onReset?: onReset; 
@@ -31,6 +33,8 @@ export const make: React.ComponentType<{
   | "repeats"
   | "upcoming"; 
   readonly debug?: boolean; 
+  readonly mixed?: boolean; 
+  readonly automatic?: boolean; 
   readonly onRebalance?: () => void; 
   readonly onRebalanceMatch?: (_1:string) => void; 
   readonly onReset?: (_1:boolean) => void; 

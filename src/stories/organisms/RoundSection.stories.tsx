@@ -72,6 +72,33 @@ export const PastRoundExpanded: Story = {
 /** Drawn but not started: faded, open, no actions. */
 export const UpcomingRound: Story = { args: { state: "upcoming" } };
 
+/** A mixed doubles round (picked with the reset button, or one of the
+    automatic mixed rounds): marked Mixed next to its number, active or not. */
+export const MixedRound: Story = {
+  args: { mixed: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Mixed")).toBeVisible();
+  },
+};
+
+/** An automatic mixed round: the two strongest women playing joined the two
+    strongest men on court 1. */
+export const AutomaticMixedRound: Story = {
+  args: { automatic: true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText("Mixed top court")).toBeVisible();
+  },
+};
+
+/** An upcoming mixed round keeps the mark in its collapsed-style header. */
+export const UpcomingMixedRound: Story = {
+  args: { state: "upcoming", mixed: true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText("Mixed")).toBeVisible();
+  },
+};
+
 /** Two courts in play and eight waiting: five avatars and "+3", which expand into the list. */
 export const ManyWaiting: Story = {
   args: { state: "manyWaiting" },

@@ -17,7 +17,13 @@ type tiers = {
   courtReward: float,
   antiTeamPenalty: float,
   poolPenalty: float,
-  genderPenalty: float,
+  // A mixed round, per court not fully mixed (a team without a woman) ...
+  unmixedCourtPenalty: float,
+  // ... then per team without a woman ...
+  unmixedTeamPenalty: float,
+  // ... then per unmixed court, times its level (0-1 across the pool): sends
+  // the courts a mixed round cannot mix to the bottom.
+  unmixedPlacementUnit: float,
   requiredPenalty: float,
   backToBackBenefit: float,
   regularBudget: float,
@@ -36,12 +42,22 @@ let costScale = 100.
 // Strict tiers, in decreasing priority:
 //
 //   fill a court > don't break an avoid rule > don't break a partner pool
-//                > keep a mixed round mixed > seat a required player
-//                > no back-to-back byes > every regular cost and benefit
+//                > seat a required player > no back-to-back byes
+//                > mix as many courts as possible > then as many teams
+//                > leave the unmixed courts at the bottom
+//                > every regular cost and benefit
 //
-// Mixed-format sits below pools deliberately: a locked partnership of two men
-// can never be mixed, and breaking the lock to satisfy the format would trade
-// an explicit per-player promise for a round-level preference.
+// Mixed-format sits below the per-player rules deliberately: a locked
+// partnership of two men can never be mixed, and a required player or one who
+// sat out last round is owed the seat. Breaking any of them to satisfy the
+// format would trade an explicit per-player promise for a round-level
+// preference. Above the regular costs, though, the format is forced, court by
+// court: a court is mixed when both its teams have a woman, and a mixed round
+// mixes every court the seated women allow, court 1 first. Four women on
+// three courts make courts 1 and 2 mixed and court 3 all men, not a woman
+// apiece on courts 2 and 3. A woman left over then goes where she gives a
+// team its only woman. The courts that stay unmixed are the weakest, so the
+// strongest players, men and women alike, still meet on court 1.
 //
 // Each level is derived from the *actual* model — court count, seat count, how
 // many violations any single candidate can even carry, and how many of the
@@ -70,19 +86,35 @@ let deriveTiers = (
       (f(matchTarget) *. CostModel.maxMatchCost(weights) +.
       f(seats) *. CostModel.maxPlayerBenefit) +. 1.
 
-  let backToBackBenefit = regularBudget
-  let throughBackToBack = regularBudget +. f(numSoftSatOut) *. backToBackBenefit
+  // Every mixing tier is empty outside a mixed round (no candidate can lack a
+  // woman), so the tiers above keep their old values there.
+  let mixedRound = maxGenderViolationsPerMatch > 0
+  let perUnmixedCourt = mixedRound ? f(matchTarget) : 0.
+
+  // A placement weight is at most 1 per unmixed court, so one unit spans the
+  // regular budget: a clearly weaker court for the unmixed one outweighs any
+  // regular cost.
+  let unmixedPlacementUnit = regularBudget
+  let throughPlacement = regularBudget +. perUnmixedCourt *. unmixedPlacementUnit
+
+  let unmixedTeamPenalty = throughPlacement +. 1.
+  let throughTeams =
+    throughPlacement +. f(matchTarget * maxGenderViolationsPerMatch) *. unmixedTeamPenalty
+
+  let unmixedCourtPenalty = throughTeams +. 1.
+  let throughGender = throughTeams +. perUnmixedCourt *. unmixedCourtPenalty
+
+  // `regularBudget` outside a mixed round, as before mixing ranked below the
+  // byes.
+  let backToBackBenefit = throughGender
+  let throughBackToBack = throughGender +. f(numSoftSatOut) *. backToBackBenefit
 
   let requiredPenalty = throughBackToBack +. 1.
   let throughRequired = throughBackToBack +. f(numSoftRequired) *. requiredPenalty
 
-  let genderPenalty = throughRequired +. 1.
-  let throughGender =
-    throughRequired +. f(matchTarget * maxGenderViolationsPerMatch) *. genderPenalty
-
-  let poolPenalty = throughGender +. 1.
+  let poolPenalty = throughRequired +. 1.
   let throughPool =
-    throughGender +. f(matchTarget * maxPoolViolationsPerMatch) *. poolPenalty
+    throughRequired +. f(matchTarget * maxPoolViolationsPerMatch) *. poolPenalty
 
   let antiTeamPenalty = throughPool +. 1.
   let throughAnti = throughPool +. f(matchTarget * maxAntiViolationsPerMatch) *. antiTeamPenalty
@@ -91,7 +123,9 @@ let deriveTiers = (
     courtReward: throughAnti +. 1.,
     antiTeamPenalty,
     poolPenalty,
-    genderPenalty,
+    unmixedCourtPenalty,
+    unmixedTeamPenalty,
+    unmixedPlacementUnit,
     requiredPenalty,
     backToBackBenefit,
     regularBudget,
@@ -156,24 +190,64 @@ type enumeration<'a> = {
   pruned: bool,
 }
 
-let enumerateCandidates = (players: array<Player.t<'a>>): enumeration<'a> => {
+// The rating windows of a mixed round: men and women interleaved by their rank
+// within their own gender, so the window holding the strongest men also holds
+// the strongest women. Ratings alone would keep them apart wherever the women
+// are rated below the top men, and the top court could never be mixed.
+let interleaveByGenderRank = (sorted: array<Player.t<'a>>): array<Player.t<'a>> => {
+  let men = sorted->Array.filter(p => p.gender == Male)
+  let women = sorted->Array.filter(p => p.gender == Female)
+  let numMen = men->Array.length
+  let numWomen = women->Array.length
+  let rankOf = (i, n) => Int.toFloat(i) /. Int.toFloat(n)
+  let out = []
+  let i = ref(0)
+  let j = ref(0)
+  while i.contents < numMen || j.contents < numWomen {
+    let takeMan =
+      j.contents >= numWomen ||
+        (i.contents < numMen && rankOf(i.contents, numMen) <= rankOf(j.contents, numWomen))
+    if takeMan {
+      out->Array.push(men->Array.getUnsafe(i.contents))
+      i := i.contents + 1
+    } else {
+      out->Array.push(women->Array.getUnsafe(j.contents))
+      j := j.contents + 1
+    }
+  }
+  out
+}
+
+let enumerateCandidates = (players: array<Player.t<'a>>, ~genderMixed: bool=false): enumeration<
+  'a,
+> => {
   let n = players->Array.length
   if n <= enumerationThreshold {
     {matches: enumerate_match_candidates(players), pruned: false}
   } else {
     let sorted = players->Players.sortByRatingDesc
-    let rec widen = (windowSize: int): array<Match.t<'a>> => {
+    let rec widen = (windowSize: int): (array<Match.t<'a>>, int) => {
       let matches = enumerateWindowed(sorted, windowSize)
       let counts = candidateCountsByPlayer(matches)
       let everyoneePlaceable =
         sorted->Array.every(p => counts->Map.get(p.id)->Option.getOr(0) >= minCandidatesPerPlayer)
       if everyoneePlaceable || windowSize >= n {
-        matches
+        (matches, windowSize)
       } else {
         widen(Js.Math.min_int(n, windowSize * 2))
       }
     }
-    let matches = widen(initialWindowSize)
+    let (matches, windowSize) = widen(initialWindowSize)
+    let matches = if genderMixed {
+      let seen = matches->Array.map(Match.toPairingId)->Set.fromArray
+      let mixedWindows =
+        enumerateWindowed(sorted->interleaveByGenderRank, windowSize)->Array.filter(m =>
+          !(seen->Set.has(m->Match.toPairingId))
+        )
+      matches->Array.concat(mixedWindows)
+    } else {
+      matches
+    }
     Js.Console.warn(
       "[SolverRound] pruned enumeration for " ++
       n->Int.toString ++
@@ -276,13 +350,85 @@ let seedRound = (
   picked
 }
 
+// A mixed round's foursomes built by hand, top court down. Neither the rating
+// windows nor the per-player shortlist below can be trusted to keep them: a
+// foursome of three men and a woman carries the unmixed surcharge, so it is
+// nobody's cheapest candidate, yet it is exactly what a pool one woman short
+// needs on its weakest court. Kept whole, these guarantee the model holds a
+// round that mixes as many teams as the seated women allow, with the unmixed
+// ones on the weakest courts.
+//
+// The owed players (required, then those who sat out last round) are seated
+// first, then women up to two per court, then men, then any women left; the
+// fewest games played go first within each. Then each court, strongest first,
+// takes the two strongest men and two strongest women left; once the women
+// run out the rest are the weakest men.
+let mixedSeedQuads = (
+  ~players: array<Player.t<'a>>,
+  ~owedIds: array<string>,
+  ~matchTarget: int,
+): array<array<Player.t<'a>>> => {
+  let seats = 4 * matchTarget
+  let owed = owedIds->Set.fromArray
+  let isWoman = (p: Player.t<'a>) => p.gender == Female
+  let fewestGamesFirst = (ps: array<Player.t<'a>>) =>
+    ps->Array.toSorted((a, b) =>
+      a.count != b.count ? Int.toFloat(a.count - b.count) : b.rating.mu -. a.rating.mu
+    )
+  let rest = players->Array.filter(p => !(owed->Set.has(p.id)))->fewestGamesFirst
+  let restWomen = rest->Array.filter(isWoman)
+  let restMen = rest->Array.filter(p => !isWoman(p))
+
+  let seated =
+    owedIds
+    ->Array.filterMap(id => players->Array.find(p => p.id == id))
+    ->Array.slice(~start=0, ~end=seats)
+  let take = (from: array<Player.t<'a>>, n: int) => {
+    let taken = from->Array.slice(~start=0, ~end=Js.Math.max_int(0, n))
+    taken->Array.forEach(p => seated->Array.push(p))
+    from->Array.slice(~start=taken->Array.length, ~end=from->Array.length)
+  }
+  let womenWanted = 2 * matchTarget - seated->Array.filter(isWoman)->Array.length
+  let restWomen = take(restWomen, Js.Math.min_int(womenWanted, seats - seated->Array.length))
+  take(restMen, seats - seated->Array.length)->ignore
+  take(restWomen, seats - seated->Array.length)->ignore
+
+  let men = seated->Array.filter(p => !isWoman(p))->Players.sortByRatingDesc
+  let women = seated->Array.filter(isWoman)->Players.sortByRatingDesc
+  let nextMan = ref(0)
+  let nextWoman = ref(0)
+  let draw = (from: array<Player.t<'a>>, next: ref<int>, n: int) => {
+    let drawn = from->Array.slice(~start=next.contents, ~end=next.contents + n)
+    next := next.contents + drawn->Array.length
+    drawn
+  }
+  Belt.Array.makeBy(seated->Array.length / 4, _ => {
+    let menLeft = men->Array.length - nextMan.contents
+    let womenLeft = women->Array.length - nextWoman.contents
+    // Two women where they last; with one left, she plays with three men; after
+    // that, the courts are all men. Men left over once the women run out fill
+    // the last women's courts.
+    let numWomen = womenLeft >= 2 ? Js.Math.max_int(2, 4 - menLeft) : womenLeft
+    draw(women, nextWoman, numWomen)->Array.concat(draw(men, nextMan, 4 - numWomen))
+  })
+}
+
 // Indices to keep, in ascending order.
+//
+// A mixed round also keeps each player's `genderBucketSize` cheapest candidates
+// with one unmixed team and with two: their surcharge puts all of them behind
+// the clean ones in a player's ordinary shortlist, so without the buckets a
+// pool short on women could only give up whole all-men courts. `keepQuads`
+// (stable ids) are kept in every split that survived pricing.
+let genderBucketSize = 20
 let shortlistIndices = (
   ~candidates: array<candidate<'a>>,
   ~players: array<Player.t<'a>>,
   ~mustPlayIds: array<string>,
   ~target: int,
   ~size: int,
+  ~genderBuckets: bool=false,
+  ~keepQuads: Set.t<string>=Set.make(),
 ): array<int> => {
   let total = candidates->Array.length
   if size <= 0 || total <= shortlistThreshold {
@@ -311,6 +457,39 @@ let shortlistIndices = (
       )
     )
     seedRound(~candidates, ~order, ~mustPlayIds, ~target)->Array.forEach(i => keep->Set.add(i))
+
+    if genderBuckets {
+      let unmixedTeams = i =>
+        (candidates->Array.getUnsafe(i)).violations
+        ->Array.filter(v =>
+          switch v {
+          | NotGenderMixed(_) => true
+          | _ => false
+          }
+        )
+        ->Array.length
+      let perBucket = Map.make()
+      order->Array.forEach(i => {
+        let bucket = unmixedTeams(i)
+        if bucket > 0 {
+          Match.players((candidates->Array.getUnsafe(i)).match)->Array.forEach(p => {
+            let key = p.id ++ "|" ++ bucket->Int.toString
+            let taken = perBucket->Map.get(key)->Option.getOr(0)
+            if taken < genderBucketSize {
+              perBucket->Map.set(key, taken + 1)
+              keep->Set.add(i)
+            }
+          })
+        }
+      })
+    }
+    if keepQuads->Set.size > 0 {
+      candidates->Array.forEachWithIndex((c, i) =>
+        if keepQuads->Set.has(c.match->Match.toStableId) {
+          keep->Set.add(i)
+        }
+      )
+    }
 
     keep->Set.values->Array.fromIterator->Array.toSorted((a, b) => (a - b)->Int.toFloat)
   }
@@ -529,7 +708,39 @@ let prepare = (
     assertWeightContract(weights)
 
     let history = CostModel.buildHistory(~rounds, ~players)
-    let {matches: enumerated, pruned} = enumerateCandidates(players)
+    let {matches: enumerated, pruned} = enumerateCandidates(players, ~genderMixed)
+
+    // A mixed round's hand-built foursomes (`mixedSeedQuads`), added to a pruned
+    // enumeration that missed them and always shortlisted.
+    let mixedSeed = if genderMixed {
+      let present = players->Array.map(p => p.id)->Set.fromArray
+      let owed = Set.make()
+      let owedIds = []
+      requiredPlayerIds
+      ->Array.concat(
+        players->Array.filter(p => history.satOutLastRound->Set.has(p.id))->Array.map(p => p.id),
+      )
+      ->Array.forEach(id =>
+        if present->Set.has(id) && !(owed->Set.has(id)) {
+          owed->Set.add(id)
+          owedIds->Array.push(id)
+        }
+      )
+      mixedSeedQuads(~players, ~owedIds, ~matchTarget=Js.Math.min_int(numCourts, numPlayers / 4))
+    } else {
+      []
+    }
+    let enumerated = if pruned && mixedSeed->Array.length > 0 {
+      let seen = enumerated->Array.map(Match.toPairingId)->Set.fromArray
+      enumerated->Array.concat(
+        mixedSeed
+        ->Array.flatMap(enumerate_match_candidates)
+        ->Array.filter(m => !(seen->Set.has(m->Match.toPairingId))),
+      )
+    } else {
+      enumerated
+    }
+    let mixedSeedIds = mixedSeed->Array.map(Team.toStableId)->Set.fromArray
 
     if enumerated->Array.length == 0 {
       None
@@ -641,13 +852,32 @@ let prepare = (
         ~maxGenderViolationsPerMatch,
       )
 
+      // A match's level between the pool's weakest and strongest possible
+      // foursomes (0-1), the measure courts are ordered by (`arrangeCourts`).
+      let mus = players->Array.map(p => p.rating.mu)->Array.toSorted((a, b) => a -. b)
+      let sumOf = xs => xs->Array.reduce(0., (acc, x) => acc +. x)
+      let weakestQuad = mus->Array.slice(~start=0, ~end=4)->sumOf
+      let strongestQuad = mus->Array.slice(~start=numPlayers - 4, ~end=numPlayers)->sumOf
+      let levelOf = (match: Match.t<'a>) => {
+        let span = strongestQuad -. weakestQuad
+        span > 0.
+          ? (Match.players(match)->Array.reduce(0., (acc, p) => acc +. p.rating.mu) -.
+              weakestQuad) /. span
+          : 0.
+      }
+
       // Pass 2: attach the tiered surcharges.
       let allCandidates: array<candidate<'a>> = priced->Array.map(p => {
         match: p.match,
         cost: p.cost,
         surcharge: p.antiViolationCount->Int.toFloat *. tiers.antiTeamPenalty +.
         p.poolViolationCount->Int.toFloat *. tiers.poolPenalty +.
-        p.genderViolationCount->Int.toFloat *. tiers.genderPenalty,
+        (
+          p.genderViolationCount > 0
+            ? tiers.unmixedCourtPenalty +. tiers.unmixedPlacementUnit *. levelOf(p.match)
+            : 0.
+        ) +.
+        p.genderViolationCount->Int.toFloat *. tiers.unmixedTeamPenalty,
         violations: p.violations,
       })
 
@@ -659,6 +889,8 @@ let prepare = (
           ~mustPlayIds,
           ~target=matchTarget,
           ~size=shortlistSize,
+          ~genderBuckets=genderMixed,
+          ~keepQuads=mixedSeedIds,
         )->Array.map(i => allCandidates->Array.getUnsafe(i))
 
       // Benefits carry the anti-back-to-back tier only for sat-out players the
@@ -802,6 +1034,12 @@ let decode = (
 //
 // Both keep the seeded per-match side swap, mirroring the greedy engine's
 // cosmetic team randomisation.
+//
+// A mixed round lists its fully mixed matches first, then those with one team
+// left without a woman, then any with two, each group in the order above: the
+// numbering promises court 1 is mixed whenever any court is. The model already
+// leaves the unmixed teams on the weakest courts, so under CourtsByLevel this
+// rarely moves anything.
 type courtOrder =
   | ShuffledCourts
   | CourtsByLevel
@@ -809,10 +1047,21 @@ type courtOrder =
 let matchMuSum = (m: solvedMatch<'a>): float =>
   Match.players(m.match)->Array.reduce(0., (acc, p) => acc +. p.rating.mu)
 
+let unmixedTeamCount = (m: solvedMatch<'a>): int =>
+  m.fallbackReasons
+  ->Array.filter(reason =>
+    switch reason {
+    | NotGenderMixed(_) => true
+    | _ => false
+    }
+  )
+  ->Array.length
+
 let arrangeCourts = (
   result: roundResult<'a>,
   ~order: courtOrder,
   ~prng: SolverPrng.t,
+  ~genderMixed: bool=false,
 ): roundResult<'a> => {
   let matches = switch order {
   | ShuffledCourts => {
@@ -829,6 +1078,10 @@ let arrangeCourts = (
     }
   | CourtsByLevel => result.matches->Array.toSorted((a, b) => matchMuSum(b) -. matchMuSum(a))
   }
+  // Stable: each group keeps the order above.
+  let matches = genderMixed
+    ? matches->Array.toSorted((a, b) => Int.toFloat(unmixedTeamCount(a) - unmixedTeamCount(b)))
+    : matches
   let matches = matches->Array.map(m =>
     if SolverPrng.nextFloat(prng) < 0.5 {
       let (team1, team2) = m.match
@@ -936,6 +1189,6 @@ let generateRound = async (
     }
     // `prng` has advanced exactly one draw (the solve seed) regardless of which
     // attempt succeeded, so the arrangement stream is deterministic per seed.
-    decoded->Option.map(result => result->arrangeCourts(~order=courtOrder, ~prng))
+    decoded->Option.map(result => result->arrangeCourts(~order=courtOrder, ~prng, ~genderMixed))
   }
 }

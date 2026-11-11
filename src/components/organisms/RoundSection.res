@@ -163,6 +163,9 @@ module AverageQualityDebug = {
 let make = (
   ~matches: array<completedMatchEntity<'a>>,
   ~roundNumber: int,
+  // How the round was drawn (MixedRounds): a mixed round is marked in the
+  // header.
+  ~format: MixedRounds.format=Unmixed,
   ~isCurrentRound: bool,
   ~isPastRound: bool,
   ~playersCache: PlayersCache.t<'a>,
@@ -496,6 +499,29 @@ let make = (
   let remainingCount = standbyPlayers->Array.length - 5
   let (showAllNotPlaying, setShowAllNotPlaying) = React.useState(() => false)
 
+  // An automatic round promotes women to the top court; the reset button
+  // mixes every court the women allow, so it says how many it reached.
+  let mixedCount = matches->Array.filter(({match}) => match->match_is_gender_mixed)->Array.length
+  let mixedLabel = switch format {
+  | Automatic => Some(t`Mixed top court`)
+  | Forced if mixedCount == matchCount => Some(t`Mixed`)
+  | Forced =>
+    let mixedOfTotal = mixedCount->Int.toString
+    let courtTotal = matchCount->Int.toString
+    Some(t`Mixed · ${mixedOfTotal} of ${courtTotal} courts`)
+  | Unmixed => None
+  }
+  let mixedBadge = switch mixedLabel {
+  | Some(mixedLabel) =>
+    <span
+        className="inline-flex flex-shrink-0 items-center gap-1 rounded-full border border-pink-200 bg-pink-50 px-2.5 py-0.5 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/30 dark:text-pink-300">
+        <Lucide.Mars className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+        <Lucide.Venus className="w-3.5 h-3.5 text-pink-600 dark:text-pink-400" />
+        {mixedLabel->React.string}
+      </span>
+  | None => React.null
+  }
+
   <div
     className={isCurrentRound
       ? "mb-6 rounded-xl transition-all bg-blue-50 dark:bg-blue-950/30 border-4 border-blue-500 p-4 shadow-xl"
@@ -509,6 +535,7 @@ let make = (
             <h2 className="text-xl font-bold text-slate-800 dark:text-gray-100 flex-shrink-0">
               {(t`Round ${roundNumber->Int.toString}`)->React.string}
             </h2>
+            mixedBadge
             <span className="text-sm text-slate-500 dark:text-gray-400 flex-shrink-0">
               {(t`${matchCount->Int.toString} ${matchText}`)->React.string}
             </span>
@@ -524,6 +551,7 @@ let make = (
             <h2 className="text-xl font-bold text-blue-900 dark:text-blue-200">
               {(t`Round ${roundNumber->Int.toString}`)->React.string}
             </h2>
+            mixedBadge
             <span
               className="px-3 py-1 text-sm font-bold text-white bg-blue-600 rounded-full shadow-md">
               {(t`ACTIVE ROUND`)->React.string}

@@ -6,10 +6,12 @@ import * as Rating from "../../lib/Rating.re.mjs";
 import * as Js_dict from "rescript/lib/es6/js_dict.js";
 import * as Js_math from "rescript/lib/es6/js_math.js";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
+import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as CostModel from "../../lib/rating/solver/CostModel.re.mjs";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
+import * as MixedRounds from "../../lib/rating/MixedRounds.re.mjs";
 import * as RoundHeader from "../molecules/RoundHeader.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as Core__Result from "@rescript/core/src/Core__Result.re.mjs";
@@ -1247,58 +1249,87 @@ function EventManager(props) {
   var match$34 = React.useState(function () {
         return true;
       });
-  var setSolverNoticeDismissed = match$34[1];
+  var setAutoMixedRounds = match$34[1];
+  var autoMixedRounds = match$34[0];
   var match$35 = React.useState(function () {
-        return [];
-      });
-  var setRatingAdjustmentHistory = match$35[1];
-  var ratingAdjustmentHistory = match$35[0];
-  var match$36 = React.useState(function () {
         return {};
       });
-  var setRatingBaseline = match$36[1];
-  var ratingBaseline = match$36[0];
+  var setRoundFormats = match$35[1];
+  var roundFormats = match$35[0];
+  var setAndSaveRoundFormats = function (updater) {
+    setRoundFormats(function (prev) {
+          var next = updater(prev);
+          EventManagerPersistence.saveRoundFormats(data.id, next);
+          return next;
+        });
+  };
+  var roundFormatOf = function (roundIndex) {
+    var match = Js_dict.get(roundFormats, roundIndex.toString());
+    if (match !== undefined && match.mixed) {
+      if (match.pinned) {
+        return "Forced";
+      } else {
+        return "Automatic";
+      }
+    } else {
+      return "Unmixed";
+    }
+  };
+  var match$36 = React.useState(function () {
+        return true;
+      });
+  var setSolverNoticeDismissed = match$36[1];
   var match$37 = React.useState(function () {
-        return false;
+        return [];
       });
-  var setHydrated = match$37[1];
-  var hydrated = match$37[0];
+  var setRatingAdjustmentHistory = match$37[1];
+  var ratingAdjustmentHistory = match$37[0];
   var match$38 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
+        return {};
       });
-  var setTeams = match$38[1];
-  var teams = match$38[0];
+  var setRatingBaseline = match$38[1];
+  var ratingBaseline = match$38[0];
   var match$39 = React.useState(function () {
-        return Util.NonEmptyArray.empty;
-      });
-  var setAntiTeams = match$39[1];
-  var antiTeams = match$39[0];
-  var match$40 = React.useState(function () {
-        return [];
-      });
-  var setTeamNames = match$40[1];
-  var teamNames = match$40[0];
-  var match$41 = React.useState(function () {
-        return [];
-      });
-  var setAntiTeamNames = match$41[1];
-  var antiTeamNames = match$41[0];
-  var match$42 = React.useState(function () {
         return false;
       });
-  var setTeamManagementOpen = match$42[1];
-  var match$43 = React.useState(function () {
-        
+  var setHydrated = match$39[1];
+  var hydrated = match$39[0];
+  var match$40 = React.useState(function () {
+        return Util.NonEmptyArray.empty;
       });
-  var setPlayerSettingsOpen = match$43[1];
+  var setTeams = match$40[1];
+  var teams = match$40[0];
+  var match$41 = React.useState(function () {
+        return Util.NonEmptyArray.empty;
+      });
+  var setAntiTeams = match$41[1];
+  var antiTeams = match$41[0];
+  var match$42 = React.useState(function () {
+        return [];
+      });
+  var setTeamNames = match$42[1];
+  var teamNames = match$42[0];
+  var match$43 = React.useState(function () {
+        return [];
+      });
+  var setAntiTeamNames = match$43[1];
+  var antiTeamNames = match$43[0];
   var match$44 = React.useState(function () {
         return false;
       });
-  var setShowFullScreenRound = match$44[1];
+  var setTeamManagementOpen = match$44[1];
   var match$45 = React.useState(function () {
+        
+      });
+  var setPlayerSettingsOpen = match$45[1];
+  var match$46 = React.useState(function () {
         return false;
       });
-  var setShowPrintableDraws = match$45[1];
+  var setShowFullScreenRound = match$46[1];
+  var match$47 = React.useState(function () {
+        return false;
+      });
+  var setShowPrintableDraws = match$47[1];
   var teamConstraints = React.useMemo((function () {
           var teamsArray = Util.NonEmptyArray.toArray(teams);
           if (teamsArray.length > 0) {
@@ -1376,6 +1407,12 @@ function EventManager(props) {
               });
           setSolverRoundViolations(function (param) {
                 return EventManagerPersistence.loadSolverRoundViolations(data.id);
+              });
+          setAutoMixedRounds(function (param) {
+                return EventManagerPersistence.loadAutoMixedRounds(data.id);
+              });
+          setRoundFormats(function (param) {
+                return EventManagerPersistence.loadRoundFormats(data.id);
               });
           setWeightConfig(function (param) {
                 return EventManagerPersistence.loadWeightConfig(data.id);
@@ -1641,7 +1678,7 @@ function EventManager(props) {
     setIsGenerating(function (param) {
           return true;
         });
-    Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, playersForReset, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, genderMixed, generationSeed, undefined, undefined).then(function (outcome) {
+    Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, playersForReset, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, genderMixed, generationSeed, undefined, undefined, undefined).then(function (outcome) {
                 if (generationRequestRef.current === token) {
                   return Core__Option.forEach(outcome, (function (outcome) {
                                 setAndSaveSolverMatchViolations(function (prev) {
@@ -1655,6 +1692,14 @@ function EventManager(props) {
                                       var merged = Js_dict.fromArray(Js_dict.entries(prev));
                                       merged[roundIndex.toString()] = outcome.roundViolations;
                                       return merged;
+                                    });
+                                setAndSaveRoundFormats(function (prev) {
+                                      var next = Js_dict.fromArray(Js_dict.entries(prev));
+                                      next[roundIndex.toString()] = {
+                                        mixed: genderMixed,
+                                        pinned: true
+                                      };
+                                      return next;
                                     });
                                 updateRounds(function (rounds) {
                                       return rounds.map(function (round, idx) {
@@ -1828,7 +1873,7 @@ function EventManager(props) {
     var currentRoundPlayers = playersBeforeRound.filter(function (p) {
           return currentRoundPlayerIds.has(p.id);
         });
-    Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, currentRoundPlayers, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, undefined, data.id + ":rebalance:" + roundIndex.toString() + ":" + Date.now().toString(), undefined, undefined).then(function (outcome) {
+    Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, currentRoundPlayers, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, undefined, data.id + ":rebalance:" + roundIndex.toString() + ":" + Date.now().toString(), undefined, roundFormatOf(roundIndex), undefined).then(function (outcome) {
               Core__Option.forEach(outcome, (function (outcome) {
                       setAndSaveSolverMatchViolations(function (prev) {
                             var merged = Js_dict.fromArray(Js_dict.entries(prev));
@@ -1841,6 +1886,21 @@ function EventManager(props) {
                             var merged = Js_dict.fromArray(Js_dict.entries(prev));
                             merged[roundIndex.toString()] = outcome.roundViolations;
                             return merged;
+                          });
+                      setAndSaveRoundFormats(function (prev) {
+                            var format = Js_dict.get(prev, roundIndex.toString());
+                            if (format === undefined) {
+                              return prev;
+                            }
+                            if (!(format.mixed && !outcome.genderMixed)) {
+                              return prev;
+                            }
+                            var next = Js_dict.fromArray(Js_dict.entries(prev));
+                            next[roundIndex.toString()] = {
+                              mixed: false,
+                              pinned: format.pinned
+                            };
+                            return next;
                           });
                       updateRounds(function (rounds) {
                             return rounds.map(function (round, idx) {
@@ -1863,7 +1923,8 @@ function EventManager(props) {
                             return param.id === matchId;
                           });
               })), (function (param) {
-            var matchPlayers = Rating.Match.players(param.match);
+            var match = param.match;
+            var matchPlayers = Rating.Match.players(match);
             var matchPlayerIds = new Set(matchPlayers.map(function (p) {
                       return p.id;
                     }));
@@ -1874,7 +1935,21 @@ function EventManager(props) {
             var matchPlayersWithState = playersBeforeRound.filter(function (p) {
                   return matchPlayerIds.has(p.id);
                 });
-            Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, matchPlayersWithState, strategy, 1, eventStartTime, weightConfig, teamConstraints, [], undefined, undefined, data.id + ":rebalance:" + matchId + ":" + Date.now().toString(), undefined, undefined).then(function (outcome) {
+            var match$1 = roundFormatOf(roundIndex);
+            var tmp;
+            switch (match$1) {
+              case "Unmixed" :
+                  tmp = false;
+                  break;
+              case "Forced" :
+                  tmp = true;
+                  break;
+              case "Automatic" :
+                  tmp = Rating.match_is_gender_mixed(match);
+                  break;
+              
+            }
+            Core__Promise.$$catch(SolverRounds.generateSingleRound(roundIndex, rounds, matchPlayersWithState, strategy, 1, eventStartTime, weightConfig, teamConstraints, [], undefined, tmp, data.id + ":rebalance:" + matchId + ":" + Date.now().toString(), undefined, undefined, undefined).then(function (outcome) {
                       Core__Option.forEach(Core__Option.flatMap(outcome, (function (outcome) {
                                   return Core__Option.map(outcome.matches[0], (function (m) {
                                                 return [
@@ -1923,8 +1998,48 @@ function EventManager(props) {
                   }));
           }));
   };
-  var generateRoundBlock = async function (startRoundIndex, completedRounds, numberOfRounds) {
-    var result = await SolverRounds.generateRounds(numberOfRounds, checkedInPlayers, completedRounds, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, undefined, undefined, startRoundIndex, generationSeed, undefined, undefined);
+  var generateRoundBlock = async function (startRoundIndex, completedRounds, numberOfRounds, keepPinsOpt, token) {
+    var keepPins = keepPinsOpt !== undefined ? keepPinsOpt : true;
+    var formatOf = function (formats, roundIndex) {
+      return Js_dict.get(formats, roundIndex.toString());
+    };
+    var pinOf = function (formats, roundIndex) {
+      if (keepPins) {
+        return Core__Option.flatMap(formatOf(formats, roundIndex), (function (format) {
+                      if (format.pinned) {
+                        return format.mixed;
+                      }
+                      
+                    }));
+      }
+      
+    };
+    var mixedBefore = Belt_Array.makeBy(startRoundIndex, (function (i) {
+            return Core__Option.mapOr(formatOf(roundFormats, i), false, (function (format) {
+                          return format.mixed;
+                        }));
+          }));
+    var mixedRound = function (roundIndex, players, decided) {
+      return MixedRounds.decide(pinOf(roundFormats, roundIndex), autoMixedRounds, mixedBefore.concat(decided), players, courtCount);
+    };
+    var result = await SolverRounds.generateRounds(numberOfRounds, checkedInPlayers, completedRounds, strategy, courtCount, eventStartTime, weightConfig, teamConstraints, avoidAllPlayers, undefined, undefined, undefined, startRoundIndex, generationSeed, undefined, mixedRound, undefined);
+    if (generationRequestRef.current === token) {
+      setAndSaveRoundFormats(function (prev) {
+            var next = Js_dict.fromArray(Js_dict.entries(prev).filter(function (param) {
+                      return Core__Option.mapOr(Core__Int.fromString(param[0], undefined), false, (function (i) {
+                                    return i < startRoundIndex;
+                                  }));
+                    }));
+            result.rounds.forEach(function (round, offset) {
+                  var roundIndex = startRoundIndex + offset | 0;
+                  next[roundIndex.toString()] = {
+                    mixed: round.genderMixed,
+                    pinned: Core__Option.isSome(pinOf(prev, roundIndex))
+                  };
+                });
+            return next;
+          });
+    }
     setAndSaveSolverMatchViolations(function (param) {
           return SolverRounds.mergeViolations(result);
         });
@@ -1955,7 +2070,7 @@ function EventManager(props) {
         var pastAndCurrentRounds = rounds.filter(function (param, i) {
               return (i + 1 | 0) <= currentRoundInt;
             });
-        var newRounds = await generateRoundBlock(0, pastAndCurrentRounds, 10);
+        var newRounds = await generateRoundBlock(0, pastAndCurrentRounds, 10, false, token);
         if (generationRequestRef.current === token) {
           updateRounds(function (param) {
                 return newRounds;
@@ -1981,7 +2096,7 @@ function EventManager(props) {
       var pastAndCurrentRounds$1 = rounds.filter(function (param, i) {
             return (i + 1 | 0) <= currentRoundInt;
           });
-      var newRounds$1 = await generateRoundBlock(currentRoundInt, pastAndCurrentRounds$1, 10);
+      var newRounds$1 = await generateRoundBlock(currentRoundInt, pastAndCurrentRounds$1, 10, undefined, token);
       if (generationRequestRef.current === token) {
         updateRounds(function (param) {
               return pastAndCurrentRounds$1.concat(newRounds$1);
@@ -2024,7 +2139,7 @@ function EventManager(props) {
           return true;
         });
     Core__Promise.$$catch(SolverRounds.afterPaint().then(function () {
-                  return generateRoundBlock(currentRoundInt, pastAndCurrentRounds, 10);
+                  return generateRoundBlock(currentRoundInt, pastAndCurrentRounds, 10, undefined, token);
                 }).then(function (newRounds) {
                 if (generationRequestRef.current === token) {
                   return updateRounds(function (param) {
@@ -2102,6 +2217,15 @@ function EventManager(props) {
       return EventManagerPersistence.clearWeightConfig(data.id);
     }
     
+  };
+  var handleAutoMixedRoundsChange = function (on) {
+    setAutoMixedRounds(function (param) {
+          return on;
+        });
+    setIsDirty(function (param) {
+          return true;
+        });
+    EventManagerPersistence.saveAutoMixedRounds(data.id, on);
   };
   var handleWeightConfigChange = function (config) {
     setWeightConfig(function (param) {
@@ -2386,6 +2510,12 @@ function EventManager(props) {
     setPlayerOverrides(function (param) {
           return {};
         });
+    setAutoMixedRounds(function (param) {
+          return true;
+        });
+    setRoundFormats(function (param) {
+          return {};
+        });
     setShowClearAllStorage(function (param) {
           return false;
         });
@@ -2588,7 +2718,7 @@ function EventManager(props) {
               };
       });
   var tmp;
-  if (match$44[0]) {
+  if (match$46[0]) {
     var currentRoundMatches = Core__Option.getOr(displayRounds[currentRoundInt - 1 | 0], []);
     tmp = JsxRuntime.jsx(FullScreenRoundView.make, {
           matches: currentRoundMatches,
@@ -2810,7 +2940,9 @@ function EventManager(props) {
                             isGenerating: isGenerating,
                             generatingLabel: generatingLabel,
                             drawSeed: drawSeed,
-                            onNewSeed: handleNewSeed
+                            onNewSeed: handleNewSeed,
+                            autoMixedRounds: autoMixedRounds,
+                            onAutoMixedRoundsChange: handleAutoMixedRoundsChange
                           }) : null,
                     adjustmentsForRound0.length > 0 ? JsxRuntime.jsx(SeedAdjustmentTimeline.make, {
                             adjustments: adjustmentsForRound0,
@@ -2826,7 +2958,7 @@ function EventManager(props) {
                                       }));
                               })
                           }) : null,
-                    match$34[0] ? null : JsxRuntime.jsxs("div", {
+                    match$36[0] ? null : JsxRuntime.jsxs("div", {
                             children: [
                               JsxRuntime.jsx(LucideReact.AlertTriangle, {
                                     className: "w-4 h-4 mt-0.5 shrink-0"
@@ -2881,6 +3013,7 @@ function EventManager(props) {
                                                   JsxRuntime.jsx(RoundSection.make, {
                                                         matches: roundMatches,
                                                         roundNumber: roundNum,
+                                                        format: roundFormatOf(roundIndex),
                                                         isCurrentRound: isCurrentRound,
                                                         isPastRound: isPastRound,
                                                         playersCache: playersCache,
@@ -2960,6 +3093,7 @@ function EventManager(props) {
                                               }) : JsxRuntime.jsx(RoundSection.make, {
                                                 matches: roundMatches,
                                                 roundNumber: roundNum,
+                                                format: roundFormatOf(roundIndex),
                                                 isCurrentRound: isCurrentRound,
                                                 isPastRound: isPastRound,
                                                 playersCache: playersCache,
@@ -3023,7 +3157,9 @@ function EventManager(props) {
                                                 isGenerating: isGenerating,
                                                 generatingLabel: generatingLabel,
                                                 drawSeed: drawSeed,
-                                                onNewSeed: handleNewSeed
+                                                onNewSeed: handleNewSeed,
+                                                autoMixedRounds: autoMixedRounds,
+                                                onAutoMixedRoundsChange: handleAutoMixedRoundsChange
                                               }) : null
                                       ]
                                     }, roundNum.toString());
@@ -3039,7 +3175,7 @@ function EventManager(props) {
   }
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
-                match$42[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
+                match$44[0] ? JsxRuntime.jsx(TeamManagementModal.make, {
                         teams: teamsAsData,
                         antiTeams: Util.NonEmptyArray.toArray(antiTeams).map(function (team, index) {
                               return {
@@ -3122,7 +3258,7 @@ function EventManager(props) {
                                 });
                           })
                       }) : null,
-                Core__Option.getOr(Core__Option.map(match$43[0], (function (player) {
+                Core__Option.getOr(Core__Option.map(match$45[0], (function (player) {
                             var isGuest = Core__Option.isNone(player.data);
                             if (isGuest) {
                               return JsxRuntime.jsx(PlayerSettingsModal.make, {
@@ -3425,7 +3561,9 @@ function EventManager(props) {
                                         isGenerating: isGenerating,
                                         generatingLabel: generatingLabel,
                                         drawSeed: drawSeed,
-                                        onNewSeed: handleNewSeed
+                                        onNewSeed: handleNewSeed,
+                                        autoMixedRounds: autoMixedRounds,
+                                        onAutoMixedRoundsChange: handleAutoMixedRoundsChange
                                       }),
                                   isDuprEvent ? JsxRuntime.jsx("div", {
                                           children: duprPanel,
@@ -3437,7 +3575,7 @@ function EventManager(props) {
                       ],
                       className: "min-h-screen bg-slate-50 flex flex-col"
                     }),
-                match$45[0] ? JsxRuntime.jsx(PrintableDraws.make, {
+                match$47[0] ? JsxRuntime.jsx(PrintableDraws.make, {
                         rounds: displayRounds.map(function (roundMatches, roundIdx) {
                               return {
                                       roundNumber: roundIdx + 1 | 0,

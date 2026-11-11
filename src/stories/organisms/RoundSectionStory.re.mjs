@@ -11,10 +11,14 @@ import * as StoryFixturesMatchQuery_graphql from "../../__generated__/StoryFixtu
 function RoundSectionStory(props) {
   var onMatchCanceled = props.onMatchCanceled;
   var onMatchUpdated = props.onMatchUpdated;
+  var __automatic = props.automatic;
+  var __mixed = props.mixed;
   var __debug = props.debug;
   var __state = props.state;
   var state = __state !== undefined ? __state : "current";
   var debug = __debug !== undefined ? __debug : false;
+  var mixed = __mixed !== undefined ? __mixed : false;
+  var automatic = __automatic !== undefined ? __automatic : false;
   var players = StoryFixturesMatch.useManagerPlayers();
   var playersCache = React.useMemo((function () {
           return Rating.PlayersCache.fromPlayers(players);
@@ -71,6 +75,9 @@ function RoundSectionStory(props) {
   return JsxRuntime.jsx(RoundSection.make, {
               matches: matches,
               roundNumber: index + 1 | 0,
+              format: automatic ? "Automatic" : (
+                  mixed ? "Forced" : "Unmixed"
+                ),
               isCurrentRound: match[1],
               isPastRound: match[2],
               playersCache: playersCache,

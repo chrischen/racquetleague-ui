@@ -630,6 +630,73 @@ function loadSolverRoundViolations(eventId) {
   return loadViolationsCell(eventId, "solverRoundViolations");
 }
 
+function loadAutoMixedRounds(eventId) {
+  var eventsTable = eventStore.getTable("eventState");
+  return Core__Option.getOr(Core__Option.flatMap(Core__Option.flatMap(Js_dict.get(eventsTable, eventId), (function (row) {
+                        return Js_dict.get(row, "autoMixedRounds");
+                      })), Js_json.decodeBoolean), true);
+}
+
+function saveAutoMixedRounds(eventId, on) {
+  var eventsTable = eventStore.getTable("eventState");
+  var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
+  existingRow["autoMixedRounds"] = on;
+  eventStore.setRow("eventState", eventId, existingRow);
+}
+
+function saveRoundFormats(eventId, formats) {
+  var json = JSON.stringify(Js_dict.fromArray(Js_dict.entries(formats).map(function (param) {
+                var match = param[1];
+                return [
+                        param[0],
+                        Js_dict.fromArray([
+                              [
+                                "mixed",
+                                match.mixed
+                              ],
+                              [
+                                "pinned",
+                                match.pinned
+                              ]
+                            ])
+                      ];
+              })));
+  var eventsTable = eventStore.getTable("eventState");
+  var existingRow = Core__Option.getOr(Js_dict.get(eventsTable, eventId), {});
+  existingRow["roundFormats"] = json;
+  eventStore.setRow("eventState", eventId, existingRow);
+}
+
+function loadRoundFormats(eventId) {
+  var eventsTable = eventStore.getTable("eventState");
+  var flag = function (obj, key) {
+    return Core__Option.getOr(Core__Option.flatMap(Js_dict.get(obj, key), Js_json.decodeBoolean), false);
+  };
+  return Core__Option.mapOr(Core__Option.flatMap(Core__Option.flatMap(Core__Option.flatMap(Js_dict.get(eventsTable, eventId), (function (row) {
+                            return Js_dict.get(row, "roundFormats");
+                          })), Js_json.decodeString), (function (str) {
+                    try {
+                      return Js_json.decodeObject(JSON.parse(str));
+                    }
+                    catch (exn){
+                      return ;
+                    }
+                  })), {}, (function (obj) {
+                return Js_dict.fromArray(Core__Array.filterMap(Js_dict.entries(obj), (function (param) {
+                                  var key = param[0];
+                                  return Core__Option.map(Js_json.decodeObject(param[1]), (function (format) {
+                                                return [
+                                                        key,
+                                                        {
+                                                          mixed: flag(format, "mixed"),
+                                                          pinned: flag(format, "pinned")
+                                                        }
+                                                      ];
+                                              }));
+                                })));
+              }));
+}
+
 function loadCheckedInPlayerIds(eventId) {
   var eventsTable = eventStore.getTable("eventState");
   return Core__Option.getOr(Core__Option.map(Core__Option.flatMap(Core__Option.flatMap(Core__Option.flatMap(Js_dict.get(eventsTable, eventId), (function (row) {
@@ -1222,6 +1289,10 @@ export {
   loadSolverMatchViolations ,
   saveSolverRoundViolations ,
   loadSolverRoundViolations ,
+  loadAutoMixedRounds ,
+  saveAutoMixedRounds ,
+  saveRoundFormats ,
+  loadRoundFormats ,
   loadCheckedInPlayerIds ,
   saveCheckedInPlayerIds ,
   hydratePlayerWithRsvpData ,

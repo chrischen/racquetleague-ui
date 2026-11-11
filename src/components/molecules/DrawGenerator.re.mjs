@@ -13,6 +13,8 @@ import { t } from '@lingui/macro'
 ;
 
 function DrawGenerator(props) {
+  var onAutoMixedRoundsChange = props.onAutoMixedRoundsChange;
+  var autoMixedRounds = props.autoMixedRounds;
   var onNewSeed = props.onNewSeed;
   var __drawSeed = props.drawSeed;
   var __allowSolverStrategies = props.allowSolverStrategies;
@@ -256,6 +258,43 @@ function DrawGenerator(props) {
                                           className: "mt-3 text-sm text-slate-600 italic text-center"
                                         });
                             })), null),
+                  autoMixedRounds !== undefined && onAutoMixedRoundsChange !== undefined ? JsxRuntime.jsxs("div", {
+                          children: [
+                            JsxRuntime.jsxs("label", {
+                                  children: [
+                                    JsxRuntime.jsx("input", {
+                                          className: "h-4 w-4 rounded border-slate-300 accent-blue-600",
+                                          id: "auto-mixed-rounds",
+                                          checked: autoMixedRounds,
+                                          type: "checkbox",
+                                          onChange: (function (e) {
+                                              onAutoMixedRoundsChange(e.target.checked);
+                                            })
+                                        }),
+                                    JsxRuntime.jsxs("span", {
+                                          children: [
+                                            JsxRuntime.jsx(LucideReact.Mars, {
+                                                  className: "w-4 h-4 text-blue-600"
+                                                }),
+                                            JsxRuntime.jsx(LucideReact.Venus, {
+                                                  className: "w-4 h-4 text-pink-600"
+                                                })
+                                          ],
+                                          "aria-hidden": true,
+                                          className: "flex items-center gap-0.5"
+                                        }),
+                                    t`Automatic mixed doubles rounds`
+                                  ],
+                                  className: "flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700",
+                                  htmlFor: "auto-mixed-rounds"
+                                }),
+                            JsxRuntime.jsx("p", {
+                                  children: t`Now and then the two strongest women play court 1 with the two strongest men, if that makes an even game: every 2nd round with two or more women per court checked in, otherwise every 3rd. The other courts are drawn as usual.`,
+                                  className: "max-w-md text-center text-xs text-slate-500"
+                                })
+                          ],
+                          className: "mt-3 flex flex-col items-center gap-1"
+                        }) : null,
                   match$3 && weightConfig !== undefined && onWeightConfigChange !== undefined ? JsxRuntime.jsx(SolverWeightsPanel.make, {
                           config: weightConfig,
                           onChange: onWeightConfigChange,
