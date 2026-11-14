@@ -713,10 +713,6 @@ msgid "Signing in to PlayByPoint to check your details…"
 msgstr "正在登录 PlayByPoint 以确认您的信息…"
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Auto-join is on for"
-msgstr "已为以下场次开启自动加入："
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
 msgid "an event"
 msgstr "活动"
 
@@ -761,5 +757,9 @@ msgid "Your password and session are deleted and auto-join stops. Events already
 msgstr "您的密码和登录会话将被删除，自动加入也会停止。已同步的活动仍会保留在列表中。"
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership."
-msgstr "关联您用来预约 Picklr 东京丰洲的 PlayByPoint 账号。pkuru 会以您的身份登录，将您在 Picklr 的预约、课程和候补同步到您的活动中，并可在您选择的候补名额一空出时立即为您接受（限您的会员方案可免费参加的场次）。"
+msgid "Auto-join is on for these sessions:"
+msgstr "已为以下场次开启自动加入："
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "关联您用来预约 Picklr 东京丰洲的 PlayByPoint 账号。pkuru 会以您的身份登录，将您在 Picklr 的预约、课程和候补同步到您的活动中，并可在 Picklr 发邮件通知您选择的候补有名额空出时为您接受（限您的会员方案可免费参加的场次）。"

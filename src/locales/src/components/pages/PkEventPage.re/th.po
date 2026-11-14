@@ -2387,14 +2387,6 @@ msgstr ""
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is already on for another session."
-msgstr "เปิดเข้าร่วมอัตโนมัติไว้กับเซสชันอื่นแล้ว"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "A spot is being accepted on your other session right now. Try again in a minute."
-msgstr "กำลังรับที่ว่างในเซสชันอื่นของคุณอยู่ โปรดลองอีกครั้งในอีกสักครู่"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "This session has already started."
 msgstr "เซสชันนี้เริ่มไปแล้ว"
 
@@ -2423,22 +2415,6 @@ msgid "Turn off"
 msgstr "ปิด"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is on for"
-msgstr "เปิดเข้าร่วมอัตโนมัติสำหรับ"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "another session"
-msgstr "เซสชันอื่น"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "It can watch one session at a time."
-msgstr "เปิดได้ครั้งละหนึ่งเซสชัน"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Move auto-join here"
-msgstr "ย้ายการเข้าร่วมอัตโนมัติมาที่นี่"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "You're on the waitlist."
 msgstr "คุณอยู่ในรายชื่อรอ"
 
@@ -2463,10 +2439,6 @@ msgid "Link PlayByPoint"
 msgstr "เชื่อมต่อ PlayByPoint"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
-msgstr "pkuru จะรับที่ใน Picklr ให้คุณทันทีที่มีที่ว่าง โดยรับเฉพาะเซสชันที่ฟรีสำหรับสมาชิกภาพของคุณ คุณจึงไม่ถูกเรียกเก็บเงิน"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
 msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ โปรดเชื่อมต่อบัญชีอีกครั้งในการตั้งค่า"
 
@@ -2489,3 +2461,7 @@ msgstr "หยุดเข้าร่วมอัตโนมัติแล้
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "The session started before a spot opened."
 msgstr "เซสชันเริ่มก่อนที่จะมีที่ว่าง"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "เมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง pkuru จะรับที่ให้คุณทันที ตั้งค่ากล่องอีเมลของคุณให้ส่งต่ออีเมลจาก Picklr มาที่ pkuru (ใช้ที่อยู่สำหรับส่งต่อของคลับได้) เพื่อให้อีเมลนั้นมาถึงเรา pkuru รับเฉพาะที่ว่างที่ฟรีสำหรับสมาชิกภาพของคุณ คุณจึงไม่ถูกเรียกเก็บเงิน"

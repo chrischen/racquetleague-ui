@@ -77,10 +77,6 @@ function EventAutoJoinToggle(props) {
   var failure = match$1[0];
   var errorCopy = function (code) {
     switch (code) {
-      case "AUTO_JOIN_ALREADY_ACTIVE" :
-          return t`Auto-join is already on for another session.`;
-      case "AUTO_JOIN_BUSY" :
-          return t`A spot is being accepted on your other session right now. Try again in a minute.`;
       case "EVENT_STARTED" :
           return t`This session has already started.`;
       case "LINK_NOT_ACTIVE" :
@@ -91,15 +87,14 @@ function EventAutoJoinToggle(props) {
         return t`Something went wrong. Please try again.`;
     }
   };
-  var set = function (enabled, move) {
+  var set = function (enabled) {
     setFailure(function (param) {
           
         });
     commit({
           input: {
             enabled: enabled,
-            eventId: data.id,
-            move: move
+            eventId: data.id
           }
         }, undefined, undefined, undefined, (function (res, param) {
             var code = Core__Option.map(Core__Option.flatMap(res.setEventAutoJoin.errors, (function (errs) {
@@ -136,7 +131,7 @@ function EventAutoJoinToggle(props) {
               });
   };
   var explainer = JsxRuntime.jsx("p", {
-        children: t`pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged.`,
+        children: t`When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged.`,
         className: "text-xs text-gray-500 dark:text-gray-400"
       });
   var stoppedBecause = function (code) {
@@ -188,29 +183,32 @@ function EventAutoJoinToggle(props) {
                           className: "text-sm font-medium text-green-700 dark:text-green-400"
                         }));
       case "Watching" :
-          return card(JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                          children: [
-                            JsxRuntime.jsxs("div", {
-                                  children: [
-                                    JsxRuntime.jsx("p", {
-                                          children: t`Auto-join is on: waiting for a spot to open.`,
-                                          className: "text-sm font-medium text-gray-900 dark:text-gray-100"
-                                        }),
-                                    JsxRuntime.jsx("button", {
-                                          children: t`Turn off`,
-                                          className: quietButton,
-                                          disabled: saving,
-                                          type: "button",
-                                          onClick: (function (param) {
-                                              set(false, false);
-                                            })
-                                        })
-                                  ],
-                                  className: "flex flex-wrap items-center justify-between gap-2"
-                                }),
-                            explainer
-                          ]
-                        }));
+          if (match$3) {
+            return card(JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                            children: [
+                              JsxRuntime.jsxs("div", {
+                                    children: [
+                                      JsxRuntime.jsx("p", {
+                                            children: t`Auto-join is on: waiting for a spot to open.`,
+                                            className: "text-sm font-medium text-gray-900 dark:text-gray-100"
+                                          }),
+                                      JsxRuntime.jsx("button", {
+                                            children: t`Turn off`,
+                                            className: quietButton,
+                                            disabled: saving,
+                                            type: "button",
+                                            onClick: (function (param) {
+                                                set(false);
+                                              })
+                                          })
+                                    ],
+                                    className: "flex flex-wrap items-center justify-between gap-2"
+                                  }),
+                              explainer
+                            ]
+                          }));
+          }
+          break;
       
     }
   }
@@ -222,52 +220,27 @@ function EventAutoJoinToggle(props) {
             children: stoppedBecause(match$6),
             className: "text-sm text-red-600 dark:text-red-400"
           }) : null;
-    var other = a.elsewhereEvent;
     return card(JsxRuntime.jsxs(JsxRuntime.Fragment, {
                     children: [
                       tmp,
-                      other !== undefined ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                              children: [
-                                JsxRuntime.jsxs("p", {
-                                      children: [
-                                        t`Auto-join is on for` + " ",
-                                        JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                                              to: "/events/" + other.id,
-                                              children: Core__Option.getOr(other.title, t`another session`),
-                                              className: settingsLink
-                                            }),
-                                        ". " + t`It can watch one session at a time.`
-                                      ],
-                                      className: "text-sm text-gray-700 dark:text-gray-300"
-                                    }),
-                                JsxRuntime.jsx("button", {
-                                      children: t`Move auto-join here`,
-                                      className: button,
-                                      disabled: saving,
-                                      type: "button",
-                                      onClick: (function (param) {
-                                          set(true, true);
-                                        })
-                                    })
-                              ]
-                            }) : JsxRuntime.jsxs("div", {
-                              children: [
-                                JsxRuntime.jsx("p", {
-                                      children: t`You're on the waitlist.`,
-                                      className: "text-sm font-medium text-gray-900 dark:text-gray-100"
-                                    }),
-                                JsxRuntime.jsx("button", {
-                                      children: t`Turn on auto-join`,
-                                      className: button,
-                                      disabled: saving,
-                                      type: "button",
-                                      onClick: (function (param) {
-                                          set(true, false);
-                                        })
-                                    })
-                              ],
-                              className: "flex flex-wrap items-center justify-between gap-2"
-                            }),
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("p", {
+                                    children: t`You're on the waitlist.`,
+                                    className: "text-sm font-medium text-gray-900 dark:text-gray-100"
+                                  }),
+                              JsxRuntime.jsx("button", {
+                                    children: t`Turn on auto-join`,
+                                    className: button,
+                                    disabled: saving,
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        set(true);
+                                      })
+                                  })
+                            ],
+                            className: "flex flex-wrap items-center justify-between gap-2"
+                          }),
                       explainer
                     ]
                   }));

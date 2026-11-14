@@ -33,21 +33,19 @@ var Utils = {
   autoJoinStatus_fromString: autoJoinStatus_fromString
 };
 
-var node = ((function(){
-var v0 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
-};
-return {
+var node = {
   "argumentDefinitions": [],
   "kind": "Fragment",
   "metadata": null,
   "name": "EventAutoJoinToggle_event",
   "selections": [
-    (v0/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "id",
+      "storageKey": null
+    },
     {
       "alias": null,
       "args": null,
@@ -83,25 +81,6 @@ return {
           "kind": "ScalarField",
           "name": "error",
           "storageKey": null
-        },
-        {
-          "alias": null,
-          "args": null,
-          "concreteType": "Event",
-          "kind": "LinkedField",
-          "name": "elsewhereEvent",
-          "plural": false,
-          "selections": [
-            (v0/*: any*/),
-            {
-              "alias": null,
-              "args": null,
-              "kind": "ScalarField",
-              "name": "title",
-              "storageKey": null
-            }
-          ],
-          "storageKey": null
         }
       ],
       "storageKey": null
@@ -110,7 +89,6 @@ return {
   "type": "Event",
   "abstractKey": null
 };
-})());
 
 export {
   Types ,
@@ -118,4 +96,4 @@ export {
   Utils ,
   node ,
 }
-/* node Not a pure module */
+/* RescriptRelay Not a pure module */

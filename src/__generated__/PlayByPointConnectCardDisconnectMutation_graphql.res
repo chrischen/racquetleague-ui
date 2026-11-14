@@ -220,8 +220,8 @@ return {
                     "args": null,
                     "concreteType": "Event",
                     "kind": "LinkedField",
-                    "name": "autoJoinEvent",
-                    "plural": false,
+                    "name": "autoJoinEvents",
+                    "plural": true,
                     "selections": [
                       (v1/*: any*/),
                       {
@@ -261,12 +261,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "c92a4c5b1a4d9b878af83b261b740ae9",
+    "cacheID": "074e4b68d1ac5fe8f10db219bb92b2d0",
     "id": null,
     "metadata": {},
     "name": "PlayByPointConnectCardDisconnectMutation",
     "operationKind": "mutation",
-    "text": "mutation PlayByPointConnectCardDisconnectMutation {\n  disconnectPlayByPoint {\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvent {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
+    "text": "mutation PlayByPointConnectCardDisconnectMutation {\n  disconnectPlayByPoint {\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
   }
 };
 })() `)

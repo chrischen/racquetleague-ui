@@ -4,9 +4,9 @@
    They give its email and password; the server seals the password and a
    worker signs in with it to check it (Pending, then Active or
    NeedsReauth), keeps their Picklr schedule in their events, and accepts a
-   place for the one waitlisted session they turn auto-join on for (from the
-   event's page). While the link is being checked the card asks again every
-   few seconds. Each mutation returns the viewer, which Relay writes onto
+   place on the waitlisted sessions they turn auto-join on for (from each
+   event's page), listed here. While the link is being checked the card
+   asks again every few seconds. Each mutation returns the viewer, which Relay writes onto
    this User record.
 
    Hidden unless the PlayByPointLink feature is turned on for the viewer, or
@@ -22,7 +22,7 @@ module Fragment = %relay(`
       email
       lastSyncedAt
       error
-      autoJoinEvent {
+      autoJoinEvents {
         id
         title
         startDate
@@ -238,7 +238,7 @@ let make = (~user) => {
           | None =>
             <>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {t`Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership.`}
+                {t`Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership.`}
               </p>
               {form(~prefill=None, ~submitLabel=t`Link`)}
             </>
@@ -316,32 +316,42 @@ let make = (~user) => {
                 </p>
               | _ => React.null
               }}
-              {switch (l.status, l.autoJoinEvent) {
-              | (Active, Some(event)) =>
-                <p className="text-sm text-gray-700 dark:text-gray-300">
-                  {(ts`Auto-join is on for` ++ " ")->React.string}
-                  <LangProvider.Router.Link
-                    to={"/events/" ++ event.id}
-                    className="font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
-                    {event.title->Option.getOr(ts`an event`)->React.string}
-                  </LangProvider.Router.Link>
-                  {event.startDate
-                  ->Option.map(startDate =>
-                    <>
-                      {" · "->React.string}
-                      <ReactIntl.FormattedDate
-                        value={startDate->Util.Datetime.toDate}
-                        weekday=#short
-                        month=#short
-                        day=#numeric
-                        hour=#numeric
-                        minute=#"2-digit"
-                        timeZone=?event.timezone
-                      />
-                    </>
-                  )
-                  ->Option.getOr(React.null)}
-                </p>
+              {switch (l.status, l.autoJoinEvents) {
+              | (Active, events) if events->Array.length > 0 =>
+                <div className="space-y-1">
+                  <p className="text-sm text-gray-700 dark:text-gray-300">
+                    {t`Auto-join is on for these sessions:`}
+                  </p>
+                  <ul className="space-y-1">
+                    {events
+                    ->Array.map(event =>
+                      <li key=event.id className="text-sm text-gray-700 dark:text-gray-300">
+                        <LangProvider.Router.Link
+                          to={"/events/" ++ event.id}
+                          className="font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
+                          {event.title->Option.getOr(ts`an event`)->React.string}
+                        </LangProvider.Router.Link>
+                        {event.startDate
+                        ->Option.map(startDate =>
+                          <>
+                            {" · "->React.string}
+                            <ReactIntl.FormattedDate
+                              value={startDate->Util.Datetime.toDate}
+                              weekday=#short
+                              month=#short
+                              day=#numeric
+                              hour=#numeric
+                              minute=#"2-digit"
+                              timeZone=?event.timezone
+                            />
+                          </>
+                        )
+                        ->Option.getOr(React.null)}
+                      </li>
+                    )
+                    ->React.array}
+                  </ul>
+                </div>
               | _ => React.null
               }}
               {switch l.status {

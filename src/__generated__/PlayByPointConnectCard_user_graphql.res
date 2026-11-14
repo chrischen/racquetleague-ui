@@ -4,14 +4,14 @@
 module Types = {
   @@warning("-30")
 
-  type rec fragment_playByPointLink_autoJoinEvent = {
+  type rec fragment_playByPointLink_autoJoinEvents = {
     @live id: string,
     startDate: option<Util.Datetime.t>,
     timezone: option<string>,
     title: option<string>,
   }
   and fragment_playByPointLink = {
-    autoJoinEvent: option<fragment_playByPointLink_autoJoinEvent>,
+    autoJoinEvents: array<fragment_playByPointLink_autoJoinEvents>,
     email: string,
     error: option<string>,
     lastSyncedAt: option<Util.Datetime.t>,
@@ -29,7 +29,7 @@ module Internal = {
   type fragmentRaw
   @live
   let fragmentConverter: Js.Dict.t<Js.Dict.t<Js.Dict.t<string>>> = %raw(
-    json`{"__root":{"playByPointLink_lastSyncedAt":{"c":"Util.Datetime"},"playByPointLink_autoJoinEvent_startDate":{"c":"Util.Datetime"}}}`
+    json`{"__root":{"playByPointLink_lastSyncedAt":{"c":"Util.Datetime"},"playByPointLink_autoJoinEvents_startDate":{"c":"Util.Datetime"}}}`
   )
   @live
   let fragmentConverterMap = {
@@ -164,8 +164,8 @@ return {
           "args": null,
           "concreteType": "Event",
           "kind": "LinkedField",
-          "name": "autoJoinEvent",
-          "plural": false,
+          "name": "autoJoinEvents",
+          "plural": true,
           "selections": [
             (v0/*: any*/),
             {

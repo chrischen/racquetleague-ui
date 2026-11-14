@@ -841,11 +841,8 @@ type EventAutoJoin {
   """
   available: Boolean!
 
-  """
-  Another event that holds the viewer's one auto-join. Turning it on here
-   needs `move`.
-  """
-  elsewhereEvent: Event
+  """Always null: auto-join can be on for any number of events."""
+  elsewhereEvent: Event @deprecated(reason: "Auto-join is no longer limited to one event.")
 
   """
   Why it stopped, as an error code: NOT_FREE (the viewer's membership
@@ -870,7 +867,7 @@ type EventAutoJoinResult implements HasErrors {
   """The event, whose `viewerAutoJoin` shows the change."""
   event: Event
 
-  """The viewer, whose `playByPointLink.autoJoinEvent` shows it."""
+  """The viewer, whose `playByPointLink.autoJoinEvents` shows it."""
   viewer: User
 }
 
@@ -1821,17 +1818,17 @@ type Mutation {
   setAvailabilityDays(input: SetAvailabilityDaysInput!): SetAvailabilityDaysResult!
 
   """
-  Turn auto-join on or off for one waitlisted Picklr session: when Picklr
-   offers the viewer the place (the Accept button on their waitlist entry),
-   pkuru accepts it at once, and only if the session is free with their
+  Turn auto-join on or off for one waitlisted Picklr session, leaving the
+   viewer's other sessions as they are. When Picklr's "Waitlist Available"
+   email for it reaches pkuru (at any pkuru address, forwarded by the viewer
+   or sent on by their mailbox), pkuru opens the session as the viewer and
+   accepts the place at once, only if the session is free with their
    membership (otherwise the watch stops with NOT_FREE, see
-   `viewerAutoJoin.error`). Only one event at a time: with another on,
-   this fails with AUTO_JOIN_ALREADY_ACTIVE unless `move` switches it here
-   (never while the other's place is being accepted: AUTO_JOIN_BUSY). Other
-   error codes: NOT_AVAILABLE (turning it on when PlayByPoint linking isn't
-   turned on for the viewer; turning it off always works), NOT_LINKED,
-   LINK_NOT_ACTIVE, NOT_PICKLR_SESSION, NOT_WAITLISTED, EVENT_STARTED,
-   NOT_FOUND, INVALID_EVENT, NOT_LOGGED_IN.
+   `viewerAutoJoin.error`). Without that email nothing happens: the session
+   is not checked in the meantime. Error codes: NOT_AVAILABLE (turning it on
+   when PlayByPoint linking isn't turned on for the viewer; turning it off
+   always works), NOT_LINKED, LINK_NOT_ACTIVE, NOT_PICKLR_SESSION,
+   NOT_WAITLISTED, EVENT_STARTED, NOT_FOUND, INVALID_EVENT, NOT_LOGGED_IN.
   """
   setEventAutoJoin(input: SetEventAutoJoinInput!): EventAutoJoinResult!
   setMembershipAdmin(input: SetMembershipAdminInput!): SetMembershipAdminResult!
@@ -2029,8 +2026,11 @@ type Payment {
 
 """The viewer's linked PlayByPoint account (Picklr)."""
 type PlayByPointLink {
-  """The one event whose waitlist auto-join is watching, if any."""
-  autoJoinEvent: Event
+  """The soonest of `autoJoinEvents`."""
+  autoJoinEvent: Event @deprecated(reason: "Auto-join can be on for several events: use autoJoinEvents.")
+
+  """The events whose waitlists auto-join is on for, soonest first."""
+  autoJoinEvents: [Event!]!
 
   """The email the account signs in with."""
   email: String!
@@ -2389,8 +2389,8 @@ input SetEventAutoJoinInput {
   enabled: Boolean!
   eventId: ID!
 
-  """Switch auto-join here from the event that holds it."""
-  move: Boolean
+  """Ignored: auto-join can be on for any number of events."""
+  move: Boolean @deprecated(reason: "Auto-join is no longer limited to one event.")
 }
 
 """

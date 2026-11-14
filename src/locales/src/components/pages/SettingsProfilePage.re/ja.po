@@ -755,10 +755,6 @@ msgid "Signing in to PlayByPoint to check your details…"
 msgstr "PlayByPointにサインインして確認しています…"
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Auto-join is on for"
-msgstr "自動参加がオンになっています:"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
 msgid "an event"
 msgstr "イベント"
 
@@ -803,5 +799,9 @@ msgid "Your password and session are deleted and auto-join stops. Events already
 msgstr "パスワードとセッションは削除され、自動参加は停止します。同期済みのイベントはリストに残ります。"
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership."
-msgstr "Picklr東京豊洲の予約に使っているPlayByPointアカウントを連携します。pkuruがあなたとしてサインインし、Picklrの予約・プログラム・キャンセル待ちをイベントに反映します。選んだキャンセル待ちに空きが出た瞬間、ご利用のメンバーシップで無料のセッションであれば、代わりに参加を確定することもできます。"
+msgid "Auto-join is on for these sessions:"
+msgstr "自動参加がオンになっているセッション:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "Picklr東京豊洲の予約に使っているPlayByPointアカウントを連携します。pkuruがあなたとしてサインインし、Picklrの予約・プログラム・キャンセル待ちをイベントに反映します。選んだキャンセル待ちに空きが出たとPicklrからメールが届くと、ご利用のメンバーシップで無料のセッションであれば、代わりに参加を確定することもできます。"

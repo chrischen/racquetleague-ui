@@ -173,8 +173,8 @@ return {
                     "args": null,
                     "concreteType": "Event",
                     "kind": "LinkedField",
-                    "name": "autoJoinEvent",
-                    "plural": false,
+                    "name": "autoJoinEvents",
+                    "plural": true,
                     "selections": [
                       (v3/*: any*/),
                       {
@@ -214,12 +214,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "7c4ffb59d0c34a4e99559c6cddc65533",
+    "cacheID": "b8bb24025b9a4ad89e246fe54e35ab88",
     "id": null,
     "metadata": {},
     "name": "PlayByPointConnectCardRefetchQuery",
     "operationKind": "query",
-    "text": "query PlayByPointConnectCardRefetchQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...PlayByPointConnectCard_user\n    id\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvent {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
+    "text": "query PlayByPointConnectCardRefetchQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...PlayByPointConnectCard_user\n    id\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
   }
 };
 })());

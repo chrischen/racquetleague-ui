@@ -424,34 +424,47 @@ function PlayByPointConnectCard(props) {
                         tmp$2 = null;
                       }
                       var match$4 = link.status;
-                      var match$5 = link.autoJoinEvent;
+                      var match$5 = link.autoJoinEvents;
                       var tmp$3;
-                      tmp$3 = (match$4 === "NeedsReauth" || match$4 === "Disabled" || match$4 === "Active" || match$4 === "Pending") && match$4 === "Active" && match$5 !== undefined ? JsxRuntime.jsxs("p", {
+                      tmp$3 = (match$4 === "NeedsReauth" || match$4 === "Disabled" || match$4 === "Active" || match$4 === "Pending") && match$4 === "Active" && match$5.length > 0 ? JsxRuntime.jsxs("div", {
                               children: [
-                                t`Auto-join is on for` + " ",
-                                JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                                      to: "/events/" + match$5.id,
-                                      children: Core__Option.getOr(match$5.title, t`an event`),
-                                      className: "font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                JsxRuntime.jsx("p", {
+                                      children: t`Auto-join is on for these sessions:`,
+                                      className: "text-sm text-gray-700 dark:text-gray-300"
                                     }),
-                                Core__Option.getOr(Core__Option.map(match$5.startDate, (function (startDate) {
-                                            return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                JsxRuntime.jsx("ul", {
+                                      children: match$5.map(function ($$event) {
+                                            return JsxRuntime.jsxs("li", {
                                                         children: [
-                                                          " · ",
-                                                          JsxRuntime.jsx(ReactIntl.FormattedDate, {
-                                                                value: Util.Datetime.toDate(startDate),
-                                                                timeZone: match$5.timezone,
-                                                                weekday: "short",
-                                                                month: "short",
-                                                                day: "numeric",
-                                                                hour: "numeric",
-                                                                minute: "2-digit"
-                                                              })
-                                                        ]
-                                                      });
-                                          })), null)
+                                                          JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                                                                to: "/events/" + $$event.id,
+                                                                children: Core__Option.getOr($$event.title, t`an event`),
+                                                                className: "font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                                              }),
+                                                          Core__Option.getOr(Core__Option.map($$event.startDate, (function (startDate) {
+                                                                      return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                                                  children: [
+                                                                                    " · ",
+                                                                                    JsxRuntime.jsx(ReactIntl.FormattedDate, {
+                                                                                          value: Util.Datetime.toDate(startDate),
+                                                                                          timeZone: $$event.timezone,
+                                                                                          weekday: "short",
+                                                                                          month: "short",
+                                                                                          day: "numeric",
+                                                                                          hour: "numeric",
+                                                                                          minute: "2-digit"
+                                                                                        })
+                                                                                  ]
+                                                                                });
+                                                                    })), null)
+                                                        ],
+                                                        className: "text-sm text-gray-700 dark:text-gray-300"
+                                                      }, $$event.id);
+                                          }),
+                                      className: "space-y-1"
+                                    })
                               ],
-                              className: "text-sm text-gray-700 dark:text-gray-300"
+                              className: "space-y-1"
                             }) : null;
                       var match$6 = link.status;
                       var tmp$4;
@@ -542,7 +555,7 @@ function PlayByPointConnectCard(props) {
                       tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
                             children: [
                               JsxRuntime.jsx("p", {
-                                    children: t`Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership.`,
+                                    children: t`Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership.`,
                                     className: "text-sm text-gray-600 dark:text-gray-400"
                                   }),
                               form(undefined, t`Link`)

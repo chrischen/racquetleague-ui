@@ -749,10 +749,6 @@ msgid "Signing in to PlayByPoint to check your details…"
 msgstr "Đang đăng nhập PlayByPoint để kiểm tra thông tin của bạn…"
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Auto-join is on for"
-msgstr "Tự động tham gia đang bật cho"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
 msgid "an event"
 msgstr "một sự kiện"
 
@@ -797,5 +793,9 @@ msgid "Your password and session are deleted and auto-join stops. Events already
 msgstr "Mật khẩu và phiên đăng nhập của bạn sẽ bị xóa, tự động tham gia sẽ dừng. Các sự kiện đã đồng bộ vẫn ở trong danh sách của bạn."
 
 #: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you the moment one opens on a waitlist you choose, if the session is free with your membership."
-msgstr "Liên kết tài khoản PlayByPoint bạn dùng để đặt chỗ ở Picklr Tokyo Toyosu. pkuru sẽ đăng nhập thay bạn để đưa lịch đặt, chương trình và danh sách chờ trên Picklr vào sự kiện của bạn, và có thể nhận chỗ cho bạn ngay khi có chỗ trống trong danh sách chờ bạn chọn, nếu buổi đó miễn phí với gói thành viên của bạn."
+msgid "Auto-join is on for these sessions:"
+msgstr "Tự động tham gia đang bật cho các buổi này:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "Liên kết tài khoản PlayByPoint bạn dùng để đặt chỗ ở Picklr Tokyo Toyosu. pkuru sẽ đăng nhập thay bạn để đưa lịch đặt, chương trình và danh sách chờ trên Picklr vào sự kiện của bạn, và có thể nhận chỗ cho bạn trong các danh sách chờ bạn chọn khi Picklr gửi email báo có chỗ trống, nếu buổi đó miễn phí với gói thành viên của bạn."

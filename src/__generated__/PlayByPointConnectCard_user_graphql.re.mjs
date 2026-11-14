@@ -7,7 +7,7 @@ import * as PlayByPointConnectCardRefetchQuery_graphql from "./PlayByPointConnec
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"playByPointLink_lastSyncedAt":{"c":"Util.Datetime"},"playByPointLink_autoJoinEvent_startDate":{"c":"Util.Datetime"}}};
+var fragmentConverter = {"__root":{"playByPointLink_lastSyncedAt":{"c":"Util.Datetime"},"playByPointLink_autoJoinEvents_startDate":{"c":"Util.Datetime"}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -128,8 +128,8 @@ return {
           "args": null,
           "concreteType": "Event",
           "kind": "LinkedField",
-          "name": "autoJoinEvent",
-          "plural": false,
+          "name": "autoJoinEvents",
+          "plural": true,
           "selections": [
             (v0/*: any*/),
             {

@@ -1,12 +1,13 @@
 %%raw("import { t } from '@lingui/macro'")
 
-/* Auto-join on a Picklr session the viewer is waitlisted for: pkuru accepts
-   a spot for them on Picklr the moment one opens, only ever one that is free
-   with their membership (the worker checks, and stops with NOT_FREE). An
-   account watches one session at a time; another session holding it can be
-   moved here. Shows nothing unless it applies: the API checks the event
-   before the link, so NOT_LINKED means a waitlisted viewer who could link
-   their account. A watch that stopped says why (`error`). */
+/* Auto-join on a Picklr session the viewer is waitlisted for: when Picklr's
+   "Waitlist Available" email reaches pkuru, pkuru accepts the spot for them
+   on Picklr, only ever one that is free with their membership (the worker
+   checks, and stops with NOT_FREE). Without that email nothing happens, so
+   the explainer asks them to forward Picklr's emails. It can be on for any
+   number of sessions. Shows nothing unless it applies: the API checks the
+   event before the link, so NOT_LINKED means a waitlisted viewer who could
+   link their account. A watch that stopped says why (`error`). */
 
 module Fragment = %relay(`
   fragment EventAutoJoinToggle_event on Event {
@@ -16,10 +17,6 @@ module Fragment = %relay(`
       unavailableReason
       status
       error
-      elsewhereEvent {
-        id
-        title
-      }
     }
   }
 `)
@@ -54,18 +51,16 @@ let make = (~event) => {
 
   let errorCopy = (code: string) =>
     switch code {
-    | "AUTO_JOIN_ALREADY_ACTIVE" => ts`Auto-join is already on for another session.`
-    | "AUTO_JOIN_BUSY" => ts`A spot is being accepted on your other session right now. Try again in a minute.`
     | "NOT_WAITLISTED" => ts`You're no longer on this session's waitlist.`
     | "EVENT_STARTED" => ts`This session has already started.`
     | "LINK_NOT_ACTIVE" => ts`Your PlayByPoint account needs to be linked again first.`
     | _ => ts`Something went wrong. Please try again.`
     }
 
-  let set = (~enabled, ~move) => {
+  let set = (~enabled) => {
     setFailure(_ => None)
     commit(
-      ~variables={input: {eventId: data.id, enabled, move}},
+      ~variables={input: {eventId: data.id, enabled}},
       ~onCompleted=(res, _) =>
         switch res.setEventAutoJoin.errors
         ->Option.flatMap(errs => errs->Array.get(0))
@@ -93,7 +88,7 @@ let make = (~event) => {
 
   let explainer =
     <p className="text-xs text-gray-500 dark:text-gray-400">
-      {t`pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged.`}
+      {t`When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged.`}
     </p>
 
   /* Why the last watch on this session stopped, when it didn't stop
@@ -126,7 +121,10 @@ let make = (~event) => {
           {t`The session started before a spot opened.`}
         </p>,
       )
-    | (Some(Watching), _, _) =>
+    /* Only while still waitlisted: nothing reads the session between
+       emails, so a spot taken another way (by hand, or approved on Picklr)
+       leaves its watch on until the session starts. */
+    | (Some(Watching), true, _) =>
       card(
         <>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -136,7 +134,7 @@ let make = (~event) => {
             <button
               type_="button"
               disabled=saving
-              onClick={_ => set(~enabled=false, ~move=false)}
+              onClick={_ => set(~enabled=false)}
               className=quietButton>
               {t`Turn off`}
             </button>
@@ -164,38 +162,18 @@ let make = (~event) => {
             <p className="text-sm text-red-600 dark:text-red-400"> {stoppedBecause(code)->React.string} </p>
           | _ => React.null
           }}
-          {switch a.elsewhereEvent {
-          | Some(other) =>
-            <>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
-                {(ts`Auto-join is on for` ++ " ")->React.string}
-                <LangProvider.Router.Link to={"/events/" ++ other.id} className=settingsLink>
-                  {other.title->Option.getOr(ts`another session`)->React.string}
-                </LangProvider.Router.Link>
-                {(". " ++ ts`It can watch one session at a time.`)->React.string}
-              </p>
-              <button
-                type_="button"
-                disabled=saving
-                onClick={_ => set(~enabled=true, ~move=true)}
-                className=button>
-                {t`Move auto-join here`}
-              </button>
-            </>
-          | None =>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                {t`You're on the waitlist.`}
-              </p>
-              <button
-                type_="button"
-                disabled=saving
-                onClick={_ => set(~enabled=true, ~move=false)}
-                className=button>
-                {t`Turn on auto-join`}
-              </button>
-            </div>
-          }}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+              {t`You're on the waitlist.`}
+            </p>
+            <button
+              type_="button"
+              disabled=saving
+              onClick={_ => set(~enabled=true)}
+              className=button>
+              {t`Turn on auto-join`}
+            </button>
+          </div>
           explainer
         </>,
       )

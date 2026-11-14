@@ -237,8 +237,8 @@ return {
                     "args": null,
                     "concreteType": "Event",
                     "kind": "LinkedField",
-                    "name": "autoJoinEvent",
-                    "plural": false,
+                    "name": "autoJoinEvents",
+                    "plural": true,
                     "selections": [
                       (v3/*: any*/),
                       {
@@ -278,12 +278,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "7da421b62692e56ad4b7fca5da1510f7",
+    "cacheID": "2ac1b44a6a3e1e77f86682191b7dc004",
     "id": null,
     "metadata": {},
     "name": "PlayByPointConnectCardConnectMutation",
     "operationKind": "mutation",
-    "text": "mutation PlayByPointConnectCardConnectMutation(\n  $input: ConnectPlayByPointInput!\n) {\n  connectPlayByPoint(input: $input) {\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvent {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
+    "text": "mutation PlayByPointConnectCardConnectMutation(\n  $input: ConnectPlayByPointInput!\n) {\n  connectPlayByPoint(input: $input) {\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
   }
 };
 })() `)

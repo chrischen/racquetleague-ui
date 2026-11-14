@@ -92,13 +92,6 @@ v5 = {
   "kind": "ScalarField",
   "name": "error",
   "storageKey": null
-},
-v6 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "title",
-  "storageKey": null
 };
 return {
   "fragment": {
@@ -201,20 +194,7 @@ return {
                     "storageKey": null
                   },
                   (v4/*: any*/),
-                  (v5/*: any*/),
-                  {
-                    "alias": null,
-                    "args": null,
-                    "concreteType": "Event",
-                    "kind": "LinkedField",
-                    "name": "elsewhereEvent",
-                    "plural": false,
-                    "selections": [
-                      (v3/*: any*/),
-                      (v6/*: any*/)
-                    ],
-                    "storageKey": null
-                  }
+                  (v5/*: any*/)
                 ],
                 "storageKey": null
               }
@@ -266,11 +246,17 @@ return {
                     "args": null,
                     "concreteType": "Event",
                     "kind": "LinkedField",
-                    "name": "autoJoinEvent",
-                    "plural": false,
+                    "name": "autoJoinEvents",
+                    "plural": true,
                     "selections": [
                       (v3/*: any*/),
-                      (v6/*: any*/),
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "title",
+                        "storageKey": null
+                      },
                       {
                         "alias": null,
                         "args": null,
@@ -301,12 +287,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "3fb62d2ca7169edd72848eb8ddfd6e7b",
+    "cacheID": "5a254e4e827e103ea3206201ec48f95c",
     "id": null,
     "metadata": {},
     "name": "EventAutoJoinToggleMutation",
     "operationKind": "mutation",
-    "text": "mutation EventAutoJoinToggleMutation(\n  $input: SetEventAutoJoinInput!\n) {\n  setEventAutoJoin(input: $input) {\n    event {\n      ...EventAutoJoinToggle_event\n      id\n    }\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment EventAutoJoinToggle_event on Event {\n  id\n  viewerAutoJoin {\n    available\n    unavailableReason\n    status\n    error\n    elsewhereEvent {\n      id\n      title\n    }\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvent {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
+    "text": "mutation EventAutoJoinToggleMutation(\n  $input: SetEventAutoJoinInput!\n) {\n  setEventAutoJoin(input: $input) {\n    event {\n      ...EventAutoJoinToggle_event\n      id\n    }\n    viewer {\n      ...PlayByPointConnectCard_user\n      id\n    }\n    errors {\n      message\n    }\n  }\n}\n\nfragment EventAutoJoinToggle_event on Event {\n  id\n  viewerAutoJoin {\n    available\n    unavailableReason\n    status\n    error\n  }\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n"
   }
 };
 })());

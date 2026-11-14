@@ -2469,14 +2469,6 @@ msgstr ""
 #~ msgstr "あなたの参加登録は管理者の承認待ちです"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is already on for another session."
-msgstr "自動参加はすでに別のセッションでオンになっています。"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "A spot is being accepted on your other session right now. Try again in a minute."
-msgstr "もう一方のセッションで今まさに空き枠を確定しています。1分ほどしてからもう一度お試しください。"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "This session has already started."
 msgstr "このセッションはすでに始まっています。"
 
@@ -2505,22 +2497,6 @@ msgid "Turn off"
 msgstr "オフにする"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is on for"
-msgstr "自動参加がオンになっています:"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "another session"
-msgstr "別のセッション"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "It can watch one session at a time."
-msgstr "自動参加は一度に1つのセッションのみです。"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Move auto-join here"
-msgstr "自動参加をこちらに切り替える"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "You're on the waitlist."
 msgstr "キャンセル待ちに登録されています。"
 
@@ -2545,10 +2521,6 @@ msgid "Link PlayByPoint"
 msgstr "PlayByPointを連携"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
-msgstr "空きが出た瞬間に、pkuruがPicklrで代わりに参加を確定します。対象はメンバーシップで無料になるセッションのみなので、料金が発生することはありません。"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
 msgstr "自動参加を停止しました：PlayByPointでパスワードが承認されませんでした。設定からアカウントを再連携してください。"
 
@@ -2571,3 +2543,7 @@ msgstr "自動参加を停止しました。"
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "The session started before a spot opened."
 msgstr "空きが出る前にセッションが始まりました。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "Picklrから空きが出たというメールが届くと、pkuruがすぐに代わりに参加を確定します。そのメールがpkuruに届くよう、Picklrからのメールをpkuruへ自動転送するよう設定してください（クラブの転送用アドレスでも構いません）。対象はメンバーシップで無料になるセッションのみなので、料金が発生することはありません。"

@@ -4,13 +4,8 @@
 module Types = {
   @@warning("-30")
 
-  type rec fragment_viewerAutoJoin_elsewhereEvent = {
-    @live id: string,
-    title: option<string>,
-  }
-  and fragment_viewerAutoJoin = {
+  type rec fragment_viewerAutoJoin = {
     available: bool,
-    elsewhereEvent: option<fragment_viewerAutoJoin_elsewhereEvent>,
     error: option<string>,
     status: option<RelaySchemaAssets_graphql.enum_AutoJoinStatus>,
     unavailableReason: option<string>,
@@ -67,21 +62,19 @@ type relayOperationNode
 type operationType = RescriptRelay.fragmentNode<relayOperationNode>
 
 
-let node: operationType = %raw(json` (function(){
-var v0 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
-};
-return {
+let node: operationType = %raw(json` {
   "argumentDefinitions": [],
   "kind": "Fragment",
   "metadata": null,
   "name": "EventAutoJoinToggle_event",
   "selections": [
-    (v0/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "id",
+      "storageKey": null
+    },
     {
       "alias": null,
       "args": null,
@@ -117,25 +110,6 @@ return {
           "kind": "ScalarField",
           "name": "error",
           "storageKey": null
-        },
-        {
-          "alias": null,
-          "args": null,
-          "concreteType": "Event",
-          "kind": "LinkedField",
-          "name": "elsewhereEvent",
-          "plural": false,
-          "selections": [
-            (v0/*: any*/),
-            {
-              "alias": null,
-              "args": null,
-              "kind": "ScalarField",
-              "name": "title",
-              "storageKey": null
-            }
-          ],
-          "storageKey": null
         }
       ],
       "storageKey": null
@@ -143,6 +117,5 @@ return {
   ],
   "type": "Event",
   "abstractKey": null
-};
-})() `)
+} `)
 

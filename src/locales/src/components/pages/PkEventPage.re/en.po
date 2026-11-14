@@ -2191,14 +2191,6 @@ msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't
 msgstr ""
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is already on for another session."
-msgstr "Auto-join is already on for another session."
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "A spot is being accepted on your other session right now. Try again in a minute."
-msgstr "A spot is being accepted on your other session right now. Try again in a minute."
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "This session has already started."
 msgstr "This session has already started."
 
@@ -2227,22 +2219,6 @@ msgid "Turn off"
 msgstr "Turn off"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Auto-join is on for"
-msgstr "Auto-join is on for"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "another session"
-msgstr "another session"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "It can watch one session at a time."
-msgstr "It can watch one session at a time."
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "Move auto-join here"
-msgstr "Move auto-join here"
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "You're on the waitlist."
 msgstr "You're on the waitlist."
 
@@ -2267,10 +2243,6 @@ msgid "Link PlayByPoint"
 msgstr "Link PlayByPoint"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
-msgid "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
-msgstr "pkuru accepts a spot for you on Picklr the moment one opens. It only takes spots that are free with your membership, so you're never charged."
-
-#: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
 msgstr "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
 
@@ -2293,3 +2265,7 @@ msgstr "Auto-join stopped."
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "The session started before a spot opened."
 msgstr "The session started before a spot opened."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
