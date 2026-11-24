@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as Layout from "../shared/Layout.re.mjs";
 import * as StaticDoc from "../molecules/StaticDoc.re.mjs";
+import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
@@ -28,21 +29,55 @@ function ts(prim0, prim1) {
 
 var noticesUrl = "/pickle-tails/NOTICES.txt";
 
-function LicencesPage$Package(props) {
+function LicencesPage$Model(props) {
+  var __children = props.children;
+  var children = __children !== undefined ? Caml_option.valFromOption(__children) : null;
   return JsxRuntime.jsxs(StaticDoc.Li.make, {
               children: [
+                JsxRuntime.jsx("strong", {
+                      children: props.role
+                    }),
+                ": ",
                 JsxRuntime.jsx(StaticDoc.A.make, {
                       href: props.href,
                       children: props.name
                     }),
-                " — " + props.licence
+                " — " + props.licence + ", " + props.copyright + ". ",
+                children
               ]
             });
 }
 
-var Package = {
-  make: LicencesPage$Package
+var Model = {
+  make: LicencesPage$Model
 };
+
+var courtData = [
+  [
+    "Pickleball Court (Hughs Workspace)",
+    "https://universe.roboflow.com/hughs-workspace-plw3g/pickleball-court-cfyv4"
+  ],
+  [
+    "Pickleball Court (nigh-workspace)",
+    "https://universe.roboflow.com/nigh-workspace/pickleball-court-vhpgp"
+  ],
+  [
+    "BadmintonC (himani-jain)",
+    "https://universe.roboflow.com/himani-jain/badmintonc"
+  ],
+  [
+    "badminton court dataset (badminton-court)",
+    "https://universe.roboflow.com/badminton-court/badminton-court-dataset"
+  ],
+  [
+    "Badminton-Keys (Gerdos Computer Vision Games)",
+    "https://universe.roboflow.com/gerdos-computer-vision-games/badminton-keys"
+  ],
+  [
+    "Badminton Court Keypoint Dataset (lucycici)",
+    "https://universe.roboflow.com/lucycici/badminton-court-keypoint-dataset-18aki"
+  ]
+];
 
 function LicencesPage(props) {
   var match = React.useState(function () {
@@ -76,163 +111,85 @@ function LicencesPage(props) {
                                       children: t`Pickle Tails third-party notices`
                                     }),
                                 JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences.`
+                                      children: t`Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page.`
                                     }),
                                 JsxRuntime.jsx(StaticDoc.H2.make, {
-                                      children: t`Models and training data`
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: JsxRuntime.jsx("strong", {
-                                            children: t`Ball detector`
-                                          })
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage.`
+                                      children: t`Models`
                                     }),
                                 JsxRuntime.jsxs(StaticDoc.Ul.make, {
                                       children: [
-                                        JsxRuntime.jsx(LicencesPage$Package, {
+                                        JsxRuntime.jsx(LicencesPage$Model, {
+                                              role: t`Ball detector`,
                                               name: "BlurBall",
-                                              licence: "MIT",
-                                              href: "https://github.com/cogsys-tuebingen/blurball"
+                                              href: "https://github.com/cogsys-tuebingen/blurball",
+                                              licence: "MIT License",
+                                              copyright: "Copyright (c) 2023 NTT Communications Corporation"
                                             }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "HRNet",
-                                              licence: "MIT",
-                                              href: "https://github.com/HRNet/deep-high-resolution-net.pytorch"
+                                        JsxRuntime.jsx(LicencesPage$Model, {
+                                              role: t`Player detector`,
+                                              name: "RTMDet-Ins (MMDetection)",
+                                              href: "https://github.com/open-mmlab/mmdetection",
+                                              licence: "Apache License 2.0",
+                                              copyright: "Copyright 2018-2023 OpenMMLab",
+                                              children: Caml_option.some(t`Its weights are converted to Core ML.`)
+                                            }),
+                                        JsxRuntime.jsxs(LicencesPage$Model, {
+                                              role: t`Court detector`,
+                                              name: "torchvision ResNet-34",
+                                              href: "https://github.com/pytorch/vision",
+                                              licence: "BSD 3-Clause License",
+                                              copyright: "Copyright (c) Soumith Chintala 2016",
+                                              children: [
+                                                t`Its training data includes these Roboflow Universe datasets, under`,
+                                                " ",
+                                                JsxRuntime.jsx(StaticDoc.A.make, {
+                                                      href: "https://creativecommons.org/licenses/by/4.0/",
+                                                      children: "CC BY 4.0"
+                                                    }),
+                                                ": ",
+                                                courtData.map(function (param, i) {
+                                                      var href = param[1];
+                                                      return JsxRuntime.jsxs(React.Fragment, {
+                                                                  children: [
+                                                                    i > 0 ? ", " : "",
+                                                                    JsxRuntime.jsx(StaticDoc.A.make, {
+                                                                          href: href,
+                                                                          children: param[0]
+                                                                        })
+                                                                  ]
+                                                                }, href);
+                                                    }),
+                                                "."
+                                              ]
                                             })
                                       ]
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: JsxRuntime.jsx("strong", {
-                                            children: t`Player detector`
-                                          })
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0).`
-                                    }),
-                                JsxRuntime.jsxs(StaticDoc.Ul.make, {
-                                      children: [
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "MMDetection (Copyright 2018-2023 OpenMMLab)",
-                                              licence: "Apache-2.0",
-                                              href: "https://github.com/open-mmlab/mmdetection"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "COCO",
-                                              licence: "CC BY 4.0",
-                                              href: "https://cocodataset.org/#termsofuse"
-                                            })
-                                      ]
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: JsxRuntime.jsx("strong", {
-                                            children: t`Court detector`
-                                          })
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:`
-                                    }),
-                                JsxRuntime.jsxs(StaticDoc.Ul.make, {
-                                      children: [
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Pickleball Court (Hughs Workspace)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/hughs-workspace-plw3g/pickleball-court-cfyv4"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Pickleball Court (nigh-workspace)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/nigh-workspace/pickleball-court-vhpgp"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "BadmintonC (himani-jain)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/himani-jain/badmintonc"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "badminton court dataset (badminton-court)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/badminton-court/badminton-court-dataset"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Badminton-Keys (Gerdos Computer Vision Games)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/gerdos-computer-vision-games/badminton-keys"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Badminton Court Keypoint Dataset (lucycici)",
-                                              licence: "CC BY 4.0",
-                                              href: "https://universe.roboflow.com/lucycici/badminton-court-keypoint-dataset-18aki"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "torchvision",
-                                              licence: "BSD-3-Clause",
-                                              href: "https://github.com/pytorch/vision"
-                                            })
-                                      ]
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: JsxRuntime.jsx(StaticDoc.A.make, {
-                                            href: "https://creativecommons.org/licenses/by/4.0/",
-                                            children: "Creative Commons Attribution 4.0"
-                                          })
                                     }),
                                 JsxRuntime.jsx(StaticDoc.H2.make, {
                                       children: t`Software`
                                     }),
                                 JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:`
+                                      children: t`The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt.`
                                     }),
-                                JsxRuntime.jsxs(StaticDoc.Ul.make, {
+                                JsxRuntime.jsxs(StaticDoc.P.make, {
                                       children: [
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Tauri",
-                                              licence: "Apache-2.0 OR MIT",
-                                              href: "https://github.com/tauri-apps/tauri"
+                                        t`Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:`,
+                                        " ",
+                                        JsxRuntime.jsx(StaticDoc.A.make, {
+                                              href: "https://github.com/Vanilagy/mediabunny",
+                                              children: "Mediabunny"
                                             }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "React",
-                                              licence: "MIT",
-                                              href: "https://github.com/facebook/react"
+                                        ", ",
+                                        JsxRuntime.jsx(StaticDoc.A.make, {
+                                              href: "https://github.com/mozilla/uniffi-rs",
+                                              children: "UniFFI"
                                             }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Lucide",
-                                              licence: "ISC",
-                                              href: "https://github.com/lucide-icons/lucide"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Mediabunny",
-                                              licence: "MPL-2.0",
-                                              href: "https://github.com/Vanilagy/mediabunny"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "Lingui",
-                                              licence: "MIT",
-                                              href: "https://github.com/lingui/js-lingui"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "UniFFI",
-                                              licence: "MPL-2.0",
-                                              href: "https://github.com/mozilla/uniffi-rs"
-                                            }),
-                                        JsxRuntime.jsx(LicencesPage$Package, {
-                                              name: "faer",
-                                              licence: "MIT",
-                                              href: "https://codeberg.org/sarah-quinones/faer"
-                                            })
+                                        "."
                                       ]
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below.`
-                                    }),
-                                JsxRuntime.jsx(StaticDoc.P.make, {
-                                      children: t`Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here.`
                                     }),
                                 JsxRuntime.jsxs("details", {
                                       children: [
                                         JsxRuntime.jsx("summary", {
-                                              children: t`Every package, with its version and licence text`,
+                                              children: t`Every notice, with its licence text`,
                                               className: "cursor-pointer font-medium text-gray-900 dark:text-gray-100",
                                               onClick: load
                                             }),
@@ -263,7 +220,8 @@ export {
   t$1 as t,
   ts ,
   noticesUrl ,
-  Package ,
+  Model ,
+  courtData ,
   make ,
 }
 /*  Not a pure module */

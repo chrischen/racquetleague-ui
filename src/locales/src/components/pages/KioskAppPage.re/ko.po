@@ -13,1513 +13,1967 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/Kiosk.re.mjs:6379
+#: src/components/organisms/Kiosk.re.mjs:6655
 msgid "· with ball trails"
 msgstr "· 공 궤적 포함"
 
-#: src/components/organisms/Kiosk.re.mjs:6572
+#: src/components/organisms/Kiosk.re.mjs:6848
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6378
+#: src/components/organisms/Kiosk.re.mjs:6654
 msgid "{0} · {1} as one video"
 msgstr "{0} · {1} 하나의 영상으로"
 
-#: src/components/organisms/Kiosk.re.mjs:3098
-msgid ""
-"{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its "
-"own court."
-msgstr ""
-"{0} · {1}. 렌즈, 해상도 또는 줌을 변경하면 버퍼가 재시작되고 별도의 코트를 사"
-"용합니다."
+#: src/components/organisms/Kiosk.re.mjs:3209
+msgid "{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its own court."
+msgstr "{0} · {1}. 렌즈, 해상도 또는 줌을 변경하면 버퍼가 재시작되고 별도의 코트를 사용합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:126
+#: src/components/organisms/Kiosk.re.mjs:129
 msgid "{0} clips"
 msgstr "클립 {0}개"
 
-#: src/components/organisms/Kiosk.re.mjs:7480
-msgid ""
-"{0} clips haven't been exported and will be deleted from this kiosk when the "
-"session ends."
-msgstr ""
-"클립 {0}개가 내보내지지 않았으며 세션이 종료되면 이 키오스크에서 삭제됩니다."
+#: src/components/organisms/Kiosk.re.mjs:7772
+msgid "{0} clips haven't been exported and will be deleted from this kiosk when the session ends."
+msgstr "클립 {0}개가 내보내지지 않았으며 세션이 종료되면 이 키오스크에서 삭제됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:7379
+#: src/components/organisms/Kiosk.re.mjs:7671
 msgid "{0} deleted"
 msgstr "{0}개 삭제됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4429
-#: src/components/organisms/Kiosk.re.mjs:6799
+#: src/components/organisms/Kiosk.re.mjs:4659
+#: src/components/organisms/Kiosk.re.mjs:7091
 msgid "{0} hot"
 msgstr "{0} 핫"
 
-#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4654
 msgid "{0} manual, {1} auto"
 msgstr "수동 {0}개, 자동 {1}개"
 
-#: src/components/organisms/Kiosk.re.mjs:6805
+#: src/components/organisms/Kiosk.re.mjs:7097
 msgid "{0} not exported"
 msgstr "{0}개 내보내지 않음"
 
-#: src/components/organisms/Kiosk.re.mjs:7275
+#: src/components/organisms/Kiosk.re.mjs:7567
 msgid "{0} on this device"
 msgstr "이 기기에 {0}개"
 
-#: src/components/organisms/Kiosk.re.mjs:4162
+#: src/components/organisms/Kiosk.re.mjs:9726
+msgid "{0} on this device · kept until you delete them"
+msgstr "이 기기에 {0} · 삭제할 때까지 보관됨"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "이 기기에 {0} · 결과물을 저장하거나 공유할 때까지 보관"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "지난번 포인트 {0}개 복원됨(파란색 ?) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "코트 감지기가 제안한 포인트 {0}개(보라색 AI) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:4392
 msgid "{0} RALLIES"
 msgstr "{0} 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:901
+#: src/components/organisms/Kiosk.re.mjs:904
 msgid "{0} rallies ago"
 msgstr "{0} 랠리 전"
 
-#: src/components/organisms/Kiosk.re.mjs:5641
+#: src/components/organisms/Kiosk.re.mjs:5917
 msgid "{0} seconds"
 msgstr "{0}초"
 
-#: src/components/organisms/Kiosk.re.mjs:1456
+#: src/components/organisms/Kiosk.re.mjs:10043
+msgid "{count} rallies · {length}"
+msgstr "랠리 {count}개 · {length}"
+
+#: src/components/organisms/Kiosk.re.mjs:1521
 msgid "{name} (in play)"
 msgstr "{name} (경기 중)"
 
-#: src/components/organisms/Kiosk.re.mjs:1456
+#: src/components/organisms/Kiosk.re.mjs:1521
 msgid "{name} (latest)"
 msgstr "{name} (최신)"
 
-#: src/components/organisms/Kiosk.re.mjs:124
+#: src/components/organisms/Kiosk.re.mjs:127
 msgid "1 clip"
 msgstr "클립 1개"
 
-#: src/components/organisms/Kiosk.re.mjs:7480
-msgid ""
-"1 clip hasn't been exported and will be deleted from this kiosk when the "
-"session ends."
-msgstr ""
-"클립 1개가 내보내지지 않았으며 세션이 종료되면 이 키오스크에서 삭제됩니다."
+#: src/components/organisms/Kiosk.re.mjs:7772
+msgid "1 clip hasn't been exported and will be deleted from this kiosk when the session ends."
+msgstr "클립 1개가 내보내지지 않았으며 세션이 종료되면 이 키오스크에서 삭제됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:4162
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "지난번 포인트 1개 복원됨(파란색 ?) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "코트 감지기가 제안한 포인트 1개(보라색 AI) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:4392
 msgid "1 RALLY"
 msgstr "랠리 1개"
 
-#: src/components/organisms/Kiosk.re.mjs:5872
+#: src/components/organisms/Kiosk.re.mjs:10043
+msgid "1 rally · {length}"
+msgstr "랠리 1개 · {length}"
+
+#: src/components/organisms/Kiosk.re.mjs:6148
 msgid "24 shots analyzed · Game session"
 msgstr "24개 샷 분석 완료 · 게임 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:3444
-msgid ""
-"A full-size court photo when you correct the lines, and small crops around "
-"each ball contact after a Check call. Never video."
-msgstr ""
-"라인을 수정할 때는 전체 코트 사진을, 체크 콜 후에는 각 공 접촉 지점 주변의 작"
-"은 이미지를 전송합니다. 영상은 전송하지 않습니다."
+#: src/components/organisms/Kiosk.re.mjs:5306
+msgid "A 9:16 video that follows the ball"
+msgstr "공을 따라가는 9:16 영상"
 
-#: src/components/organisms/Kiosk.re.mjs:3352
-msgid ""
-"A full-size photo from the camera when you correct the court lines, with the "
-"points you placed. People on the court may be in it."
-msgstr ""
-"코트 라인을 수정할 때 카메라에서 촬영한 전체 사진과 사용자가 찍은 점이 포함됩"
-"니다. 코트 위의 사람이 함께 찍힐 수 있습니다."
+#: src/components/organisms/Kiosk.re.mjs:3555
+msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video."
+msgstr "라인을 수정할 때는 전체 코트 사진을, 체크 콜 후에는 각 공 접촉 지점 주변의 작은 이미지를 전송합니다. 영상은 전송하지 않습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3530
+#: src/components/organisms/Kiosk.re.mjs:3463
+msgid "A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it."
+msgstr "코트 라인을 수정할 때 카메라에서 촬영한 전체 사진과 사용자가 찍은 점이 포함됩니다. 코트 위의 사람이 함께 찍힐 수 있습니다."
+
+#: src/components/organisms/Kiosk.re.mjs:3755
 msgid "ABOUT"
 msgstr "정보"
 
-#: src/components/organisms/Kiosk.re.mjs:448
+#: src/components/organisms/Kiosk.re.mjs:451
 msgid "ACTIVE SESSION"
 msgstr "진행 중인 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:4981
-#: src/components/organisms/Kiosk.re.mjs:6473
+#: src/components/organisms/Kiosk.re.mjs:5263
+#: src/components/organisms/Kiosk.re.mjs:6749
 msgid "Adding ball trails…"
 msgstr "볼 궤적 추가 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:3353
-msgid ""
-"After a Check call, up to 9 small crops (256 px) around each ball contact, "
-"plus one copy of the whole frame scaled down to 640 px wide."
-msgstr ""
-"체크 콜 후 각 공 접촉 지점 주변의 작은 이미지(256px) 최대 9장과 전체 프레임"
-"을 가로 640px로 축소한 사본 1장이 전송됩니다."
+#: src/components/organisms/Kiosk.re.mjs:3464
+msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
+msgstr "체크 콜 후 각 공 접촉 지점 주변의 작은 이미지(256px) 최대 9장과 전체 프레임을 가로 640px로 축소한 사본 1장이 전송됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:4457
+#: src/components/organisms/Kiosk.re.mjs:4687
+#: src/components/organisms/Kiosk.re.mjs:10171
 msgid "All"
 msgstr "전체"
 
-#: src/components/organisms/Kiosk.re.mjs:6958
+#: src/components/organisms/Kiosk.re.mjs:7252
 msgid "All clips"
 msgstr "모든 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:6805
+#: src/components/organisms/Kiosk.re.mjs:7097
 msgid "all exported"
 msgstr "모두 내보냄"
 
-#: src/components/organisms/Kiosk.re.mjs:3361
+#: src/components/organisms/Kiosk.re.mjs:10155
+msgid "All rallies"
+msgstr "전체 랠리"
+
+#: src/components/organisms/Kiosk.re.mjs:3472
 msgid "Allow"
 msgstr "허용"
 
-#: src/components/organisms/Kiosk.re.mjs:10464
+#: src/components/organisms/Kiosk.re.mjs:12993
 msgid "Analysis"
 msgstr "분석"
 
-#: src/components/organisms/Kiosk.re.mjs:6042
+#: src/components/organisms/Kiosk.re.mjs:6318
 msgid "Analysis capture active"
 msgstr "분석 캡처 활성화됨"
 
-#: src/components/organisms/Kiosk.re.mjs:2037
+#: src/components/organisms/Kiosk.re.mjs:2132
 msgid "ANALYSIS COMPLETE"
 msgstr "분석 완료"
 
-#: src/components/organisms/Kiosk.re.mjs:10550
+#: src/components/organisms/Kiosk.re.mjs:13079
 msgid "Analysis modes"
 msgstr "분석 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:10343
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "분석 영역"
+
+#: src/components/organisms/Kiosk.re.mjs:12872
 msgid "Analysis setup"
 msgstr "분석 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:5991
+#: src/components/organisms/Kiosk.re.mjs:6267
 msgid "Analyzing the play"
 msgstr "플레이 분석 중"
 
-#: src/components/organisms/Kiosk.re.mjs:2409
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "{0}개 더 고정"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 않게)."
+
+#: src/components/organisms/Kiosk.re.mjs:2504
 msgid "At least 4 digits"
 msgstr "최소 4자리"
 
-#: src/components/organisms/Kiosk.re.mjs:6901
+#: src/components/organisms/Kiosk.re.mjs:7195
 msgid "Auto clip {number}"
 msgstr "자동 클립 {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:3825
+#: src/components/organisms/Kiosk.re.mjs:4394
+#: src/components/organisms/Kiosk.re.mjs:4777
+#: src/components/organisms/Kiosk.re.mjs:4806
+#: src/components/organisms/Kiosk.re.mjs:4896
+#: src/components/organisms/Kiosk.re.mjs:4904
+#: src/components/organisms/Kiosk.re.mjs:8997
+msgid "Auto-Rallies"
+msgstr "자동 랠리"
+
+#: src/components/organisms/Kiosk.re.mjs:4054
+#: src/components/organisms/Kiosk.re.mjs:4388
 msgid "AUTO-RALLIES"
 msgstr "자동 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:4619
+#: src/components/organisms/Kiosk.re.mjs:4849
 msgid "Auto-Rallies settings"
 msgstr "자동 랠리 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:10488
+#: src/components/organisms/Kiosk.re.mjs:3668
+msgid "Automatic"
+msgstr "자동"
+
+#: src/components/organisms/Kiosk.re.mjs:3695
+msgid "Automatic follows the phone's language."
+msgstr "자동으로 설정하면 휴대폰 언어를 따릅니다."
+
+#: src/components/organisms/Kiosk.re.mjs:11014
+msgid "Automatic Rally Clipping"
+msgstr "자동 랠리 클리핑"
+
+#: src/components/organisms/Kiosk.re.mjs:13017
 msgid "Available while playing"
 msgstr "플레이 중 사용 가능"
 
-#: src/components/organisms/Kiosk.re.mjs:7261
+#: src/components/organisms/Kiosk.re.mjs:7553
+#: src/components/organisms/Kiosk.re.mjs:9703
+#: src/components/organisms/Kiosk.re.mjs:10126
 msgid "Back"
 msgstr "뒤로"
 
-#: src/components/organisms/Kiosk.re.mjs:6779
+#: src/components/organisms/Kiosk.re.mjs:7071
 msgid "Back to live"
 msgstr "라이브로 돌아가기"
 
-#: src/components/organisms/Kiosk.re.mjs:10291
+#: src/components/organisms/Kiosk.re.mjs:12823
 msgid "Back to modes"
 msgstr "모드로 돌아가기"
 
-#: src/components/organisms/Kiosk.re.mjs:5926
+#: src/components/organisms/Kiosk.re.mjs:6202
 msgid "Backhand"
 msgstr "백핸드"
 
-#: src/components/organisms/Kiosk.re.mjs:6612
+#: src/components/organisms/Kiosk.re.mjs:5291
+#: src/components/organisms/Kiosk.re.mjs:6888
 msgid "Ball trails"
 msgstr "볼 궤적"
 
-#: src/components/organisms/Kiosk.re.mjs:5922
+#: src/components/organisms/Kiosk.re.mjs:6198
 msgid "Best target"
 msgstr "최적 타깃"
 
-#: src/components/organisms/Kiosk.re.mjs:1467
+#: src/components/organisms/Kiosk.re.mjs:10581
+msgid "Beta"
+msgstr "베타"
+
+#: src/components/organisms/Kiosk.re.mjs:9408
+msgid "Black screen"
+msgstr "검은 화면"
+
+#: src/components/organisms/Kiosk.re.mjs:1747
+msgid "bounce {0}"
+msgstr "바운스 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:1532
 msgid "Bounce {0} · {at}"
 msgstr "바운스 {0} · {at}"
 
-#: src/components/organisms/Kiosk.re.mjs:4129
+#: src/components/organisms/Kiosk.re.mjs:4359
 msgid "BUFFER {0}s / {1}s"
 msgstr "버퍼 {0}초 / {1}초"
 
-#: src/components/organisms/Kiosk.re.mjs:4129
+#: src/components/organisms/Kiosk.re.mjs:4359
 msgid "BUFFER READY"
 msgstr "버퍼 준비됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4016
-#: src/components/organisms/Kiosk.re.mjs:4047
+#: src/components/organisms/Kiosk.re.mjs:4245
+#: src/components/organisms/Kiosk.re.mjs:4277
 msgid "Camera"
 msgstr "카메라"
 
-#: src/components/organisms/Kiosk.re.mjs:4189
+#: src/components/organisms/Kiosk.re.mjs:4419
 msgid "CAMERA"
 msgstr "카메라"
 
-#: src/components/organisms/Kiosk.re.mjs:3765
+#: src/components/organisms/Kiosk.re.mjs:3994
 msgid "Camera {0}"
 msgstr "카메라 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10629
+#: src/components/organisms/Kiosk.re.mjs:13158
 msgid "Camera connected"
 msgstr "카메라 연결됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4193
+#: src/components/organisms/Kiosk.re.mjs:4423
 msgid "Camera controls"
 msgstr "카메라 제어"
 
-#: src/components/organisms/Kiosk.re.mjs:10444
+#: src/components/organisms/Kiosk.re.mjs:12973
 msgid "Camera framing and connection look good"
 msgstr "카메라 프레이밍 및 연결 상태 양호"
 
-#: src/components/organisms/Kiosk.re.mjs:3678
+#: src/components/organisms/Kiosk.re.mjs:3904
 msgid "Camera source"
 msgstr "카메라 소스"
 
-#: src/components/organisms/Kiosk.re.mjs:10672
+#: src/components/organisms/Kiosk.re.mjs:13201
 msgid "Camera unavailable — check permissions and try again"
 msgstr "카메라를 사용할 수 없습니다 — 권한을 확인하고 다시 시도하세요"
 
-#: src/components/organisms/Kiosk.re.mjs:2612
+#: src/components/organisms/Kiosk.re.mjs:2707
 msgid "Can't upload right now: trying again."
 msgstr "지금 업로드할 수 없습니다: 다시 시도 중."
 
-#: src/components/organisms/Kiosk.re.mjs:2397
-#: src/components/organisms/Kiosk.re.mjs:7303
+#: src/components/organisms/Kiosk.re.mjs:2492
+#: src/components/organisms/Kiosk.re.mjs:7595
+#: src/components/organisms/Kiosk.re.mjs:10450
+#: src/components/organisms/Kiosk.re.mjs:10514
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/organisms/Kiosk.re.mjs:280
+#: src/components/organisms/Kiosk.re.mjs:283
 msgid "Capture several serves, then end to view the result."
 msgstr "서브를 여러 번 캡처한 후 종료하면 결과를 확인할 수 있습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:6176
+#: src/components/organisms/Kiosk.re.mjs:4597
+msgid "Captured clips"
+msgstr "캡처한 클립"
+
+#: src/components/organisms/Kiosk.re.mjs:6452
 msgid "Capturing the frame…"
 msgstr "프레임 캡처 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:240
-#: src/components/organisms/Kiosk.re.mjs:8699
+#: src/components/organisms/Kiosk.re.mjs:243
 msgid "Challenge"
 msgstr "챌린지"
 
-#: src/components/organisms/Kiosk.re.mjs:4721
+#: src/components/organisms/Kiosk.re.mjs:11021
+msgid "Challenge Mode"
+msgstr "챌린지 모드"
+
+#: src/components/organisms/Kiosk.re.mjs:4951
 msgid "Check"
 msgstr "판정 요청"
 
-#: src/components/organisms/Kiosk.re.mjs:1812
-#: src/components/organisms/Kiosk.re.mjs:4717
-#: src/components/organisms/Kiosk.re.mjs:4725
+#: src/components/organisms/Kiosk.re.mjs:1888
+#: src/components/organisms/Kiosk.re.mjs:4947
+#: src/components/organisms/Kiosk.re.mjs:4955
 msgid "Check call"
 msgstr "판정 요청"
 
-#: src/components/organisms/Kiosk.re.mjs:8320
+#: src/components/organisms/Kiosk.re.mjs:8898
 msgid "Check call review"
 msgstr "판정 요청 리뷰"
 
-#: src/components/organisms/Kiosk.re.mjs:8650
+#: src/components/organisms/Kiosk.re.mjs:10835
 msgid "Checking tracker…"
 msgstr "트래커 확인 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:2699
+#: src/components/organisms/Kiosk.re.mjs:2794
 msgid "Choose a PIN"
 msgstr "PIN 선택"
 
-#: src/components/organisms/Kiosk.re.mjs:3712
-msgid ""
-"Choose which connected camera the kiosk uses. The change applies "
-"immediately, including to a running session."
-msgstr ""
-"키오스크에서 사용할 연결된 카메라를 선택하세요. 변경 사항은 진행 중인 세션을 "
-"포함하여 즉시 적용됩니다."
+#: src/components/organisms/Kiosk.re.mjs:3941
+msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
+msgstr "키오스크에서 사용할 연결된 카메라를 선택하세요. 변경 사항은 진행 중인 세션을 포함하여 즉시 적용됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:4698
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "모두 지우기"
+
+#: src/components/organisms/Kiosk.re.mjs:4928
 msgid "Clip"
 msgstr "클립"
 
-#: src/components/organisms/Kiosk.re.mjs:7151
+#: src/components/organisms/Kiosk.re.mjs:7441
 msgid "Clip {0}"
 msgstr "클립 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6935
-#: src/components/organisms/Kiosk.re.mjs:7379
+#: src/components/organisms/Kiosk.re.mjs:7229
+#: src/components/organisms/Kiosk.re.mjs:7671
 msgid "Clip deleted"
 msgstr "클립 삭제됨"
 
-#: src/components/organisms/Kiosk.re.mjs:238
+#: src/components/organisms/Kiosk.re.mjs:241
 msgid "Clip last rally"
 msgstr "마지막 랠리 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:6970
-#: src/components/organisms/Kiosk.re.mjs:7417
-#: src/components/organisms/Kiosk.re.mjs:8301
+#: src/components/organisms/Kiosk.re.mjs:7264
+#: src/components/organisms/Kiosk.re.mjs:7709
+#: src/components/organisms/Kiosk.re.mjs:8879
 msgid "Clip playback"
 msgstr "클립 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:5711
+#: src/components/organisms/Kiosk.re.mjs:5987
 msgid "Clip position"
 msgstr "클립 위치"
 
-#: src/components/organisms/Kiosk.re.mjs:4694
-#: src/components/organisms/Kiosk.re.mjs:4702
+#: src/components/organisms/Kiosk.re.mjs:4924
+#: src/components/organisms/Kiosk.re.mjs:4932
 msgid "Clip rally"
 msgstr "랠리 클립 만들기"
 
-#: src/components/organisms/Kiosk.re.mjs:10666
+#: src/components/organisms/Kiosk.re.mjs:13195
 msgid "Clip saved"
 msgstr "클립 저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4866
+#: src/components/organisms/Kiosk.re.mjs:5096
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr "클립 저장됨 — 코트 보정은 저장되지 않음: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:4862
+#: src/components/organisms/Kiosk.re.mjs:5092
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr "클립 저장됨 — 코트 보정이 아직 준비 중이었습니다"
 
-#: src/components/organisms/Kiosk.re.mjs:10666
+#: src/components/organisms/Kiosk.re.mjs:13195
 msgid "Clip saved · live capture continues"
 msgstr "클립 저장됨 · 라이브 캡처 계속 중"
 
-#: src/components/organisms/Kiosk.re.mjs:4864
+#: src/components/organisms/Kiosk.re.mjs:5094
 msgid "Clip saved with its court calibration"
 msgstr "코트 보정과 함께 클립 저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:5459
-#: src/components/organisms/Kiosk.re.mjs:5580
+#: src/components/organisms/Kiosk.re.mjs:5735
+#: src/components/organisms/Kiosk.re.mjs:5856
 msgid "Clip shared"
 msgstr "클립 공유됨"
 
-#: src/components/organisms/Kiosk.re.mjs:4130
+#: src/components/organisms/Kiosk.re.mjs:4360
 msgid "CLIPPING UNAVAILABLE"
 msgstr "클리핑 사용 불가"
 
-#: src/components/organisms/Kiosk.re.mjs:4694
+#: src/components/organisms/Kiosk.re.mjs:4924
 msgid "Clipping…"
 msgstr "클립 만드는 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:4340
-#: src/components/organisms/Kiosk.re.mjs:4417
+#: src/components/organisms/Kiosk.re.mjs:4570
+#: src/components/organisms/Kiosk.re.mjs:4647
 msgid "Clips"
 msgstr "클립"
 
-#: src/components/organisms/Kiosk.re.mjs:6533
+#: src/components/organisms/Kiosk.re.mjs:6809
 msgid "Clips are joined in the order they happened."
 msgstr "클립은 발생한 순서대로 이어집니다."
 
-#: src/components/organisms/Kiosk.re.mjs:6598
+#: src/components/organisms/Kiosk.re.mjs:6874
 msgid "Clips to include"
 msgstr "포함할 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:2257
-#: src/components/organisms/Kiosk.re.mjs:4444
-#: src/components/organisms/Kiosk.re.mjs:4561
-#: src/components/organisms/Kiosk.re.mjs:4966
-#: src/components/organisms/Kiosk.re.mjs:6188
-#: src/components/organisms/Kiosk.re.mjs:6543
-#: src/components/organisms/Kiosk.re.mjs:6649
+#: src/components/organisms/Kiosk.re.mjs:2352
+#: src/components/organisms/Kiosk.re.mjs:4674
+#: src/components/organisms/Kiosk.re.mjs:4791
+#: src/components/organisms/Kiosk.re.mjs:5247
+#: src/components/organisms/Kiosk.re.mjs:6464
+#: src/components/organisms/Kiosk.re.mjs:6819
+#: src/components/organisms/Kiosk.re.mjs:6925
+#: src/components/organisms/Kiosk.re.mjs:9349
 msgid "Close"
 msgstr "닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:4026
+#: src/components/organisms/Kiosk.re.mjs:4255
 msgid "Close camera controls"
 msgstr "카메라 설정 닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:1796
+#: src/components/organisms/Kiosk.re.mjs:1872
 msgid "Close check call"
 msgstr "판정 확인 닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:4399
+#: src/components/organisms/Kiosk.re.mjs:4629
 msgid "Close clips"
 msgstr "클립 닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:3688
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "돋보기 닫기"
+
+#: src/components/organisms/Kiosk.re.mjs:3914
 msgid "Close settings"
 msgstr "설정 닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:2130
+#: src/components/organisms/Kiosk.re.mjs:2225
 msgid "Close stream QR"
 msgstr "스트림 QR 닫기"
 
-#: src/components/organisms/Kiosk.re.mjs:3924
+#: src/components/organisms/Kiosk.re.mjs:4153
 msgid "COMING SOON"
 msgstr "출시 예정"
 
-#: src/components/organisms/Kiosk.re.mjs:3611
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "코트 확인({0}개 고정됨)"
+
+#: src/components/organisms/Kiosk.re.mjs:3837
 msgid "Connect reader"
 msgstr "리더 연결"
 
-#: src/components/organisms/Kiosk.re.mjs:3612
+#: src/components/organisms/Kiosk.re.mjs:3838
 msgid "Connecting…"
 msgstr "연결 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:2174
+#: src/components/organisms/Kiosk.re.mjs:2269
 msgid "Copied"
 msgstr "복사됨"
 
-#: src/components/organisms/Kiosk.re.mjs:2174
+#: src/components/organisms/Kiosk.re.mjs:2269
 msgid "Copy URL"
 msgstr "URL 복사"
 
-#: src/components/organisms/Kiosk.re.mjs:10675
+#: src/components/organisms/Kiosk.re.mjs:13204
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "클립을 생성할 수 없습니다 — 버퍼가 계속 녹화 중입니다"
 
-#: src/components/organisms/Kiosk.re.mjs:4219
+#: src/components/organisms/Kiosk.re.mjs:10442
+msgid "Court"
+msgstr "코트"
+
+#: src/components/organisms/Kiosk.re.mjs:4449
 msgid "COURT"
 msgstr "코트"
 
 #: src/components/organisms/Kiosk.re.mjs:8618
-msgid "Court calibrated ({0}x{1})"
-msgstr "코트 보정됨 ({0}x{1})"
+#~ msgid "Court calibrated ({0}x{1})"
+#~ msgstr "코트 보정됨 ({0}x{1})"
 
 #: src/components/organisms/Kiosk.re.mjs:8614
-msgid "Court not set up — the session opens Court setup first"
-msgstr "코트가 설정되지 않음 — 세션이 먼저 코트 설정을 엽니다"
+#~ msgid "Court not set up — the session opens Court setup first"
+#~ msgstr "코트가 설정되지 않음 — 세션이 먼저 코트 설정을 엽니다"
 
-#: src/components/organisms/Kiosk.re.mjs:4223
+#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+#: src/components/organisms/Kiosk.re.mjs:4453
 msgid "Court setup"
 msgstr "코트 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:8664
-msgid "Courtside Kiosk"
-msgstr "코트사이드 키오스크"
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "코트 제안 실패"
 
-#: src/components/organisms/Kiosk.re.mjs:246
+#: src/components/organisms/Kiosk.re.mjs:8664
+#~ msgid "Courtside Kiosk"
+#~ msgstr "코트사이드 키오스크"
+
+#: src/components/organisms/Kiosk.re.mjs:249
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "롤링 비디오 버퍼에서 깔끔하고 공유 가능한 클립을 만드세요."
 
-#: src/components/organisms/Kiosk.re.mjs:5204
-#: src/components/organisms/Kiosk.re.mjs:5838
-#: src/components/organisms/Kiosk.re.mjs:6397
-#: src/components/organisms/Kiosk.re.mjs:7345
+#: src/components/organisms/Kiosk.re.mjs:5480
+#: src/components/organisms/Kiosk.re.mjs:6114
+#: src/components/organisms/Kiosk.re.mjs:6673
+#: src/components/organisms/Kiosk.re.mjs:7637
 msgid "Delete"
 msgstr "삭제"
 
-#: src/components/organisms/Kiosk.re.mjs:2449
+#: src/components/organisms/Kiosk.re.mjs:2544
 msgid "Delete a digit"
 msgstr "숫자 한 자리 삭제"
 
 #: src/components/organisms/Kiosk.re.mjs:6841
-msgid ""
-"Delete any you don't want, then export the rest. Clips stay on this device "
-"until you delete them."
-msgstr ""
-"원하지 않는 클립은 삭제하고 나머지를 내보내세요. 클립은 삭제하기 전까지 이 기"
-"기에 남아 있습니다."
+#~ msgid "Delete any you don't want, then export the rest. Clips stay on this device until you delete them."
+#~ msgstr "원하지 않는 클립은 삭제하고 나머지를 내보내세요. 클립은 삭제하기 전까지 이 기기에 남아 있습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:6841
-msgid ""
-"Delete any you don't want, then export the rest. Clips that aren't exported "
-"are deleted when the session ends."
-msgstr ""
-"원하지 않는 클립은 삭제하고 나머지를 내보내세요. 내보내지 않은 클립은 세션이 "
-"끝나면 삭제됩니다."
+#: src/components/organisms/Kiosk.re.mjs:7133
+msgid "Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends."
+msgstr "원하지 않는 클립은 삭제하고 나머지를 내보내세요. 내보내지 않은 클립은 세션이 끝나면 삭제됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:5193
-#: src/components/organisms/Kiosk.re.mjs:6386
+#: src/components/organisms/Kiosk.re.mjs:7133
+msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
+msgstr "원하지 않는 클립은 삭제하고 나머지를 내보내세요. 최근 클립 200개는 이 기기에 보관되며, 오래된 클립은 자동으로 삭제됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:5469
+#: src/components/organisms/Kiosk.re.mjs:6662
 msgid "Delete it from this device?"
 msgstr "이 기기에서 삭제할까요?"
 
-#: src/components/organisms/Kiosk.re.mjs:5193
-#: src/components/organisms/Kiosk.re.mjs:6386
+#: src/components/organisms/Kiosk.re.mjs:5469
+#: src/components/organisms/Kiosk.re.mjs:6662
 msgid "Delete the {0} from this device?"
 msgstr "이 기기에서 {0}을(를) 삭제할까요?"
 
-#: src/components/organisms/Kiosk.re.mjs:5224
+#: src/components/organisms/Kiosk.re.mjs:5500
 msgid "Delete the exported clips"
 msgstr "내보낸 클립 삭제"
 
-#: src/components/organisms/Kiosk.re.mjs:7287
+#: src/components/organisms/Kiosk.re.mjs:9668
+msgid "Delete the recording of {made}"
+msgstr "{made}의 녹화 삭제"
+
+#: src/components/organisms/Kiosk.re.mjs:7579
 msgid "Deselect all"
 msgstr "전체 선택 해제"
 
-#: src/components/organisms/Kiosk.re.mjs:8630
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "코트 감지 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "감지 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:10814
 msgid "dev attestation"
 msgstr "개발 증명"
 
-#: src/components/organisms/Kiosk.re.mjs:2946
+#: src/components/organisms/Kiosk.re.mjs:3041
 msgid "Dev attestation (debug build): the tracker must run with --dev-attest."
-msgstr ""
-"개발 증명(디버그 빌드): 트래커를 --dev-attest 옵션으로 실행해야 합니다."
+msgstr "개발 증명(디버그 빌드): 트래커를 --dev-attest 옵션으로 실행해야 합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:5627
-#: src/components/organisms/Kiosk.re.mjs:6419
+#: src/components/organisms/Kiosk.re.mjs:5903
+#: src/components/organisms/Kiosk.re.mjs:6695
+#: src/components/organisms/Kiosk.re.mjs:10535
 msgid "Done"
 msgstr "완료"
 
-#: src/components/organisms/Kiosk.re.mjs:6454
+#: src/components/organisms/Kiosk.re.mjs:6730
 msgid "Download · {0}"
 msgstr "다운로드 · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:599
+#: src/components/organisms/Kiosk.re.mjs:602
 msgid "Download debug JSON"
 msgstr "디버그 JSON 다운로드"
 
-#: src/components/organisms/Kiosk.re.mjs:6372
+#: src/components/organisms/Kiosk.re.mjs:6648
 msgid "Downloaded"
 msgstr "다운로드됨"
 
-#: src/components/organisms/Kiosk.re.mjs:6616
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "포인트를 드래그해 조정하세요. 베이스라인이 화면 밖이면 키친(NK/FK) 포인트를 사용하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니다. 3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
+
+#: src/components/organisms/Kiosk.re.mjs:6892
 msgid "Draw the ball's path behind it"
 msgstr "공의 이동 경로 표시"
 
-#: src/components/organisms/Kiosk.re.mjs:262
+#: src/components/organisms/Kiosk.re.mjs:265
 msgid "Drop shot analysis"
 msgstr "드롭샷 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:5871
+#: src/components/organisms/Kiosk.re.mjs:6147
 msgid "Drop shot placement"
 msgstr "드롭샷 배치"
 
-#: src/components/organisms/Kiosk.re.mjs:159
+#: src/components/organisms/Kiosk.re.mjs:162
 msgid "Earlier"
 msgstr "이전"
 
-#: src/components/organisms/Kiosk.re.mjs:4644
+#: src/components/organisms/Kiosk.re.mjs:9627
+msgid "Edit"
+msgstr "편집"
+
+#: src/components/organisms/Kiosk.re.mjs:4874
 msgid "End"
 msgstr "종료"
 
-#: src/components/organisms/Kiosk.re.mjs:6060
+#: src/components/organisms/Kiosk.re.mjs:6336
 msgid "End & analyze"
 msgstr "종료 및 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:7495
+#: src/components/organisms/Kiosk.re.mjs:7787
 msgid "End and delete clips"
 msgstr "종료하고 클립 삭제"
 
-#: src/components/organisms/Kiosk.re.mjs:4640
-#: src/components/organisms/Kiosk.re.mjs:4648
+#: src/components/organisms/Kiosk.re.mjs:4870
+#: src/components/organisms/Kiosk.re.mjs:4878
 msgid "End session"
 msgstr "세션 종료"
 
-#: src/components/organisms/Kiosk.re.mjs:7475
+#: src/components/organisms/Kiosk.re.mjs:7767
 msgid "End session?"
 msgstr "세션을 종료할까요?"
 
-#: src/components/organisms/Kiosk.re.mjs:278
+#: src/components/organisms/Kiosk.re.mjs:281
 msgid "End the session when you have collected enough shots."
 msgstr "충분한 샷을 수집했으면 세션을 종료하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:7943
+#: src/components/organisms/Kiosk.re.mjs:8475
 msgid "Ended"
 msgstr "종료됨"
 
-#: src/components/organisms/Kiosk.re.mjs:2734
+#: src/components/organisms/Kiosk.re.mjs:2829
 msgid "Enter the PIN again"
 msgstr "PIN을 다시 입력하세요"
 
-#: src/components/organisms/Kiosk.re.mjs:2720
+#: src/components/organisms/Kiosk.re.mjs:2815
 msgid "Enter the PIN."
 msgstr "PIN을 입력하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:3123
-#: src/components/organisms/Kiosk.re.mjs:4603
+#: src/components/organisms/Kiosk.re.mjs:3234
+#: src/components/organisms/Kiosk.re.mjs:4833
 msgid "Every rally"
 msgstr "모든 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:3157
+#: src/components/organisms/Kiosk.re.mjs:3268
 msgid "Every rally the camera detects is kept; the hot ones are marked."
 msgstr "카메라가 감지한 모든 랠리가 저장되며, 열띤 랠리는 표시됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:7360
+#: src/components/organisms/Kiosk.re.mjs:7652
 msgid "Export"
 msgstr "내보내기"
 
-#: src/components/organisms/Kiosk.re.mjs:6822
+#: src/components/organisms/Kiosk.re.mjs:7114
 msgid "Export clips"
 msgstr "클립 내보내기"
 
-#: src/components/organisms/Kiosk.re.mjs:6877
-#: src/components/organisms/Kiosk.re.mjs:7178
+#: src/components/organisms/Kiosk.re.mjs:7171
+#: src/components/organisms/Kiosk.re.mjs:7470
 msgid "Exported"
 msgstr "내보냄"
 
-#: src/components/organisms/Kiosk.re.mjs:2228
+#: src/components/organisms/Kiosk.re.mjs:9581
+msgid "Exporting the whole recording…"
+msgstr "녹화 전체 내보내는 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:2360
+msgid "FeliCa card"
+msgstr "FeliCa 카드"
+
+#: src/components/organisms/Kiosk.re.mjs:2323
 msgid "FELICA CARD · TEST"
 msgstr "FELICA 카드 · 테스트"
 
-#: src/components/organisms/Kiosk.re.mjs:3651
+#: src/components/organisms/Kiosk.re.mjs:3877
 msgid "FELICA READER (TEST)"
 msgstr "FELICA 리더 (테스트)"
 
-#: src/components/organisms/Kiosk.re.mjs:4488
+#: src/components/organisms/Kiosk.re.mjs:4718
 msgid "Filter clips"
 msgstr "클립 필터"
 
-#: src/components/organisms/Kiosk.re.mjs:5995
+#: src/components/organisms/Kiosk.re.mjs:10485
+msgid "Finding the ball: {percentDone}%"
+msgstr "공 찾는 중: {percentDone}%"
+
+#: src/components/organisms/Kiosk.re.mjs:6271
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "가장 선명한 카메라 순간을 찾아 결과를 준비 중입니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3081
+#: src/components/organisms/Kiosk.re.mjs:10485
+msgid "Finding the rallies…"
+msgstr "랠리 찾는 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "맞춤이 불안정합니다 — 베이스라인이 지평선 너머로 투영됩니다. 보이는 베이스라인 모서리(FAR L/R 또는 NEAR L/R)를 고정하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:3192
 msgid "FOCUS · EXPOSURE"
 msgstr "초점 · 노출"
 
-#: src/components/organisms/Kiosk.re.mjs:2583
+#: src/components/organisms/Kiosk.re.mjs:9288
+msgid "Focus locked"
+msgstr "초점 고정됨"
+
+#: src/components/organisms/Kiosk.re.mjs:9295
+msgid "Focus locked: let it go"
+msgstr "초점 고정됨: 고정 해제"
+
+#: src/components/organisms/Kiosk.re.mjs:1543
+#: src/components/organisms/Kiosk.re.mjs:1547
+msgid "FRAME {0}"
+msgstr "프레임 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:3148
+msgid "Frame again"
+msgstr "다시 프레이밍"
+
+#: src/components/organisms/Kiosk.re.mjs:8645
+msgid "Frame the court"
+msgstr "코트를 화면에 맞추세요"
+
+#: src/components/organisms/Kiosk.re.mjs:8622
+msgid "Frame the court — pinch to zoom"
+msgstr "코트를 화면에 맞추세요 — 핀치로 확대/축소"
+
+#: src/components/organisms/Kiosk.re.mjs:3138
+msgid "FRAMING"
+msgstr "프레이밍"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "전체 맞춤"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "전체 맞춤 · 렌즈 보정됨"
+
+#: src/components/organisms/Kiosk.re.mjs:2678
 msgid "Getting your clip ready…"
 msgstr "클립 준비 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:1017
+#: src/components/organisms/Kiosk.re.mjs:1020
 msgid "Go to kitchen hit {0} at {1} seconds, {2} cm in the {3} kitchen"
-msgstr "{1}초에 {3} 키친에서 {2}cm 들어간 키친 히트로 이동"
+msgstr "키친 타구 {0}(으)로 이동: {1}초, {3} 키친 안쪽 {2}cm"
 
-#: src/components/organisms/Kiosk.re.mjs:2681
+#: src/components/organisms/Kiosk.re.mjs:2776
 msgid "Guided Access is on: the device stays in this app."
 msgstr "가이드 접근이 켜져 있습니다: 기기가 이 앱에서 유지됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:5782
+#: src/components/organisms/Kiosk.re.mjs:6058
 msgid "Heat"
 msgstr "열기"
 
-#: src/components/organisms/Kiosk.re.mjs:4090
+#: src/components/organisms/Kiosk.re.mjs:4320
 msgid "HEAT"
 msgstr "열기"
 
-#: src/components/organisms/Kiosk.re.mjs:595
+#: src/components/organisms/Kiosk.re.mjs:598
 msgid "HEAT DEBUG"
 msgstr "열기 디버그"
 
-#: src/components/organisms/Kiosk.re.mjs:3343
-#: src/components/organisms/Kiosk.re.mjs:3389
+#: src/components/organisms/Kiosk.re.mjs:3454
+#: src/components/organisms/Kiosk.re.mjs:3500
 msgid "Help improve ball tracking?"
 msgstr "공 추적 개선에 도움을 주시겠어요?"
 
-#: src/components/organisms/Kiosk.re.mjs:4475
-#: src/components/organisms/Kiosk.re.mjs:6867
-#: src/components/organisms/Kiosk.re.mjs:7168
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "가려짐"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "가려짐: 선수가 이 표시를 가리고 있습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:4705
+#: src/components/organisms/Kiosk.re.mjs:7161
+#: src/components/organisms/Kiosk.re.mjs:7460
 msgid "Hot"
 msgstr "핫"
 
-#: src/components/organisms/Kiosk.re.mjs:4111
+#: src/components/organisms/Kiosk.re.mjs:4341
 msgid "HOT"
 msgstr "핫"
 
-#: src/components/organisms/Kiosk.re.mjs:4603
+#: src/components/organisms/Kiosk.re.mjs:4833
 msgid "Hot · {0}"
 msgstr "핫 · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6352
+#: src/components/organisms/Kiosk.re.mjs:6628
 msgid "Hot clips only"
 msgstr "핫 클립만"
 
-#: src/components/organisms/Kiosk.re.mjs:3165
+#: src/components/organisms/Kiosk.re.mjs:10150
+#: src/components/organisms/Kiosk.re.mjs:10154
+msgid "Hot from"
+msgstr "핫 기준"
+
+#: src/components/organisms/Kiosk.re.mjs:3276
 msgid "Hot from heat"
 msgstr "열기로 본 핫"
 
-#: src/components/organisms/Kiosk.re.mjs:3127
+#: src/components/organisms/Kiosk.re.mjs:3238
 msgid "Hot rallies"
 msgstr "핫 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:10681
+#: src/components/organisms/Kiosk.re.mjs:13210
 msgid "Hot rally kept"
 msgstr "핫 랠리 저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:6484
+#: src/components/organisms/Kiosk.re.mjs:10418
+msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
+msgstr "영상은 재생하지 않고 기기가 처리할 수 있는 최대 속도로 한 번 읽어 모든 랠리와 열기를 찾습니다. 그다음 핫 랠리, 원하는 랠리, 원하는 구간 등 자유롭게 잘라 보세요."
+
+#: src/components/organisms/Kiosk.re.mjs:6760
 msgid "Joining {0}…"
 msgstr "{0}에 참가하는 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:5213
-#: src/components/organisms/Kiosk.re.mjs:6407
+#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+#: src/components/organisms/Kiosk.re.mjs:5489
+#: src/components/organisms/Kiosk.re.mjs:6683
 msgid "Keep"
 msgstr "저장"
 
-#: src/components/organisms/Kiosk.re.mjs:8404
+#: src/components/organisms/Kiosk.re.mjs:8982
 msgid "Keep every rally as a clip"
 msgstr "모든 랠리를 클립으로 저장"
 
-#: src/components/organisms/Kiosk.re.mjs:7459
-#: src/components/organisms/Kiosk.re.mjs:7503
+#: src/components/organisms/Kiosk.re.mjs:10510
+msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr "Pickle Tails를 열어 두세요: 백그라운드에서는 처리가 일시정지됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:7751
+#: src/components/organisms/Kiosk.re.mjs:7795
 msgid "Keep playing"
 msgstr "계속 플레이"
 
-#: src/components/organisms/Kiosk.re.mjs:8404
+#: src/components/organisms/Kiosk.re.mjs:8982
 msgid "Keep rallies hotter than {0}"
 msgstr "{0}보다 뜨거운 랠리 저장"
 
-#: src/components/organisms/Kiosk.re.mjs:2765
+#: src/components/organisms/Kiosk.re.mjs:10083
+msgid "Keep rally {0}"
+msgstr "랠리 {0} 저장"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "저장: 이 모서리가 페인트 표시 위에 있습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:2860
 msgid "Kiosk mode"
 msgstr "키오스크 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:2752
+#: src/components/organisms/Kiosk.re.mjs:2847
 msgid "KIOSK MODE"
 msgstr "키오스크 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:10814
+#: src/components/organisms/Kiosk.re.mjs:13381
 msgid "Kiosk mode is on."
 msgstr "키오스크 모드가 켜져 있습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3674
+#: src/components/organisms/Kiosk.re.mjs:3900
 msgid "KIOSK SETTINGS"
 msgstr "키오스크 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:3845
+#: src/components/organisms/Kiosk.re.mjs:4074
 msgid "KITCHEN"
 msgstr "키친"
 
-#: src/components/organisms/Kiosk.re.mjs:5909
+#: src/components/organisms/Kiosk.re.mjs:6185
 msgid "Kitchen accuracy"
 msgstr "키친 정확도"
 
-#: src/components/organisms/Kiosk.re.mjs:3234
+#: src/components/organisms/Kiosk.re.mjs:3345
 msgid "Kitchen contacts"
 msgstr "키친 접촉"
 
-#: src/components/organisms/Kiosk.re.mjs:5898
+#: src/components/organisms/Kiosk.re.mjs:11028
+msgid "Kitchen Fault Detection"
+msgstr "키친 폴트 감지"
+
+#: src/components/organisms/Kiosk.re.mjs:6174
 msgid "LANDING HEATMAP"
 msgstr "착지 히트맵"
 
-#: src/components/organisms/Kiosk.re.mjs:901
+#: src/components/organisms/Kiosk.re.mjs:3690
+msgid "Language"
+msgstr "언어"
+
+#: src/components/organisms/Kiosk.re.mjs:3658
+msgid "LANGUAGE"
+msgstr "언어"
+
+#: src/components/organisms/Kiosk.re.mjs:904
 msgid "Last rally"
 msgstr "마지막 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:894
-#: src/components/organisms/Kiosk.re.mjs:1459
+#: src/components/organisms/Kiosk.re.mjs:897
+#: src/components/organisms/Kiosk.re.mjs:1524
 msgid "Last seconds"
 msgstr "마지막 순간"
 
-#: src/components/organisms/Kiosk.re.mjs:3042
+#: src/components/organisms/Kiosk.re.mjs:3153
 msgid "LENS"
 msgstr "렌즈"
 
-#: src/components/organisms/Kiosk.re.mjs:3733
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "렌즈 보정됨 (k1 {0}, 맞춤 {1}). 실선은 보정된 코트이고, 흰색 점선은 보정 전 맞춤입니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "렌즈 보정에는 앵커 {0}개가 필요합니다 (현재 {1}개): {2}개 더 고정하세요. 렌즈가 선을 가장 많이 휘게 하는 프레임 가장자리 근처의 주황색 +LENS 지점이 가장 도움이 됩니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "렌즈 미리보기 사용 불가 — {0}."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "렌즈 미리보기: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "렌즈: 보정 미적용 — 직선 카메라보다 앵커를 더 잘 예측하지 못했습니다 (맞춤 {0}). 광각 렌즈인가요? 중심까지 맞출 수 있도록 7개 이상의 지점을 고정하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "렌즈: 계산 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:3962
 msgid "Let the browser pick the default device"
 msgstr "브라우저가 기본 장치를 자동 선택"
 
-#: src/components/organisms/Kiosk.re.mjs:4611
+#: src/components/organisms/Kiosk.re.mjs:4841
 msgid "Level"
 msgstr "레벨"
 
-#: src/components/organisms/Kiosk.re.mjs:3543
+#: src/components/organisms/Kiosk.re.mjs:3768
 msgid "Licences"
 msgstr "라이선스"
 
-#: src/components/organisms/Kiosk.re.mjs:4012
+#: src/components/organisms/Kiosk.re.mjs:4485
+msgid "LIVE"
+msgstr "라이브"
+
+#: src/components/organisms/Kiosk.re.mjs:4241
 msgid "LIVE CAMERA"
 msgstr "실시간 카메라"
 
-#: src/components/organisms/Kiosk.re.mjs:10460
+#: src/components/organisms/Kiosk.re.mjs:12989
 msgid "Live game"
 msgstr "라이브 게임"
 
-#: src/components/organisms/Kiosk.re.mjs:10163
+#: src/components/organisms/Kiosk.re.mjs:12635
 msgid "Live rolling session"
 msgstr "라이브 롤링 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:10343
+#: src/components/organisms/Kiosk.re.mjs:11035
+#: src/components/organisms/Kiosk.re.mjs:12872
 msgid "Live session"
 msgstr "라이브 세션"
 
-#: src/components/organisms/Kiosk.re.mjs:8340
+#: src/components/organisms/Kiosk.re.mjs:8918
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "라이브 세션 계속 중 · 버퍼 녹화 중"
 
-#: src/components/organisms/Kiosk.re.mjs:10669
+#: src/components/organisms/Kiosk.re.mjs:4972
+msgid "Live session controls"
+msgstr "라이브 세션 제어"
+
+#: src/components/organisms/Kiosk.re.mjs:13198
 msgid "Live session ended"
 msgstr "라이브 세션 종료됨"
 
-#: src/components/organisms/Kiosk.re.mjs:7275
+#: src/components/organisms/Kiosk.re.mjs:7567
+#: src/components/organisms/Kiosk.re.mjs:9726
 msgid "Loading…"
 msgstr "불러오는 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:3886
+#: src/components/organisms/Kiosk.re.mjs:4115
 msgid "Local"
 msgstr "로컬"
 
-#: src/components/organisms/Kiosk.re.mjs:3093
+#: src/components/organisms/Kiosk.re.mjs:3204
 msgid "Lock on the court"
 msgstr "코트에 고정"
 
-#: src/components/organisms/Kiosk.re.mjs:3093
+#: src/components/organisms/Kiosk.re.mjs:3204
 msgid "Locked on the court"
 msgstr "코트에 고정됨"
 
-#: src/components/organisms/Kiosk.re.mjs:6901
+#: src/components/organisms/Kiosk.re.mjs:10183
+msgid "Make video"
+msgstr "영상 만들기"
+
+#: src/components/organisms/Kiosk.re.mjs:5262
+msgid "Making the vertical video…"
+msgstr "세로 영상 만드는 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:10183
+msgid "Making…"
+msgstr "만드는 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:7195
 msgid "Manual clip {number}"
 msgstr "수동 클립 {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:3238
-msgid ""
-"Mark players red on the kitchen line or inside it, sound an alarm when one "
-"hits the ball from there, and mark those hits in Check call"
-msgstr ""
-"키친 라인 위나 안쪽에 있는 선수를 빨간색으로 표시하고, 그 위치에서 공을 치면 "
-"알람을 울리며, 해당 타구를 판정 확인에 표시합니다"
+#: src/components/organisms/Kiosk.re.mjs:3349
+msgid "Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call"
+msgstr "키친 라인 위나 안쪽에 있는 선수를 빨간색으로 표시하고, 그 위치에서 공을 치면 알람을 울리며, 해당 타구를 판정 확인에 표시합니다"
 
-#: src/components/organisms/Kiosk.re.mjs:272
+#: src/components/organisms/Kiosk.re.mjs:275
 msgid "Measure serve speed and review the detected serve clip."
 msgstr "서브 속도를 측정하고 감지된 서브 클립을 검토합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3165
+#: src/components/organisms/Kiosk.re.mjs:3276
 msgid "Minimum heat"
 msgstr "최소 강도"
 
-#: src/components/organisms/Kiosk.re.mjs:3197
+#: src/components/organisms/Kiosk.re.mjs:3308
 msgid "More clips"
 msgstr "클립 더 보기"
 
-#: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:5749
-#: src/components/organisms/Kiosk.re.mjs:7701
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "일직선 위에 있지 않은 점 4개 필요"
+
+#: src/components/organisms/Kiosk.re.mjs:2040
+#: src/components/organisms/Kiosk.re.mjs:6025
+#: src/components/organisms/Kiosk.re.mjs:7993
 msgid "Next frame"
 msgstr "다음 프레임"
 
-#: src/components/organisms/Kiosk.re.mjs:1111
+#: src/components/organisms/Kiosk.re.mjs:1114
 msgid "Next rally: {0}"
 msgstr "다음 랠리: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10492
+#: src/components/organisms/Kiosk.re.mjs:13021
 msgid "No action selection is needed before starting."
 msgstr "시작 전에 동작을 선택할 필요가 없습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3960
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "감지할 카메라 프레임 없음"
+
+#: src/components/organisms/Kiosk.re.mjs:4189
 msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "카메라 없음: 챌린지는 서버의 고정 테스트 클립으로 실행됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3788
-msgid ""
-"No cameras detected. Connect a camera or allow camera access, then reopen "
-"settings."
-msgstr ""
-"감지된 카메라가 없습니다. 카메라를 연결하거나 카메라 접근을 허용한 후 설정을 "
-"다시 여세요."
+#: src/components/organisms/Kiosk.re.mjs:4017
+msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
+msgstr "감지된 카메라가 없습니다. 카메라를 연결하거나 카메라 접근을 허용한 후 설정을 다시 여세요."
 
-#: src/components/organisms/Kiosk.re.mjs:6845
+#: src/components/organisms/Kiosk.re.mjs:7137
 msgid "No clips in this session yet."
 msgstr "이 세션에는 아직 클립이 없습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:1113
+#: src/components/organisms/Kiosk.re.mjs:1116
 msgid "No earlier rally"
 msgstr "이전 랠리 없음"
 
-#: src/components/organisms/Kiosk.re.mjs:1841
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "맞춤 실패 · {0}개 고정됨"
+
+#: src/components/organisms/Kiosk.re.mjs:1917
 msgid "No ground bounces were detected in the buffered footage."
 msgstr "버퍼된 영상에서 바닥 바운스가 감지되지 않았습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:1113
+#: src/components/organisms/Kiosk.re.mjs:1116
 msgid "No later rally"
 msgstr "다음 랠리 없음"
 
-#: src/components/organisms/Kiosk.re.mjs:7132
-msgid ""
-"No saved clips. The clips a session makes stay here until you delete them."
-msgstr ""
-"저장된 클립이 없습니다. 세션에서 만든 클립은 삭제할 때까지 여기에 보관됩니다."
+#: src/components/organisms/Kiosk.re.mjs:10111
+msgid "No rally reaches heat {heat}: lower Hot from to see more."
+msgstr "열기 {heat}에 도달한 랠리가 없습니다. 더 보려면 '열기로 본 핫' 값을 낮추세요."
 
-#: src/components/organisms/Kiosk.re.mjs:6572
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
+#~ msgstr "대기 중인 녹화가 없습니다. 녹화는 영상으로 저장되거나 공유될 때까지 여기에 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:9561
+msgid "No recordings. Record keeps each one here, whole, until you delete it."
+msgstr "녹화가 없습니다. '녹화'로 찍은 영상은 삭제할 때까지 여기에 전체가 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:7132
+#~ msgid "No saved clips. The clips a session makes stay here until you delete them."
+#~ msgstr "저장된 클립이 없습니다. 세션에서 만든 클립은 삭제할 때까지 여기에 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:7422
+msgid "No saved clips. The last 200 clips your sessions make stay here."
+msgstr "저장된 클립이 없습니다. 세션에서 만든 최근 클립 200개가 여기에 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:9327
+msgid "No sound: allow the microphone in Settings"
+msgstr "소리 없음: 설정에서 마이크를 허용하세요"
+
+#: src/components/organisms/Kiosk.re.mjs:6848
+#: src/components/organisms/Kiosk.re.mjs:10886
+#: src/components/organisms/Kiosk.re.mjs:10887
+#: src/components/organisms/Kiosk.re.mjs:10939
 msgid "None yet"
 msgstr "아직 없음"
 
-#: src/components/organisms/Kiosk.re.mjs:3370
+#: src/components/organisms/Kiosk.re.mjs:3481
 msgid "Not now"
 msgstr "나중에"
 
-#: src/components/organisms/Kiosk.re.mjs:2776
-#: src/components/organisms/Kiosk.re.mjs:3247
-#: src/components/organisms/Kiosk.re.mjs:3451
-#: src/components/organisms/Kiosk.re.mjs:4670
-#: src/components/organisms/Kiosk.re.mjs:8432
-#: src/components/organisms/Kiosk.re.mjs:10407
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "아래로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "왼쪽으로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "오른쪽으로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "위로 조금 이동"
+
+#: src/components/organisms/Kiosk.re.mjs:2871
+#: src/components/organisms/Kiosk.re.mjs:3358
+#: src/components/organisms/Kiosk.re.mjs:3562
+#: src/components/organisms/Kiosk.re.mjs:4900
+#: src/components/organisms/Kiosk.re.mjs:9010
+#: src/components/organisms/Kiosk.re.mjs:12936
 msgid "OFF"
 msgstr "끄기"
 
-#: src/components/organisms/Kiosk.re.mjs:2469
+#: src/components/organisms/Kiosk.re.mjs:2564
 msgid "OK"
 msgstr "확인"
 
-#: src/components/organisms/Kiosk.re.mjs:2776
-#: src/components/organisms/Kiosk.re.mjs:3247
-#: src/components/organisms/Kiosk.re.mjs:3451
-#: src/components/organisms/Kiosk.re.mjs:4670
-#: src/components/organisms/Kiosk.re.mjs:8432
-#: src/components/organisms/Kiosk.re.mjs:10407
+#: src/components/organisms/Kiosk.re.mjs:2871
+#: src/components/organisms/Kiosk.re.mjs:3358
+#: src/components/organisms/Kiosk.re.mjs:3562
+#: src/components/organisms/Kiosk.re.mjs:4900
+#: src/components/organisms/Kiosk.re.mjs:9010
+#: src/components/organisms/Kiosk.re.mjs:12936
 msgid "ON"
 msgstr "켜기"
 
-#: src/components/organisms/Kiosk.re.mjs:3890
+#: src/components/organisms/Kiosk.re.mjs:4119
 msgid "On-device rolling buffer and clip processing"
 msgstr "장치 내 롤링 버퍼 및 클립 처리"
 
-#: src/components/organisms/Kiosk.re.mjs:3157
+#: src/components/organisms/Kiosk.re.mjs:3268
 msgid "Only rallies at or above this heat are kept."
 msgstr "이 강도 이상인 랠리만 저장됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3200
+#: src/components/organisms/Kiosk.re.mjs:3311
 msgid "Only the wildest points"
 msgstr "가장 치열한 포인트만"
 
-#: src/components/organisms/Kiosk.re.mjs:2184
+#: src/components/organisms/Kiosk.re.mjs:2279
 msgid "Open"
 msgstr "열기"
 
-#: src/components/organisms/Kiosk.re.mjs:4205
-#: src/components/organisms/Kiosk.re.mjs:8674
-#: src/components/organisms/Kiosk.re.mjs:10638
+#: src/components/organisms/Kiosk.re.mjs:4435
+#: src/components/organisms/Kiosk.re.mjs:10974
+#: src/components/organisms/Kiosk.re.mjs:13167
 msgid "Open kiosk settings"
 msgstr "키오스크 설정 열기"
 
-#: src/components/organisms/Kiosk.re.mjs:4728
+#: src/components/organisms/Kiosk.re.mjs:4958
 msgid "Opens the last rally"
 msgstr "마지막 랠리를 엽니다"
 
-#: src/components/organisms/Kiosk.re.mjs:10813
+#: src/components/organisms/Kiosk.re.mjs:13380
 msgid "Operator PIN"
 msgstr "운영자 PIN"
 
 #: src/components/organisms/Kiosk.re.mjs:5005
-msgid "Original"
-msgstr "원본"
+#~ msgid "Original"
+#~ msgstr "원본"
 
-#: src/components/organisms/Kiosk.re.mjs:1863
+#: src/components/organisms/Kiosk.re.mjs:1958
 msgid "Overlay"
 msgstr "오버레이"
 
-#: src/components/organisms/Kiosk.re.mjs:248
-msgid ""
-"Overlay detected bounces on the buffered footage and replay any of them."
+#: src/components/organisms/Kiosk.re.mjs:251
+msgid "Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "버퍼된 영상에 감지된 바운스를 표시하고 원하는 장면을 다시 재생하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:1919
-#: src/components/organisms/Kiosk.re.mjs:5722
-#: src/components/organisms/Kiosk.re.mjs:7669
+#: src/components/organisms/Kiosk.re.mjs:2014
+#: src/components/organisms/Kiosk.re.mjs:5998
+#: src/components/organisms/Kiosk.re.mjs:7961
+#: src/components/organisms/Kiosk.re.mjs:10244
 msgid "Pause"
 msgstr "일시정지"
 
-#: src/components/organisms/Kiosk.re.mjs:7952
+#: src/components/organisms/Kiosk.re.mjs:8484
 msgid "Paused"
 msgstr "일시정지됨"
 
-#: src/components/organisms/Kiosk.re.mjs:5954
+#: src/components/organisms/Kiosk.re.mjs:6230
 msgid "Peak ball speed"
 msgstr "최고 볼 속도"
 
-#: src/components/organisms/Kiosk.re.mjs:10612
+#: src/components/organisms/Kiosk.re.mjs:10136
+msgid "Pick the rallies"
+msgstr "랠리 선택"
+
+#: src/components/organisms/Kiosk.re.mjs:13141
 msgid "Pickleball camera kiosk"
 msgstr "피클볼 카메라 키오스크"
 
-#: src/components/organisms/Kiosk.re.mjs:1919
-#: src/components/organisms/Kiosk.re.mjs:5722
-#: src/components/organisms/Kiosk.re.mjs:7669
-#: src/components/organisms/Kiosk.re.mjs:8120
+#: src/components/organisms/Kiosk.re.mjs:2014
+#: src/components/organisms/Kiosk.re.mjs:5998
+#: src/components/organisms/Kiosk.re.mjs:7961
+#: src/components/organisms/Kiosk.re.mjs:8690
+#: src/components/organisms/Kiosk.re.mjs:10244
 msgid "Play"
 msgstr "재생"
 
-#: src/components/organisms/Kiosk.re.mjs:7201
+#: src/components/organisms/Kiosk.re.mjs:7493
 msgid "Play {label}"
 msgstr "{label} 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:8740
-#: src/components/organisms/Kiosk.re.mjs:10318
+#: src/components/organisms/Kiosk.re.mjs:10910
+#: src/components/organisms/Kiosk.re.mjs:12850
 msgid "Play a saved video"
 msgstr "저장된 영상 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:5947
+#: src/components/organisms/Kiosk.re.mjs:6223
 msgid "Play serve replay"
 msgstr "서브 리플레이 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:2769
-msgid ""
-"Players get their clips by QR code. Settings, ending a session and deleting "
-"clips need the PIN."
-msgstr ""
-"선수는 QR 코드로 클립을 받습니다. 설정, 세션 종료, 클립 삭제에는 PIN이 필요합"
-"니다."
+#: src/components/organisms/Kiosk.re.mjs:2864
+msgid "Players get their clips by QR code. Settings, ending a session and deleting clips need the PIN."
+msgstr "선수는 QR 코드로 클립을 받습니다. 설정, 세션 종료, 클립 삭제에는 PIN이 필요합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2141
+#: src/components/organisms/Kiosk.re.mjs:2236
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "이 코트의 라이브 스트림을 열려면 카메라로 코드를 스캔하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:4981
-#: src/components/organisms/Kiosk.re.mjs:5694
-#: src/components/organisms/Kiosk.re.mjs:6473
+#: src/components/organisms/Kiosk.re.mjs:5263
+#: src/components/organisms/Kiosk.re.mjs:5970
+#: src/components/organisms/Kiosk.re.mjs:6749
 msgid "Preparing video…"
 msgstr "영상 준비 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:1934
-#: src/components/organisms/Kiosk.re.mjs:5737
-#: src/components/organisms/Kiosk.re.mjs:7690
+#: src/components/organisms/Kiosk.re.mjs:2029
+#: src/components/organisms/Kiosk.re.mjs:6013
+#: src/components/organisms/Kiosk.re.mjs:7982
 msgid "Previous frame"
 msgstr "이전 프레임"
 
-#: src/components/organisms/Kiosk.re.mjs:1111
+#: src/components/organisms/Kiosk.re.mjs:1114
 msgid "Previous rally: {0}"
 msgstr "이전 랠리: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:3428
+#: src/components/organisms/Kiosk.re.mjs:3539
 msgid "PRIVACY"
 msgstr "개인정보"
 
-#: src/components/organisms/Kiosk.re.mjs:3384
-#: src/components/organisms/Kiosk.re.mjs:3471
-#: src/components/organisms/Kiosk.re.mjs:3548
+#: src/components/organisms/Kiosk.re.mjs:3495
+#: src/components/organisms/Kiosk.re.mjs:3582
+#: src/components/organisms/Kiosk.re.mjs:3773
 msgid "Privacy policy"
 msgstr "개인정보 처리방침"
 
-#: src/components/organisms/Kiosk.re.mjs:3867
+#: src/components/organisms/Kiosk.re.mjs:9627
+msgid "Process"
+msgstr "처리"
+
+#: src/components/organisms/Kiosk.re.mjs:10924
+msgid "Process a video"
+msgstr "영상 처리하기"
+
+#: src/components/organisms/Kiosk.re.mjs:10414
+#: src/components/organisms/Kiosk.re.mjs:10461
+msgid "Process this video"
+msgstr "이 영상 처리"
+
+#: src/components/organisms/Kiosk.re.mjs:10433
+msgid "Process video"
+msgstr "영상 처리"
+
+#: src/components/organisms/Kiosk.re.mjs:10374
+msgid "Processed video"
+msgstr "처리된 영상"
+
+#: src/components/organisms/Kiosk.re.mjs:4096
 msgid "PROCESSING MODE"
 msgstr "처리 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:7188
+#: src/components/organisms/Kiosk.re.mjs:10489
+#: src/components/organisms/Kiosk.re.mjs:10556
+msgid "Processing video"
+msgstr "영상 처리 중"
+
+#: src/components/organisms/Kiosk.re.mjs:7480
 msgid "QR"
 msgstr "QR"
 
-#: src/components/organisms/Kiosk.re.mjs:2683
+#: src/components/organisms/Kiosk.re.mjs:2778
 msgid "QR downloads are on: each clip goes up as it's made, for 7 days."
-msgstr ""
-"QR 다운로드가 켜져 있습니다. 각 클립은 생성되는 즉시 업로드되어 7일간 유지됩"
-"니다."
+msgstr "QR 다운로드가 켜져 있습니다. 각 클립은 생성되는 즉시 업로드되어 7일간 유지됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3152
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "1/4픽셀 단위"
+
+#: src/components/organisms/Kiosk.re.mjs:1109
+msgid "R{0}"
+msgstr "R{0}"
+
+#: src/components/organisms/Kiosk.re.mjs:3263
 msgid "Rallies to keep"
 msgstr "보관할 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:1447
-#: src/components/organisms/Kiosk.re.mjs:7151
+#: src/components/organisms/Kiosk.re.mjs:1512
+#: src/components/organisms/Kiosk.re.mjs:7441
 msgid "Rally {0}"
 msgstr "랠리 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5518
+#: src/components/organisms/Kiosk.re.mjs:10083
+msgid "Rally {0} kept"
+msgstr "랠리 {0} 저장됨"
+
+#: src/components/organisms/Kiosk.re.mjs:10324
+msgid "Rally {number} at {at}, heat {heat2}"
+msgstr "랠리 {number}, {at}, 열기 {heat2}"
+
+#: src/components/organisms/Kiosk.re.mjs:5794
 msgid "RALLY CLIP"
 msgstr "랠리 클립"
 
 #: src/components/organisms/Kiosk.re.mjs:8691
-msgid "Rally clips"
-msgstr "랠리 클립"
+#~ msgid "Rally clips"
+#~ msgstr "랠리 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:3849
-msgid ""
-"Reads the players' shoes against the kitchens. Needs on-device tracking."
-msgstr ""
-"키친 라인을 기준으로 선수의 신발을 인식합니다. 기기 내 트래킹이 필요합니다."
+#: src/components/organisms/Kiosk.re.mjs:4078
+msgid "Reads the players' shoes against the kitchens. Needs on-device tracking."
+msgstr "키친 라인을 기준으로 선수의 신발을 인식합니다. 기기 내 트래킹이 필요합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:5518
+#: src/components/organisms/Kiosk.re.mjs:439
+msgid "REC · {minutes}:{seconds}"
+msgstr "녹화 · {minutes}:{seconds}"
+
+#: src/components/organisms/Kiosk.re.mjs:5794
 msgid "RECENT CLIP"
 msgstr "최근 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:8120
+#: src/components/organisms/Kiosk.re.mjs:9438
+#: src/components/organisms/Kiosk.re.mjs:10858
+msgid "Record"
+msgstr "녹화"
+
+#: src/components/organisms/Kiosk.re.mjs:9741
+msgid "Recording deleted"
+msgstr "녹화 삭제됨"
+
+#: src/components/organisms/Kiosk.re.mjs:9722
+#: src/components/organisms/Kiosk.re.mjs:10881
+msgid "Recordings"
+msgstr "녹화 목록"
+
+#: src/components/organisms/Kiosk.re.mjs:8690
 msgid "Replay"
 msgstr "다시 보기"
 
-#: src/components/organisms/Kiosk.re.mjs:1035
+#: src/components/organisms/Kiosk.re.mjs:1038
 msgid "Replay bounce {0} at {1} seconds"
 msgstr "{1}초의 바운스 {0} 다시 보기"
 
-#: src/components/organisms/Kiosk.re.mjs:8145
+#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+#: src/components/organisms/Kiosk.re.mjs:8715
 msgid "Reset"
 msgstr "초기화"
 
-#: src/components/organisms/Kiosk.re.mjs:3055
-#: src/components/organisms/Kiosk.re.mjs:3806
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "초기화: 이 모서리를 다시 다른 점으로부터 추정합니다"
+
+#: src/components/organisms/Kiosk.re.mjs:3166
+#: src/components/organisms/Kiosk.re.mjs:4035
 msgid "RESOLUTION · FRAME RATE"
 msgstr "해상도 · 프레임 레이트"
 
-#: src/components/organisms/Kiosk.re.mjs:3633
+#: src/components/organisms/Kiosk.re.mjs:3859
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/components/organisms/Kiosk.re.mjs:7487
+#: src/components/organisms/Kiosk.re.mjs:7779
 msgid "Review & export clips"
 msgstr "클립 검토 및 내보내기"
 
-#: src/components/organisms/Kiosk.re.mjs:6789
-#: src/components/organisms/Kiosk.re.mjs:8350
+#: src/components/organisms/Kiosk.re.mjs:7081
+#: src/components/organisms/Kiosk.re.mjs:8928
 msgid "Review clips"
 msgstr "클립 검토"
 
-#: src/components/organisms/Kiosk.re.mjs:4515
+#: src/components/organisms/Kiosk.re.mjs:4745
 msgid "Review Clips"
 msgstr "클립 검토"
 
-#: src/components/organisms/Kiosk.re.mjs:4728
+#: src/components/organisms/Kiosk.re.mjs:4958
 msgid "Reviews the last seconds of play"
 msgstr "마지막 몇 초의 플레이를 검토합니다"
 
-#: src/components/organisms/Kiosk.re.mjs:4727
+#: src/components/organisms/Kiosk.re.mjs:4957
 msgid "Reviews the rally in play"
 msgstr "진행 중인 랠리를 검토합니다"
 
-#: src/components/organisms/Kiosk.re.mjs:10354
+#: src/components/organisms/Kiosk.re.mjs:12883
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "선택적 YouTube 스트리밍을 포함한 롤링 캡처."
 
-#: src/components/organisms/Kiosk.re.mjs:2930
-#: src/components/organisms/Kiosk.re.mjs:5680
-#: src/components/organisms/Kiosk.re.mjs:5807
-#: src/components/organisms/Kiosk.re.mjs:5822
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "대략 맞춤"
+
+#: src/components/organisms/Kiosk.re.mjs:3025
+#: src/components/organisms/Kiosk.re.mjs:5956
+#: src/components/organisms/Kiosk.re.mjs:6083
+#: src/components/organisms/Kiosk.re.mjs:6098
 msgid "Save"
 msgstr "저장"
 
-#: src/components/organisms/Kiosk.re.mjs:6528
+#: src/components/organisms/Kiosk.re.mjs:6804
 msgid "Save as one video"
 msgstr "하나의 영상으로 저장"
 
-#: src/components/organisms/Kiosk.re.mjs:6454
+#: src/components/organisms/Kiosk.re.mjs:9642
+msgid "Save the whole recording of {made} to Photos"
+msgstr "{made} 녹화 전체를 사진에 저장"
+
+#: src/components/organisms/Kiosk.re.mjs:6730
 msgid "Save to Photos · {0}"
 msgstr "사진에 저장 · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:2884
+#: src/components/organisms/Kiosk.re.mjs:2979
 msgid "Saved"
 msgstr "저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:7271
-#: src/components/organisms/Kiosk.re.mjs:8590
+#: src/components/organisms/Kiosk.re.mjs:7563
+#: src/components/organisms/Kiosk.re.mjs:10938
 msgid "Saved clips"
 msgstr "저장된 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:5479
-#: src/components/organisms/Kiosk.re.mjs:6372
+#: src/components/organisms/Kiosk.re.mjs:5755
+#: src/components/organisms/Kiosk.re.mjs:6648
+#: src/components/organisms/Kiosk.re.mjs:9493
 msgid "Saved to Photos"
 msgstr "사진에 저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:5479
+#: src/components/organisms/Kiosk.re.mjs:5755
 msgid "Saved with ball trails"
 msgstr "공 궤적과 함께 저장됨"
 
-#: src/components/organisms/Kiosk.re.mjs:2930
-#: src/components/organisms/Kiosk.re.mjs:3361
+#: src/components/organisms/Kiosk.re.mjs:3025
+#: src/components/organisms/Kiosk.re.mjs:3472
 msgid "Saving…"
 msgstr "저장 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:2562
+#: src/components/organisms/Kiosk.re.mjs:2657
 msgid "Scan to get this clip"
 msgstr "스캔하여 이 클립 받기"
 
-#: src/components/organisms/Kiosk.re.mjs:2119
+#: src/components/organisms/Kiosk.re.mjs:2214
 msgid "Scan to watch"
 msgstr "스캔하여 시청"
 
-#: src/components/organisms/Kiosk.re.mjs:1892
+#: src/components/organisms/Kiosk.re.mjs:1987
 msgid "Scrub {rallyLine}"
 msgstr "{rallyLine} 탐색"
 
-#: src/components/organisms/Kiosk.re.mjs:7303
+#: src/components/organisms/Kiosk.re.mjs:10055
+msgid "Scrub the rally"
+msgstr "랠리 탐색"
+
+#: src/components/organisms/Kiosk.re.mjs:7595
 msgid "Select"
 msgstr "선택"
 
-#: src/components/organisms/Kiosk.re.mjs:10354
+#: src/components/organisms/Kiosk.re.mjs:12883
 msgid "Select a mode, then start capture."
 msgstr "모드를 선택한 후 캡처를 시작하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:7287
+#: src/components/organisms/Kiosk.re.mjs:7579
 msgid "Select all"
 msgstr "전체 선택"
 
-#: src/components/organisms/Kiosk.re.mjs:7334
+#: src/components/organisms/Kiosk.re.mjs:7626
 msgid "Select clips"
 msgstr "클립 선택"
 
-#: src/components/organisms/Kiosk.re.mjs:10554
+#: src/components/organisms/Kiosk.re.mjs:13083
 msgid "Select one before starting the camera."
 msgstr "카메라를 시작하기 전에 하나를 선택하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:10360
+#: src/components/organisms/Kiosk.re.mjs:12889
 msgid "SELECTED ANALYSIS"
 msgstr "선택된 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:7402
+#: src/components/organisms/Kiosk.re.mjs:7694
 msgid "Selected clips"
 msgstr "선택한 클립"
 
-#: src/components/organisms/Kiosk.re.mjs:3440
+#: src/components/organisms/Kiosk.re.mjs:3551
 msgid "Send training images"
 msgstr "학습용 이미지 보내기"
 
-#: src/components/organisms/Kiosk.re.mjs:5943
+#: src/components/organisms/Kiosk.re.mjs:6219
 msgid "Serve 04 · Clean read"
 msgstr "서브 04 · 정확한 인식"
 
-#: src/components/organisms/Kiosk.re.mjs:5942
+#: src/components/organisms/Kiosk.re.mjs:6218
 msgid "Serve detected"
 msgstr "서브 감지됨"
 
-#: src/components/organisms/Kiosk.re.mjs:5946
+#: src/components/organisms/Kiosk.re.mjs:6222
 msgid "Serve replay"
 msgstr "서브 리플레이"
 
-#: src/components/organisms/Kiosk.re.mjs:264
+#: src/components/organisms/Kiosk.re.mjs:267
 msgid "Serve speed analysis"
 msgstr "서브 속도 분석"
 
-#: src/components/organisms/Kiosk.re.mjs:10360
+#: src/components/organisms/Kiosk.re.mjs:13010
+msgid "Session category"
+msgstr "세션 카테고리"
+
+#: src/components/organisms/Kiosk.re.mjs:12889
 msgid "SESSION SETUP"
 msgstr "세션 설정"
 
-#: src/components/organisms/Kiosk.re.mjs:3678
+#: src/components/organisms/Kiosk.re.mjs:8636
+msgid "Set up the court"
+msgstr "코트 설정하기"
+
+#: src/components/organisms/Kiosk.re.mjs:3904
 msgid "Settings"
 msgstr "설정"
 
-#: src/components/organisms/Kiosk.re.mjs:5564
-#: src/components/organisms/Kiosk.re.mjs:5680
+#: src/components/organisms/Kiosk.re.mjs:5840
+#: src/components/organisms/Kiosk.re.mjs:5956
 msgid "Share"
 msgstr "공유"
 
-#: src/components/organisms/Kiosk.re.mjs:10398
+#: src/components/organisms/Kiosk.re.mjs:9655
+msgid "Share the whole recording of {made}"
+msgstr "{made} 녹화 전체 공유"
+
+#: src/components/organisms/Kiosk.re.mjs:9489
+msgid "Shared"
+msgstr "공유됨"
+
+#: src/components/organisms/Kiosk.re.mjs:12927
 msgid "Show a viewer QR code during the session"
 msgstr "세션 중 시청자 QR 코드 표시"
 
-#: src/components/organisms/Kiosk.re.mjs:4243
+#: src/components/organisms/Kiosk.re.mjs:4473
 msgid "Show stream QR code"
 msgstr "스트림 QR 코드 보기"
 
-#: src/components/organisms/Kiosk.re.mjs:3655
-msgid ""
-"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
-"a phone with one set as its Express Transit card pops up the card ID."
-msgstr ""
-"USB로 연결된 Sony RC-S300. 교통 IC 카드(Suica, PASMO, ICOCA 등) 또는 익스프레"
-"스 교통 카드로 설정된 휴대폰을 태그하면 카드 ID가 표시됩니다."
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "건너뛰기"
 
-#: src/components/organisms/Kiosk.re.mjs:5769
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "자세 계산 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:3881
+msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
+msgstr "USB로 연결된 Sony RC-S300. 교통 IC 카드(Suica, PASMO, ICOCA 등) 또는 익스프레스 교통 카드로 설정된 휴대폰을 태그하면 카드 ID가 표시됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:6045
 msgid "Sound off"
 msgstr "소리 끄기"
 
-#: src/components/organisms/Kiosk.re.mjs:5769
+#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:9327
 msgid "Sound on"
 msgstr "소리 켜기"
 
-#: src/components/organisms/Kiosk.re.mjs:10428
+#: src/components/organisms/Kiosk.re.mjs:12957
 msgid "Start analysis"
 msgstr "분석 시작"
 
-#: src/components/organisms/Kiosk.re.mjs:2022
+#: src/components/organisms/Kiosk.re.mjs:2117
 msgid "Start another session"
 msgstr "다른 세션 시작"
 
-#: src/components/organisms/Kiosk.re.mjs:10428
+#: src/components/organisms/Kiosk.re.mjs:12957
 msgid "Start live session"
 msgstr "라이브 세션 시작"
 
-#: src/components/organisms/Kiosk.re.mjs:8725
-msgid "Start session"
-msgstr "세션 시작"
+#: src/components/organisms/Kiosk.re.mjs:10998
+msgid "Start Live Session"
+msgstr "라이브 세션 시작"
+
+#: src/components/organisms/Kiosk.re.mjs:9361
+msgid "Start recording"
+msgstr "녹화 시작"
 
 #: src/components/organisms/Kiosk.re.mjs:8725
+#~ msgid "Start session"
+#~ msgstr "세션 시작"
+
+#: src/components/organisms/Kiosk.re.mjs:10998
 msgid "Starting…"
 msgstr "시작 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:10394
+#: src/components/organisms/Kiosk.re.mjs:9361
+msgid "Stop recording"
+msgstr "녹화 중지"
+
+#: src/components/organisms/Kiosk.re.mjs:12923
 msgid "Stream on YouTube"
 msgstr "유튜브에서 스트리밍"
 
-#: src/components/organisms/Kiosk.re.mjs:4239
+#: src/components/organisms/Kiosk.re.mjs:4469
 msgid "STREAM QR"
 msgstr "스트림 QR"
 
-#: src/components/organisms/Kiosk.re.mjs:3931
+#: src/components/organisms/Kiosk.re.mjs:4160
 msgid "Stream to the server for processing"
 msgstr "처리를 위해 서버로 스트리밍"
 
-#: src/components/organisms/Kiosk.re.mjs:3729
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "추천"
+
+#: src/components/organisms/Kiosk.re.mjs:3958
 msgid "System default camera"
 msgstr "시스템 기본 카메라"
 
-#: src/components/organisms/Kiosk.re.mjs:10678
-msgid ""
-"Test clip not found — put test_challenge.mov in the tails folder (and "
-"restart nothing; it is picked up live)"
-msgstr ""
-"테스트 클립을 찾을 수 없습니다 — test_challenge.mov 파일을 tails 폴더에 넣으"
-"세요(재시작 불필요, 실시간으로 인식됩니다)"
+#: src/components/organisms/Kiosk.re.mjs:10103
+msgid "Tap a rally on the heat graph to play it and keep it."
+msgstr "열기 그래프에서 랠리를 탭하면 재생하고 저장할 수 있습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3956
+#: src/components/organisms/Kiosk.re.mjs:13207
+msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
+msgstr "테스트 클립을 찾을 수 없습니다 — test_challenge.mov 파일을 tails 폴더에 넣으세요(재시작 불필요, 실시간으로 인식됩니다)"
+
+#: src/components/organisms/Kiosk.re.mjs:4185
 msgid "Test mode"
 msgstr "테스트 모드"
 
-#: src/components/organisms/Kiosk.re.mjs:2409
+#: src/components/organisms/Kiosk.re.mjs:2504
 msgid "That PIN isn't right"
 msgstr "PIN이 올바르지 않습니다"
 
-#: src/components/organisms/Kiosk.re.mjs:5029
+#: src/components/organisms/Kiosk.re.mjs:5292
 msgid "The ball's path and its bounces drawn over the video"
 msgstr "영상 위에 표시되는 공의 궤적과 바운스"
 
-#: src/components/organisms/Kiosk.re.mjs:10540
+#: src/components/organisms/Kiosk.re.mjs:13069
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "카메라가 최근 플레이를 지속적으로 준비 상태로 유지합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:9253
+msgid "The camera could not record"
+msgstr "카메라가 녹화하지 못했습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:13226
 msgid "The camera did not take that: {0}"
 msgstr "카메라가 처리하지 못했습니다: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6184
+#: src/components/organisms/Kiosk.re.mjs:6460
 msgid "The camera frame could not be captured: {0}"
 msgstr "카메라 화면을 캡처할 수 없습니다: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10684
+#: src/components/organisms/Kiosk.re.mjs:13213
 msgid "The camera moved — check the court's points"
 msgstr "카메라가 움직였습니다 — 코트 지점을 확인하세요"
 
-#: src/components/organisms/Kiosk.re.mjs:3354
-msgid ""
-"The images are used to train and check the detectors and are kept on Pickle "
-"Tails servers. Your clips and settings stay on this device."
-msgstr ""
-"이 이미지는 감지기를 학습하고 검증하는 데 사용되며 Pickle Tails 서버에 보관됩"
-"니다. 클립과 설정은 이 기기에만 남습니다."
+#: src/components/organisms/Kiosk.re.mjs:3465
+msgid "The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device."
+msgstr "이 이미지는 감지기를 학습하고 검증하는 데 사용되며 Pickle Tails 서버에 보관됩니다. 클립과 설정은 이 기기에만 남습니다."
 
 #: src/components/organisms/Kiosk.re.mjs:8692
-msgid "The last 20 seconds, saved with one tap."
-msgstr "한 번의 탭으로 지난 20초를 저장합니다."
+#~ msgid "The last 20 seconds, saved with one tap."
+#~ msgstr "한 번의 탭으로 지난 20초를 저장합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2905
+#: src/components/organisms/Kiosk.re.mjs:13349
+msgid "The recording stays under Recordings, whole, until you delete it there."
+msgstr "녹화는 '녹화 목록'에서 삭제할 때까지 전체가 그대로 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
+#~ msgstr "녹화본은 이를 바탕으로 만든 영상이 저장되거나 공유될 때까지 녹화 목록에 보관되며, 그 이후에는 해당 영상만 남습니다."
+
+#: src/components/organisms/Kiosk.re.mjs:3000
 msgid "The server this kiosk sends detections to and solves courts with."
 msgstr "이 키오스크가 감지 결과를 전송하고 코트를 계산하는 서버입니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2684
+#: src/components/organisms/Kiosk.re.mjs:2779
 msgid "The tracker can't be reached to check QR downloads."
 msgstr "QR 다운로드를 확인하기 위해 트래커에 연결할 수 없습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:3922
+#: src/components/organisms/Kiosk.re.mjs:1924
+msgid "The video could not be loaded (error {0})."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10527
+msgid "The video could not be processed"
+msgstr "영상을 처리하지 못했습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:4151
 msgid "Thin client"
 msgstr "씬 클라이언트"
 
-#: src/components/organisms/Kiosk.re.mjs:3644
+#: src/components/organisms/Kiosk.re.mjs:3870
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr ""
-"이 브라우저는 WebUSB를 지원하지 않습니다 — 이 컴퓨터에서 Chrome 또는 Edge를 "
-"사용하세요."
+msgstr "이 브라우저는 WebUSB를 지원하지 않습니다 — 이 컴퓨터에서 Chrome 또는 Edge를 사용하세요."
 
-#: src/components/organisms/Kiosk.re.mjs:894
-#: src/components/organisms/Kiosk.re.mjs:1459
+#: src/components/organisms/Kiosk.re.mjs:897
+#: src/components/organisms/Kiosk.re.mjs:1524
 msgid "This rally"
 msgstr "이번 랠리"
 
-#: src/components/organisms/Kiosk.re.mjs:2683
-msgid ""
-"This tracker isn't set up for QR downloads yet: clips stay on the device."
-msgstr ""
-"이 트래커는 아직 QR 다운로드가 설정되지 않았습니다: 클립은 기기에 남습니다."
+#: src/components/organisms/Kiosk.re.mjs:2778
+msgid "This tracker isn't set up for QR downloads yet: clips stay on the device."
+msgstr "이 트래커는 아직 QR 다운로드가 설정되지 않았습니다: 클립은 기기에 남습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:10691
+#: src/components/organisms/Kiosk.re.mjs:13220
 msgid "This video can't be played: {0}"
 msgstr "이 영상을 재생할 수 없습니다: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:2681
-msgid ""
-"To keep the device in this app, turn on Settings → Accessibility → Guided "
-"Access, then triple-click the side or top button here."
-msgstr ""
-"기기를 이 앱에 고정하려면 설정 → 손쉬운 사용 → 가이드 접근을 켠 다음, 여기서 "
-"측면 또는 상단 버튼을 세 번 누르세요."
+#: src/components/organisms/Kiosk.re.mjs:2776
+msgid "To keep the device in this app, turn on Settings → Accessibility → Guided Access, then triple-click the side or top button here."
+msgstr "기기를 이 앱에 고정하려면 설정 → 손쉬운 사용 → 가이드 접근을 켠 다음, 여기서 측면 또는 상단 버튼을 세 번 누르세요."
 
-#: src/components/organisms/Kiosk.re.mjs:148
+#: src/components/organisms/Kiosk.re.mjs:151
 msgid "Today"
 msgstr "오늘"
 
-#: src/components/organisms/Kiosk.re.mjs:270
+#: src/components/organisms/Kiosk.re.mjs:273
 msgid "Track drop-shot placement and reveal landing patterns."
 msgstr "드롭샷 위치를 추적하고 착지 패턴을 분석합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2901
-#: src/components/organisms/Kiosk.re.mjs:4167
+#: src/components/organisms/Kiosk.re.mjs:2996
+#: src/components/organisms/Kiosk.re.mjs:4397
 msgid "TRACKER"
 msgstr "트래커"
 
-#: src/components/organisms/Kiosk.re.mjs:4171
+#: src/components/organisms/Kiosk.re.mjs:4380
+msgid "TRACKER · {streamError}"
+msgstr "트래커 · {streamError}"
+
+#: src/components/organisms/Kiosk.re.mjs:4401
 msgid "TRACKER · STARTING…"
 msgstr "트래커 · 시작 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:8638
-msgid "Tracker offline — {0}"
-msgstr "트래커 오프라인 — {0}"
+#: src/components/organisms/Kiosk.re.mjs:10823
+msgid "Tracker offline"
+msgstr "트래커 오프라인"
 
-#: src/components/organisms/Kiosk.re.mjs:8626
+#: src/components/organisms/Kiosk.re.mjs:8638
+#~ msgid "Tracker offline — {0}"
+#~ msgstr "트래커 오프라인 — {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:10810
 msgid "Tracker online"
 msgstr "트래커 온라인"
 
-#: src/components/organisms/Kiosk.re.mjs:2911
+#: src/components/organisms/Kiosk.re.mjs:3006
 msgid "Tracker server URL"
 msgstr "트래커 서버 URL"
 
-#: src/components/organisms/Kiosk.re.mjs:2719
+#: src/components/organisms/Kiosk.re.mjs:1927
+msgid "Try again"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:2814
 msgid "Turn kiosk mode off"
 msgstr "키오스크 모드 끄기"
 
-#: src/components/organisms/Kiosk.re.mjs:3625
-#: src/components/organisms/Kiosk.re.mjs:3634
+#: src/components/organisms/Kiosk.re.mjs:3851
+#: src/components/organisms/Kiosk.re.mjs:3860
 msgid "Turn off"
 msgstr "끄기"
 
-#: src/components/organisms/Kiosk.re.mjs:3465
+#: src/components/organisms/Kiosk.re.mjs:3576
 msgid "Turning this off also deletes any images still waiting to be sent."
 msgstr "이 기능을 끄면 아직 전송되지 않은 이미지도 모두 삭제됩니다."
 
-#: src/components/organisms/Kiosk.re.mjs:6942
-#: src/components/organisms/Kiosk.re.mjs:7386
+#: src/components/organisms/Kiosk.re.mjs:7236
+#: src/components/organisms/Kiosk.re.mjs:7678
+#: src/components/organisms/Kiosk.re.mjs:9748
 msgid "Undo"
 msgstr "되돌리기"
 
-#: src/components/organisms/Kiosk.re.mjs:2583
+#: src/components/organisms/Kiosk.re.mjs:2678
 msgid "Uploading your clip…"
 msgstr "클립 업로드 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:3515
+#: src/components/organisms/Kiosk.re.mjs:3740
 msgid "Version {appVersion} ({appBuild})"
 msgstr "버전 {appVersion} ({appBuild})"
 
-#: src/components/organisms/Kiosk.re.mjs:3520
+#: src/components/organisms/Kiosk.re.mjs:3745
 msgid "Version unknown"
 msgstr "버전 알 수 없음"
 
-#: src/components/organisms/Kiosk.re.mjs:4141
+#: src/components/organisms/Kiosk.re.mjs:5305
+msgid "Vertical"
+msgstr "세로"
+
+#: src/components/organisms/Kiosk.re.mjs:4371
 msgid "VIDEO ENDED"
 msgstr "영상 종료"
 
-#: src/components/organisms/Kiosk.re.mjs:7729
+#: src/components/organisms/Kiosk.re.mjs:8021
 msgid "Video playback"
 msgstr "영상 재생"
 
-#: src/components/organisms/Kiosk.re.mjs:7658
+#: src/components/organisms/Kiosk.re.mjs:7950
 msgid "Video position"
 msgstr "영상 위치"
 
-#: src/components/organisms/Kiosk.re.mjs:2154
+#: src/components/organisms/Kiosk.re.mjs:11046
+msgid "Videos"
+msgstr "영상"
+
+#: src/components/organisms/Kiosk.re.mjs:2249
 msgid "VIEWING URL"
 msgstr "시청 URL"
 
-#: src/components/organisms/Kiosk.re.mjs:3621
+#: src/components/organisms/Kiosk.re.mjs:3847
 msgid "waiting for a card"
 msgstr "카드 대기 중"
 
-#: src/components/organisms/Kiosk.re.mjs:2612
+#: src/components/organisms/Kiosk.re.mjs:2707
 msgid "Waiting to upload…"
 msgstr "업로드 대기 중…"
 
-#: src/components/organisms/Kiosk.re.mjs:8700
-msgid "Was it in? The last 8 seconds with every bounce marked."
-msgstr "인이었을까요? 모든 바운드가 표시된 마지막 8초."
+#: src/components/organisms/Kiosk.re.mjs:9430
+msgid "Wake the screen"
+msgstr "화면 깨우기"
 
-#: src/components/organisms/Kiosk.re.mjs:4551
+#: src/components/organisms/Kiosk.re.mjs:8700
+#~ msgid "Was it in? The last 8 seconds with every bounce marked."
+#~ msgstr "인이었을까요? 모든 바운드가 표시된 마지막 8초."
+
+#: src/components/organisms/Kiosk.re.mjs:4781
 msgid "What gets kept of each rally."
 msgstr "각 랠리에서 저장되는 부분."
 
-#: src/components/organisms/Kiosk.re.mjs:3829
-msgid ""
-"While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
+#: src/components/organisms/Kiosk.re.mjs:4058
+msgid "While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
 msgstr "자동 랠리가 켜져 있으면 트래커가 종료한 랠리가 클립으로 저장됩니다."
 
 #: src/components/organisms/Kiosk.re.mjs:5025
-msgid "With ball trails"
-msgstr "볼 궤적 포함"
+#~ msgid "With ball trails"
+#~ msgstr "볼 궤적 포함"
 
-#: src/components/organisms/Kiosk.re.mjs:3347
-msgid ""
-"With your permission, this app sends a few still images to Pickle Tails to "
-"train its court and ball detectors. Never video. You can change this any "
-"time in Settings → Privacy."
-msgstr ""
-"사용자가 허용하면 이 앱은 코트 및 공 감지기 학습을 위해 몇 장의 정지 이미지"
-"를 Pickle Tails로 전송합니다. 영상은 전송하지 않습니다. 설정 → 개인정보에서 "
-"언제든지 변경할 수 있습니다."
+#: src/components/organisms/Kiosk.re.mjs:3458
+msgid "With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy."
+msgstr "사용자가 허용하면 이 앱은 코트 및 공 감지기 학습을 위해 몇 장의 정지 이미지를 Pickle Tails로 전송합니다. 영상은 전송하지 않습니다. 설정 → 개인정보에서 언제든지 변경할 수 있습니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2566
+#: src/components/organisms/Kiosk.re.mjs:2661
 msgid "Works until {0}"
 msgstr "{0}까지 사용 가능"
 
-#: src/components/organisms/Kiosk.re.mjs:150
+#: src/components/organisms/Kiosk.re.mjs:153
 msgid "Yesterday"
 msgstr "어제"
 
-#: src/components/organisms/Kiosk.re.mjs:2700
+#: src/components/organisms/Kiosk.re.mjs:2795
 msgid "You'll need it to change settings, end a session or delete clips."
 msgstr "설정 변경, 세션 종료, 클립 삭제에 필요합니다."
 
-#: src/components/organisms/Kiosk.re.mjs:2608
+#: src/components/organisms/Kiosk.re.mjs:2703
 msgid "Your clip's QR code is coming"
 msgstr "클립의 QR 코드를 준비 중입니다"
 
-#: src/components/organisms/Kiosk.re.mjs:1850
+#: src/components/organisms/Kiosk.re.mjs:1945
+#: src/components/organisms/Kiosk.re.mjs:8225
 msgid "Zoom"
 msgstr "확대/축소"
 
-#: src/components/organisms/Kiosk.re.mjs:3068
+#: src/components/organisms/Kiosk.re.mjs:3179
 msgid "ZOOM"
 msgstr "줌"
+
+#: src/components/organisms/Kiosk.re.mjs:8208
+msgid "Zoom {0}"
+msgstr "확대/축소 {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "확대"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "축소"

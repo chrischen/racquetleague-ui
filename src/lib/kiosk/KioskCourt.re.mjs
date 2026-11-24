@@ -892,15 +892,8 @@ function cropRegion(placed, nativeW, nativeH) {
   var maxX = Core__Array.reduce(points, 0, (function (acc, param) {
           return Math.max(acc, param[0]);
         }));
-  var minY = Core__Array.reduce(points, nativeH, (function (acc, param) {
-          return Math.min(acc, param[1]);
-        }));
-  var maxY = Core__Array.reduce(points, 0, (function (acc, param) {
-          return Math.max(acc, param[1]);
-        }));
   var w = maxX - minX;
-  var hgt = maxY - minY;
-  if (w < 1 || hgt < 1) {
+  if (w < 1) {
     return ;
   }
   var floorEven = function (v) {
@@ -908,19 +901,16 @@ function cropRegion(placed, nativeW, nativeH) {
     return i - i % 2 | 0;
   };
   var x0 = floorEven(clampX(minX - 0.12 * w));
-  var y0 = floorEven(clampY(minY - 0.6 * hgt));
   var x1 = clampX(maxX + 0.12 * w);
-  var y1 = clampY(maxY + 0.10 * hgt);
   var cw = floorEven(x1 - x0);
-  var ch = floorEven(y1 - y0);
-  if (cw < 0.15 * nativeW || ch < 0.15 * nativeH || cw >= (nativeW - 2 | 0) && ch >= (nativeH - 2 | 0)) {
+  if (cw < 0.15 * nativeW || cw >= (nativeW - 2 | 0)) {
     return ;
   } else {
     return {
             x: x0,
-            y: y0,
+            y: 0,
             width: cw,
-            height: ch
+            height: floorEven(nativeH)
           };
   }
 }
@@ -1112,11 +1102,7 @@ var restoredState = "restored";
 
 var autoState = "auto";
 
-var headroomFrac = 0.6;
-
 var sideFrac = 0.12;
-
-var footFrac = 0.10;
 
 var minCropFrac = 0.15;
 
@@ -1157,9 +1143,7 @@ export {
   loadStoredPlaced ,
   storePlaced ,
   deviceMoved ,
-  headroomFrac ,
   sideFrac ,
-  footFrac ,
   minCropFrac ,
   defaultPairs ,
   defaultFit ,

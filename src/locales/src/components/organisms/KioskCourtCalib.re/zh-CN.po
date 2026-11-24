@@ -12,3 +12,185 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 "Plural-Forms: \n"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "已恢复上次的 {0} 个点（蓝色 ?）— 逐个点按，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "球场检测器建议了 {0} 个点（紫色 AI）— 逐个点按，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "已恢复上次的 1 个点（蓝色 ?）— 点按它，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "球场检测器建议了 1 个点（紫色 AI）— 点按它，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "分析区域"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "再锚定 {0} 个"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "再锚定一个点（不可三点共线）以完成完整透视校准。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "全部清除"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "关闭放大镜"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "确认球场（已锚定 {0} 个）"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+msgid "Court setup"
+msgstr "球场设置"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "球场建议失败"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "正在检测球场…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "检测中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "拖动任意点进行微调。底线不在画面内时，请使用厨房区（NK/FK）点。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "将各点拖到场地上的对应标线处——只有你移动的点会改变。当其中 3 个点不在同一条场地线上时，球场将随之调整。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "拟合不稳定——有一条底线投影到了地平线之外。请锚定所有可见的底线角点（FAR L/R 或 NEAR L/R）。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "完整拟合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "完整拟合 · 镜头已校正"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "已遮挡"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "已遮挡：球员挡住了此标记"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+msgid "Keep"
+msgstr "保留"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "保留：此角点位于场地标线上"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "镜头已校正（k1 {0}，拟合 {1}）。实线为校正后的球场；白色虚线为未校正的拟合。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "镜头校正需要 {0} 个锚点（已有 {1} 个）：还需锚定 {2} 个。靠近画面边缘、镜头畸变最大的琥珀色 +LENS 点最有帮助。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "镜头预览不可用——{0}。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "镜头预览：{0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "镜头：未应用校正——它对锚点的预测并不优于直线相机模型（拟合 {0}）。广角镜头？请锚定 7 个以上点，以便同时拟合其中心。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "镜头：计算中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "需要 4 个不共线的点"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "没有可供检测的摄像头画面"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "未拟合 · 已锚定 {0} 个"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "向下微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "向左微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "向右微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "向上微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "四分之一像素步进"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+msgid "Reset"
+msgstr "重置"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "已重置：此角将重新根据其他角推算"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "粗略拟合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "跳过"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "正在计算姿态…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "建议"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "放大"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "缩小"

@@ -31,7 +31,9 @@
     "lingui:update-compendium-experimental": "zsh update-compendium.sh",
     "lingui:update-compendium": "msgcat --use-first -o src/locales/ja.po src/locales/ja.po src/locales/ja/**/*.po",
     "lingui:sync-translations": "sh sync-translations.sh",
-    "lingui:translate": "node scripts/translate-po.mjs"
+    "lingui:translate": "node scripts/translate-po.mjs",
+    "kiosk:i18n": "lingui extract-experimental --config lingui.kiosk-app.config.ts && lingui compile --config lingui.kiosk-app.config.ts",
+    "kiosk:translate": "node scripts/translate-kiosk.mjs"
   },
   "resolutions": {
     "@swc/core": "1.3.106"

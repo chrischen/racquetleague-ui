@@ -359,18 +359,17 @@ let deviceMoved = (~keep: option<view>, ~move: placedAnchor => placedAnchor) => 
 }
 
 // ── Analysis crop ────────────────────────────────────────────────────────────
-// The part of the frame worth analysing: the fitted court plus headroom for
-// the ball in flight. Challenge clips are cropped to it before upload — the
-// server's detector resizes whatever it gets to 512x288, so the court lands on
-// ~2-3x more detector pixels while the wide-angle periphery (a source of false
-// detections) is gone. Deliberately a rectangle, not the court polygon: the
-// ball spends most of a rally ABOVE the lines. The calibration is sent to the
-// server in this rectangle's coordinates so the court pkl matches the cropped
-// clips' frame size.
+// The part of the frame worth analysing: the fitted court's columns with a
+// margin each side, the frame's full height — the courts to tell ours from are
+// beside it, and the ball flies above and lands below whatever the lines span,
+// so the top and the bottom are never cut. Challenge clips are cropped to it
+// before upload — the server's detector resizes whatever it gets to 512x288,
+// so the court lands on more detector pixels while the periphery beside it
+// (the next courts) is gone. The calibration is sent to the server in this
+// rectangle's coordinates so the court pkl matches the cropped clips' frame
+// size.
 
-let headroomFrac = 0.6 // above the court's projected extent, for lobs
-let sideFrac = 0.12
-let footFrac = 0.10
+let sideFrac = 0.12 // beside the court's projected extent
 let minCropFrac = 0.15 // never crop tighter than this fraction of an axis
 
 // ── Staged court fit ─────────────────────────────────────────────────────────
@@ -562,11 +561,8 @@ let cropRegion = (placed: array<placedAnchor>, nativeW: int, nativeH: int): opti
       } else {
         let minX = points->Array.reduce(fw, (acc, (x, _)) => Math.min(acc, x))
         let maxX = points->Array.reduce(0., (acc, (x, _)) => Math.max(acc, x))
-        let minY = points->Array.reduce(fh, (acc, (_, y)) => Math.min(acc, y))
-        let maxY = points->Array.reduce(0., (acc, (_, y)) => Math.max(acc, y))
         let w = maxX -. minX
-        let hgt = maxY -. minY
-        if w < 1. || hgt < 1. {
+        if w < 1. {
           None
         } else {
           let floorEven = v => {
@@ -574,17 +570,17 @@ let cropRegion = (placed: array<placedAnchor>, nativeW: int, nativeH: int): opti
             i - mod(i, 2)
           }
           let x0 = floorEven(clampX(minX -. sideFrac *. w))
-          let y0 = floorEven(clampY(minY -. headroomFrac *. hgt))
           let x1 = clampX(maxX +. sideFrac *. w)
-          let y1 = clampY(maxY +. footFrac *. hgt)
           let cw = floorEven(x1 -. Int.toFloat(x0))
-          let ch = floorEven(y1 -. Int.toFloat(y0))
-          if Int.toFloat(cw) < minCropFrac *. fw || Int.toFloat(ch) < minCropFrac *. fh {
+          // Never the top or the bottom: the courts to tell ours from are
+          // beside it, and the ball flies above and lands below whatever the
+          // lines span.
+          if Int.toFloat(cw) < minCropFrac *. fw {
             None
-          } else if cw >= nativeW - 2 && ch >= nativeH - 2 {
-            None // the court fills the frame: nothing to gain
+          } else if cw >= nativeW - 2 {
+            None // the court spans the frame: nothing to gain
           } else {
-            Some({ClipCrop.x: x0, y: y0, width: cw, height: ch})
+            Some({ClipCrop.x: x0, y: 0, width: cw, height: floorEven(fh)})
           }
         }
       }

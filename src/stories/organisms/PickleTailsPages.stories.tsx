@@ -44,7 +44,12 @@ export const Licences: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { name: "Pickle Tails third-party notices" })).toBeVisible();
-    await userEvent.click(canvas.getByText("Every package, with its version and licence text"));
-    await waitFor(() => expect(canvas.getByText(/Rust crates \(\d+\)/)).toBeVisible(), { timeout: 10000 });
+    // Each shipped model with its upstream's licence and copyright notice.
+    await expect(canvas.getByText(/Copyright \(c\) 2023 NTT Communications Corporation/)).toBeVisible();
+    await expect(canvas.getByText(/Copyright 2018-2023 OpenMMLab/)).toBeVisible();
+    await expect(canvas.getByText(/Copyright \(c\) Soumith Chintala 2016/)).toBeVisible();
+    // NOTICES.txt: the models' notices first, then the packages'.
+    await userEvent.click(canvas.getByText("Every notice, with its licence text"));
+    await waitFor(() => expect(canvas.getByText(/== Models ==[\s\S]*Rust crates \(\d+\)/)).toBeVisible(), { timeout: 10000 });
   },
 };

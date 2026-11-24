@@ -63,6 +63,15 @@ let capture: ReactEvent.Pointer.t => unit = %raw(`e => {
 let currentTarget: ReactEvent.Pointer.t => Dom.element = %raw(`e => e.currentTarget`)
 @val external now: unit => float = "Date.now"
 
+// A pointer's point in the element it is on (px from its top left), and that element's size.
+let boxPoint = e => {
+  let rect = getBoundingClientRect(currentTarget(e))
+  (clientX(e) -. rect.left, clientY(e) -. rect.top, rect.width, rect.height)
+}
+
+// How far a finger may move and still tap (px): further is a drag or a pinch.
+let tapSlop = 2.
+
 type handlers = {
   onPointerDown: ReactEvent.Pointer.t => unit,
   onPointerMove: ReactEvent.Pointer.t => unit,
@@ -90,10 +99,6 @@ let use = (
 ): handlers => {
   let state = React.useRef({points: Dict.make(), view, lastTap: neg_infinity, moved: false})
   state.current.view = view
-  let boxPoint = e => {
-    let rect = getBoundingClientRect(currentTarget(e))
-    (clientX(e) -. rect.left, clientY(e) -. rect.top, rect.width, rect.height)
-  }
   let key = e => pointerId(e)->Int.toString
   // The pointer is captured only once a gesture moves, so a plain tap still
   // reaches what it landed on.
@@ -127,7 +132,7 @@ let use = (
         | None => current
         }
         state.current.points->Dict.set(key(e), (x, y))
-        if Math.hypot(x -. px, y -. py) > 2. || others->Array.length > 0 {
+        if Math.hypot(x -. px, y -. py) > tapSlop || others->Array.length > 0 {
           if !state.current.moved {
             capture(e)
           }

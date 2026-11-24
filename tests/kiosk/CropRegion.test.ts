@@ -13,7 +13,7 @@ const trapezoid = [
 ];
 
 describe("KioskCourtCalib.cropRegion", () => {
-  it("wraps the fitted court with headroom, sides and foot margins, even-aligned", () => {
+  it("wraps the fitted court with side margins, never the top or bottom, even-aligned", () => {
     const r = Calib.cropRegion(trapezoid, W, H);
     expect(r).toBeDefined();
     // even alignment (4:2:0 crop)
@@ -23,9 +23,8 @@ describe("KioskCourtCalib.cropRegion", () => {
     expect(r.x + r.width).toBeLessThanOrEqual(W); expect(r.y + r.height).toBeLessThanOrEqual(H);
     // contains the court bbox (400..1500 x 420..900) with margins on every side
     expect(r.x).toBeLessThan(400); expect(r.x + r.width).toBeGreaterThan(1500);
-    expect(r.y).toBeLessThan(420); expect(r.y + r.height).toBeGreaterThan(900);
-    // headroom above is the big margin: at least 40% of the court's height
-    expect(420 - r.y).toBeGreaterThanOrEqual(0.4 * 480);
+    // never the top or the bottom
+    expect(r.y).toBe(0); expect(r.height).toBe(H);
     // and it actually crops something meaningful
     expect(r.width * r.height).toBeLessThan(0.9 * W * H);
   });

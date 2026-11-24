@@ -362,7 +362,7 @@ module CameraView = {
         <div
           className="flex min-h-12 items-center gap-2 border border-white/20 bg-kiosk-bg/90 px-4 font-mono text-xs font-semibold text-white">
           <Lucide.Circle \"aria-hidden"="true" className="fill-red-500 text-red-500" size=10 />
-          {React.string("REC · " ++ minutes ++ ":" ++ seconds)}
+          {React.string(Lingui.UtilString.t`REC · ${minutes}:${seconds}`)}
         </div>
       </div>
       <div
@@ -1047,7 +1047,7 @@ module ChallengeScreen = {
         {switch choice->Option.flatMap(c => c.number) {
         | Some(n) =>
           <span className="hidden font-mono text-[11px] font-semibold leading-none text-white/60 sm:block">
-            {React.string("R" ++ n->Int.toString)}
+            {React.string(Lingui.UtilString.t`R${n->Int.toString}`)}
           </span>
         | None => React.null
         }}
@@ -1094,16 +1094,34 @@ module ChallengeScreen = {
     let (looping, setLooping) = React.useState(() => selected->Option.isSome)
     let (zoomed, setZoomed) = React.useState(() => false)
     let (playing, setPlaying) = React.useState(() => false)
+    // The clip's video failed to load (its MediaError code; 0 when the element
+    // gives none): said on screen, never a silent black frame.
+    let (videoError, setVideoError) = React.useState(() => (None: option<int>))
+    let mediaErrorCode: 'el => int = %raw(`el => (el && el.error && el.error.code) || 0`)
+    let reloadVideo: 'el => unit = %raw(`el => { if (el) el.load() }`)
     let (zoomTransform, setZoomTransform) = React.useState(() => (None: option<string>))
     // Tap the video to hide every control and see the whole frame.
     let (chrome, setChrome) = React.useState(() => true)
+    // A tap on the picture (set once the bounces can be selected, below): on
+    // a bounce's mark it replays that bounce, anywhere else it toggles the controls.
+    let tapRef = React.useRef((_: float, _: float) => ())
+    let overlayRef = React.useRef(Nullable.null)
+    // A point of the player box in the clip's frame pixels, through whatever
+    // letterbox and zoom the overlay is under, and the screen px per frame px.
+    let framePoint: ('svg, 'box, float, float) => option<(float, float, float)> = %raw(`(svg, box, x, y) => {
+      const m = svg && svg.getScreenCTM && svg.getScreenCTM()
+      if (!m || !box) return undefined
+      const r = box.getBoundingClientRect()
+      const p = new DOMPoint(r.left + x, r.top + y).matrixTransform(m.inverse())
+      return [p.x, p.y, Math.hypot(m.a, m.b)]
+    }`)
     // Pinch to zoom (and pan) the replay; a double tap resets.
     let (pinch, setPinch) = React.useState(() => PinchZoom.identity)
     let pinchHandlers = PinchZoom.use(
       ~view=pinch,
       ~maxScale=8.,
       ~onChange=view => setPinch(_ => view),
-      ~onTap=(_, _) => setChrome(shown => !shown),
+      ~onTap=(x, y) => tapRef.current(x, y),
     )
     // The header dragged down (px), and where the drag began (y, ms).
     let (pull, setPull) = React.useState(() => 0.)
@@ -1223,6 +1241,37 @@ module ChallengeScreen = {
         withVideo(el => playFrom(el, fst(windowOf(bounce))))
       })
 
+    // The marks on screen now (a bounce's appears once the replay reaches it),
+    // as the overlay draws them.
+    let marksShown = () => {
+      let unit = Math.max(1., challenge.frameW->Int.toFloat /. 1280.)
+      challenge.bounces
+      ->Array.mapWithIndex((bounce, index) => (bounce, index))
+      ->Array.filter(((bounce, _)) => overlayOn && toVideo(bounce.t) <= now)
+      ->Array.map(((bounce, index)): BounceTap.mark => {
+        let x = bounce.pixel->Array.get(0)->Option.getOr(0.)
+        let y = bounce.pixel->Array.get(1)->Option.getOr(0.)
+        let xs = bounce.footprint->Array.map(pt => pt->Array.get(0)->Option.getOr(x))
+        let footBottom =
+          bounce.footprint->Array.reduce(y, (acc, pt) => Math.max(acc, pt->Array.get(1)->Option.getOr(y)))
+        {
+          index,
+          x,
+          y,
+          half: xs->Array.reduce(26. *. unit, (acc, px) => Math.max(acc, Math.abs(px -. x))),
+          labelY: Math.max(footBottom, y +. 10. *. unit) +. 26. *. unit,
+        }
+      })
+    }
+    // A finger's reach around a mark: 24 px of screen, in frame pixels.
+    tapRef.current = (x, y) =>
+      switch framePoint(overlayRef.current, playerRef.current, x, y)->Option.flatMap(((fx, fy, scale)) =>
+        BounceTap.pick(marksShown(), ~x=fx, ~y=fy, ~reach=24. /. Math.max(scale, 1e-6))
+      ) {
+      | Some(index) => selectBounce(index)
+      | None => setChrome(shown => !shown)
+      }
+
     let seekTo = t =>
       withVideo(el => {
         el->pause
@@ -1323,9 +1372,9 @@ module ChallengeScreen = {
     let frameLabel = switch selectedBounce {
     | Some(bounce) => {
         let offset = frame - timeline->FrameTimeline.frameIndexAt(bounceAt(bounce))
-        "FRAME " ++ (offset >= 0 ? "+" : "−") ++ Math.Int.abs(offset)->Int.toString
+        Lingui.UtilString.t`FRAME ${(offset >= 0 ? "+" : "−") ++ Math.Int.abs(offset)->Int.toString}`
       }
-    | None => "FRAME " ++ frame->Int.toString
+    | None => Lingui.UtilString.t`FRAME ${frame->Int.toString}`
     }
     let rateLabel = rate == 1. ? "1x" : rate == 0.5 ? "0.5x" : "0.25x"
     let fade = cx([
@@ -1386,6 +1435,8 @@ module ChallengeScreen = {
             muted=true
             preload="auto"
             onLoadedMetadata=onLoaded
+            onLoadedData={_ => setVideoError(_ => None)}
+            onError={_ => setVideoError(_ => Some(mediaErrorCode(videoRef.current)))}
             onEnded
             onPlay={_ => setPlaying(_ => true)}
             onPause={_ => setPlaying(_ => false)}
@@ -1394,6 +1445,7 @@ module ChallengeScreen = {
           />
           {overlayOn && challenge.paths->Array.length > 0
             ? <svg
+                ref={ReactDOM.Ref.domRef(overlayRef)}
                 className="pointer-events-none absolute inset-0 h-full w-full"
                 viewBox={"0 0 " ++
                 challenge.frameW->Int.toString ++
@@ -1528,7 +1580,7 @@ module ChallengeScreen = {
                                 fontSize={fmt(22. *. unit)}
                                 fontWeight="800"
                                 fontFamily="monospace">
-                                {React.string("bounce " ++ (index + 1)->Int.toString)}
+                                {React.string(Lingui.UtilString.t`bounce ${(index + 1)->Int.toString}`)}
                               </text>
                             </g>
                           }
@@ -1651,6 +1703,23 @@ module ChallengeScreen = {
               {t`No ground bounces were detected in the buffered footage.`}
             </p>
           : React.null
+      }}
+      {switch videoError {
+      | Some(code) =>
+        <div
+          className="absolute inset-x-4 top-44 z-10 flex items-center justify-between gap-3 rounded-2xl border-2 border-red-400/40 bg-black/85 px-4 py-3 text-sm font-semibold text-red-300 sm:inset-x-8 sm:top-48">
+          <span> {t`The video could not be loaded (error ${code->Int.toString}).`} </span>
+          <button
+            type_="button"
+            onClick={_ => {
+              setVideoError(_ => None)
+              reloadVideo(videoRef.current)
+            }}
+            className="shrink-0 rounded-full border border-red-300/50 px-4 py-2 text-red-200">
+            {t`Try again`}
+          </button>
+        </div>
+      | None => React.null
       }}
       <div className={cx(["absolute inset-x-2 bottom-2 z-20 mx-auto max-w-5xl sm:inset-x-6 sm:bottom-6", fade])}>
         <div className="flex items-end justify-end gap-2 px-1 pb-3">
@@ -1865,7 +1934,7 @@ module FelicaCardModal = {
       <div
         role="dialog"
         ariaModal=true
-        ariaLabel="FeliCa card"
+        ariaLabel={Lingui.UtilString.t`FeliCa card`}
         className="w-full max-w-lg border-2 border-kiosk-accent bg-kiosk-surface p-6 text-center shadow-2xl"
         onClick={event => event->ReactEvent.Mouse.stopPropagation}>
         <p className="font-mono text-xs font-semibold text-kiosk-accent"> {t`FELICA CARD · TEST`} </p>
@@ -2323,8 +2392,20 @@ module CameraPanel = {
     ~onMode: KioskHost.cameraMode => unit,
     ~onZoom: float => unit,
     ~onLock: bool => unit,
+    // A built-in camera's court let go, to frame it again (pinch across its lenses).
+    ~onReframe: option<unit => unit>=?,
   ) =>
     <>
+      {switch onReframe {
+      | Some(reframe) =>
+        <Section label={t`FRAMING`}>
+          <Chip selected=false disabled=busy onClick=reframe>
+            <Lucide.Video \"aria-hidden"="true" size=18 />
+            {t`Frame again`}
+          </Chip>
+        </Section>
+      | None => React.null
+      }}
       {showLenses && controls.lenses->Array.length > 1
         ? <Section label={t`LENS`}>
             {controls.lenses
@@ -2348,7 +2429,8 @@ module CameraPanel = {
           </Section>
         : React.null}
       {switch controls.zoom {
-      | Some(range) =>
+      // The back camera zooms with a pinch while it is framed (its lenses' stops on the picture).
+      | Some(range) if controls.zoomStops->Array.length == 0 =>
         <Section label={t`ZOOM`}>
           {zoomStops(range)
           ->Array.map(z =>
@@ -2362,7 +2444,7 @@ module CameraPanel = {
           )
           ->React.array}
         </Section>
-      | None => React.null
+      | _ => React.null
       }}
       {controls.lock
         ? <Section label={t`FOCUS · EXPOSURE`}>
@@ -2633,6 +2715,84 @@ module PrivacySettings = {
   }
 }
 
+module LanguageSettings = {
+  // The page's language (a host that owns it: the apps): Automatic — the
+  // phone's, named — or one the user chose, each in its own name. Applies at
+  // once: the page re-renders in it.
+  @react.component
+  let make = (~language: KioskHost.language) => {
+    let (choice, setChoice) = React.useState(() => language.choice())
+    let (automatic, setAutomatic) = React.useState(() => None)
+    let (busy, setBusy) = React.useState(() => false)
+    React.useEffect0(() => {
+      let cancelled = ref(false)
+      let run = async () => {
+        let locale = await language.automatic()
+        if !cancelled.contents {
+          setAutomatic(_ => Some(locale))
+        }
+      }
+      run()->ignore
+      Some(() => cancelled := true)
+    })
+    let choose = next => {
+      setBusy(_ => true)
+      setChoice(_ => next)
+      let run = async () => {
+        await language.choose(next)
+        setBusy(_ => false)
+      }
+      run()->ignore
+    }
+    let choiceButton = (~key, ~selected, ~onClick, children) =>
+      <button
+        key
+        type_="button"
+        role="radio"
+        ariaChecked={selected ? #"true" : #"false"}
+        disabled=busy
+        onClick={_ => onClick()}
+        className={cx([
+          "flex min-h-14 items-center border-2 px-4 text-left font-bold text-white transition-[background-color,border-color,transform] duration-150 ease-out active:translate-y-1 disabled:opacity-60",
+          selected ? "border-kiosk-accent bg-kiosk-accent/10" : "border-kiosk-border bg-kiosk-raised",
+        ])}>
+        children
+      </button>
+    <section className="mt-8">
+      <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`LANGUAGE`} </p>
+      <div
+        role="radiogroup"
+        ariaLabel={Lingui.UtilString.t`Language`}
+        className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {choiceButton(
+          ~key="automatic",
+          ~selected=choice == None,
+          ~onClick=() => choose(None),
+          <span>
+            <span className="block"> {t`Automatic`} </span>
+            {automatic->Option.mapOr(React.null, locale =>
+              <span className="block text-sm font-semibold text-kiosk-muted" lang=locale>
+                {React.string(KioskLocale.nameOf(locale))}
+              </span>
+            )}
+          </span>,
+        )}
+        {KioskLocale.languages
+        ->Array.map(((locale, name)) =>
+          choiceButton(
+            ~key=locale,
+            ~selected=choice == Some(locale),
+            ~onClick=() => choose(Some(locale)),
+            <span lang=locale> {React.string(name)} </span>,
+          )
+        )
+        ->React.array}
+      </div>
+      <p className="mt-3 text-sm text-kiosk-muted"> {t`Automatic follows the phone's language.`} </p>
+    </section>
+  }
+}
+
 module AboutSettings = {
   // The app around the page (a host that is one): its version and build, and
   // its licences and privacy policy on pkuru.com.
@@ -2741,6 +2901,10 @@ module SettingsPanel = {
         }}
         {switch host.privacy {
         | Some(privacy) => <PrivacySettings privacy consent onConsent />
+        | None => React.null
+        }}
+        {switch host.language {
+        | Some(language) => <LanguageSettings language />
         | None => React.null
         }}
         {cameraChoice
@@ -3009,6 +3173,7 @@ module CameraSheet = {
     ~onMode: KioskHost.cameraMode => unit,
     ~onZoom: float => unit,
     ~onLock: bool => unit,
+    ~onReframe: option<unit => unit>=?,
     ~onClose: unit => unit,
   ) =>
     <div
@@ -3032,7 +3197,7 @@ module CameraSheet = {
             <Lucide.X \"aria-hidden"="true" size=24 />
           </button>
         </div>
-        <CameraPanel camera controls showLenses=true busy onLens onMode onZoom onLock />
+        <CameraPanel camera controls showLenses=true busy onLens onMode onZoom onLock ?onReframe />
       </div>
     </div>
 }
@@ -3101,13 +3266,13 @@ module LiveHud = {
           ? switch (streamError, heat) {
             | (Some(message), _) =>
               <span className="min-w-0 truncate text-red-300" title=message>
-                {React.string("TRACKER · " ++ message)}
+                {React.string(Lingui.UtilString.t`TRACKER · ${message}`)}
               </span>
             | (None, None) =>
               <span className="whitespace-nowrap text-kiosk-muted"> {t`TRACKER · STARTING…`} </span>
             | (None, Some(_)) if autoRallies => {
-                <span className="whitespace-nowrap text-white" ariaLabel="Auto-Rallies">
-                  <span className="text-kiosk-accent"> {React.string("AUTO-RALLIES")} </span>
+                <span className="whitespace-nowrap text-white" ariaLabel={Lingui.UtilString.t`Auto-Rallies`}>
+                  <span className="text-kiosk-accent"> {t`AUTO-RALLIES`} </span>
                   {React.string(" · ")}
                   {kept == 1 ? t`1 RALLY` : t`${kept->Int.toString} RALLIES`}
                 </span>
@@ -3189,7 +3354,7 @@ module LiveHud = {
               <div
                 className="flex items-center gap-2 whitespace-nowrap font-mono text-[10px] font-semibold tracking-wide text-red-400 sm:text-[11px] lg:text-xs">
                 <span className="h-1.5 w-1.5 bg-red-500" />
-                {React.string("LIVE")}
+                {t`LIVE`}
                 <span className="hidden sm:inline"> {React.string("· " ++ minutes ++ ":" ++ seconds)} </span>
               </div>
             </>
@@ -3241,7 +3406,7 @@ module ClipList = {
     count == 0
       ? React.null
       : <aside
-          ariaLabel="Captured clips"
+          ariaLabel={Lingui.UtilString.t`Captured clips`}
           className="absolute bottom-[4.25rem] left-3 z-10 sm:bottom-[4.75rem] sm:left-5 lg:bottom-[5.75rem] lg:left-6">
           <button
             type_="button"
@@ -3392,11 +3557,11 @@ module RallyTuner = {
   ) =>
     <div
       role="dialog"
-      ariaLabel="Auto-Rallies"
+      ariaLabel={Lingui.UtilString.t`Auto-Rallies`}
       className="absolute bottom-[4.25rem] right-3 z-30 w-[min(400px,calc(100%-1.5rem))] rounded-[24px] border border-white/15 bg-black/90 p-4 backdrop-blur-xl sm:bottom-[4.75rem] sm:right-5 lg:bottom-[5.75rem] lg:right-6">
       <div className="mb-4 flex items-start justify-between gap-4 px-1">
         <div>
-          <h2 className="text-lg font-extrabold text-white"> {React.string("Auto-Rallies")} </h2>
+          <h2 className="text-lg font-extrabold text-white"> {t`Auto-Rallies`} </h2>
           <p className="mt-0.5 text-sm text-kiosk-muted"> {t`What gets kept of each rally.`} </p>
         </div>
         <button
@@ -3438,7 +3603,7 @@ module LiveControls = {
     // 44 → 48 → 56 px with the screen: touchable without eating the video.
     let pill = "flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border text-sm font-bold backdrop-blur-sm transition-[background-color,border-color,color,transform] duration-150 ease-out active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:translate-y-0 sm:h-12 lg:h-14 lg:text-base"
     <nav
-      ariaLabel="Live session controls"
+      ariaLabel={Lingui.UtilString.t`Live session controls`}
       className="absolute inset-x-0 bottom-0 z-20 px-3 pb-3 sm:px-5 sm:pb-4 lg:px-6 lg:pb-5">
       <div className="mx-auto flex w-full max-w-[1800px] items-end justify-between gap-2 lg:gap-3">
         <button
@@ -3460,14 +3625,14 @@ module LiveControls = {
               type_="button"
               role="switch"
               ariaChecked={autoRallies.on ? #"true" : #"false"}
-              ariaLabel="Auto-Rallies"
+              ariaLabel={Lingui.UtilString.t`Auto-Rallies`}
               onClick={_ => onToggleAutoRallies()}
               className={cx([
                 "flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-sm font-bold transition-[background-color,color] duration-150 ease-out sm:px-4 lg:text-base",
                 autoRallies.on ? "bg-kiosk-accent/90 text-kiosk-bg" : "bg-black/80 text-white",
               ])}>
               <Lucide.Sparkles \"aria-hidden"="true" className="size-4 lg:size-5" />
-              <span className="hidden md:inline"> {React.string("Auto-Rallies")} </span>
+              <span className="hidden md:inline"> {t`Auto-Rallies`} </span>
               <span
                 className={cx([
                   "border px-1.5 py-0.5 font-mono text-[10px] lg:text-xs",
@@ -3658,30 +3823,60 @@ module ExportProgress = {
 }
 
 module ExportChoice = {
-  // Save or Share, for a clip the host can draw the ball's trail over: the
-  // clip as it is, or with the trail and the bounce pulses — rendered on the
-  // device first either way (the export carries the pkuru.com mark), which
+  // Save or Share, for a clip the host can draw the ball's trail over: with
+  // the trail and the bounce pulses or without, and vertical — a 9:16 video
+  // that follows the ball, as little zoom as fills it — or as filmed. Rendered
+  // on the device either way (the export carries the pkuru.com mark), which
   // takes a moment.
-  type phase = Choose | Rendering(bool, float) | Failed(string)
+  type phase = Choose | Rendering(float) | Failed(string)
+
+  module Switch = {
+    @react.component
+    let make = (~on: bool, ~onToggle: unit => unit, ~icon: React.element, ~title: string, ~detail: string) =>
+      <button
+        type_="button"
+        role="switch"
+        ariaChecked={on ? #"true" : #"false"}
+        onClick={_ => onToggle()}
+        className={cx([
+          "flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 px-4 text-left transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5",
+          on ? "border-kiosk-accent bg-kiosk-accent/10" : "border-white/15 bg-white/5",
+        ])}>
+        <span className={cx(["shrink-0", on ? "text-kiosk-accent" : "text-kiosk-muted"])}> icon </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-extrabold"> {React.string(title)} </span>
+          <span className="block text-sm text-kiosk-muted"> {React.string(detail)} </span>
+        </span>
+        <span
+          ariaHidden=true
+          className={cx([
+            "flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-150",
+            on ? "justify-end bg-kiosk-accent" : "justify-start bg-white/20",
+          ])}>
+          <span className="size-5 rounded-full bg-white" />
+        </span>
+      </button>
+  }
 
   @react.component
   let make = (
     ~title: string,
-    // The export, with the trail or without, told its progress.
-    ~onExport: (~trails: bool, float => unit) => promise<result<unit, string>>,
+    // The export, with the trail or without, vertical or as filmed, told its progress.
+    ~onExport: (~trails: bool, ~vertical: bool, float => unit) => promise<result<unit, string>>,
     ~onClose: unit => unit,
   ) => {
     let (phase, setPhase) = React.useState(() => Choose)
-    let run = (~trails) => {
-      setPhase(_ => Rendering(trails, 0.))
+    let (trails, setTrails) = React.useState(() => true)
+    let (vertical, setVertical) = React.useState(() => false)
+    let run = () => {
+      setPhase(_ => Rendering(0.))
       let go = async () =>
-        switch await onExport(~trails, fraction => setPhase(_ => Rendering(trails, fraction))) {
+        switch await onExport(~trails, ~vertical, fraction => setPhase(_ => Rendering(fraction))) {
         | Ok() => onClose()
         | Error(message) => setPhase(_ => Failed(message))
         }
       go()->ignore
     }
-    let option = "flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 px-4 text-left transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5"
     <div role="dialog" ariaLabel=title className="rounded-[28px] bg-black/85 p-4 text-white backdrop-blur-xl">
       <div className="mb-3 flex items-center justify-between gap-4 px-1">
         <h2 className="text-lg font-extrabold"> {React.string(title)} </h2>
@@ -3698,30 +3893,38 @@ module ExportChoice = {
         }}
       </div>
       {switch phase {
-      | Rendering(trails, fraction) =>
+      | Rendering(fraction) =>
         <div ariaLive=#polite className="px-1 pb-1">
-          <ExportProgress label={trails ? Lingui.UtilString.t`Adding ball trails…` : Lingui.UtilString.t`Preparing video…`} fraction />
+          <ExportProgress
+            label={vertical
+              ? Lingui.UtilString.t`Making the vertical video…`
+              : trails
+              ? Lingui.UtilString.t`Adding ball trails…`
+              : Lingui.UtilString.t`Preparing video…`}
+            fraction
+          />
         </div>
       | Choose | Failed(_) =>
         <div className="grid gap-2">
+          <Switch
+            on=trails
+            onToggle={() => setTrails(on => !on)}
+            icon={<Lucide.Sparkles \"aria-hidden"="true" size=22 />}
+            title={Lingui.UtilString.t`Ball trails`}
+            detail={Lingui.UtilString.t`The ball's path and its bounces drawn over the video`}
+          />
+          <Switch
+            on=vertical
+            onToggle={() => setVertical(on => !on)}
+            icon={<Lucide.Smartphone \"aria-hidden"="true" size=22 />}
+            title={Lingui.UtilString.t`Vertical`}
+            detail={Lingui.UtilString.t`A 9:16 video that follows the ball`}
+          />
           <button
             type_="button"
-            onClick={_ => run(~trails=false)}
-            className={cx([option, "border-white/15 bg-white/5"])}>
-            <Lucide.Film \"aria-hidden"="true" className="shrink-0 text-kiosk-muted" size=22 />
-            <span className="font-extrabold"> {t`Original`} </span>
-          </button>
-          <button
-            type_="button"
-            onClick={_ => run(~trails=true)}
-            className={cx([option, "border-kiosk-accent bg-kiosk-accent/10"])}>
-            <Lucide.Sparkles \"aria-hidden"="true" className="shrink-0 text-kiosk-accent" size=22 />
-            <span>
-              <span className="block font-extrabold"> {t`With ball trails`} </span>
-              <span className="block text-sm text-kiosk-muted">
-                {t`The ball's path and its bounces drawn over the video`}
-              </span>
-            </span>
+            onClick={_ => run()}
+            className="mt-1 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-kiosk-accent px-6 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark">
+            {React.string(title)}
           </button>
           {switch phase {
           | Failed(message) =>
@@ -4015,10 +4218,10 @@ module ClipPlaybackScreen = {
       setStatus(_ => Some((true, ClipSave.savedMessage(sidecar))))
     }
     // Rendered on the device (`deviceExport`), then saved or shared.
-    let exportClip = async (deviceExport: KioskHost.deviceExport, kind, ~trails, ~onProgress) =>
+    let exportClip = async (deviceExport: KioskHost.deviceExport, kind, ~trails, ~vertical, ~onProgress) =>
       switch kind {
       | #save =>
-        switch await deviceExport.save(clip, ~trails, ~onProgress) {
+        switch await deviceExport.save(clip, ~trails, ~vertical, ~onProgress) {
         | Ok() => {
             exported()
             setStatus(_ => Some((
@@ -4030,7 +4233,7 @@ module ClipPlaybackScreen = {
         | Error(message) => Error(message)
         }
       | #share =>
-        switch await deviceExport.share(clip, ~trails, ~onProgress) {
+        switch await deviceExport.share(clip, ~trails, ~vertical, ~onProgress) {
         | Ok(shared) => {
             if shared {
               exported()
@@ -4048,7 +4251,7 @@ module ClipPlaybackScreen = {
       } else {
         setRendering(_ => Some(0.))
         let run = async () => {
-          let result = await exportClip(deviceExport, kind, ~trails=false, ~onProgress=fraction =>
+          let result = await exportClip(deviceExport, kind, ~trails=false, ~vertical=false, ~onProgress=fraction =>
             setRendering(_ => Some(fraction))
           )
           setRendering(_ => None)
@@ -4148,7 +4351,7 @@ module ClipPlaybackScreen = {
           <div className="self-end w-full max-w-md">
             <ExportChoice
               title={kind == #save ? Lingui.UtilString.t`Save` : Lingui.UtilString.t`Share`}
-              onExport={(~trails, onProgress) => exportClip(deviceExport, kind, ~trails, ~onProgress)}
+              onExport={(~trails, ~vertical, onProgress) => exportClip(deviceExport, kind, ~trails, ~vertical, ~onProgress)}
               onClose={() => setChoice(_ => None)}
             />
           </div>
@@ -4537,7 +4740,7 @@ module SaveRalliesSheet = {
         | Ok(joined) => {
             let saved = switch host.deviceExport {
             | Some(deviceExport) =>
-              await deviceExport.save(joined, ~trails=trailing && joined.trails == Some(true), ~onProgress=fraction =>
+              await deviceExport.save(joined, ~trails=trailing && joined.trails == Some(true), ~vertical=false, ~onProgress=fraction =>
                 setPhase(_ => Rendering(fraction))
               )
             | None => {
@@ -4887,7 +5090,7 @@ module ReviewClips = {
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 pt-6 sm:px-8">
         <p className="text-sm text-kiosk-muted">
           {host.library->Option.isSome
-            ? t`Delete any you don't want, then export the rest. Clips stay on this device until you delete them.`
+            ? t`Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically.`
             : t`Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends.`}
         </p>
         {shown->Array.length == 0
@@ -4997,7 +5200,13 @@ module ClipLibraryScreen = {
   // some to export (joined into one video) or delete. A deletion waits out
   // its undo before the files go.
   @react.component
-  let make = (~library: KioskHost.library, ~rules: KioskHost.autoRallies, ~onBack: unit => unit) => {
+  let make = (
+    ~library: KioskHost.library,
+    ~rules: KioskHost.autoRallies,
+    ~onBack: unit => unit,
+    // A deletion has finished (the start screen's counts are read again).
+    ~onChanged: unit => unit=() => (),
+  ) => {
     let lock = KioskLock.use()
     let (kept, setKept) = React.useState(() => (None: option<array<KioskHost.keptClip>>))
     let (selecting, setSelecting) = React.useState(() => false)
@@ -5025,6 +5234,7 @@ module ClipLibraryScreen = {
         let run = async () => {
           await library.delete(gone)
           refresh()
+          onChanged()
         }
         run()->ignore
       }
@@ -5041,7 +5251,7 @@ module ClipLibraryScreen = {
       Some(
         () =>
           if pendingRef.current->Array.length > 0 {
-            library.delete(pendingRef.current)->ignore
+            library.delete(pendingRef.current)->Promise.thenResolve(onChanged)->ignore
           },
       )
     )
@@ -5117,7 +5327,7 @@ module ClipLibraryScreen = {
         {switch kept {
         | Some(_) if shown->Array.length == 0 =>
           <p className="mt-6 border-2 border-dashed border-kiosk-border px-6 py-12 text-center text-kiosk-muted">
-            {t`No saved clips. The clips a session makes stay here until you delete them.`}
+            {t`No saved clips. The last 200 clips your sessions make stay here.`}
           </p>
         | _ =>
           clipsByDay(shown, ~now=Date.now())
@@ -5470,6 +5680,161 @@ module VideoBar = {
   }
 }
 
+// A zoom as the Camera app labels it: "0.5×", "1×", "2.4×".
+let zoomLabel = (zoom: float) =>
+  (Math.abs(zoom -. Math.round(zoom)) < 0.05 && zoom >= 1.
+    ? Math.round(zoom)->Float.toFixed(~digits=0)
+    : zoom->Float.toFixed(~digits=1)) ++ "×"
+
+module LensZoom = {
+  // A camera zoomed across its lenses as the Camera app's (record mode, a
+  // camera session's framing): two fingers on the picture zoom it, the lenses'
+  // own zooms are a tap away. The zoom asked for goes to the camera one request
+  // at a time, the newest winning; the label follows the fingers at once. One
+  // finger that lifts where it went down (PinchZoom's tap) is `onTap`, at its
+  // point in the picture's box.
+  type t = {
+    zoom: option<KioskHost.cameraZoom>,
+    zoomTo: float => unit,
+    handlers: PinchZoom.handlers,
+  }
+
+  let use = (
+    ~initial: option<KioskHost.cameraZoom>,
+    ~enabled: bool,
+    ~apply: float => promise<option<KioskHost.cameraZoom>>,
+    ~onTap: (float, float) => unit=(_, _) => (),
+  ): t => {
+    let (zoom, setZoom) = React.useState(() => initial)
+    let wanted = React.useRef(None)
+    let busy = React.useRef(false)
+    // The camera's own report (a new zoom, another camera) — unless a pinch is still asking.
+    React.useEffect1(() => {
+      if !busy.current && wanted.current->Option.isNone {
+        initial->Option.forEach(z => setZoom(_ => Some(z)))
+      }
+      None
+    }, [initial])
+    let rec send = () =>
+      switch wanted.current {
+      | Some(target) => {
+          wanted.current = None
+          busy.current = true
+          apply(target)
+          ->Promise.thenResolve(answer => {
+            busy.current = false
+            if wanted.current->Option.isNone {
+              answer->Option.forEach(z => setZoom(_ => Some(z)))
+            }
+            send()
+          })
+          ->ignore
+        }
+      | None => ()
+      }
+    let zoomTo = target =>
+      zoom->Option.forEach(z => {
+        let target = Math.min(z.max, Math.max(z.min, target))
+        setZoom(_ => Some({...z, now: target}))
+        wanted.current = Some(target)
+        if !busy.current {
+          send()
+        }
+      })
+    // Two fingers on the picture: the zoom when they met, and how far apart they were.
+    let fingers = React.useRef(Dict.make())
+    let pinch = React.useRef(None)
+    let spread = () => {
+      let points = fingers.current->Dict.valuesToArray
+      switch (points->Array.get(0), points->Array.get(1)) {
+      | (Some((x0, y0)), Some((x1, y1))) => Some(Math.sqrt((x1 -. x0) *. (x1 -. x0) +. (y1 -. y0) *. (y1 -. y0)))
+      | _ => None
+      }
+    }
+    // A tap under way: where its one finger went down (box px), until it moves or another joins.
+    let tap = React.useRef(None)
+    let lift = e => {
+      fingers.current->Dict.delete(PinchZoom.pointerId(e)->Int.toString)
+      pinch.current = None
+      if fingers.current->Dict.keysToArray->Array.length == 0 {
+        tap.current->Option.forEach(((x, y)) => onTap(x, y))
+        tap.current = None
+      }
+    }
+    {
+      zoom,
+      zoomTo,
+      handlers: {
+        onPointerDown: e => {
+          PinchZoom.capture(e)
+          fingers.current->Dict.set(PinchZoom.pointerId(e)->Int.toString, (PinchZoom.clientX(e), PinchZoom.clientY(e)))
+          tap.current = if fingers.current->Dict.keysToArray->Array.length == 1 {
+            let (x, y, _, _) = PinchZoom.boxPoint(e)
+            Some((x, y))
+          } else {
+            None
+          }
+          pinch.current = switch (spread(), zoom) {
+          | (Some(apart), Some(z)) => Some((apart, z.now))
+          | _ => None
+          }
+        },
+        onPointerMove: e => {
+          let id = PinchZoom.pointerId(e)->Int.toString
+          if fingers.current->Dict.get(id)->Option.isSome {
+            let (x, y, _, _) = PinchZoom.boxPoint(e)
+            switch tap.current {
+            | Some((tx, ty)) if Math.hypot(x -. tx, y -. ty) > PinchZoom.tapSlop => tap.current = None
+            | _ => ()
+            }
+            fingers.current->Dict.set(id, (PinchZoom.clientX(e), PinchZoom.clientY(e)))
+            switch (pinch.current, spread()) {
+            | (Some((apart, from)), Some(nowApart)) if enabled && apart > 0. => zoomTo(from *. nowApart /. apart)
+            | _ => ()
+            }
+          }
+        },
+        onPointerUp: lift,
+        onPointerCancel: lift,
+      },
+    }
+  }
+
+  // The lenses' own zooms along the bottom of the picture: the lens in use shows the zoom now.
+  module Stops = {
+    @react.component
+    let make = (~zoom: option<KioskHost.cameraZoom>, ~enabled: bool, ~onZoom: float => unit) =>
+      <div role="group" ariaLabel={Lingui.UtilString.t`Zoom`} className="flex items-center gap-1 rounded-full bg-black/55 p-1">
+        {switch zoom {
+        | Some(z) => {
+            let current = z.stops->Array.reduce(z.stops->Array.get(0)->Option.getOr(z.min), (best, stop) =>
+              stop <= z.now +. 0.01 ? stop : best
+            )
+            z.stops
+            ->Array.map(stop => {
+              let active = stop == current
+              <button
+                key={stop->Float.toString}
+                type_="button"
+                disabled={!enabled}
+                ariaPressed={active ? #"true" : #"false"}
+                ariaLabel={Lingui.UtilString.t`Zoom ${zoomLabel(stop)}`}
+                onClick={_ => onZoom(stop)}
+                className={cx([
+                  "flex h-11 min-w-11 items-center justify-center rounded-full px-2 font-mono text-sm font-bold transition-transform duration-150 ease-out active:scale-95 disabled:opacity-60",
+                  active ? "bg-white/20 text-yellow-300" : "text-white",
+                ])}>
+                {React.string(zoomLabel(active ? z.now : stop))}
+              </button>
+            })
+            ->React.array
+          }
+        | None => <span className="h-11 w-32" />
+        }}
+      </div>
+  }
+}
+
 module LiveSession = {
   // A live game, full screen (the native apps' live view): the feed under the
   // HUD, the clip pills and the control bar; court setup takes the screen
@@ -5541,8 +5906,36 @@ module LiveSession = {
     // A tap on the camera's picture: focus and exposure held at that point of
     // the frame (fractions of it).
     ~onCameraFocusAt: (float, float) => unit,
+    // A built-in camera before its court: pinch zooms the camera across its
+    // lenses (`lensZoom`), then Set up the court (`onFramed`); `onReframe` lets
+    // a set court go to frame it again.
+    ~framing: bool=false,
+    ~lensZoom: option<KioskHost.lensZoom>=?,
+    ~onFramed: unit => unit=() => (),
+    ~onReframe: option<unit => unit>=?,
   ) => {
     let host = KioskHostContext.use()
+    let lensInitial = React.useMemo1(() =>
+      camera->Option.flatMap(((c, controls): (KioskHost.camera, KioskHost.cameraControls)) =>
+        switch controls.zoom {
+        | Some((lo, hi)) if controls.zoomStops->Array.length > 0 =>
+          Some(({min: lo, max: hi, stops: controls.zoomStops, now: c.zoom}: KioskHost.cameraZoom))
+        | _ => None
+        }
+      )
+    , [camera])
+    // A tap while framing focuses as one after does (`tapToFocus`, set below with the picture's box).
+    let framingTap = React.useRef((_: float, _: float) => ())
+    let lens = LensZoom.use(
+      ~initial=lensInitial,
+      ~enabled=framing,
+      ~apply=z =>
+        switch lensZoom {
+        | Some(l) => l.zoom(z)
+        | None => Promise.resolve(None)
+        },
+      ~onTap=(x, y) => framingTap.current(x, y),
+    )
     let (streamShareOpen, setStreamShareOpen) = React.useState(() => false)
     let (cameraOpen, setCameraOpen) = React.useState(() => false)
     let (tunerOpen, setTunerOpen) = React.useState(() => false)
@@ -5645,6 +6038,14 @@ module LiveSession = {
       | None => (fx, fy)
       }
     }
+    // A tap on a camera's picture: focus and exposure held at the frame's point under it, marked a moment.
+    let tapToFocus = (x, y) =>
+      if canFocus {
+        setFocusMark(_ => Some((x, y)))
+        let (fx, fy) = framePoint(x, y)
+        onCameraFocusAt(fx, fy)
+      }
+    framingTap.current = tapToFocus
     let gesture = PinchZoom.use(
       ~view=part->Option.mapOr(PinchZoom.identity, PinchZoom.ofVisible(_, ~w=box.width, ~h=box.height)),
       ~maxScale=zoom->Option.isSome ? liveMaxZoom : 1.,
@@ -5658,10 +6059,8 @@ module LiveSession = {
         if video->Option.isSome {
           setBarShown(shown => !shown)
           poke()
-        } else if canFocus {
-          setFocusMark(_ => Some((x, y)))
-          let (fx, fy) = framePoint(x, y)
-          onCameraFocusAt(fx, fy)
+        } else {
+          tapToFocus(x, y)
         },
     )
 
@@ -5700,6 +6099,26 @@ module LiveSession = {
           </div>
         : <>
             <LiveFeed stream native=nativePreview />
+            {framing
+              ? // The court is framed before it is set up: the camera zooms across
+                // its lenses (pinch the picture, or a lens's stop), then Set up the court.
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex justify-center p-[max(1rem,env(safe-area-inset-top,0px))]">
+                  <div
+                    role="group"
+                    ariaLabel={Lingui.UtilString.t`Frame the court`}
+                    className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 rounded-[28px] border border-white/15 bg-black/75 p-2 pl-5 backdrop-blur">
+                    <p className="font-semibold"> {t`Frame the court — pinch to zoom`} </p>
+                    <LensZoom.Stops zoom=lens.zoom enabled=true onZoom=lens.zoomTo />
+                    <button
+                      type_="button"
+                      onClick={_ => onFramed()}
+                      className="flex min-h-12 items-center gap-2 rounded-full bg-kiosk-accent px-5 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark">
+                      <Lucide.Crosshair \"aria-hidden"="true" size=18 />
+                      {t`Set up the court`}
+                    </button>
+                  </div>
+                </div>
+              : React.null}
             {video->Option.isSome || zoom->Option.isSome || canFocus
               ? <div
                   ariaHidden=true
@@ -5711,10 +6130,11 @@ module LiveSession = {
                     ~height=box.height->Float.toString ++ "px",
                     (),
                   )}
-                  onPointerDown=gesture.onPointerDown
-                  onPointerMove=gesture.onPointerMove
-                  onPointerUp=gesture.onPointerUp
-                  onPointerCancel=gesture.onPointerCancel>
+                  // Framing, two fingers zoom the camera itself; after, the picture (digital).
+                  onPointerDown={framing ? lens.handlers.onPointerDown : gesture.onPointerDown}
+                  onPointerMove={framing ? lens.handlers.onPointerMove : gesture.onPointerMove}
+                  onPointerUp={framing ? lens.handlers.onPointerUp : gesture.onPointerUp}
+                  onPointerCancel={framing ? lens.handlers.onPointerCancel : gesture.onPointerCancel}>
                   {switch focusMark {
                   | Some((x, y)) =>
                     <div
@@ -5858,6 +6278,10 @@ module LiveSession = {
                 onMode=onCameraMode
                 onZoom=onCameraZoom
                 onLock=onCameraLock
+                onReframe=?{onReframe->Option.map(reframe => () => {
+                  setCameraOpen(_ => false)
+                  reframe()
+                })}
                 onClose={() => setCameraOpen(_ => false)}
               />
             | _ => React.null
@@ -5958,7 +6382,7 @@ module AutoRalliesSwitch = {
           <Lucide.Sparkles \"aria-hidden"="true" size=25 />
         </span>
         <span>
-          <span className="block text-lg font-extrabold"> {React.string("Auto-Rallies")} </span>
+          <span className="block text-lg font-extrabold"> {t`Auto-Rallies`} </span>
           <span className="mt-1 block text-sm text-kiosk-muted">
             {switch rules.level {
             | KioskHost.EveryRally => t`Keep every rally as a clip`
@@ -5977,39 +6401,1091 @@ module AutoRalliesSwitch = {
     </button>
 }
 
-module BasicStart = {
-  // The native apps' home (tails apps/README.md, UX 1): what a session
-  // offers, whether the court and the tracker are ready, Start session.
-  module StatusLine = {
-    type tone = Good | Warn | Bad | Pending
-    @react.component
-    let make = (~tone: tone, ~children: React.element) =>
-      <p className="flex items-center gap-3 text-base text-white">
-        <span
-          className={cx([
-            "h-3 w-3 shrink-0 rounded-full",
-            switch tone {
-            | Good => "bg-kiosk-accent"
-            | Warn => "bg-amber-400"
-            | Bad => "bg-red-500"
-            | Pending => "bg-kiosk-muted"
-            },
-          ])}
-        />
-        children
-      </p>
-  }
+// How long a recording ran, as the camera app shows it: m:ss, or h:mm:ss.
+let recordedClock = (seconds: float) => {
+  let total = Math.floor(Math.max(0., seconds))->Float.toInt
+  let pad = n => n->Int.toString->String.padStart(2, "0")
+  total >= 3600
+    ? (total / 3600)->Int.toString ++ ":" ++ pad(total->mod(3600) / 60) ++ ":" ++ pad(total->mod(60))
+    : (total / 60)->Int.toString ++ ":" ++ pad(total->mod(60))
+}
 
+module RecordScreen = {
+  // Record mode (KioskHost.recorder) as a camera app: the camera's picture
+  // under the page and controls that stay where they are — a rail on the
+  // right (close, the shutter, Black screen), the time and the microphone top
+  // left, the lenses' zooms along the bottom. Pinch the picture to zoom across
+  // the lenses; recording holds the zoom (the court is set on the recording as
+  // it was framed). A tap on the picture holds focus and exposure there, as a
+  // live camera's (marked a moment; Focus locked until let go), before or
+  // while recording. Black screen turns the picture off and the screen down
+  // until a tap. A stopped recording goes on to be processed (`onRecorded`);
+  // so does one the system ended (the app left the screen), with what was kept.
+  type phase =
+    | Opening
+    | Ready(KioskHost.recorderInfo)
+    | Recording(KioskHost.recorderInfo, float) // since (ms)
+    | Stopping
+    | Failed(string)
+
+  @react.component
+  let make = (
+    ~recorder: KioskHost.recorder,
+    ~camera: KioskHost.cameraChoice,
+    ~onRecorded: KioskHost.recording => unit,
+    ~onClose: unit => unit,
+  ) => {
+    let (phase, setPhase) = React.useState(() => Opening)
+    let (dark, setDark) = React.useState(() => false)
+    let (now, setNow) = React.useState(() => Date.now())
+    React.useEffect0(() => {
+      let cancelled = ref(false)
+      let run = async () =>
+        switch await recorder.open_(~camera, ~onEnded=ended => {
+          setDark(_ => false)
+          switch ended {
+          | Ok(recording) => onRecorded(recording)
+          | Error(message) => setPhase(_ => Failed(message))
+          }
+        }) {
+        | Ok(info) if !cancelled.contents => setPhase(_ => Ready(info))
+        | Ok(_) => ()
+        | Error(message) => setPhase(_ => Failed(message))
+        }
+      run()->ignore
+      Some(
+        () => {
+          cancelled := true
+          recorder.close()
+        },
+      )
+    })
+    let (recording, info) = switch phase {
+    | Recording(info, _) => (true, Some(info))
+    | Ready(info) => (false, Some(info))
+    | _ => (false, None)
+    }
+    React.useEffect1(() =>
+      recording
+        ? {
+            let timer = setInterval(() => setNow(_ => Date.now()), 500)
+            Some(() => clearInterval(timer))
+          }
+        : None
+    , [recording])
+    let canZoom = switch phase {
+    | Ready(_) => true
+    | _ => false
+    }
+    // A tap on the picture: focus and exposure held there (the frame's point under
+    // it — the picture fills the screen as large as it fits, centred), marked a moment.
+    let (focusMark, setFocusMark) = React.useState(() => (None: option<(float, float)>))
+    let (focusLocked, setFocusLocked) = React.useState(() => false)
+    React.useEffect1(() =>
+      switch focusMark {
+      | Some(_) => {
+          let id = setTimeout(() => setFocusMark(_ => None), 1200)
+          Some(() => clearTimeout(id))
+        }
+      | None => None
+      }
+    , [focusMark])
+    let focusAt = (x, y) =>
+      info->Option.forEach(info => {
+        let (sw, sh) = windowSize()
+        let (w, h) = (Int.toFloat(info.width), Int.toFloat(info.height))
+        let scale = Math.min(sw /. Math.max(w, 1.), sh /. Math.max(h, 1.))
+        let (left, top) = ((sw -. w *. scale) /. 2., (sh -. h *. scale) /. 2.)
+        let (fx, fy) = ((x -. left) /. (w *. scale), (y -. top) /. (h *. scale))
+        if fx >= 0. && fx <= 1. && fy >= 0. && fy <= 1. {
+          setFocusMark(_ => Some((x, y)))
+          setFocusLocked(_ => true)
+          recorder.focusAt(fx, fy)
+          ->Promise.thenResolve(result =>
+            switch result {
+            | Ok() => ()
+            | Error(message) => {
+                Js.Console.error2("[kiosk] focus_at failed:", message)
+                setFocusLocked(_ => false)
+              }
+            }
+          )
+          ->ignore
+        }
+      })
+    let releaseFocus = () => {
+      setFocusLocked(_ => false)
+      recorder.releaseFocus()->ignore
+    }
+    let lens = LensZoom.use(
+      ~initial=info->Option.map(i => i.zoom),
+      ~enabled=canZoom,
+      ~apply=recorder.zoom,
+      ~onTap=focusAt,
+    )
+    let start = info => {
+      let run = async () =>
+        switch await recorder.record() {
+        | Ok() => {
+            setNow(_ => Date.now())
+            setPhase(_ => Recording(info, Date.now()))
+          }
+        | Error(message) => setPhase(_ => Failed(message))
+        }
+      run()->ignore
+    }
+    let stop = () => {
+      setPhase(_ => Stopping)
+      setDark(_ => false)
+      let run = async () =>
+        switch await recorder.stop() {
+        | Ok(recording) => onRecorded(recording)
+        | Error(message) => setPhase(_ => Failed(message))
+        }
+      run()->ignore
+    }
+    let blackOut = on => {
+      setDark(_ => on)
+      recorder.dim(on)
+    }
+    let elapsed = switch phase {
+    | Recording(_, since) => recordedClock((now -. since) /. 1000.)
+    | _ => recordedClock(0.)
+    }
+    let railButton = "flex size-14 items-center justify-center rounded-full bg-white/10 text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-30"
+    <section
+      ariaLabel={Lingui.UtilString.t`Record`}
+      className="fixed inset-0 z-50 touch-none select-none overflow-hidden bg-transparent text-white">
+      // The picture: two fingers zoom it (framing only), a tap focuses there.
+      <div
+        className="absolute inset-y-0 left-0 right-28 touch-none"
+        onPointerDown=lens.handlers.onPointerDown
+        onPointerMove=lens.handlers.onPointerMove
+        onPointerUp=lens.handlers.onPointerUp
+        onPointerCancel=lens.handlers.onPointerCancel
+      />
+      {switch focusMark {
+      | Some((x, y)) =>
+        <div
+          className="pointer-events-none absolute size-16 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-kiosk-accent"
+          style={ReactDOM.Style.make(~left=x->Float.toString ++ "px", ~top=y->Float.toString ++ "px", ())}
+        />
+      | None => React.null
+      }}
+      {focusLocked
+        ? <button
+            type_="button"
+            ariaLabel={Lingui.UtilString.t`Focus locked: let it go`}
+            onClick={_ => releaseFocus()}
+            className="absolute left-1/2 top-[max(1rem,env(safe-area-inset-top,0px))] z-10 flex min-h-10 -translate-x-1/2 items-center gap-2 rounded-full bg-black/60 px-4 text-sm font-bold text-kiosk-accent transition-transform duration-150 ease-out active:scale-95">
+            <Lucide.Lock \"aria-hidden"="true" size=15 />
+            {t`Focus locked`}
+            <Lucide.X \"aria-hidden"="true" size=15 className="text-white/70" />
+          </button>
+        : React.null}
+      <div className="pointer-events-none absolute left-0 top-0 flex items-center gap-2 p-[max(1rem,env(safe-area-inset-top,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))]">
+        <span
+          role="timer"
+          className={cx([
+            "flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xl font-bold tabular-nums",
+            recording ? "bg-red-600" : "bg-black/55",
+          ])}>
+          <span className={cx(["size-3 rounded-full", recording ? "animate-pulse bg-white" : "bg-white/40"])} />
+          {React.string(elapsed)}
+        </span>
+        <span
+          role="img"
+          ariaLabel={info->Option.mapOr(true, i => i.sound)
+            ? Lingui.UtilString.t`Sound on`
+            : Lingui.UtilString.t`No sound: allow the microphone in Settings`}
+          className="flex size-10 items-center justify-center rounded-full bg-black/55">
+          {info->Option.mapOr(true, i => i.sound)
+            ? <Lucide.Mic \"aria-hidden"="true" size=18 />
+            : <Lucide.MicOff \"aria-hidden"="true" className="text-red-400" size=18 />}
+        </span>
+      </div>
+      <div className="absolute bottom-0 left-0 right-28 flex justify-center pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
+        <LensZoom.Stops zoom=lens.zoom enabled=canZoom onZoom=lens.zoomTo />
+      </div>
+      <div className="absolute inset-y-0 right-0 flex w-28 flex-col items-center justify-between bg-black/45 py-[max(1.25rem,env(safe-area-inset-top,0px))] pr-[env(safe-area-inset-right,0px)]">
+        <button
+          type_="button"
+          ariaLabel={Lingui.UtilString.t`Close`}
+          disabled={recording || phase == Stopping}
+          onClick={_ => onClose()}
+          className=railButton>
+          <Lucide.X \"aria-hidden"="true" size=26 />
+        </button>
+        <button
+          type_="button"
+          ariaLabel={recording ? Lingui.UtilString.t`Stop recording` : Lingui.UtilString.t`Start recording`}
+          disabled={info->Option.isNone || phase == Stopping}
+          onClick={_ =>
+            switch phase {
+            | Ready(info) => start(info)
+            | Recording(_) => stop()
+            | _ => ()
+            }}
+          className="flex size-20 items-center justify-center rounded-full border-4 border-white bg-black/30 transition-transform duration-150 ease-out active:scale-95 disabled:opacity-40">
+          <span
+            className={cx([
+              "bg-red-600 transition-all duration-200 ease-out",
+              recording ? "size-8 rounded-md" : "size-14 rounded-full",
+            ])}
+          />
+        </button>
+        <button
+          type_="button"
+          ariaLabel={Lingui.UtilString.t`Black screen`}
+          disabled={!recording}
+          onClick={_ => blackOut(true)}
+          className=railButton>
+          <Lucide.Moon \"aria-hidden"="true" size=24 />
+        </button>
+      </div>
+      {switch phase {
+      | Failed(message) =>
+        <div className="absolute inset-y-0 left-0 right-28 flex items-center justify-center bg-black/80 px-6">
+          <div role="alert" className="max-w-md text-center">
+            <h2 className="text-2xl font-bold"> {t`The camera could not record`} </h2>
+            <p className="mt-3 text-white/80"> {React.string(message)} </p>
+          </div>
+        </div>
+      | _ => React.null
+      }}
+      {dark
+        ? <button
+            type_="button"
+            ariaLabel={Lingui.UtilString.t`Wake the screen`}
+            onClick={_ => blackOut(false)}
+            className="fixed inset-0 z-[90] flex items-start justify-start bg-black p-6">
+            // Barely lit: a reminder that it is still recording, at almost no cost.
+            <span className="flex items-center gap-2 font-mono text-sm text-red-500/30">
+              <span className="size-2 rounded-full bg-red-500/30" />
+              {React.string(elapsed)}
+            </span>
+          </button>
+        : React.null}
+    </section>
+  }
+}
+
+module RecordingsScreen = {
+  // Record mode's recordings, newest first, each kept whole until the user
+  // deletes it: process one (its court is set on it, then its rallies picked
+  // for one video), save or share one as it was filmed, or delete one (after a
+  // moment's undo).
+  @react.component
+  let make = (
+    ~recorder: KioskHost.recorder,
+    ~onProcess: KioskHost.recording => unit,
+    ~onBack: unit => unit,
+    // A deletion has finished (the start screen's counts are read again).
+    ~onChanged: unit => unit=() => (),
+  ) => {
+    let lock = KioskLock.use()
+    let (found, setFound) = React.useState(() => (None: option<array<KioskHost.recording>>))
+    let (pending, setPending) = React.useState(() => (None: option<KioskHost.recording>))
+    let pendingRef = React.useRef(None)
+    // A recording being exported whole (its uri), and what became of the last one.
+    let (exporting, setExporting) = React.useState(() => None)
+    let (outcome, setOutcome) = React.useState(() => (None: option<(string, string)>))
+    let exportWhole = (recording: KioskHost.recording, kind) => {
+      setExporting(_ => Some(recording.uri))
+      setOutcome(_ => None)
+      let run = async () => {
+        let said = switch kind {
+        | #save =>
+          switch await recorder.save(recording) {
+          | Ok() => Some(Lingui.UtilString.t`Saved to Photos`)
+          | Error(message) => Some(message)
+          }
+        | #share =>
+          switch await recorder.share(recording) {
+          | Ok(true) => Some(Lingui.UtilString.t`Shared`)
+          | Ok(false) => None
+          | Error(message) => Some(message)
+          }
+        }
+        setExporting(_ => None)
+        setOutcome(_ => said->Option.map(text => (recording.uri, text)))
+      }
+      run()->ignore
+    }
+    let refresh = () => {
+      let run = async () => {
+        let recordings = await recorder.list()
+        setFound(_ => Some(recordings))
+      }
+      run()->ignore
+    }
+    React.useEffect0(() => {
+      refresh()
+      // Leaving with a deletion still in its undo: it goes now.
+      Some(() => pendingRef.current->Option.forEach(r => recorder.delete([r])->Promise.thenResolve(onChanged)->ignore))
+    })
+    let settle = () =>
+      pendingRef.current->Option.forEach(gone => {
+        pendingRef.current = None
+        setPending(_ => None)
+        let run = async () => {
+          await recorder.delete([gone])
+          refresh()
+          onChanged()
+        }
+        run()->ignore
+      })
+    React.useEffect1(() =>
+      pending->Option.isSome
+        ? {
+            let timer = setTimeout(settle, 4000)
+            Some(() => clearTimeout(timer))
+          }
+        : None
+    , [pending])
+    let remove = (recording: KioskHost.recording) => {
+      settle()
+      pendingRef.current = Some(recording)
+      setPending(_ => Some(recording))
+    }
+    let shown =
+      found
+      ->Option.getOr([])
+      ->Array.filter(r => pending->Option.mapOr(true, gone => gone.uri != r.uri))
+    let bytes = shown->Array.reduce(0., (sum, r) => sum +. r.bytes)
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-kiosk-bg text-white">
+      <header className="flex items-center gap-4 border-b border-kiosk-border px-4 py-4 sm:px-8">
+        <button
+          type_="button"
+          onClick={_ => {
+            let leave = async () => {
+              switch pendingRef.current {
+              | Some(gone) => {
+                  pendingRef.current = None
+                  await recorder.delete([gone])
+                  onChanged()
+                }
+              | None => ()
+              }
+              onBack()
+            }
+            leave()->ignore
+          }}
+          ariaLabel={Lingui.UtilString.t`Back`}
+          className="flex size-14 shrink-0 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95">
+          <Lucide.ArrowLeft \"aria-hidden"="true" size=24 />
+        </button>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl"> {t`Recordings`} </h1>
+          <p className="mt-0.5 truncate text-sm text-kiosk-muted">
+            {switch found {
+            | None => t`Loading…`
+            | Some(_) => t`${formatBytes(bytes)} on this device · kept until you delete them`
+            }}
+          </p>
+        </div>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-32 pt-6 sm:px-8">
+        {switch found {
+        | Some(_) if shown->Array.length == 0 =>
+          <p className="mt-6 border-2 border-dashed border-kiosk-border px-6 py-12 text-center text-kiosk-muted">
+            {t`No recordings. Record keeps each one here, whole, until you delete it.`}
+          </p>
+        | _ =>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {shown
+            ->Array.map(recording => {
+              let made =
+                Date.fromTime(recording.recordedAt)->localeDate(
+                  Nullable.undefined,
+                  {"weekday": "short", "month": "short", "day": "numeric", "hour": "numeric", "minute": "2-digit"},
+                )
+              <li key=recording.uri className="flex gap-4 border-2 border-kiosk-border bg-kiosk-surface p-3">
+                <div className="relative aspect-video w-40 shrink-0 overflow-hidden bg-black">
+                  {switch recording.poster {
+                  | Some(src) => <img src alt="" className="h-full w-full object-cover" />
+                  | None => React.null
+                  }}
+                  <span
+                    className="absolute bottom-1 right-1 rounded bg-black/75 px-1.5 py-0.5 font-mono text-xs font-semibold">
+                    {React.string(recordedClock(recording.duration))}
+                  </span>
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold"> {React.string(made)} </p>
+                    <p className="text-sm text-kiosk-muted">
+                      {switch (exporting, outcome) {
+                      | (Some(uri), _) if uri == recording.uri => t`Exporting the whole recording…`
+                      | (_, Some((uri, said))) if uri == recording.uri => React.string(said)
+                      | _ => React.string(formatBytes(recording.bytes))
+                      }}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type_="button"
+                      onClick={_ => lock.guard(() => onProcess(recording))}
+                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-kiosk-accent px-4 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark">
+                      <Lucide.Scissors \"aria-hidden"="true" size=18 />
+                      {recording.processed ? t`Edit` : t`Process`}
+                    </button>
+                    <button
+                      type_="button"
+                      ariaLabel={Lingui.UtilString.t`Save the whole recording of ${made} to Photos`}
+                      disabled={exporting->Option.isSome}
+                      onClick={_ => exportWhole(recording, #save)}
+                      className="flex size-12 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-50">
+                      <Lucide.Download \"aria-hidden"="true" size=18 />
+                    </button>
+                    <button
+                      type_="button"
+                      ariaLabel={Lingui.UtilString.t`Share the whole recording of ${made}`}
+                      disabled={exporting->Option.isSome}
+                      onClick={_ => exportWhole(recording, #share)}
+                      className="flex size-12 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-50">
+                      <Lucide.Share2 \"aria-hidden"="true" size=18 />
+                    </button>
+                    <button
+                      type_="button"
+                      ariaLabel={Lingui.UtilString.t`Delete the recording of ${made}`}
+                      onClick={_ => lock.guard(() => remove(recording))}
+                      className="flex size-12 items-center justify-center rounded-full bg-red-500/20 text-red-300 transition-transform duration-150 ease-out active:scale-95">
+                      <Lucide.Trash2 \"aria-hidden"="true" size=18 />
+                    </button>
+                  </div>
+                </div>
+              </li>
+            })
+            ->React.array}
+          </ul>
+        }}
+      </div>
+      {pending->Option.isSome
+        ? <div
+            role="status"
+            className="absolute bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-full bg-kiosk-raised py-2 pl-5 pr-2 font-semibold text-white">
+            {t`Recording deleted`}
+            <button
+              type_="button"
+              onClick={_ => {
+                pendingRef.current = None
+                setPending(_ => None)
+              }}
+              className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-bold text-kiosk-bg transition-transform duration-150 ease-out active:scale-95">
+              <Icons.Undo2 \"aria-hidden"="true" size=17 />
+              {t`Undo`}
+            </button>
+          </div>
+        : React.null}
+    </div>
+  }
+}
+
+module VideoEditor = {
+  // A processed video's rallies picked for one video (KioskHost.videoProcess):
+  // the video with the ball's trail drawn over it, and under it the whole
+  // video's heat as a graph with its rallies marked. The header's Hot from
+  // picks them: every rally as hot as it (the Auto-Rallies setting to start
+  // with; a dashed line on the graph) is in the video — at its far left, All,
+  // every rally: the video with its dead time cut. A tap on a rally plays it in
+  // a loop — the scrub bar spans that rally alone — and puts it in the video;
+  // a tap on the rally playing takes it out, or puts it back. Those taps
+  // outlast Hot from's moves. Make video stitches the rallies in, in time
+  // order, into one clip, which opens to be saved or shared. A recording stays
+  // under Recordings whatever becomes of it.
+  //
+  // Playing is always started from a tap: iOS draws a video's frames only once
+  // it has been played from the user's touch (a seek before that moved the
+  // playhead and not the picture).
+  @send external play: Dom.element => promise<unit> = "play"
+  @send external pause: Dom.element => unit = "pause"
+  @get external currentTime: Dom.element => float = "currentTime"
+  @set external setCurrentTime: (Dom.element, float) => unit = "currentTime"
+  @val external requestAnimationFrame: (float => unit) => int = "requestAnimationFrame"
+  @val external cancelAnimationFrame: int => unit = "cancelAnimationFrame"
+
+  // The graph's scale at the least: a 15 s rally a finger wide on a long
+  // video, whose graph then scrolls. How much of the trail is drawn behind the ball.
+  let pxPerSecond = 4.
+  let trailTail = 1.2
+
+  @react.component
+  let make = (
+    ~processed: KioskHost.processedVideo,
+    ~process: KioskHost.videoProcess,
+    ~threshold as initial: float,
+    ~onClose: unit => unit,
+  ) => {
+    let host = KioskHostContext.use()
+    let duration = Math.max(processed.duration, 0.001)
+    let (threshold, setThreshold) = React.useState(() => clampMinHeat(initial))
+    // Hot from's own scale: from All (0, every rally) to the hottest it marks.
+    let pickFrom = v => Math.min(minHeatHigh, Math.max(0., Math.round(v *. 20.) /. 20.))
+    // A rally's kept span, within the video.
+    let span = i =>
+      processed.rallies
+      ->Array.get(i)
+      ->Option.map(r => {
+        let (start, end) = r.keep
+        (Math.max(start, 0.), Math.min(end, duration))
+      })
+    // The taps: a rally put in (true) or taken out (false) whatever Hot from says.
+    let (taps, setTaps) = React.useState(() => ([]: array<(int, bool)>))
+    let isKept = i =>
+      switch taps->Array.find(((j, _)) => j == i) {
+      | Some((_, tapped)) => tapped
+      | None => processed.rallies->Array.get(i)->Option.mapOr(false, r => r.heat >= threshold)
+      }
+    // The rallies in the video, in time order.
+    let kept = processed.rallies->Array.mapWithIndex((_, i) => i)->Array.filter(isKept)
+    // The rallies marked: those as hot as Hot from, and any put in by a tap.
+    let shown =
+      processed.rallies
+      ->Array.mapWithIndex((r, i) => (i, r))
+      ->Array.filter(((i, r)) => r.heat >= threshold || isKept(i))
+    let (focus, setFocus) = React.useState(() => (None: option<int>))
+    let (now, setNow) = React.useState(() => 0.)
+    let (playing, setPlaying) = React.useState(() => false)
+    // The trail fetched around the playhead: its stretch, and what came back.
+    let (trail, setTrail) = React.useState(() => (None: option<(float, float, option<Tails.challengeAnalysis>)>))
+    let fetching = React.useRef(false)
+    let (making, setMaking) = React.useState(() => false)
+    let (problem, setProblem) = React.useState(() => (None: option<string>))
+    let (made, setMade) = React.useState(() => (None: option<clipState>))
+    let videoRef = React.useRef(Nullable.null)
+    let withVideo = f => videoRef.current->Nullable.toOption->Option.forEach(f)
+    // Playing, the playhead follows the video and the rally loops.
+    React.useEffect2(() =>
+      playing
+        ? {
+            let frame = ref(0)
+            let rec tick = _ => {
+              withVideo(v => {
+                let t = v->currentTime
+                switch focus->Option.flatMap(span) {
+                | Some((start, end)) if t >= end || t < start -. 0.5 => {
+                    v->setCurrentTime(start)
+                    setNow(_ => start)
+                  }
+                | _ => setNow(_ => t)
+                }
+              })
+              frame := requestAnimationFrame(tick)
+            }
+            frame := requestAnimationFrame(tick)
+            Some(() => cancelAnimationFrame(frame.contents))
+          }
+        : None
+    , (playing, focus))
+    React.useEffect1(() => {
+      let inside = switch trail {
+      | Some((start, end, _)) => start <= now && now <= end -. 2.
+      | None => false
+      }
+      if focus->Option.isSome && !inside && !fetching.current {
+        fetching.current = true
+        let stretch: KioskHost.videoSpan = {start: Math.max(0., now -. 2.), end: Math.min(duration, now +. 20.)}
+        let run = async () => {
+          let got = await process.trail(stretch)
+          fetching.current = false
+          setTrail(_ => Some((stretch.start, stretch.end, got)))
+        }
+        run()->ignore
+      }
+      None
+    }, [now])
+    let toggle = i => {
+      let next = !isKept(i)
+      setTaps(current => current->Array.filter(((j, _)) => j != i)->Array.concat([(i, next)]))
+    }
+    // From the tap: the rally from its start, playing (in a loop).
+    let playRally = i =>
+      span(i)->Option.forEach(((start, _)) =>
+        withVideo(v => {
+          v->setCurrentTime(start)
+          setNow(_ => start)
+          v->play->ignore
+        })
+      )
+    let tapRally = i =>
+      if focus == Some(i) {
+        toggle(i)
+      } else {
+        setFocus(_ => Some(i))
+        if !isKept(i) {
+          toggle(i)
+        }
+        playRally(i)
+      }
+    let total = kept->Array.reduce(0., (sum, i) => sum +. span(i)->Option.mapOr(0., ((a, b)) => b -. a))
+    let makeVideo = () => {
+      setMaking(_ => true)
+      setProblem(_ => None)
+      let spans =
+        kept->Array.filterMap(i => span(i)->Option.map(((start, end)): KioskHost.videoSpan => {start, end}))
+      let run = async () => {
+        switch await process.slice(spans) {
+        | Ok(clip) => {
+            withVideo(pause)
+            setMade(_ => Some(clip))
+          }
+        | Error(message) => setProblem(_ => Some(message))
+        }
+        setMaking(_ => false)
+      }
+      run()->ignore
+    }
+    let close = () => {
+      withVideo(pause)
+      process.close()
+      onClose()
+    }
+    let pct = t => (Math.max(0., Math.min(1., t /. duration)) *. 100.)->Float.toFixed(~digits=3) ++ "%"
+    let overall = t => t /. duration *. 1000.
+    let heatArea = {
+      let y = h => (40. -. h *. 36.)->Float.toFixed(~digits=2)
+      let steps = processed.heat
+      let line =
+        steps
+        ->Array.mapWithIndex(((t, h), i) => {
+          let next = steps->Array.get(i + 1)->Option.mapOr(duration, ((n, _)) => n)
+          "L " ++ overall(t)->Float.toFixed(~digits=2) ++ " " ++ y(h) ++ " L " ++ overall(next)->Float.toFixed(~digits=2) ++ " " ++ y(h)
+        })
+        ->Array.join(" ")
+      "M 0 40 " ++ line ++ " L 1000 40 Z"
+    }
+    let recent = switch trail {
+    | Some((start, _, Some(analysis))) =>
+      analysis.paths->Array.filterMap(path => {
+        let points = path->Array.filter(p => start +. p.t >= now -. trailTail && start +. p.t <= now)
+        points->Array.length >= 2
+          ? Some(points->Array.map(p => p.x->Float.toFixed(~digits=1) ++ "," ++ p.y->Float.toFixed(~digits=1))->Array.join(" "))
+          : None
+      })
+    | _ => []
+    }
+    let focused = focus->Option.flatMap(i => processed.rallies->Array.get(i)->Option.map(r => (i, r)))
+    <div className="flex h-dvh w-full select-none flex-col overflow-hidden bg-kiosk-bg text-white">
+      <header className="flex h-16 shrink-0 items-center gap-3 border-b border-kiosk-border px-3 sm:px-6">
+        <button
+          type_="button"
+          ariaLabel={Lingui.UtilString.t`Back`}
+          onClick={_ => close()}
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-kiosk-raised transition-transform duration-150 ease-out active:scale-95">
+          <Lucide.ArrowLeft \"aria-hidden"="true" size=22 />
+        </button>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-lg font-extrabold"> {t`Pick the rallies`} </h1>
+          <p role="status" className={cx(["truncate text-sm", problem->Option.isSome ? "text-red-300" : "text-kiosk-muted"])}>
+            {switch problem {
+            | Some(message) => React.string(message)
+            | None => {
+                let count = kept->Array.length->Int.toString
+                let length = recordedClock(total)
+                kept->Array.length == 1 ? t`1 rally · ${length}` : t`${count} rallies · ${length}`
+              }
+            }}
+          </p>
+        </div>
+        <label className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+          <span className="hidden sm:inline"> {t`Hot from`} </span>
+          <input
+            type_="range"
+            ariaLabel={Lingui.UtilString.t`Hot from`}
+            min="0"
+            max={minHeatHigh->Float.toString}
+            step=0.05
+            value={threshold->Float.toString}
+            ariaValuetext={threshold == 0.
+              ? Lingui.UtilString.t`All rallies`
+              : Math.round(threshold *. 100.)->Float.toInt->Int.toString}
+            onChange={e =>
+              ReactEvent.Form.target(e)["value"]
+              ->Float.fromString
+              ->Option.forEach(v => setThreshold(_ => pickFrom(v)))}
+            className="w-28 accent-[#ff6b3d] sm:w-40"
+          />
+          <span className="w-7 font-mono tabular-nums">
+            {threshold == 0. ? t`All` : React.string(Math.round(threshold *. 100.)->Float.toInt->Int.toString)}
+          </span>
+        </label>
+        <button
+          type_="button"
+          disabled={making || kept->Array.length == 0}
+          onClick={_ => makeVideo()}
+          className="flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-kiosk-accent px-5 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark disabled:opacity-50">
+          <Lucide.Scissors \"aria-hidden"="true" size=18 />
+          {making ? t`Making…` : t`Make video`}
+        </button>
+      </header>
+      <div className="relative min-h-0 flex-1 bg-black">
+        <video
+          ref={ReactDOM.Ref.domRef(videoRef)}
+          src=?processed.url
+          playsInline=true
+          preload="metadata"
+          onPlay={_ => setPlaying(_ => true)}
+          onPause={_ => setPlaying(_ => false)}
+          className="absolute inset-0 h-full w-full object-contain"
+        />
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={"0 0 " ++ processed.width->Int.toString ++ " " ++ processed.height->Int.toString}
+          preserveAspectRatio="xMidYMid meet">
+          {recent
+          ->Array.mapWithIndex((points, i) =>
+            <polyline
+              key={i->Int.toString}
+              points
+              fill="none"
+              stroke="#d4ff3a"
+              strokeOpacity="0.85"
+              strokeWidth={Math.max(3., processed.width->Int.toFloat /. 320.)->Float.toString}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )
+          ->React.array}
+        </svg>
+      </div>
+      // The rally playing: play/pause, its scrub bar (it alone), whether it is kept.
+      <div className="flex h-16 shrink-0 items-center gap-3 border-t border-kiosk-border px-3 sm:px-6">
+        <button
+          type_="button"
+          disabled={focus->Option.isNone}
+          ariaLabel={playing ? Lingui.UtilString.t`Pause` : Lingui.UtilString.t`Play`}
+          onClick={_ => withVideo(v => playing ? v->pause : v->play->ignore)}
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-kiosk-bg transition-transform duration-150 ease-out active:scale-95 disabled:opacity-30">
+          {playing
+            ? <Lucide.Pause \"aria-hidden"="true" size=20 />
+            : <Lucide.Play \"aria-hidden"="true" className="fill-current" size=20 />}
+        </button>
+        {switch (focused, focus->Option.flatMap(span)) {
+        | (Some((i, r)), Some((start, end))) =>
+          <>
+            <input
+              type_="range"
+              ariaLabel={Lingui.UtilString.t`Scrub the rally`}
+              min={start->Float.toString}
+              max={end->Float.toString}
+              step=0.01
+              value={Math.max(start, Math.min(end, now))->Float.toString}
+              onChange={e =>
+                ReactEvent.Form.target(e)["value"]
+                ->Float.fromString
+                ->Option.forEach(t => withVideo(v => {
+                  v->setCurrentTime(t)
+                  setNow(_ => t)
+                }))}
+              className="min-w-0 flex-1 accent-[#ff6b3d]"
+            />
+            <span className="w-24 shrink-0 text-right font-mono text-sm tabular-nums">
+              {React.string(recordedClock(Math.max(0., now -. start)) ++ " / " ++ recordedClock(end -. start))}
+            </span>
+            <button
+              type_="button"
+              ariaPressed={isKept(i) ? #"true" : #"false"}
+              onClick={_ => toggle(i)}
+              className={cx([
+                "flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 font-bold transition-transform duration-150 ease-out active:scale-95",
+                isKept(i) ? "bg-kiosk-accent text-kiosk-bg" : "bg-kiosk-raised text-white",
+              ])}>
+              {isKept(i) ? <Lucide.Check \"aria-hidden"="true" size=18 /> : React.null}
+              {isKept(i)
+                ? t`Rally ${(i + 1)->Int.toString} kept`
+                : t`Keep rally ${(i + 1)->Int.toString}`}
+            </button>
+            <span className="sr-only"> {React.string(Float.toString(r.heat))} </span>
+          </>
+        | _ =>
+          <p className="min-w-0 flex-1 truncate text-sm text-kiosk-muted">
+            {t`Tap a rally on the heat graph to play it and keep it.`}
+          </p>
+        }}
+      </div>
+      // The whole video's heat, its hot rallies marked; it scrolls on a long video.
+      <div className="h-28 shrink-0 overflow-x-auto overflow-y-hidden border-t border-kiosk-border pb-[env(safe-area-inset-bottom,0px)]">
+        <div
+          className="relative h-full min-w-full"
+          style={ReactDOM.Style.make(~width="max(100%, " ++ (duration *. pxPerSecond)->Float.toFixed(~digits=0) ++ "px)", ())}>
+          <svg className="absolute inset-x-0 bottom-5 h-14 w-full" viewBox="0 0 1000 40" preserveAspectRatio="none">
+            {kept
+            ->Array.filterMap(i =>
+              span(i)->Option.map(((start, end)) =>
+                <rect
+                  key={i->Int.toString}
+                  x={overall(start)->Float.toString}
+                  y="0"
+                  width={Math.max(overall(end) -. overall(start), 0.5)->Float.toString}
+                  height="40"
+                  fill="#d4ff3a"
+                  fillOpacity="0.25"
+                />
+              )
+            )
+            ->React.array}
+            <path d=heatArea fill="#ff6b3d" fillOpacity="0.7" />
+            // Hot from: a rally whose heat reaches this line is in (none drawn at All).
+            {threshold > 0.
+              ? <line
+                  x1="0"
+                  x2="1000"
+                  y1={(40. -. threshold *. 36.)->Float.toString}
+                  y2={(40. -. threshold *. 36.)->Float.toString}
+                  stroke="#ffffff"
+                  strokeOpacity="0.55"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                  vectorEffect="non-scaling-stroke"
+                />
+              : React.null}
+            {focus->Option.isSome
+              ? <line
+                  x1={overall(now)->Float.toString}
+                  x2={overall(now)->Float.toString}
+                  y1="0"
+                  y2="40"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              : React.null}
+          </svg>
+          {shown
+          ->Array.map(((i, r)) => {
+            let heat = Math.round(r.heat *. 100.)->Float.toInt->Int.toString
+            let at = recordedClock(r.start)
+            let number = (i + 1)->Int.toString
+            <button
+              key={"rally-" ++ number}
+              type_="button"
+              ariaPressed={isKept(i) ? #"true" : #"false"}
+              ariaLabel={Lingui.UtilString.t`Rally ${number} at ${at}, heat ${heat}`}
+              onClick={_ => tapRally(i)}
+              style={ReactDOM.Style.make(~left=pct((r.start +. r.end) /. 2.), ())}
+              className={cx([
+                "absolute top-1 flex h-9 min-w-11 -translate-x-1/2 items-center justify-center gap-1 rounded-full px-2 font-mono text-sm font-bold transition-transform duration-150 ease-out active:scale-95",
+                isKept(i) ? "bg-kiosk-accent text-kiosk-bg" : "bg-kiosk-raised text-white",
+                focus == Some(i) ? "ring-2 ring-white" : "",
+              ])}>
+              {isKept(i) ? <Lucide.Check \"aria-hidden"="true" size=14 /> : React.null}
+              {React.string(heat)}
+            </button>
+          })
+          ->React.array}
+          {shown->Array.length == 0
+            ? <p className="sticky left-0 top-2 inline-block px-3 text-sm text-kiosk-muted">
+                {
+                  let heat = Math.round(threshold *. 100.)->Float.toInt->Int.toString
+                  t`No rally reaches heat ${heat}: lower Hot from to see more.`
+                }
+              </p>
+            : React.null}
+          <span className="absolute bottom-0.5 left-2 font-mono text-xs text-kiosk-muted"> {React.string("0:00")} </span>
+          <span className="absolute bottom-0.5 right-2 font-mono text-xs text-kiosk-muted">
+            {React.string(recordedClock(duration))}
+          </span>
+        </div>
+      </div>
+      {switch made {
+      | Some(clip) =>
+        <div className="fixed inset-0 z-[70]">
+          <Cover key={"made:" ++ clip.url} label={Lingui.UtilString.t`Processed video`}>
+            {close' => {
+              // Back to the picker: the video it came from is still there, for another cut.
+              let letGo = () =>
+                close'(() => {
+                  host.release(clip)
+                  setMade(_ => None)
+                })
+              <ClipPlaybackScreen clip auto=false onDelete=letGo onDone=letGo />
+            }}
+          </Cover>
+        </div>
+      | None => React.null
+      }}
+    </div>
+  }
+}
+
+module ProcessPanel = {
+  // A saved video opened to be processed (KioskHost.videoProcess), its court
+  // set: Process reads it once, whole — every rally and the rolling heat — and
+  // opens it to be sliced (VideoEditor). Court opens the court's setup again;
+  // Cancel ends the session.
+  @react.component
+  let make = (
+    ~onProcess: unit => unit,
+    ~onCourt: unit => unit,
+    ~onCancel: unit => unit,
+    // A recording's (record mode): what becomes of it.
+    ~note: option<React.element>=?,
+  ) =>
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/55 p-4 sm:items-center">
+      <section
+        role="dialog"
+        ariaModal=true
+        ariaLabel={Lingui.UtilString.t`Process this video`}
+        className="max-h-full w-full max-w-lg overflow-y-auto rounded-[28px] border border-white/15 bg-black/90 p-5 backdrop-blur-xl sm:p-6">
+        <h2 className="text-2xl font-extrabold text-white"> {t`Process this video`} </h2>
+        <p className="mt-1 text-sm text-kiosk-muted">
+          {t`It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch.`}
+        </p>
+        {switch note {
+        | Some(note) => <p className="mt-2 text-sm font-semibold text-white"> note </p>
+        | None => React.null
+        }}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            type_="button"
+            onClick={_ => onProcess()}
+            className="flex min-h-14 flex-1 items-center justify-center gap-3 rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-6 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark">
+            <Lucide.Scissors \"aria-hidden"="true" size=20 />
+            {t`Process video`}
+          </button>
+          <button
+            type_="button"
+            onClick={_ => onCourt()}
+            className="flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10">
+            {t`Court`}
+          </button>
+          <button
+            type_="button"
+            onClick={_ => onCancel()}
+            className="flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10">
+            {t`Cancel`}
+          </button>
+        </div>
+      </section>
+    </div>
+}
+
+module ProcessingScreen = {
+  // A saved video being processed: how far it has got, with Cancel; or why it
+  // could not be.
+  type state = Running(KioskHost.processStage) | Failed(string)
+
+  @react.component
+  let make = (~state: state, ~onCancel: unit => unit, ~onDone: unit => unit) =>
+    <section
+      role="dialog"
+      ariaModal=true
+      ariaLabel={Lingui.UtilString.t`Processing video`}
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-gradient-to-b from-[#141414] to-[#050505] px-6 text-white">
+      <div className="w-full max-w-xl">
+        <p className="text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"> {React.string("PICKLE TAILS")} </p>
+        {switch state {
+        | Running(stage) => {
+            let fraction = switch stage {
+            | Detecting({done}) => done
+            | Tracking => 1.
+            }
+            let percentDone = Float.toFixed(fraction *. 100., ~digits=0)
+            <>
+              <h1 className="mt-2 text-3xl font-bold sm:text-4xl"> {t`Processing video`} </h1>
+              <div
+                role="progressbar"
+                ariaValuemin=0.
+                ariaValuemax=100.
+                ariaValuenow={fraction *. 100.}
+                className="mt-6 h-3 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-kiosk-accent transition-[width] duration-300 ease-out"
+                  style={{width: percentDone ++ "%"}}
+                />
+              </div>
+              <p className="mt-3 text-lg font-semibold">
+                {switch stage {
+                | Detecting(_) => t`Finding the ball: ${percentDone}%`
+                | Tracking => t`Finding the rallies…`
+                }}
+              </p>
+              <p className="mt-2 text-sm text-kiosk-muted">
+                {t`Keep Pickle Tails open: processing pauses while it is in the background.`}
+              </p>
+              <button
+                type_="button"
+                onClick={_ => onCancel()}
+                className="mt-8 flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-8 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10">
+                {t`Cancel`}
+              </button>
+            </>
+          }
+        | Failed(message) =>
+          <>
+            <h1 className="mt-2 text-3xl font-bold sm:text-4xl"> {t`The video could not be processed`} </h1>
+            <p className="mt-4 text-base text-white/80"> {React.string(message)} </p>
+            <button
+              type_="button"
+              onClick={_ => onDone()}
+              className="mt-8 flex min-h-14 items-center justify-center rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-8 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark">
+              {t`Done`}
+            </button>
+          </>
+        }}
+      </div>
+    </section>
+}
+
+module BasicStart = {
+  // The native apps' home (tails apps/README.md, UX 1): a live session and
+  // what it brings, or the video already on hand; whether the tracker is up.
   module Feature = {
     @react.component
-    let make = (~icon: React.element, ~title: React.element, ~detail: React.element) =>
-      <li className="flex items-center gap-4">
-        <span className="flex w-7 shrink-0 justify-center text-kiosk-accent"> icon </span>
-        <span>
-          <span className="block text-lg font-semibold text-white"> title </span>
-          <span className="block text-sm text-kiosk-muted"> detail </span>
-        </span>
+    let make = (~icon: React.element, ~label: React.element, ~beta=false) =>
+      <li className="flex items-center gap-3 text-[15px] font-medium">
+        <span className="shrink-0 text-kiosk-accent"> icon </span>
+        <span className="whitespace-nowrap"> label </span>
+        {beta
+          ? <span
+              className="rounded-full border border-kiosk-border px-2 py-0.5 text-[11px] font-semibold text-kiosk-muted">
+              {t`Beta`}
+            </span>
+          : React.null}
       </li>
+  }
+
+  // A way in to video already on hand: its icon, its name, and what it holds;
+  // `wide`, a row across the grid.
+  module Tile = {
+    @react.component
+    let make = (
+      ~icon: React.element,
+      ~label: React.element,
+      ~meta: option<string>=?,
+      ~wide=false,
+      ~disabled: bool,
+      ~onClick: unit => unit,
+    ) => {
+      let meta = (className: string) =>
+        meta->Option.mapOr(React.null, meta =>
+          <span className={cx(["whitespace-nowrap font-mono text-xs font-semibold", className])}>
+            {React.string(meta)}
+          </span>
+        )
+      wide
+        ? <button
+            type_="button"
+            disabled
+            onClick={_ => onClick()}
+            className="col-span-2 flex min-h-14 items-center gap-3 rounded-2xl border border-kiosk-border bg-kiosk-surface px-4 text-left text-[15px] font-bold transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-raised disabled:opacity-60">
+            icon
+            <span className="flex-1"> label </span>
+            {meta("text-kiosk-muted")}
+          </button>
+        : <button
+            type_="button"
+            disabled
+            onClick={_ => onClick()}
+            className="flex min-h-[68px] min-w-0 flex-col justify-between gap-2 rounded-2xl border border-kiosk-border bg-kiosk-surface p-3 text-left transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-raised disabled:opacity-60">
+            <span className="flex items-center justify-between gap-2 text-kiosk-muted">
+              <span className="text-white"> icon </span>
+              {meta("")}
+            </span>
+            <span className="truncate text-[15px] font-bold"> label </span>
+          </button>
+    }
   }
 
   @react.component
@@ -6017,16 +7493,25 @@ module BasicStart = {
     ~onStart: unit => promise<unit>,
     ~onStartVideo: KioskHost.savedVideo => promise<unit>,
     ~onOpenSettings: unit => unit,
-    ~autoRallies: KioskHost.autoRallies,
-    ~onToggleAutoRallies: unit => unit,
     ~onOpenLibrary: unit => unit,
+    // A saved video opened to be processed into one video of its rallies (a host that can).
+    ~onProcessVideo: KioskHost.savedVideo => promise<unit>,
+    // Record mode (a host that records), and the recordings waiting to be processed.
+    ~onRecord: unit => unit,
+    ~onOpenRecordings: unit => unit,
+    // Bumped when a deletion elsewhere has finished: the counts are read again.
+    ~refresh: int=0,
   ) => {
     let host = KioskHostContext.use()
     let lock = KioskLock.use()
     let (health, setHealth) = React.useState(() => (None: option<KioskHost.health>))
+    // The app's own version (a host that is an app).
+    let (appVersion, setAppVersion) = React.useState(() => (None: option<string>))
     let (starting, setStarting) = React.useState(() => false)
     // What the device keeps (a host with a library): how many clips, how much space.
     let (kept, setKept) = React.useState(() => (None: option<(int, float)>))
+    // Recordings waiting to be processed (a host that records): how many, how much space.
+    let (waiting, setWaiting) = React.useState(() => (None: option<(int, float)>))
     React.useEffect0(() => {
       let cancelled = ref(false)
       let run = async () => {
@@ -6036,6 +7521,18 @@ module BasicStart = {
         }
       }
       run()->ignore
+      host.app->Option.forEach(app => {
+        let read = async () =>
+          switch await app.info() {
+          | Some({version}) if !cancelled.contents => setAppVersion(_ => Some(version))
+          | _ => ()
+          }
+        read()->ignore
+      })
+      Some(() => cancelled := true)
+    })
+    React.useEffect1(() => {
+      let cancelled = ref(false)
       let list = async (library: KioskHost.library) => {
         let (clips, bytes) = await library.list()
         if !cancelled.contents {
@@ -6043,8 +7540,15 @@ module BasicStart = {
         }
       }
       host.library->Option.forEach(library => list(library)->ignore)
+      let recordings = async (recorder: KioskHost.recorder) => {
+        let found = await recorder.list()
+        if !cancelled.contents {
+          setWaiting(_ => Some((found->Array.length, found->Array.reduce(0., (sum, r) => sum +. r.bytes))))
+        }
+      }
+      host.recorder->Option.forEach(recorder => recordings(recorder)->ignore)
       Some(() => cancelled := true)
-    })
+    }, [refresh])
     let start = () => {
       setStarting(_ => true)
       let run = async () => {
@@ -6054,126 +7558,171 @@ module BasicStart = {
       run()->ignore
     }
     // The picker opens inside the tap; the session starts once a video is chosen.
-    let startVideo = (pick: unit => promise<option<KioskHost.savedVideo>>) => {
+    let startVideo = (pick: unit => promise<option<KioskHost.savedVideo>>, ~open_=onStartVideo) => {
       let run = async () =>
         switch await pick() {
         | Some(video) => {
             setStarting(_ => true)
-            await onStartVideo(video)
+            await open_(video)
             setStarting(_ => false)
           }
         | None => ()
         }
       run()->ignore
     }
+    let counted = ((count, bytes)) => Int.toString(count) ++ " · " ++ formatBytes(bytes)
+    // The tracker's state, and the app's version (the tracker's own where there is no app).
+    let (tone, status) = switch health {
+    | None => ("bg-kiosk-muted", Lingui.UtilString.t`Checking tracker…`)
+    | Some({service: Ok({version, devAttest})}) => (
+        "bg-kiosk-accent",
+        [
+          Some(Lingui.UtilString.t`Tracker online`),
+          appVersion->Option.orElse(version)->Option.map(v => "v" ++ v),
+          devAttest ? Some(Lingui.UtilString.t`dev attestation`) : None,
+        ]
+        ->Array.filterMap(part => part)
+        ->Array.join(" · "),
+      )
+    | Some({service: Error(_)}) => (
+        "bg-red-400",
+        [Some(Lingui.UtilString.t`Tracker offline`), appVersion->Option.map(v => "v" ++ v)]
+        ->Array.filterMap(part => part)
+        ->Array.join(" · "),
+      )
+    }
+    let offline = switch health {
+    | Some({service: Error(reason)}) => Some(reason)
+    | _ => None
+    }
+    let tiles = [
+      // Record and its recordings (those not yet made into a video): one control, two ends.
+      switch (host.recorder, host.videoProcess) {
+      | (Some(_), Some(_)) =>
+        Some(
+          <div
+            key="record"
+            className="col-span-2 flex min-h-14 overflow-hidden rounded-2xl border border-kiosk-border bg-kiosk-surface">
+            <button
+              type_="button"
+              disabled=starting
+              onClick={_ => lock.guard(onRecord)}
+              className="flex flex-1 items-center gap-3 px-4 text-left text-[15px] font-bold transition-[background-color] duration-150 ease-out active:bg-kiosk-raised disabled:opacity-60">
+              <Lucide.Video \"aria-hidden"="true" size=20 />
+              {t`Record`}
+            </button>
+            <span ariaHidden=true className="my-2.5 w-px bg-kiosk-border" />
+            <button
+              type_="button"
+              disabled=starting
+              onClick={_ => onOpenRecordings()}
+              className="flex flex-1 items-center gap-2.5 px-4 text-left transition-[background-color] duration-150 ease-out active:bg-kiosk-raised disabled:opacity-60">
+              <Lucide.ListVideo \"aria-hidden"="true" size=18 className="shrink-0 text-kiosk-muted" />
+              <span className="min-w-0">
+                <span className="block whitespace-nowrap text-sm font-bold"> {t`Recordings`} </span>
+                <span className="block whitespace-nowrap font-mono text-[11px] font-semibold text-kiosk-muted">
+                  {switch waiting {
+                  | Some((count, _) as waiting) if count > 0 => React.string(counted(waiting))
+                  | _ => t`None yet`
+                  }}
+                </span>
+              </span>
+            </button>
+          </div>,
+        )
+      | _ => None
+      },
+      host.pickVideo->Option.map(pick =>
+        <Tile
+          key="play"
+          icon={<Lucide.Images \"aria-hidden"="true" size=20 />}
+          label={t`Play a saved video`}
+          disabled=starting
+          onClick={() => lock.guard(() => startVideo(pick))}
+        />
+      ),
+      switch (host.pickVideo, host.videoProcess) {
+      | (Some(pick), Some(_)) =>
+        Some(
+          <Tile
+            key="process"
+            icon={<Lucide.Scissors \"aria-hidden"="true" size=20 />}
+            label={t`Process a video`}
+            disabled=starting
+            onClick={() => lock.guard(() => startVideo(pick, ~open_=onProcessVideo))}
+          />,
+        )
+      | _ => None
+      },
+      kept->Option.map(((count, _) as kept) =>
+        <Tile
+          key="clips"
+          wide=true
+          icon={<Lucide.Film \"aria-hidden"="true" size=20 />}
+          label={t`Saved clips`}
+          meta={count > 0 ? counted(kept) : Lingui.UtilString.t`None yet`}
+          disabled=starting
+          onClick=onOpenLibrary
+        />
+      ),
+    ]->Array.filterMap(tile => tile)
 
-    <div
-      className="flex min-h-dvh w-full flex-col bg-gradient-to-b from-[#141414] to-[#050505] px-6 py-8 text-white sm:px-10 sm:py-10">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"> {React.string("PICKLE TAILS")} </p>
-          <h1 className="mt-2 text-4xl font-bold sm:text-5xl"> {t`Courtside Kiosk`} </h1>
+    <main
+      className="flex min-h-dvh w-full flex-col gap-4 bg-kiosk-bg pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] text-white sm:h-dvh sm:min-h-0 sm:gap-5 sm:overflow-hidden">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-xl font-extrabold tracking-tight text-kiosk-accent"> {React.string("Pickle Tails")} </h1>
+        <div className="flex items-center gap-4">
+          <span
+            ariaLive=#polite
+            title=?offline
+            className="flex items-center gap-2 whitespace-nowrap text-xs font-medium text-kiosk-muted">
+            <span className={cx(["h-2 w-2 rounded-full", tone])} />
+            {React.string(status)}
+          </span>
+          <button
+            type_="button"
+            ariaLabel={Lingui.UtilString.t`Open kiosk settings`}
+            onClick={_ => onOpenSettings()}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-kiosk-border bg-kiosk-raised text-kiosk-muted transition-[background-color,color,transform] duration-150 ease-out active:scale-95 active:text-white">
+            <Lucide.Settings \"aria-hidden"="true" size=20 />
+          </button>
         </div>
-        <button
-          type_="button"
-          ariaLabel={Lingui.UtilString.t`Open kiosk settings`}
-          onClick={_ => onOpenSettings()}
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/20">
-          <Lucide.Settings \"aria-hidden"="true" size=24 />
-        </button>
-      </div>
-      <ul className="mt-8 grid max-w-xl gap-4">
-        <Feature
-          icon={<Lucide.Film \"aria-hidden"="true" size=22 />}
-          title={t`Rally clips`}
-          detail={t`The last 20 seconds, saved with one tap.`}
-        />
-        <Feature
-          icon={<Lucide.ScanLine \"aria-hidden"="true" size=22 />}
-          title={t`Challenge`}
-          detail={t`Was it in? The last 8 seconds with every bounce marked.`}
-        />
-      </ul>
-      <div className="mt-6 max-w-xl">
-        <AutoRalliesSwitch rules=autoRallies onToggle={() => lock.guard(onToggleAutoRallies)} />
-      </div>
-      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="flex shrink-0 flex-col gap-3 sm:min-w-64">
+      </header>
+      <div className="flex min-h-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center sm:gap-0">
+        // A live session: the reason the screen exists, with what it brings.
+        <section ariaLabel={Lingui.UtilString.t`Live session`} className="flex flex-col gap-4 sm:flex-1 sm:pr-8">
           <button
             type_="button"
             disabled=starting
             onClick={_ => start()}
-            className="flex min-h-16 items-center justify-center gap-3 rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-8 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark disabled:opacity-60">
-            <Lucide.Play \"aria-hidden"="true" className="fill-current" size=22 />
-            {starting ? t`Starting…` : t`Start session`}
+            className="flex min-h-[76px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-kiosk-accent px-6 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-accentDark disabled:opacity-60">
+            <Lucide.Play \"aria-hidden"="true" className="fill-current" size=24 />
+            {starting ? t`Starting…` : t`Start Live Session`}
           </button>
-          {switch host.pickVideo {
-          | Some(pick) =>
-            <button
-              type_="button"
-              disabled=starting
-              onClick={_ => lock.guard(() => startVideo(pick))}
-              className="flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60">
-              <Lucide.Images \"aria-hidden"="true" size=20 />
-              {t`Play a saved video`}
-            </button>
-          | None => React.null
-          }}
-          {switch kept {
-          | Some((count, bytes)) =>
-            <button
-              type_="button"
-              disabled=starting
-              onClick={_ => onOpenLibrary()}
-              className="flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60">
-              <Lucide.Film \"aria-hidden"="true" size=20 />
-              {t`Saved clips`}
-              {count > 0
-                ? <span className="font-semibold text-kiosk-muted">
-                    {React.string(Int.toString(count) ++ " · " ++ formatBytes(bytes))}
-                  </span>
-                : React.null}
-            </button>
-          | None => React.null
-          }}
-        </div>
-        <div ariaLive=#polite className="grid gap-2">
-          {switch health {
-          | None => <StatusLine tone=Pending> {t`Checking tracker…`} </StatusLine>
-          | Some({service, court}) =>
-            <>
-              {switch court {
-              | CourtOnFile({width, height}) =>
-                <StatusLine tone=Good>
-                  {t`Court calibrated (${width->Int.toString}x${height->Int.toString})`}
-                </StatusLine>
-              | NoCourt =>
-                <StatusLine tone=Warn>
-                  {t`Court not set up — the session opens Court setup first`}
-                </StatusLine>
-              | CourtUnknown => React.null
-              }}
-              {switch service {
-              | Ok({version, devAttest}) =>
-                <StatusLine tone=Good>
-                  {React.string(
-                    [
-                      Some(Lingui.UtilString.t`Tracker online`),
-                      version->Option.map(v => "v" ++ v),
-                      devAttest ? Some(Lingui.UtilString.t`dev attestation`) : None,
-                    ]
-                    ->Array.filterMap(part => part)
-                    ->Array.join(" · "),
-                  )}
-                </StatusLine>
-              | Error(reason) =>
-                <StatusLine tone=Bad> {t`Tracker offline — ${reason}`} </StatusLine>
-              }}
+          <ul className="flex flex-col gap-2.5 px-2">
+            <Feature icon={<Lucide.Scissors \"aria-hidden"="true" size=18 />} label={t`Automatic Rally Clipping`} />
+            <Feature icon={<Lucide.ScanLine \"aria-hidden"="true" size=18 />} label={t`Challenge Mode`} />
+            {host.capabilities.kitchen
+              ? <Feature
+                  icon={<Lucide.Footprints \"aria-hidden"="true" size=18 />}
+                  label={t`Kitchen Fault Detection`}
+                  beta=true
+                />
+              : React.null}
+          </ul>
+        </section>
+        {tiles->Array.length > 0
+          ? <>
+              <div ariaHidden=true className="h-px w-full bg-kiosk-border sm:h-full sm:max-h-56 sm:w-px" />
+              // Everything else: working with video already on hand.
+              <section
+                ariaLabel={Lingui.UtilString.t`Videos`} className="grid grid-cols-2 gap-2 sm:flex-[1.1] sm:pl-8">
+                {tiles->React.array}
+              </section>
             </>
-          }}
-        </div>
+          : React.null}
       </div>
-    </div>
+    </main>
   }
 }
 
@@ -6279,6 +7828,15 @@ let make = (
   // Court calibration overlay: opens when a live session starts (prefilled
   // from the last confirmed corners), reopenable from the session controls.
   let (calibOpen, setCalibOpen) = React.useState(() => false)
+  // A built-in camera's court is framed first: pinch zooms the camera across
+  // its lenses (each zoom another view), then court setup. The ref is what the
+  // session's events read (they outlive renders).
+  let (framing, setFraming) = React.useState(() => false)
+  let framingRef = React.useRef(false)
+  let frame = on => {
+    framingRef.current = on
+    setFraming(_ => on)
+  }
   let (clipping, setClipping) = React.useState(() => false)
   let clipsRef: React.ref<array<clipState>> = React.useRef([])
   // Auto-Rallies: which rallies the tracker ends become clips, the rally clips
@@ -6551,8 +8109,11 @@ let make = (
     [clip]->Array.concat(previous)
   }
 
-  let stopSession = () => {
-    sessionRef.current->Option.forEach(session => session.stop())
+  // `stopHost` false: the host has ended the session itself (a video taken to be processed).
+  let stopSession = (~stopHost=true) => {
+    if stopHost {
+      sessionRef.current->Option.forEach(session => session.stop())
+    }
     sessionRef.current = None
     setVideoControls(_ => None)
     setPlayback(_ => None)
@@ -6570,7 +8131,8 @@ let make = (
   // The session's end: its clips are released — or, `keepClips`, handed on
   // (the session's end screen releases them). (Releasing twice under
   // StrictMode double-invoke is harmless.)
-  let resetSession = (~keepClips=false) => {
+  let resetSession = (~keepClips=false, ~stopHost=true) => {
+    frame(false)
     setStage(_ => Ready)
     setElapsed(_ => 0)
     setReviewClip(_ => None)
@@ -6592,7 +8154,7 @@ let make = (
     })
     rallyNumbers.current = Dict.make()
     setRalliesEnded(_ => 0)
-    stopSession()
+    stopSession(~stopHost)
   }
 
   // A rally's review joins the list; past what Auto-Rallies keeps reviewable
@@ -6714,7 +8276,7 @@ let make = (
   // Start a session on the host — the camera, and in a live game the rolling
   // buffer (with sound, for clips) — and show the feed in the session
   // workspace.
-  let startSession = async (source: KioskHost.source) => {
+  let startSession = async (~held=false, source: KioskHost.source) => {
     let live = category == Live
     setVideoEnded(_ => false)
     let events: KioskHost.events = {
@@ -6729,6 +8291,12 @@ let make = (
         if autoRalliesRef.current->KioskHost.isHot(clip.heat->Option.getOr(0.)) {
           setNotice(_ => Some(HotRallyKept))
         }
+      },
+      onClipsGone: urls => {
+        let kept = (clip: clipState) => !(urls->Array.includes(clip.url))
+        arrivalRef.current = arrivalRef.current->Array.filter(url => !(urls->Array.includes(url)))
+        setRallyClips(previous => previous->Array.filter(kept))
+        setClips(previous => previous->Array.filter(kept))
       },
       onRallyReview: review => {
         rallyNumbers.current->Dict.set(review.clip.url, rallyNumbers.current->Dict.keysToArray->Array.length + 1)
@@ -6750,18 +8318,25 @@ let make = (
         // court when it has one. (The first report is the start itself; a
         // focus lock or a frame-rate change keeps the view.)
         let seen = (camera.view, camera.mode.width, camera.mode.height)
+        // A camera that zooms across its lenses (the apps' back camera) is framed
+        // first — zooming it then is another view each time, and no court yet.
+        let frames = sessionRef.current->Option.flatMap(s => s.lensZoom)->Option.isSome && !camera.courtOnFile
         switch cameraViewRef.current {
         // The session's start: its court is set up on the camera it reports
         // (a built-in camera's court lasts the session, a USB camera's is kept).
-        | None if live && host.capabilities.courtSetup => setCalibOpen(_ => true)
-        | Some(previous) if previous != seen && live && host.capabilities.courtSetup => setCalibOpen(_ => true)
+        | None if live && host.capabilities.courtSetup => frames ? frame(true) : setCalibOpen(_ => true)
+        | Some(previous)
+          if previous != seen && live && host.capabilities.courtSetup && !framingRef.current =>
+          setCalibOpen(_ => true)
         | _ => ()
         }
         cameraViewRef.current = Some(seen)
       },
       // The device moved (the apps' motion sensors) and the court with it in
-      // the picture: a built-in camera's court no longer holds — the host
-      // dropped it. Set it up again from where the host followed the marks to.
+      // the picture: check it, from where the host followed the marks to. The
+      // court keeps the session running meanwhile (a shake must not stop a
+      // game) — confirming another replaces it, Skip keeps it; framing again
+      // (another lens) is Reframe's, which lets the court go.
       onCameraMoved: followed => {
         let at = Dict.fromArray(followed->Array.map((p: KioskHost.trackedPoint) => (p.name, (p.x, p.y))))
         KioskCourt.deviceMoved(
@@ -6780,6 +8355,7 @@ let make = (
       testMode: testMode && live,
       captureMode,
       events,
+      held,
     }
     switch await host.start(options) {
     | Ok(session) => {
@@ -6805,6 +8381,82 @@ let make = (
   }
   let startCamera = () => startSession(KioskHost.Camera(cameraChoice()))
   let startVideo = video => startSession(KioskHost.SavedVideo(video))
+
+  // Processing a saved video (a host that can): opened held for its court, then
+  // the panel's rules; the run takes the session over (the engine ends it,
+  // keeping the video) and its clip opens in playback — Save and Share there.
+  let (processMode, setProcessMode) = React.useState(() => false)
+  let (processState, setProcessState) = React.useState(() => (None: option<ProcessingScreen.state>))
+  // The video read and open to be sliced (VideoEditor).
+  let (editing, setEditing) = React.useState(() => (None: option<KioskHost.processedVideo>))
+  // A recording being processed (record mode): saving or sharing what it becomes deletes it.
+  let (fromRecording, setFromRecording) = React.useState(() => false)
+  let openToProcess = video => {
+    setProcessMode(_ => true)
+    setFromRecording(_ => false)
+    startSession(~held=true, KioskHost.SavedVideo(video))
+  }
+  // Record mode (a host that records): the camera filming, nothing analysed;
+  // a recording, stopped or picked from the waiting ones, is processed like a
+  // saved video — its court set on it first.
+  let (recordOpen, setRecordOpen) = React.useState(() => false)
+  // Bumped when a deletion of kept clips or recordings has finished: the start
+  // screen reads its counts again (a deletion can finish after it has shown).
+  let (storeVersion, setStoreVersion) = React.useState(() => 0)
+  let storesChanged = () => setStoreVersion(n => n + 1)
+  let (recordingsOpen, setRecordingsOpen) = React.useState(() => false)
+  // A recording read before opens in the editor straight away; else it is read first (court, then Process).
+  let processRecording = (recording: KioskHost.recording) =>
+    switch (recording.processed, host.videoProcess) {
+    | (true, Some(process)) => {
+        let run = async () =>
+          switch await process.reopen(recording.uri) {
+          | Ok(video) => {
+              setRecordOpen(_ => false)
+              setRecordingsOpen(_ => false)
+              setEditing(_ => Some(video))
+            }
+          | Error(message) => setProcessState(_ => Some(ProcessingScreen.Failed(message)))
+          }
+        run()->ignore
+      }
+    | _ => {
+        setRecordOpen(_ => false)
+        setRecordingsOpen(_ => false)
+        openToProcess({name: recording.name, uri: recording.uri})->ignore
+        setFromRecording(_ => true)
+      }
+    }
+  let processVideo = () =>
+    host.videoProcess->Option.forEach(process => {
+      setProcessState(_ => Some(ProcessingScreen.Running(KioskHost.Detecting({done: 0.}))))
+      // The run's first word: the engine has ended the session and keeps the
+      // video — the page lets the session go without stopping it.
+      let taken = ref(false)
+      let run = async () => {
+        let result = await process.run(~onStage=stage => {
+            if !taken.contents {
+              taken := true
+              setProcessMode(_ => false)
+              resetSession(~stopHost=false)
+            }
+            setProcessState(_ => Some(ProcessingScreen.Running(stage)))
+          })
+        switch result {
+        | Ok(video) => {
+            setProcessState(_ => None)
+            setEditing(_ => Some(video))
+          }
+        | Error("Cancelled.") => setProcessState(_ => None)
+        | Error(message) => setProcessState(_ => Some(ProcessingScreen.Failed(message)))
+        }
+      }
+      run()->ignore
+    })
+  let cancelProcessMode = () => {
+    setProcessMode(_ => false)
+    resetSession()
+  }
 
   // Once, even under StrictMode's double mount, and not before the consent
   // screen is answered.
@@ -6923,7 +8575,7 @@ let make = (
   // released (the session's files go).
   let discardClips = (gone: array<clipState>) =>
     switch host.library {
-    | Some(library) => library.delete(gone)->ignore
+    | Some(library) => library.delete(gone)->Promise.thenResolve(storesChanged)->ignore
     | None => gone->Array.forEach(host.release)
     }
 
@@ -7020,8 +8672,8 @@ let make = (
       // font-sans: the website sets <html> monospace and restores sans in its
       // own layout, which the apps' bundle does not have.
       "w-full font-sans text-white",
-      // Over a native preview the live view is see-through down to the feed.
-      liveSession && nativePreview ? "bg-transparent" : "bg-kiosk-bg",
+      // Over a native preview the live view — and record mode — is see-through down to the feed.
+      (liveSession && nativePreview) || recordOpen ? "bg-transparent" : "bg-kiosk-bg",
       fullScreenSession ? "flex h-dvh flex-col overflow-hidden" : "min-h-screen",
     ])}>
     {liveSession
@@ -7037,6 +8689,7 @@ let make = (
           onCalibOpen={() => setCalibOpen(_ => true)}
           onCalibDone={() => {
             setCalibOpen(_ => false)
+            frame(false)  // set up: a pinch zooms the picture now (digital), the court holds
             // Confirmed or kept: the device's movement counts from here.
             sessionRef.current->Option.forEach(session => session.courtChecked())
           }}
@@ -7079,20 +8732,48 @@ let make = (
           onCameraZoom=selectCameraZoom
           onCameraLock=lockCamera
           onCameraFocusAt=focusCameraAt
+          framing={framing && !calibOpen}
+          lensZoom=?{sessionRef.current->Option.flatMap(s => s.lensZoom)}
+          onFramed={() => {
+            frame(false)
+            setCalibOpen(_ => true)
+          }}
+          onReframe=?{sessionRef.current
+          ->Option.flatMap(s => s.lensZoom)
+          ->Option.map(l => () => {
+            zoomControls->Option.forEach(z => z.set(None))
+            l.reframe()
+            frame(true)
+          })}
         />
       : !inSession && startScreen == Basic
-      ? switch (libraryOpen, host.library) {
-        | (true, Some(library)) =>
-          <ClipLibraryScreen library rules=autoRallies onBack={() => setLibraryOpen(_ => false)} />
+      ? switch (recordOpen, recordingsOpen, host.recorder, libraryOpen, host.library) {
+        | (true, _, Some(recorder), _, _) =>
+          <RecordScreen
+            recorder camera={cameraChoice()} onRecorded=processRecording onClose={() => setRecordOpen(_ => false)}
+          />
+        | (_, true, Some(recorder), _, _) =>
+          <RecordingsScreen
+            recorder
+            onProcess=processRecording
+            onBack={() => setRecordingsOpen(_ => false)}
+            onChanged=storesChanged
+          />
+        | (_, _, _, true, Some(library)) =>
+          <ClipLibraryScreen
+            library rules=autoRallies onBack={() => setLibraryOpen(_ => false)} onChanged=storesChanged
+          />
         | _ =>
           <BasicStart
             key={settingsCloses->Int.toString}
             onStart=startCamera
             onStartVideo=startVideo
             onOpenSettings=openSettings
-            autoRallies
-            onToggleAutoRallies={() => handleAutoRallies({...autoRallies, on: !autoRallies.on})}
             onOpenLibrary={() => setLibraryOpen(_ => true)}
+            onProcessVideo=openToProcess
+            onRecord={() => setRecordOpen(_ => true)}
+            onOpenRecordings={() => setRecordingsOpen(_ => true)}
+            refresh=storeVersion
           />
         }
       : <>
@@ -7258,7 +8939,7 @@ let make = (
                     <div
                       className="grid grid-cols-2 gap-1.5 rounded-2xl border-2 border-kiosk-border bg-kiosk-raised p-1.5"
                       role="tablist"
-                      ariaLabel="Session category">
+                      ariaLabel={Lingui.UtilString.t`Session category`}>
                       {[(Live, t`Live game`), (Analysis, t`Analysis`)]
                       ->Array.map(((tab, label)) =>
                         <button
@@ -7406,6 +9087,41 @@ let make = (
     | Some(_) | None => React.null
     }}
   </div>
+    {processMode && stage == Active && !calibOpen && processState == None
+      ? <ProcessPanel
+          onProcess=processVideo
+          onCourt={() => setCalibOpen(_ => true)}
+          onCancel=cancelProcessMode
+          note=?{fromRecording
+            ? Some(t`The recording stays under Recordings, whole, until you delete it there.`)
+            : None}
+        />
+      : React.null}
+    {switch processState {
+    | Some(state) =>
+      <ProcessingScreen
+        state
+        onCancel={() => host.videoProcess->Option.forEach(process => process.cancel())}
+        onDone={() => setProcessState(_ => None)}
+      />
+    | None => React.null
+    }}
+    {switch (editing, host.videoProcess) {
+    | (Some(video), Some(process)) =>
+      <div className="fixed inset-0 z-[65]">
+        <VideoEditor
+          key=video.uri
+          processed=video
+          process
+          threshold=autoRallies.minHeat
+          onClose={() => {
+            setEditing(_ => None)
+            storesChanged()
+          }}
+        />
+      </div>
+    | _ => React.null
+    }}
     {switch (host.privacy, consent) {
     | (Some(privacy), Some(Unasked)) =>
       <ConsentScreen privacy onAnswered={answered => setConsent(_ => Some(answered))} />

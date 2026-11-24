@@ -78,6 +78,16 @@ var capture = (e => {
 
 var currentTarget = (e => e.currentTarget);
 
+function boxPoint(e) {
+  var rect = currentTarget(e).getBoundingClientRect();
+  return [
+          clientX(e) - rect.left,
+          clientY(e) - rect.top,
+          rect.width,
+          rect.height
+        ];
+}
+
 function use(view, maxScale, onChange, onEndOpt, onTapOpt) {
   var onEnd = onEndOpt !== undefined ? onEndOpt : (function (param) {
         
@@ -92,15 +102,6 @@ function use(view, maxScale, onChange, onEndOpt, onTapOpt) {
         moved: false
       });
   state.current.view = view;
-  var boxPoint = function (e) {
-    var rect = currentTarget(e).getBoundingClientRect();
-    return [
-            clientX(e) - rect.left,
-            clientY(e) - rect.top,
-            rect.width,
-            rect.height
-          ];
-  };
   var key = function (e) {
     return pointerId(e).toString();
   };
@@ -185,6 +186,8 @@ function use(view, maxScale, onChange, onEndOpt, onTapOpt) {
         };
 }
 
+var tapSlop = 2;
+
 export {
   identity ,
   clampTo ,
@@ -200,6 +203,8 @@ export {
   clientY ,
   capture ,
   currentTarget ,
+  boxPoint ,
+  tapSlop ,
   use ,
 }
 /* react Not a pure module */

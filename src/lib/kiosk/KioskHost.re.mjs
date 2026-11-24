@@ -32,11 +32,7 @@ function keeps(rules, heat) {
 }
 
 function reviewsKept(rules) {
-  if (rules.on && rules.level === "EveryRally") {
-    return ;
-  } else {
-    return 3;
-  }
+  return rules.on && rules.level === "EveryRally" ? 20 : 3;
 }
 
 function courtView(source) {
@@ -117,6 +113,8 @@ var defaultAutoRallies = {
 
 var reviewedAtLeast = 3;
 
+var reviewedWhenAllKept = 20;
+
 var defaultCamera = {
   lens: undefined,
   mode: undefined,
@@ -129,6 +127,7 @@ export {
   isHot ,
   keeps ,
   reviewedAtLeast ,
+  reviewedWhenAllKept ,
   reviewsKept ,
   defaultCamera ,
   courtView ,

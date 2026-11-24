@@ -251,6 +251,7 @@ let controlsOf = async (stream: UserMedia.t, camera: camera): cameraControls => 
     | Some({min: ?Some(lo), max: ?Some(hi)}) if hi > lo => Some((lo, hi))
     | _ => None
     },
+    zoomStops: [],
     lock: [caps.focusMode, caps.exposureMode]->Array.some(modes =>
       modes->Option.mapOr(false, modes => modes->Array.includes("manual"))
     ),
@@ -1173,5 +1174,8 @@ let host: t = {
   kiosk: None,
   library: None,
   privacy: None,
+  language: None,
   app: None,
+  videoProcess: None,
+  recorder: None,
 }

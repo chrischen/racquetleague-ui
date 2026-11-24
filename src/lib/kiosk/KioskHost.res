@@ -102,6 +102,47 @@ type kiosk = {
   link: clip => promise<clipLink>,
 }
 
+// Processing a saved video (the apps): the session's video — opened `held`
+// for its court — read once, whole, rather than replayed (the session ends as
+// the run starts; `onStage` hears how far it has got: the ball looked for in
+// every frame, `done` of the file, then the whole video tracked). Nothing is
+// picked there: the reading has every rally and the rolling heat, and the
+// editor slices it any way after — `slice` stitches any spans into one clip,
+// exported like any (deviceExport: the mark, the ball's trail if asked).
+type processStage = Detecting({done: float}) | Tracking
+
+// A rally of a processed video: when, how hot, the span a clip keeps of it.
+type videoRally = {start: float, end: float, heat: float, keep: (float, float)}
+// A video read whole, open in the editor: where it plays from, its size and
+// length, every rally, and the rolling heat as (t, heat) steps (the heat from
+// t until the next step); `recording`: one of record mode's, deleted once a
+// clip of it is saved or shared. Times are the video's own.
+type processedVideo = {
+  name: string,
+  uri: string,
+  url: option<string>,
+  width: int,
+  height: int,
+  duration: float,
+  rallies: array<videoRally>,
+  heat: array<(float, float)>,
+  recording: bool,
+}
+type videoSpan = {start: float, end: float}
+
+type videoProcess = {
+  run: (~onStage: processStage => unit) => promise<result<processedVideo, string>>,
+  cancel: unit => unit,
+  // A recording read before (`recording.processed`), open in the editor again: no reading.
+  reopen: string => promise<result<processedVideo, string>>,
+  // The ball's trail over a stretch of the editor's video (its pixels; times from `start`).
+  trail: videoSpan => promise<option<Tails.challengeAnalysis>>,
+  // Stretches of the editor's video stitched into one clip, with their trails.
+  slice: array<videoSpan> => promise<result<clip, string>>,
+  // The editor closed (a picked video's copy goes; a recording stays, read).
+  close: unit => unit,
+}
+
 // Privacy (the apps): whether label data leaves the device — the still of a
 // court the user corrected (PROTOCOL /v1/court/labels) and the crops around
 // each Challenge contact (/v1/contact/crops). Asked once at first launch (the
@@ -117,7 +158,18 @@ type privacy = {
 // The app around the page (the apps): its version and build (Settings →
 // About), and the system browser for a web page (a link that leaves the page
 // goes nowhere in the app's web view).
-type appInfo = {version: string, build: string}
+// `languages`: the device's, most preferred first (BCP 47 tags; the app's own
+// language setting first when the user chose one).
+type appInfo = {version: string, build: string, languages: array<string>}
+// The page's language where the host is the page's own (the apps): the user's
+// choice (None: automatic, the device's), the locale automatic gives, and a
+// change — kept, and the page re-rendered in it at once.
+type language = {
+  choice: unit => option<string>,
+  automatic: unit => promise<string>,
+  choose: option<string> => promise<unit>,
+}
+
 type app = {
   info: unit => promise<option<appInfo>>,
   openUrl: string => unit,
@@ -127,9 +179,10 @@ type app = {
 // its corner and, `trails` (a clip whose `trails` is true), the ball's trail
 // and the bounce pulses — then saved to the photo library or shared (true once
 // shared); the render reports its progress (0..1).
+// `vertical`: a 9:16 video that follows the ball (a clip the tracker saw it in).
 type deviceExport = {
-  save: (clip, ~trails: bool, ~onProgress: float => unit) => promise<result<unit, string>>,
-  share: (clip, ~trails: bool, ~onProgress: float => unit) => promise<result<bool, string>>,
+  save: (clip, ~trails: bool, ~vertical: bool, ~onProgress: float => unit) => promise<result<unit, string>>,
+  share: (clip, ~trails: bool, ~vertical: bool, ~onProgress: float => unit) => promise<result<bool, string>>,
 }
 
 // A Challenge: the buffered clip plus the ground bounces over it (times are
@@ -176,11 +229,14 @@ let isHot = (rules: autoRallies, heat: float) => heat >= rules.minHeat
 let keeps = (rules: autoRallies, heat: float) =>
   rules.on && (rules.level == EveryRally || isHot(rules, heat))
 
-// Check call always has the last rallies, kept or not: all of them while every
-// rally is kept anyway, else the last few (None: all).
+// Check call always has the last rallies, kept or not: the last 20 while every
+// rally is kept anyway (each review is a file of its own on the device; an
+// all-day kiosk session has hundreds — the older stay in the library), else
+// the last few. (tails KioskCore AutoRallies.reviewsKept.)
 let reviewedAtLeast = 3
+let reviewedWhenAllKept = 20
 let reviewsKept = (rules: autoRallies): option<int> =>
-  rules.on && rules.level == EveryRally ? None : Some(reviewedAtLeast)
+  Some(rules.on && rules.level == EveryRally ? reviewedWhenAllKept : reviewedAtLeast)
 
 // ── The camera ──────────────────────────────────────────────────────────────
 
@@ -213,7 +269,22 @@ type cameraControls = {
   lenses: array<lens>,
   modes: array<cameraMode>, // the running lens's, smallest first
   zoom: option<(float, float)>, // the running lens's range; None: fixed
+  // The back camera's lenses' own zooms (as the Camera app shows them: the wide lens 1×).
+  zoomStops: array<float>,
   lock: bool, // focus + exposure lock supported
+}
+
+// A camera's zoom as the Camera app shows it (the wide lens is 1×): its range,
+// the lenses' own zooms (`stops`), and where it is now.
+type cameraZoom = {min: float, max: float, stops: array<float>, now: float}
+
+// A built-in camera's framing (the apps): before its court is set, a pinch
+// zooms the camera itself across its lenses (another view: the court is set
+// on the one framed) → the zoom now (None: it cannot — a court is set, a USB
+// camera); `reframe` lets the court go to frame the camera again.
+type lensZoom = {
+  zoom: float => promise<option<cameraZoom>>,
+  reframe: unit => unit,
 }
 
 // A saved video (the camera roll, or files), replayed in real time as a
@@ -362,6 +433,9 @@ type events = {
   // it; set the court up again, from where the host followed its marks to
   // (empty: they could not be followed).
   onCameraMoved: array<trackedPoint> => unit,
+  // Kept clips the host deleted (the apps' retention: older than the last 200,
+  // or the device short of space), by url: the page lets them go.
+  onClipsGone?: array<string> => unit,
 }
 
 // The tracker streams through a live game (bounce reviews need it);
@@ -386,6 +460,8 @@ type session = {
   challenge: unit => promise<result<challenge, challengeError>>,
   video: option<videoControls>, // a saved video's controls; None on a camera
   zoom: option<zoomControls>, // None where the host cannot zoom its picture
+  // Framing a built-in camera across its lenses (the apps' camera sessions).
+  lensZoom?: lensZoom,
   stop: unit => unit,
 }
 
@@ -395,6 +471,9 @@ type startOptions = {
   testMode: bool, // no camera: Challenge runs on the server's fixed test clip
   captureMode: CaptureSession.mode,
   events: events,
+  // A saved video opened paused on its first frame: its court set up, then
+  // processed (videoProcess) rather than replayed.
+  held?: bool,
 }
 
 // ── The host ────────────────────────────────────────────────────────────────
@@ -422,6 +501,51 @@ type capabilities = {
   courtSetup: bool, // court setup over the session's feed
   cameraControls: bool, // resolution, frame rate, zoom and focus lock for the running camera
   kitchen: bool, // kitchen contacts (the players' shoes against the kitchens: the apps' people model)
+}
+
+// Record mode (the apps): the camera recorded as a camera app records —
+// picture and sound into a file, nothing analysed while it films — so a long
+// recording costs what filming does. A recording waits on the device until it
+// is processed like a saved video (its court set on it then, `uri` opened
+// held); saving or sharing the video it became deletes it. `poster`: a still
+// of it.
+type recording = {
+  name: string,
+  uri: string,
+  duration: float,
+  bytes: float,
+  recordedAt: float, // ms since 1970
+  poster: option<string>,
+  processed: bool, // read already: the editor opens it without reading it again
+}
+// The camera opened to record: its frame, whether the sound is recorded (the
+// microphone allowed), and its zoom.
+type recorderInfo = {width: int, height: int, fps: float, sound: bool, zoom: cameraZoom}
+type recorder = {
+  // The camera on, its picture under the page; `onEnded` hears a recording the
+  // system ended (the app left the screen, a call, a full disk) — what was kept.
+  open_: (~camera: cameraChoice, ~onEnded: result<recording, string> => unit) => promise<result<recorderInfo, string>>,
+  record: unit => promise<result<unit, string>>,
+  // The recording finished and the camera off.
+  stop: unit => promise<result<recording, string>>,
+  close: unit => unit,
+  // Zoomed, across the lenses as a pinch zooms the Camera app (not while
+  // recording: the court is set on the recording as it was framed) → the zoom now.
+  zoom: float => promise<option<cameraZoom>>,
+  // The screen blacked out while recording (the picture off, the brightness
+  // at its lowest), or back.
+  dim: bool => unit,
+  // Focus and exposure held where a tap lands (x, y as fractions of the frame,
+  // top-left 0,0), as a live camera's are — before or while recording — or let
+  // run again.
+  focusAt: (float, float) => promise<result<unit, string>>,
+  releaseFocus: unit => promise<result<unit, string>>,
+  list: unit => promise<array<recording>>,
+  delete: array<recording> => promise<unit>,
+  // A recording exported whole, as it was filmed (it stays a recording):
+  // saved to the photo library, or shared (Ok(false): the sheet dismissed).
+  save: recording => promise<result<unit, string>>,
+  share: recording => promise<result<bool, string>>,
 }
 
 // The tracker a session talks to, where the user may choose it (the apps; the
@@ -464,6 +588,11 @@ type t = {
   kiosk: option<kiosk>,
   // Whether label data leaves the device; None where none does (a browser).
   privacy: option<privacy>,
+  // Processing a saved video into one clip of its rallies; None where the
+  // host replays videos only (a browser).
+  videoProcess: option<videoProcess>,
+  recorder: option<recorder>,
   // The app around the page; None in a browser (links open in a new tab).
   app: option<app>,
+  language: option<language>,
 }

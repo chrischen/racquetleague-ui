@@ -225,6 +225,71 @@ let kiosk: kiosk = {
     },
 }
 
+// ── Processing a saved video ──────────────────────────────────────────────────
+
+// How far the run has got (plugin ProcessStageEvent).
+type processStageEvent = {stage: string, done: float}
+
+// A processed video as the engine gives it (plugin ProcessedPayload); heat steps as [t, heat].
+type rallyPayload = {start: float, end: float, heat: float, keep: videoSpan}
+type processedPayload = {
+  name: string,
+  uri: string,
+  url?: string,
+  width: int,
+  height: int,
+  duration: float,
+  rallies: array<rallyPayload>,
+  heat: array<array<float>>,
+  recording: bool,
+}
+let processedOf = (p: processedPayload): processedVideo => {
+  name: p.name,
+  uri: p.uri,
+  url: p.url,
+  width: p.width,
+  height: p.height,
+  duration: p.duration,
+  rallies: p.rallies->Array.map((r): videoRally => {start: r.start, end: r.end, heat: r.heat, keep: (r.keep.start, r.keep.end)}),
+  heat: p.heat->Array.filterMap(step =>
+    switch step {
+    | [t, heat] => Some((t, heat))
+    | _ => None
+    }
+  ),
+  recording: p.recording,
+}
+
+let videoProcess: videoProcess = {
+  run: async (~onStage) => {
+    let progress = makeChannel()
+    progress->onMessage((event: processStageEvent) =>
+      onStage(event.stage == "tracking" ? Tracking : Detecting({done: event.done}))
+    )
+    switch await call("process_video", {"progress": progress}) {
+    | Ok(payload) => Ok(processedOf(payload))
+    | Error(message) => Error(message)
+    }
+  },
+  cancel: () => call("cancel_process", Object.make())->ignore,
+  reopen: async uri =>
+    switch await call("open_processed", {"uri": uri}) {
+    | Ok(payload) => Ok(processedOf(payload))
+    | Error(message) => Error(message)
+    },
+  trail: async span =>
+    switch await call("editor_trail", {"start": span.start, "end": span.end}) {
+    | Ok(analysis: Tails.challengeAnalysis) => Some(analysis)
+    | Error(_) => None
+    },
+  slice: async spans =>
+    switch await call("slice_video", {"spans": spans}) {
+    | Ok(payload: clipPayload) => Ok(clipOf(payload, ~view=KioskCourt.DeviceView("")))
+    | Error(message) => Error(message)
+    },
+  close: () => call("close_editor", Object.make())->ignore,
+}
+
 // ── Privacy and the app around the page ─────────────────────────────────────
 
 // The engine's answer on label data leaving the device (plugin DataConsentPayload).
@@ -249,7 +314,8 @@ let privacy: privacy = {
     },
 }
 
-// The bundle's version and build (plugin AppInfoPayload, the shape of appInfo).
+// The bundle's version and build, and the device's languages (plugin
+// AppInfoPayload, the shape of appInfo).
 let app: app = {
   info: async () =>
     switch await call("app_info", Object.make()) {
@@ -259,25 +325,52 @@ let app: app = {
   openUrl: url => call("open_url", {"url": url})->ignore,
 }
 
+@val @scope("navigator") external navigatorLanguages: array<string> = "languages"
+
+// The device's languages, most preferred first: the engine's (the app's own
+// language setting first), then the web view's.
+@genType
+let languages = async () => {
+  let own = switch await app.info() {
+  | Some({languages}) => languages
+  | None => []
+  }
+  own->Array.concat(navigatorLanguages)
+}
+
+@module("./kioskLanguage") external activate: string => promise<unit> = "activate"
+
+// The page's language: the choice kept on the device (KioskLocale), the page
+// re-rendered in it at once (kioskLanguage.activate).
+let language: language = {
+  choice: KioskLocale.chosen,
+  automatic: async () => KioskLocale.pick(await languages()),
+  choose: async choice => {
+    KioskLocale.keep(choice)
+    await activate(KioskLocale.resolve(choice, await languages()))
+  },
+}
+
 // The engine's render progress (plugin ProgressEvent).
 type progressEvent = {fraction: float}
 
 // A clip's export rendered by the engine (the mark; the trail if asked), then
 // saved to the photo library (the app asks for add-only access once) or shared.
-let exportCall = async (command, clip: clip, ~trails, ~onProgress) =>
+let exportCall = async (command, clip: clip, ~trails, ~vertical, ~onProgress) =>
   switch clipIds->Dict.get(clip.url) {
   | None => Error(Lingui.UtilString.t`This clip is no longer available.`)
   | Some(id) => {
       let progress = makeChannel()
       progress->onMessage((event: progressEvent) => onProgress(event.fraction))
-      await call(command, {"id": id, "trails": trails, "progress": progress})
+      await call(command, {"id": id, "trails": trails, "vertical": vertical, "progress": progress})
     }
   }
 
 let deviceExport: deviceExport = {
-  save: async (clip, ~trails, ~onProgress) => await exportCall("save_clip", clip, ~trails, ~onProgress),
-  share: async (clip, ~trails, ~onProgress) =>
-    switch await exportCall("share_clip", clip, ~trails, ~onProgress) {
+  save: async (clip, ~trails, ~vertical, ~onProgress) =>
+    await exportCall("save_clip", clip, ~trails, ~vertical, ~onProgress),
+  share: async (clip, ~trails, ~vertical, ~onProgress) =>
+    switch await exportCall("share_clip", clip, ~trails, ~vertical, ~onProgress) {
     | Ok(reply: shareReply) => Ok(reply.shared)
     | Error(message) => Error(message)
     },
@@ -297,7 +390,7 @@ type challengePayload = {
 
 // The camera as the engine reports it (plugin CameraPayload): the lens running,
 // its mode, zoom and lock, the court view key, and what it can be set to.
-type zoomRange = {min: float, max: float}
+type zoomRange = {min: float, max: float, stops?: array<float>}
 type controlsPayload = {lenses: array<lens>, modes: array<cameraMode>, zoom?: zoomRange, lock: bool}
 type cameraPayload = {
   lens: string,
@@ -326,6 +419,7 @@ let cameraOf = (p: cameraPayload): (camera, cameraControls) => (
     lenses: p.controls.lenses,
     modes: p.controls.modes,
     zoom: p.controls.zoom->Option.map(r => (r.min, r.max)),
+    zoomStops: p.controls.zoom->Option.flatMap(r => r.stops)->Option.getOr([]),
     lock: p.controls.lock,
   },
 )
@@ -358,6 +452,7 @@ type engineEvent = {
   width?: int,
   height?: int,
   points?: array<trackedPoint>,
+  ids?: array<string>,
 }
 
 // A Challenge or a bounce review from the engine's answer.
@@ -374,7 +469,8 @@ let challengeOf = (answer: challengePayload, ~view): result<challenge, challenge
       frameW: a.width,
       frameH: a.height,
       fps: a.fps,
-      error: None,
+      // What the analysis could not cover (the engine's note), said over it.
+      error: answer.error,
       focus: answer.focus,
     })
   | (Some(payload), None) =>
@@ -413,6 +509,15 @@ let start = async (options: startOptions): result<session, startError> => {
     | "heat" => events.onHeat(event.reply)
     | "streamError" => events.onStreamError(event.message)
     | "rallyClip" => event.clip->Option.forEach(payload => events.onRallyClip(clipOf(payload, ~view)))
+    | "clipsGone" => {
+        let gone = event.ids->Option.getOr([])
+        let urls =
+          clipIds
+          ->Dict.toArray
+          ->Array.filterMap(((url, id)) => gone->Array.includes(id) ? Some(url) : None)
+        urls->Array.forEach(url => clipIds->Dict.delete(url))
+        events.onClipsGone->Option.forEach(onGone => onGone(urls))
+      }
     | "rallyReview" =>
       switch event.review->Option.map(review => challengeOf(review, ~view)) {
       | Some(Ok(review)) => events.onRallyReview(review)
@@ -440,8 +545,12 @@ let start = async (options: startOptions): result<session, startError> => {
     }
   )
   let (source, camera) = switch options.source {
-  | Camera(choice) => ({"kind": "camera", "uri": Nullable.null}, choiceArgs(choice))
-  | SavedVideo({uri}) => ({"kind": "video", "uri": Nullable.make(uri)}, choiceArgs(defaultCamera))
+  | Camera(choice) => ({"kind": "camera", "uri": Nullable.null, "held": false}, choiceArgs(choice))
+  | SavedVideo({uri}) =>
+    (
+      {"kind": "video", "uri": Nullable.make(uri), "held": options.held->Option.getOr(false)},
+      choiceArgs(defaultCamera),
+    )
   }
   let session = {
     setCamera: async choice =>
@@ -491,6 +600,18 @@ let start = async (options: startOptions): result<session, startError> => {
       preview: part => call("zoom_preview", {"part": part->Nullable.fromOption})->ignore,
       set: part => call("zoom_set", {"part": part->Nullable.fromOption})->ignore,
     }),
+    lensZoom: ?switch options.source {
+    | Camera(_) =>
+      Some({
+        zoom: async zoom =>
+          switch await call("camera_zoom", {"zoom": zoom}) {
+          | Ok(now: Nullable.t<cameraZoom>) => now->Nullable.toOption
+          | Error(_) => None
+          },
+        reframe: () => call("reframe", Object.make())->ignore,
+      })
+    | SavedVideo(_) => None
+    },
     stop: () => call("stop_session", Object.make())->ignore,
   }
   switch await call("start_session", {"source": source, "camera": camera, "events": channel}) {
@@ -504,6 +625,81 @@ let start = async (options: startOptions): result<session, startError> => {
     | Camera(_) => Error(CameraUnavailable)
     }
   }
+}
+
+// ── Record mode ─────────────────────────────────────────────────────────────
+
+// A recording as the engine gives it (plugin RecordingPayload).
+type recordingPayload = {
+  name: string,
+  uri: string,
+  duration: float,
+  bytes: float,
+  recordedAt: float,
+  poster?: string,
+  processed: bool,
+}
+let recordingOf = (r: recordingPayload): recording => {
+  name: r.name,
+  uri: r.uri,
+  duration: r.duration,
+  bytes: r.bytes,
+  recordedAt: r.recordedAt,
+  poster: r.poster,
+  processed: r.processed,
+}
+// What the engine says on record mode's Channel (plugin RecordingEndedEvent).
+type recorderEvent = {kind: string, recording?: recordingPayload, error?: string}
+type recordingsPayload = {recordings: array<recordingPayload>}
+
+let recorder: recorder = {
+  open_: async (~camera, ~onEnded) => {
+    let channel = makeChannel()
+    channel->onMessage((event: recorderEvent) =>
+      if event.kind == "recordingEnded" {
+        onEnded(
+          switch (event.recording, event.error) {
+          | (Some(r), _) => Ok(recordingOf(r))
+          | (None, error) => Error(error->Option.getOr(""))
+          },
+        )
+      }
+    )
+    await call("open_recorder", {"camera": choiceArgs(camera), "events": channel})
+  },
+  record: async () => await call("start_recording", Object.make()),
+  stop: async () =>
+    switch await call("stop_recording", Object.make()) {
+    | Ok(r) => Ok(recordingOf(r))
+    | Error(message) => Error(message)
+    },
+  close: () => call("close_recorder", Object.make())->ignore,
+  zoom: async zoom =>
+    switch await call("zoom_recorder", {"zoom": zoom}) {
+    | Ok(now: cameraZoom) => Some(now)
+    | Error(_) => None
+    },
+  dim: on => call("dim_recorder", {"on": on})->ignore,
+  // The engine's focus commands go to record mode's camera while it is open.
+  focusAt: async (x, y) => await call("focus_at", {"x": x, "y": y}),
+  releaseFocus: async () => await call("lock_focus", {"on": false}),
+  list: async () =>
+    switch await call("recordings", Object.make()) {
+    | Ok(reply: recordingsPayload) => reply.recordings->Array.map(recordingOf)
+    | Error(_) => []
+    },
+  delete: async recordings => {
+    let _: result<unit, string> = await call(
+      "delete_recordings",
+      {"uris": recordings->Array.map(r => r.uri)},
+    )
+  },
+  save: recording => call("save_recording", {"uri": recording.uri}),
+  share: async recording =>
+    switch await call("share_recording", {"uri": recording.uri}) {
+    | Ok(reply: shareReply) => Ok(reply.shared)
+    | Error(message) => Error(message)
+    },
 }
 
 // The photo library (resolves nothing when the user cancels).
@@ -613,5 +809,8 @@ let host: t = {
   kiosk: Some(kiosk),
   library: Some(library),
   privacy: Some(privacy),
+  language: Some(language),
   app: Some(app),
+  videoProcess: Some(videoProcess),
+  recorder: Some(recorder),
 }

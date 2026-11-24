@@ -12,3 +12,185 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 "Plural-Forms: \n"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "前回から{0}点を復元しました（青の?）— 各点をタップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "コート検出が{0}点を提案しました（紫のAI）— 各点をタップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "前回から1点を復元しました（青の?）— タップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "コート検出が1点を提案しました（紫のAI）— タップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "分析エリア"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "あと{0}点を固定"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "完全な遠近補正のため、あと1点固定してください（3点が一直線上にならないように）。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "すべてクリア"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "拡大鏡を閉じる"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "コートを確定（{0}点固定済み）"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+msgid "Court setup"
+msgstr "コート設定"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "コートの提案に失敗しました"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "コートを検出中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "検出中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "点をドラッグして微調整できます。ベースラインが画面外の場合はキッチンの点（NK/FK）を使ってください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "各点をコートのラインの位置へドラッグしてください。動かした点だけが移動します。同じライン上にない3点を合わせると、コート全体が追従します。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "フィットが不安定です — ベースラインが地平線の先に投影されています。見えているベースラインの角（FAR L/R または NEAR L/R）をアンカーしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "フルフィット"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "フルフィット · レンズ補正済み"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "非表示"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "非表示: プレーヤーがこのマークを隠しています"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+msgid "Keep"
+msgstr "保存"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "保存: この角はコートのライン上にあります"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "レンズ補正済み（k1 {0}、フィット {1}）。実線は補正後のコート、白の破線は補正前のフィットです。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "レンズ補正には{0}個のアンカーが必要です（現在{1}個）。あと{2}個アンカーしてください。レンズで線が最も曲がるフレーム端付近のオレンジ色の+LENSポイントが特に効果的です。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "レンズプレビューを表示できません — {0}。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "レンズプレビュー: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "レンズ: 補正は適用されていません — 直線カメラよりアンカーの予測精度が向上しませんでした（フィット {0}）。広角レンズの場合は、中心もフィットできるよう7点以上アンカーしてください。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "レンズ: 計算中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "一直線上にない4点が必要"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "検出するカメラフレームがありません"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "適合なし · {0}点固定"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "下へ微調整"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "左へ微調整"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "右へ微調整"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "上へ微調整"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "1/4ピクセル単位"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+msgid "Reset"
+msgstr "リセット"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "リセット：このコーナーは再び他の点から推定されます"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "概算適合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "スキップ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "姿勢を計算中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "提案"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "ズームイン"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "ズームアウト"

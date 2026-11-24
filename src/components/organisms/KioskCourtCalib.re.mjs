@@ -14,6 +14,9 @@ import * as Core__Promise from "@rescript/core/src/Core__Promise.re.mjs";
 import * as KioskHostContext from "../../lib/kiosk/KioskHostContext.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 
+import { t } from '@lingui/macro'
+;
+
 var loupeStorageKey = "kiosk.loupeZoom";
 
 var zoomSteps = [
@@ -573,7 +576,7 @@ function KioskCourtCalib(props) {
         });
     if (!quiet) {
       setSuggestNote(function (param) {
-            return "Detecting the court…";
+            return t`Detecting the court…`;
           });
     }
     var done = function (blob) {
@@ -581,7 +584,7 @@ function KioskCourtCalib(props) {
         var outcome = (blob == null) ? (
             still !== undefined ? await host.court.suggest(undefined) : ({
                   TAG: "Error",
-                  _0: "no camera frame to detect on"
+                  _0: t`No camera frame to detect on`
                 })
           ) : await host.court.suggest(Caml_option.some(blob));
         if (outcome.TAG === "Ok") {
@@ -610,7 +613,7 @@ function KioskCourtCalib(props) {
                   if (quiet) {
                     return ;
                   } else {
-                    return r.ok ? r.message : "Court suggestion failed";
+                    return r.ok ? r.message : t`Court suggestion failed`;
                   }
                 });
           }
@@ -920,30 +923,32 @@ function KioskCourtCalib(props) {
   switch (match$17) {
     case "Unfitted" :
         match$18 = [
-          "NO FIT · " + anchored.toString() + " ANCHORED",
-          "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+          t`NO FIT · ${anchored.toString()} ANCHORED`,
+          t`Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line.`
         ];
         break;
     case "Affine" :
         match$18 = [
-          "ROUGH FIT",
-          "Anchor one more point (no 3 on one line) for the full perspective fit."
+          t`ROUGH FIT`,
+          t`Anchor one more point (no 3 on one line) for the full perspective fit.`
         ];
         break;
     case "Perspective" :
         match$18 = [
-          lens !== undefined && lens[0].k1 !== 0 ? "FULL FIT · LENS CORRECTED" : "FULL FIT",
-          "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+          lens !== undefined ? (
+              lens[0].k1 !== 0 ? t`FULL FIT · LENS CORRECTED` : t`FULL FIT`
+            ) : t`FULL FIT`,
+          t`Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame.`
         ];
         break;
     
   }
-  var hint = restoredCount > 0 ? restoredCount.toString() + " point" + (
-      restoredCount === 1 ? "" : "s"
-    ) + " restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark." : (
-      autoCount > 0 ? autoCount.toString() + " point" + (
-          autoCount === 1 ? "" : "s"
-        ) + " suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark." : match$18[1]
+  var hint = restoredCount === 1 ? t`1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.` : (
+      restoredCount > 1 ? t`${restoredCount.toString()} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.` : (
+          autoCount === 1 ? t`1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.` : (
+              autoCount > 1 ? t`${autoCount.toString()} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.` : match$18[1]
+            )
+        )
     );
   var lensStatus;
   if (courtState.stage !== "Perspective") {
@@ -965,39 +970,44 @@ function KioskCourtCalib(props) {
     if (match$19) {
       tmp = [
         "text-amber-300",
-        "Lens correction needs " + KioskCourt.lensAnchorsNeeded.toString() + " anchors (" + anchored.toString() + " so far): anchor " + need.toString() + " more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+        t`Lens correction needs ${KioskCourt.lensAnchorsNeeded.toString()} anchors (${anchored.toString()} so far): anchor ${need.toString()} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most.`
       ];
-    } else if (match$20 || latest === undefined) {
+    } else if (match$20) {
       tmp = [
         "text-kiosk-muted",
-        "Lens: solving…"
+        t`Lens: solving…`
       ];
-    } else {
+    } else if (latest !== undefined) {
       switch (latest.TAG) {
         case "Solved" :
             var camera = latest._0;
             tmp = camera.k1 !== 0 ? [
                 "text-kiosk-accent",
-                "Lens corrected (k1 " + camera.k1.toFixed(3) + ", fit " + fitPx(camera) + "). Solid lines are the corrected court; dashed white is the uncorrected fit."
+                t`Lens corrected (k1 ${camera.k1.toFixed(3)}, fit ${fitPx(camera)}). Solid lines are the corrected court; dashed white is the uncorrected fit.`
               ] : [
                 "text-kiosk-muted",
-                "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit " + fitPx(camera) + "). Wide lens? Anchor 7+ points so its centre can be fitted too."
+                t`Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit ${fitPx(camera)}). Wide lens? Anchor 7+ points so its centre can be fitted too.`
               ];
             break;
         case "Rejected" :
             tmp = [
               "text-amber-300",
-              "Lens preview: " + latest._0
+              t`Lens preview: ${latest._0}`
             ];
             break;
         case "Unavailable" :
             tmp = [
               "text-kiosk-muted",
-              "Lens preview unavailable — " + latest._0 + "."
+              t`Lens preview unavailable — ${latest._0}.`
             ];
             break;
         
       }
+    } else {
+      tmp = [
+        "text-kiosk-muted",
+        t`Lens: solving…`
+      ];
     }
     lensStatus = tmp;
   }
@@ -1018,7 +1028,7 @@ function KioskCourtCalib(props) {
       ] : (
         unstable ? [
             "text-amber-300",
-            "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+            t`Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R).`
           ] : (
             lensStatus !== undefined ? [
                 lensStatus[0],
@@ -1038,7 +1048,7 @@ function KioskCourtCalib(props) {
                   JsxRuntime.jsxs("p", {
                         children: [
                           JsxRuntime.jsx("span", {
-                                children: "Court setup",
+                                children: t`Court setup`,
                                 className: "font-extrabold text-white"
                               }),
                           JsxRuntime.jsx("span", {
@@ -1067,9 +1077,9 @@ function KioskCourtCalib(props) {
                 children: [
                   JsxRuntime.jsx("button", {
                         children: JsxRuntime.jsx("span", {
-                              children: saveStatus === "Saving" ? "Solving pose…" : (
-                                  courtState.stage === "Perspective" ? "Confirm court (" + anchored.toString() + " anchored)" : (
-                                      anchored < 4 ? "Anchor " + (4 - anchored | 0).toString() + " more" : "Need 4 not on one line"
+                              children: saveStatus === "Saving" ? t`Solving pose…` : (
+                                  courtState.stage === "Perspective" ? t`Confirm court (${anchored.toString()} anchored)` : (
+                                      anchored < 4 ? t`Anchor ${(4 - anchored | 0).toString()} more` : t`Need 4 not on one line`
                                     )
                                 ),
                               className: "truncate"
@@ -1082,7 +1092,7 @@ function KioskCourtCalib(props) {
                           })
                       }),
                   JsxRuntime.jsx("button", {
-                        children: suggesting ? "Detecting…" : "Suggest",
+                        children: suggesting ? t`Detecting…` : t`Suggest`,
                         className: "flex min-h-12 items-center justify-center border-2 border-violet-300/70 bg-kiosk-raised px-4 font-extrabold text-violet-100 active:bg-kiosk-border disabled:opacity-50",
                         disabled: suggesting,
                         type: "button",
@@ -1091,7 +1101,7 @@ function KioskCourtCalib(props) {
                           })
                       }),
                   JsxRuntime.jsx("button", {
-                        children: "Clear all",
+                        children: t`Clear all`,
                         className: "flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border",
                         type: "button",
                         onClick: (function (param) {
@@ -1104,7 +1114,7 @@ function KioskCourtCalib(props) {
                           })
                       }),
                   JsxRuntime.jsx("button", {
-                        children: "Skip",
+                        children: t`Skip`,
                         className: "flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border",
                         type: "button",
                         onClick: (function (param) {
@@ -1157,7 +1167,7 @@ function KioskCourtCalib(props) {
                     [
                         [
                           "Up",
-                          "Nudge up",
+                          t`Nudge up`,
                           JsxRuntime.jsx(LucideReact.ChevronUp, {
                                 size: 22,
                                 "aria-hidden": "true"
@@ -1166,7 +1176,7 @@ function KioskCourtCalib(props) {
                         ],
                         [
                           "Down",
-                          "Nudge down",
+                          t`Nudge down`,
                           JsxRuntime.jsx(LucideReact.ChevronDown, {
                                 size: 22,
                                 "aria-hidden": "true"
@@ -1175,7 +1185,7 @@ function KioskCourtCalib(props) {
                         ],
                         [
                           "Left",
-                          "Nudge left",
+                          t`Nudge left`,
                           JsxRuntime.jsx(LucideReact.ChevronLeft, {
                                 size: 22,
                                 "aria-hidden": "true"
@@ -1184,7 +1194,7 @@ function KioskCourtCalib(props) {
                         ],
                         [
                           "Right",
-                          "Nudge right",
+                          t`Nudge right`,
                           JsxRuntime.jsx(LucideReact.ChevronRight, {
                                 size: 22,
                                 "aria-hidden": "true"
@@ -1291,7 +1301,7 @@ function KioskCourtCalib(props) {
                   children: [
                     JsxRuntime.jsx("button", {
                           children: "−",
-                          "aria-label": "Zoom out",
+                          "aria-label": t`Zoom out`,
                           className: "flex h-9 w-9 items-center justify-center border border-white/30 text-base font-extrabold text-white active:bg-white/10",
                           type: "button",
                           onClick: (function (param) {
@@ -1304,7 +1314,7 @@ function KioskCourtCalib(props) {
                         }),
                     JsxRuntime.jsx("button", {
                           children: "+",
-                          "aria-label": "Zoom in",
+                          "aria-label": t`Zoom in`,
                           className: "flex h-9 w-9 items-center justify-center border border-white/30 text-base font-extrabold text-white active:bg-white/10",
                           type: "button",
                           onClick: (function (param) {
@@ -1313,7 +1323,7 @@ function KioskCourtCalib(props) {
                         }),
                     JsxRuntime.jsx("button", {
                           children: fine ? "¼px" : "1px",
-                          "aria-label": "Quarter-pixel steps",
+                          "aria-label": t`Quarter-pixel steps`,
                           "aria-pressed": fine ? "true" : "false",
                           className: "flex h-9 min-w-9 items-center justify-center border px-1 font-mono text-xs font-extrabold active:bg-white/10 " + (
                             fine ? "border-kiosk-accent bg-kiosk-accent/20 text-kiosk-accent" : "border-white/30 text-white"
@@ -1330,7 +1340,7 @@ function KioskCourtCalib(props) {
                                 size: 16,
                                 "aria-hidden": "true"
                               }),
-                          "aria-label": "Close magnifier",
+                          "aria-label": t`Close magnifier`,
                           className: "flex h-9 w-9 items-center justify-center border border-white/30 text-white active:bg-white/10",
                           type: "button",
                           onClick: (function (param) {
@@ -1350,9 +1360,9 @@ function KioskCourtCalib(props) {
                                       size: 16,
                                       "aria-hidden": "true"
                                     }),
-                                "Keep"
+                                t`Keep`
                               ],
-                              "aria-label": "Keep: this corner is on its painted mark",
+                              "aria-label": t`Keep: this corner is on its painted mark`,
                               className: "flex h-9 flex-1 items-center justify-center gap-1 border border-sky-300/70 text-sm font-extrabold text-sky-200 active:bg-white/10",
                               type: "button",
                               onClick: (function (param) {
@@ -1367,9 +1377,9 @@ function KioskCourtCalib(props) {
                                     size: 16,
                                     "aria-hidden": "true"
                                   }),
-                              "Hidden"
+                              t`Hidden`
                             ],
-                            "aria-label": "Hidden: a player covers this mark",
+                            "aria-label": t`Hidden: a player covers this mark`,
                             "aria-pressed": state === KioskCourt.occludedState ? "true" : "false",
                             className: "flex h-9 flex-1 items-center justify-center gap-1 border text-sm font-extrabold active:bg-white/10 " + (
                               state === KioskCourt.occludedState ? "border-orange-400 bg-orange-400/20 text-orange-200" : "border-white/30 text-white"
@@ -1387,9 +1397,9 @@ function KioskCourtCalib(props) {
                                     size: 16,
                                     "aria-hidden": "true"
                                   }),
-                              "Reset"
+                              t`Reset`
                             ],
-                            "aria-label": "Reset: this corner is inferred from the others again",
+                            "aria-label": t`Reset: this corner is inferred from the others again`,
                             className: "flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10",
                             type: "button",
                             onClick: (function (param) {
@@ -1498,7 +1508,7 @@ function KioskCourtCalib(props) {
                                         y: crop.y.toString()
                                       }),
                                   JsxRuntime.jsx("text", {
-                                        children: "ANALYSIS REGION",
+                                        children: t`ANALYSIS REGION`,
                                         fill: "#ffffff",
                                         fillOpacity: "0.85",
                                         fontFamily: "monospace",
@@ -1781,11 +1791,7 @@ var storePlaced = KioskCourt.storePlaced;
 
 var deviceMoved = KioskCourt.deviceMoved;
 
-var headroomFrac = KioskCourt.headroomFrac;
-
 var sideFrac = KioskCourt.sideFrac;
-
-var footFrac = KioskCourt.footFrac;
 
 var minCropFrac = KioskCourt.minCropFrac;
 
@@ -1868,9 +1874,7 @@ export {
   loadStoredPlaced ,
   storePlaced ,
   deviceMoved ,
-  headroomFrac ,
   sideFrac ,
-  footFrac ,
   minCropFrac ,
   defaultPairs ,
   defaultFit ,
@@ -1918,4 +1922,4 @@ export {
   sourceHeight ,
   make ,
 }
-/* react Not a pure module */
+/*  Not a pure module */

@@ -1,15 +1,16 @@
-// The website's Lingui config, limited to the kiosk's entries and English:
-// refreshes the catalogs the apps' bundle loads (src/entry/kiosk-app.tsx,
-// English for now) without touching any other page's. The other locales pick
-// up the kiosk's new strings with the website's usual full extract.
+// The website's Lingui config limited to the kiosk's entries: refreshes the
+// catalogs the apps' bundle loads (src/entry/kiosk-app.tsx), in every locale,
+// without touching any other page's. The apps' UI build runs it (tails
+// apps/kiosk/scripts/ui.sh), so a new string is never shown as its id; a new
+// string reads in English until it is translated (fallbackLocales):
 //   npx lingui extract-experimental --config lingui.kiosk-app.config.ts
 //   npx lingui compile --config lingui.kiosk-app.config.ts
+//   node scripts/translate-kiosk.mjs            (Claude: the empty ones)
 import type { LinguiConfig } from "@lingui/conf";
 import config from "./lingui.config";
 
 const kiosk: LinguiConfig = {
   ...config,
-  locales: ["en"],
   experimental: {
     ...config.experimental,
     extractor: {

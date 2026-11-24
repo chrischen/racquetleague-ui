@@ -12,3 +12,185 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 "Plural-Forms: \n"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "กู้คืน {0} จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "ตัวตรวจจับคอร์ตแนะนำ {0} จุด (AI สีม่วง) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "กู้คืน 1 จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "ตัวตรวจจับคอร์ตแนะนำ 1 จุด (AI สีม่วง) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "พื้นที่วิเคราะห์"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "ปักหมุดอีก {0} จุด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "ปักหมุดอีกหนึ่งจุด (ห้ามมี 3 จุดบนเส้นเดียวกัน) เพื่อปรับมุมมองให้สมบูรณ์"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "ล้างทั้งหมด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "ปิดแว่นขยาย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "ยืนยันคอร์ต (ปักหมุด {0} จุด)"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+msgid "Court setup"
+msgstr "การตั้งค่าคอร์ต"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "แนะนำคอร์ตไม่สำเร็จ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "กำลังตรวจจับคอร์ต…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "กำลังตรวจจับ…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "ลากจุดใดก็ได้เพื่อปรับให้แม่นยำ ใช้จุดคิตเช่น (NK/FK) เมื่อเส้นหลังอยู่นอกเฟรม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "ลากจุดไปวางบนเส้นที่ทาสีไว้ — จะขยับเฉพาะจุดที่คุณย้าย คอร์ตจะปรับตามเมื่อมี 3 จุดที่ไม่อยู่บนเส้นคอร์ตเดียวกัน"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "การจับคู่ไม่เสถียร — เส้นหลังยื่นเลยเส้นขอบฟ้า ปักหมุดมุมเส้นหลังที่มองเห็นได้ (FAR L/R หรือ NEAR L/R)"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "จับคู่ครบ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "จับคู่ครบ · แก้เลนส์แล้ว"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "ถูกบัง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "ถูกบัง: มีผู้เล่นบังจุดนี้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+msgid "Keep"
+msgstr "เก็บไว้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "เก็บไว้: มุมนี้อยู่ตรงเส้นที่ทาไว้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "แก้เลนส์แล้ว (k1 {0}, การจับคู่ {1}) เส้นทึบคือคอร์ตที่แก้แล้ว เส้นประสีขาวคือการจับคู่ก่อนแก้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "การแก้เลนส์ต้องใช้ {0} หมุด (ตอนนี้ {1}): ปักอีก {2} จุด จุด +LENS สีเหลืองอำพันใกล้ขอบเฟรมที่เลนส์ทำให้เส้นโค้งมากที่สุดช่วยได้มากที่สุด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "ดูตัวอย่างเลนส์ไม่ได้ — {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "ตัวอย่างเลนส์: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "เลนส์: ไม่ได้แก้ — ไม่ได้ทำนายหมุดของคุณได้ดีกว่ากล้องเส้นตรง (การจับคู่ {0}) ใช้เลนส์มุมกว้างหรือไม่? ปักหมุด 7+ จุดเพื่อให้หาจุดกึ่งกลางได้ด้วย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "เลนส์: กำลังคำนวณ…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "ต้องมี 4 จุดที่ไม่อยู่ในแนวเดียวกัน"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "ไม่มีเฟรมกล้องให้ตรวจจับ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "ไม่พอดี · ยึดแล้ว {0} จุด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "ขยับลง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "ขยับซ้าย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "ขยับขวา"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "ขยับขึ้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "ขยับทีละ ¼ พิกเซล"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "รีเซ็ต: มุมนี้จะคำนวณจากมุมอื่นอีกครั้ง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "พอดีคร่าวๆ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "ข้าม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "กำลังคำนวณมุมกล้อง…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "แนะนำ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "ซูมเข้า"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "ซูมออก"

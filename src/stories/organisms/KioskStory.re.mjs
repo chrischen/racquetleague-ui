@@ -3,8 +3,10 @@
 import * as Kiosk from "../../components/organisms/Kiosk.re.mjs";
 import * as Tails from "../../lib/Tails.re.mjs";
 import * as React from "react";
+import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as KioskHost from "../../lib/kiosk/KioskHost.re.mjs";
 import * as BrowserHost from "../../lib/kiosk/BrowserHost.re.mjs";
+import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as CaptureSession from "../../lib/capture/CaptureSession.re.mjs";
 import * as KioskCourtCalib from "../../components/organisms/KioskCourtCalib.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -32,7 +34,10 @@ function withSavedVideo(host) {
           library: host.library,
           kiosk: host.kiosk,
           privacy: host.privacy,
-          app: host.app
+          videoProcess: host.videoProcess,
+          recorder: host.recorder,
+          app: host.app,
+          language: host.language
         };
 }
 
@@ -60,29 +65,13 @@ function withNativePreview(host) {
             file: init.file
           },
           start: (async function (options) {
-              var init = options.events;
-              return await host.start({
-                          source: options.source,
-                          live: options.live,
-                          testMode: options.testMode,
-                          captureMode: options.captureMode,
-                          events: {
-                            onPreview: (function (param) {
-                                options.events.onPreview("Native");
-                              }),
-                            onStatus: init.onStatus,
-                            onClippingReady: init.onClippingReady,
-                            onHeat: init.onHeat,
-                            onStreamError: init.onStreamError,
-                            onRallyClip: init.onRallyClip,
-                            onRallyReview: init.onRallyReview,
-                            onVideoEnded: init.onVideoEnded,
-                            onPlayback: init.onPlayback,
-                            onFrame: init.onFrame,
-                            onCamera: init.onCamera,
-                            onCameraMoved: init.onCameraMoved
-                          }
-                        });
+              var newrecord = Caml_obj.obj_dup(options);
+              var newrecord$1 = Caml_obj.obj_dup(options.events);
+              newrecord$1.onPreview = (function (param) {
+                  options.events.onPreview("Native");
+                });
+              newrecord.events = newrecord$1;
+              return await host.start(newrecord);
             }),
           release: host.release,
           pickVideo: host.pickVideo,
@@ -92,7 +81,318 @@ function withNativePreview(host) {
           library: host.library,
           kiosk: host.kiosk,
           privacy: host.privacy,
-          app: host.app
+          videoProcess: host.videoProcess,
+          recorder: host.recorder,
+          app: host.app,
+          language: host.language
+        };
+}
+
+async function storyProcessed(name, uri, recording) {
+  var rallies = Core__Array.fromInitializer(32, (function (i) {
+          var start = 20 + i * 55;
+          var length = 10 + Math.imul(i, 7) % 25;
+          var heat = Math.imul(i, 37) % 100 / 100;
+          return {
+                  start: start,
+                  end: start + length,
+                  heat: heat,
+                  keep: [
+                    start - 1.5,
+                    start + length + 1.5
+                  ]
+                };
+        }));
+  var heat = rallies.flatMap(function (r) {
+        return Core__Array.fromInitializer(6, (function (k) {
+                        var f = k / 5;
+                        return [
+                                r.start + f * (r.end - r.start),
+                                r.heat * Math.min(1, f * 1.2)
+                              ];
+                      })).concat([[
+                      r.keep[1],
+                      0
+                    ]]);
+      });
+  return {
+          name: name,
+          uri: uri,
+          url: URL.createObjectURL(await StoryFixturesServices.testClip()),
+          width: 1280,
+          height: 720,
+          duration: 1800,
+          rallies: rallies,
+          heat: heat,
+          recording: recording
+        };
+}
+
+function withRecorder(host) {
+  var waiting = {
+    contents: [
+      {
+        name: "Recording-20261112-181502.mov",
+        uri: "story://Recording-20261112-181502.mov",
+        duration: 2722,
+        bytes: 6.1e9,
+        recordedAt: new Date(2026, 10, 12, 18, 15).getTime(),
+        poster: undefined,
+        processed: true
+      },
+      {
+        name: "Recording-20261110-093011.mov",
+        uri: "story://Recording-20261110-093011.mov",
+        duration: 754,
+        bytes: 1.7e9,
+        recordedAt: new Date(2026, 10, 10, 9, 30).getTime(),
+        poster: undefined,
+        processed: false
+      }
+    ]
+  };
+  var zoom = {
+    contents: {
+      min: 0.5,
+      max: 8,
+      stops: [
+        0.5,
+        1,
+        4
+      ],
+      now: 1
+    }
+  };
+  return {
+          capabilities: host.capabilities,
+          health: host.health,
+          tracker: host.tracker,
+          cameras: host.cameras,
+          watchCameras: host.watchCameras,
+          court: host.court,
+          start: host.start,
+          release: host.release,
+          pickVideo: host.pickVideo,
+          prepareShare: host.prepareShare,
+          joinClips: host.joinClips,
+          deviceExport: host.deviceExport,
+          library: host.library,
+          kiosk: host.kiosk,
+          privacy: host.privacy,
+          videoProcess: {
+            run: (async function (onStage) {
+                onStage({
+                      TAG: "Detecting",
+                      done: 0.5
+                    });
+                onStage("Tracking");
+                return {
+                        TAG: "Ok",
+                        _0: await storyProcessed("Recording-now.mov", "story://Recording-now.mov", true)
+                      };
+              }),
+            cancel: (function () {
+                
+              }),
+            reopen: (async function (uri) {
+                return {
+                        TAG: "Ok",
+                        _0: await storyProcessed(uri, uri, true)
+                      };
+              }),
+            trail: (async function (param) {
+                
+              }),
+            slice: (async function (param) {
+                return {
+                        TAG: "Error",
+                        _0: "Making a video runs in the apps."
+                      };
+              }),
+            close: (function () {
+                
+              })
+          },
+          recorder: {
+            open_: (async function (param, param$1) {
+                return {
+                        TAG: "Ok",
+                        _0: {
+                          width: 1920,
+                          height: 1080,
+                          fps: 60,
+                          sound: true,
+                          zoom: zoom.contents
+                        }
+                      };
+              }),
+            record: (async function () {
+                return {
+                        TAG: "Ok",
+                        _0: undefined
+                      };
+              }),
+            stop: (async function () {
+                return {
+                        TAG: "Ok",
+                        _0: {
+                          name: "Recording-now.mov",
+                          uri: URL.createObjectURL(await StoryFixturesServices.testClip()),
+                          duration: 42,
+                          bytes: 9.5e7,
+                          recordedAt: Date.now(),
+                          poster: undefined,
+                          processed: false
+                        }
+                      };
+              }),
+            close: (function () {
+                
+              }),
+            zoom: (async function (wanted) {
+                var init = zoom.contents;
+                zoom.contents = {
+                  min: init.min,
+                  max: init.max,
+                  stops: init.stops,
+                  now: Math.min(8, Math.max(0.5, wanted))
+                };
+                return zoom.contents;
+              }),
+            dim: (function (on) {
+                console.log("[story] dim", on);
+              }),
+            focusAt: (async function (x, y) {
+                console.log("[story] focus at", x, y);
+                return {
+                        TAG: "Ok",
+                        _0: undefined
+                      };
+              }),
+            releaseFocus: (async function () {
+                return {
+                        TAG: "Ok",
+                        _0: undefined
+                      };
+              }),
+            list: (async function () {
+                return waiting.contents;
+              }),
+            delete: (async function (gone) {
+                waiting.contents = waiting.contents.filter(function (r) {
+                      return !gone.some(function (g) {
+                                  return g.uri === r.uri;
+                                });
+                    });
+              }),
+            save: (async function (recording) {
+                console.log("[story] save recording", recording.uri);
+                return {
+                        TAG: "Ok",
+                        _0: undefined
+                      };
+              }),
+            share: (async function (recording) {
+                console.log("[story] share recording", recording.uri);
+                return {
+                        TAG: "Ok",
+                        _0: true
+                      };
+              })
+          },
+          app: host.app,
+          language: host.language
+        };
+}
+
+function withLensZoom(host) {
+  var zoom = {
+    contents: {
+      min: 0.5,
+      max: 8,
+      stops: [
+        0.5,
+        1,
+        4
+      ],
+      now: 1
+    }
+  };
+  return {
+          capabilities: host.capabilities,
+          health: host.health,
+          tracker: host.tracker,
+          cameras: host.cameras,
+          watchCameras: host.watchCameras,
+          court: host.court,
+          start: (async function (options) {
+              var lensy = function (camera, controls) {
+                return [
+                        {
+                          lens: camera.lens,
+                          mode: camera.mode,
+                          zoom: zoom.contents.now,
+                          locked: camera.locked,
+                          view: camera.view,
+                          courtOnFile: false
+                        },
+                        {
+                          lenses: controls.lenses,
+                          modes: controls.modes,
+                          zoom: [
+                            zoom.contents.min,
+                            zoom.contents.max
+                          ],
+                          zoomStops: zoom.contents.stops,
+                          lock: controls.lock
+                        }
+                      ];
+              };
+              var newrecord = Caml_obj.obj_dup(options.events);
+              newrecord.onCamera = (function (camera, controls) {
+                  var match = lensy(camera, controls);
+                  options.events.onCamera(match[0], match[1]);
+                });
+              var newrecord$1 = Caml_obj.obj_dup(options);
+              var session = await host.start((newrecord$1.events = newrecord, newrecord$1));
+              if (session.TAG !== "Ok") {
+                return {
+                        TAG: "Error",
+                        _0: session._0
+                      };
+              }
+              var newrecord$2 = Caml_obj.obj_dup(session._0);
+              return {
+                      TAG: "Ok",
+                      _0: (newrecord$2.lensZoom = {
+                          zoom: (async function (wanted) {
+                              var init = zoom.contents;
+                              zoom.contents = {
+                                min: init.min,
+                                max: init.max,
+                                stops: init.stops,
+                                now: Math.min(8, Math.max(0.5, wanted))
+                              };
+                              return zoom.contents;
+                            }),
+                          reframe: (function () {
+                              
+                            })
+                        }, newrecord$2)
+                    };
+            }),
+          release: host.release,
+          pickVideo: host.pickVideo,
+          prepareShare: host.prepareShare,
+          joinClips: host.joinClips,
+          deviceExport: host.deviceExport,
+          library: host.library,
+          kiosk: host.kiosk,
+          privacy: host.privacy,
+          videoProcess: host.videoProcess,
+          recorder: host.recorder,
+          app: host.app,
+          language: host.language
         };
 }
 
@@ -116,13 +416,10 @@ function withDeviceMoves(host) {
                       };
               }
               var session$1 = session._0;
+              var newrecord = Caml_obj.obj_dup(session$1);
               return {
                       TAG: "Ok",
-                      _0: {
-                        setCamera: session$1.setCamera,
-                        lockFocus: session$1.lockFocus,
-                        focusAt: session$1.focusAt,
-                        courtChecked: (function () {
+                      _0: (newrecord.courtChecked = (function () {
                             session$1.courtChecked();
                             if (!moved.contents) {
                               moved.contents = true;
@@ -132,15 +429,7 @@ function withDeviceMoves(host) {
                               return ;
                             }
                             
-                          }),
-                        setAutoRallies: session$1.setAutoRallies,
-                        setKitchen: session$1.setKitchen,
-                        takeClip: session$1.takeClip,
-                        challenge: session$1.challenge,
-                        video: session$1.video,
-                        zoom: session$1.zoom,
-                        stop: session$1.stop
-                      }
+                          }), newrecord)
                     };
             }),
           release: host.release,
@@ -151,7 +440,10 @@ function withDeviceMoves(host) {
           library: host.library,
           kiosk: host.kiosk,
           privacy: host.privacy,
-          app: host.app
+          videoProcess: host.videoProcess,
+          recorder: host.recorder,
+          app: host.app,
+          language: host.language
         };
 }
 
@@ -164,6 +456,9 @@ function appLikeHost(consent) {
   };
   var answer = {
     contents: consent
+  };
+  var language = {
+    contents: undefined
   };
   return {
           capabilities: {
@@ -225,21 +520,37 @@ function appLikeHost(consent) {
                       };
               })
           },
+          videoProcess: BrowserHost.host.videoProcess,
+          recorder: BrowserHost.host.recorder,
           app: {
             info: (async function () {
                 return {
                         version: "1.0.0",
-                        build: "42"
+                        build: "42",
+                        languages: ["en-US"]
                       };
               }),
             openUrl: (function (url) {
                 console.log("[story] open", url);
+              })
+          },
+          language: {
+            choice: (function () {
+                return language.contents;
+              }),
+            automatic: (async function () {
+                return "en";
+              }),
+            choose: (async function (choice) {
+                language.contents = choice;
               })
           }
         };
 }
 
 function KioskStory(props) {
+  var __lensZoom = props.lensZoom;
+  var __recorder = props.recorder;
   var __consent = props.consent;
   var __deviceMoves = props.deviceMoves;
   var __autoRallies = props.autoRallies;
@@ -262,6 +573,8 @@ function KioskStory(props) {
   var autoRallies = __autoRallies !== undefined ? __autoRallies : "off";
   var deviceMoves = __deviceMoves !== undefined ? __deviceMoves : false;
   var consent = __consent !== undefined ? __consent : "granted";
+  var recorder = __recorder !== undefined ? __recorder : false;
+  var lensZoom = __lensZoom !== undefined ? __lensZoom : false;
   var match = React.useState(function () {
         var consent$1 = consent === "granted" ? "Granted" : (
             consent === "unasked" ? "Unasked" : "Declined"
@@ -269,10 +582,12 @@ function KioskStory(props) {
         var host = appHost ? appLikeHost(consent$1) : BrowserHost.host;
         var host$1 = savedVideo ? withSavedVideo(host) : host;
         var host$2 = deviceMoves ? withDeviceMoves(host$1) : host$1;
+        var host$3 = recorder ? withRecorder(host$2) : host$2;
+        var host$4 = lensZoom ? withLensZoom(host$3) : host$3;
         if (nativePreview) {
-          return withNativePreview(host$2);
+          return withNativePreview(host$4);
         } else {
-          return host$2;
+          return host$4;
         }
       });
   StoryFixturesServices.useCameraAccess(appHost, camera);
@@ -302,6 +617,9 @@ var make = KioskStory;
 export {
   withSavedVideo ,
   withNativePreview ,
+  storyProcessed ,
+  withRecorder ,
+  withLensZoom ,
   withDeviceMoves ,
   appLikeHost ,
   make ,

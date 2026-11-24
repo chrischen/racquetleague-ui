@@ -14,88 +14,86 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #: src/components/pages/LicencesPage.re.mjs:230
-msgid ""
-"Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and "
-"not listed here."
-msgstr ""
-"Apple 的框架（Core ML、AVFoundation、App Attest）属于 iOS 的一部分，未在此列"
-"出。"
+#~ msgid "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here."
+#~ msgstr "Apple 的框架（Core ML、AVFoundation、App Attest）属于 iOS 的一部分，未在此列出。"
 
-#: src/components/pages/LicencesPage.re.mjs:86
+#: src/components/pages/LicencesPage.re.mjs:122
 msgid "Ball detector"
 msgstr "球体检测器"
 
 #: src/components/pages/LicencesPage.re.mjs:90
-msgid ""
-"Built on BlurBall (MIT License), which builds on HRNet (MIT License), and "
-"fine-tuned on our own labelled pickleball footage."
-msgstr ""
-"基于 BlurBall（MIT 许可证）构建，后者基于 HRNet（MIT 许可证），并使用我们自己"
-"标注的匹克球影像进行微调。"
+#~ msgid "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage."
+#~ msgstr "基于 BlurBall（MIT 许可证）构建，后者基于 HRNet（MIT 许可证），并使用我们自己标注的匹克球影像进行微调。"
 
-#: src/components/pages/LicencesPage.re.mjs:130
+#: src/components/pages/LicencesPage.re.mjs:137
 msgid "Court detector"
 msgstr "场地检测器"
 
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr "所有声明及其许可证文本"
+
 #: src/components/pages/LicencesPage.re.mjs:235
-msgid "Every package, with its version and licence text"
-msgstr "每个软件包及其版本和许可证文本"
+#~ msgid "Every package, with its version and licence text"
+#~ msgstr "每个软件包及其版本和许可证文本"
 
-#: src/components/pages/LicencesPage.re.mjs:227
-msgid ""
-"Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 "
-"asks that their source code be available: it is, at the repositories above, "
-"at the versions listed below."
-msgstr ""
-"Mediabunny 和 UniFFI 未经修改使用。Mozilla Public License 2.0 要求提供其源代"
-"码：源代码可在上述代码库中获取，版本如下所列。"
-
-#: src/components/pages/LicencesPage.re.mjs:82
-msgid "Models and training data"
-msgstr "模型与训练数据"
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr "其训练数据包含以下 Roboflow Universe 数据集，依据"
 
 #: src/components/pages/LicencesPage.re.mjs:134
-msgid ""
-"Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-"
-"Clause License) started from its ImageNet weights. Its training data "
-"includes these Roboflow Universe datasets, under CC BY 4.0; none of their "
-"images ship in the app:"
-msgstr ""
-"我们自研的场地关键点检测器，基于 torchvision ResNet 主干网络（BSD 3-Clause 许"
-"可证），从其 ImageNet 权重开始训练。其训练数据包含以下 Roboflow Universe 数据"
-"集（CC BY 4.0 许可）；应用中不包含其中任何图像："
+msgid "Its weights are converted to Core ML."
+msgstr "其权重已转换为 Core ML 格式。"
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
+msgstr "Mediabunny 和 UniFFI 未经修改，依据 Mozilla Public License 2.0 使用。其源代码可从各自的代码仓库获取："
+
+#: src/components/pages/LicencesPage.re.mjs:227
+#~ msgid "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below."
+#~ msgstr "Mediabunny 和 UniFFI 未经修改使用。Mozilla Public License 2.0 要求提供其源代码：源代码可在上述代码库中获取，版本如下所列。"
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr "模型"
+
+#: src/components/pages/LicencesPage.re.mjs:82
+#~ msgid "Models and training data"
+#~ msgstr "模型与训练数据"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+#~ msgid "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:"
+#~ msgstr "我们自研的场地关键点检测器，基于 torchvision ResNet 主干网络（BSD 3-Clause 许可证），从其 ImageNet 权重开始训练。其训练数据包含以下 Roboflow Universe 数据集（CC BY 4.0 许可）；应用中不包含其中任何图像："
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
+msgstr "Pickle Tails 包含以下第三方模型和软件，依据其各自的许可证使用。所有许可证的完整文本均收录于本页末尾的 NOTICES.txt 中。"
 
 #: src/components/pages/LicencesPage.re.mjs:79
-msgid ""
-"Pickle Tails is built with open-source software and with models trained on "
-"openly licensed data. This page credits them and names their licences."
-msgstr ""
-"Pickle Tails 使用开源软件构建，并采用基于开放许可数据训练的模型。本页面向它们"
-"致谢并列出其许可证。"
+#~ msgid "Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences."
+#~ msgstr "Pickle Tails 使用开源软件构建，并采用基于开放许可数据训练的模型。本页面向它们致谢并列出其许可证。"
 
-#: src/components/pages/LicencesPage.re.mjs:72
-#: src/components/pages/LicencesPage.re.mjs:76
+#: src/components/pages/LicencesPage.re.mjs:107
+#: src/components/pages/LicencesPage.re.mjs:111
 msgid "Pickle Tails third-party notices"
 msgstr "Pickle Tails 第三方声明"
 
-#: src/components/pages/LicencesPage.re.mjs:108
+#: src/components/pages/LicencesPage.re.mjs:129
 msgid "Player detector"
 msgstr "球员检测器"
 
 #: src/components/pages/LicencesPage.re.mjs:112
-msgid ""
-"RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights "
-"(Apache License 2.0; COCO annotations CC BY 4.0)."
-msgstr ""
-"来自 OpenMMLab MMDetection 的 RTMDet-Ins，及其基于 COCO 训练的权重（Apache "
-"License 2.0；COCO 标注采用 CC BY 4.0）。"
+#~ msgid "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0)."
+#~ msgstr "来自 OpenMMLab MMDetection 的 RTMDet-Ins，及其基于 COCO 训练的权重（Apache License 2.0；COCO 标注采用 CC BY 4.0）。"
 
-#: src/components/pages/LicencesPage.re.mjs:182
+#: src/components/pages/LicencesPage.re.mjs:168
 msgid "Software"
 msgstr "软件"
 
 #: src/components/pages/LicencesPage.re.mjs:185
-msgid ""
-"The app is a Tauri shell around a web interface, with a tracker written in "
-"Rust. The main pieces:"
-msgstr "本应用是围绕网页界面的 Tauri 外壳，追踪器用 Rust 编写。主要组成部分："
+#~ msgid "The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:"
+#~ msgstr "本应用是围绕网页界面的 Tauri 外壳，追踪器用 Rust 编写。主要组成部分："
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgstr "应用中使用的开源软件包及其版本和许可证，均列于 NOTICES.txt 中。"

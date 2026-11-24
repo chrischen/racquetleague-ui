@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 import { make as KioskStory } from "./KioskStory.gen";
 
 // COURTSIDE.AI, the full-screen courtside camera kiosk: pick a live game or
@@ -72,25 +72,25 @@ const muteTestClipLog: Decorator = (Story) => {
   return <Story />;
 };
 
-/** The start screen the app opens on for now: what a session offers, the
- * court and tracker status, and Start session. */
+/** The start screen the app opens on: Start Live Session and what a session
+ * brings, the video already on hand beside it, and the tracker's state. */
 export const BasicStart: Story = {
   args: { startScreen: "basic" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Tracker online")).toBeVisible();
-    await expect(canvas.getByText("Court calibrated (1920x1080)")).toBeVisible();
-    await expect(canvas.getByRole("button", { name: /Start session/ })).toBeEnabled();
+    await expect(canvas.getByRole("button", { name: /Start Live Session/ })).toBeEnabled();
+    await expect(canvas.getByText("Automatic Rally Clipping")).toBeVisible();
+    await expect(canvas.getByText("Challenge Mode")).toBeVisible();
   },
 };
 
-/** The basic start screen with no court on file and the tracker down. */
+/** The basic start screen with the tracker down. */
 export const BasicStartNotReady: Story = {
   args: { startScreen: "basic", courtCalibrated: false, sidecar: "offline" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText(/Tracker offline/)).toBeVisible();
-    await expect(canvas.getByText(/Court not set up/)).toBeVisible();
   },
 };
 
@@ -99,7 +99,7 @@ export const BasicStartSession: Story = {
   args: { startScreen: "basic" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /Start session/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Start Live Session/ }));
     await expect(await canvas.findByRole("button", { name: "Confirm court (6 anchored)" })).toBeVisible();
   },
 };
@@ -167,6 +167,172 @@ export const AppPrivacyAndAbout: Story = {
   },
 };
 
+/** Settings → Language in the apps: Automatic (the phone's language, named)
+ * until one is chosen; each language in its own name. */
+export const AppLanguage: Story = {
+  args: { startScreen: "basic", appHost: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: "Open kiosk settings" }));
+    const languages = within(await canvas.findByRole("radiogroup", { name: "Language" }));
+    const automatic = languages.getByRole("radio", { name: /Automatic/ });
+    await expect(automatic).toHaveAttribute("aria-checked", "true");
+    // Automatic names the language it gives (the stub's phone: English).
+    await waitFor(() => expect(automatic).toHaveAccessibleName(/Automatic\s*English/));
+    await userEvent.click(languages.getByRole("radio", { name: "日本語" }));
+    await waitFor(() => expect(languages.getByRole("radio", { name: "日本語" })).toHaveAttribute("aria-checked", "true"));
+    await expect(automatic).toHaveAttribute("aria-checked", "false");
+    await userEvent.click(automatic);
+    await waitFor(() => expect(automatic).toHaveAttribute("aria-checked", "true"));
+  },
+};
+
+/** The apps' start screen: a live session beside the video already on hand —
+ * Record with its recordings waiting to be processed, a saved video to play or
+ * process (and Saved clips, on a host that keeps them: not this one). */
+export const AppRecordStart: Story = {
+  args: { startScreen: "basic", appHost: true, nativePreview: true, recorder: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const videos = within(await canvas.findByRole("region", { name: "Videos" }));
+    for (const name of [/Play a saved video/, /Process a video/, /^Record$/]) {
+      await expect(await videos.findByRole("button", { name })).toBeVisible();
+    }
+    await expect(await videos.findByRole("button", { name: /Recordings\s*2 ·/ })).toBeVisible();
+    await expect(canvas.getByText("Kitchen Fault Detection")).toBeVisible();
+    await expect(await canvas.findByText(/Tracker online · v1\.0\.0/)).toBeVisible();
+  },
+};
+
+/** Record mode in the apps: the camera films with nothing analysed; a tap on
+ * the picture locks focus there (the chip lets it go); while it
+ * records, the time runs and Black screen darkens everything until a tap. Stop
+ * hands the recording on to be processed: court first, then the panel, which
+ * says what becomes of the recording. */
+export const AppRecord: Story = {
+  args: { startScreen: "basic", appHost: true, nativePreview: true, recorder: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: "Record" }));
+    // A tap on the picture locks focus there, as a live camera's; the chip lets it go.
+    const picture = (await canvas.findByRole("region", { name: "Record" })).querySelector(":scope > div") as HTMLElement;
+    await canvas.findByRole("button", { name: "Start recording" });
+    const box = picture.getBoundingClientRect();
+    const at = { pointerId: 1, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+    fireEvent.pointerDown(picture, at);
+    fireEvent.pointerUp(picture, at);
+    await userEvent.click(await canvas.findByRole("button", { name: "Focus locked: let it go" }));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Focus locked: let it go" })).toBeNull());
+    await userEvent.click(await canvas.findByRole("button", { name: "Start recording" }));
+    await expect(await canvas.findByRole("timer")).toHaveTextContent("0:00");
+    await userEvent.click(canvas.getByRole("button", { name: "Black screen" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Wake the screen" }));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Wake the screen" })).toBeNull());
+    await userEvent.click(canvas.getByRole("button", { name: "Stop recording" }));
+    // The court is set on the recording, after it: setup opens on it first.
+    await userEvent.click(await canvas.findByRole("button", { name: "Skip" }, { timeout: 15000 }));
+    await expect(await canvas.findByRole("dialog", { name: "Process this video" })).toBeVisible();
+    await expect(canvas.getByText(/stays under Recordings, whole/)).toBeVisible();
+    // Read once, then open to be sliced.
+    await userEvent.click(canvas.getByRole("button", { name: "Process video" }));
+    await expect(await canvas.findByRole("heading", { name: "Pick the rallies" })).toBeVisible();
+  },
+};
+
+/** The recordings, kept whole until deleted: the start screen counts them;
+ * each can be processed, saved or shared as it was filmed, or deleted (with a
+ * moment's undo). */
+export const AppRecordings: Story = {
+  args: { startScreen: "basic", appHost: true, recorder: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: /Recordings/ }));
+    await expect(await canvas.findByRole("heading", { name: "Recordings" })).toBeVisible();
+    // The first was read already: it opens in the editor (Edit); the second is read first (Process).
+    await expect(canvas.getAllByRole("button", { name: /^(Process|Edit)$/ })).toHaveLength(2);
+    await expect(canvas.getByRole("button", { name: "Edit" })).toBeVisible();
+    // Each exports whole, as it was filmed, and stays.
+    await userEvent.click(canvas.getAllByRole("button", { name: /^Save the whole recording of/ })[0]);
+    await expect(await canvas.findByText("Saved to Photos")).toBeVisible();
+    await userEvent.click(canvas.getAllByRole("button", { name: /^Share the whole recording of/ })[1]);
+    await expect(await canvas.findByText("Shared")).toBeVisible();
+    await expect(canvas.getAllByRole("button", { name: /^(Process|Edit)$/ })).toHaveLength(2);
+    await userEvent.click(canvas.getAllByRole("button", { name: /Delete the recording/ })[1]);
+    await expect(await canvas.findByText("Recording deleted")).toBeVisible();
+    await expect(canvas.getAllByRole("button", { name: /^(Process|Edit)$/ })).toHaveLength(1);
+    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(canvas.getAllByRole("button", { name: /^(Process|Edit)$/ })).toHaveLength(2));
+    // Deleted and straight back: the start screen counts without it (its undo is not waited out).
+    await userEvent.click(canvas.getAllByRole("button", { name: /Delete the recording/ })[0]);
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(await canvas.findByRole("button", { name: /Recordings\s*1 ·/ })).toBeVisible();
+  },
+};
+
+/** The rally picker: a recording read before opens straight away. Hot from
+ * picks the rallies — every one as hot as it is in the video — and at All,
+ * every rally: the video with its dead time cut. A tap plays a rally (in a
+ * loop, the scrub bar on it alone) and puts it in; a tap on the one playing
+ * takes it out; taps outlast Hot from's moves. */
+export const AppVideoEditor: Story = {
+  args: { startScreen: "basic", appHost: true, recorder: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByRole("button", { name: /Recordings/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Edit" }));
+    await expect(await canvas.findByRole("heading", { name: "Pick the rallies" })).toBeVisible();
+    const marked = () => canvas.getAllByRole("button", { name: /^Rally \d+ at/ });
+    const heatOf = (rally: HTMLElement) => Number(rally.getAttribute("aria-label")?.match(/heat (\d+)/)?.[1]);
+    const inVideo = () => Number(canvas.getByRole("status").textContent?.match(/^(\d+) rall/)?.[1]);
+    // Hot from picks: the hot rallies (heat 70 and up) are marked, and all in the video.
+    const hot = marked();
+    for (const rally of hot) {
+      await expect(heatOf(rally)).toBeGreaterThanOrEqual(70);
+      await expect(rally).toHaveAttribute("aria-pressed", "true");
+    }
+    await expect(inVideo()).toBe(hot.length);
+    await expect(canvas.getByRole("button", { name: "Make video" })).toBeEnabled();
+    // A tap plays a rally (in it already); a tap on the one playing takes it out.
+    await userEvent.click(hot[0]);
+    await expect(await canvas.findByRole("slider", { name: "Scrub the rally" })).toBeVisible();
+    await expect(hot[0]).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(hot[0]);
+    await waitFor(() => expect(hot[0]).toHaveAttribute("aria-pressed", "false"));
+    await expect(inVideo()).toBe(hot.length - 1);
+    // All: every rally marked and in — but the one taken out stays out.
+    const hotFrom = canvas.getByRole("slider", { name: "Hot from" });
+    fireEvent.change(hotFrom, { target: { value: "0" } });
+    await waitFor(() => expect(hotFrom).toHaveAttribute("aria-valuetext", "All rallies"));
+    await waitFor(() => expect(marked().length).toBeGreaterThan(hot.length));
+    await expect(inVideo()).toBe(marked().length - 1);
+    // The hottest only: those, and the taps' say on the rest.
+    fireEvent.change(hotFrom, { target: { value: "0.95" } });
+    await waitFor(() => expect(marked().length).toBeLessThan(hot.length + 1));
+    for (const rally of marked()) {
+      await expect(heatOf(rally) >= 95 || rally.getAttribute("aria-pressed") === "true").toBe(true);
+    }
+  },
+};
+
+/** A camera session on the apps' back camera: the court is framed first —
+ * pinch, or a lens's stop, zooms the camera across its lenses — then set up. */
+export const AppFraming: Story = {
+  args: { startScreen: "basic", appHost: true, nativePreview: true, courtCalibrated: false, lensZoom: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /Start Live Session/ }));
+    const card = await canvas.findByRole("group", { name: "Frame the court" }, { timeout: 15000 });
+    await expect(card).toBeVisible();
+    await userEvent.click(within(card).getByRole("button", { name: "Zoom 4×" }));
+    await waitFor(() => expect(within(card).getByRole("button", { name: "Zoom 4×" })).toHaveAttribute("aria-pressed", "true"));
+    // Zooming while framing is another view, but court setup waits for the frame.
+    await expect(canvas.queryByRole("button", { name: "Skip" })).toBeNull();
+    await userEvent.click(within(card).getByRole("button", { name: "Set up the court" }));
+    await expect(await canvas.findByRole("button", { name: "Skip" }, { timeout: 15000 })).toBeVisible();
+    await expect(canvas.queryByRole("group", { name: "Frame the court" })).toBeNull();
+  },
+};
+
 /** Court setup in the apps: the host shows the feed itself (a native layer
  * under the page), so setup works on the host's still of the camera — shown
  * where the feed is, its court suggested by the detector, confirmed through
@@ -175,7 +341,7 @@ export const AppCourtSetup: Story = {
   args: { startScreen: "basic", appHost: true, nativePreview: true, courtCalibrated: false, sidecar: "suggests" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /Start session/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Start Live Session/ }));
     await expect(await canvas.findByText(/Suggested court: 12 of 14/, {}, { timeout: 15000 })).toBeVisible();
     const still = canvasElement.querySelector('img[src^="data:image/jpeg"]');
     await expect(still).not.toBeNull();
@@ -480,17 +646,18 @@ export const CameraSwitchCalibrates: Story = {
 
 /** On a phone the camera moves with the device: its court lasts the session
  * (a new session sets it up afresh, from the court detector), and when the
- * device is moved mid-game the court is dropped and set up again. */
+ * device is moved mid-game court setup opens to check it — the session keeps
+ * running on the court meanwhile. */
 export const PhoneMoved: Story = {
   args: { startScreen: "basic", appHost: true, deviceMoves: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /Start session/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Start Live Session/ }));
     // No court is restored for a built-in camera: setup starts empty.
     await expect(await canvas.findByRole("button", { name: "Skip" }, { timeout: 15000 })).toBeVisible();
     await expect(canvas.queryByRole("button", { name: /Confirm court \(6 anchored\)/ })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Skip" }));
-    await expect(await canvas.findByText("The camera moved — set the court again", {}, { timeout: 5000 })).toBeVisible();
+    await expect(await canvas.findByText("The camera moved — check the court's points", {}, { timeout: 5000 })).toBeVisible();
     await expect(await canvas.findByRole("button", { name: "Skip" })).toBeVisible();
   },
 };
@@ -533,6 +700,14 @@ export const ChallengeReview: Story = {
     await userEvent.click(marker);
     await expect(marker).toHaveAttribute("aria-pressed", "true");
     await expect(canvas.getByRole("heading", { name: /^Bounce 3 · / })).toBeVisible();
+    // A bounce's mark on the picture is tapped like its timeline marker: it replays that bounce.
+    const mark = (await canvas.findByText("bounce 1")).getBoundingClientRect();
+    const at = { clientX: mark.left + mark.width / 2, clientY: mark.top + mark.height / 2, pointerId: 7 };
+    const picture = canvasElement.querySelector("video[playsinline]")!.parentElement!.parentElement!;
+    fireEvent.pointerDown(picture, at);
+    fireEvent.pointerUp(picture, at);
+    await expect(await canvas.findByRole("heading", { name: /^Bounce 1 · / })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: /^Replay bounce 1 at/ })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Zoom" }));
     await expect(canvas.getByRole("button", { name: "Zoom" })).toHaveAttribute("aria-pressed", "true");
   },

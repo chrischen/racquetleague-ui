@@ -9,7 +9,7 @@ import type {cameraAccess as StoryFixturesServices_cameraAccess} from './StoryFi
 
 import type {sidecar as StoryFixturesServices_sidecar} from './StoryFixturesServices.gen';
 
-export type props<camera,sidecar,testMode,courtCalibrated,startScreen,appHost,savedVideo,nativePreview,autoRallies,deviceMoves,consent> = {
+export type props<camera,sidecar,testMode,courtCalibrated,startScreen,appHost,savedVideo,nativePreview,autoRallies,deviceMoves,consent,recorder,lensZoom> = {
   readonly camera?: camera; 
   readonly sidecar?: sidecar; 
   readonly testMode?: testMode; 
@@ -20,7 +20,9 @@ export type props<camera,sidecar,testMode,courtCalibrated,startScreen,appHost,sa
   readonly nativePreview?: nativePreview; 
   readonly autoRallies?: autoRallies; 
   readonly deviceMoves?: deviceMoves; 
-  readonly consent?: consent
+  readonly consent?: consent; 
+  readonly recorder?: recorder; 
+  readonly lensZoom?: lensZoom
 };
 
 export const make: React.ComponentType<{
@@ -42,5 +44,7 @@ export const make: React.ComponentType<{
   readonly consent?: 
     "declined"
   | "granted"
-  | "unasked"
+  | "unasked"; 
+  readonly recorder?: boolean; 
+  readonly lensZoom?: boolean
 }> = KioskStoryJS.make as any;

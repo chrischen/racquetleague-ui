@@ -14,93 +14,86 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/components/pages/LicencesPage.re.mjs:230
-msgid ""
-"Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and "
-"not listed here."
-msgstr ""
-"Các framework của Apple (Core ML, AVFoundation, App Attest) là một phần của "
-"iOS và không được liệt kê ở đây."
+#~ msgid "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here."
+#~ msgstr "Các framework của Apple (Core ML, AVFoundation, App Attest) là một phần của iOS và không được liệt kê ở đây."
 
-#: src/components/pages/LicencesPage.re.mjs:86
+#: src/components/pages/LicencesPage.re.mjs:122
 msgid "Ball detector"
 msgstr "Bộ nhận diện bóng"
 
 #: src/components/pages/LicencesPage.re.mjs:90
-msgid ""
-"Built on BlurBall (MIT License), which builds on HRNet (MIT License), and "
-"fine-tuned on our own labelled pickleball footage."
-msgstr ""
-"Xây dựng trên BlurBall (Giấy phép MIT), vốn dựa trên HRNet (Giấy phép MIT), "
-"và được tinh chỉnh bằng dữ liệu pickleball do chúng tôi tự gán nhãn."
+#~ msgid "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage."
+#~ msgstr "Xây dựng trên BlurBall (Giấy phép MIT), vốn dựa trên HRNet (Giấy phép MIT), và được tinh chỉnh bằng dữ liệu pickleball do chúng tôi tự gán nhãn."
 
-#: src/components/pages/LicencesPage.re.mjs:130
+#: src/components/pages/LicencesPage.re.mjs:137
 msgid "Court detector"
 msgstr "Bộ nhận diện sân"
 
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr "Toàn bộ thông báo, kèm văn bản giấy phép"
+
 #: src/components/pages/LicencesPage.re.mjs:235
-msgid "Every package, with its version and licence text"
-msgstr "Mọi gói phần mềm, kèm phiên bản và nội dung giấy phép"
+#~ msgid "Every package, with its version and licence text"
+#~ msgstr "Mọi gói phần mềm, kèm phiên bản và nội dung giấy phép"
 
-#: src/components/pages/LicencesPage.re.mjs:227
-msgid ""
-"Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 "
-"asks that their source code be available: it is, at the repositories above, "
-"at the versions listed below."
-msgstr ""
-"Mediabunny và UniFFI được sử dụng nguyên bản. Giấy phép Mozilla Public "
-"License 2.0 yêu cầu mã nguồn của chúng phải được công khai: mã nguồn có tại "
-"các kho lưu trữ nêu trên, ở các phiên bản liệt kê bên dưới."
-
-#: src/components/pages/LicencesPage.re.mjs:82
-msgid "Models and training data"
-msgstr "Mô hình và dữ liệu huấn luyện"
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr "Dữ liệu huấn luyện của mô hình này bao gồm các bộ dữ liệu Roboflow Universe sau, theo giấy phép"
 
 #: src/components/pages/LicencesPage.re.mjs:134
-msgid ""
-"Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-"
-"Clause License) started from its ImageNet weights. Its training data "
-"includes these Roboflow Universe datasets, under CC BY 4.0; none of their "
-"images ship in the app:"
-msgstr ""
-"Bộ nhận diện điểm mốc sân của riêng chúng tôi, dựa trên backbone ResNet của "
-"torchvision (Giấy phép BSD 3-Clause) khởi đầu từ trọng số ImageNet. Dữ liệu "
-"huấn luyện bao gồm các bộ dữ liệu Roboflow Universe sau, theo giấy phép CC "
-"BY 4.0; không có ảnh nào của chúng được đóng gói trong ứng dụng:"
+msgid "Its weights are converted to Core ML."
+msgstr "Trọng số của mô hình này được chuyển đổi sang Core ML."
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
+msgstr "Mediabunny và UniFFI được sử dụng nguyên bản, không sửa đổi, theo Giấy phép Công cộng Mozilla 2.0. Mã nguồn của chúng có tại các kho lưu trữ:"
+
+#: src/components/pages/LicencesPage.re.mjs:227
+#~ msgid "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below."
+#~ msgstr "Mediabunny và UniFFI được sử dụng nguyên bản. Giấy phép Mozilla Public License 2.0 yêu cầu mã nguồn của chúng phải được công khai: mã nguồn có tại các kho lưu trữ nêu trên, ở các phiên bản liệt kê bên dưới."
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr "Mô hình"
+
+#: src/components/pages/LicencesPage.re.mjs:82
+#~ msgid "Models and training data"
+#~ msgstr "Mô hình và dữ liệu huấn luyện"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+#~ msgid "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:"
+#~ msgstr "Bộ nhận diện điểm mốc sân của riêng chúng tôi, dựa trên backbone ResNet của torchvision (Giấy phép BSD 3-Clause) khởi đầu từ trọng số ImageNet. Dữ liệu huấn luyện bao gồm các bộ dữ liệu Roboflow Universe sau, theo giấy phép CC BY 4.0; không có ảnh nào của chúng được đóng gói trong ứng dụng:"
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
+msgstr "Pickle Tails bao gồm các mô hình và phần mềm của bên thứ ba dưới đây, theo giấy phép tương ứng. Toàn văn mọi giấy phép có trong NOTICES.txt, ở cuối trang này."
 
 #: src/components/pages/LicencesPage.re.mjs:79
-msgid ""
-"Pickle Tails is built with open-source software and with models trained on "
-"openly licensed data. This page credits them and names their licences."
-msgstr ""
-"Pickle Tails được xây dựng bằng phần mềm mã nguồn mở và các mô hình huấn "
-"luyện trên dữ liệu có giấy phép mở. Trang này ghi nhận công lao và nêu tên "
-"giấy phép của chúng."
+#~ msgid "Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences."
+#~ msgstr "Pickle Tails được xây dựng bằng phần mềm mã nguồn mở và các mô hình huấn luyện trên dữ liệu có giấy phép mở. Trang này ghi nhận công lao và nêu tên giấy phép của chúng."
 
-#: src/components/pages/LicencesPage.re.mjs:72
-#: src/components/pages/LicencesPage.re.mjs:76
+#: src/components/pages/LicencesPage.re.mjs:107
+#: src/components/pages/LicencesPage.re.mjs:111
 msgid "Pickle Tails third-party notices"
 msgstr "Thông báo về bên thứ ba của Pickle Tails"
 
-#: src/components/pages/LicencesPage.re.mjs:108
+#: src/components/pages/LicencesPage.re.mjs:129
 msgid "Player detector"
 msgstr "Bộ nhận diện người chơi"
 
 #: src/components/pages/LicencesPage.re.mjs:112
-msgid ""
-"RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights "
-"(Apache License 2.0; COCO annotations CC BY 4.0)."
-msgstr ""
-"RTMDet-Ins từ MMDetection của OpenMMLab, với trọng số huấn luyện trên COCO "
-"(Giấy phép Apache 2.0; chú thích COCO theo CC BY 4.0)."
+#~ msgid "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0)."
+#~ msgstr "RTMDet-Ins từ MMDetection của OpenMMLab, với trọng số huấn luyện trên COCO (Giấy phép Apache 2.0; chú thích COCO theo CC BY 4.0)."
 
-#: src/components/pages/LicencesPage.re.mjs:182
+#: src/components/pages/LicencesPage.re.mjs:168
 msgid "Software"
 msgstr "Phần mềm"
 
 #: src/components/pages/LicencesPage.re.mjs:185
-msgid ""
-"The app is a Tauri shell around a web interface, with a tracker written in "
-"Rust. The main pieces:"
-msgstr ""
-"Ứng dụng là một lớp vỏ Tauri bao quanh giao diện web, với bộ theo dõi được "
-"viết bằng Rust. Các thành phần chính:"
+#~ msgid "The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:"
+#~ msgstr "Ứng dụng là một lớp vỏ Tauri bao quanh giao diện web, với bộ theo dõi được viết bằng Rust. Các thành phần chính:"
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgstr "Các gói mã nguồn mở trong ứng dụng, kèm phiên bản và giấy phép, được liệt kê trong NOTICES.txt."

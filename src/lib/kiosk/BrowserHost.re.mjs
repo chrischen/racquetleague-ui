@@ -371,6 +371,7 @@ async function controlsOf(stream, camera) {
               }),
           modes: modesOf(caps, camera.mode),
           zoom: tmp,
+          zoomStops: [],
           lock: [
               caps.focusMode,
               caps.exposureMode
@@ -1396,8 +1397,6 @@ async function start(options) {
     setKitchen: session_setKitchen,
     takeClip: takeClip,
     challenge: challenge,
-    video: undefined,
-    zoom: undefined,
     stop: stop
   };
   var begin = function (first) {
@@ -1472,19 +1471,9 @@ async function start(options) {
   }
   videoFeed.contents = feed;
   return Core__Result.map(begin(feed.stream), (function (session) {
-                return {
-                        setCamera: session.setCamera,
-                        lockFocus: session.lockFocus,
-                        focusAt: session.focusAt,
-                        courtChecked: session.courtChecked,
-                        setAutoRallies: session.setAutoRallies,
-                        setKitchen: session.setKitchen,
-                        takeClip: session.takeClip,
-                        challenge: session.challenge,
-                        video: feed.controls,
-                        zoom: session.zoom,
-                        stop: session.stop
-                      };
+                var newrecord = Caml_obj.obj_dup(session);
+                newrecord.video = feed.controls;
+                return newrecord;
               }));
 }
 
@@ -1556,7 +1545,10 @@ var host = {
   library: undefined,
   kiosk: undefined,
   privacy: undefined,
-  app: undefined
+  videoProcess: undefined,
+  recorder: undefined,
+  app: undefined,
+  language: undefined
 };
 
 var streamLiveWindowMs = 15000;

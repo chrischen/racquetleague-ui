@@ -5,8 +5,10 @@ import * as KioskHost from "./KioskHost.re.mjs";
 import * as Core__Dict from "@rescript/core/src/Core__Dict.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
+import * as KioskLocale from "./KioskLocale.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as Core__Nullable from "@rescript/core/src/Core__Nullable.re.mjs";
+import * as KioskLanguage from "./kioskLanguage";
 import * as Caml_js_exceptions from "rescript/lib/es6/caml_js_exceptions.js";
 import * as Core from "@tauri-apps/api/core";
 
@@ -308,6 +310,129 @@ var kiosk = {
   link: kiosk_link
 };
 
+function processedOf(p) {
+  return {
+          name: p.name,
+          uri: p.uri,
+          url: p.url,
+          width: p.width,
+          height: p.height,
+          duration: p.duration,
+          rallies: p.rallies.map(function (r) {
+                return {
+                        start: r.start,
+                        end: r.end,
+                        heat: r.heat,
+                        keep: [
+                          r.keep.start,
+                          r.keep.end
+                        ]
+                      };
+              }),
+          heat: Core__Array.filterMap(p.heat, (function (step) {
+                  if (step.length !== 2) {
+                    return ;
+                  }
+                  var t = step[0];
+                  var heat = step[1];
+                  return [
+                          t,
+                          heat
+                        ];
+                })),
+          recording: p.recording
+        };
+}
+
+async function videoProcess_run(onStage) {
+  var progress = new Core.Channel();
+  progress.onmessage = (function ($$event) {
+      onStage($$event.stage === "tracking" ? "Tracking" : ({
+                TAG: "Detecting",
+                done: $$event.done
+              }));
+    });
+  var payload = await call("process_video", {
+        progress: progress
+      });
+  if (payload.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: processedOf(payload._0)
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: payload._0
+          };
+  }
+}
+
+function videoProcess_cancel() {
+  call("cancel_process", {});
+}
+
+async function videoProcess_reopen(uri) {
+  var payload = await call("open_processed", {
+        uri: uri
+      });
+  if (payload.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: processedOf(payload._0)
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: payload._0
+          };
+  }
+}
+
+async function videoProcess_trail(span) {
+  var analysis = await call("editor_trail", {
+        start: span.start,
+        end: span.end
+      });
+  if (analysis.TAG === "Ok") {
+    return analysis._0;
+  }
+  
+}
+
+async function videoProcess_slice(spans) {
+  var payload = await call("slice_video", {
+        spans: spans
+      });
+  if (payload.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: clipOf(payload._0, {
+                  TAG: "DeviceView",
+                  _0: ""
+                }, undefined)
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: payload._0
+          };
+  }
+}
+
+function videoProcess_close() {
+  call("close_editor", {});
+}
+
+var videoProcess = {
+  run: videoProcess_run,
+  cancel: videoProcess_cancel,
+  reopen: videoProcess_reopen,
+  trail: videoProcess_trail,
+  slice: videoProcess_slice,
+  close: videoProcess_close
+};
+
 function consentOf(reply) {
   var match = reply.consent;
   switch (match) {
@@ -370,7 +495,32 @@ var app = {
   openUrl: app_openUrl
 };
 
-async function exportCall(command, clip, trails, onProgress) {
+async function languages() {
+  var match = await app_info();
+  var own = match !== undefined ? match.languages : [];
+  return own.concat(navigator.languages);
+}
+
+function activate(prim) {
+  return KioskLanguage.activate(prim);
+}
+
+async function language_automatic() {
+  return KioskLocale.pick(await languages());
+}
+
+async function language_choose(choice) {
+  KioskLocale.keep(choice);
+  return await KioskLanguage.activate(KioskLocale.resolve(choice, await languages()));
+}
+
+var language = {
+  choice: KioskLocale.chosen,
+  automatic: language_automatic,
+  choose: language_choose
+};
+
+async function exportCall(command, clip, trails, vertical, onProgress) {
   var id = clipIds[clip.url];
   if (id === undefined) {
     return {
@@ -385,16 +535,17 @@ async function exportCall(command, clip, trails, onProgress) {
   return await call(command, {
               id: id,
               trails: trails,
+              vertical: vertical,
               progress: progress
             });
 }
 
-async function deviceExport_save(clip, trails, onProgress) {
-  return await exportCall("save_clip", clip, trails, onProgress);
+async function deviceExport_save(clip, trails, vertical, onProgress) {
+  return await exportCall("save_clip", clip, trails, vertical, onProgress);
 }
 
-async function deviceExport_share(clip, trails, onProgress) {
-  var reply = await exportCall("share_clip", clip, trails, onProgress);
+async function deviceExport_share(clip, trails, vertical, onProgress) {
+  var reply = await exportCall("share_clip", clip, trails, vertical, onProgress);
   if (reply.TAG === "Ok") {
     return {
             TAG: "Ok",
@@ -442,6 +593,9 @@ function cameraOf(p) {
                             r.max
                           ];
                   })),
+            zoomStops: Core__Option.getOr(Core__Option.flatMap(p.controls.zoom, (function (r) {
+                        return r.stops;
+                      })), []),
             lock: p.controls.lock
           }
         ];
@@ -478,7 +632,7 @@ function challengeOf(answer, view) {
                 frameW: match$1.width,
                 frameH: match$1.height,
                 fps: match$1.fps,
-                error: undefined,
+                error: answer.error,
                 focus: answer.focus
               }
             };
@@ -525,6 +679,20 @@ async function start(options) {
             return events.onCameraMoved(Core__Option.getOr($$event.points, []));
         case "clippingReady" :
             return events.onClippingReady(Core__Option.getOr($$event.ready, false));
+        case "clipsGone" :
+            var gone = Core__Option.getOr($$event.ids, []);
+            var urls = Core__Array.filterMap(Object.entries(clipIds), (function (param) {
+                    if (gone.includes(param[1])) {
+                      return param[0];
+                    }
+                    
+                  }));
+            urls.forEach(function (url) {
+                  Core__Dict.$$delete(clipIds, url);
+                });
+            return Core__Option.forEach(events.onClipsGone, (function (onGone) {
+                          onGone(urls);
+                        }));
         case "frame" :
             var match$1 = $$event.width;
             var match$2 = $$event.height;
@@ -574,13 +742,15 @@ async function start(options) {
   match = choice.TAG === "Camera" ? [
       {
         kind: "camera",
-        uri: null
+        uri: null,
+        held: false
       },
       choiceArgs(choice._0)
     ] : [
       {
         kind: "video",
-        uri: choice._0.uri
+        uri: choice._0.uri,
+        held: Core__Option.getOr(options.held, false)
       },
       choiceArgs(KioskHost.defaultCamera)
     ];
@@ -609,6 +779,22 @@ async function start(options) {
                 });
           })
       });
+  var match$2 = options.source;
+  var tmp$1;
+  tmp$1 = match$2.TAG === "Camera" ? ({
+        zoom: (async function (zoom) {
+            var now = await call("camera_zoom", {
+                  zoom: zoom
+                });
+            if (now.TAG === "Ok") {
+              return Caml_option.nullable_to_opt(now._0);
+            }
+            
+          }),
+        reframe: (function () {
+            call("reframe", {});
+          })
+      }) : undefined;
   var session_setCamera = async function (choice) {
     var match = await call("set_camera", {
           camera: choiceArgs(choice)
@@ -718,6 +904,7 @@ async function start(options) {
     challenge: session_challenge,
     video: tmp,
     zoom: session_zoom,
+    lensZoom: tmp$1,
     stop: session_stop
   };
   var message = await call("start_session", {
@@ -732,8 +919,8 @@ async function start(options) {
             _0: session
           };
   }
-  var match$2 = options.source;
-  if (match$2.TAG === "Camera") {
+  var match$3 = options.source;
+  if (match$3.TAG === "Camera") {
     return {
             TAG: "Error",
             _0: "CameraUnavailable"
@@ -748,6 +935,147 @@ async function start(options) {
           };
   }
 }
+
+function recordingOf(r) {
+  return {
+          name: r.name,
+          uri: r.uri,
+          duration: r.duration,
+          bytes: r.bytes,
+          recordedAt: r.recordedAt,
+          poster: r.poster,
+          processed: r.processed
+        };
+}
+
+async function recorder_open_(camera, onEnded) {
+  var channel = new Core.Channel();
+  channel.onmessage = (function ($$event) {
+      if ($$event.kind !== "recordingEnded") {
+        return ;
+      }
+      var match = $$event.recording;
+      var match$1 = $$event.error;
+      onEnded(match !== undefined ? ({
+                TAG: "Ok",
+                _0: recordingOf(match)
+              }) : ({
+                TAG: "Error",
+                _0: Core__Option.getOr(match$1, "")
+              }));
+    });
+  return await call("open_recorder", {
+              camera: choiceArgs(camera),
+              events: channel
+            });
+}
+
+async function recorder_record() {
+  return await call("start_recording", {});
+}
+
+async function recorder_stop() {
+  var r = await call("stop_recording", {});
+  if (r.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: recordingOf(r._0)
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: r._0
+          };
+  }
+}
+
+function recorder_close() {
+  call("close_recorder", {});
+}
+
+async function recorder_zoom(zoom) {
+  var now = await call("zoom_recorder", {
+        zoom: zoom
+      });
+  if (now.TAG === "Ok") {
+    return now._0;
+  }
+  
+}
+
+function recorder_dim(on) {
+  call("dim_recorder", {
+        on: on
+      });
+}
+
+async function recorder_focusAt(x, y) {
+  return await call("focus_at", {
+              x: x,
+              y: y
+            });
+}
+
+async function recorder_releaseFocus() {
+  return await call("lock_focus", {
+              on: false
+            });
+}
+
+async function recorder_list() {
+  var reply = await call("recordings", {});
+  if (reply.TAG === "Ok") {
+    return reply._0.recordings.map(recordingOf);
+  } else {
+    return [];
+  }
+}
+
+async function recorder_delete(recordings) {
+  await call("delete_recordings", {
+        uris: recordings.map(function (r) {
+              return r.uri;
+            })
+      });
+}
+
+function recorder_save(recording) {
+  return call("save_recording", {
+              uri: recording.uri
+            });
+}
+
+async function recorder_share(recording) {
+  var reply = await call("share_recording", {
+        uri: recording.uri
+      });
+  if (reply.TAG === "Ok") {
+    return {
+            TAG: "Ok",
+            _0: reply._0.shared
+          };
+  } else {
+    return {
+            TAG: "Error",
+            _0: reply._0
+          };
+  }
+}
+
+var recorder = {
+  open_: recorder_open_,
+  record: recorder_record,
+  stop: recorder_stop,
+  close: recorder_close,
+  zoom: recorder_zoom,
+  dim: recorder_dim,
+  focusAt: recorder_focusAt,
+  releaseFocus: recorder_releaseFocus,
+  list: recorder_list,
+  delete: recorder_delete,
+  save: recorder_save,
+  share: recorder_share
+};
 
 async function pickVideo() {
   var picked = await call("pick_video", {});
@@ -893,7 +1221,13 @@ var host_kiosk = kiosk;
 
 var host_privacy = privacy;
 
+var host_videoProcess = videoProcess;
+
+var host_recorder = recorder;
+
 var host_app = app;
+
+var host_language = language;
 
 var host = {
   capabilities: host_capabilities,
@@ -911,7 +1245,10 @@ var host = {
   library: host_library,
   kiosk: host_kiosk,
   privacy: host_privacy,
-  app: host_app
+  videoProcess: host_videoProcess,
+  recorder: host_recorder,
+  app: host_app,
+  language: host_language
 };
 
 var trackerProtocol = 1;
@@ -930,15 +1267,22 @@ export {
   library ,
   kioskOf ,
   kiosk ,
+  processedOf ,
+  videoProcess ,
   consentOf ,
   privacy ,
   app ,
+  languages ,
+  activate ,
+  language ,
   exportCall ,
   deviceExport ,
   cameraOf ,
   choiceArgs ,
   challengeOf ,
   start ,
+  recordingOf ,
+  recorder ,
   pickVideo ,
   autopilot ,
   notYet ,
@@ -947,4 +1291,4 @@ export {
   court ,
   host ,
 }
-/* @tauri-apps/api/core Not a pure module */
+/* KioskLocale Not a pure module */

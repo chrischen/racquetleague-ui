@@ -4,14 +4,17 @@ import * as Tails from "../../lib/Tails.re.mjs";
 import * as React from "react";
 import * as Felica from "../../lib/felica/Felica.re.mjs";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
+import * as BounceTap from "../../lib/kiosk/BounceTap.re.mjs";
 import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as KioskHost from "../../lib/kiosk/KioskHost.re.mjs";
 import * as PinchZoom from "../../lib/kiosk/PinchZoom.re.mjs";
+import * as Core__Dict from "@rescript/core/src/Core__Dict.re.mjs";
 import * as KioskCourt from "../../lib/kiosk/KioskCourt.re.mjs";
 import * as BrowserHost from "../../lib/kiosk/BrowserHost.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
+import * as KioskLocale from "../../lib/kiosk/KioskLocale.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as Core__Result from "@rescript/core/src/Core__Result.re.mjs";
 import * as LucideReact from "lucide-react";
@@ -433,7 +436,7 @@ function Kiosk$CameraView(props) {
                                       className: "fill-red-500 text-red-500",
                                       "aria-hidden": "true"
                                     }),
-                                "REC · " + minutes + ":" + seconds
+                                t`REC · ${minutes}:${seconds}`
                               ],
                               className: "flex min-h-12 items-center gap-2 border border-white/20 bg-kiosk-bg/90 px-4 font-mono text-xs font-semibold text-white"
                             })
@@ -1103,7 +1106,7 @@ function Kiosk$ChallengeScreen$RallyArrow(props) {
                         "aria-hidden": "true"
                       }),
                 n !== undefined ? JsxRuntime.jsx("span", {
-                        children: "R" + n.toString(),
+                        children: t`R${n.toString()}`,
                         className: "hidden font-mono text-[11px] font-semibold leading-none text-white/60 sm:block"
                       }) : null
               ],
@@ -1205,31 +1208,47 @@ function Kiosk$ChallengeScreen(props) {
   var match$7 = React.useState(function () {
         
       });
-  var setZoomTransform = match$7[1];
-  var zoomTransform = match$7[0];
+  var setVideoError = match$7[1];
+  var videoError = match$7[0];
+  var mediaErrorCode = (el => (el && el.error && el.error.code) || 0);
+  var reloadVideo = (el => { if (el) el.load() });
   var match$8 = React.useState(function () {
+        
+      });
+  var setZoomTransform = match$8[1];
+  var zoomTransform = match$8[0];
+  var match$9 = React.useState(function () {
         return true;
       });
-  var setChrome = match$8[1];
-  var match$9 = React.useState(function () {
+  var setChrome = match$9[1];
+  var tapRef = React.useRef(function (param, param$1) {
+        
+      });
+  var overlayRef = React.useRef(null);
+  var framePoint = ((svg, box, x, y) => {
+      const m = svg && svg.getScreenCTM && svg.getScreenCTM()
+      if (!m || !box) return undefined
+      const r = box.getBoundingClientRect()
+      const p = new DOMPoint(r.left + x, r.top + y).matrixTransform(m.inverse())
+      return [p.x, p.y, Math.hypot(m.a, m.b)]
+    });
+  var match$10 = React.useState(function () {
         return PinchZoom.identity;
       });
-  var setPinch = match$9[1];
-  var pinch = match$9[0];
+  var setPinch = match$10[1];
+  var pinch = match$10[0];
   var pinchHandlers = PinchZoom.use(pinch, 8, (function (view) {
           setPinch(function (param) {
                 return view;
               });
-        }), undefined, (function (param, param$1) {
-          setChrome(function (shown) {
-                return !shown;
-              });
+        }), undefined, (function (x, y) {
+          tapRef.current(x, y);
         }));
-  var match$10 = React.useState(function () {
+  var match$11 = React.useState(function () {
         return 0;
       });
-  var setPull = match$10[1];
-  var pull = match$10[0];
+  var setPull = match$11[1];
+  var pull = match$11[0];
   var pullStart = React.useRef(undefined);
   var duration = Math.max(challenge.clip.durationSeconds, 0.1);
   var loopHalf = 6 / Math.max(challenge.fps, 1);
@@ -1349,6 +1368,52 @@ function Kiosk$ChallengeScreen(props) {
                 });
           }));
   };
+  var marksShown = function () {
+    var unit = Math.max(1, challenge.frameW / 1280);
+    return challenge.bounces.map(function (bounce, index) {
+                    return [
+                            bounce,
+                            index
+                          ];
+                  }).filter(function (param) {
+                  if (overlayOn) {
+                    return FrameTimeline.toVideo(timeline, param[0].t) <= now;
+                  } else {
+                    return false;
+                  }
+                }).map(function (param) {
+                var bounce = param[0];
+                var x = Core__Option.getOr(bounce.pixel[0], 0);
+                var y = Core__Option.getOr(bounce.pixel[1], 0);
+                var xs = bounce.footprint.map(function (pt) {
+                      return Core__Option.getOr(pt[0], x);
+                    });
+                var footBottom = Core__Array.reduce(bounce.footprint, y, (function (acc, pt) {
+                        return Math.max(acc, Core__Option.getOr(pt[1], y));
+                      }));
+                return {
+                        index: param[1],
+                        x: x,
+                        y: y,
+                        half: Core__Array.reduce(xs, 26 * unit, (function (acc, px) {
+                                return Math.max(acc, Math.abs(px - x));
+                              })),
+                        labelY: Math.max(footBottom, y + 10 * unit) + 26 * unit
+                      };
+              });
+  };
+  tapRef.current = (function (x, y) {
+      var index = Core__Option.flatMap(framePoint(overlayRef.current, playerRef.current, x, y), (function (param) {
+              return BounceTap.pick(marksShown(), param[0], param[1], 24 / Math.max(param[2], 1e-6));
+            }));
+      if (index !== undefined) {
+        return selectBounce(index);
+      } else {
+        return setChrome(function (shown) {
+                    return !shown;
+                  });
+      }
+    });
   var seekTo = function (t) {
     withVideo(function (el) {
           el.pause();
@@ -1450,10 +1515,10 @@ function Kiosk$ChallengeScreen(props) {
   var rallyLine;
   if (current !== undefined) {
     var name = rallyName(current);
-    var match$11 = current.number;
-    var match$12 = current.inPlay;
-    rallyLine = later !== undefined || match$11 === undefined ? name : (
-        match$12 ? t`${name} (in play)` : t`${name} (latest)`
+    var match$12 = current.number;
+    var match$13 = current.inPlay;
+    rallyLine = later !== undefined || match$12 === undefined ? name : (
+        match$13 ? t`${name} (in play)` : t`${name} (latest)`
       );
   } else {
     rallyLine = Core__Option.isSome(challenge.focus) ? t`This rally` : t`Last seconds`;
@@ -1475,16 +1540,16 @@ function Kiosk$ChallengeScreen(props) {
   var frameLabel;
   if (selectedBounce !== undefined) {
     var offset = frame - FrameTimeline.frameIndexAt(timeline, FrameTimeline.toVideo(timeline, selectedBounce.t)) | 0;
-    frameLabel = "FRAME " + (
+    frameLabel = t`FRAME ${(
       offset >= 0 ? "+" : "−"
-    ) + Math.abs(offset).toString();
+    ) + Math.abs(offset).toString()}`;
   } else {
-    frameLabel = "FRAME " + frame.toString();
+    frameLabel = t`FRAME ${frame.toString()}`;
   }
   var rateLabel = rate === 1 ? "1x" : (
       rate === 0.5 ? "0.5x" : "0.25x"
     );
-  var fade = Core.cx("transition-opacity duration-200 ease-out", match$8[0] ? "opacity-100" : "pointer-events-none opacity-0");
+  var fade = Core.cx("transition-opacity duration-200 ease-out", match$9[0] ? "opacity-100" : "pointer-events-none opacity-0");
   var pullDown = function (e) {
     if (!onButton(e)) {
       PinchZoom.capture(e);
@@ -1679,7 +1744,7 @@ function Kiosk$ChallengeScreen(props) {
                                               strokeWidth: (3 * unit).toString()
                                             }),
                                       JsxRuntime.jsx("text", {
-                                            children: "bounce " + (index + 1 | 0).toString(),
+                                            children: t`bounce ${(index + 1 | 0).toString()}`,
                                             fill: colour,
                                             fontFamily: "monospace",
                                             fontSize: (22 * unit).toString(),
@@ -1729,6 +1794,7 @@ function Kiosk$ChallengeScreen(props) {
                   tmp$1
                 ]
               }),
+          ref: Caml_option.some(overlayRef),
           className: "pointer-events-none absolute inset-0 h-full w-full",
           preserveAspectRatio: "xMidYMid meet",
           viewBox: "0 0 " + challenge.frameW.toString() + " " + challenge.frameH.toString()
@@ -1736,7 +1802,7 @@ function Kiosk$ChallengeScreen(props) {
   } else {
     tmp = null;
   }
-  var match$13 = PinchZoom.zoomed(pinch);
+  var match$14 = PinchZoom.zoomed(pinch);
   var message = challenge.error;
   return JsxRuntime.jsxs("div", {
               children: [
@@ -1751,6 +1817,16 @@ function Kiosk$ChallengeScreen(props) {
                                     preload: "auto",
                                     src: challenge.clip.url,
                                     onEnded: onEnded,
+                                    onError: (function (param) {
+                                        setVideoError(function (param) {
+                                              return mediaErrorCode(videoRef.current);
+                                            });
+                                      }),
+                                    onLoadedData: (function (param) {
+                                        setVideoError(function (param) {
+                                              
+                                            });
+                                      }),
                                     onLoadedMetadata: onLoaded,
                                     onPause: (function (param) {
                                         setPlaying(function (param) {
@@ -1767,7 +1843,7 @@ function Kiosk$ChallengeScreen(props) {
                               tmp
                             ],
                             className: "absolute inset-0 origin-top-left will-change-transform",
-                            style: match$13 ? ({
+                            style: match$14 ? ({
                                   transform: PinchZoom.transform(pinch)
                                 }) : (
                                 zoomTransform !== undefined ? ({
@@ -1842,6 +1918,25 @@ function Kiosk$ChallengeScreen(props) {
                             className: "absolute inset-x-4 top-28 z-10 rounded-2xl bg-black/85 px-4 py-3 text-sm text-kiosk-muted sm:inset-x-8 sm:top-32"
                           }) : null
                   ),
+                videoError !== undefined ? JsxRuntime.jsxs("div", {
+                        children: [
+                          JsxRuntime.jsx("span", {
+                                children: t`The video could not be loaded (error ${videoError.toString()}).`
+                              }),
+                          JsxRuntime.jsx("button", {
+                                children: t`Try again`,
+                                className: "shrink-0 rounded-full border border-red-300/50 px-4 py-2 text-red-200",
+                                type: "button",
+                                onClick: (function (param) {
+                                    setVideoError(function (param) {
+                                          
+                                        });
+                                    reloadVideo(videoRef.current);
+                                  })
+                              })
+                        ],
+                        className: "absolute inset-x-4 top-44 z-10 flex items-center justify-between gap-3 rounded-2xl border-2 border-red-400/40 bg-black/85 px-4 py-3 text-sm font-semibold text-red-300 sm:inset-x-8 sm:top-48"
+                      }) : null,
                 JsxRuntime.jsxs("div", {
                       children: [
                         JsxRuntime.jsxs("div", {
@@ -2262,7 +2357,7 @@ function Kiosk$FelicaCardModal(props) {
                               })
                           })
                     ],
-                    "aria-label": "FeliCa card",
+                    "aria-label": t`FeliCa card`,
                     "aria-modal": true,
                     className: "w-full max-w-lg border-2 border-kiosk-accent bg-kiosk-surface p-6 text-center shadow-2xl",
                     role: "dialog",
@@ -3028,6 +3123,7 @@ var Section = {
 };
 
 function Kiosk$CameraPanel(props) {
+  var onReframe = props.onReframe;
   var onLock = props.onLock;
   var onZoom = props.onZoom;
   var onMode = props.onMode;
@@ -3038,6 +3134,21 @@ function Kiosk$CameraPanel(props) {
   var range = controls.zoom;
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
+                onReframe !== undefined ? JsxRuntime.jsx(Kiosk$CameraPanel$Section, {
+                        label: t`FRAMING`,
+                        children: JsxRuntime.jsxs(Kiosk$CameraPanel$Chip, {
+                              selected: false,
+                              disabled: busy,
+                              onClick: onReframe,
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Video, {
+                                      size: 18,
+                                      "aria-hidden": "true"
+                                    }),
+                                t`Frame again`
+                              ]
+                            })
+                      }) : null,
                 props.showLenses && controls.lenses.length > 1 ? JsxRuntime.jsx(Kiosk$CameraPanel$Section, {
                         label: t`LENS`,
                         children: controls.lenses.map(function (lens) {
@@ -3064,7 +3175,7 @@ function Kiosk$CameraPanel(props) {
                                         }, modeKey(mode));
                             })
                       }) : null,
-                range !== undefined ? JsxRuntime.jsx(Kiosk$CameraPanel$Section, {
+                range !== undefined && controls.zoomStops.length === 0 ? JsxRuntime.jsx(Kiosk$CameraPanel$Section, {
                         label: t`ZOOM`,
                         children: zoomStops(range).map(function (z) {
                               return JsxRuntime.jsx(Kiosk$CameraPanel$Chip, {
@@ -3479,6 +3590,120 @@ var PrivacySettings = {
   make: Kiosk$PrivacySettings
 };
 
+function Kiosk$LanguageSettings(props) {
+  var language = props.language;
+  var match = React.useState(function () {
+        return language.choice();
+      });
+  var setChoice = match[1];
+  var choice = match[0];
+  var match$1 = React.useState(function () {
+        
+      });
+  var setAutomatic = match$1[1];
+  var match$2 = React.useState(function () {
+        return false;
+      });
+  var setBusy = match$2[1];
+  var busy = match$2[0];
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
+          var run = async function () {
+            var locale = await language.automatic();
+            if (!cancelled.contents) {
+              return setAutomatic(function (param) {
+                          return locale;
+                        });
+            }
+            
+          };
+          run();
+          return (function () {
+                    cancelled.contents = true;
+                  });
+        }), []);
+  var choose = function (next) {
+    setBusy(function (param) {
+          return true;
+        });
+    setChoice(function (param) {
+          return next;
+        });
+    var run = async function () {
+      await language.choose(next);
+      return setBusy(function (param) {
+                  return false;
+                });
+    };
+    run();
+  };
+  var choiceButton = function (key, selected, onClick, children) {
+    return JsxRuntime.jsx("button", {
+                children: children,
+                "aria-checked": selected ? "true" : "false",
+                className: Core.cx("flex min-h-14 items-center border-2 px-4 text-left font-bold text-white transition-[background-color,border-color,transform] duration-150 ease-out active:translate-y-1 disabled:opacity-60", selected ? "border-kiosk-accent bg-kiosk-accent/10" : "border-kiosk-border bg-kiosk-raised"),
+                role: "radio",
+                disabled: busy,
+                type: "button",
+                onClick: (function (param) {
+                    onClick();
+                  })
+              }, key);
+  };
+  return JsxRuntime.jsxs("section", {
+              children: [
+                JsxRuntime.jsx("p", {
+                      children: t`LANGUAGE`,
+                      className: "font-mono text-sm font-semibold text-kiosk-muted"
+                    }),
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        choiceButton("automatic", choice === undefined, (function () {
+                                choose(undefined);
+                              }), JsxRuntime.jsxs("span", {
+                                  children: [
+                                    JsxRuntime.jsx("span", {
+                                          children: t`Automatic`,
+                                          className: "block"
+                                        }),
+                                    Core__Option.mapOr(match$1[0], null, (function (locale) {
+                                            return JsxRuntime.jsx("span", {
+                                                        children: KioskLocale.nameOf(locale),
+                                                        className: "block text-sm font-semibold text-kiosk-muted",
+                                                        lang: locale
+                                                      });
+                                          }))
+                                  ]
+                                })),
+                        KioskLocale.languages.map(function (param) {
+                              var locale = param[0];
+                              return choiceButton(locale, Caml_obj.equal(choice, locale), (function () {
+                                            choose(locale);
+                                          }), JsxRuntime.jsx("span", {
+                                              children: param[1],
+                                              lang: locale
+                                            }));
+                            })
+                      ],
+                      "aria-label": t`Language`,
+                      className: "mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4",
+                      role: "radiogroup"
+                    }),
+                JsxRuntime.jsx("p", {
+                      children: t`Automatic follows the phone's language.`,
+                      className: "mt-3 text-sm text-kiosk-muted"
+                    })
+              ],
+              className: "mt-8"
+            });
+}
+
+var LanguageSettings = {
+  make: Kiosk$LanguageSettings
+};
+
 function Kiosk$AboutSettings(props) {
   var app = props.app;
   var match = React.useState(function () {
@@ -3587,6 +3812,7 @@ function Kiosk$SettingsPanel(props) {
   var tracker = host.tracker;
   var kiosk = host.kiosk;
   var privacy = host.privacy;
+  var language = host.language;
   var tmp;
   if (match.felica) {
     var tmp$1;
@@ -3705,6 +3931,9 @@ function Kiosk$SettingsPanel(props) {
                               privacy: privacy,
                               consent: props.consent,
                               onConsent: props.onConsent
+                            }) : null,
+                      language !== undefined ? JsxRuntime.jsx(Kiosk$LanguageSettings, {
+                              language: language
                             }) : null,
                       cameraChoice ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
                               children: [
@@ -4041,7 +4270,8 @@ function Kiosk$CameraSheet(props) {
                             onLens: props.onLens,
                             onMode: props.onMode,
                             onZoom: props.onZoom,
-                            onLock: props.onLock
+                            onLock: props.onLock,
+                            onReframe: props.onReframe
                           })
                     ],
                     "aria-label": t`Camera`,
@@ -4147,7 +4377,7 @@ function Kiosk$LiveHud(props) {
                               }) : null,
                         props.tracking ? (
                             streamError !== undefined ? JsxRuntime.jsx("span", {
-                                    children: "TRACKER · " + streamError,
+                                    children: t`TRACKER · ${streamError}`,
                                     className: "min-w-0 truncate text-red-300",
                                     title: streamError
                                   }) : (
@@ -4155,13 +4385,13 @@ function Kiosk$LiveHud(props) {
                                     autoRallies ? JsxRuntime.jsxs("span", {
                                             children: [
                                               JsxRuntime.jsx("span", {
-                                                    children: "AUTO-RALLIES",
+                                                    children: t`AUTO-RALLIES`,
                                                     className: "text-kiosk-accent"
                                                   }),
                                               " · ",
                                               kept === 1 ? t`1 RALLY` : t`${kept.toString()} RALLIES`
                                             ],
-                                            "aria-label": "Auto-Rallies",
+                                            "aria-label": t`Auto-Rallies`,
                                             className: "whitespace-nowrap text-white"
                                           }) : JsxRuntime.jsx("span", {
                                             children: t`TRACKER`,
@@ -4252,7 +4482,7 @@ function Kiosk$LiveHud(props) {
                                           JsxRuntime.jsx("span", {
                                                 className: "h-1.5 w-1.5 bg-red-500"
                                               }),
-                                          "LIVE",
+                                          t`LIVE`,
                                           JsxRuntime.jsx("span", {
                                                 children: "· " + minutes + ":" + seconds,
                                                 className: "hidden sm:inline"
@@ -4364,7 +4594,7 @@ function Kiosk$ClipList(props) {
                           onOpen();
                         })
                     }),
-                "aria-label": "Captured clips",
+                "aria-label": t`Captured clips`,
                 className: "absolute bottom-[4.25rem] left-3 z-10 sm:bottom-[4.75rem] sm:left-5 lg:bottom-[5.75rem] lg:left-6"
               });
   }
@@ -4544,7 +4774,7 @@ function Kiosk$RallyTuner(props) {
                         JsxRuntime.jsxs("div", {
                               children: [
                                 JsxRuntime.jsx("h2", {
-                                      children: "Auto-Rallies",
+                                      children: t`Auto-Rallies`,
                                       className: "text-lg font-extrabold text-white"
                                     }),
                                 JsxRuntime.jsx("p", {
@@ -4573,7 +4803,7 @@ function Kiosk$RallyTuner(props) {
                       onRules: props.onRules
                     })
               ],
-              "aria-label": "Auto-Rallies",
+              "aria-label": t`Auto-Rallies`,
               className: "absolute bottom-[4.25rem] right-3 z-30 w-[min(400px,calc(100%-1.5rem))] rounded-[24px] border border-white/15 bg-black/90 p-4 backdrop-blur-xl sm:bottom-[4.75rem] sm:right-5 lg:bottom-[5.75rem] lg:right-6",
               role: "dialog"
             });
@@ -4663,7 +4893,7 @@ function Kiosk$LiveControls(props) {
                                                     "aria-hidden": "true"
                                                   }),
                                               JsxRuntime.jsx("span", {
-                                                    children: "Auto-Rallies",
+                                                    children: t`Auto-Rallies`,
                                                     className: "hidden md:inline"
                                                   }),
                                               JsxRuntime.jsx("span", {
@@ -4671,7 +4901,7 @@ function Kiosk$LiveControls(props) {
                                                     className: Core.cx("border px-1.5 py-0.5 font-mono text-[10px] lg:text-xs", autoRallies.on ? "border-kiosk-bg/40" : "border-white/30 text-kiosk-muted")
                                                   })
                                             ],
-                                            "aria-label": "Auto-Rallies",
+                                            "aria-label": t`Auto-Rallies`,
                                             "aria-checked": autoRallies.on ? "true" : "false",
                                             className: Core.cx("flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-sm font-bold transition-[background-color,color] duration-150 ease-out sm:px-4 lg:text-base", autoRallies.on ? "bg-kiosk-accent/90 text-kiosk-bg" : "bg-black/80 text-white"),
                                             role: "switch",
@@ -4739,7 +4969,7 @@ function Kiosk$LiveControls(props) {
                     ],
                     className: "mx-auto flex w-full max-w-[1800px] items-end justify-between gap-2 lg:gap-3"
                   }),
-              "aria-label": "Live session controls",
+              "aria-label": t`Live session controls`,
               className: "absolute inset-x-0 bottom-0 z-20 px-3 pb-3 sm:px-5 sm:pb-4 lg:px-6 lg:pb-5"
             });
 }
@@ -4909,6 +5139,50 @@ var ExportProgress = {
   make: Kiosk$ExportProgress
 };
 
+function Kiosk$ExportChoice$Switch(props) {
+  var onToggle = props.onToggle;
+  var on = props.on;
+  return JsxRuntime.jsxs("button", {
+              children: [
+                JsxRuntime.jsx("span", {
+                      children: props.icon,
+                      className: Core.cx("shrink-0", on ? "text-kiosk-accent" : "text-kiosk-muted")
+                    }),
+                JsxRuntime.jsxs("span", {
+                      children: [
+                        JsxRuntime.jsx("span", {
+                              children: props.title,
+                              className: "block font-extrabold"
+                            }),
+                        JsxRuntime.jsx("span", {
+                              children: props.detail,
+                              className: "block text-sm text-kiosk-muted"
+                            })
+                      ],
+                      className: "min-w-0 flex-1"
+                    }),
+                JsxRuntime.jsx("span", {
+                      children: JsxRuntime.jsx("span", {
+                            className: "size-5 rounded-full bg-white"
+                          }),
+                      "aria-hidden": true,
+                      className: Core.cx("flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-150", on ? "justify-end bg-kiosk-accent" : "justify-start bg-white/20")
+                    })
+              ],
+              "aria-checked": on ? "true" : "false",
+              className: Core.cx("flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 px-4 text-left transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5", on ? "border-kiosk-accent bg-kiosk-accent/10" : "border-white/15 bg-white/5"),
+              role: "switch",
+              type: "button",
+              onClick: (function (param) {
+                  onToggle();
+                })
+            });
+}
+
+var Switch = {
+  make: Kiosk$ExportChoice$Switch
+};
+
 function Kiosk$ExportChoice(props) {
   var onClose = props.onClose;
   var onExport = props.onExport;
@@ -4918,21 +5192,29 @@ function Kiosk$ExportChoice(props) {
       });
   var setPhase = match[1];
   var phase = match[0];
-  var run = function (trails) {
+  var match$1 = React.useState(function () {
+        return true;
+      });
+  var setTrails = match$1[1];
+  var trails = match$1[0];
+  var match$2 = React.useState(function () {
+        return false;
+      });
+  var setVertical = match$2[1];
+  var vertical = match$2[0];
+  var run = function () {
     setPhase(function (param) {
           return {
                   TAG: "Rendering",
-                  _0: trails,
-                  _1: 0
+                  _0: 0
                 };
         });
     var go = async function () {
-      var message = await onExport(trails, (function (fraction) {
+      var message = await onExport(trails, vertical, (function (fraction) {
               setPhase(function (param) {
                     return {
                             TAG: "Rendering",
-                            _0: trails,
-                            _1: fraction
+                            _0: fraction
                           };
                   });
             }));
@@ -4949,7 +5231,6 @@ function Kiosk$ExportChoice(props) {
     };
     go();
   };
-  var option = "flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 px-4 text-left transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5";
   var tmp;
   var exit = 0;
   if (typeof phase !== "object" || phase.TAG !== "Rendering") {
@@ -4978,8 +5259,10 @@ function Kiosk$ExportChoice(props) {
   } else {
     tmp$1 = JsxRuntime.jsx("div", {
           children: JsxRuntime.jsx(Kiosk$ExportProgress, {
-                label: phase._0 ? t`Adding ball trails…` : t`Preparing video…`,
-                fraction: phase._1
+                label: vertical ? t`Making the vertical video…` : (
+                    trails ? t`Adding ball trails…` : t`Preparing video…`
+                  ),
+                fraction: phase._0
               }),
           "aria-live": "polite",
           className: "px-1 pb-1"
@@ -4994,48 +5277,40 @@ function Kiosk$ExportChoice(props) {
           });
     tmp$1 = JsxRuntime.jsxs("div", {
           children: [
-            JsxRuntime.jsxs("button", {
-                  children: [
-                    JsxRuntime.jsx(LucideReact.Film, {
-                          size: 22,
-                          className: "shrink-0 text-kiosk-muted",
-                          "aria-hidden": "true"
-                        }),
-                    JsxRuntime.jsx("span", {
-                          children: t`Original`,
-                          className: "font-extrabold"
-                        })
-                  ],
-                  className: Core.cx(option, "border-white/15 bg-white/5"),
-                  type: "button",
-                  onClick: (function (param) {
-                      run(false);
-                    })
+            JsxRuntime.jsx(Kiosk$ExportChoice$Switch, {
+                  on: trails,
+                  onToggle: (function () {
+                      setTrails(function (on) {
+                            return !on;
+                          });
+                    }),
+                  icon: JsxRuntime.jsx(LucideReact.Sparkles, {
+                        size: 22,
+                        "aria-hidden": "true"
+                      }),
+                  title: t`Ball trails`,
+                  detail: t`The ball's path and its bounces drawn over the video`
                 }),
-            JsxRuntime.jsxs("button", {
-                  children: [
-                    JsxRuntime.jsx(LucideReact.Sparkles, {
-                          size: 22,
-                          className: "shrink-0 text-kiosk-accent",
-                          "aria-hidden": "true"
-                        }),
-                    JsxRuntime.jsxs("span", {
-                          children: [
-                            JsxRuntime.jsx("span", {
-                                  children: t`With ball trails`,
-                                  className: "block font-extrabold"
-                                }),
-                            JsxRuntime.jsx("span", {
-                                  children: t`The ball's path and its bounces drawn over the video`,
-                                  className: "block text-sm text-kiosk-muted"
-                                })
-                          ]
-                        })
-                  ],
-                  className: Core.cx(option, "border-kiosk-accent bg-kiosk-accent/10"),
+            JsxRuntime.jsx(Kiosk$ExportChoice$Switch, {
+                  on: vertical,
+                  onToggle: (function () {
+                      setVertical(function (on) {
+                            return !on;
+                          });
+                    }),
+                  icon: JsxRuntime.jsx(LucideReact.Smartphone, {
+                        size: 22,
+                        "aria-hidden": "true"
+                      }),
+                  title: t`Vertical`,
+                  detail: t`A 9:16 video that follows the ball`
+                }),
+            JsxRuntime.jsx("button", {
+                  children: title,
+                  className: "mt-1 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-kiosk-accent px-6 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark",
                   type: "button",
                   onClick: (function (param) {
-                      run(true);
+                      run();
                     })
                 }),
             tmp$2
@@ -5064,6 +5339,7 @@ function Kiosk$ExportChoice(props) {
 }
 
 var ExportChoice = {
+  Switch: Switch,
   make: Kiosk$ExportChoice
 };
 
@@ -5442,9 +5718,9 @@ function Kiosk$ClipPlaybackScreen(props) {
                 ];
         });
   };
-  var exportClip = async function (deviceExport, kind, trails, onProgress) {
+  var exportClip = async function (deviceExport, kind, trails, vertical, onProgress) {
     if (kind === "share") {
-      var shared = await deviceExport.share(clip, trails, onProgress);
+      var shared = await deviceExport.share(clip, trails, vertical, onProgress);
       if (shared.TAG !== "Ok") {
         return {
                 TAG: "Error",
@@ -5465,7 +5741,7 @@ function Kiosk$ClipPlaybackScreen(props) {
               _0: undefined
             };
     }
-    var message = await deviceExport.save(clip, trails, onProgress);
+    var message = await deviceExport.save(clip, trails, vertical, onProgress);
     if (message.TAG !== "Ok") {
       return {
               TAG: "Error",
@@ -5494,7 +5770,7 @@ function Kiosk$ClipPlaybackScreen(props) {
           return 0;
         });
     var run = async function () {
-      var result = await exportClip(deviceExport, kind, false, (function (fraction) {
+      var result = await exportClip(deviceExport, kind, false, false, (function (fraction) {
               setRendering(function (param) {
                     return fraction;
                   });
@@ -5678,8 +5954,8 @@ function Kiosk$ClipPlaybackScreen(props) {
                         choice !== undefined && match$12 !== undefined ? JsxRuntime.jsx("div", {
                                 children: JsxRuntime.jsx(Kiosk$ExportChoice, {
                                       title: choice === "save" ? t`Save` : t`Share`,
-                                      onExport: (function (trails, onProgress) {
-                                          return exportClip(match$12, choice, trails, onProgress);
+                                      onExport: (function (trails, vertical, onProgress) {
+                                          return exportClip(match$12, choice, trails, vertical, onProgress);
                                         }),
                                       onClose: (function () {
                                           setChoice(function (param) {
@@ -6301,7 +6577,7 @@ function Kiosk$SaveRalliesSheet(props) {
       if (joined.TAG === "Ok") {
         var joined$1 = joined._0;
         var deviceExport = host.deviceExport;
-        var saved = deviceExport !== undefined ? await deviceExport.save(joined$1, trailing && Caml_obj.equal(joined$1.trails, true), (function (fraction) {
+        var saved = deviceExport !== undefined ? await deviceExport.save(joined$1, trailing && Caml_obj.equal(joined$1.trails, true), false, (function (fraction) {
                   setPhase(function (param) {
                         return {
                                 TAG: "Rendering",
@@ -6854,7 +7130,7 @@ function Kiosk$ReviewClips(props) {
                 JsxRuntime.jsxs("div", {
                       children: [
                         JsxRuntime.jsx("p", {
-                              children: Core__Option.isSome(host.library) ? t`Delete any you don't want, then export the rest. Clips stay on this device until you delete them.` : t`Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends.`,
+                              children: Core__Option.isSome(host.library) ? t`Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically.` : t`Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends.`,
                               className: "text-sm text-kiosk-muted"
                             }),
                         shown.length === 0 ? JsxRuntime.jsx("p", {
@@ -7018,9 +7294,13 @@ var ReviewClips = {
 };
 
 function Kiosk$ClipLibraryScreen(props) {
+  var __onChanged = props.onChanged;
   var onBack = props.onBack;
   var rules = props.rules;
   var library = props.library;
+  var onChanged = __onChanged !== undefined ? __onChanged : (function () {
+        
+      });
   var lock = React.useContext(context);
   var match = React.useState(function () {
         
@@ -7076,7 +7356,8 @@ function Kiosk$ClipLibraryScreen(props) {
     }
     var run = async function () {
       await library.delete(gone);
-      return refresh();
+      refresh();
+      return onChanged();
     };
     run();
   };
@@ -7092,7 +7373,7 @@ function Kiosk$ClipLibraryScreen(props) {
   React.useEffect((function () {
           return (function () {
                     if (pendingRef.current.length > 0) {
-                      library.delete(pendingRef.current);
+                      library.delete(pendingRef.current).then(onChanged);
                       return ;
                     }
                     
@@ -7138,7 +7419,7 @@ function Kiosk$ClipLibraryScreen(props) {
   var exit = 0;
   if (kept !== undefined && shown.length === 0) {
     tmp = JsxRuntime.jsx("p", {
-          children: t`No saved clips. The clips a session makes stay here until you delete them.`,
+          children: t`No saved clips. The last 200 clips your sessions make stay here.`,
           className: "mt-6 border-2 border-dashed border-kiosk-border px-6 py-12 text-center text-kiosk-muted"
         });
   } else {
@@ -7750,7 +8031,216 @@ var VideoBar = {
   make: Kiosk$VideoBar
 };
 
+function zoomLabel$1(zoom) {
+  return (
+          Math.abs(zoom - Math.round(zoom)) < 0.05 && zoom >= 1 ? Math.round(zoom).toFixed(0) : zoom.toFixed(1)
+        ) + "×";
+}
+
+function use$1(initial, enabled, apply, onTapOpt) {
+  var onTap = onTapOpt !== undefined ? onTapOpt : (function (param, param$1) {
+        
+      });
+  var match = React.useState(function () {
+        return initial;
+      });
+  var setZoom = match[1];
+  var zoom = match[0];
+  var wanted = React.useRef(undefined);
+  var busy = React.useRef(false);
+  React.useEffect((function () {
+          if (!busy.current && Core__Option.isNone(wanted.current)) {
+            Core__Option.forEach(initial, (function (z) {
+                    setZoom(function (param) {
+                          return z;
+                        });
+                  }));
+          }
+          
+        }), [initial]);
+  var send = function () {
+    var target = wanted.current;
+    if (target !== undefined) {
+      wanted.current = undefined;
+      busy.current = true;
+      apply(target).then(function (answer) {
+            busy.current = false;
+            if (Core__Option.isNone(wanted.current)) {
+              Core__Option.forEach(answer, (function (z) {
+                      setZoom(function (param) {
+                            return z;
+                          });
+                    }));
+            }
+            send();
+          });
+      return ;
+    }
+    
+  };
+  var zoomTo = function (target) {
+    Core__Option.forEach(zoom, (function (z) {
+            var target$1 = Math.min(z.max, Math.max(z.min, target));
+            setZoom(function (param) {
+                  return {
+                          min: z.min,
+                          max: z.max,
+                          stops: z.stops,
+                          now: target$1
+                        };
+                });
+            wanted.current = target$1;
+            if (!busy.current) {
+              return send();
+            }
+            
+          }));
+  };
+  var fingers = React.useRef({});
+  var pinch = React.useRef(undefined);
+  var spread = function () {
+    var points = Object.values(fingers.current);
+    var match = points[0];
+    var match$1 = points[1];
+    if (match === undefined) {
+      return ;
+    }
+    if (match$1 === undefined) {
+      return ;
+    }
+    var y1 = match$1[1];
+    var x1 = match$1[0];
+    var y0 = match[1];
+    var x0 = match[0];
+    return Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+  };
+  var tap = React.useRef(undefined);
+  var lift = function (e) {
+    Core__Dict.$$delete(fingers.current, PinchZoom.pointerId(e).toString());
+    pinch.current = undefined;
+    if (Object.keys(fingers.current).length === 0) {
+      Core__Option.forEach(tap.current, (function (param) {
+              onTap(param[0], param[1]);
+            }));
+      tap.current = undefined;
+      return ;
+    }
+    
+  };
+  return {
+          zoom: zoom,
+          zoomTo: zoomTo,
+          handlers: {
+            onPointerDown: (function (e) {
+                PinchZoom.capture(e);
+                fingers.current[PinchZoom.pointerId(e).toString()] = [
+                  PinchZoom.clientX(e),
+                  PinchZoom.clientY(e)
+                ];
+                var tmp;
+                if (Object.keys(fingers.current).length === 1) {
+                  var match = PinchZoom.boxPoint(e);
+                  tmp = [
+                    match[0],
+                    match[1]
+                  ];
+                } else {
+                  tmp = undefined;
+                }
+                tap.current = tmp;
+                var match$1 = spread();
+                pinch.current = match$1 !== undefined && zoom !== undefined ? [
+                    match$1,
+                    zoom.now
+                  ] : undefined;
+              }),
+            onPointerMove: (function (e) {
+                var id = PinchZoom.pointerId(e).toString();
+                if (!Core__Option.isSome(fingers.current[id])) {
+                  return ;
+                }
+                var match = PinchZoom.boxPoint(e);
+                var match$1 = tap.current;
+                if (match$1 !== undefined && Math.hypot(match[0] - match$1[0], match[1] - match$1[1]) > PinchZoom.tapSlop) {
+                  tap.current = undefined;
+                }
+                fingers.current[id] = [
+                  PinchZoom.clientX(e),
+                  PinchZoom.clientY(e)
+                ];
+                var match$2 = pinch.current;
+                var match$3 = spread();
+                if (match$2 === undefined) {
+                  return ;
+                }
+                if (match$3 === undefined) {
+                  return ;
+                }
+                var apart = match$2[0];
+                if (enabled && apart > 0) {
+                  return zoomTo(match$2[1] * match$3 / apart);
+                }
+                
+              }),
+            onPointerUp: lift,
+            onPointerCancel: lift
+          }
+        };
+}
+
+function Kiosk$LensZoom$Stops(props) {
+  var onZoom = props.onZoom;
+  var enabled = props.enabled;
+  var zoom = props.zoom;
+  var tmp;
+  if (zoom !== undefined) {
+    var current = Core__Array.reduce(zoom.stops, Core__Option.getOr(zoom.stops[0], zoom.min), (function (best, stop) {
+            if (stop <= zoom.now + 0.01) {
+              return stop;
+            } else {
+              return best;
+            }
+          }));
+    tmp = zoom.stops.map(function (stop) {
+          var active = stop === current;
+          return JsxRuntime.jsx("button", {
+                      children: zoomLabel$1(active ? zoom.now : stop),
+                      "aria-label": t`Zoom ${zoomLabel$1(stop)}`,
+                      "aria-pressed": active ? "true" : "false",
+                      className: Core.cx("flex h-11 min-w-11 items-center justify-center rounded-full px-2 font-mono text-sm font-bold transition-transform duration-150 ease-out active:scale-95 disabled:opacity-60", active ? "bg-white/20 text-yellow-300" : "text-white"),
+                      disabled: !enabled,
+                      type: "button",
+                      onClick: (function (param) {
+                          onZoom(stop);
+                        })
+                    }, stop.toString());
+        });
+  } else {
+    tmp = JsxRuntime.jsx("span", {
+          className: "h-11 w-32"
+        });
+  }
+  return JsxRuntime.jsx("div", {
+              children: tmp,
+              "aria-label": t`Zoom`,
+              className: "flex items-center gap-1 rounded-full bg-black/55 p-1",
+              role: "group"
+            });
+}
+
+var Stops = {
+  make: Kiosk$LensZoom$Stops
+};
+
+var LensZoom = {
+  use: use$1,
+  Stops: Stops
+};
+
 function Kiosk$LiveSession(props) {
+  var __onFramed = props.onFramed;
+  var lensZoom = props.lensZoom;
+  var __framing = props.framing;
   var onCameraFocusAt = props.onCameraFocusAt;
   var camera = props.camera;
   var nativePreview = props.nativePreview;
@@ -7786,7 +8276,38 @@ function Kiosk$LiveSession(props) {
   var streamingEnabled = props.streamingEnabled;
   var resultMode = props.resultMode;
   var stage = props.stage;
+  var framing = __framing !== undefined ? __framing : false;
+  var onFramed = __onFramed !== undefined ? __onFramed : (function () {
+        
+      });
   var host = KioskHostContext.use();
+  var lensInitial = React.useMemo((function () {
+          return Core__Option.flatMap(camera, (function (param) {
+                        var controls = param[1];
+                        var match = controls.zoom;
+                        if (match !== undefined && controls.zoomStops.length > 0) {
+                          return {
+                                  min: match[0],
+                                  max: match[1],
+                                  stops: controls.zoomStops,
+                                  now: param[0].zoom
+                                };
+                        }
+                        
+                      }));
+        }), [camera]);
+  var framingTap = React.useRef(function (param, param$1) {
+        
+      });
+  var lens = use$1(lensInitial, framing, (function (z) {
+          if (lensZoom !== undefined) {
+            return lensZoom.zoom(z);
+          } else {
+            return Promise.resolve(undefined);
+          }
+        }), (function (x, y) {
+          framingTap.current(x, y);
+        }));
   var match = React.useState(function () {
         return false;
       });
@@ -8001,6 +8522,20 @@ function Kiosk$LiveSession(props) {
             ];
     }
   };
+  var tapToFocus = function (x, y) {
+    if (!canFocus) {
+      return ;
+    }
+    setFocusMark(function (param) {
+          return [
+                  x,
+                  y
+                ];
+        });
+    var match = framePoint(x, y);
+    onCameraFocusAt(match[0], match[1]);
+  };
+  framingTap.current = tapToFocus;
   var gesture = PinchZoom.use(Core__Option.mapOr(part, PinchZoom.identity, (function (__x) {
               return PinchZoom.ofVisible(__x, box.width, box.height);
             })), Core__Option.isSome(zoom) ? 4 : 1, (function (view) {
@@ -8019,18 +8554,9 @@ function Kiosk$LiveSession(props) {
                   return !shown;
                 });
             return poke();
+          } else {
+            return tapToFocus(x, y);
           }
-          if (!canFocus) {
-            return ;
-          }
-          setFocusMark(function (param) {
-                return [
-                        x,
-                        y
-                      ];
-              });
-          var match = framePoint(x, y);
-          onCameraFocusAt(match[0], match[1]);
         }));
   var tmp;
   if (calibOpen) {
@@ -8089,6 +8615,39 @@ function Kiosk$LiveSession(props) {
                   stream: stream,
                   native: nativePreview
                 }),
+            framing ? JsxRuntime.jsx("div", {
+                    children: JsxRuntime.jsxs("div", {
+                          children: [
+                            JsxRuntime.jsx("p", {
+                                  children: t`Frame the court — pinch to zoom`,
+                                  className: "font-semibold"
+                                }),
+                            JsxRuntime.jsx(Kiosk$LensZoom$Stops, {
+                                  zoom: lens.zoom,
+                                  enabled: true,
+                                  onZoom: lens.zoomTo
+                                }),
+                            JsxRuntime.jsxs("button", {
+                                  children: [
+                                    JsxRuntime.jsx(LucideReact.Crosshair, {
+                                          size: 18,
+                                          "aria-hidden": "true"
+                                        }),
+                                    t`Set up the court`
+                                  ],
+                                  className: "flex min-h-12 items-center gap-2 rounded-full bg-kiosk-accent px-5 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark",
+                                  type: "button",
+                                  onClick: (function (param) {
+                                      onFramed();
+                                    })
+                                })
+                          ],
+                          "aria-label": t`Frame the court`,
+                          className: "pointer-events-auto flex flex-wrap items-center justify-center gap-3 rounded-[28px] border border-white/15 bg-black/75 p-2 pl-5 backdrop-blur",
+                          role: "group"
+                        }),
+                    className: "pointer-events-none absolute inset-x-0 top-0 z-40 flex justify-center p-[max(1rem,env(safe-area-inset-top,0px))]"
+                  }) : null,
             Core__Option.isSome(video) || Core__Option.isSome(zoom) || canFocus ? JsxRuntime.jsx("div", {
                     children: focusMark !== undefined ? JsxRuntime.jsx("div", {
                             className: "pointer-events-none absolute size-16 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-kiosk-accent",
@@ -8105,10 +8664,10 @@ function Kiosk$LiveSession(props) {
                       top: box.top.toString() + "px",
                       width: box.width.toString() + "px"
                     },
-                    onPointerDown: gesture.onPointerDown,
-                    onPointerMove: gesture.onPointerMove,
-                    onPointerUp: gesture.onPointerUp,
-                    onPointerCancel: gesture.onPointerCancel
+                    onPointerDown: framing ? lens.handlers.onPointerDown : gesture.onPointerDown,
+                    onPointerMove: framing ? lens.handlers.onPointerMove : gesture.onPointerMove,
+                    onPointerUp: framing ? lens.handlers.onPointerUp : gesture.onPointerUp,
+                    onPointerCancel: framing ? lens.handlers.onPointerCancel : gesture.onPointerCancel
                   }) : null,
             Core__Option.isSome(part) || Core__Option.isSome(videoNote) ? JsxRuntime.jsxs("div", {
                     children: [
@@ -8296,6 +8855,14 @@ function Kiosk$LiveSession(props) {
                     onMode: props.onCameraMode,
                     onZoom: props.onCameraZoom,
                     onLock: props.onCameraLock,
+                    onReframe: Core__Option.map(props.onReframe, (function (reframe) {
+                            return function () {
+                              setCameraOpen(function (param) {
+                                    return false;
+                                  });
+                              reframe();
+                            };
+                          })),
                     onClose: (function () {
                         setCameraOpen(function (param) {
                               return false;
@@ -8427,7 +8994,7 @@ function Kiosk$AutoRalliesSwitch(props) {
                         JsxRuntime.jsxs("span", {
                               children: [
                                 JsxRuntime.jsx("span", {
-                                      children: "Auto-Rallies",
+                                      children: t`Auto-Rallies`,
                                       className: "block text-lg font-extrabold"
                                     }),
                                 JsxRuntime.jsx("span", {
@@ -8458,59 +9025,1564 @@ var AutoRalliesSwitch = {
   make: Kiosk$AutoRalliesSwitch
 };
 
-function Kiosk$BasicStart$StatusLine(props) {
-  var tmp;
-  switch (props.tone) {
-    case "Good" :
-        tmp = "bg-kiosk-accent";
-        break;
-    case "Warn" :
-        tmp = "bg-amber-400";
-        break;
-    case "Bad" :
-        tmp = "bg-red-500";
-        break;
-    case "Pending" :
-        tmp = "bg-kiosk-muted";
-        break;
-    
+function recordedClock(seconds) {
+  var total = Math.floor(Math.max(0, seconds)) | 0;
+  var pad = function (n) {
+    return n.toString().padStart(2, "0");
+  };
+  if (total >= 3600) {
+    return (total / 3600 | 0).toString() + ":" + pad(total % 3600 / 60 | 0) + ":" + pad(total % 60);
+  } else {
+    return (total / 60 | 0).toString() + ":" + pad(total % 60);
   }
-  return JsxRuntime.jsxs("p", {
+}
+
+function Kiosk$RecordScreen(props) {
+  var onClose = props.onClose;
+  var onRecorded = props.onRecorded;
+  var camera = props.camera;
+  var recorder = props.recorder;
+  var match = React.useState(function () {
+        return "Opening";
+      });
+  var setPhase = match[1];
+  var phase = match[0];
+  var match$1 = React.useState(function () {
+        return false;
+      });
+  var setDark = match$1[1];
+  var match$2 = React.useState(function () {
+        return Date.now();
+      });
+  var setNow = match$2[1];
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
+          var run = async function () {
+            var info = await recorder.open_(camera, (function (ended) {
+                    setDark(function (param) {
+                          return false;
+                        });
+                    if (ended.TAG === "Ok") {
+                      return onRecorded(ended._0);
+                    }
+                    var message = ended._0;
+                    setPhase(function (param) {
+                          return {
+                                  TAG: "Failed",
+                                  _0: message
+                                };
+                        });
+                  }));
+            if (info.TAG === "Ok") {
+              if (cancelled.contents) {
+                return ;
+              }
+              var info$1 = info._0;
+              return setPhase(function (param) {
+                          return {
+                                  TAG: "Ready",
+                                  _0: info$1
+                                };
+                        });
+            }
+            var message = info._0;
+            return setPhase(function (param) {
+                        return {
+                                TAG: "Failed",
+                                _0: message
+                              };
+                      });
+          };
+          run();
+          return (function () {
+                    cancelled.contents = true;
+                    recorder.close();
+                  });
+        }), []);
+  var match$3;
+  if (typeof phase !== "object") {
+    match$3 = [
+      false,
+      undefined
+    ];
+  } else {
+    switch (phase.TAG) {
+      case "Ready" :
+          match$3 = [
+            false,
+            phase._0
+          ];
+          break;
+      case "Recording" :
+          match$3 = [
+            true,
+            phase._0
+          ];
+          break;
+      default:
+        match$3 = [
+          false,
+          undefined
+        ];
+    }
+  }
+  var info = match$3[1];
+  var recording = match$3[0];
+  React.useEffect((function () {
+          if (!recording) {
+            return ;
+          }
+          var timer = setInterval((function () {
+                  setNow(function (param) {
+                        return Date.now();
+                      });
+                }), 500);
+          return (function () {
+                    clearInterval(timer);
+                  });
+        }), [recording]);
+  var canZoom;
+  canZoom = typeof phase !== "object" || phase.TAG !== "Ready" ? false : true;
+  var match$4 = React.useState(function () {
+        
+      });
+  var setFocusMark = match$4[1];
+  var focusMark = match$4[0];
+  var match$5 = React.useState(function () {
+        return false;
+      });
+  var setFocusLocked = match$5[1];
+  React.useEffect((function () {
+          if (focusMark === undefined) {
+            return ;
+          }
+          var id = setTimeout((function () {
+                  setFocusMark(function (param) {
+                        
+                      });
+                }), 1200);
+          return (function () {
+                    clearTimeout(id);
+                  });
+        }), [focusMark]);
+  var focusAt = function (x, y) {
+    Core__Option.forEach(info, (function (info) {
+            var match = windowSize();
+            var sh = match[1];
+            var sw = match[0];
+            var w = info.width;
+            var h = info.height;
+            var scale = Math.min(sw / Math.max(w, 1), sh / Math.max(h, 1));
+            var left = (sw - w * scale) / 2;
+            var top = (sh - h * scale) / 2;
+            var fx = (x - left) / (w * scale);
+            var fy = (y - top) / (h * scale);
+            if (fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1) {
+              setFocusMark(function (param) {
+                    return [
+                            x,
+                            y
+                          ];
+                  });
+              setFocusLocked(function (param) {
+                    return true;
+                  });
+              recorder.focusAt(fx, fy).then(function (result) {
+                    if (result.TAG === "Ok") {
+                      return ;
+                    }
+                    console.error("[kiosk] focus_at failed:", result._0);
+                    setFocusLocked(function (param) {
+                          return false;
+                        });
+                  });
+              return ;
+            }
+            
+          }));
+  };
+  var releaseFocus = function () {
+    setFocusLocked(function (param) {
+          return false;
+        });
+    recorder.releaseFocus();
+  };
+  var lens = use$1(Core__Option.map(info, (function (i) {
+              return i.zoom;
+            })), canZoom, recorder.zoom, focusAt);
+  var stop = function () {
+    setPhase(function (param) {
+          return "Stopping";
+        });
+    setDark(function (param) {
+          return false;
+        });
+    var run = async function () {
+      var recording = await recorder.stop();
+      if (recording.TAG === "Ok") {
+        return onRecorded(recording._0);
+      }
+      var message = recording._0;
+      return setPhase(function (param) {
+                  return {
+                          TAG: "Failed",
+                          _0: message
+                        };
+                });
+    };
+    run();
+  };
+  var blackOut = function (on) {
+    setDark(function (param) {
+          return on;
+        });
+    recorder.dim(on);
+  };
+  var elapsed;
+  elapsed = typeof phase !== "object" ? recordedClock(0) : (
+      phase.TAG === "Recording" ? recordedClock((match$2[0] - phase._1) / 1000) : recordedClock(0)
+    );
+  var railButton = "flex size-14 items-center justify-center rounded-full bg-white/10 text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-30";
+  var tmp;
+  tmp = typeof phase !== "object" || phase.TAG !== "Failed" ? null : JsxRuntime.jsx("div", {
+          children: JsxRuntime.jsxs("div", {
+                children: [
+                  JsxRuntime.jsx("h2", {
+                        children: t`The camera could not record`,
+                        className: "text-2xl font-bold"
+                      }),
+                  JsxRuntime.jsx("p", {
+                        children: phase._0,
+                        className: "mt-3 text-white/80"
+                      })
+                ],
+                className: "max-w-md text-center",
+                role: "alert"
+              }),
+          className: "absolute inset-y-0 left-0 right-28 flex items-center justify-center bg-black/80 px-6"
+        });
+  return JsxRuntime.jsxs("section", {
               children: [
-                JsxRuntime.jsx("span", {
-                      className: Core.cx("h-3 w-3 shrink-0 rounded-full", tmp)
+                JsxRuntime.jsx("div", {
+                      className: "absolute inset-y-0 left-0 right-28 touch-none",
+                      onPointerDown: lens.handlers.onPointerDown,
+                      onPointerMove: lens.handlers.onPointerMove,
+                      onPointerUp: lens.handlers.onPointerUp,
+                      onPointerCancel: lens.handlers.onPointerCancel
                     }),
-                props.children
+                focusMark !== undefined ? JsxRuntime.jsx("div", {
+                        className: "pointer-events-none absolute size-16 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-kiosk-accent",
+                        style: {
+                          left: focusMark[0].toString() + "px",
+                          top: focusMark[1].toString() + "px"
+                        }
+                      }) : null,
+                match$5[0] ? JsxRuntime.jsxs("button", {
+                        children: [
+                          JsxRuntime.jsx(LucideReact.Lock, {
+                                size: 15,
+                                "aria-hidden": "true"
+                              }),
+                          t`Focus locked`,
+                          JsxRuntime.jsx(LucideReact.X, {
+                                size: 15,
+                                className: "text-white/70",
+                                "aria-hidden": "true"
+                              })
+                        ],
+                        "aria-label": t`Focus locked: let it go`,
+                        className: "absolute left-1/2 top-[max(1rem,env(safe-area-inset-top,0px))] z-10 flex min-h-10 -translate-x-1/2 items-center gap-2 rounded-full bg-black/60 px-4 text-sm font-bold text-kiosk-accent transition-transform duration-150 ease-out active:scale-95",
+                        type: "button",
+                        onClick: (function (param) {
+                            releaseFocus();
+                          })
+                      }) : null,
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsxs("span", {
+                              children: [
+                                JsxRuntime.jsx("span", {
+                                      className: Core.cx("size-3 rounded-full", recording ? "animate-pulse bg-white" : "bg-white/40")
+                                    }),
+                                elapsed
+                              ],
+                              className: Core.cx("flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xl font-bold tabular-nums", recording ? "bg-red-600" : "bg-black/55"),
+                              role: "timer"
+                            }),
+                        JsxRuntime.jsx("span", {
+                              children: Core__Option.mapOr(info, true, (function (i) {
+                                      return i.sound;
+                                    })) ? JsxRuntime.jsx(LucideReact.Mic, {
+                                      size: 18,
+                                      "aria-hidden": "true"
+                                    }) : JsxRuntime.jsx(LucideReact.MicOff, {
+                                      size: 18,
+                                      className: "text-red-400",
+                                      "aria-hidden": "true"
+                                    }),
+                              "aria-label": Core__Option.mapOr(info, true, (function (i) {
+                                      return i.sound;
+                                    })) ? t`Sound on` : t`No sound: allow the microphone in Settings`,
+                              className: "flex size-10 items-center justify-center rounded-full bg-black/55",
+                              role: "img"
+                            })
+                      ],
+                      className: "pointer-events-none absolute left-0 top-0 flex items-center gap-2 p-[max(1rem,env(safe-area-inset-top,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))]"
+                    }),
+                JsxRuntime.jsx("div", {
+                      children: JsxRuntime.jsx(Kiosk$LensZoom$Stops, {
+                            zoom: lens.zoom,
+                            enabled: canZoom,
+                            onZoom: lens.zoomTo
+                          }),
+                      className: "absolute bottom-0 left-0 right-28 flex justify-center pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
+                    }),
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("button", {
+                              children: JsxRuntime.jsx(LucideReact.X, {
+                                    size: 26,
+                                    "aria-hidden": "true"
+                                  }),
+                              "aria-label": t`Close`,
+                              className: railButton,
+                              disabled: recording || phase === "Stopping",
+                              type: "button",
+                              onClick: (function (param) {
+                                  onClose();
+                                })
+                            }),
+                        JsxRuntime.jsx("button", {
+                              children: JsxRuntime.jsx("span", {
+                                    className: Core.cx("bg-red-600 transition-all duration-200 ease-out", recording ? "size-8 rounded-md" : "size-14 rounded-full")
+                                  }),
+                              "aria-label": recording ? t`Stop recording` : t`Start recording`,
+                              className: "flex size-20 items-center justify-center rounded-full border-4 border-white bg-black/30 transition-transform duration-150 ease-out active:scale-95 disabled:opacity-40",
+                              disabled: Core__Option.isNone(info) || phase === "Stopping",
+                              type: "button",
+                              onClick: (function (param) {
+                                  if (typeof phase !== "object") {
+                                    return ;
+                                  }
+                                  switch (phase.TAG) {
+                                    case "Ready" :
+                                        var info = phase._0;
+                                        var run = async function () {
+                                          var message = await recorder.record();
+                                          if (message.TAG === "Ok") {
+                                            setNow(function (param) {
+                                                  return Date.now();
+                                                });
+                                            return setPhase(function (param) {
+                                                        return {
+                                                                TAG: "Recording",
+                                                                _0: info,
+                                                                _1: Date.now()
+                                                              };
+                                                      });
+                                          }
+                                          var message$1 = message._0;
+                                          return setPhase(function (param) {
+                                                      return {
+                                                              TAG: "Failed",
+                                                              _0: message$1
+                                                            };
+                                                    });
+                                        };
+                                        run();
+                                        return ;
+                                    case "Recording" :
+                                        return stop();
+                                    default:
+                                      return ;
+                                  }
+                                })
+                            }),
+                        JsxRuntime.jsx("button", {
+                              children: JsxRuntime.jsx(LucideReact.Moon, {
+                                    size: 24,
+                                    "aria-hidden": "true"
+                                  }),
+                              "aria-label": t`Black screen`,
+                              className: railButton,
+                              disabled: !recording,
+                              type: "button",
+                              onClick: (function (param) {
+                                  blackOut(true);
+                                })
+                            })
+                      ],
+                      className: "absolute inset-y-0 right-0 flex w-28 flex-col items-center justify-between bg-black/45 py-[max(1.25rem,env(safe-area-inset-top,0px))] pr-[env(safe-area-inset-right,0px)]"
+                    }),
+                tmp,
+                match$1[0] ? JsxRuntime.jsx("button", {
+                        children: JsxRuntime.jsxs("span", {
+                              children: [
+                                JsxRuntime.jsx("span", {
+                                      className: "size-2 rounded-full bg-red-500/30"
+                                    }),
+                                elapsed
+                              ],
+                              className: "flex items-center gap-2 font-mono text-sm text-red-500/30"
+                            }),
+                        "aria-label": t`Wake the screen`,
+                        className: "fixed inset-0 z-[90] flex items-start justify-start bg-black p-6",
+                        type: "button",
+                        onClick: (function (param) {
+                            blackOut(false);
+                          })
+                      }) : null
               ],
-              className: "flex items-center gap-3 text-base text-white"
+              "aria-label": t`Record`,
+              className: "fixed inset-0 z-50 touch-none select-none overflow-hidden bg-transparent text-white"
             });
 }
 
-var StatusLine = {
-  make: Kiosk$BasicStart$StatusLine
+var RecordScreen = {
+  make: Kiosk$RecordScreen
+};
+
+function Kiosk$RecordingsScreen(props) {
+  var __onChanged = props.onChanged;
+  var onBack = props.onBack;
+  var onProcess = props.onProcess;
+  var recorder = props.recorder;
+  var onChanged = __onChanged !== undefined ? __onChanged : (function () {
+        
+      });
+  var lock = React.useContext(context);
+  var match = React.useState(function () {
+        
+      });
+  var setFound = match[1];
+  var found = match[0];
+  var match$1 = React.useState(function () {
+        
+      });
+  var setPending = match$1[1];
+  var pending = match$1[0];
+  var pendingRef = React.useRef(undefined);
+  var match$2 = React.useState(function () {
+        
+      });
+  var setExporting = match$2[1];
+  var exporting = match$2[0];
+  var match$3 = React.useState(function () {
+        
+      });
+  var setOutcome = match$3[1];
+  var outcome = match$3[0];
+  var exportWhole = function (recording, kind) {
+    setExporting(function (param) {
+          return recording.uri;
+        });
+    setOutcome(function (param) {
+          
+        });
+    var run = async function () {
+      var said;
+      if (kind === "share") {
+        var message = await recorder.share(recording);
+        said = message.TAG === "Ok" ? (
+            message._0 ? t`Shared` : undefined
+          ) : message._0;
+      } else {
+        var message$1 = await recorder.save(recording);
+        said = message$1.TAG === "Ok" ? t`Saved to Photos` : message$1._0;
+      }
+      setExporting(function (param) {
+            
+          });
+      return setOutcome(function (param) {
+                  return Core__Option.map(said, (function (text) {
+                                return [
+                                        recording.uri,
+                                        text
+                                      ];
+                              }));
+                });
+    };
+    run();
+  };
+  var refresh = function () {
+    var run = async function () {
+      var recordings = await recorder.list();
+      return setFound(function (param) {
+                  return recordings;
+                });
+    };
+    run();
+  };
+  React.useEffect((function () {
+          refresh();
+          return (function () {
+                    Core__Option.forEach(pendingRef.current, (function (r) {
+                            recorder.delete([r]).then(onChanged);
+                          }));
+                  });
+        }), []);
+  var settle = function () {
+    Core__Option.forEach(pendingRef.current, (function (gone) {
+            pendingRef.current = undefined;
+            setPending(function (param) {
+                  
+                });
+            var run = async function () {
+              await recorder.delete([gone]);
+              refresh();
+              return onChanged();
+            };
+            run();
+          }));
+  };
+  React.useEffect((function () {
+          if (!Core__Option.isSome(pending)) {
+            return ;
+          }
+          var timer = setTimeout(settle, 4000);
+          return (function () {
+                    clearTimeout(timer);
+                  });
+        }), [pending]);
+  var shown = Core__Option.getOr(found, []).filter(function (r) {
+        return Core__Option.mapOr(pending, true, (function (gone) {
+                      return gone.uri !== r.uri;
+                    }));
+      });
+  var bytes = Core__Array.reduce(shown, 0, (function (sum, r) {
+          return sum + r.bytes;
+        }));
+  var tmp;
+  var exit = 0;
+  if (found !== undefined && shown.length === 0) {
+    tmp = JsxRuntime.jsx("p", {
+          children: t`No recordings. Record keeps each one here, whole, until you delete it.`,
+          className: "mt-6 border-2 border-dashed border-kiosk-border px-6 py-12 text-center text-kiosk-muted"
+        });
+  } else {
+    exit = 1;
+  }
+  if (exit === 1) {
+    tmp = JsxRuntime.jsx("ul", {
+          children: shown.map(function (recording) {
+                var made = new Date(recording.recordedAt).toLocaleDateString(undefined, {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit"
+                    });
+                var src = recording.poster;
+                var tmp;
+                var exit = 0;
+                if (exporting !== undefined && exporting === recording.uri) {
+                  tmp = t`Exporting the whole recording…`;
+                } else {
+                  exit = 1;
+                }
+                if (exit === 1) {
+                  tmp = outcome !== undefined && outcome[0] === recording.uri ? outcome[1] : formatBytes(recording.bytes);
+                }
+                return JsxRuntime.jsxs("li", {
+                            children: [
+                              JsxRuntime.jsxs("div", {
+                                    children: [
+                                      src !== undefined ? JsxRuntime.jsx("img", {
+                                              className: "h-full w-full object-cover",
+                                              alt: "",
+                                              src: src
+                                            }) : null,
+                                      JsxRuntime.jsx("span", {
+                                            children: recordedClock(recording.duration),
+                                            className: "absolute bottom-1 right-1 rounded bg-black/75 px-1.5 py-0.5 font-mono text-xs font-semibold"
+                                          })
+                                    ],
+                                    className: "relative aspect-video w-40 shrink-0 overflow-hidden bg-black"
+                                  }),
+                              JsxRuntime.jsxs("div", {
+                                    children: [
+                                      JsxRuntime.jsxs("div", {
+                                            children: [
+                                              JsxRuntime.jsx("p", {
+                                                    children: made,
+                                                    className: "truncate font-semibold"
+                                                  }),
+                                              JsxRuntime.jsx("p", {
+                                                    children: tmp,
+                                                    className: "text-sm text-kiosk-muted"
+                                                  })
+                                            ],
+                                            className: "min-w-0"
+                                          }),
+                                      JsxRuntime.jsxs("div", {
+                                            children: [
+                                              JsxRuntime.jsxs("button", {
+                                                    children: [
+                                                      JsxRuntime.jsx(LucideReact.Scissors, {
+                                                            size: 18,
+                                                            "aria-hidden": "true"
+                                                          }),
+                                                      recording.processed ? t`Edit` : t`Process`
+                                                    ],
+                                                    className: "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-kiosk-accent px-4 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark",
+                                                    type: "button",
+                                                    onClick: (function (param) {
+                                                        lock.guard(function () {
+                                                              onProcess(recording);
+                                                            });
+                                                      })
+                                                  }),
+                                              JsxRuntime.jsx("button", {
+                                                    children: JsxRuntime.jsx(LucideReact.Download, {
+                                                          size: 18,
+                                                          "aria-hidden": "true"
+                                                        }),
+                                                    "aria-label": t`Save the whole recording of ${made} to Photos`,
+                                                    className: "flex size-12 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-50",
+                                                    disabled: Core__Option.isSome(exporting),
+                                                    type: "button",
+                                                    onClick: (function (param) {
+                                                        exportWhole(recording, "save");
+                                                      })
+                                                  }),
+                                              JsxRuntime.jsx("button", {
+                                                    children: JsxRuntime.jsx(LucideReact.Share2, {
+                                                          size: 18,
+                                                          "aria-hidden": "true"
+                                                        }),
+                                                    "aria-label": t`Share the whole recording of ${made}`,
+                                                    className: "flex size-12 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95 disabled:opacity-50",
+                                                    disabled: Core__Option.isSome(exporting),
+                                                    type: "button",
+                                                    onClick: (function (param) {
+                                                        exportWhole(recording, "share");
+                                                      })
+                                                  }),
+                                              JsxRuntime.jsx("button", {
+                                                    children: JsxRuntime.jsx(LucideReact.Trash2, {
+                                                          size: 18,
+                                                          "aria-hidden": "true"
+                                                        }),
+                                                    "aria-label": t`Delete the recording of ${made}`,
+                                                    className: "flex size-12 items-center justify-center rounded-full bg-red-500/20 text-red-300 transition-transform duration-150 ease-out active:scale-95",
+                                                    type: "button",
+                                                    onClick: (function (param) {
+                                                        lock.guard(function () {
+                                                              settle();
+                                                              pendingRef.current = recording;
+                                                              setPending(function (param) {
+                                                                    return recording;
+                                                                  });
+                                                            });
+                                                      })
+                                                  })
+                                            ],
+                                            className: "flex gap-2"
+                                          })
+                                    ],
+                                    className: "flex min-w-0 flex-1 flex-col justify-between gap-2"
+                                  })
+                            ],
+                            className: "flex gap-4 border-2 border-kiosk-border bg-kiosk-surface p-3"
+                          }, recording.uri);
+              }),
+          className: "grid gap-4 md:grid-cols-2"
+        });
+  }
+  return JsxRuntime.jsxs("div", {
+              children: [
+                JsxRuntime.jsxs("header", {
+                      children: [
+                        JsxRuntime.jsx("button", {
+                              children: JsxRuntime.jsx(LucideReact.ArrowLeft, {
+                                    size: 24,
+                                    "aria-hidden": "true"
+                                  }),
+                              "aria-label": t`Back`,
+                              className: "flex size-14 shrink-0 items-center justify-center rounded-full bg-kiosk-raised text-white transition-transform duration-150 ease-out active:scale-95",
+                              type: "button",
+                              onClick: (function (param) {
+                                  var leave = async function () {
+                                    var gone = pendingRef.current;
+                                    if (gone !== undefined) {
+                                      pendingRef.current = undefined;
+                                      await recorder.delete([gone]);
+                                      onChanged();
+                                    }
+                                    return onBack();
+                                  };
+                                  leave();
+                                })
+                            }),
+                        JsxRuntime.jsxs("div", {
+                              children: [
+                                JsxRuntime.jsx("h1", {
+                                      children: t`Recordings`,
+                                      className: "text-2xl font-extrabold tracking-tight sm:text-3xl"
+                                    }),
+                                JsxRuntime.jsx("p", {
+                                      children: found !== undefined ? t`${formatBytes(bytes)} on this device · kept until you delete them` : t`Loading…`,
+                                      className: "mt-0.5 truncate text-sm text-kiosk-muted"
+                                    })
+                              ],
+                              className: "min-w-0"
+                            })
+                      ],
+                      className: "flex items-center gap-4 border-b border-kiosk-border px-4 py-4 sm:px-8"
+                    }),
+                JsxRuntime.jsx("div", {
+                      children: tmp,
+                      className: "min-h-0 flex-1 overflow-y-auto px-4 pb-32 pt-6 sm:px-8"
+                    }),
+                Core__Option.isSome(pending) ? JsxRuntime.jsxs("div", {
+                        children: [
+                          t`Recording deleted`,
+                          JsxRuntime.jsxs("button", {
+                                children: [
+                                  JsxRuntime.jsx(LucideReact.Undo2, {
+                                        size: 17,
+                                        "aria-hidden": "true"
+                                      }),
+                                  t`Undo`
+                                ],
+                                className: "flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-bold text-kiosk-bg transition-transform duration-150 ease-out active:scale-95",
+                                type: "button",
+                                onClick: (function (param) {
+                                    pendingRef.current = undefined;
+                                    setPending(function (param) {
+                                          
+                                        });
+                                  })
+                              })
+                        ],
+                        className: "absolute bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-full bg-kiosk-raised py-2 pl-5 pr-2 font-semibold text-white",
+                        role: "status"
+                      }) : null
+              ],
+              className: "relative flex h-dvh w-full flex-col overflow-hidden bg-kiosk-bg text-white"
+            });
+}
+
+var RecordingsScreen = {
+  make: Kiosk$RecordingsScreen
+};
+
+function Kiosk$VideoEditor(props) {
+  var onClose = props.onClose;
+  var initial = props.threshold;
+  var $$process = props.process;
+  var processed = props.processed;
+  var host = KioskHostContext.use();
+  var duration = Math.max(processed.duration, 0.001);
+  var match = React.useState(function () {
+        return clampMinHeat(initial);
+      });
+  var setThreshold = match[1];
+  var threshold = match[0];
+  var span = function (i) {
+    return Core__Option.map(processed.rallies[i], (function (r) {
+                  var match = r.keep;
+                  return [
+                          Math.max(match[0], 0),
+                          Math.min(match[1], duration)
+                        ];
+                }));
+  };
+  var match$1 = React.useState(function () {
+        return [];
+      });
+  var setTaps = match$1[1];
+  var taps = match$1[0];
+  var isKept = function (i) {
+    var match = taps.find(function (param) {
+          return param[0] === i;
+        });
+    if (match !== undefined) {
+      return match[1];
+    } else {
+      return Core__Option.mapOr(processed.rallies[i], false, (function (r) {
+                    return r.heat >= threshold;
+                  }));
+    }
+  };
+  var kept = processed.rallies.map(function (param, i) {
+          return i;
+        }).filter(isKept);
+  var shown = processed.rallies.map(function (r, i) {
+          return [
+                  i,
+                  r
+                ];
+        }).filter(function (param) {
+        if (param[1].heat >= threshold) {
+          return true;
+        } else {
+          return isKept(param[0]);
+        }
+      });
+  var match$2 = React.useState(function () {
+        
+      });
+  var setFocus = match$2[1];
+  var focus = match$2[0];
+  var match$3 = React.useState(function () {
+        return 0;
+      });
+  var setNow = match$3[1];
+  var now = match$3[0];
+  var match$4 = React.useState(function () {
+        return false;
+      });
+  var setPlaying = match$4[1];
+  var playing = match$4[0];
+  var match$5 = React.useState(function () {
+        
+      });
+  var setTrail = match$5[1];
+  var trail = match$5[0];
+  var fetching = React.useRef(false);
+  var match$6 = React.useState(function () {
+        return false;
+      });
+  var setMaking = match$6[1];
+  var making = match$6[0];
+  var match$7 = React.useState(function () {
+        
+      });
+  var setProblem = match$7[1];
+  var problem = match$7[0];
+  var match$8 = React.useState(function () {
+        
+      });
+  var setMade = match$8[1];
+  var made = match$8[0];
+  var videoRef = React.useRef(null);
+  var withVideo = function (f) {
+    Core__Option.forEach(Caml_option.nullable_to_opt(videoRef.current), f);
+  };
+  React.useEffect((function () {
+          if (!playing) {
+            return ;
+          }
+          var frame = {
+            contents: 0
+          };
+          var tick = function (param) {
+            withVideo(function (v) {
+                  var t = v.currentTime;
+                  var match = Core__Option.flatMap(focus, span);
+                  if (match !== undefined) {
+                    var start = match[0];
+                    if (t >= match[1] || t < start - 0.5) {
+                      v.currentTime = start;
+                      return setNow(function (param) {
+                                  return start;
+                                });
+                    }
+                    
+                  }
+                  setNow(function (param) {
+                        return t;
+                      });
+                });
+            frame.contents = requestAnimationFrame(tick);
+          };
+          frame.contents = requestAnimationFrame(tick);
+          return (function () {
+                    cancelAnimationFrame(frame.contents);
+                  });
+        }), [
+        playing,
+        focus
+      ]);
+  React.useEffect((function () {
+          var inside = trail !== undefined ? trail[0] <= now && now <= trail[1] - 2 : false;
+          if (Core__Option.isSome(focus) && !inside && !fetching.current) {
+            fetching.current = true;
+            var stretch_start = Math.max(0, now - 2);
+            var stretch_end = Math.min(duration, now + 20);
+            var stretch = {
+              start: stretch_start,
+              end: stretch_end
+            };
+            var run = async function () {
+              var got = await $$process.trail(stretch);
+              fetching.current = false;
+              return setTrail(function (param) {
+                          return [
+                                  stretch_start,
+                                  stretch_end,
+                                  got
+                                ];
+                        });
+            };
+            run();
+          }
+          
+        }), [now]);
+  var toggle = function (i) {
+    var next = !isKept(i);
+    setTaps(function (current) {
+          return current.filter(function (param) {
+                        return param[0] !== i;
+                      }).concat([[
+                        i,
+                        next
+                      ]]);
+        });
+  };
+  var total = Core__Array.reduce(kept, 0, (function (sum, i) {
+          return sum + Core__Option.mapOr(span(i), 0, (function (param) {
+                        return param[1] - param[0];
+                      }));
+        }));
+  var makeVideo = function () {
+    setMaking(function (param) {
+          return true;
+        });
+    setProblem(function (param) {
+          
+        });
+    var spans = Core__Array.filterMap(kept, (function (i) {
+            return Core__Option.map(span(i), (function (param) {
+                          return {
+                                  start: param[0],
+                                  end: param[1]
+                                };
+                        }));
+          }));
+    var run = async function () {
+      var clip = await $$process.slice(spans);
+      if (clip.TAG === "Ok") {
+        var clip$1 = clip._0;
+        withVideo(function (prim) {
+              prim.pause();
+            });
+        setMade(function (param) {
+              return clip$1;
+            });
+      } else {
+        var message = clip._0;
+        setProblem(function (param) {
+              return message;
+            });
+      }
+      return setMaking(function (param) {
+                  return false;
+                });
+    };
+    run();
+  };
+  var close = function () {
+    withVideo(function (prim) {
+          prim.pause();
+        });
+    $$process.close();
+    onClose();
+  };
+  var pct = function (t) {
+    return (Math.max(0, Math.min(1, t / duration)) * 100).toFixed(3) + "%";
+  };
+  var overall = function (t) {
+    return t / duration * 1000;
+  };
+  var y = function (h) {
+    return (40 - h * 36).toFixed(2);
+  };
+  var steps = processed.heat;
+  var line = steps.map(function (param, i) {
+          var h = param[1];
+          var next = Core__Option.mapOr(steps[i + 1 | 0], duration, (function (param) {
+                  return param[0];
+                }));
+          return "L " + overall(param[0]).toFixed(2) + " " + y(h) + " L " + overall(next).toFixed(2) + " " + y(h);
+        }).join(" ");
+  var heatArea = "M 0 40 " + line + " L 1000 40 Z";
+  var recent;
+  if (trail !== undefined) {
+    var analysis = trail[2];
+    if (analysis !== undefined) {
+      var start = trail[0];
+      recent = Core__Array.filterMap(analysis.paths, (function (path) {
+              var points = path.filter(function (p) {
+                    if (start + p.t >= now - 1.2) {
+                      return start + p.t <= now;
+                    } else {
+                      return false;
+                    }
+                  });
+              if (points.length >= 2) {
+                return points.map(function (p) {
+                              return p.x.toFixed(1) + "," + p.y.toFixed(1);
+                            }).join(" ");
+              }
+              
+            }));
+    } else {
+      recent = [];
+    }
+  } else {
+    recent = [];
+  }
+  var focused = Core__Option.flatMap(focus, (function (i) {
+          return Core__Option.map(processed.rallies[i], (function (r) {
+                        return [
+                                i,
+                                r
+                              ];
+                      }));
+        }));
+  var tmp;
+  if (problem !== undefined) {
+    tmp = problem;
+  } else {
+    var count = kept.length.toString();
+    var length = recordedClock(total);
+    tmp = kept.length === 1 ? t`1 rally · ${length}` : t`${count} rallies · ${length}`;
+  }
+  var match$9 = Core__Option.flatMap(focus, span);
+  var tmp$1;
+  var exit = 0;
+  if (focused !== undefined && match$9 !== undefined) {
+    var end = match$9[1];
+    var start$1 = match$9[0];
+    var i = focused[0];
+    tmp$1 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+          children: [
+            JsxRuntime.jsx("input", {
+                  "aria-label": t`Scrub the rally`,
+                  className: "min-w-0 flex-1 accent-[#ff6b3d]",
+                  max: end.toString(),
+                  min: start$1.toString(),
+                  step: 0.01,
+                  type: "range",
+                  value: Math.max(start$1, Math.min(end, now)).toString(),
+                  onChange: (function (e) {
+                      Core__Option.forEach(Core__Float.fromString(e.target.value), (function (t) {
+                              withVideo(function (v) {
+                                    v.currentTime = t;
+                                    setNow(function (param) {
+                                          return t;
+                                        });
+                                  });
+                            }));
+                    })
+                }),
+            JsxRuntime.jsx("span", {
+                  children: recordedClock(Math.max(0, now - start$1)) + " / " + recordedClock(end - start$1),
+                  className: "w-24 shrink-0 text-right font-mono text-sm tabular-nums"
+                }),
+            JsxRuntime.jsxs("button", {
+                  children: [
+                    isKept(i) ? JsxRuntime.jsx(LucideReact.Check, {
+                            size: 18,
+                            "aria-hidden": "true"
+                          }) : null,
+                    isKept(i) ? t`Rally ${(i + 1 | 0).toString()} kept` : t`Keep rally ${(i + 1 | 0).toString()}`
+                  ],
+                  "aria-pressed": isKept(i) ? "true" : "false",
+                  className: Core.cx("flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 font-bold transition-transform duration-150 ease-out active:scale-95", isKept(i) ? "bg-kiosk-accent text-kiosk-bg" : "bg-kiosk-raised text-white"),
+                  type: "button",
+                  onClick: (function (param) {
+                      toggle(i);
+                    })
+                }),
+            JsxRuntime.jsx("span", {
+                  children: focused[1].heat.toString(),
+                  className: "sr-only"
+                })
+          ]
+        });
+  } else {
+    exit = 1;
+  }
+  if (exit === 1) {
+    tmp$1 = JsxRuntime.jsx("p", {
+          children: t`Tap a rally on the heat graph to play it and keep it.`,
+          className: "min-w-0 flex-1 truncate text-sm text-kiosk-muted"
+        });
+  }
+  var tmp$2;
+  if (shown.length === 0) {
+    var heat = (Math.round(threshold * 100) | 0).toString();
+    tmp$2 = JsxRuntime.jsx("p", {
+          children: t`No rally reaches heat ${heat}: lower Hot from to see more.`,
+          className: "sticky left-0 top-2 inline-block px-3 text-sm text-kiosk-muted"
+        });
+  } else {
+    tmp$2 = null;
+  }
+  return JsxRuntime.jsxs("div", {
+              children: [
+                JsxRuntime.jsxs("header", {
+                      children: [
+                        JsxRuntime.jsx("button", {
+                              children: JsxRuntime.jsx(LucideReact.ArrowLeft, {
+                                    size: 22,
+                                    "aria-hidden": "true"
+                                  }),
+                              "aria-label": t`Back`,
+                              className: "flex size-12 shrink-0 items-center justify-center rounded-full bg-kiosk-raised transition-transform duration-150 ease-out active:scale-95",
+                              type: "button",
+                              onClick: (function (param) {
+                                  close();
+                                })
+                            }),
+                        JsxRuntime.jsxs("div", {
+                              children: [
+                                JsxRuntime.jsx("h1", {
+                                      children: t`Pick the rallies`,
+                                      className: "truncate text-lg font-extrabold"
+                                    }),
+                                JsxRuntime.jsx("p", {
+                                      children: tmp,
+                                      className: Core.cx("truncate text-sm", Core__Option.isSome(problem) ? "text-red-300" : "text-kiosk-muted"),
+                                      role: "status"
+                                    })
+                              ],
+                              className: "min-w-0 flex-1"
+                            }),
+                        JsxRuntime.jsxs("label", {
+                              children: [
+                                JsxRuntime.jsx("span", {
+                                      children: t`Hot from`,
+                                      className: "hidden sm:inline"
+                                    }),
+                                JsxRuntime.jsx("input", {
+                                      "aria-label": t`Hot from`,
+                                      "aria-valuetext": threshold === 0 ? t`All rallies` : (Math.round(threshold * 100) | 0).toString(),
+                                      className: "w-28 accent-[#ff6b3d] sm:w-40",
+                                      max: (0.95).toString(),
+                                      min: "0",
+                                      step: 0.05,
+                                      type: "range",
+                                      value: threshold.toString(),
+                                      onChange: (function (e) {
+                                          Core__Option.forEach(Core__Float.fromString(e.target.value), (function (v) {
+                                                  setThreshold(function (param) {
+                                                        return Math.min(0.95, Math.max(0, Math.round(v * 20) / 20));
+                                                      });
+                                                }));
+                                        })
+                                    }),
+                                JsxRuntime.jsx("span", {
+                                      children: threshold === 0 ? t`All` : (Math.round(threshold * 100) | 0).toString(),
+                                      className: "w-7 font-mono tabular-nums"
+                                    })
+                              ],
+                              className: "flex shrink-0 items-center gap-2 text-sm font-semibold"
+                            }),
+                        JsxRuntime.jsxs("button", {
+                              children: [
+                                JsxRuntime.jsx(LucideReact.Scissors, {
+                                      size: 18,
+                                      "aria-hidden": "true"
+                                    }),
+                                making ? t`Making…` : t`Make video`
+                              ],
+                              className: "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-kiosk-accent px-5 font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark disabled:opacity-50",
+                              disabled: making || kept.length === 0,
+                              type: "button",
+                              onClick: (function (param) {
+                                  makeVideo();
+                                })
+                            })
+                      ],
+                      className: "flex h-16 shrink-0 items-center gap-3 border-b border-kiosk-border px-3 sm:px-6"
+                    }),
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("video", {
+                              ref: Caml_option.some(videoRef),
+                              className: "absolute inset-0 h-full w-full object-contain",
+                              playsInline: true,
+                              preload: "metadata",
+                              src: processed.url,
+                              onPause: (function (param) {
+                                  setPlaying(function (param) {
+                                        return false;
+                                      });
+                                }),
+                              onPlay: (function (param) {
+                                  setPlaying(function (param) {
+                                        return true;
+                                      });
+                                })
+                            }),
+                        JsxRuntime.jsx("svg", {
+                              children: recent.map(function (points, i) {
+                                    return JsxRuntime.jsx("polyline", {
+                                                fill: "none",
+                                                points: points,
+                                                stroke: "#d4ff3a",
+                                                strokeLinecap: "round",
+                                                strokeLinejoin: "round",
+                                                strokeOpacity: "0.85",
+                                                strokeWidth: Math.max(3, processed.width / 320).toString()
+                                              }, i.toString());
+                                  }),
+                              className: "pointer-events-none absolute inset-0 h-full w-full",
+                              preserveAspectRatio: "xMidYMid meet",
+                              viewBox: "0 0 " + processed.width.toString() + " " + processed.height.toString()
+                            })
+                      ],
+                      className: "relative min-h-0 flex-1 bg-black"
+                    }),
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("button", {
+                              children: playing ? JsxRuntime.jsx(LucideReact.Pause, {
+                                      size: 20,
+                                      "aria-hidden": "true"
+                                    }) : JsxRuntime.jsx(LucideReact.Play, {
+                                      size: 20,
+                                      className: "fill-current",
+                                      "aria-hidden": "true"
+                                    }),
+                              "aria-label": playing ? t`Pause` : t`Play`,
+                              className: "flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-kiosk-bg transition-transform duration-150 ease-out active:scale-95 disabled:opacity-30",
+                              disabled: Core__Option.isNone(focus),
+                              type: "button",
+                              onClick: (function (param) {
+                                  withVideo(function (v) {
+                                        if (playing) {
+                                          v.pause();
+                                        } else {
+                                          v.play();
+                                        }
+                                      });
+                                })
+                            }),
+                        tmp$1
+                      ],
+                      className: "flex h-16 shrink-0 items-center gap-3 border-t border-kiosk-border px-3 sm:px-6"
+                    }),
+                JsxRuntime.jsx("div", {
+                      children: JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsxs("svg", {
+                                    children: [
+                                      Core__Array.filterMap(kept, (function (i) {
+                                              return Core__Option.map(span(i), (function (param) {
+                                                            var start = param[0];
+                                                            return JsxRuntime.jsx("rect", {
+                                                                        height: "40",
+                                                                        width: Math.max(overall(param[1]) - overall(start), 0.5).toString(),
+                                                                        fill: "#d4ff3a",
+                                                                        fillOpacity: "0.25",
+                                                                        x: overall(start).toString(),
+                                                                        y: "0"
+                                                                      }, i.toString());
+                                                          }));
+                                            })),
+                                      JsxRuntime.jsx("path", {
+                                            d: heatArea,
+                                            fill: "#ff6b3d",
+                                            fillOpacity: "0.7"
+                                          }),
+                                      threshold > 0 ? JsxRuntime.jsx("line", {
+                                              stroke: "#ffffff",
+                                              strokeDasharray: "4 4",
+                                              strokeOpacity: "0.55",
+                                              strokeWidth: "1",
+                                              vectorEffect: "non-scaling-stroke",
+                                              x1: "0",
+                                              x2: "1000",
+                                              y1: (40 - threshold * 36).toString(),
+                                              y2: (40 - threshold * 36).toString()
+                                            }) : null,
+                                      Core__Option.isSome(focus) ? JsxRuntime.jsx("line", {
+                                              stroke: "#ffffff",
+                                              strokeWidth: "2",
+                                              vectorEffect: "non-scaling-stroke",
+                                              x1: overall(now).toString(),
+                                              x2: overall(now).toString(),
+                                              y1: "0",
+                                              y2: "40"
+                                            }) : null
+                                    ],
+                                    className: "absolute inset-x-0 bottom-5 h-14 w-full",
+                                    preserveAspectRatio: "none",
+                                    viewBox: "0 0 1000 40"
+                                  }),
+                              shown.map(function (param) {
+                                    var r = param[1];
+                                    var i = param[0];
+                                    var heat = (Math.round(r.heat * 100) | 0).toString();
+                                    var at = recordedClock(r.start);
+                                    var number = (i + 1 | 0).toString();
+                                    return JsxRuntime.jsxs("button", {
+                                                children: [
+                                                  isKept(i) ? JsxRuntime.jsx(LucideReact.Check, {
+                                                          size: 14,
+                                                          "aria-hidden": "true"
+                                                        }) : null,
+                                                  heat
+                                                ],
+                                                "aria-label": t`Rally ${number} at ${at}, heat ${heat}`,
+                                                "aria-pressed": isKept(i) ? "true" : "false",
+                                                className: Core.cx("absolute top-1 flex h-9 min-w-11 -translate-x-1/2 items-center justify-center gap-1 rounded-full px-2 font-mono text-sm font-bold transition-transform duration-150 ease-out active:scale-95", isKept(i) ? "bg-kiosk-accent text-kiosk-bg" : "bg-kiosk-raised text-white", Caml_obj.equal(focus, i) ? "ring-2 ring-white" : ""),
+                                                style: {
+                                                  left: pct((r.start + r.end) / 2)
+                                                },
+                                                type: "button",
+                                                onClick: (function (param) {
+                                                    if (Caml_obj.equal(focus, i)) {
+                                                      return toggle(i);
+                                                    } else {
+                                                      setFocus(function (param) {
+                                                            return i;
+                                                          });
+                                                      if (!isKept(i)) {
+                                                        toggle(i);
+                                                      }
+                                                      return Core__Option.forEach(span(i), (function (param) {
+                                                                    var start = param[0];
+                                                                    withVideo(function (v) {
+                                                                          v.currentTime = start;
+                                                                          setNow(function (param) {
+                                                                                return start;
+                                                                              });
+                                                                          v.play();
+                                                                        });
+                                                                  }));
+                                                    }
+                                                  })
+                                              }, "rally-" + number);
+                                  }),
+                              tmp$2,
+                              JsxRuntime.jsx("span", {
+                                    children: "0:00",
+                                    className: "absolute bottom-0.5 left-2 font-mono text-xs text-kiosk-muted"
+                                  }),
+                              JsxRuntime.jsx("span", {
+                                    children: recordedClock(duration),
+                                    className: "absolute bottom-0.5 right-2 font-mono text-xs text-kiosk-muted"
+                                  })
+                            ],
+                            className: "relative h-full min-w-full",
+                            style: {
+                              width: "max(100%, " + (duration * 4).toFixed(0) + "px)"
+                            }
+                          }),
+                      className: "h-28 shrink-0 overflow-x-auto overflow-y-hidden border-t border-kiosk-border pb-[env(safe-area-inset-bottom,0px)]"
+                    }),
+                made !== undefined ? JsxRuntime.jsx("div", {
+                        children: JsxRuntime.jsx(Kiosk$Cover, {
+                              label: t`Processed video`,
+                              children: (function (close$p) {
+                                  var letGo = function () {
+                                    close$p(function () {
+                                          host.release(made);
+                                          setMade(function (param) {
+                                                
+                                              });
+                                        });
+                                  };
+                                  return JsxRuntime.jsx(Kiosk$ClipPlaybackScreen, {
+                                              clip: made,
+                                              auto: false,
+                                              onDelete: letGo,
+                                              onDone: letGo
+                                            });
+                                })
+                            }, "made:" + made.url),
+                        className: "fixed inset-0 z-[70]"
+                      }) : null
+              ],
+              className: "flex h-dvh w-full select-none flex-col overflow-hidden bg-kiosk-bg text-white"
+            });
+}
+
+var VideoEditor = {
+  pxPerSecond: 4,
+  trailTail: 1.2,
+  make: Kiosk$VideoEditor
+};
+
+function Kiosk$ProcessPanel(props) {
+  var note = props.note;
+  var onCancel = props.onCancel;
+  var onCourt = props.onCourt;
+  var onProcess = props.onProcess;
+  return JsxRuntime.jsx("div", {
+              children: JsxRuntime.jsxs("section", {
+                    children: [
+                      JsxRuntime.jsx("h2", {
+                            children: t`Process this video`,
+                            className: "text-2xl font-extrabold text-white"
+                          }),
+                      JsxRuntime.jsx("p", {
+                            children: t`It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch.`,
+                            className: "mt-1 text-sm text-kiosk-muted"
+                          }),
+                      note !== undefined ? JsxRuntime.jsx("p", {
+                              children: Caml_option.valFromOption(note),
+                              className: "mt-2 text-sm font-semibold text-white"
+                            }) : null,
+                      JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsxs("button", {
+                                    children: [
+                                      JsxRuntime.jsx(LucideReact.Scissors, {
+                                            size: 20,
+                                            "aria-hidden": "true"
+                                          }),
+                                      t`Process video`
+                                    ],
+                                    className: "flex min-h-14 flex-1 items-center justify-center gap-3 rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-6 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        onProcess();
+                                      })
+                                  }),
+                              JsxRuntime.jsx("button", {
+                                    children: t`Court`,
+                                    className: "flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        onCourt();
+                                      })
+                                  }),
+                              JsxRuntime.jsx("button", {
+                                    children: t`Cancel`,
+                                    className: "flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        onCancel();
+                                      })
+                                  })
+                            ],
+                            className: "mt-6 flex flex-col gap-3 sm:flex-row"
+                          })
+                    ],
+                    "aria-label": t`Process this video`,
+                    "aria-modal": true,
+                    className: "max-h-full w-full max-w-lg overflow-y-auto rounded-[28px] border border-white/15 bg-black/90 p-5 backdrop-blur-xl sm:p-6",
+                    role: "dialog"
+                  }),
+              className: "fixed inset-0 z-40 flex items-end justify-center bg-black/55 p-4 sm:items-center"
+            });
+}
+
+var ProcessPanel = {
+  make: Kiosk$ProcessPanel
+};
+
+function Kiosk$ProcessingScreen(props) {
+  var onDone = props.onDone;
+  var onCancel = props.onCancel;
+  var state = props.state;
+  var tmp;
+  if (state.TAG === "Running") {
+    var stage = state._0;
+    var fraction;
+    fraction = typeof stage !== "object" ? 1 : stage.done;
+    var percentDone = (fraction * 100).toFixed(0);
+    var tmp$1;
+    tmp$1 = typeof stage !== "object" ? t`Finding the rallies…` : t`Finding the ball: ${percentDone}%`;
+    tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+          children: [
+            JsxRuntime.jsx("h1", {
+                  children: t`Processing video`,
+                  className: "mt-2 text-3xl font-bold sm:text-4xl"
+                }),
+            JsxRuntime.jsx("div", {
+                  children: JsxRuntime.jsx("div", {
+                        className: "h-full rounded-full bg-kiosk-accent transition-[width] duration-300 ease-out",
+                        style: {
+                          width: percentDone + "%"
+                        }
+                      }),
+                  "aria-valuemax": 100,
+                  "aria-valuemin": 0,
+                  "aria-valuenow": fraction * 100,
+                  className: "mt-6 h-3 w-full overflow-hidden rounded-full bg-white/10",
+                  role: "progressbar"
+                }),
+            JsxRuntime.jsx("p", {
+                  children: tmp$1,
+                  className: "mt-3 text-lg font-semibold"
+                }),
+            JsxRuntime.jsx("p", {
+                  children: t`Keep Pickle Tails open: processing pauses while it is in the background.`,
+                  className: "mt-2 text-sm text-kiosk-muted"
+                }),
+            JsxRuntime.jsx("button", {
+                  children: t`Cancel`,
+                  className: "mt-8 flex min-h-14 items-center justify-center rounded-full border-2 border-white/30 bg-white/5 px-8 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10",
+                  type: "button",
+                  onClick: (function (param) {
+                      onCancel();
+                    })
+                })
+          ]
+        });
+  } else {
+    tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+          children: [
+            JsxRuntime.jsx("h1", {
+                  children: t`The video could not be processed`,
+                  className: "mt-2 text-3xl font-bold sm:text-4xl"
+                }),
+            JsxRuntime.jsx("p", {
+                  children: state._0,
+                  className: "mt-4 text-base text-white/80"
+                }),
+            JsxRuntime.jsx("button", {
+                  children: t`Done`,
+                  className: "mt-8 flex min-h-14 items-center justify-center rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-8 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark",
+                  type: "button",
+                  onClick: (function (param) {
+                      onDone();
+                    })
+                })
+          ]
+        });
+  }
+  return JsxRuntime.jsx("section", {
+              children: JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsx("p", {
+                            children: "PICKLE TAILS",
+                            className: "text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"
+                          }),
+                      tmp
+                    ],
+                    className: "w-full max-w-xl"
+                  }),
+              "aria-label": t`Processing video`,
+              "aria-modal": true,
+              className: "fixed inset-0 z-[70] flex items-center justify-center bg-gradient-to-b from-[#141414] to-[#050505] px-6 text-white",
+              role: "dialog"
+            });
+}
+
+var ProcessingScreen = {
+  make: Kiosk$ProcessingScreen
 };
 
 function Kiosk$BasicStart$Feature(props) {
+  var __beta = props.beta;
+  var beta = __beta !== undefined ? __beta : false;
   return JsxRuntime.jsxs("li", {
               children: [
                 JsxRuntime.jsx("span", {
                       children: props.icon,
-                      className: "flex w-7 shrink-0 justify-center text-kiosk-accent"
+                      className: "shrink-0 text-kiosk-accent"
                     }),
-                JsxRuntime.jsxs("span", {
-                      children: [
-                        JsxRuntime.jsx("span", {
-                              children: props.title,
-                              className: "block text-lg font-semibold text-white"
-                            }),
-                        JsxRuntime.jsx("span", {
-                              children: props.detail,
-                              className: "block text-sm text-kiosk-muted"
-                            })
-                      ]
-                    })
+                JsxRuntime.jsx("span", {
+                      children: props.label,
+                      className: "whitespace-nowrap"
+                    }),
+                beta ? JsxRuntime.jsx("span", {
+                        children: t`Beta`,
+                        className: "rounded-full border border-kiosk-border px-2 py-0.5 text-[11px] font-semibold text-kiosk-muted"
+                      }) : null
               ],
-              className: "flex items-center gap-4"
+              className: "flex items-center gap-3 text-[15px] font-medium"
             });
 }
 
@@ -8518,12 +10590,81 @@ var Feature = {
   make: Kiosk$BasicStart$Feature
 };
 
+function Kiosk$BasicStart$Tile(props) {
+  var onClick = props.onClick;
+  var disabled = props.disabled;
+  var __wide = props.wide;
+  var meta = props.meta;
+  var label = props.label;
+  var icon = props.icon;
+  var wide = __wide !== undefined ? __wide : false;
+  var meta$1 = function (className) {
+    return Core__Option.mapOr(meta, null, (function (meta) {
+                  return JsxRuntime.jsx("span", {
+                              children: meta,
+                              className: Core.cx("whitespace-nowrap font-mono text-xs font-semibold", className)
+                            });
+                }));
+  };
+  if (wide) {
+    return JsxRuntime.jsxs("button", {
+                children: [
+                  icon,
+                  JsxRuntime.jsx("span", {
+                        children: label,
+                        className: "flex-1"
+                      }),
+                  meta$1("text-kiosk-muted")
+                ],
+                className: "col-span-2 flex min-h-14 items-center gap-3 rounded-2xl border border-kiosk-border bg-kiosk-surface px-4 text-left text-[15px] font-bold transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-raised disabled:opacity-60",
+                disabled: disabled,
+                type: "button",
+                onClick: (function (param) {
+                    onClick();
+                  })
+              });
+  } else {
+    return JsxRuntime.jsxs("button", {
+                children: [
+                  JsxRuntime.jsxs("span", {
+                        children: [
+                          JsxRuntime.jsx("span", {
+                                children: icon,
+                                className: "text-white"
+                              }),
+                          meta$1("")
+                        ],
+                        className: "flex items-center justify-between gap-2 text-kiosk-muted"
+                      }),
+                  JsxRuntime.jsx("span", {
+                        children: label,
+                        className: "truncate text-[15px] font-bold"
+                      })
+                ],
+                className: "flex min-h-[68px] min-w-0 flex-col justify-between gap-2 rounded-2xl border border-kiosk-border bg-kiosk-surface p-3 text-left transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-raised disabled:opacity-60",
+                disabled: disabled,
+                type: "button",
+                onClick: (function (param) {
+                    onClick();
+                  })
+              });
+  }
+}
+
+var Tile = {
+  make: Kiosk$BasicStart$Tile
+};
+
 function Kiosk$BasicStart(props) {
+  var __refresh = props.refresh;
+  var onOpenRecordings = props.onOpenRecordings;
+  var onRecord = props.onRecord;
+  var onProcessVideo = props.onProcessVideo;
   var onOpenLibrary = props.onOpenLibrary;
-  var onToggleAutoRallies = props.onToggleAutoRallies;
   var onOpenSettings = props.onOpenSettings;
   var onStartVideo = props.onStartVideo;
   var onStart = props.onStart;
+  var refresh = __refresh !== undefined ? __refresh : 0;
   var host = KioskHostContext.use();
   var lock = React.useContext(context);
   var match = React.useState(function () {
@@ -8532,15 +10673,24 @@ function Kiosk$BasicStart(props) {
   var setHealth = match[1];
   var health = match[0];
   var match$1 = React.useState(function () {
-        return false;
-      });
-  var setStarting = match$1[1];
-  var starting = match$1[0];
-  var match$2 = React.useState(function () {
         
       });
-  var setKept = match$2[1];
-  var kept = match$2[0];
+  var setAppVersion = match$1[1];
+  var appVersion = match$1[0];
+  var match$2 = React.useState(function () {
+        return false;
+      });
+  var setStarting = match$2[1];
+  var starting = match$2[0];
+  var match$3 = React.useState(function () {
+        
+      });
+  var setKept = match$3[1];
+  var match$4 = React.useState(function () {
+        
+      });
+  var setWaiting = match$4[1];
+  var waiting = match$4[0];
   React.useEffect((function () {
           var cancelled = {
             contents: false
@@ -8555,6 +10705,30 @@ function Kiosk$BasicStart(props) {
             
           };
           run();
+          Core__Option.forEach(host.app, (function (app) {
+                  var read = async function () {
+                    var match = await app.info();
+                    if (match === undefined) {
+                      return ;
+                    }
+                    if (cancelled.contents) {
+                      return ;
+                    }
+                    var version = match.version;
+                    return setAppVersion(function (param) {
+                                return version;
+                              });
+                  };
+                  read();
+                }));
+          return (function () {
+                    cancelled.contents = true;
+                  });
+        }), []);
+  React.useEffect((function () {
+          var cancelled = {
+            contents: false
+          };
           var list = async function (library) {
             var match = await library.list();
             if (cancelled.contents) {
@@ -8572,10 +10746,27 @@ function Kiosk$BasicStart(props) {
           Core__Option.forEach(host.library, (function (library) {
                   list(library);
                 }));
+          var recordings = async function (recorder) {
+            var found = await recorder.list();
+            if (!cancelled.contents) {
+              return setWaiting(function (param) {
+                          return [
+                                  found.length,
+                                  Core__Array.reduce(found, 0, (function (sum, r) {
+                                          return sum + r.bytes;
+                                        }))
+                                ];
+                        });
+            }
+            
+          };
+          Core__Option.forEach(host.recorder, (function (recorder) {
+                  recordings(recorder);
+                }));
           return (function () {
                     cancelled.contents = true;
                   });
-        }), []);
+        }), [refresh]);
   var start = function () {
     setStarting(function (param) {
           return true;
@@ -8588,210 +10779,286 @@ function Kiosk$BasicStart(props) {
     };
     run();
   };
-  var pick = host.pickVideo;
-  var tmp;
-  if (kept !== undefined) {
-    var count = kept[0];
-    tmp = JsxRuntime.jsxs("button", {
-          children: [
-            JsxRuntime.jsx(LucideReact.Film, {
-                  size: 20,
-                  "aria-hidden": "true"
-                }),
-            t`Saved clips`,
-            count > 0 ? JsxRuntime.jsx("span", {
-                    children: count.toString() + " · " + formatBytes(kept[1]),
-                    className: "font-semibold text-kiosk-muted"
-                  }) : null
-          ],
-          className: "flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60",
-          disabled: starting,
-          type: "button",
-          onClick: (function (param) {
-              onOpenLibrary();
-            })
-        });
-  } else {
-    tmp = null;
-  }
-  var tmp$1;
+  var startVideo = function (pick, open_Opt) {
+    var open_ = open_Opt !== undefined ? open_Opt : onStartVideo;
+    var run = async function () {
+      var video = await pick();
+      if (video !== undefined) {
+        setStarting(function (param) {
+              return true;
+            });
+        await open_(video);
+        return setStarting(function (param) {
+                    return false;
+                  });
+      }
+      
+    };
+    run();
+  };
+  var counted = function (param) {
+    return param[0].toString() + " · " + formatBytes(param[1]);
+  };
+  var match$5;
   if (health !== undefined) {
-    var court = health.court;
-    var service = health.service;
-    var tmp$2;
-    tmp$2 = typeof court !== "object" ? (
-        court === "NoCourt" ? JsxRuntime.jsx(Kiosk$BasicStart$StatusLine, {
-                tone: "Warn",
-                children: t`Court not set up — the session opens Court setup first`
-              }) : null
-      ) : JsxRuntime.jsx(Kiosk$BasicStart$StatusLine, {
-            tone: "Good",
-            children: t`Court calibrated (${court.width.toString()}x${court.height.toString()})`
-          });
-    var tmp$3;
-    if (service.TAG === "Ok") {
-      var match$3 = service._0;
-      tmp$3 = JsxRuntime.jsx(Kiosk$BasicStart$StatusLine, {
-            tone: "Good",
-            children: Core__Array.filterMap([
-                    t`Tracker online`,
-                    Core__Option.map(match$3.version, (function (v) {
-                            return "v" + v;
-                          })),
-                    match$3.devAttest ? t`dev attestation` : undefined
-                  ], (function (part) {
-                      return part;
-                    })).join(" · ")
-          });
+    var match$6 = health.service;
+    if (match$6.TAG === "Ok") {
+      var match$7 = match$6._0;
+      match$5 = [
+        "bg-kiosk-accent",
+        Core__Array.filterMap([
+                t`Tracker online`,
+                Core__Option.map(Core__Option.orElse(appVersion, match$7.version), (function (v) {
+                        return "v" + v;
+                      })),
+                match$7.devAttest ? t`dev attestation` : undefined
+              ], (function (part) {
+                  return part;
+                })).join(" · ")
+      ];
     } else {
-      tmp$3 = JsxRuntime.jsx(Kiosk$BasicStart$StatusLine, {
-            tone: "Bad",
-            children: t`Tracker offline — ${service._0}`
-          });
+      match$5 = [
+        "bg-red-400",
+        Core__Array.filterMap([
+                t`Tracker offline`,
+                Core__Option.map(appVersion, (function (v) {
+                        return "v" + v;
+                      }))
+              ], (function (part) {
+                  return part;
+                })).join(" · ")
+      ];
     }
-    tmp$1 = JsxRuntime.jsxs(JsxRuntime.Fragment, {
-          children: [
-            tmp$2,
-            tmp$3
-          ]
-        });
   } else {
-    tmp$1 = JsxRuntime.jsx(Kiosk$BasicStart$StatusLine, {
-          tone: "Pending",
-          children: t`Checking tracker…`
-        });
+    match$5 = [
+      "bg-kiosk-muted",
+      t`Checking tracker…`
+    ];
   }
-  return JsxRuntime.jsxs("div", {
-              children: [
-                JsxRuntime.jsxs("div", {
-                      children: [
-                        JsxRuntime.jsxs("div", {
-                              children: [
-                                JsxRuntime.jsx("p", {
-                                      children: "PICKLE TAILS",
-                                      className: "text-sm font-extrabold tracking-[0.3em] text-kiosk-accent"
-                                    }),
-                                JsxRuntime.jsx("h1", {
-                                      children: t`Courtside Kiosk`,
-                                      className: "mt-2 text-4xl font-bold sm:text-5xl"
-                                    })
-                              ]
-                            }),
-                        JsxRuntime.jsx("button", {
-                              children: JsxRuntime.jsx(LucideReact.Settings, {
-                                    size: 24,
+  var offline;
+  if (health !== undefined) {
+    var reason = health.service;
+    offline = reason.TAG === "Ok" ? undefined : reason._0;
+  } else {
+    offline = undefined;
+  }
+  var match$8 = host.recorder;
+  var match$9 = host.videoProcess;
+  var match$10 = host.pickVideo;
+  var match$11 = host.videoProcess;
+  var tiles = Core__Array.filterMap([
+        match$8 !== undefined && match$9 !== undefined ? Caml_option.some(JsxRuntime.jsxs("div", {
+                    children: [
+                      JsxRuntime.jsxs("button", {
+                            children: [
+                              JsxRuntime.jsx(LucideReact.Video, {
+                                    size: 20,
                                     "aria-hidden": "true"
                                   }),
-                              "aria-label": t`Open kiosk settings`,
-                              className: "flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/20",
-                              type: "button",
-                              onClick: (function (param) {
-                                  onOpenSettings();
-                                })
-                            })
-                      ],
-                      className: "flex items-start justify-between gap-4"
-                    }),
-                JsxRuntime.jsxs("ul", {
-                      children: [
-                        JsxRuntime.jsx(Kiosk$BasicStart$Feature, {
-                              icon: JsxRuntime.jsx(LucideReact.Film, {
-                                    size: 22,
-                                    "aria-hidden": "true"
-                                  }),
-                              title: t`Rally clips`,
-                              detail: t`The last 20 seconds, saved with one tap.`
-                            }),
-                        JsxRuntime.jsx(Kiosk$BasicStart$Feature, {
-                              icon: JsxRuntime.jsx(LucideReact.ScanLine, {
-                                    size: 22,
-                                    "aria-hidden": "true"
-                                  }),
-                              title: t`Challenge`,
-                              detail: t`Was it in? The last 8 seconds with every bounce marked.`
-                            })
-                      ],
-                      className: "mt-8 grid max-w-xl gap-4"
-                    }),
-                JsxRuntime.jsx("div", {
-                      children: JsxRuntime.jsx(Kiosk$AutoRalliesSwitch, {
-                            rules: props.autoRallies,
-                            onToggle: (function () {
-                                lock.guard(onToggleAutoRallies);
+                              t`Record`
+                            ],
+                            className: "flex flex-1 items-center gap-3 px-4 text-left text-[15px] font-bold transition-[background-color] duration-150 ease-out active:bg-kiosk-raised disabled:opacity-60",
+                            disabled: starting,
+                            type: "button",
+                            onClick: (function (param) {
+                                lock.guard(onRecord);
                               })
                           }),
-                      className: "mt-6 max-w-xl"
+                      JsxRuntime.jsx("span", {
+                            "aria-hidden": true,
+                            className: "my-2.5 w-px bg-kiosk-border"
+                          }),
+                      JsxRuntime.jsxs("button", {
+                            children: [
+                              JsxRuntime.jsx(LucideReact.ListVideo, {
+                                    size: 18,
+                                    className: "shrink-0 text-kiosk-muted",
+                                    "aria-hidden": "true"
+                                  }),
+                              JsxRuntime.jsxs("span", {
+                                    children: [
+                                      JsxRuntime.jsx("span", {
+                                            children: t`Recordings`,
+                                            className: "block whitespace-nowrap text-sm font-bold"
+                                          }),
+                                      JsxRuntime.jsx("span", {
+                                            children: waiting !== undefined ? (
+                                                waiting[0] > 0 ? counted(waiting) : t`None yet`
+                                              ) : t`None yet`,
+                                            className: "block whitespace-nowrap font-mono text-[11px] font-semibold text-kiosk-muted"
+                                          })
+                                    ],
+                                    className: "min-w-0"
+                                  })
+                            ],
+                            className: "flex flex-1 items-center gap-2.5 px-4 text-left transition-[background-color] duration-150 ease-out active:bg-kiosk-raised disabled:opacity-60",
+                            disabled: starting,
+                            type: "button",
+                            onClick: (function (param) {
+                                onOpenRecordings();
+                              })
+                          })
+                    ],
+                    className: "col-span-2 flex min-h-14 overflow-hidden rounded-2xl border border-kiosk-border bg-kiosk-surface"
+                  }, "record")) : undefined,
+        Core__Option.map(host.pickVideo, (function (pick) {
+                return JsxRuntime.jsx(Kiosk$BasicStart$Tile, {
+                            icon: JsxRuntime.jsx(LucideReact.Images, {
+                                  size: 20,
+                                  "aria-hidden": "true"
+                                }),
+                            label: t`Play a saved video`,
+                            disabled: starting,
+                            onClick: (function () {
+                                lock.guard(function () {
+                                      startVideo(pick, undefined);
+                                    });
+                              })
+                          }, "play");
+              })),
+        match$10 !== undefined && match$11 !== undefined ? Caml_option.some(JsxRuntime.jsx(Kiosk$BasicStart$Tile, {
+                    icon: JsxRuntime.jsx(LucideReact.Scissors, {
+                          size: 20,
+                          "aria-hidden": "true"
+                        }),
+                    label: t`Process a video`,
+                    disabled: starting,
+                    onClick: (function () {
+                        lock.guard(function () {
+                              startVideo(match$10, onProcessVideo);
+                            });
+                      })
+                  }, "process")) : undefined,
+        Core__Option.map(match$3[0], (function (kept) {
+                return JsxRuntime.jsx(Kiosk$BasicStart$Tile, {
+                            icon: JsxRuntime.jsx(LucideReact.Film, {
+                                  size: 20,
+                                  "aria-hidden": "true"
+                                }),
+                            label: t`Saved clips`,
+                            meta: kept[0] > 0 ? counted(kept) : t`None yet`,
+                            wide: true,
+                            disabled: starting,
+                            onClick: onOpenLibrary
+                          }, "clips");
+              }))
+      ], (function (tile) {
+          return tile;
+        }));
+  return JsxRuntime.jsxs("main", {
+              children: [
+                JsxRuntime.jsxs("header", {
+                      children: [
+                        JsxRuntime.jsx("h1", {
+                              children: "Pickle Tails",
+                              className: "text-xl font-extrabold tracking-tight text-kiosk-accent"
+                            }),
+                        JsxRuntime.jsxs("div", {
+                              children: [
+                                JsxRuntime.jsxs("span", {
+                                      children: [
+                                        JsxRuntime.jsx("span", {
+                                              className: Core.cx("h-2 w-2 rounded-full", match$5[0])
+                                            }),
+                                        match$5[1]
+                                      ],
+                                      "aria-live": "polite",
+                                      className: "flex items-center gap-2 whitespace-nowrap text-xs font-medium text-kiosk-muted",
+                                      title: offline
+                                    }),
+                                JsxRuntime.jsx("button", {
+                                      children: JsxRuntime.jsx(LucideReact.Settings, {
+                                            size: 20,
+                                            "aria-hidden": "true"
+                                          }),
+                                      "aria-label": t`Open kiosk settings`,
+                                      className: "flex h-11 w-11 items-center justify-center rounded-full border border-kiosk-border bg-kiosk-raised text-kiosk-muted transition-[background-color,color,transform] duration-150 ease-out active:scale-95 active:text-white",
+                                      type: "button",
+                                      onClick: (function (param) {
+                                          onOpenSettings();
+                                        })
+                                    })
+                              ],
+                              className: "flex items-center gap-4"
+                            })
+                      ],
+                      className: "flex items-center justify-between gap-4"
                     }),
                 JsxRuntime.jsxs("div", {
                       children: [
-                        JsxRuntime.jsxs("div", {
+                        JsxRuntime.jsxs("section", {
                               children: [
                                 JsxRuntime.jsxs("button", {
                                       children: [
                                         JsxRuntime.jsx(LucideReact.Play, {
-                                              size: 22,
+                                              size: 24,
                                               className: "fill-current",
                                               "aria-hidden": "true"
                                             }),
-                                        starting ? t`Starting…` : t`Start session`
+                                        starting ? t`Starting…` : t`Start Live Session`
                                       ],
-                                      className: "flex min-h-16 items-center justify-center gap-3 rounded-full border-2 border-kiosk-accent bg-kiosk-accent px-8 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-accentDark disabled:opacity-60",
+                                      className: "flex min-h-[76px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-kiosk-accent px-6 text-xl font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-kiosk-accentDark disabled:opacity-60",
                                       disabled: starting,
                                       type: "button",
                                       onClick: (function (param) {
                                           start();
                                         })
                                     }),
-                                pick !== undefined ? JsxRuntime.jsxs("button", {
-                                        children: [
-                                          JsxRuntime.jsx(LucideReact.Images, {
-                                                size: 20,
-                                                "aria-hidden": "true"
-                                              }),
-                                          t`Play a saved video`
-                                        ],
-                                        className: "flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white/30 bg-white/5 px-6 font-bold text-white transition-[background-color,transform] duration-150 ease-out active:translate-y-1 active:bg-white/10 disabled:opacity-60",
-                                        disabled: starting,
-                                        type: "button",
-                                        onClick: (function (param) {
-                                            lock.guard(function () {
-                                                  var run = async function () {
-                                                    var video = await pick();
-                                                    if (video !== undefined) {
-                                                      setStarting(function (param) {
-                                                            return true;
-                                                          });
-                                                      await onStartVideo(video);
-                                                      return setStarting(function (param) {
-                                                                  return false;
-                                                                });
-                                                    }
-                                                    
-                                                  };
-                                                  run();
-                                                });
-                                          })
-                                      }) : null,
-                                tmp
+                                JsxRuntime.jsxs("ul", {
+                                      children: [
+                                        JsxRuntime.jsx(Kiosk$BasicStart$Feature, {
+                                              icon: JsxRuntime.jsx(LucideReact.Scissors, {
+                                                    size: 18,
+                                                    "aria-hidden": "true"
+                                                  }),
+                                              label: t`Automatic Rally Clipping`
+                                            }),
+                                        JsxRuntime.jsx(Kiosk$BasicStart$Feature, {
+                                              icon: JsxRuntime.jsx(LucideReact.ScanLine, {
+                                                    size: 18,
+                                                    "aria-hidden": "true"
+                                                  }),
+                                              label: t`Challenge Mode`
+                                            }),
+                                        host.capabilities.kitchen ? JsxRuntime.jsx(Kiosk$BasicStart$Feature, {
+                                                icon: JsxRuntime.jsx(LucideReact.Footprints, {
+                                                      size: 18,
+                                                      "aria-hidden": "true"
+                                                    }),
+                                                label: t`Kitchen Fault Detection`,
+                                                beta: true
+                                              }) : null
+                                      ],
+                                      className: "flex flex-col gap-2.5 px-2"
+                                    })
                               ],
-                              className: "flex shrink-0 flex-col gap-3 sm:min-w-64"
+                              "aria-label": t`Live session`,
+                              className: "flex flex-col gap-4 sm:flex-1 sm:pr-8"
                             }),
-                        JsxRuntime.jsx("div", {
-                              children: tmp$1,
-                              "aria-live": "polite",
-                              className: "grid gap-2"
-                            })
+                        tiles.length > 0 ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                children: [
+                                  JsxRuntime.jsx("div", {
+                                        "aria-hidden": true,
+                                        className: "h-px w-full bg-kiosk-border sm:h-full sm:max-h-56 sm:w-px"
+                                      }),
+                                  JsxRuntime.jsx("section", {
+                                        children: tiles,
+                                        "aria-label": t`Videos`,
+                                        className: "grid grid-cols-2 gap-2 sm:flex-[1.1] sm:pl-8"
+                                      })
+                                ]
+                              }) : null
                       ],
-                      className: "mt-10 flex flex-col gap-6 sm:flex-row sm:items-center"
+                      className: "flex min-h-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center sm:gap-0"
                     })
               ],
-              className: "flex min-h-dvh w-full flex-col bg-gradient-to-b from-[#141414] to-[#050505] px-6 py-8 text-white sm:px-10 sm:py-10"
+              className: "flex min-h-dvh w-full flex-col gap-4 bg-kiosk-bg pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] text-white sm:h-dvh sm:min-h-0 sm:gap-5 sm:overflow-hidden"
             });
 }
 
 var BasicStart = {
-  StatusLine: StatusLine,
   Feature: Feature,
+  Tile: Tile,
   make: Kiosk$BasicStart
 };
 
@@ -9017,6 +11284,7 @@ function Kiosk(props) {
         
       });
   var setZoomControls = match$27[1];
+  var zoomControls = match$27[0];
   var match$28 = React.useState(function () {
         
       });
@@ -9050,73 +11318,85 @@ function Kiosk(props) {
         return false;
       });
   var setCalibOpen = match$34[1];
+  var calibOpen = match$34[0];
   var match$35 = React.useState(function () {
         return false;
       });
-  var setClipping = match$35[1];
-  var clipping = match$35[0];
-  var clipsRef = React.useRef([]);
+  var setFraming = match$35[1];
+  var framingRef = React.useRef(false);
+  var frame = function (on) {
+    framingRef.current = on;
+    setFraming(function (param) {
+          return on;
+        });
+  };
   var match$36 = React.useState(function () {
-        return KioskHost.defaultAutoRallies;
-      });
-  var setAutoRallies = match$36[1];
-  var autoRallies = match$36[0];
-  var match$37 = React.useState(function () {
         return false;
       });
-  var setKitchen = match$37[1];
-  var kitchen = match$37[0];
-  var autoRalliesRef = React.useRef(KioskHost.defaultAutoRallies);
-  var match$38 = React.useState(function () {
-        return [];
+  var setClipping = match$36[1];
+  var clipping = match$36[0];
+  var clipsRef = React.useRef([]);
+  var match$37 = React.useState(function () {
+        return KioskHost.defaultAutoRallies;
       });
-  var setRallyClips = match$38[1];
-  var rallyClips = match$38[0];
+  var setAutoRallies = match$37[1];
+  var autoRallies = match$37[0];
+  var match$38 = React.useState(function () {
+        return false;
+      });
+  var setKitchen = match$38[1];
+  var kitchen = match$38[0];
+  var autoRalliesRef = React.useRef(KioskHost.defaultAutoRallies);
   var match$39 = React.useState(function () {
         return [];
       });
-  var setExported = match$39[1];
+  var setRallyClips = match$39[1];
+  var rallyClips = match$39[0];
   var match$40 = React.useState(function () {
+        return [];
+      });
+  var setExported = match$40[1];
+  var match$41 = React.useState(function () {
         return false;
       });
-  var setReviewing = match$40[1];
+  var setReviewing = match$41[1];
   var rallyClipsRef = React.useRef([]);
   var arrivalRef = React.useRef([]);
-  var match$41 = React.useState(function () {
-        
-      });
-  var setHeat = match$41[1];
-  var heat = match$41[0];
   var match$42 = React.useState(function () {
         
       });
-  var setStreamError = match$42[1];
+  var setHeat = match$42[1];
+  var heat = match$42[0];
   var match$43 = React.useState(function () {
+        
+      });
+  var setStreamError = match$43[1];
+  var match$44 = React.useState(function () {
         return [];
       });
-  var setRallyReviews = match$43[1];
-  var rallyReviews = match$43[0];
-  var match$44 = React.useState(function () {
+  var setRallyReviews = match$44[1];
+  var rallyReviews = match$44[0];
+  var match$45 = React.useState(function () {
         return 0;
       });
-  var setRalliesEnded = match$44[1];
+  var setRalliesEnded = match$45[1];
   var rallyNumbers = React.useRef({});
   var rallyReviewsRef = React.useRef([]);
   var challengeRef = React.useRef(undefined);
-  var match$45 = React.useState(function () {
+  var match$46 = React.useState(function () {
         return "FelicaOff";
       });
-  var setFelicaStatus = match$45[1];
-  var match$46 = React.useState(function () {
-        
-      });
-  var setFelicaDevice = match$46[1];
-  var felicaDevice = match$46[0];
+  var setFelicaStatus = match$46[1];
   var match$47 = React.useState(function () {
         
       });
-  var setFelicaScan = match$47[1];
-  var felicaScan = match$47[0];
+  var setFelicaDevice = match$47[1];
+  var felicaDevice = match$47[0];
+  var match$48 = React.useState(function () {
+        
+      });
+  var setFelicaScan = match$48[1];
+  var felicaScan = match$48[0];
   var felicaRun = React.useRef(Promise.resolve());
   var felicaOn = function () {
     return Caml_obj.equal(Caml_option.nullable_to_opt(localStorage.getItem(felicaStorageKey)), "1");
@@ -9424,45 +11704,10 @@ function Kiosk(props) {
                           }));
                   });
         }), []);
-  var stopSession = function () {
-    Core__Option.forEach(sessionRef.current, (function (session) {
-            session.stop();
-          }));
-    sessionRef.current = undefined;
-    setVideoControls(function (param) {
-          
-        });
-    setPlayback(function (param) {
-          
-        });
-    setZoomControls(function (param) {
-          
-        });
-    setFrameSize(function (param) {
-          
-        });
-    setLiveCamera(function (param) {
-          
-        });
-    cameraViewRef.current = undefined;
-    setPreview(function (param) {
-          
-        });
-    setCaptureStatus(function (param) {
-          
-        });
-    setClippingReady(function (param) {
-          return false;
-        });
-    setHeat(function (param) {
-          
-        });
-    setStreamError(function (param) {
-          
-        });
-  };
-  var resetSession = function (keepClipsOpt) {
+  var resetSession = function (keepClipsOpt, stopHostOpt) {
     var keepClips = keepClipsOpt !== undefined ? keepClipsOpt : false;
+    var stopHost = stopHostOpt !== undefined ? stopHostOpt : true;
+    frame(false);
     setStage(function (param) {
           return "Ready";
         });
@@ -9505,7 +11750,45 @@ function Kiosk(props) {
     setRalliesEnded(function (param) {
           return 0;
         });
-    stopSession();
+    var stopHostOpt$1 = stopHost;
+    var stopHost$1 = stopHostOpt$1 !== undefined ? stopHostOpt$1 : true;
+    if (stopHost$1) {
+      Core__Option.forEach(sessionRef.current, (function (session) {
+              session.stop();
+            }));
+    }
+    sessionRef.current = undefined;
+    setVideoControls(function (param) {
+          
+        });
+    setPlayback(function (param) {
+          
+        });
+    setZoomControls(function (param) {
+          
+        });
+    setFrameSize(function (param) {
+          
+        });
+    setLiveCamera(function (param) {
+          
+        });
+    cameraViewRef.current = undefined;
+    setPreview(function (param) {
+          
+        });
+    setCaptureStatus(function (param) {
+          
+        });
+    setClippingReady(function (param) {
+          return false;
+        });
+    setHeat(function (param) {
+          
+        });
+    setStreamError(function (param) {
+          
+        });
   };
   var refreshCameras = async function () {
     var found = await host.cameras();
@@ -9662,7 +11945,8 @@ function Kiosk(props) {
         });
     localStorage.setItem(CaptureSession.modeStorageKey, CaptureSession.modeToString(mode));
   };
-  var startSession = async function (source) {
+  var startSession = async function (heldOpt, source) {
+    var held = heldOpt !== undefined ? heldOpt : false;
     var live = category === "Live";
     setVideoEnded(function (param) {
           return false;
@@ -9769,18 +12053,25 @@ function Kiosk(props) {
         seen_1,
         seen_2
       ];
+      var frames = Core__Option.isSome(Core__Option.flatMap(sessionRef.current, (function (s) {
+                  return s.lensZoom;
+                }))) && !camera.courtOnFile;
       var previous = cameraViewRef.current;
       if (previous !== undefined) {
-        if (Caml_obj.notequal(previous, seen) && live && host.capabilities.courtSetup) {
+        if (Caml_obj.notequal(previous, seen) && live && host.capabilities.courtSetup && !framingRef.current) {
           setCalibOpen(function (param) {
                 return true;
               });
         }
         
       } else if (live && host.capabilities.courtSetup) {
-        setCalibOpen(function (param) {
-              return true;
-            });
+        if (frames) {
+          frame(true);
+        } else {
+          setCalibOpen(function (param) {
+                return true;
+              });
+        }
       }
       cameraViewRef.current = seen;
     };
@@ -9814,6 +12105,20 @@ function Kiosk(props) {
       }
       
     };
+    var events_onClipsGone = (function (urls) {
+        var kept = function (clip) {
+          return !urls.includes(clip.url);
+        };
+        arrivalRef.current = arrivalRef.current.filter(function (url) {
+              return !urls.includes(url);
+            });
+        setRallyClips(function (previous) {
+              return previous.filter(kept);
+            });
+        setClips(function (previous) {
+              return previous.filter(kept);
+            });
+      });
     var events = {
       onPreview: events_onPreview,
       onStatus: events_onStatus,
@@ -9826,15 +12131,18 @@ function Kiosk(props) {
       onPlayback: events_onPlayback,
       onFrame: events_onFrame,
       onCamera: events_onCamera,
-      onCameraMoved: events_onCameraMoved
+      onCameraMoved: events_onCameraMoved,
+      onClipsGone: events_onClipsGone
     };
     var options_testMode = testMode && live;
+    var options_held = held;
     var options = {
       source: source,
       live: live,
       testMode: options_testMode,
       captureMode: captureMode,
-      events: events
+      events: events,
+      held: options_held
     };
     var session = await host.start(options);
     if (session.TAG === "Ok") {
@@ -9880,22 +12188,175 @@ function Kiosk(props) {
               });
   };
   var startCamera = function () {
-    return startSession({
+    return startSession(undefined, {
                 TAG: "Camera",
                 _0: cameraChoice()
               });
   };
   var startVideo = function (video) {
-    return startSession({
+    return startSession(undefined, {
                 TAG: "SavedVideo",
                 _0: video
               });
+  };
+  var match$49 = React.useState(function () {
+        return false;
+      });
+  var setProcessMode = match$49[1];
+  var match$50 = React.useState(function () {
+        
+      });
+  var setProcessState = match$50[1];
+  var processState = match$50[0];
+  var match$51 = React.useState(function () {
+        
+      });
+  var setEditing = match$51[1];
+  var editing = match$51[0];
+  var match$52 = React.useState(function () {
+        return false;
+      });
+  var setFromRecording = match$52[1];
+  var openToProcess = function (video) {
+    setProcessMode(function (param) {
+          return true;
+        });
+    setFromRecording(function (param) {
+          return false;
+        });
+    return startSession(true, {
+                TAG: "SavedVideo",
+                _0: video
+              });
+  };
+  var match$53 = React.useState(function () {
+        return false;
+      });
+  var setRecordOpen = match$53[1];
+  var recordOpen = match$53[0];
+  var match$54 = React.useState(function () {
+        return 0;
+      });
+  var setStoreVersion = match$54[1];
+  var storesChanged = function () {
+    setStoreVersion(function (n) {
+          return n + 1 | 0;
+        });
+  };
+  var match$55 = React.useState(function () {
+        return false;
+      });
+  var setRecordingsOpen = match$55[1];
+  var processRecording = function (recording) {
+    var match = recording.processed;
+    var match$1 = host.videoProcess;
+    if (match && match$1 !== undefined) {
+      var run = async function () {
+        var video = await match$1.reopen(recording.uri);
+        if (video.TAG === "Ok") {
+          var video$1 = video._0;
+          setRecordOpen(function (param) {
+                return false;
+              });
+          setRecordingsOpen(function (param) {
+                return false;
+              });
+          return setEditing(function (param) {
+                      return video$1;
+                    });
+        }
+        var message = video._0;
+        return setProcessState(function (param) {
+                    return {
+                            TAG: "Failed",
+                            _0: message
+                          };
+                  });
+      };
+      run();
+      return ;
+    }
+    setRecordOpen(function (param) {
+          return false;
+        });
+    setRecordingsOpen(function (param) {
+          return false;
+        });
+    openToProcess({
+          name: recording.name,
+          uri: recording.uri
+        });
+    setFromRecording(function (param) {
+          return true;
+        });
+  };
+  var processVideo = function () {
+    Core__Option.forEach(host.videoProcess, (function ($$process) {
+            setProcessState(function (param) {
+                  return {
+                          TAG: "Running",
+                          _0: {
+                            TAG: "Detecting",
+                            done: 0
+                          }
+                        };
+                });
+            var taken = {
+              contents: false
+            };
+            var run = async function () {
+              var result = await $$process.run(function (stage) {
+                    if (!taken.contents) {
+                      taken.contents = true;
+                      setProcessMode(function (param) {
+                            return false;
+                          });
+                      resetSession(undefined, false);
+                    }
+                    setProcessState(function (param) {
+                          return {
+                                  TAG: "Running",
+                                  _0: stage
+                                };
+                        });
+                  });
+              if (result.TAG === "Ok") {
+                var video = result._0;
+                setProcessState(function (param) {
+                      
+                    });
+                return setEditing(function (param) {
+                            return video;
+                          });
+              }
+              var message = result._0;
+              if (message === "Cancelled.") {
+                return setProcessState(function (param) {
+                            
+                          });
+              } else {
+                return setProcessState(function (param) {
+                            return {
+                                    TAG: "Failed",
+                                    _0: message
+                                  };
+                          });
+              }
+            };
+            run();
+          }));
+  };
+  var cancelProcessMode = function () {
+    setProcessMode(function (param) {
+          return false;
+        });
+    resetSession(undefined, undefined);
   };
   var autostarted = React.useRef(false);
   React.useEffect((function () {
           if (autostart !== undefined && consentSettled && !autostarted.current) {
             autostarted.current = true;
-            startSession(autostart);
+            startSession(undefined, autostart);
           }
           
         }), [consentSettled]);
@@ -10069,7 +12530,7 @@ function Kiosk(props) {
   var discardClips = function (gone) {
     var library = host.library;
     if (library !== undefined) {
-      library.delete(gone);
+      library.delete(gone).then(storesChanged);
     } else {
       gone.forEach(host.release);
     }
@@ -10123,11 +12584,11 @@ function Kiosk(props) {
                   return "Active";
                 });
     } else {
-      return resetSession(undefined);
+      return resetSession(undefined, undefined);
     }
   };
   var handleEndLive = function () {
-    resetSession(undefined);
+    resetSession(undefined, undefined);
     setNotice(function (param) {
           return "LiveEnded";
         });
@@ -10177,7 +12638,7 @@ function Kiosk(props) {
         }));
   var liveSession = inSession && category === "Live";
   var nativePreview = Caml_obj.equal(preview, "Native");
-  var liveCover = liveSession && (stage === "Result" || match$40[0]);
+  var liveCover = liveSession && (stage === "Result" || match$41[0]);
   var fullScreenSession = stage === "Active" && category === "Analysis";
   var tmp;
   if (liveSession) {
@@ -10189,7 +12650,7 @@ function Kiosk(props) {
           stream: stream,
           reviewClip: reviewClip,
           challenge: challenge,
-          calibOpen: match$34[0],
+          calibOpen: calibOpen,
           onCalibOpen: (function () {
               setCalibOpen(function (param) {
                     return true;
@@ -10199,6 +12660,7 @@ function Kiosk(props) {
               setCalibOpen(function (param) {
                     return false;
                   });
+              frame(false);
               Core__Option.forEach(sessionRef.current, (function (session) {
                       session.courtChecked();
                     }));
@@ -10214,17 +12676,17 @@ function Kiosk(props) {
           rallyNumber: (function (review) {
               return rallyNumbers.current[review.clip.url];
             }),
-          ralliesEnded: match$44[0],
+          ralliesEnded: match$45[0],
           rallyInPlay: rallyInPlay,
           onPickRally: openReview,
           heat: heat,
-          streamError: match$42[0],
+          streamError: match$43[0],
           onLiveAction: handleLiveAction,
           onReviewClip: handleReviewClip,
           onDeleteClip: handleDeleteClip,
           sessionClips: sessionClips,
           onRemoveClips: removeClips,
-          exported: match$39[0],
+          exported: match$40[0],
           onExported: markExported,
           onReviewing: (function (open_) {
               setReviewing(function (param) {
@@ -10238,7 +12700,7 @@ function Kiosk(props) {
           videoEnded: match$24[0],
           video: match$25[0],
           playback: match$26[0],
-          zoom: match$27[0],
+          zoom: zoomControls,
           frameSize: match$28[0],
           nativePreview: nativePreview,
           camera: liveCamera,
@@ -10249,42 +12711,101 @@ function Kiosk(props) {
           onCameraMode: selectCameraMode,
           onCameraZoom: selectCameraZoom,
           onCameraLock: lockCamera,
-          onCameraFocusAt: focusCameraAt
+          onCameraFocusAt: focusCameraAt,
+          framing: match$35[0] && !calibOpen,
+          lensZoom: Core__Option.flatMap(sessionRef.current, (function (s) {
+                  return s.lensZoom;
+                })),
+          onFramed: (function () {
+              frame(false);
+              setCalibOpen(function (param) {
+                    return true;
+                  });
+            }),
+          onReframe: Core__Option.map(Core__Option.flatMap(sessionRef.current, (function (s) {
+                      return s.lensZoom;
+                    })), (function (l) {
+                  return function () {
+                    Core__Option.forEach(zoomControls, (function (z) {
+                            z.set(undefined);
+                          }));
+                    l.reframe();
+                    frame(true);
+                  };
+                }))
         });
   } else if (!inSession && startScreen === "Basic") {
-    var match$48 = host.library;
+    var match$56 = host.recorder;
+    var match$57 = host.library;
     var exit = 0;
-    if (match$10[0] && match$48 !== undefined) {
-      tmp = JsxRuntime.jsx(Kiosk$ClipLibraryScreen, {
-            library: match$48,
-            rules: autoRallies,
+    var exit$1 = 0;
+    if (recordOpen) {
+      if (match$56 !== undefined) {
+        tmp = JsxRuntime.jsx(Kiosk$RecordScreen, {
+              recorder: match$56,
+              camera: cameraChoice(),
+              onRecorded: processRecording,
+              onClose: (function () {
+                  setRecordOpen(function (param) {
+                        return false;
+                      });
+                })
+            });
+      } else {
+        exit$1 = 2;
+      }
+    } else if (match$55[0] && match$56 !== undefined) {
+      tmp = JsxRuntime.jsx(Kiosk$RecordingsScreen, {
+            recorder: match$56,
+            onProcess: processRecording,
             onBack: (function () {
-                setLibraryOpen(function (param) {
+                setRecordingsOpen(function (param) {
                       return false;
                     });
-              })
+              }),
+            onChanged: storesChanged
           });
     } else {
-      exit = 1;
+      exit$1 = 2;
+    }
+    if (exit$1 === 2) {
+      if (match$10[0] && match$57 !== undefined) {
+        tmp = JsxRuntime.jsx(Kiosk$ClipLibraryScreen, {
+              library: match$57,
+              rules: autoRallies,
+              onBack: (function () {
+                  setLibraryOpen(function (param) {
+                        return false;
+                      });
+                }),
+              onChanged: storesChanged
+            });
+      } else {
+        exit = 1;
+      }
     }
     if (exit === 1) {
       tmp = JsxRuntime.jsx(Kiosk$BasicStart, {
             onStart: startCamera,
             onStartVideo: startVideo,
             onOpenSettings: openSettings,
-            autoRallies: autoRallies,
-            onToggleAutoRallies: (function () {
-                handleAutoRallies({
-                      on: !autoRallies.on,
-                      level: autoRallies.level,
-                      minHeat: autoRallies.minHeat
-                    });
-              }),
             onOpenLibrary: (function () {
                 setLibraryOpen(function (param) {
                       return true;
                     });
-              })
+              }),
+            onProcessVideo: openToProcess,
+            onRecord: (function () {
+                setRecordOpen(function (param) {
+                      return true;
+                    });
+              }),
+            onOpenRecordings: (function () {
+                setRecordingsOpen(function (param) {
+                      return true;
+                    });
+              }),
+            refresh: match$54[0]
           }, match$9[0].toString());
     }
     
@@ -10304,7 +12825,7 @@ function Kiosk(props) {
                     className: Core.cx("flex min-h-16 shrink-0 items-center gap-3 rounded-full border-2 border-kiosk-border bg-kiosk-surface px-6 font-bold text-kiosk-muted transition-[background-color,color,transform] duration-150 ease-out active:translate-y-1 active:bg-kiosk-raised active:text-white", fullScreenSession ? "mb-4 self-start" : "mb-5"),
                     type: "button",
                     onClick: (function (param) {
-                        resetSession(undefined);
+                        resetSession(undefined, undefined);
                       })
                   }),
               JsxRuntime.jsx(Kiosk$SessionWorkspace, {
@@ -10318,9 +12839,9 @@ function Kiosk(props) {
             ]
           });
     } else {
-      var match$49 = host.pickVideo;
+      var match$58 = host.pickVideo;
       var tmp$2;
-      tmp$2 = category === "Live" && match$49 !== undefined ? JsxRuntime.jsxs("button", {
+      tmp$2 = category === "Live" && match$58 !== undefined ? JsxRuntime.jsxs("button", {
               children: [
                 JsxRuntime.jsx(LucideReact.Images, {
                       size: 22,
@@ -10332,12 +12853,9 @@ function Kiosk(props) {
               type: "button",
               onClick: (function (param) {
                   var run = async function () {
-                    var video = await match$49();
+                    var video = await match$58();
                     if (video !== undefined) {
-                      return await startSession({
-                                  TAG: "SavedVideo",
-                                  _0: video
-                                });
+                      return await startVideo(video);
                     }
                     
                   };
@@ -10489,7 +13007,7 @@ function Kiosk(props) {
                                                 })
                                             }, tab === "Live" ? "live" : "analysis");
                                 }),
-                            "aria-label": "Session category",
+                            "aria-label": t`Session category`,
                             className: "grid grid-cols-2 gap-1.5 rounded-2xl border-2 border-kiosk-border bg-kiosk-raised p-1.5",
                             role: "tablist"
                           }),
@@ -10725,14 +13243,15 @@ function Kiosk(props) {
   } else {
     tmp$3 = null;
   }
-  var match$50 = host.privacy;
+  var match$59 = host.videoProcess;
+  var match$60 = host.privacy;
   var tmp$5;
-  if (match$50 !== undefined) {
+  if (match$60 !== undefined) {
     if (consent !== undefined) {
       switch (consent) {
         case "Unasked" :
             tmp$5 = JsxRuntime.jsx(Kiosk$ConsentScreen, {
-                  privacy: match$50,
+                  privacy: match$60,
                   onAnswered: (function (answered) {
                       setConsent(function (param) {
                             return answered;
@@ -10754,7 +13273,7 @@ function Kiosk(props) {
   } else {
     tmp$5 = null;
   }
-  var match$51 = host.kiosk;
+  var match$61 = host.kiosk;
   return JsxRuntime.jsx(KioskHostContext.Provider.make, {
               value: host,
               children: JsxRuntime.jsxs(make, {
@@ -10779,7 +13298,7 @@ function Kiosk(props) {
                                               });
                                           localStorage.setItem(testModeStorageKey, next ? "1" : "0");
                                         }),
-                                      felicaStatus: match$45[0],
+                                      felicaStatus: match$46[0],
                                       onConnectFelica: connectFelica,
                                       onDisconnectFelica: disconnectFelica,
                                       autoRallies: autoRallies,
@@ -10817,14 +13336,51 @@ function Kiosk(props) {
                                     }) : null,
                               tmp$3
                             ],
-                            className: Core.cx("w-full font-sans text-white", liveSession && nativePreview ? "bg-transparent" : "bg-kiosk-bg", fullScreenSession ? "flex h-dvh flex-col overflow-hidden" : "min-h-screen")
+                            className: Core.cx("w-full font-sans text-white", liveSession && nativePreview || recordOpen ? "bg-transparent" : "bg-kiosk-bg", fullScreenSession ? "flex h-dvh flex-col overflow-hidden" : "min-h-screen")
                           }),
+                      match$49[0] && stage === "Active" && !calibOpen && processState === undefined ? JsxRuntime.jsx(Kiosk$ProcessPanel, {
+                              onProcess: processVideo,
+                              onCourt: (function () {
+                                  setCalibOpen(function (param) {
+                                        return true;
+                                      });
+                                }),
+                              onCancel: cancelProcessMode,
+                              note: match$52[0] ? Caml_option.some(t`The recording stays under Recordings, whole, until you delete it there.`) : undefined
+                            }) : null,
+                      processState !== undefined ? JsxRuntime.jsx(Kiosk$ProcessingScreen, {
+                              state: processState,
+                              onCancel: (function () {
+                                  Core__Option.forEach(host.videoProcess, (function ($$process) {
+                                          $$process.cancel();
+                                        }));
+                                }),
+                              onDone: (function () {
+                                  setProcessState(function (param) {
+                                        
+                                      });
+                                })
+                            }) : null,
+                      editing !== undefined && match$59 !== undefined ? JsxRuntime.jsx("div", {
+                              children: JsxRuntime.jsx(Kiosk$VideoEditor, {
+                                    processed: editing,
+                                    process: match$59,
+                                    threshold: autoRallies.minHeat,
+                                    onClose: (function () {
+                                        setEditing(function (param) {
+                                              
+                                            });
+                                        storesChanged();
+                                      })
+                                  }, editing.uri),
+                              className: "fixed inset-0 z-[65]"
+                            }) : null,
                       tmp$5,
-                      pinFor !== undefined && match$51 !== undefined ? JsxRuntime.jsx(Kiosk$PinPad, {
+                      pinFor !== undefined && match$61 !== undefined ? JsxRuntime.jsx(Kiosk$PinPad, {
                               title: t`Operator PIN`,
                               detail: t`Kiosk mode is on.`,
                               onSubmit: (async function (pin) {
-                                  if (await match$51.unlock(pin)) {
+                                  if (await match$61.unlock(pin)) {
                                     setPinFor(function (param) {
                                           
                                         });
@@ -10916,6 +13472,7 @@ export {
   ExternalLink ,
   ConsentScreen ,
   PrivacySettings ,
+  LanguageSettings ,
   AboutSettings ,
   SettingsPanel ,
   CameraSheet ,
@@ -10949,8 +13506,16 @@ export {
   liveMaxZoom ,
   videoBarHideMs ,
   VideoBar ,
+  zoomLabel$1 as zoomLabel,
+  LensZoom ,
   LiveSession ,
   AutoRalliesSwitch ,
+  recordedClock ,
+  RecordScreen ,
+  RecordingsScreen ,
+  VideoEditor ,
+  ProcessPanel ,
+  ProcessingScreen ,
   BasicStart ,
   make$1 as make,
 }

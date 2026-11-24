@@ -1,3 +1,4 @@
+%%raw("import { t } from '@lingui/macro'")
 // Court calibration overlay for the kiosk — mirrors the python drag-to-fit UI
 // (main.py court / lib.court_calib.manual_court_fit):
 //
@@ -507,7 +508,7 @@ let make = (
     | Some(video) => {
         setSuggesting(_ => true)
         if !quiet {
-          setSuggestNote(_ => Some("Detecting the court…"))
+          setSuggestNote(_ => Some(Lingui.UtilString.t`Detecting the court…`))
         }
         // A still is the host's own frame (and an asset-protocol image would
         // taint a canvas): the host runs the detector on it. A live feed's
@@ -518,7 +519,7 @@ let make = (
             let outcome = switch (blob->Nullable.toOption, still) {
             | (Some(frame), _) => await host.court.suggest(Some(frame))
             | (None, Some(_)) => await host.court.suggest(None)
-            | (None, None) => Error("no camera frame to detect on")
+            | (None, None) => Error(Lingui.UtilString.t`No camera frame to detect on`)
             }
             switch outcome {
             | Ok(r) if r.ok && r.found && r.confidence != "low" => {
@@ -532,7 +533,7 @@ let make = (
                 setSelected(_ => None)
                 setSuggestNote(_ => Some(r.message))
               }
-            | Ok(r) => setSuggestNote(_ => quiet ? None : Some(r.ok ? r.message : "Court suggestion failed"))
+            | Ok(r) => setSuggestNote(_ => quiet ? None : Some(r.ok ? r.message : Lingui.UtilString.t`Court suggestion failed`))
             | Error(message) => setSuggestNote(_ => quiet ? None : Some(message))
             }
             setSuggesting(_ => false)
@@ -802,33 +803,32 @@ let make = (
   let autoCount = placed->Array.filter(a => stateOf(a) == autoState)->Array.length
   let (stageLabel, hint) = switch courtState.stage {
   | Unfitted => (
-      "NO FIT · " ++ anchored->Int.toString ++ " ANCHORED",
-      "Drag points onto their painted marks — only the points you move will move. " ++
-      "The court follows once 3 of them are not on one court line.",
+      Lingui.UtilString.t`NO FIT · ${anchored->Int.toString} ANCHORED`,
+      Lingui.UtilString.t`Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line.`,
     )
   | Affine => (
-      "ROUGH FIT",
-      "Anchor one more point (no 3 on one line) for the full perspective fit.",
+      Lingui.UtilString.t`ROUGH FIT`,
+      Lingui.UtilString.t`Anchor one more point (no 3 on one line) for the full perspective fit.`,
     )
   | Perspective => (
       switch lens {
-      | Some((camera, _)) if camera.k1 != 0. => "FULL FIT · LENS CORRECTED"
-      | _ => "FULL FIT"
+      | Some((camera, _)) if camera.k1 != 0. => Lingui.UtilString.t`FULL FIT · LENS CORRECTED`
+      | _ => Lingui.UtilString.t`FULL FIT`
       },
-      "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame.",
+      Lingui.UtilString.t`Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame.`,
     )
   }
   // Restored corners come first: the camera may have moved since they were set.
   // Then the detector's: a machine's guess until a person vouches for it.
   let hint =
-    restoredCount > 0
-      ? Int.toString(restoredCount) ++
-        " point" ++ (restoredCount == 1 ? "" : "s") ++
-        " restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-      : autoCount > 0
-      ? Int.toString(autoCount) ++
-        " point" ++ (autoCount == 1 ? "" : "s") ++
-        " suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+    restoredCount == 1
+      ? Lingui.UtilString.t`1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.`
+      : restoredCount > 1
+      ? Lingui.UtilString.t`${restoredCount->Int.toString} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.`
+      : autoCount == 1
+      ? Lingui.UtilString.t`1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.`
+      : autoCount > 1
+      ? Lingui.UtilString.t`${autoCount->Int.toString} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.`
       : hint
   // Lens guidance + feedback, once the full fit exists: how many more anchors
   // the lens estimate needs, then what the server's preview solve found.
@@ -842,32 +842,21 @@ let make = (
       switch (need > 0, isDragging || previewPending, latest) {
       | (true, _, _) => (
           "text-amber-300",
-          "Lens correction needs " ++
-          lensAnchorsNeeded->Int.toString ++
-          " anchors (" ++
-          anchored->Int.toString ++
-          " so far): anchor " ++
-          need->Int.toString ++
-          " more. The amber +LENS points, near the frame edges where the lens bends lines most, help most.",
+          Lingui.UtilString.t`Lens correction needs ${lensAnchorsNeeded->Int.toString} anchors (${anchored->Int.toString} so far): anchor ${need->Int.toString} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most.`,
         )
-      | (false, true, _) | (false, false, None) => ("text-kiosk-muted", "Lens: solving…")
+      | (false, true, _) | (false, false, None) => ("text-kiosk-muted", Lingui.UtilString.t`Lens: solving…`)
       | (false, false, Some(Solved(camera, _))) if camera.k1 != 0. => (
           "text-kiosk-accent",
-          "Lens corrected (k1 " ++
-          Float.toFixed(camera.k1, ~digits=3) ++
-          ", fit " ++
-          fitPx(camera) ++ "). Solid lines are the corrected court; dashed white is the uncorrected fit.",
+          Lingui.UtilString.t`Lens corrected (k1 ${Float.toFixed(camera.k1, ~digits=3)}, fit ${fitPx(camera)}). Solid lines are the corrected court; dashed white is the uncorrected fit.`,
         )
       | (false, false, Some(Solved(camera, _))) => (
           "text-kiosk-muted",
-          "Lens: no correction applied — it didn't predict your anchors better than a " ++
-          "straight-line camera (fit " ++
-          fitPx(camera) ++ "). Wide lens? Anchor 7+ points so its centre can be fitted too.",
+          Lingui.UtilString.t`Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit ${fitPx(camera)}). Wide lens? Anchor 7+ points so its centre can be fitted too.`,
         )
-      | (false, false, Some(Rejected(message))) => ("text-amber-300", "Lens preview: " ++ message)
+      | (false, false, Some(Rejected(message))) => ("text-amber-300", Lingui.UtilString.t`Lens preview: ${message}`)
       | (false, false, Some(Unavailable(message))) => (
           "text-kiosk-muted",
-          "Lens preview unavailable — " ++ message ++ ".",
+          Lingui.UtilString.t`Lens preview unavailable — ${message}.`,
         )
       },
     )
@@ -877,7 +866,7 @@ let make = (
       className="flex flex-wrap items-center gap-x-4 gap-y-2 border-2 border-kiosk-border bg-kiosk-surface px-4 py-2">
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-baseline gap-x-3">
-          <span className="font-extrabold text-white"> {React.string("Court setup")} </span>
+          <span className="font-extrabold text-white"> {React.string(Lingui.UtilString.t`Court setup`)} </span>
           <span
             className={"font-mono text-xs font-semibold " ++ (
               courtState.stage == Perspective ? "text-kiosk-accent" : "text-amber-300"
@@ -900,8 +889,7 @@ let make = (
           | (_, Some(note), _, _) => ("text-violet-200", note)
           | (_, None, true, _) => (
               "text-amber-300",
-              "Fit is unstable — a baseline projects beyond the horizon. " ++
-              "Anchor any baseline corners you can see (FAR L/R or NEAR L/R).",
+              Lingui.UtilString.t`Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R).`,
             )
           | (_, None, false, Some((tone, text))) => (tone, text)
           | (_, None, false, None) => ("text-kiosk-muted", "")
@@ -924,12 +912,12 @@ let make = (
           <span className="truncate">
             {React.string(
               saveStatus == Saving
-                ? "Solving pose…"
+                ? Lingui.UtilString.t`Solving pose…`
                 : courtState.stage == Perspective
-                ? "Confirm court (" ++ anchored->Int.toString ++ " anchored)"
+                ? Lingui.UtilString.t`Confirm court (${anchored->Int.toString} anchored)`
                 : anchored < 4
-                ? "Anchor " ++ (4 - anchored)->Int.toString ++ " more"
-                : "Need 4 not on one line",
+                ? Lingui.UtilString.t`Anchor ${(4 - anchored)->Int.toString} more`
+                : Lingui.UtilString.t`Need 4 not on one line`,
             )}
           </span>
         </button>
@@ -938,7 +926,7 @@ let make = (
           disabled=suggesting
           onClick={_ => suggest(~quiet=false)}
           className="flex min-h-12 items-center justify-center border-2 border-violet-300/70 bg-kiosk-raised px-4 font-extrabold text-violet-100 active:bg-kiosk-border disabled:opacity-50">
-          {React.string(suggesting ? "Detecting…" : "Suggest")}
+          {React.string(suggesting ? Lingui.UtilString.t`Detecting…` : Lingui.UtilString.t`Suggest`)}
         </button>
         <button
           type_="button"
@@ -947,13 +935,13 @@ let make = (
             setSuggestNote(_ => None)
           }}
           className="flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border">
-          {React.string("Clear all")}
+          {React.string(Lingui.UtilString.t`Clear all`)}
         </button>
         <button
           type_="button"
           onClick={_ => onDone()}
           className="flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border">
-          {React.string("Skip")}
+          {React.string(Lingui.UtilString.t`Skip`)}
         </button>
       </div>
     </div>
@@ -1074,7 +1062,7 @@ let make = (
             fontSize="22"
             fontWeight="800"
             fontFamily="monospace">
-            {React.string("ANALYSIS REGION")}
+            {React.string(Lingui.UtilString.t`ANALYSIS REGION`)}
           </text>
         </g>
       | None => React.null
@@ -1268,10 +1256,10 @@ let make = (
               )}
             />
             {[
-              (Up, "Nudge up", <Lucide.ChevronUp \"aria-hidden"="true" size=22 />, "left-1/2 top-1 -translate-x-1/2"),
-              (Down, "Nudge down", <Lucide.ChevronDown \"aria-hidden"="true" size=22 />, "bottom-6 left-1/2 -translate-x-1/2"),
-              (Left, "Nudge left", <Lucide.ChevronLeft \"aria-hidden"="true" size=22 />, "left-1 top-1/2 -translate-y-1/2"),
-              (Right, "Nudge right", <Lucide.ChevronRight \"aria-hidden"="true" size=22 />, "right-1 top-1/2 -translate-y-1/2"),
+              (Up, Lingui.UtilString.t`Nudge up`, <Lucide.ChevronUp \"aria-hidden"="true" size=22 />, "left-1/2 top-1 -translate-x-1/2"),
+              (Down, Lingui.UtilString.t`Nudge down`, <Lucide.ChevronDown \"aria-hidden"="true" size=22 />, "bottom-6 left-1/2 -translate-x-1/2"),
+              (Left, Lingui.UtilString.t`Nudge left`, <Lucide.ChevronLeft \"aria-hidden"="true" size=22 />, "left-1 top-1/2 -translate-y-1/2"),
+              (Right, Lingui.UtilString.t`Nudge right`, <Lucide.ChevronRight \"aria-hidden"="true" size=22 />, "right-1 top-1/2 -translate-y-1/2"),
             ]
             ->Array.map(((direction, label, icon, place)) =>
               <button
@@ -1300,7 +1288,7 @@ let make = (
           <div className="pointer-events-auto flex items-center justify-between gap-1 bg-black/90 px-1 py-1">
             <button
               type_="button"
-              ariaLabel="Zoom out"
+              ariaLabel={Lingui.UtilString.t`Zoom out`}
               onClick={_ => setZoom(stepZoom(zoom, -1))}
               className="flex h-9 w-9 items-center justify-center border border-white/30 text-base font-extrabold text-white active:bg-white/10">
               {React.string("−")}
@@ -1310,14 +1298,14 @@ let make = (
             </span>
             <button
               type_="button"
-              ariaLabel="Zoom in"
+              ariaLabel={Lingui.UtilString.t`Zoom in`}
               onClick={_ => setZoom(stepZoom(zoom, 1))}
               className="flex h-9 w-9 items-center justify-center border border-white/30 text-base font-extrabold text-white active:bg-white/10">
               {React.string("+")}
             </button>
             <button
               type_="button"
-              ariaLabel="Quarter-pixel steps"
+              ariaLabel={Lingui.UtilString.t`Quarter-pixel steps`}
               ariaPressed={fine ? #"true" : #"false"}
               onClick={_ => setFine(on => !on)}
               className={"flex h-9 min-w-9 items-center justify-center border px-1 font-mono text-xs font-extrabold active:bg-white/10 " ++ (
@@ -1327,7 +1315,7 @@ let make = (
             </button>
             <button
               type_="button"
-              ariaLabel="Close magnifier"
+              ariaLabel={Lingui.UtilString.t`Close magnifier`}
               onClick={_ => setSelected(_ => None)}
               className="flex h-9 w-9 items-center justify-center border border-white/30 text-white active:bg-white/10">
               <Lucide.X \"aria-hidden"="true" size=16 />
@@ -1343,16 +1331,16 @@ let make = (
               {state == restoredState || state == autoState
                 ? <button
                     type_="button"
-                    ariaLabel="Keep: this corner is on its painted mark"
+                    ariaLabel={Lingui.UtilString.t`Keep: this corner is on its painted mark`}
                     onClick={_ => setPlaced(p => withState(p, loupeName, anchoredState))}
                     className="flex h-9 flex-1 items-center justify-center gap-1 border border-sky-300/70 text-sm font-extrabold text-sky-200 active:bg-white/10">
                     <Lucide.Check \"aria-hidden"="true" size=16 />
-                    {React.string("Keep")}
+                    {React.string(Lingui.UtilString.t`Keep`)}
                   </button>
                 : React.null}
               <button
                 type_="button"
-                ariaLabel="Hidden: a player covers this mark"
+                ariaLabel={Lingui.UtilString.t`Hidden: a player covers this mark`}
                 ariaPressed={state == occludedState ? #"true" : #"false"}
                 onClick={_ =>
                   setPlaced(p =>
@@ -1362,15 +1350,15 @@ let make = (
                   state == occludedState ? "border-orange-400 bg-orange-400/20 text-orange-200" : "border-white/30 text-white"
                 )}>
                 <Lucide.EyeOff \"aria-hidden"="true" size=16 />
-                {React.string("Hidden")}
+                {React.string(Lingui.UtilString.t`Hidden`)}
               </button>
               <button
                 type_="button"
-                ariaLabel="Reset: this corner is inferred from the others again"
+                ariaLabel={Lingui.UtilString.t`Reset: this corner is inferred from the others again`}
                 onClick={_ => setPlaced(p => p->unanchored(loupeName))}
                 className="flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10">
                 <Lucide.RotateCcw \"aria-hidden"="true" size=16 />
-                {React.string("Reset")}
+                {React.string(Lingui.UtilString.t`Reset`)}
               </button>
             </div>
           | None => React.null

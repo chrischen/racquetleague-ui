@@ -2,8 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- viewport-fit=cover: the kiosk runs edge to edge in the apps' web view -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- viewport-fit=cover: the kiosk runs edge to edge in the apps' web view. The page
+         itself never zooms: a pinch zooms the picture (the camera, the video), never the
+         controls over it (an app's web view honours user-scalable=no). -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>Pickle Tails</title>
   </head>
   <body>

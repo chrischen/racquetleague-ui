@@ -12,3 +12,185 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 "Plural-Forms: \n"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "{0} điểm được khôi phục từ lần trước (? màu xanh) — chạm vào từng điểm, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "{0} điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào từng điểm, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "1 điểm được khôi phục từ lần trước (? màu xanh) — chạm vào điểm đó, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "1 điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào điểm đó, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "VÙNG PHÂN TÍCH"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "Neo thêm {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "Neo thêm một điểm (không để 3 điểm thẳng hàng) để khớp phối cảnh đầy đủ."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "Xoá tất cả"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "Đóng kính lúp"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "Xác nhận sân (đã neo {0})"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+msgid "Court setup"
+msgstr "Thiết lập sân"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "Không gợi ý được sân"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "Đang phát hiện sân…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "Đang phát hiện…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "Kéo bất kỳ điểm nào để tinh chỉnh. Dùng các điểm kitchen (NK/FK) khi đường cuối sân nằm ngoài khung hình."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "Kéo các điểm vào đúng vạch sơn — chỉ những điểm bạn di chuyển mới thay đổi. Sân sẽ khớp theo khi có 3 điểm không nằm trên cùng một đường kẻ sân."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "Khớp chưa ổn định — một đường cuối sân bị chiếu vượt quá đường chân trời. Hãy neo các góc cuối sân bạn nhìn thấy (FAR L/R hoặc NEAR L/R)."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "KHỚP ĐẦY ĐỦ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "KHỚP ĐẦY ĐỦ · ĐÃ CHỈNH ỐNG KÍNH"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "Bị che"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "Bị che: một người chơi đang che điểm này"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+msgid "Keep"
+msgstr "Giữ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "Giữ: góc này nằm đúng vạch sơn"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "Đã chỉnh ống kính (k1 {0}, khớp {1}). Nét liền là sân đã chỉnh; nét đứt trắng là khớp chưa chỉnh."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "Chỉnh ống kính cần {0} điểm neo (hiện có {1}): neo thêm {2}. Các điểm +LENS màu hổ phách, gần mép khung nơi ống kính làm cong đường nhiều nhất, giúp ích nhất."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "Không thể xem trước ống kính — {0}."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "Xem trước ống kính: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "Ống kính: không áp dụng chỉnh — không dự đoán điểm neo tốt hơn camera đường thẳng (khớp {0}). Ống kính góc rộng? Hãy neo từ 7 điểm để khớp cả tâm ống kính."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "Ống kính: đang tính…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "Cần 4 điểm không thẳng hàng"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "Không có khung hình camera để phát hiện"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "KHÔNG KHỚP · {0} ĐIỂM NEO"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "Dịch xuống"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "Dịch sang trái"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "Dịch sang phải"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "Dịch lên"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "Bước một phần tư pixel"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "Đặt lại: góc này lại được suy ra từ các góc còn lại"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "KHỚP TƯƠNG ĐỐI"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "Bỏ qua"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "Đang tính tư thế camera…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "Gợi ý"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "Phóng to"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "Thu nhỏ"

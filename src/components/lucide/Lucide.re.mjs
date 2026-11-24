@@ -267,6 +267,18 @@ var VolumeX = {};
 
 var Images = {};
 
+var ListVideo = {};
+
+var Video = {};
+
+var MicOff = {};
+
+var Mic = {};
+
+var BracketsIn = {};
+
+var BracketsOut = {};
+
 export {
   CalendarClock ,
   CalendarPlus ,
@@ -401,5 +413,11 @@ export {
   Volume2 ,
   VolumeX ,
   Images ,
+  ListVideo ,
+  Video ,
+  MicOff ,
+  Mic ,
+  BracketsIn ,
+  BracketsOut ,
 }
 /* No side effect */
