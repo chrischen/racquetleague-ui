@@ -721,3 +721,43 @@ msgstr ""
 #: src/components/organisms/EventRsvps.re.mjs:225
 #~ msgid "Your rating {0} is too low. You will be placed in the waitlist until the rating limit is lowered. Please join a JPL open event to boost your rating."
 #~ msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "This game was made by the club's play queue."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "The date is a placeholder until the players agree on a time."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "Mixed doubles: two men and two women."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "Men's doubles."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "Women's doubles."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "Date to be confirmed"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "Play queue"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "Mixed"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "Women's"

@@ -136,6 +136,11 @@ const mainRoutes: RouteObject[] =
           lazy: () => import("./components/routes/ClubMembersRoute.gen"),
           handle: "src/components/routes/ClubMembersRoute.gen.tsx",
         },
+        {
+          path: ":slug/queue",
+          lazy: () => import("./components/routes/ClubQueueRoute.gen"),
+          handle: "src/components/routes/ClubQueueRoute.gen.tsx",
+        },
       ],
     },
     {

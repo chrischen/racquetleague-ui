@@ -284,3 +284,7 @@ msgstr ""
 #: src/components/pages/ClubPage.re.mjs:868
 #~ msgid "Create event"
 #~ msgstr "이벤트 만들기"
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "플레이 대기열"

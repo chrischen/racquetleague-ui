@@ -2937,3 +2937,43 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "您的报名正在等待管理员审批"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "这场比赛由俱乐部的对战队列匹配而成。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "在球员商定时间之前，日期仅为暂定。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "混合双打：两男两女。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "男子双打。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "女子双打。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "日期待定"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "对战队列"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "混双"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "女子"

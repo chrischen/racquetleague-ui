@@ -59,8 +59,12 @@ function getInitials(fullName) {
 }
 
 function AutocompleteUser(props) {
+  var __excludeIds = props.excludeIds;
+  var __first = props.first;
   var onClose = props.onClose;
   var onSelected = props.onSelected;
+  var first = __first !== undefined ? __first : 20;
+  var excludeIds = __excludeIds !== undefined ? __excludeIds : [];
   var match = React.useState(function () {
         return "";
       });
@@ -69,7 +73,7 @@ function AutocompleteUser(props) {
   var inputRef = React.useRef(null);
   var queryData = use({
         clubId: props.clubId,
-        first: 20
+        first: first
       }, undefined, undefined, undefined);
   var users = React.useMemo((function () {
           return Core__Option.getOr(Core__Option.map(queryData.clubMembers.edges, (function (edges) {
@@ -97,7 +101,9 @@ function AutocompleteUser(props) {
           return users.filter(function (user) {
                       var fullName = Core__Option.getOr(user.fullName, "").toLowerCase();
                       var lineUsername = Core__Option.getOr(user.lineUsername, "").toLowerCase();
-                      if (fullName.includes(query)) {
+                      if (excludeIds.includes(user.id)) {
+                        return false;
+                      } else if (fullName.includes(query)) {
                         return true;
                       } else {
                         return lineUsername.includes(query);
@@ -105,7 +111,8 @@ function AutocompleteUser(props) {
                     });
         }), [
         searchQuery,
-        users
+        users,
+        excludeIds
       ]);
   var handleInputChange = function (evt) {
     var value = evt.target.value;

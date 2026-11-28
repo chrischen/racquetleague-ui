@@ -530,3 +530,7 @@ msgstr ""
 #: src/components/organisms/EventItem.re.mjs:266
 #~ msgid "waitlist"
 #~ msgstr "ウェイトリスト"
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "プレーキュー"

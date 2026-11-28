@@ -50,10 +50,20 @@ function getTagTooltip(tag) {
         return t`Matches will be submitted to DUPR.`;
     case "duprplus" :
         return t`Only DUPR+ members can join. Matches will be submitted to DUPR.`;
+    case "mens" :
+        return t`Men's doubles.`;
+    case "mixed" :
+        return t`Mixed doubles: two men and two women.`;
+    case "queue" :
+        return t`This game was made by the club's play queue.`;
     case "rec" :
         return t`Recreational play that will not be submitted to competitive ratings nor DUPR.`;
+    case "tbd" :
+        return t`The date is a placeholder until the players agree on a time.`;
     case "unlisted" :
         return t`This event is private. Please do not share this event without permission from the organizer.`;
+    case "womens" :
+        return t`Women's doubles.`;
     default:
       return t`Event tag: ${tag}`;
   }
@@ -86,10 +96,34 @@ function EventTag(props) {
               className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
             });
         break;
+    case "mens" :
+        content = JsxRuntime.jsx("span", {
+              children: t`Men's`,
+              className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
+    case "mixed" :
+        content = JsxRuntime.jsx("span", {
+              children: t`Mixed`,
+              className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
+    case "queue" :
+        content = JsxRuntime.jsx("span", {
+              children: t`Play queue`,
+              className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
     case "rec" :
         content = JsxRuntime.jsx("span", {
               children: t`Recreational`,
               className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
+    case "tbd" :
+        content = JsxRuntime.jsx("span", {
+              children: t`Date to be confirmed`,
+              className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40 text-[10px] font-medium whitespace-nowrap"
             });
         break;
     case "unlisted" :
@@ -105,6 +139,12 @@ function EventTag(props) {
                       }) : t`Private`
               ],
               className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 text-[10px] font-medium whitespace-nowrap"
+            });
+        break;
+    case "womens" :
+        content = JsxRuntime.jsx("span", {
+              children: t`Women's`,
+              className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
             });
         break;
     default:
@@ -150,10 +190,34 @@ function EventTag$TagList(props) {
                                       className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
                                     });
                                 break;
+                            case "mens" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: t`Men's`,
+                                      className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
+                            case "mixed" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: t`Mixed`,
+                                      className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
+                            case "queue" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: t`Play queue`,
+                                      className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
                             case "rec" :
                                 content = JsxRuntime.jsx("span", {
                                       children: t`Recreational`,
                                       className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
+                            case "tbd" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: t`Date to be confirmed`,
+                                      className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40 text-[10px] font-medium whitespace-nowrap"
                                     });
                                 break;
                             case "unlisted" :
@@ -169,6 +233,12 @@ function EventTag$TagList(props) {
                                               }) : t`Private`
                                       ],
                                       className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 text-[10px] font-medium whitespace-nowrap"
+                                    });
+                                break;
+                            case "womens" :
+                                content = JsxRuntime.jsx("span", {
+                                      children: t`Women's`,
+                                      className: "px-2 py-0.5 bg-gray-100 dark:bg-[#2a2b30] text-gray-600 dark:text-gray-400 rounded text-[10px] font-medium whitespace-nowrap"
                                     });
                                 break;
                             default:

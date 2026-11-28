@@ -193,7 +193,20 @@ v14 = {
   "name": "isOwner",
   "storageKey": null
 },
-v15 = {
+v15 = [
+  (v3/*: any*/)
+],
+v16 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "PlayQueue",
+  "kind": "LinkedField",
+  "name": "playQueue",
+  "plural": false,
+  "selections": (v15/*: any*/),
+  "storageKey": null
+},
+v17 = {
   "alias": null,
   "args": null,
   "concreteType": "LeagueClubStat",
@@ -232,7 +245,7 @@ v15 = {
   ],
   "storageKey": null
 },
-v16 = {
+v18 = {
   "alias": null,
   "args": [
     {
@@ -388,7 +401,7 @@ v16 = {
   ],
   "storageKey": "events(first:3)"
 },
-v17 = {
+v19 = {
   "alias": null,
   "args": null,
   "concreteType": "Viewer",
@@ -403,9 +416,7 @@ v17 = {
       "kind": "LinkedField",
       "name": "user",
       "plural": false,
-      "selections": [
-        (v3/*: any*/)
-      ],
+      "selections": (v15/*: any*/),
       "storageKey": null
     }
   ],
@@ -454,12 +465,13 @@ return {
             ],
             "storageKey": null
           },
-          (v15/*: any*/),
-          (v16/*: any*/)
+          (v16/*: any*/),
+          (v17/*: any*/),
+          (v18/*: any*/)
         ],
         "storageKey": null
       },
-      (v17/*: any*/)
+      (v19/*: any*/)
     ],
     "type": "Query",
     "abstractKey": null
@@ -583,21 +595,22 @@ return {
             ],
             "storageKey": null
           },
-          (v15/*: any*/),
-          (v16/*: any*/)
+          (v16/*: any*/),
+          (v17/*: any*/),
+          (v18/*: any*/)
         ],
         "storageKey": null
       },
-      (v17/*: any*/)
+      (v19/*: any*/)
     ]
   },
   "params": {
-    "cacheID": "279e03ca9c0533ac3f209f9abc2b24bf",
+    "cacheID": "7d6f7145b86bfc85590d1371dbab214e",
     "id": null,
     "metadata": {},
     "name": "ClubPageQuery",
     "operationKind": "query",
-    "text": "query ClubPageQuery(\n  $slug: String!\n) {\n  ...ClubPage_leaderboard_1i3p82\n  club(slug: $slug) {\n    id\n    slug\n    name\n    description\n    shareLink\n    chargesEnabled\n    exemptMembersFromPayment\n    eventsInboxAddress\n    eventsForwardingAddress\n    viewerMembership {\n      status\n      isAdmin\n      isOwner\n      id\n    }\n    stats {\n      totalMembers\n      activeParticipants\n      topPlayersMedianSkill\n      retentionRate\n    }\n    events(first: 3) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n          deleted\n          price\n          minRating\n          location {\n            id\n            name\n          }\n          maxRsvps\n          rsvps(first: 100) {\n            edges {\n              node {\n                id\n                listType\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n  viewer {\n    user {\n      id\n    }\n  }\n}\n\nfragment ClubPage_leaderboard_1i3p82 on Query {\n  ratings(activitySlug: \"pickleball\", namespace: \"doubles:comp\", clubSlug: $slug, first: 5) {\n    edges {\n      node {\n        id\n        ordinal\n        mu\n        user {\n          id\n          fullName\n          lineUsername\n          picture\n        }\n      }\n    }\n  }\n}\n"
+    "text": "query ClubPageQuery(\n  $slug: String!\n) {\n  ...ClubPage_leaderboard_1i3p82\n  club(slug: $slug) {\n    id\n    slug\n    name\n    description\n    shareLink\n    chargesEnabled\n    exemptMembersFromPayment\n    eventsInboxAddress\n    eventsForwardingAddress\n    viewerMembership {\n      status\n      isAdmin\n      isOwner\n      id\n    }\n    playQueue {\n      id\n    }\n    stats {\n      totalMembers\n      activeParticipants\n      topPlayersMedianSkill\n      retentionRate\n    }\n    events(first: 3) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n          deleted\n          price\n          minRating\n          location {\n            id\n            name\n          }\n          maxRsvps\n          rsvps(first: 100) {\n            edges {\n              node {\n                id\n                listType\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n  viewer {\n    user {\n      id\n    }\n  }\n}\n\nfragment ClubPage_leaderboard_1i3p82 on Query {\n  ratings(activitySlug: \"pickleball\", namespace: \"doubles:comp\", clubSlug: $slug, first: 5) {\n    edges {\n      node {\n        id\n        ordinal\n        mu\n        user {\n          id\n          fullName\n          lineUsername\n          picture\n        }\n      }\n    }\n  }\n}\n"
   }
 };
 })());

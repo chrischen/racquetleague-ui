@@ -275,6 +275,12 @@ type Club implements Node {
   name: String
 
   """
+  The club's play queue. Null for a club that has none: one is set up per
+   club, with the venue its events are held at.
+  """
+  playQueue: PlayQueue
+
+  """
   The value this club was ranked by, set only on clubs returned from the public `clubs` listing. Elsewhere it is null — use `stats.topPlayersMedianSkill` for a club fetched on its own.
   """
   score: Float
@@ -1190,6 +1196,37 @@ type JoinEventResult implements HasErrors {
   event: Event
 }
 
+input JoinPlayQueueInput {
+  """What the viewer will play: at least one."""
+  categories: [PlayQueueCategory!]!
+
+  """
+  Prefer a DUPR match. Everyone on the ticket needs a linked DUPR account
+     in good standing.
+  """
+  dupr: Boolean!
+
+  """
+  Up to two others to queue with, who will be put in the same event. No
+     confirmation is asked of them; they are told, and can leave.
+  """
+  partnerIds: [ID!]
+
+  """The queue's id (`PlayQueue.id`)."""
+  queueId: ID!
+}
+
+type JoinPlayQueueResult implements HasErrors {
+  errors: [Error!]
+
+  """The event made for the viewer, when joining completed a match."""
+  event: Event
+  playQueue: PlayQueue
+
+  """The viewer's ticket, while they wait."""
+  ticket: PlayQueueTicket
+}
+
 """Community stats for a club, refreshed by the league stats job."""
 type LeagueClubStat {
   """
@@ -1343,6 +1380,11 @@ type LeaveEventResult implements HasErrors {
   """The event as it stands after the leave, as on `JoinEventResult`."""
   event: Event
   eventIds: [ID!]
+}
+
+type LeavePlayQueueResult implements HasErrors {
+  errors: [Error!]
+  playQueue: PlayQueue
 }
 
 type Location implements Node {
@@ -1721,7 +1763,29 @@ type Mutation {
   inviteToEvent(eventId: ID!, message: String!, userId: ID!): JoinEventResult!
   joinClub(input: JoinClubInput!): CreateClubResult!
   joinEvent(eventId: ID!): JoinEventResult!
+
+  """
+  Join a play queue, alone or with up to two others. When that brings a
+   match due (`PlayQueue.minPlayers`, `maxWaitMinutes`) an event is made for
+   its four at once and they are told, the viewer's own being `event`;
+   otherwise the viewer waits (`ticket`). Error codes: NOT_LOGGED_IN,
+   INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_A_MEMBER, NO_CATEGORIES,
+   GENDER_REQUIRED (the viewer's profile has no gender), PARTNER_GENDER_REQUIRED,
+   CATEGORY_MISMATCH (the party cannot play a category it ticked: Same-gender
+   with both genders, or Mixed with three of one), PARTY_TOO_LARGE,
+   INVALID_PARTNER, PARTNER_IS_SELF, PARTNER_DUPLICATE, PARTNER_NOT_A_MEMBER,
+   ALREADY_QUEUED, PARTNER_ALREADY_QUEUED, and with `dupr`: DUPR_LINK_REQUIRED,
+   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED.
+  """
+  joinPlayQueue(input: JoinPlayQueueInput!): JoinPlayQueueResult!
   leaveEvent(eventId: ID!): LeaveEventResult!
+
+  """
+  Leave a play queue. Whoever queued a ticket takes it with them; someone
+   added to one steps off it and the rest keep their place. Error codes:
+   NOT_LOGGED_IN, INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_QUEUED.
+  """
+  leavePlayQueue(queueId: ID!): LeavePlayQueueResult!
   markAllInboxRead: MarkInboxReadResult!
 
   """
@@ -2066,6 +2130,67 @@ type PlayByPointResult implements HasErrors {
   viewer: User
 }
 
+"""A play queue."""
+type PlayQueue {
+  """The sport its events are for."""
+  activitySlug: String!
+  id: ID!
+
+  """Where the queue's events are held."""
+  location: Location
+
+  """
+  A ticket that has waited this long is matched with whoever is there,
+     as soon as four can play.
+  """
+  maxWaitMinutes: Int!
+
+  """
+  A waiting ticket is matched once this many players it could play with
+     are waiting, itself included, so that its match is chosen from more than
+     the first four to arrive.
+  """
+  minPlayers: Int!
+
+  """
+  Who is waiting, longest wait first. Empty for anyone who may not use
+     the queue (a club's queue is for its members).
+  """
+  tickets: [PlayQueueTicket!]!
+
+  """
+  The ticket the viewer is waiting on, whether they queued it or were
+     added to it.
+  """
+  viewerTicket: PlayQueueTicket
+}
+
+"""
+What a player will play. There is no open category: `SameGender` is four
+ players of one gender (men's or women's doubles, by the player's own), and
+ `Mixed` two men and two women.
+"""
+enum PlayQueueCategory {
+  mixed
+  same
+}
+
+"""
+One wait in a play queue: a player, or a party of up to three who will be
+ put in the same event.
+"""
+type PlayQueueTicket {
+  categories: [PlayQueueCategory!]!
+
+  """They would rather play a DUPR match: one where everyone ticked this."""
+  dupr: Boolean!
+  id: ID!
+
+  """The ticket's players, whoever queued it first."""
+  players: [User!]!
+  queuedAt: Datetime!
+}
+
 input PredictMatchInput {
   team1RatingIds: [String!]!
   team2RatingIds: [String!]!
@@ -2388,9 +2513,6 @@ type SetAvailabilityDaysResult implements HasErrors {
 input SetEventAutoJoinInput {
   enabled: Boolean!
   eventId: ID!
-
-  """Ignored: auto-join can be on for any number of events."""
-  move: Boolean @deprecated(reason: "Auto-join is no longer limited to one event.")
 }
 
 """

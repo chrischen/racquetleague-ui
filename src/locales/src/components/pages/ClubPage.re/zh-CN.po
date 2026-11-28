@@ -500,3 +500,7 @@ msgstr ""
 #: src/components/organisms/EventItem.re.mjs:266
 #~ msgid "waitlist"
 #~ msgstr "等待列表"
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "对战队列"

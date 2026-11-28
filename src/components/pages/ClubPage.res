@@ -57,6 +57,7 @@ module Query = %relay(`
       eventsInboxAddress
       eventsForwardingAddress
       viewerMembership { status isAdmin isOwner }
+      playQueue { id }
       stats {
         totalMembers
         activeParticipants
@@ -888,6 +889,12 @@ let make = () => {
                         <Lucide.Pencil size=13 \"aria-hidden"="true" />
                         {editModeActive ? t`Done editing` : t`Edit in place`}
                       </button>
+                    : React.null}
+                  {club.playQueue->Option.isSome
+                    ? <Link to="./queue" className=secondaryAction>
+                        <Lucide.Users size=13 \"aria-hidden"="true" />
+                        {t`Play queue`}
+                      </Link>
                     : React.null}
                   {viewerIsAdmin
                     ? <Link to="./members" className=primaryAction>

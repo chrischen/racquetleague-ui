@@ -2529,3 +2529,43 @@ msgstr "자리가 나기 전에 세션이 시작되었습니다."
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
 msgstr "Picklr에서 자리가 났다는 이메일이 오면 pkuru가 바로 대신 수락합니다. 그 이메일이 pkuru에 도착하도록 메일함에서 Picklr 이메일을 pkuru로 자동 전달하도록 설정해 주세요(클럽 전달 주소도 됩니다). pkuru는 멤버십으로 무료인 자리만 수락하므로 요금이 청구되지 않습니다."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "혼합 복식: 남자 2명과 여자 2명."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "남자 복식."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "여자 복식."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "날짜 미정"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "플레이 대기열"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "여자"

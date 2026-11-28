@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Language: zh-TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're already in this queue."
+msgstr "你已經在這個佇列中。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "你的隊伍無法參加所選的其中一種比賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "請連結 DUPR 帳號以排隊參加 DUPR 比賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR 不允許你的帳號參加積分賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR 尚未確認你的帳號，請稍後再試。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Set your gender in your profile to use the play queue."
+msgstr "請在個人檔案中設定性別以使用對戰佇列。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "The play queue is for members of this club."
+msgstr "對戰佇列僅限本社團成員使用。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Sign in to use the play queue."
+msgstr "請登入以使用對戰佇列。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're not in this queue."
+msgstr "你不在這個佇列中。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Choose at least one kind of game."
+msgstr "請至少選擇一種比賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Someone in your party is already in this queue."
+msgstr "你的隊伍中已有人在這個佇列中。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "參加 DUPR 比賽需要隊伍中每個人都連結 DUPR 帳號。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "你的隊伍中有人尚未在個人檔案中設定性別。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Everyone in your party must be a member of this club."
+msgstr "隊伍中的每個人都必須是本社團成員。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "A party can be three players at most."
+msgstr "隊伍最多三人。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "This club's play queue isn't available."
+msgstr "本社團的對戰佇列目前無法使用。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Something went wrong. Try again."
+msgstr "發生錯誤，請再試一次。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Just joined"
+msgstr "剛加入"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "min"
+msgstr "分鐘"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "h"
+msgstr "小時"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "d"
+msgstr "天"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Club not found"
+msgstr "找不到社團"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "This club doesn't have a play queue."
+msgstr "本社團沒有對戰佇列。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Women's doubles"
+msgstr "女子雙打"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Men's doubles"
+msgstr "男子雙打"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Mixed"
+msgstr "混雙"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "What will you play?"
+msgstr "你想打哪種比賽？"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Tick everything you're happy to play. You'll get whichever comes up first."
+msgstr "勾選所有你願意參加的項目，先湊成的那一種就是你的比賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Four players of the same gender"
+msgstr "四位同性別球員"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Mixed doubles"
+msgstr "混合雙打"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Two men and two women"
+msgstr "兩男兩女"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Prefer a DUPR match"
+msgstr "優先參加 DUPR 比賽"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You'll be matched with other DUPR players when enough are waiting, and results go to DUPR. Otherwise you get a regular rated game."
+msgstr "當有足夠的 DUPR 球員在等候時，你會與他們配對，成績將送交 DUPR；否則會安排一般的積分賽。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Needs a linked DUPR account in good standing."
+msgstr "需要已連結且狀態正常的 DUPR 帳號。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Link DUPR"
+msgstr "連結 DUPR"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue with friends"
+msgstr "和朋友一起排隊"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "最多可加入兩位社團成員，你們會被安排在同一場比賽；他們會收到通知，也可以退出。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Remove"
+msgstr "移除"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Add a player"
+msgstr "新增球員"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Search club members..."
+msgstr "搜尋社團成員..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Loading members..."
+msgstr "正在載入成員..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Joining..."
+msgstr "加入中..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Join the queue"
+msgstr "加入佇列"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Games are Mixed or Men's / Women's, so the queue needs to know your gender."
+msgstr "比賽分為混雙或男子／女子，因此佇列需要知道你的性別。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Set it in your profile"
+msgstr "在個人檔案中設定"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're in the queue"
+msgstr "你已在佇列中"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "比賽成立時會通知你，你可以離開此頁面。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Leave queue"
+msgstr "離開佇列"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Go to the club"
+msgstr "前往社團"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Play queue"
+msgstr "對戰佇列"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue for a rated doubles game. As soon as four players who can play together are waiting, an event is created for you, dated tomorrow until you agree on a time."
+msgstr "排隊參加雙打積分賽。只要有四位可以一起打的球員在等候，系統就會為你們建立活動，日期暫定為明天，直到你們商定時間。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You've been matched!"
+msgstr "配對成功！"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "An event was created for your game. Agree on a time with the other players there."
+msgstr "已為你的比賽建立活動，請在活動中與其他球員商定時間。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "See the club's events"
+msgstr "查看社團活動"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Waiting now"
+msgstr "等候中"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Nobody is waiting yet. Be the first to join."
+msgstr "目前還沒有人在等候，成為第一個加入的人吧。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue for a rated doubles game. Your game is picked from players near your level once {count} who can play together are waiting, or after {wait} with whoever is there. An event is created for the four of you, dated tomorrow until you agree on a time."
+msgstr "排隊參加積分雙打比賽。當有 {count} 位可以一起打的球員在等候時，系統會從程度相近的球員中為你配對；若等了 {wait} 仍未湊齊，就與當時在等候的球員配對。系統會為你們四人建立活動，在商定時間之前日期暫定為明天。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "當有 {needed} 位可以一起打的球員在等候時就會為你配對。再過 {left}，只要有四人可以一起打就會立即配對。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "你已經等得夠久了：只要有四位球員可以一起打，就會立即為你配對。"

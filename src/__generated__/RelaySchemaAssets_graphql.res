@@ -152,6 +152,19 @@ type enum_PlayByPointLinkStatus_input =
 
 
 @live @unboxed
+type enum_PlayQueueCategory = 
+  | @as("mixed") Mixed
+  | @as("same") Same
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_PlayQueueCategory_input = 
+  | @as("mixed") Mixed
+  | @as("same") Same
+
+
+@live @unboxed
 type enum_RatingSource = 
   | @as("dupr") Dupr
   | @as("pkuru") Pkuru
@@ -633,6 +646,22 @@ and input_JoinClubInput_nullable = {
 }
 
 @live
+and input_JoinPlayQueueInput = {
+  categories: array<enum_PlayQueueCategory_input>,
+  dupr: bool,
+  partnerIds?: array<string>,
+  queueId: string,
+}
+
+@live
+and input_JoinPlayQueueInput_nullable = {
+  categories: array<enum_PlayQueueCategory_input>,
+  dupr: bool,
+  partnerIds?: Js.Null.t<array<string>>,
+  queueId: string,
+}
+
+@live
 and input_LeagueMatchInput = {
   activitySlug: string,
   doublesMatch: input_DoublesMatchInput,
@@ -796,14 +825,12 @@ and input_SetAvailabilityDaysInput_nullable = {
 and input_SetEventAutoJoinInput = {
   enabled: bool,
   eventId: string,
-  move?: bool,
 }
 
 @live
 and input_SetEventAutoJoinInput_nullable = {
   enabled: bool,
   eventId: string,
-  move?: Js.Null.t<bool>,
 }
 
 @live

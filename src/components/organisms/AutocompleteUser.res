@@ -46,6 +46,10 @@ let make = (
   ~onSelected: user => unit,
   ~onClose: unit => unit=?,
   ~placeholder: option<string>=?,
+  // How many members to search among.
+  ~first: int=20,
+  // Members never offered: the viewer, or those already chosen.
+  ~excludeIds: array<string>=[],
 ) => {
   let (searchQuery, setSearchQuery) = React.useState(() => "")
   let inputRef = React.useRef(Js.Nullable.null)
@@ -53,7 +57,7 @@ let make = (
   let queryData = Query.use(
     ~variables={
       clubId,
-      first: 20,
+      first,
     },
   )
 
@@ -86,10 +90,11 @@ let make = (
       users->Array.filter(user => {
         let fullName = user.fullName->Option.getOr("")->String.toLowerCase
         let lineUsername = user.lineUsername->Option.getOr("")->String.toLowerCase
-        fullName->String.includes(query) || lineUsername->String.includes(query)
+        !(excludeIds->Array.includes(user.id)) &&
+        (fullName->String.includes(query) || lineUsername->String.includes(query))
       })
     }
-  }, (searchQuery, users))
+  }, (searchQuery, users, excludeIds))
 
   let handleSelect = user => {
     onSelected(user)

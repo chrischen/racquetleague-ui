@@ -369,3 +369,43 @@ msgstr "이 이벤트에 참가하기 전에 몇 가지 정보가 필요합니�
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "다른 사람들에게 이렇게 보입니다"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "혼합 복식: 남자 2명과 여자 2명."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "남자 복식."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "여자 복식."
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "날짜 미정"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "플레이 대기열"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "여자"

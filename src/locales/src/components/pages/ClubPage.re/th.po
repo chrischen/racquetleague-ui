@@ -505,3 +505,7 @@ msgstr ""
 #: src/components/organisms/EventItem.re.mjs:266
 #~ msgid "waitlist"
 #~ msgstr "รายชื่อคอย"
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "คิวการเล่น"

@@ -2465,3 +2465,43 @@ msgstr "เซสชันเริ่มก่อนที่จะมีที
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
 msgstr "เมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง pkuru จะรับที่ให้คุณทันที ตั้งค่ากล่องอีเมลของคุณให้ส่งต่ออีเมลจาก Picklr มาที่ pkuru (ใช้ที่อยู่สำหรับส่งต่อของคลับได้) เพื่อให้อีเมลนั้นมาถึงเรา pkuru รับเฉพาะที่ว่างที่ฟรีสำหรับสมาชิกภาพของคุณ คุณจึงไม่ถูกเรียกเก็บเงิน"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "หญิงคู่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "คิวการเล่น"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "หญิง"

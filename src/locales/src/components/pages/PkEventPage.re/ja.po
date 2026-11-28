@@ -2547,3 +2547,43 @@ msgstr "空きが出る前にセッションが始まりました。"
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
 msgstr "Picklrから空きが出たというメールが届くと、pkuruがすぐに代わりに参加を確定します。そのメールがpkuruに届くよう、Picklrからのメールをpkuruへ自動転送するよう設定してください（クラブの転送用アドレスでも構いません）。対象はメンバーシップで無料になるセッションのみなので、料金が発生することはありません。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "このゲームはサークルのプレーキューで成立しました。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "ミックスダブルス：男性2人と女性2人。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "男子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "女子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "日時未定"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "プレーキュー"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "女子"

@@ -2954,3 +2954,43 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "หญิงคู่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "คิวการเล่น"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "หญิง"

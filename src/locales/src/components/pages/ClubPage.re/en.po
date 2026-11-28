@@ -501,3 +501,7 @@ msgstr ""
 #: src/components/pages/ClubPage.re.mjs:1141
 msgid "Your club has no connected Stripe account, so members always join without paying and other players' cards are only kept on file. Connect Stripe in your profile settings to charge event fees."
 msgstr ""
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "Play queue"

@@ -286,3 +286,7 @@ msgstr ""
 #: src/components/pages/ClubPage.re.mjs:868
 #~ msgid "Create event"
 #~ msgstr "Tạo sự kiện"
+
+#: src/components/pages/ClubPage.re.mjs
+msgid "Play queue"
+msgstr "Hàng chờ"

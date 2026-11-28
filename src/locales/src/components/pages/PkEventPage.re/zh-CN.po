@@ -2465,3 +2465,43 @@ msgstr "在名额空出前场次已开始。"
 #: src/components/organisms/EventAutoJoinToggle.re.mjs
 msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
 msgstr "当 Picklr 发邮件通知您有名额空出时，pkuru 会立即为您接受。请设置邮箱将 Picklr 的邮件自动转发到 pkuru（使用您俱乐部的转发地址即可），让这封邮件送达我们。pkuru 只会接受您的会员方案可免费参加的名额，因此不会产生费用。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "这场比赛由俱乐部的对战队列匹配而成。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "在球员商定时间之前，日期仅为暂定。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "混合双打：两男两女。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "男子双打。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "女子双打。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "日期待定"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "对战队列"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "混双"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "女子"

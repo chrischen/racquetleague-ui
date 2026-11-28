@@ -1065,6 +1065,17 @@ function ClubPage(props) {
                                                                                                 });
                                                                                           })
                                                                                       }) : null,
+                                                                                Core__Option.isSome(club.playQueue) ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
+                                                                                        to: "./queue",
+                                                                                        children: [
+                                                                                          JsxRuntime.jsx(LucideReact.Users, {
+                                                                                                size: 13,
+                                                                                                "aria-hidden": "true"
+                                                                                              }),
+                                                                                          t`Play queue`
+                                                                                        ],
+                                                                                        className: secondaryAction
+                                                                                      }) : null,
                                                                                 viewerIsAdmin ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
                                                                                         to: "./members",
                                                                                         children: [

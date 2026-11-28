@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're already in this queue."
+msgstr "すでにこのキューに参加しています。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "選択した種目の中に、このパーティーではプレーできないものがあります。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "DUPRマッチに参加するにはDUPRアカウントを連携してください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPRにより、このアカウントはレーティングマッチに参加できません。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPRがまだアカウントを確認していません。しばらくしてからもう一度お試しください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Set your gender in your profile to use the play queue."
+msgstr "プレーキューを利用するには、プロフィールで性別を設定してください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "The play queue is for members of this club."
+msgstr "プレーキューはこのサークルのメンバー専用です。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Sign in to use the play queue."
+msgstr "プレーキューを利用するにはログインしてください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're not in this queue."
+msgstr "このキューには参加していません。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Choose at least one kind of game."
+msgstr "種目を1つ以上選んでください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Someone in your party is already in this queue."
+msgstr "パーティーの誰かがすでにこのキューに参加しています。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "DUPRマッチには、パーティー全員のDUPRアカウント連携が必要です。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "パーティーの誰かがまだプロフィールで性別を設定していません。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Everyone in your party must be a member of this club."
+msgstr "パーティー全員がこのサークルのメンバーである必要があります。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "A party can be three players at most."
+msgstr "パーティーは最大3人までです。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "This club's play queue isn't available."
+msgstr "このサークルのプレーキューは利用できません。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Something went wrong. Try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Just joined"
+msgstr "参加したばかり"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "min"
+msgstr "分"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "h"
+msgstr "時間"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "d"
+msgstr "日"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Club not found"
+msgstr "サークルが見つかりません"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "This club doesn't have a play queue."
+msgstr "このサークルにはプレーキューがありません。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Women's doubles"
+msgstr "女子ダブルス"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Men's doubles"
+msgstr "男子ダブルス"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "What will you play?"
+msgstr "どの種目でプレーしますか？"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Tick everything you're happy to play. You'll get whichever comes up first."
+msgstr "プレーしてもよい種目をすべて選んでください。先に成立したほうに参加します。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Four players of the same gender"
+msgstr "同じ性別の4人"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Mixed doubles"
+msgstr "ミックスダブルス"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Two men and two women"
+msgstr "男性2人と女性2人"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Prefer a DUPR match"
+msgstr "DUPRマッチを優先する"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You'll be matched with other DUPR players when enough are waiting, and results go to DUPR. Otherwise you get a regular rated game."
+msgstr "DUPRプレーヤーが十分に待機していればその人たちとマッチし、結果はDUPRに送信されます。そうでない場合は通常のレーティングゲームになります。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Needs a linked DUPR account in good standing."
+msgstr "有効なDUPRアカウントの連携が必要です。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Link DUPR"
+msgstr "DUPRを連携"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue with friends"
+msgstr "友達と一緒に参加"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "サークルのメンバーを2人まで追加できます。同じゲームに入ります。追加された人には通知が届き、抜けることもできます。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Remove"
+msgstr "削除"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Add a player"
+msgstr "プレーヤーを追加"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Search club members..."
+msgstr "サークルメンバーを検索..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Loading members..."
+msgstr "メンバーを読み込み中..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Joining..."
+msgstr "参加中..."
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Join the queue"
+msgstr "キューに参加"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Games are Mixed or Men's / Women's, so the queue needs to know your gender."
+msgstr "ゲームはミックスまたは男子／女子のため、キューには性別の情報が必要です。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Set it in your profile"
+msgstr "プロフィールで設定する"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You're in the queue"
+msgstr "キューに参加中です"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "ゲームが成立したら通知します。このページを離れても大丈夫です。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Leave queue"
+msgstr "キューから抜ける"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Go to the club"
+msgstr "サークルへ"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Play queue"
+msgstr "プレーキュー"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue for a rated doubles game. As soon as four players who can play together are waiting, an event is created for you, dated tomorrow until you agree on a time."
+msgstr "レーティングありのダブルスゲームのキューです。一緒にプレーできる4人がそろい次第イベントが作成されます。日時は皆さんで決めるまで仮に翌日となります。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You've been matched!"
+msgstr "マッチが成立しました！"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "An event was created for your game. Agree on a time with the other players there."
+msgstr "ゲーム用のイベントが作成されました。イベントで他のプレーヤーと日時を決めてください。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "See the club's events"
+msgstr "サークルのイベントを見る"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Waiting now"
+msgstr "待機中"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Nobody is waiting yet. Be the first to join."
+msgstr "まだ誰も待機していません。最初の1人になりましょう。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Queue for a rated doubles game. Your game is picked from players near your level once {count} who can play together are waiting, or after {wait} with whoever is there. An event is created for the four of you, dated tomorrow until you agree on a time."
+msgstr "レーティング対象のダブルスゲームに参加するためのキューです。一緒にプレーできる人が{count}人待機すると、レベルの近いプレーヤー同士でゲームが組まれます。{wait}経っても集まらない場合は、その時点で待機している人で組まれます。4人のためのイベントが作成され、日時が決まるまでは仮に明日の日付になります。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "一緒にプレーできる人が{needed}人待機するとゲームが成立します。あと{left}経つと、4人そろい次第成立します。"
+
+#: src/components/pages/ClubQueuePage.re.mjs
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "十分にお待ちいただきました。一緒にプレーできる4人がそろい次第、ゲームが成立します。"

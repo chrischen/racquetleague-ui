@@ -1249,3 +1249,43 @@ msgstr "Stripeアカウントなし"
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr "ゆびバド"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "This game was made by the club's play queue."
+msgstr "このゲームはサークルのプレーキューで成立しました。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed doubles: two men and two women."
+msgstr "ミックスダブルス：男性2人と女性2人。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's doubles."
+msgstr "男子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's doubles."
+msgstr "女子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Date to be confirmed"
+msgstr "日時未定"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Play queue"
+msgstr "プレーキュー"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs
+msgid "Women's"
+msgstr "女子"
