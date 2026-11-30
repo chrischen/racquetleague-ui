@@ -289,7 +289,6 @@ v8 = {
       "plural": false,
       "selections": [
         (v2/*: any*/),
-        (v6/*: any*/),
         {
           "alias": null,
           "args": null,
@@ -308,6 +307,19 @@ v8 = {
           ],
           "storageKey": null
         }
+      ],
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "concreteType": "User",
+      "kind": "LinkedField",
+      "name": "profile",
+      "plural": false,
+      "selections": [
+        (v2/*: any*/),
+        (v6/*: any*/)
       ],
       "storageKey": null
     }
@@ -391,12 +403,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "f994d0ad2a0297bcd03ea5854735989f",
+    "cacheID": "4bb50e6c218011fdacb8d9f791ddc93e",
     "id": null,
     "metadata": {},
     "name": "ClubQueuePageQuery",
     "operationKind": "query",
-    "text": "query ClubQueuePageQuery(\n  $slug: String!\n) {\n  club(slug: $slug) {\n    id\n    slug\n    name\n    viewerMembership {\n      status\n      id\n    }\n    playQueue {\n      id\n      location {\n        id\n        name\n      }\n      minPlayers\n      maxWaitMinutes\n      viewerTicket {\n        id\n      }\n      tickets {\n        id\n        dupr\n        categories\n        queuedAt\n        players {\n          id\n          lineUsername\n          picture\n          gender\n        }\n      }\n    }\n  }\n  viewer {\n    user {\n      id\n      gender\n      dupr {\n        access\n      }\n    }\n  }\n}\n"
+    "text": "query ClubQueuePageQuery(\n  $slug: String!\n) {\n  club(slug: $slug) {\n    id\n    slug\n    name\n    viewerMembership {\n      status\n      id\n    }\n    playQueue {\n      id\n      location {\n        id\n        name\n      }\n      minPlayers\n      maxWaitMinutes\n      viewerTicket {\n        id\n      }\n      tickets {\n        id\n        dupr\n        categories\n        queuedAt\n        players {\n          id\n          lineUsername\n          picture\n          gender\n        }\n      }\n    }\n  }\n  viewer {\n    user {\n      id\n      dupr {\n        access\n      }\n    }\n    profile {\n      id\n      gender\n    }\n  }\n}\n"
   }
 };
 })());

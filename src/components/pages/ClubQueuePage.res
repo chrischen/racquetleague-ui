@@ -32,8 +32,13 @@ module Query = %relay(`
     viewer {
       user {
         id
-        gender
         dupr { access }
+      }
+      # The session's user carries no gender (it is built from the sign-in
+      # session, not the database); the profile is the stored user.
+      profile {
+        id
+        gender
       }
     }
   }
@@ -254,11 +259,15 @@ let make = () => {
       | (Some(club), Some(queue)) =>
         let viewer = query.viewer->Option.flatMap(v => v.user)
         let viewerId = viewer->Option.map(u => u.id)
-        let gender = viewer->Option.flatMap(u => u.gender)
+        let gender = query.viewer->Option.flatMap(v => v.profile)->Option.flatMap(u => u.gender)
         let isMember = club.viewerMembership->Option.flatMap(m => m.status) == Some(Active)
-        let duprReady = switch viewer->Option.flatMap(u => u.dupr)->Option.map(d => d.access) {
-        | Some(Basic) | Some(Plus) => true
-        | _ => false
+        // `unverified` only means DUPR hasn't been asked about this player in
+        // the last day, which is the usual state: joining asks again, and
+        // answers with DUPR_UNVERIFIED or DUPR_RESTRICTED if it comes to that.
+        let duprAccess = viewer->Option.flatMap(u => u.dupr)->Option.map(d => d.access)
+        let duprReady = switch duprAccess {
+        | Some(Restricted) | None => false
+        | Some(_) => true
         }
         let sameGenderLabel = switch gender {
         | Some(Female) => t`Women's doubles`
@@ -451,11 +460,13 @@ let make = () => {
                     label={t`Prefer a DUPR match`}
                     hint={duprReady
                       ? t`You'll be matched with other DUPR players when enough are waiting, and results go to DUPR. Otherwise you get a regular rated game.`
+                      : duprAccess == Some(Restricted)
+                      ? t`DUPR doesn't allow your account to play rated matches.`
                       : <>
-                          {t`Needs a linked DUPR account in good standing.`}
-                          {" "->React.string}
-                          <Link to="/settings/profile" className=link> {t`Link DUPR`} </Link>
-                        </>}
+                        {t`Needs a linked DUPR account in good standing.`}
+                        {" "->React.string}
+                        <Link to="/settings/profile" className=link> {t`Link DUPR`} </Link>
+                      </>}
                   />
                   <div>
                     <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">

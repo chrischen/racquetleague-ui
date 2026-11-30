@@ -401,30 +401,20 @@ function ClubQueuePage(props) {
                   var viewerId = Core__Option.map(viewer, (function (u) {
                           return u.id;
                         }));
-                  var gender = Core__Option.flatMap(viewer, (function (u) {
+                  var gender = Core__Option.flatMap(Core__Option.flatMap(query.viewer, (function (v) {
+                              return v.profile;
+                            })), (function (u) {
                           return u.gender;
                         }));
                   var isMember = Caml_obj.equal(Core__Option.flatMap(club.viewerMembership, (function (m) {
                               return m.status;
                             })), "Active");
-                  var match = Core__Option.map(Core__Option.flatMap(viewer, (function (u) {
+                  var duprAccess = Core__Option.map(Core__Option.flatMap(viewer, (function (u) {
                               return u.dupr;
                             })), (function (d) {
                           return d.access;
                         }));
-                  var duprReady;
-                  if (match !== undefined && (match === "restricted" || match === "plus" || match === "basic" || match === "unverified")) {
-                    switch (match) {
-                      case "basic" :
-                      case "plus" :
-                          duprReady = true;
-                          break;
-                      default:
-                        duprReady = false;
-                    }
-                  } else {
-                    duprReady = false;
-                  }
+                  var duprReady = duprAccess !== undefined && !((duprAccess === "restricted" || duprAccess === "plus" || duprAccess === "basic" || duprAccess === "unverified") && duprAccess === "restricted") ? true : false;
                   var sameGenderLabel = gender !== undefined ? (
                       gender === "female" || gender === "male" ? (
                           gender === "female" ? t`Women's doubles` : t`Men's doubles`
@@ -581,17 +571,19 @@ function ClubQueuePage(props) {
                                                 });
                                           }),
                                         label: t`Prefer a DUPR match`,
-                                        hint: Caml_option.some(duprReady ? t`You'll be matched with other DUPR players when enough are waiting, and results go to DUPR. Otherwise you get a regular rated game.` : JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                                                    children: [
-                                                      t`Needs a linked DUPR account in good standing.`,
-                                                      " ",
-                                                      JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                                                            to: "/settings/profile",
-                                                            children: t`Link DUPR`,
-                                                            className: link
-                                                          })
-                                                    ]
-                                                  }))
+                                        hint: Caml_option.some(duprReady ? t`You'll be matched with other DUPR players when enough are waiting, and results go to DUPR. Otherwise you get a regular rated game.` : (
+                                                Caml_obj.equal(duprAccess, "restricted") ? t`DUPR doesn't allow your account to play rated matches.` : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                        children: [
+                                                          t`Needs a linked DUPR account in good standing.`,
+                                                          " ",
+                                                          JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                                                                to: "/settings/profile",
+                                                                children: t`Link DUPR`,
+                                                                className: link
+                                                              })
+                                                        ]
+                                                      })
+                                              ))
                                       }),
                                   JsxRuntime.jsxs("div", {
                                         children: [
