@@ -13,6 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "找不到球員"

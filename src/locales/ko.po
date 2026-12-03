@@ -10039,7 +10039,7 @@ msgstr "클립 준비 중…"
 
 #: src/components/organisms/Kiosk.re.mjs:1017
 msgid "Go to kitchen hit {0} at {1} seconds, {2} cm in the {3} kitchen"
-msgstr "{1}초에 {3} 키친에서 {2}cm 들어간 키친 히트로 이동"
+msgstr "키친 타구 {0}(으)로 이동: {1}초, {3} 키친 안쪽 {2}cm"
 
 #: src/components/organisms/Kiosk.re.mjs:2681
 msgid "Guided Access is on: the device stays in this app."
@@ -11007,6 +11007,1123 @@ msgstr "서드파티 고지"
 msgid "What you need"
 msgstr "필요한 것"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "자리가 났습니다. 대신 수락하는 중…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "자동 참가 켜짐: 자리가 나기를 기다리는 중입니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "자동 참가 중지: Picklr에 이 세션이 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "자동 참가 중지: PlayByPoint에서 비밀번호를 받지 않았습니다. 설정에서 계정을 다시 연결하세요."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "자동 참가 중지: 이 세션은 회원님의 멤버십으로 무료가 아니며, 자동 참가는 무료 자리만 수락합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "자동 참가 중지: Picklr에서 이 세션의 대기 목록에 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "자동 참가가 중지되었습니다."
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "날짜 미정"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "PlayByPoint 연결"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Picklr 계정을 연결하면 자리가 났을 때 pkuru가 대신 수락합니다."
+
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "남자 복식."
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "혼합 복식: 남자 2명과 여자 2명."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru가 Picklr에서 자리를 수락했습니다."
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "플레이 대기열"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "자리가 나기 전에 세션이 시작되었습니다."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "이 세션은 이미 시작되었습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "자동 참가 켜기"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "Picklr에서 자리가 났다는 이메일이 오면 pkuru가 바로 대신 수락합니다. 그 이메일이 pkuru에 도착하도록 메일함에서 Picklr 이메일을 pkuru로 자동 전달하도록 설정해 주세요(클럽 전달 주소도 됩니다). pkuru는 멤버십으로 무료인 자리만 수락하므로 요금이 청구되지 않습니다."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "여자"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "여자 복식."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "더 이상 이 세션의 대기 목록에 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "대기 목록에 있습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "자동 참가를 켜기 전에 PlayByPoint 계정을 확인해야 합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "먼저 PlayByPoint 계정을 다시 연결해야 합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count}명 대기 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+msgstr "현재 {size}명 중 {joined}명입니다. 대기열에 참여하는 회원이 정원이 찰 때까지 경기에 추가됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size}명"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText}명 준비됨"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "파티는 최대 3명까지입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "남녀가 함께한 파티는 혼합 복식으로 진행됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "선수 추가"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "시간 추가"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "클럽 회원을 최대 2명까지 추가할 수 있습니다. 같은 경기에 배정되며, 추가된 회원에게 알림이 가고 나갈 수 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "하루 종일"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+msgstr "같은 시간에 가능한 다른 회원이 참여하면 바로 이벤트가 만들어집니다. 알림을 보내 드리니 이 페이지를 떠나도 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid "An event was created for your game. If it has no time yet, agree on one with the other players there."
+msgstr "경기를 위한 이벤트가 만들어졌습니다. 아직 시간이 정해지지 않았다면 이벤트에서 다른 참가자들과 정하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "각 날짜의 시작 시간과 종료 시간을 선택하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "시간 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "가능한 시간을 선택하세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "대기열 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "클럽 매치메이킹"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "클럽 레이팅"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "클럽 레이팅 · DUPR 선호"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "경쟁전 경기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "경쟁전 대기열"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "세부 정보 확인"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR에서 이 계정의 레이팅 경기 참여를 허용하지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR에서 아직 계정을 확인하지 않았습니다. 나중에 다시 시도하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "파티원 모두가 이 클럽의 회원이어야 합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "DUPR 경기에는 파티원 모두의 DUPR 계정 연결이 필요합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "함께 연습할 상대를 찾아보세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "다음 랭크 경기를 찾아보세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "레이팅 부담 없이 반복 연습과 경기 시간을 가져 보세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "시간"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "더 이상 참가자를 찾지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "시간을 정할 때까지 이벤트 날짜는 내일로 표시됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "경쟁전 참여"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "연습 참여"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+msgstr "DUPR 경기를 원하는 다른 플레이어와 매칭될 가능성이 높아집니다. 네 명 모두 원하면 결과가 DUPR에 반영됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "대기열 나가기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "DUPR 연결"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "DUPR 경기를 대기하려면 DUPR 계정을 연결하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "참가자를 찾는 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "다음으로 맞는 그룹과 매칭해 주세요. 시간은 그 후에 정합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "{needed}명이 모이거나 {wait} 후 매칭"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "정상 상태의 연결된 DUPR 계정이 필요합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "이벤트 열기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "또는"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "{members}명 파티"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "연습"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "연습 대기열"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "연습 세션"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "DUPR 선호"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+msgstr "수준이 비슷한 {clubName} 회원들과 레이팅 복식 경기를 합니다. 네 명 모두 가능한 시간에 네 명을 위한 이벤트가 만들어집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "클럽 레이팅을 기준으로 균형을 맞춘 레이팅 경기입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "레이팅 미반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "레이팅 반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "대기열 참여 준비 완료"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "클럽 회원 검색..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "경기를 찾는 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "클럽 이벤트 보기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "하나 또는 둘 다 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "프로필에서 설정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "플레이 대기열을 이용하려면 프로필에서 성별을 설정하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "플레이 대기열을 이용하려면 로그인하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "솔로"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "파티원 중 누군가가 아직 프로필에 성별을 설정하지 않았습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "파티원 중 누군가가 이미 이 대기열에 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "문제가 발생했습니다. 다시 시도하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "날짜 지정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "참가자 찾기 중단"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "이미 지난 시간입니다. 더 늦은 시간을 선택하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "플레이 대기열은 이 클럽 회원 전용입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "이 클럽의 플레이 대기열을 이용할 수 없습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "아래에서 시간 설정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "레이팅 미반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+msgstr "{clubName} 회원들과 레이팅에 반영되지 않는 경기와 드릴 연습을 합니다. 같은 시간에 가능한 두 명이 모이면 바로 이벤트가 만들어지고, 이후 참여하는 회원은 네 명이 될 때까지 추가됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "경기가 준비되면 알려 드립니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "경기가 성사되면 알려드립니다. 이 페이지를 떠나도 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "이미 이 대기열에 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "이 대기열에 있지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid "You're only matched with members who can play at the same time, and that's when your event is."
+msgstr "같은 시간에 가능한 회원과만 매칭되며, 그 시간이 이벤트 시간이 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "매칭되었습니다!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "충분히 기다리셨습니다. 함께 경기할 수 있는 네 명이 모이는 즉시 경기가 만들어집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "함께 경기할 수 있는 선수가 {needed}명 대기하면 경기가 만들어집니다. {left} 후에는 네 명이 모이는 즉시 만들어집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "내 파티"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "선택한 경기 종류 중 파티가 참여할 수 없는 것이 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "내 연습 경기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "연습 경기 인원이 확정되었습니다."
+
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· 세로"
+
+#: src/components/organisms/Kiosk.re.mjs:9934
+msgid "{0} on this device · kept until you delete them"
+msgstr "이 기기에 {0} · 삭제할 때까지 보관됨"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "지난번 포인트 {0}개 복원됨(파란색 ?) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "코트 감지기가 제안한 포인트 {0}개(보라색 AI) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "{count} rallies · {length}"
+msgstr "랠리 {count}개 · {length}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "지난번 포인트 1개 복원됨(파란색 ?) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "코트 감지기가 제안한 포인트 1개(보라색 AI) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "1 rally · {length}"
+msgstr "랠리 1개 · {length}"
+
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
+msgid "A 9:16 video that follows the ball"
+msgstr "공을 따라가는 9:16 영상"
+
+#: src/components/organisms/Kiosk.re.mjs:10363
+msgid "All rallies"
+msgstr "전체 랠리"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "분석 영역"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "{0}개 더 고정"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 않게)."
+
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
+msgid "Auto-Rallies"
+msgstr "자동 랠리"
+
+#: src/components/organisms/Kiosk.re.mjs:3668
+msgid "Automatic"
+msgstr "자동"
+
+#: src/components/organisms/Kiosk.re.mjs:3695
+msgid "Automatic follows the phone's language."
+msgstr "자동으로 설정하면 휴대폰 언어를 따릅니다."
+
+#: src/components/organisms/Kiosk.re.mjs:11222
+msgid "Automatic Rally Clipping"
+msgstr "자동 랠리 클리핑"
+
+#: src/components/organisms/Kiosk.re.mjs:9616
+msgid "Black screen"
+msgstr "검은 화면"
+
+#: src/components/organisms/Kiosk.re.mjs:1747
+msgid "bounce {0}"
+msgstr "바운스 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:4628
+msgid "Captured clips"
+msgstr "캡처한 클립"
+
+#: src/components/organisms/Kiosk.re.mjs:11229
+msgid "Challenge Mode"
+msgstr "챌린지 모드"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "모두 지우기"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "돋보기 닫기"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "코트 확인({0}개 고정됨)"
+
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "코트 외곽선"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "코트 제안 실패"
+
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
+msgstr "원하지 않는 클립은 삭제하고 나머지를 내보내세요. 최근 클립 200개는 이 기기에 보관되며, 오래된 클립은 자동으로 삭제됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:9876
+msgid "Delete the recording of {made}"
+msgstr "{made}의 녹화 삭제"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "코트 감지 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "감지 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "포인트를 드래그해 조정하세요. 베이스라인이 화면 밖이면 키친(NK/FK) 포인트를 사용하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니다. 3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
+
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "하나의 영상으로 내보내기"
+
+#: src/components/organisms/Kiosk.re.mjs:9789
+msgid "Exporting the whole recording…"
+msgstr "녹화 전체 내보내는 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:2360
+msgid "FeliCa card"
+msgstr "FeliCa 카드"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the ball: {percentDone}%"
+msgstr "공 찾는 중: {percentDone}%"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the rallies…"
+msgstr "랠리 찾는 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "맞춤이 불안정합니다 — 베이스라인이 지평선 너머로 투영됩니다. 보이는 베이스라인 모서리(FAR L/R 또는 NEAR L/R)를 고정하세요."
+
+#: src/components/organisms/Kiosk.re.mjs:9496
+msgid "Focus locked"
+msgstr "초점 고정됨"
+
+#: src/components/organisms/Kiosk.re.mjs:9503
+msgid "Focus locked: let it go"
+msgstr "초점 고정됨: 고정 해제"
+
+#: src/components/organisms/Kiosk.re.mjs:1543
+#: src/components/organisms/Kiosk.re.mjs:1547
+msgid "FRAME {0}"
+msgstr "프레임 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:3148
+msgid "Frame again"
+msgstr "다시 프레이밍"
+
+#: src/components/organisms/Kiosk.re.mjs:8845
+msgid "Frame the court"
+msgstr "코트를 화면에 맞추세요"
+
+#: src/components/organisms/Kiosk.re.mjs:8822
+msgid "Frame the court — pinch to zoom"
+msgstr "코트를 화면에 맞추세요 — 핀치로 확대/축소"
+
+#: src/components/organisms/Kiosk.re.mjs:3138
+msgid "FRAMING"
+msgstr "프레이밍"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "전체 맞춤"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "전체 맞춤 · 렌즈 보정됨"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "가려짐"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "가려짐: 선수가 이 표시를 가리고 있습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "숨기기"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "카메라 숨기기"
+
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
+msgid "Hot from"
+msgstr "핫 기준"
+
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
+msgstr "영상은 재생하지 않고 기기가 처리할 수 있는 최대 속도로 한 번 읽어 모든 랠리와 열기를 찾습니다. 그다음 핫 랠리, 원하는 랠리, 원하는 구간 등 자유롭게 잘라 보세요."
+
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr "Pickle Tails를 열어 두세요: 백그라운드에서는 처리가 일시정지됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Keep rally {0}"
+msgstr "랠리 {0} 저장"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "저장: 이 모서리가 페인트 표시 위에 있습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:11236
+msgid "Kitchen Fault Detection"
+msgstr "키친 폴트 감지"
+
+#: src/components/organisms/Kiosk.re.mjs:3690
+msgid "Language"
+msgstr "언어"
+
+#: src/components/organisms/Kiosk.re.mjs:3658
+msgid "LANGUAGE"
+msgstr "언어"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "렌즈 보정됨 (k1 {0}, 맞춤 {1}). 실선은 보정된 코트이고, 흰색 점선은 보정 전 맞춤입니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "렌즈 보정에는 앵커 {0}개가 필요합니다 (현재 {1}개): {2}개 더 고정하세요. 렌즈가 선을 가장 많이 휘게 하는 프레임 가장자리 근처의 주황색 +LENS 지점이 가장 도움이 됩니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "렌즈 미리보기 사용 불가 — {0}."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "렌즈 미리보기: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "렌즈: 보정 미적용 — 직선 카메라보다 앵커를 더 잘 예측하지 못했습니다 (맞춤 {0}). 광각 렌즈인가요? 중심까지 맞출 수 있도록 7개 이상의 지점을 고정하세요."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "렌즈: 계산 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:4516
+msgid "LIVE"
+msgstr "라이브"
+
+#: src/components/organisms/Kiosk.re.mjs:5003
+msgid "Live session controls"
+msgstr "라이브 세션 제어"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Make video"
+msgstr "영상 만들기"
+
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
+msgid "Making the vertical video…"
+msgstr "세로 영상 만드는 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Making…"
+msgstr "만드는 중…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "일직선 위에 있지 않은 점 4개 필요"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "감지할 카메라 프레임 없음"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "맞춤 실패 · {0}개 고정됨"
+
+#: src/components/organisms/Kiosk.re.mjs:10319
+msgid "No rally reaches heat {heat}: lower Hot from to see more."
+msgstr "열기 {heat}에 도달한 랠리가 없습니다. 더 보려면 '열기로 본 핫' 값을 낮추세요."
+
+#: src/components/organisms/Kiosk.re.mjs:9769
+msgid "No recordings. Record keeps each one here, whole, until you delete it."
+msgstr "녹화가 없습니다. '녹화'로 찍은 영상은 삭제할 때까지 여기에 전체가 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:7481
+msgid "No saved clips. The last 200 clips your sessions make stay here."
+msgstr "저장된 클립이 없습니다. 세션에서 만든 최근 클립 200개가 여기에 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:9535
+msgid "No sound: allow the microphone in Settings"
+msgstr "소리 없음: 설정에서 마이크를 허용하세요"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "아래로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "왼쪽으로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "오른쪽으로 조금 이동"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "위로 조금 이동"
+
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "휴대폰 과열 — 프레임 속도를 {0}fps로 낮췄습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
+msgid "Pick the rallies"
+msgstr "랠리 선택"
+
+#: src/components/organisms/Kiosk.re.mjs:9835
+msgid "Process"
+msgstr "처리"
+
+#: src/components/organisms/Kiosk.re.mjs:11132
+msgid "Process a video"
+msgstr "영상 처리하기"
+
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
+msgid "Process this video"
+msgstr "이 영상 처리"
+
+#: src/components/organisms/Kiosk.re.mjs:10641
+msgid "Process video"
+msgstr "영상 처리"
+
+#: src/components/organisms/Kiosk.re.mjs:10582
+msgid "Processed video"
+msgstr "처리된 영상"
+
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
+msgid "Processing video"
+msgstr "영상 처리 중"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "1/4픽셀 단위"
+
+#: src/components/organisms/Kiosk.re.mjs:1109
+msgid "R{0}"
+msgstr "R{0}"
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Rally {0} kept"
+msgstr "랠리 {0} 저장됨"
+
+#: src/components/organisms/Kiosk.re.mjs:10532
+msgid "Rally {number} at {at}, heat {heat2}"
+msgstr "랠리 {number}, {at}, 열기 {heat2}"
+
+#: src/components/organisms/Kiosk.re.mjs:439
+msgid "REC · {minutes}:{seconds}"
+msgstr "녹화 · {minutes}:{seconds}"
+
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
+msgid "Record"
+msgstr "녹화"
+
+#: src/components/organisms/Kiosk.re.mjs:9949
+msgid "Recording deleted"
+msgstr "녹화 삭제됨"
+
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
+msgid "Recordings"
+msgstr "녹화 목록"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "초기화: 이 모서리를 다시 다른 점으로부터 추정합니다"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "지금까지의 마지막 랠리를 다시 봅니다"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "대략 맞춤"
+
+#: src/components/organisms/Kiosk.re.mjs:9850
+msgid "Save the whole recording of {made} to Photos"
+msgstr "{made} 녹화 전체를 사진에 저장"
+
+#: src/components/organisms/Kiosk.re.mjs:10263
+msgid "Scrub the rally"
+msgstr "랠리 탐색"
+
+#: src/components/organisms/Kiosk.re.mjs:13223
+msgid "Session category"
+msgstr "세션 카테고리"
+
+#: src/components/organisms/Kiosk.re.mjs:8836
+msgid "Set up the court"
+msgstr "코트 설정하기"
+
+#: src/components/organisms/Kiosk.re.mjs:9863
+msgid "Share the whole recording of {made}"
+msgstr "{made} 녹화 전체 공유"
+
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
+msgid "Shared"
+msgstr "공유됨"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "표시"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "카메라 표시"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "자세 계산 중…"
+
+#: src/components/organisms/Kiosk.re.mjs:11206
+msgid "Start Live Session"
+msgstr "라이브 세션 시작"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Start recording"
+msgstr "녹화 시작"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Stop recording"
+msgstr "녹화 중지"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "추천"
+
+#: src/components/organisms/Kiosk.re.mjs:10311
+msgid "Tap a rally on the heat graph to play it and keep it."
+msgstr "열기 그래프에서 랠리를 탭하면 재생하고 저장할 수 있습니다."
+
+#: src/components/organisms/Kiosk.re.mjs:9461
+msgid "The camera could not record"
+msgstr "카메라가 녹화하지 못했습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:13562
+msgid "The recording stays under Recordings, whole, until you delete it there."
+msgstr "녹화는 '녹화 목록'에서 삭제할 때까지 전체가 그대로 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:1924
+msgid "The video could not be loaded (error {0})."
+msgstr "영상을 불러올 수 없습니다(오류 {0})."
+
+#: src/components/organisms/Kiosk.re.mjs:10735
+msgid "The video could not be processed"
+msgstr "영상을 처리하지 못했습니다"
+
+#: src/components/organisms/Kiosk.re.mjs:4410
+msgid "TRACKER · {streamError}"
+msgstr "트래커 · {streamError}"
+
+#: src/components/organisms/Kiosk.re.mjs:11031
+msgid "Tracker offline"
+msgstr "트래커 오프라인"
+
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
+msgid "Vertical"
+msgstr "세로"
+
+#: src/components/organisms/Kiosk.re.mjs:11254
+msgid "Videos"
+msgstr "영상"
+
+#: src/components/organisms/Kiosk.re.mjs:9638
+msgid "Wake the screen"
+msgstr "화면 깨우기"
+
+#: src/components/organisms/Kiosk.re.mjs:8273
+msgid "Zoom {0}"
+msgstr "확대/축소 {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "확대"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "축소"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "이벤트"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "자동 참가가 켜진 세션:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "PlayByPoint 비밀번호를 입력하세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "연결"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "다시 연결"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "Picklr 도쿄 도요스 예약에 사용하는 PlayByPoint 계정을 연결하세요. pkuru가 회원님으로 로그인해 Picklr 예약, 프로그램, 대기 목록을 이벤트에 반영하고, 선택한 대기 목록에 자리가 났다는 Picklr 이메일이 오면 대신 수락할 수 있습니다(멤버십으로 무료인 세션에 한함)."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
+msgstr "이 계정은 연결이 해제되어 있습니다. 오류라고 생각되면 문의해 주세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "지금은 PlayByPoint를 연결할 수 없습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "비밀번호"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "비밀번호 필요"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
+msgstr "PlayByPoint에서 비밀번호를 받지 않아 동기화와 자동 참가가 중지되었습니다. 현재 비밀번호를 입력해 다시 연결하세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "PlayByPoint 이메일"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "PlayByPoint 비밀번호"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "PlayByPoint에 로그인해 정보를 확인하는 중…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "지금 동기화"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "시도 횟수가 너무 많습니다. 1시간 후 다시 시도해 주세요."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "꺼짐"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "연결 해제"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "PlayByPoint 연결을 해제할까요?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
+msgstr "비밀번호와 세션이 삭제되고 자동 참가가 중지됩니다. 이미 동기화된 이벤트는 목록에 남습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
+msgstr "비밀번호는 암호화되어 저장되며 pkuru 동기화 서비스만 읽을 수 있습니다. PlayByPoint가 공식 제공하는 기능이 아니므로 Picklr가 차단할 수 있습니다. 언제든지 연결을 해제할 수 있습니다."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Picklr 일정이 곧 이벤트에 표시됩니다."
+
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr "모든 고지 및 라이선스 전문"
+
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr "학습 데이터에는 다음 Roboflow Universe 데이터셋이 포함되며, 적용 라이선스:"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+msgid "Its weights are converted to Core ML."
+msgstr "가중치는 Core ML로 변환되어 있습니다."
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
+msgstr "Mediabunny와 UniFFI는 수정 없이 Mozilla Public License 2.0에 따라 사용됩니다. 소스 코드는 각 저장소에서 받을 수 있습니다:"
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr "모델"
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
+msgstr "Pickle Tails에는 아래의 제3자 모델과 소프트웨어가 각 라이선스에 따라 포함되어 있습니다. 모든 라이선스 전문은 이 페이지 끝의 NOTICES.txt에 있습니다."
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgstr "앱에 포함된 오픈 소스 패키지와 그 버전 및 라이선스는 NOTICES.txt에 나와 있습니다."
+
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy
 #~ msgid "Some events require your legal name as shown on an ID card.omeventsequoegashownour passporta"
@@ -11188,3 +12305,15 @@ msgstr "필요한 것"
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "예약"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "이 기기에 {0} · 결과물을 저장하거나 공유할 때까지 보관"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
+#~ msgstr "대기 중인 녹화가 없습니다. 녹화는 영상으로 저장되거나 공유될 때까지 여기에 보관됩니다."
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
+#~ msgstr "녹화본은 이를 바탕으로 만든 영상이 저장되거나 공유될 때까지 녹화 목록에 보관되며, 그 이후에는 해당 영상만 남습니다."

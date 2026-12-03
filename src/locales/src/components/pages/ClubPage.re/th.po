@@ -13,31 +13,114 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "สนาม {0}"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0} สนาม"
+
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "{0} open"
 msgstr "{0} เปิด"
 
-#: src/components/pages/ClubPage.re.mjs:246
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "รออยู่ {count} คน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"ตอนนี้มีผู้เล่น {joined} จาก {size} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "ผู้เล่น {joined}/{size}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "พร้อมแล้ว {readyText}/{slotsText}"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "ปาร์ตี้มีผู้เล่นได้สูงสุดสามคน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "ปาร์ตี้ที่มีทั้งชายและหญิงจะเล่นคู่ผสม"
+
+#: src/components/pages/ClubPage.re.mjs:247
 msgid "Active players"
 msgstr "ผู้เล่นที่ใช้งานอยู่"
 
-#: src/components/pages/ClubPage.re.mjs:226
+#: src/components/pages/ClubPage.re.mjs:227
 msgid "Add a description of the club"
 msgstr "เพิ่มคำอธิบายของคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:1177
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "เพิ่มผู้เล่น"
+
+#: src/components/pages/ClubPage.re.mjs:1184
 msgid "Add Court"
 msgstr "เพิ่มสนาม"
 
-#: src/components/pages/ClubPage.re.mjs:1005
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "เพิ่มเวลา"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"เพิ่มสมาชิกคลับได้สูงสุดสองคน คุณจะได้อยู่ในเกมเดียวกัน พวกเขาจะได้รับแจ้งและสามารถออกได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "บ่าย"
+
+#: src/components/pages/ClubPage.re.mjs:1006
 msgid "All clubs"
 msgstr "สโมสรทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:309
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#: src/components/pages/ClubPage.re.mjs:310
 msgid "All levels"
 msgstr "ทุกระดับ"
 
-#: src/components/pages/ClubPage.re.mjs:972
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"ระบบจะสร้างอีเวนต์ทันทีที่มีสมาชิกอีกคนที่เล่นได้ในเวลาเดียวกันเข้าร่วม คุณจะได้รับการแจ้งเตือน "
+"และออกจากหน้านี้ได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr "สร้างอีเวนต์สำหรับเกมของคุณแล้ว หากยังไม่มีเวลา ให้ตกลงเวลากับผู้เล่นคนอื่นในอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "เวลาใดก็ได้"
+
+#: src/components/pages/ClubPage.re.mjs:973
 msgid "Booking email"
 msgstr "อีเมลสำหรับจอง"
 
@@ -45,67 +128,149 @@ msgstr "อีเมลสำหรับจอง"
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/components/pages/ClubPage.re.mjs:857
+#: src/components/pages/ClubPage.re.mjs:858
 msgid "Cancel Request"
 msgstr "ยกเลิกคำขอ"
 
-#: src/components/pages/ClubPage.re.mjs:515
+#: src/components/pages/ClubPage.re.mjs:516
 msgid "Check back when the club publishes its next schedule."
 msgstr "กลับมาตรวจสอบเมื่อสโมสรเผยแพร่ตารางเวลาถัดไป"
 
-#: src/components/pages/ClubPage.re.mjs:199
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "โปรดเลือกเวลาเริ่มและเวลาสิ้นสุดของแต่ละวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "เลือกเวลา"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "เลือกเวลาที่คุณเล่นได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "เลือกคิวของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "ปิด"
+
+#: src/components/pages/ClubPage.re.mjs:200
 msgid "Club description"
 msgstr "คำอธิบายคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:250
+#: src/components/pages/ClubPage.re.mjs:251
 msgid "Club level"
 msgstr "ระดับสโมสร"
 
-#: src/components/pages/ClubPage.re.mjs:149
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "จับคู่ในคลับ"
+
+#: src/components/pages/ClubPage.re.mjs:150
 msgid "Club name"
 msgstr "ชื่อคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:1206
+#: src/components/pages/ClubPage.re.mjs:1213
 msgid "club not found"
 msgstr "ไม่พบคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "เรตติ้งคลับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "เรตติ้งคลับ · ต้องการ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "แข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "แมตช์แข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "คิวแข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "ยืนยันรายละเอียด"
+
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copy"
 msgstr "คัดลอก"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Done editing"
 msgstr "แก้ไขเสร็จแล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR ไม่อนุญาตให้บัญชีของคุณเล่นแมตช์จัดอันดับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR ยังไม่ได้ยืนยันบัญชีของคุณ ลองใหม่ภายหลัง"
 
 #: src/components/molecules/EditableInline.re.mjs:28
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: src/components/pages/ClubPage.re.mjs:191
+#: src/components/pages/ClubPage.re.mjs:192
 msgid "Edit club description"
 msgstr "แก้ไขคำอธิบายคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:141
+#: src/components/pages/ClubPage.re.mjs:142
 msgid "Edit club name"
 msgstr "แก้ไขชื่อคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Edit in place"
 msgstr "แก้ไขในหน้านี้"
 
-#: src/components/pages/ClubPage.re.mjs:1036
+#: src/components/pages/ClubPage.re.mjs:1037
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "ช่องที่แก้ไขได้จะถูกไฮไลต์ คลิกเพื่อแก้ไข"
 
-#: src/components/pages/ClubPage.re.mjs:1137
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "เย็น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "ทุกคนในปาร์ตี้ต้องเป็นสมาชิกของคลับนี้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "ทุกคนในปาร์ตี้ต้องเชื่อมบัญชี DUPR สำหรับแมตช์ DUPR"
+
+#: src/components/pages/ClubPage.re.mjs:1144
 msgid "Exempt club members from event fees"
 msgstr "ยกเว้นค่าธรรมเนียมกิจกรรมสำหรับสมาชิกคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:980
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "หาผู้เล่นมาซ้อมด้วยกัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "หาแมตช์จัดอันดับถัดไปของคุณ"
+
+#: src/components/pages/ClubPage.re.mjs:981
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -115,45 +280,112 @@ msgstr ""
 "แล้วการจองแต่ละครั้งจะกลายเป็นกิจกรรมในคลับนี้โดยมีคุณเป็นผู้จอง "
 "เฉพาะเจ้าของคลับและสมาชิกเต็มตัวเท่านั้นที่เพิ่มกิจกรรมด้วยวิธีนี้ได้"
 
-#: src/components/pages/ClubPage.re.mjs:312
 #: src/components/pages/ClubPage.re.mjs:313
+#: src/components/pages/ClubPage.re.mjs:314
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/pages/ClubPage.re.mjs:466
+#: src/components/pages/ClubPage.re.mjs:467
 msgid "Friday"
 msgstr "วันศุกร์"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "Full"
 msgstr "เต็ม"
 
-#: src/components/pages/ClubPage.re.mjs:525
-#: src/components/pages/ClubPage.re.mjs:568
+#: src/components/pages/ClubPage.re.mjs:526
+#: src/components/pages/ClubPage.re.mjs:569
 msgid "Full club schedule"
 msgstr "ตารางสโมสรทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:904
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "ได้ฝึกซ้ำและมีเวลาเล่นโดยไม่ต้องกังวลเรื่องเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "ชม."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "ไม่ได้หาผู้เล่นเพิ่มแล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "อีเวนต์ลงวันที่เป็นพรุ่งนี้ไว้ก่อนจนกว่าจะตกลงเวลากันได้"
+
+#: src/components/pages/ClubPage.re.mjs:905
 msgid "Join Club"
 msgstr "เข้าร่วมคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:590
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "เข้าร่วมแข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "เข้าร่วมซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "กำลังเข้าร่วม..."
+
+#: src/components/pages/ClubPage.re.mjs:591
 msgid "Leaderboard"
 msgstr "กระดานผู้นำ"
 
-#: src/components/pages/ClubPage.re.mjs:832
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr ""
+"ช่วยให้คุณถูกจับคู่กับผู้เล่นที่ต้องการเล่นแบบ DUPR เช่นกัน เมื่อทั้งสี่คนต้องการ "
+"ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/pages/ClubPage.re.mjs:833
 msgid "Leave club"
 msgstr "ออกจากคลับ"
 
-#: src/components/pages/ClubPage.re.mjs:1075
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "ออกจากคิว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "เชื่อม DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "เชื่อมบัญชี DUPR เพื่อเข้าคิวแมตช์ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "กำลังโหลดสมาชิก..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "กำลังหาผู้เล่น"
+
+#: src/components/pages/ClubPage.re.mjs:1076
 msgid "Manage Members"
 msgstr "จัดการสมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:827
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "จับคู่ฉันกับกลุ่มถัดไปที่เหมาะสม แล้วค่อยตกลงเวลากันทีหลัง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "จับคู่เมื่อมี {needed} คน หรือหลังจาก {wait}"
+
+#: src/components/pages/ClubPage.re.mjs:828
 msgid "Member"
 msgstr "สมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -161,19 +393,35 @@ msgstr ""
 "สมาชิกสามารถเข้าร่วมกิจกรรมที่มีค่าธรรมเนียมได้โดยไม่ต้องบันทึกบัตร ผู้เล่นอื่นๆ จะชำระเงินเข้าบัญชี "
 "Stripe ของคุณตามปกติ"
 
-#: src/components/pages/ClubPage.re.mjs:454
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "นาที"
+
+#: src/components/pages/ClubPage.re.mjs:455
 msgid "Monday"
 msgstr "วันจันทร์"
 
-#: src/components/pages/ClubPage.re.mjs:476
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "เช้า"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "ต้องมีบัญชี DUPR ที่เชื่อมไว้และอยู่ในสถานะปกติ"
+
+#: src/components/pages/ClubPage.re.mjs:477
 msgid "Next {dayName}"
 msgstr "สัปดาห์หน้า{dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:608
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "ไม่พบสมาชิก"
+
+#: src/components/pages/ClubPage.re.mjs:609
 msgid "No ratings yet"
 msgstr "ยังไม่มีเรตติ้ง"
 
-#: src/components/pages/ClubPage.re.mjs:511
+#: src/components/pages/ClubPage.re.mjs:512
 msgid "No upcoming events"
 msgstr "ไม่มีกิจกรรมที่กำลังจะมาถึง"
 
@@ -181,7 +429,15 @@ msgstr "ไม่มีกิจกรรมที่กำลังจะมา
 msgid "Open Play"
 msgstr "โอเพ่นเพลย์"
 
-#: src/components/pages/ClubPage.re.mjs:987
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "เปิดอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "หรือ"
+
+#: src/components/pages/ClubPage.re.mjs:988
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -191,83 +447,274 @@ msgstr ""
 "แล้วอีเมลยืนยันจะกลายเป็นกิจกรรมในคลับนี้โดยนับให้เจ้าของคลับ "
 "ใครก็ตามที่มีที่อยู่นี้สามารถเพิ่มกิจกรรมได้ จึงควรแชร์เฉพาะกับคนที่คุณไว้ใจเท่านั้น"
 
-#: src/components/pages/ClubPage.re.mjs:1099
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "ปาร์ตี้ {members} คน"
+
+#: src/components/pages/ClubPage.re.mjs:1106
 msgid "Payments"
 msgstr "การชำระเงิน"
 
-#: src/components/pages/ClubPage.re.mjs:852
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "แผนที่ความพร้อมของผู้เล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "ซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "คิวซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "เซสชันซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "ต้องการ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "มีการจัดอันดับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"เล่นคู่แบบมีเรตติ้งกับสมาชิก {clubName} ที่ระดับใกล้เคียงกับคุณ "
+"ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "แมตช์แบบมีเรตติ้งที่จัดสมดุลตามเรตติ้งคลับของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "ไม่นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "พร้อมเข้าคิว"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "ลบ"
+
+#: src/components/pages/ClubPage.re.mjs:853
 msgid "Request pending"
 msgstr "คำขอรอดำเนินการ"
 
-#: src/components/pages/ClubPage.re.mjs:883
+#: src/components/pages/ClubPage.re.mjs:884
 msgid "Request to join"
 msgstr "ขอเข้าร่วม"
 
-#: src/components/pages/ClubPage.re.mjs:256
+#: src/components/pages/ClubPage.re.mjs:257
 msgid "Retention"
 msgstr "การรักษาสมาชิก"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:470
 msgid "Saturday"
 msgstr "วันเสาร์"
 
-#: src/components/pages/ClubPage.re.mjs:192
+#: src/components/pages/ClubPage.re.mjs:193
 msgid "Save description"
 msgstr "บันทึกคำอธิบาย"
 
-#: src/components/pages/ClubPage.re.mjs:142
+#: src/components/pages/ClubPage.re.mjs:143
 msgid "Save name"
 msgstr "บันทึกชื่อ"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "ค้นหาสมาชิกคลับ..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "กำลังหาแมตช์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "ดูอีเวนต์ของคลับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "เลือกหนึ่งวันหรือทั้งสองวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "ตั้งค่าในโปรไฟล์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "ตั้งค่าเพศในโปรไฟล์เพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "เข้าสู่ระบบเพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "เดี่ยว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "มีคนในปาร์ตี้ยังไม่ได้ตั้งค่าเพศในโปรไฟล์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "มีคนในปาร์ตี้ของคุณอยู่ในคิวนี้แล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "ระบุวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "หยุดหาผู้เล่น"
+
+#: src/components/pages/ClubPage.re.mjs:452
 msgid "Sunday"
 msgstr "วันอาทิตย์"
 
-#: src/components/pages/ClubPage.re.mjs:719
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "แตะเพื่อเพิ่มเวลาของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "เวลานั้นผ่านไปแล้ว โปรดเลือกเวลาที่ช้ากว่านี้"
+
+#: src/components/pages/ClubPage.re.mjs:720
 msgid "The change couldn't be saved. Try again."
 msgstr "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง"
 
-#: src/components/pages/ClubPage.re.mjs:463
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "คิวการเล่นสำหรับสมาชิกของคลับนี้เท่านั้น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "คิวการเล่นของคลับนี้ไม่พร้อมใช้งาน"
+
+#: src/components/pages/ClubPage.re.mjs:464
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
 
-#: src/components/pages/ClubPage.re.mjs:438
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "ตั้งเวลาด้านล่าง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:439
 msgid "Today"
 msgstr "วันนี้"
 
-#: src/components/pages/ClubPage.re.mjs:443
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:444
 msgid "Tomorrow"
 msgstr "พรุ่งนี้"
 
-#: src/components/pages/ClubPage.re.mjs:242
+#: src/components/pages/ClubPage.re.mjs:243
 msgid "Total members"
 msgstr "สมาชิกทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:457
+#: src/components/pages/ClubPage.re.mjs:458
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
-#: src/components/pages/ClubPage.re.mjs:1164
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "ไม่นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"เล่นแบบไม่นับเรตติ้งและฝึกซ้อมกับสมาชิก {clubName} "
+"ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นได้ในเวลาเดียวกัน "
+"และสมาชิกที่เข้าร่วมภายหลังจะถูกเพิ่มจนครบสี่คน"
+
+#: src/components/pages/ClubPage.re.mjs:1171
 msgid "Upcoming Events"
 msgstr "กิจกรรมที่กำลังจะมาถึง"
 
-#: src/components/pages/ClubPage.re.mjs:600
+#: src/components/pages/ClubPage.re.mjs:601
 msgid "View All"
 msgstr "ดูทั้งหมด"
 
-#: src/components/pages/ClubPage.re.mjs:460
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "เราจะแจ้งให้คุณทราบเมื่อแมตช์ของคุณพร้อม"
+
+#: src/components/pages/ClubPage.re.mjs:461
 msgid "Wednesday"
 msgstr "วันพุธ"
 
-#: src/components/pages/ClubPage.re.mjs:207
+#: src/components/pages/ClubPage.re.mjs:208
 msgid "What the club plays, when and where, and who it's for"
 msgstr "คลับเล่นแบบไหน เล่นเมื่อไหร่ ที่ไหน และเหมาะกับใคร"
 
-#: src/components/pages/ClubPage.re.mjs:475
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "คุณเล่นได้เมื่อไหร่?"
+
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Yesterday"
 msgstr "เมื่อวาน"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "คุณจะได้รับแจ้งเมื่อจัดเกมได้แล้ว คุณออกจากหน้านี้ได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "คุณอยู่ในคิวนี้แล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "คุณไม่ได้อยู่ในคิวนี้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr "คุณจะถูกจับคู่กับสมาชิกที่เล่นได้ในเวลาเดียวกันเท่านั้น และเวลานั้นจะเป็นเวลาของอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "จับคู่ได้แล้ว!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr "คุณรอนานพอแล้ว เกมของคุณจะถูกจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
+
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "
@@ -276,6 +723,30 @@ msgstr ""
 "คลับของคุณยังไม่ได้เชื่อมต่อบัญชี Stripe ดังนั้นสมาชิกจะเข้าร่วมได้โดยไม่ต้องชำระเงิน "
 "และบัตรของผู้เล่นอื่นจะถูกบันทึกไว้เท่านั้น เชื่อมต่อ Stripe "
 "ในการตั้งค่าโปรไฟล์ของคุณเพื่อเรียกเก็บค่าธรรมเนียมกิจกรรม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"เกมของคุณจะถูกจัดเมื่อมีผู้เล่นที่เล่นด้วยกันได้รอครบ {needed} คน อีก {left} "
+"จะจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "ปาร์ตี้ของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "ปาร์ตี้ของคุณไม่สามารถเล่นประเภทเกมที่เลือกได้ทั้งหมด"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "เกมซ้อมของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "เกมซ้อมของคุณพร้อมแล้ว"
 
 #: src/components/organisms/EventItem.re.mjs:423
 #: src/components/organisms/ClubEventsList.re.mjs:209
@@ -457,6 +928,10 @@ msgstr ""
 #~ msgid "pending"
 #~ msgstr "รอการอนุมัติ"
 
+#: src/components/pages/ClubPage.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "คิวการเล่น"
+
 #: src/components/organisms/EventItem.re.mjs:292
 #~ msgid "players"
 #~ msgstr "ผู้เล่น"
@@ -505,7 +980,3 @@ msgstr ""
 #: src/components/organisms/EventItem.re.mjs:266
 #~ msgid "waitlist"
 #~ msgstr "รายชื่อคอย"
-
-#: src/components/pages/ClubPage.re.mjs
-msgid "Play queue"
-msgstr "คิวการเล่น"

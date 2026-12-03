@@ -156,7 +156,7 @@ msgstr "ปรับคะแนนผู้เล่นสำหรับกิ
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:200
 msgid "Mixed"
-msgstr "ผสม"
+msgstr "คู่ผสม"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."

@@ -201,7 +201,7 @@ msgstr "แมทช์ถูกจัดตามทักษะโดยผส
 
 #: src/components/organisms/CompMatch.re.mjs:235
 msgid "Mixed"
-msgstr "ผสม"
+msgstr "คู่ผสม"
 
 #: src/components/organisms/SelectMatch.re.mjs:136
 msgid "no players yet"
@@ -11453,6 +11453,1123 @@ msgstr "ประกาศเกี่ยวกับบุคคลที่ส
 msgid "What you need"
 msgstr "สิ่งที่คุณต้องมี"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "มีที่ว่างแล้ว กำลังรับที่ให้คุณ…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "เปิดเข้าร่วมอัตโนมัติอยู่: กำลังรอที่ว่าง"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: Picklr ไม่มีเซสชันนี้แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ โปรดเชื่อมต่อบัญชีอีกครั้งในการตั้งค่า"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: เซสชันนี้ไม่ฟรีสำหรับสมาชิกภาพของคุณ และการเข้าร่วมอัตโนมัติรับเฉพาะที่ว่างที่ฟรีเท่านั้น"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: คุณไม่ได้อยู่ในรายชื่อรอของเซสชันนี้ใน Picklr แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "เชื่อมต่อ PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "เชื่อมต่อบัญชี Picklr ของคุณเพื่อให้ pkuru รับที่ว่างแทนคุณเมื่อมีที่ว่าง"
+
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru รับที่ใน Picklr ให้คุณแล้ว"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "คิวการเล่น"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "เซสชันเริ่มก่อนที่จะมีที่ว่าง"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "เซสชันนี้เริ่มไปแล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "เปิดเข้าร่วมอัตโนมัติ"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "เมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง pkuru จะรับที่ให้คุณทันที ตั้งค่ากล่องอีเมลของคุณให้ส่งต่ออีเมลจาก Picklr มาที่ pkuru (ใช้ที่อยู่สำหรับส่งต่อของคลับได้) เพื่อให้อีเมลนั้นมาถึงเรา pkuru รับเฉพาะที่ว่างที่ฟรีสำหรับสมาชิกภาพของคุณ คุณจึงไม่ถูกเรียกเก็บเงิน"
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "หญิง"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "หญิงคู่"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "คุณไม่ได้อยู่ในรายชื่อรอของเซสชันนี้แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "คุณอยู่ในรายชื่อรอ"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "บัญชี PlayByPoint ของคุณต้องได้รับการแก้ไขก่อนจึงจะเปิดเข้าร่วมอัตโนมัติได้"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "คุณต้องเชื่อมต่อบัญชี PlayByPoint อีกครั้งก่อน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "รออยู่ {count} คน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+msgstr "ตอนนี้มีผู้เล่น {joined} จาก {size} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "ผู้เล่น {joined}/{size}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "พร้อมแล้ว {readyText}/{slotsText}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "ปาร์ตี้มีผู้เล่นได้สูงสุดสามคน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "ปาร์ตี้ที่มีทั้งชายและหญิงจะเล่นคู่ผสม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "เพิ่มผู้เล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "เพิ่มเวลา"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "เพิ่มสมาชิกคลับได้สูงสุดสองคน คุณจะได้อยู่ในเกมเดียวกัน พวกเขาจะได้รับแจ้งและสามารถออกได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+msgstr "ระบบจะสร้างอีเวนต์ทันทีที่มีสมาชิกอีกคนที่เล่นได้ในเวลาเดียวกันเข้าร่วม คุณจะได้รับการแจ้งเตือน และออกจากหน้านี้ได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid "An event was created for your game. If it has no time yet, agree on one with the other players there."
+msgstr "สร้างอีเวนต์สำหรับเกมของคุณแล้ว หากยังไม่มีเวลา ให้ตกลงเวลากับผู้เล่นคนอื่นในอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "โปรดเลือกเวลาเริ่มและเวลาสิ้นสุดของแต่ละวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "เลือกเวลา"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "เลือกเวลาที่คุณเล่นได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "เลือกคิวของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "จับคู่ในคลับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "เรตติ้งคลับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "เรตติ้งคลับ · ต้องการ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "แมตช์แข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "คิวแข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "ยืนยันรายละเอียด"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR ไม่อนุญาตให้บัญชีของคุณเล่นแมตช์จัดอันดับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR ยังไม่ได้ยืนยันบัญชีของคุณ ลองใหม่ภายหลัง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "ทุกคนในปาร์ตี้ต้องเป็นสมาชิกของคลับนี้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "ทุกคนในปาร์ตี้ต้องเชื่อมบัญชี DUPR สำหรับแมตช์ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "หาผู้เล่นมาซ้อมด้วยกัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "หาแมตช์จัดอันดับถัดไปของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "ได้ฝึกซ้ำและมีเวลาเล่นโดยไม่ต้องกังวลเรื่องเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "ชม."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "ไม่ได้หาผู้เล่นเพิ่มแล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "อีเวนต์ลงวันที่เป็นพรุ่งนี้ไว้ก่อนจนกว่าจะตกลงเวลากันได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "เข้าร่วมแข่งขัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "เข้าร่วมซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+msgstr "ช่วยให้คุณถูกจับคู่กับผู้เล่นที่ต้องการเล่นแบบ DUPR เช่นกัน เมื่อทั้งสี่คนต้องการ ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "ออกจากคิว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "เชื่อม DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "เชื่อมบัญชี DUPR เพื่อเข้าคิวแมตช์ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "กำลังหาผู้เล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "จับคู่ฉันกับกลุ่มถัดไปที่เหมาะสม แล้วค่อยตกลงเวลากันทีหลัง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "จับคู่เมื่อมี {needed} คน หรือหลังจาก {wait}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "ต้องมีบัญชี DUPR ที่เชื่อมไว้และอยู่ในสถานะปกติ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "เปิดอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "หรือ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "ปาร์ตี้ {members} คน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "ซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "คิวซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "เซสชันซ้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "ต้องการ DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+msgstr "เล่นคู่แบบมีเรตติ้งกับสมาชิก {clubName} ที่ระดับใกล้เคียงกับคุณ ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "แมตช์แบบมีเรตติ้งที่จัดสมดุลตามเรตติ้งคลับของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "ไม่นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "พร้อมเข้าคิว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "ค้นหาสมาชิกคลับ..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "กำลังหาแมตช์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "ดูอีเวนต์ของคลับ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "เลือกหนึ่งวันหรือทั้งสองวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "ตั้งค่าในโปรไฟล์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "ตั้งค่าเพศในโปรไฟล์เพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "เข้าสู่ระบบเพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "เดี่ยว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "มีคนในปาร์ตี้ยังไม่ได้ตั้งค่าเพศในโปรไฟล์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "มีคนในปาร์ตี้ของคุณอยู่ในคิวนี้แล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "ระบุวัน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "หยุดหาผู้เล่น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "เวลานั้นผ่านไปแล้ว โปรดเลือกเวลาที่ช้ากว่านี้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "คิวการเล่นสำหรับสมาชิกของคลับนี้เท่านั้น"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "คิวการเล่นของคลับนี้ไม่พร้อมใช้งาน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "ตั้งเวลาด้านล่าง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "ไม่นับเรตติ้ง"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+msgstr "เล่นแบบไม่นับเรตติ้งและฝึกซ้อมกับสมาชิก {clubName} ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นได้ในเวลาเดียวกัน และสมาชิกที่เข้าร่วมภายหลังจะถูกเพิ่มจนครบสี่คน"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "เราจะแจ้งให้คุณทราบเมื่อแมตช์ของคุณพร้อม"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "คุณจะได้รับแจ้งเมื่อจัดเกมได้แล้ว คุณออกจากหน้านี้ได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "คุณอยู่ในคิวนี้แล้ว"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "คุณไม่ได้อยู่ในคิวนี้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid "You're only matched with members who can play at the same time, and that's when your event is."
+msgstr "คุณจะถูกจับคู่กับสมาชิกที่เล่นได้ในเวลาเดียวกันเท่านั้น และเวลานั้นจะเป็นเวลาของอีเวนต์"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "จับคู่ได้แล้ว!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "คุณรอนานพอแล้ว เกมของคุณจะถูกจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "เกมของคุณจะถูกจัดเมื่อมีผู้เล่นที่เล่นด้วยกันได้รอครบ {needed} คน อีก {left} จะจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "ปาร์ตี้ของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "ปาร์ตี้ของคุณไม่สามารถเล่นประเภทเกมที่เลือกได้ทั้งหมด"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "เกมซ้อมของคุณ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "เกมซ้อมของคุณพร้อมแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· แนวตั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:9934
+msgid "{0} on this device · kept until you delete them"
+msgstr "{0} ในเครื่องนี้ · เก็บไว้จนกว่าคุณจะลบ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "กู้คืน {0} จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "ตัวตรวจจับคอร์ตแนะนำ {0} จุด (AI สีม่วง) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "{count} rallies · {length}"
+msgstr "{count} แรลลี่ · {length}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "กู้คืน 1 จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "ตัวตรวจจับคอร์ตแนะนำ 1 จุด (AI สีม่วง) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "1 rally · {length}"
+msgstr "1 แรลลี่ · {length}"
+
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
+msgid "A 9:16 video that follows the ball"
+msgstr "วิดีโอ 9:16 ที่ติดตามลูกบอล"
+
+#: src/components/organisms/Kiosk.re.mjs:10363
+msgid "All rallies"
+msgstr "แรลลี่ทั้งหมด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "พื้นที่วิเคราะห์"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "ปักหมุดอีก {0} จุด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "ปักหมุดอีกหนึ่งจุด (ห้ามมี 3 จุดบนเส้นเดียวกัน) เพื่อปรับมุมมองให้สมบูรณ์"
+
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
+msgid "Auto-Rallies"
+msgstr "แรลลี่อัตโนมัติ"
+
+#: src/components/organisms/Kiosk.re.mjs:3668
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+#: src/components/organisms/Kiosk.re.mjs:3695
+msgid "Automatic follows the phone's language."
+msgstr "อัตโนมัติจะใช้ภาษาตามโทรศัพท์"
+
+#: src/components/organisms/Kiosk.re.mjs:11222
+msgid "Automatic Rally Clipping"
+msgstr "ตัดคลิปแรลลี่อัตโนมัติ"
+
+#: src/components/organisms/Kiosk.re.mjs:9616
+msgid "Black screen"
+msgstr "หน้าจอดำ"
+
+#: src/components/organisms/Kiosk.re.mjs:1747
+msgid "bounce {0}"
+msgstr "การกระดอน {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:4628
+msgid "Captured clips"
+msgstr "คลิปที่บันทึกได้"
+
+#: src/components/organisms/Kiosk.re.mjs:11229
+msgid "Challenge Mode"
+msgstr "โหมดท้าชิง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "ล้างทั้งหมด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "ปิดแว่นขยาย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "ยืนยันคอร์ต (ปักหมุด {0} จุด)"
+
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "เส้นขอบสนาม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "แนะนำคอร์ตไม่สำเร็จ"
+
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
+msgstr "ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ เครื่องนี้เก็บคลิปล่าสุด 200 คลิป คลิปที่เก่ากว่าจะถูกลบโดยอัตโนมัติ"
+
+#: src/components/organisms/Kiosk.re.mjs:9876
+msgid "Delete the recording of {made}"
+msgstr "ลบวิดีโอที่บันทึกเมื่อ {made}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "กำลังตรวจจับคอร์ต…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "กำลังตรวจจับ…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "ลากจุดใดก็ได้เพื่อปรับให้แม่นยำ ใช้จุดคิตเช่น (NK/FK) เมื่อเส้นหลังอยู่นอกเฟรม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "ลากจุดไปวางบนเส้นที่ทาสีไว้ — จะขยับเฉพาะจุดที่คุณย้าย คอร์ตจะปรับตามเมื่อมี 3 จุดที่ไม่อยู่บนเส้นคอร์ตเดียวกัน"
+
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "ส่งออกเป็นวิดีโอเดียว"
+
+#: src/components/organisms/Kiosk.re.mjs:9789
+msgid "Exporting the whole recording…"
+msgstr "กำลังส่งออกการบันทึกทั้งหมด…"
+
+#: src/components/organisms/Kiosk.re.mjs:2360
+msgid "FeliCa card"
+msgstr "บัตร FeliCa"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the ball: {percentDone}%"
+msgstr "กำลังหาลูกบอล: {percentDone}%"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the rallies…"
+msgstr "กำลังหาแรลลี่…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "การจับคู่ไม่เสถียร — เส้นหลังยื่นเลยเส้นขอบฟ้า ปักหมุดมุมเส้นหลังที่มองเห็นได้ (FAR L/R หรือ NEAR L/R)"
+
+#: src/components/organisms/Kiosk.re.mjs:9496
+msgid "Focus locked"
+msgstr "ล็อกโฟกัสแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:9503
+msgid "Focus locked: let it go"
+msgstr "ล็อกโฟกัสแล้ว: ปลดล็อก"
+
+#: src/components/organisms/Kiosk.re.mjs:1543
+#: src/components/organisms/Kiosk.re.mjs:1547
+msgid "FRAME {0}"
+msgstr "เฟรม {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:3148
+msgid "Frame again"
+msgstr "จัดเฟรมอีกครั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:8845
+msgid "Frame the court"
+msgstr "จัดเฟรมคอร์ต"
+
+#: src/components/organisms/Kiosk.re.mjs:8822
+msgid "Frame the court — pinch to zoom"
+msgstr "จัดเฟรมคอร์ต — จีบนิ้วเพื่อซูม"
+
+#: src/components/organisms/Kiosk.re.mjs:3138
+msgid "FRAMING"
+msgstr "จัดเฟรม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "จับคู่ครบ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "จับคู่ครบ · แก้เลนส์แล้ว"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "ถูกบัง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "ถูกบัง: มีผู้เล่นบังจุดนี้"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "ซ่อน"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "ซ่อนกล้อง"
+
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
+msgid "Hot from"
+msgstr "เด็ดตั้งแต่"
+
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
+msgstr "วิดีโอจะถูกอ่านครั้งเดียวเร็วที่สุดเท่าที่เครื่องทำได้ — ไม่ได้เล่น — เพื่อหาทุกแรลลี่และความเด็ด จากนั้นตัดได้ตามใจ: แรลลี่เด็ด แรลลี่ใดก็ได้ หรือช่วงใดก็ได้"
+
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr "เปิด Pickle Tails ค้างไว้: การประมวลผลจะหยุดชั่วคราวเมื่อแอปอยู่เบื้องหลัง"
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Keep rally {0}"
+msgstr "เก็บแรลลี่ {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "เก็บไว้: มุมนี้อยู่ตรงเส้นที่ทาไว้"
+
+#: src/components/organisms/Kiosk.re.mjs:11236
+msgid "Kitchen Fault Detection"
+msgstr "ตรวจจับฟาวล์คิตเช่น"
+
+#: src/components/organisms/Kiosk.re.mjs:3690
+msgid "Language"
+msgstr "ภาษา"
+
+#: src/components/organisms/Kiosk.re.mjs:3658
+msgid "LANGUAGE"
+msgstr "ภาษา"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "แก้เลนส์แล้ว (k1 {0}, การจับคู่ {1}) เส้นทึบคือคอร์ตที่แก้แล้ว เส้นประสีขาวคือการจับคู่ก่อนแก้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "การแก้เลนส์ต้องใช้ {0} หมุด (ตอนนี้ {1}): ปักอีก {2} จุด จุด +LENS สีเหลืองอำพันใกล้ขอบเฟรมที่เลนส์ทำให้เส้นโค้งมากที่สุดช่วยได้มากที่สุด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "ดูตัวอย่างเลนส์ไม่ได้ — {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "ตัวอย่างเลนส์: {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "เลนส์: ไม่ได้แก้ — ไม่ได้ทำนายหมุดของคุณได้ดีกว่ากล้องเส้นตรง (การจับคู่ {0}) ใช้เลนส์มุมกว้างหรือไม่? ปักหมุด 7+ จุดเพื่อให้หาจุดกึ่งกลางได้ด้วย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "เลนส์: กำลังคำนวณ…"
+
+#: src/components/organisms/Kiosk.re.mjs:4516
+msgid "LIVE"
+msgstr "สด"
+
+#: src/components/organisms/Kiosk.re.mjs:5003
+msgid "Live session controls"
+msgstr "การควบคุมเซสชันสด"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Make video"
+msgstr "สร้างวิดีโอ"
+
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
+msgid "Making the vertical video…"
+msgstr "กำลังสร้างวิดีโอแนวตั้ง…"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Making…"
+msgstr "กำลังสร้าง…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "ต้องมี 4 จุดที่ไม่อยู่ในแนวเดียวกัน"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "ไม่มีเฟรมกล้องให้ตรวจจับ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "ไม่พอดี · ยึดแล้ว {0} จุด"
+
+#: src/components/organisms/Kiosk.re.mjs:10319
+msgid "No rally reaches heat {heat}: lower Hot from to see more."
+msgstr "ไม่มีแรลลี่ที่ถึงค่าความเด็ด {heat}: ลดค่า \"เด็ดจาก\" เพื่อดูเพิ่ม"
+
+#: src/components/organisms/Kiosk.re.mjs:9769
+msgid "No recordings. Record keeps each one here, whole, until you delete it."
+msgstr "ยังไม่มีการบันทึก ทุกครั้งที่กดบันทึก วิดีโอจะถูกเก็บไว้ที่นี่ทั้งไฟล์ จนกว่าคุณจะลบ"
+
+#: src/components/organisms/Kiosk.re.mjs:7481
+msgid "No saved clips. The last 200 clips your sessions make stay here."
+msgstr "ไม่มีคลิปที่บันทึกไว้ คลิป 200 คลิปล่าสุดจากเซสชันของคุณจะอยู่ที่นี่"
+
+#: src/components/organisms/Kiosk.re.mjs:9535
+msgid "No sound: allow the microphone in Settings"
+msgstr "ไม่มีเสียง: อนุญาตไมโครโฟนในการตั้งค่า"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "ขยับลง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "ขยับซ้าย"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "ขยับขวา"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "ขยับขึ้น"
+
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "โทรศัพท์ร้อน — ลดอัตราเฟรมเหลือ {0} fps"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
+msgid "Pick the rallies"
+msgstr "เลือกแรลลี่"
+
+#: src/components/organisms/Kiosk.re.mjs:9835
+msgid "Process"
+msgstr "ประมวลผล"
+
+#: src/components/organisms/Kiosk.re.mjs:11132
+msgid "Process a video"
+msgstr "ประมวลผลวิดีโอ"
+
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
+msgid "Process this video"
+msgstr "ประมวลผลวิดีโอนี้"
+
+#: src/components/organisms/Kiosk.re.mjs:10641
+msgid "Process video"
+msgstr "ประมวลผลวิดีโอ"
+
+#: src/components/organisms/Kiosk.re.mjs:10582
+msgid "Processed video"
+msgstr "วิดีโอที่ประมวลผลแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
+msgid "Processing video"
+msgstr "กำลังประมวลผลวิดีโอ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "ขยับทีละ ¼ พิกเซล"
+
+#: src/components/organisms/Kiosk.re.mjs:1109
+msgid "R{0}"
+msgstr "R{0}"
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Rally {0} kept"
+msgstr "เก็บแรลลี่ {0} แล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:10532
+msgid "Rally {number} at {at}, heat {heat2}"
+msgstr "แรลลี่ {number} เวลา {at}, ความเด็ด {heat2}"
+
+#: src/components/organisms/Kiosk.re.mjs:439
+msgid "REC · {minutes}:{seconds}"
+msgstr "บันทึก · {minutes}:{seconds}"
+
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
+msgid "Record"
+msgstr "บันทึก"
+
+#: src/components/organisms/Kiosk.re.mjs:9949
+msgid "Recording deleted"
+msgstr "ลบการบันทึกแล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
+msgid "Recordings"
+msgstr "การบันทึก"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "รีเซ็ต: มุมนี้จะคำนวณจากมุมอื่นอีกครั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "ดูย้อนหลังแร็ลลี่ล่าสุดจนถึงตอนนี้"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "พอดีคร่าวๆ"
+
+#: src/components/organisms/Kiosk.re.mjs:9850
+msgid "Save the whole recording of {made} to Photos"
+msgstr "บันทึกการบันทึกทั้งหมดของ {made} ลงรูปภาพ"
+
+#: src/components/organisms/Kiosk.re.mjs:10263
+msgid "Scrub the rally"
+msgstr "เลื่อนดูแรลลี่"
+
+#: src/components/organisms/Kiosk.re.mjs:13223
+msgid "Session category"
+msgstr "หมวดหมู่เซสชัน"
+
+#: src/components/organisms/Kiosk.re.mjs:8836
+msgid "Set up the court"
+msgstr "ตั้งค่าคอร์ต"
+
+#: src/components/organisms/Kiosk.re.mjs:9863
+msgid "Share the whole recording of {made}"
+msgstr "แชร์การบันทึกทั้งหมดของ {made}"
+
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
+msgid "Shared"
+msgstr "แชร์แล้ว"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "แสดง"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "แสดงกล้อง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "ข้าม"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "กำลังคำนวณมุมกล้อง…"
+
+#: src/components/organisms/Kiosk.re.mjs:11206
+msgid "Start Live Session"
+msgstr "เริ่มเซสชันสด"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Start recording"
+msgstr "เริ่มบันทึกวิดีโอ"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Stop recording"
+msgstr "หยุดบันทึกวิดีโอ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "แนะนำ"
+
+#: src/components/organisms/Kiosk.re.mjs:10311
+msgid "Tap a rally on the heat graph to play it and keep it."
+msgstr "แตะแรลลี่บนกราฟความเด็ดเพื่อเล่นและเก็บไว้"
+
+#: src/components/organisms/Kiosk.re.mjs:9461
+msgid "The camera could not record"
+msgstr "กล้องไม่สามารถบันทึกวิดีโอได้"
+
+#: src/components/organisms/Kiosk.re.mjs:13562
+msgid "The recording stays under Recordings, whole, until you delete it there."
+msgstr "การบันทึกจะอยู่ในส่วนการบันทึกทั้งไฟล์ จนกว่าคุณจะลบที่นั่น"
+
+#: src/components/organisms/Kiosk.re.mjs:1924
+msgid "The video could not be loaded (error {0})."
+msgstr "ไม่สามารถโหลดวิดีโอได้ (ข้อผิดพลาด {0})"
+
+#: src/components/organisms/Kiosk.re.mjs:10735
+msgid "The video could not be processed"
+msgstr "ไม่สามารถประมวลผลวิดีโอได้"
+
+#: src/components/organisms/Kiosk.re.mjs:4410
+msgid "TRACKER · {streamError}"
+msgstr "ตัวติดตาม · {streamError}"
+
+#: src/components/organisms/Kiosk.re.mjs:11031
+msgid "Tracker offline"
+msgstr "ตัวติดตามออฟไลน์"
+
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
+msgid "Vertical"
+msgstr "แนวตั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:11254
+msgid "Videos"
+msgstr "วิดีโอ"
+
+#: src/components/organisms/Kiosk.re.mjs:9638
+msgid "Wake the screen"
+msgstr "ปลุกหน้าจอ"
+
+#: src/components/organisms/Kiosk.re.mjs:8273
+msgid "Zoom {0}"
+msgstr "ซูม {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "ซูมเข้า"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "ซูมออก"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "กิจกรรม"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "เปิดเข้าร่วมอัตโนมัติสำหรับเซสชันเหล่านี้:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "เปลี่ยนรหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "กรอกรหัสผ่าน PlayByPoint ของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "เชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "เชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "เชื่อมต่อบัญชี PlayByPoint ที่คุณใช้จอง Picklr Tokyo Toyosu แล้ว pkuru จะลงชื่อเข้าใช้ในนามคุณเพื่อนำการจอง โปรแกรม และรายชื่อรอของ Picklr มาไว้ในกิจกรรมของคุณ และสามารถรับที่ว่างแทนคุณในรายชื่อรอที่คุณเลือกเมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง หากเซสชันนั้นฟรีสำหรับสมาชิกภาพของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
+msgstr "การเชื่อมต่อถูกปิดสำหรับบัญชีนี้ หากคิดว่าเป็นข้อผิดพลาด โปรดติดต่อเรา"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "ขณะนี้ยังไม่สามารถเชื่อมต่อ PlayByPoint ได้"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "ต้องใช้รหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
+msgstr "PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ การซิงค์และการเข้าร่วมอัตโนมัติจึงหยุดลง กรอกรหัสผ่านปัจจุบันเพื่อเชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "อีเมล PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "รหัสผ่าน PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "กำลังลงชื่อเข้าใช้ PlayByPoint เพื่อตรวจสอบข้อมูลของคุณ…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "ซิงค์ตอนนี้"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "ลองหลายครั้งเกินไป โปรดรอหนึ่งชั่วโมงแล้วลองอีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "ปิดอยู่"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "ยกเลิกการเชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "ยกเลิกการเชื่อมต่อ PlayByPoint?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
+msgstr "รหัสผ่านและเซสชันของคุณจะถูกลบ และการเข้าร่วมอัตโนมัติจะหยุด กิจกรรมที่ซิงค์แล้วจะยังอยู่ในรายการของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
+msgstr "รหัสผ่านของคุณจะถูกเข้ารหัสก่อนจัดเก็บ และมีเพียงบริการซิงค์ของ pkuru เท่านั้นที่อ่านได้ PlayByPoint ไม่ได้รองรับการใช้งานนี้อย่างเป็นทางการ Picklr จึงอาจบล็อกได้ คุณยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "ตารางของคุณใน Picklr จะปรากฏในกิจกรรมของคุณในไม่ช้า"
+
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr "ประกาศทั้งหมด พร้อมข้อความสัญญาอนุญาต"
+
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr "ข้อมูลฝึกของโมเดลนี้รวมชุดข้อมูล Roboflow Universe ต่อไปนี้ ภายใต้"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+msgid "Its weights are converted to Core ML."
+msgstr "ค่าน้ำหนักของโมเดลนี้ถูกแปลงเป็น Core ML"
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
+msgstr "Mediabunny และ UniFFI ถูกใช้งานโดยไม่มีการดัดแปลง ภายใต้ Mozilla Public License 2.0 ซอร์สโค้ดของทั้งสองมีให้ดาวน์โหลดจากรีโพสิทอรีของแต่ละโครงการ:"
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr "โมเดล"
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
+msgstr "Pickle Tails มีโมเดลและซอฟต์แวร์ของบุคคลที่สามด้านล่างนี้ ภายใต้สัญญาอนุญาตของแต่ละรายการ ข้อความฉบับเต็มของสัญญาอนุญาตทั้งหมดอยู่ใน NOTICES.txt ที่ท้ายหน้านี้"
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgstr "แพ็กเกจโอเพนซอร์สในแอป พร้อมเวอร์ชันและสัญญาอนุญาต แสดงไว้ใน NOTICES.txt"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -11669,3 +12786,15 @@ msgstr "สิ่งที่คุณต้องมี"
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "การจอง"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "{0} ในเครื่องนี้ · เก็บไว้จนกว่าคุณจะบันทึกหรือแชร์ผลลัพธ์"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
+#~ msgstr "ไม่มีการบันทึกที่รออยู่ การบันทึกแต่ละรายการจะอยู่ที่นี่จนกว่าวิดีโอที่ได้จะถูกบันทึกหรือแชร์"
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
+#~ msgstr "วิดีโอที่บันทึกจะรออยู่ในส่วนการบันทึกจนกว่าวิดีโอที่สร้างจากมันจะถูกบันทึกหรือแชร์ — จากนั้นจะเก็บไว้เฉพาะวิดีโอนั้น"

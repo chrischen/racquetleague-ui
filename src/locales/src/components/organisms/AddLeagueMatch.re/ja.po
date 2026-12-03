@@ -39,7 +39,7 @@ msgstr ""
 
 #: src/components/organisms/CompMatch.re.mjs:365
 #~ msgid "Competitive"
-#~ msgstr "競争力"
+#~ msgstr "コンペティティブ"
 
 #: src/components/organisms/CompMatch.re.mjs:360
 #~ msgid "Competitive Plus"
@@ -117,7 +117,7 @@ msgstr ""
 
 #: src/components/organisms/CompMatch.re.mjs:370
 #~ msgid "Mixed"
-#~ msgstr "混合"
+#~ msgstr "ミックス"
 
 #: src/components/organisms/SelectMatch.re.mjs:196
 #: src/components/organisms/SelectPlayersList.re.mjs:188

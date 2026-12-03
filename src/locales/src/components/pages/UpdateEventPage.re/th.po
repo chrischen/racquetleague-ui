@@ -896,6 +896,10 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #~ msgid "date and start time"
 #~ msgstr "วันที่และเวลาเริ่มต้น"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Date to be confirmed"
+#~ msgstr "รอยืนยันวันที่"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "daytime"
 #~ msgstr "ช่วงกลางวัน"
@@ -1021,6 +1025,14 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "RSVP สูงสุด (ไม่บังคับ)"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's"
+#~ msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's doubles."
+#~ msgstr "ชายคู่"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:389
 #~ msgid "minimum rating"
 #~ msgstr "เรตติ้งต่ำสุด"
@@ -1028,6 +1040,14 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "เรตติ้งขั้นต่ำ (ไม่บังคับ)"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed"
+#~ msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -1065,6 +1085,10 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #: src/components/atoms/EventTag.re.mjs:52
 #~ msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 #~ msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมได้ ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "คิวการเล่น"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
@@ -1142,6 +1166,10 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #~ msgid "tell people about your club"
 #~ msgstr "บอกคนอื่นเกี่ยวกับคลับของคุณ"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
 #~ msgid ""
 #~ "The participation fee is charged automatically and transferred to your "
@@ -1163,6 +1191,10 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #~ "This event is private. Please do not share this event without permission "
 #~ "from the organizer."
 #~ msgstr "กิจกรรมนี้เป็นกิจกรรมส่วนตัว กรุณาอย่าแชร์กิจกรรมนี้โดยไม่ได้รับอนุญาต จากผู้จัดงาน"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:364
 #~ msgid "timezone"
@@ -1192,6 +1224,14 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #~ msgid "Without Stripe"
 #~ msgstr "ไม่ผ่าน Stripe"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's"
+#~ msgstr "หญิง"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's doubles."
+#~ msgstr "หญิงคู่"
+
 #: src/components/organisms/CreateClubForm.re.mjs:182
 #~ msgid "yubibado"
 #~ msgstr "yubibado"
@@ -1199,43 +1239,3 @@ msgstr "เมื่อไม่มีบัญชี Stripe"
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr "ゆびバド"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "ชายคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "หญิงคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "รอยืนยันวันที่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "คิวการเล่น"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "คู่ผสม"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "ชาย"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "หญิง"

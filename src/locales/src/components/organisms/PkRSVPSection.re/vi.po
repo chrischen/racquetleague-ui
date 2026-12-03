@@ -371,7 +371,7 @@ msgstr "Không giới hạn"
 msgid "No message left with the request"
 msgstr "Không có tin nhắn kèm theo yêu cầu"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "Không tìm thấy người chơi"
 

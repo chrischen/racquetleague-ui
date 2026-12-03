@@ -110,7 +110,7 @@ msgstr "パネルを閉じる"
 
 #: src/components/organisms/CompMatch.re.mjs:228
 msgid "Competitive"
-msgstr "競争力"
+msgstr "コンペティティブ"
 
 #: src/components/organisms/MatchesView.re.mjs:630
 msgid "Court {0}: {team1} versus {team2}"
@@ -221,7 +221,7 @@ msgstr ""
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "混合"
+msgstr "ミックス"
 
 #: src/components/organisms/SelectMatch.re.mjs:59
 msgid "no players yet"

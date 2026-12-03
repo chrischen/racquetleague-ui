@@ -1,33 +1,49 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-09-09 02:08+0900\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: ko\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-09 02:08+0900\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:947
-msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "지난번 포인트 {0}개 복원됨(파란색 ?) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"지난번 포인트 {0}개 복원됨(파란색 ?) — 각각 탭해 돋보기로 확인한 뒤 저장하거"
+"나 표시 위치로 드래그하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:949
-msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "코트 감지기가 제안한 포인트 {0}개(보라색 AI) — 각각 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"코트 감지기가 제안한 포인트 {0}개(보라색 AI) — 각각 탭해 돋보기로 확인한 뒤 "
+"저장하거나 표시 위치로 드래그하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:946
-msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "지난번 포인트 1개 복원됨(파란색 ?) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"지난번 포인트 1개 복원됨(파란색 ?) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 "
+"위치로 드래그하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:948
-msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "코트 감지기가 제안한 포인트 1개(보라색 AI) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 위치로 드래그하세요."
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"코트 감지기가 제안한 포인트 1개(보라색 AI) — 탭해 돋보기로 확인한 뒤 저장하거"
+"나 표시 위치로 드래그하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1511
 msgid "ANALYSIS REGION"
@@ -39,7 +55,9 @@ msgstr "{0}개 더 고정"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:933
 msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
-msgstr "완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 않게)."
+msgstr ""
+"완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 않"
+"게)."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1104
 msgid "Clear all"
@@ -70,16 +88,28 @@ msgid "Detecting…"
 msgstr "감지 중…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:941
-msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
-msgstr "포인트를 드래그해 조정하세요. 베이스라인이 화면 밖이면 키친(NK/FK) 포인트를 사용하세요."
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
+msgstr ""
+"포인트를 드래그해 조정하세요. 베이스라인이 화면 밖이면 키친(NK/FK) 포인트를 "
+"사용하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
-msgstr "포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니다. 3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+"포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니다. "
+"3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1031
-msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
-msgstr "맞춤이 불안정합니다 — 베이스라인이 지평선 너머로 투영됩니다. 보이는 베이스라인 모서리(FAR L/R 또는 NEAR L/R)를 고정하세요."
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+"맞춤이 불안정합니다 — 베이스라인이 지평선 너머로 투영됩니다. 보이는 베이스라"
+"인 모서리(FAR L/R 또는 NEAR L/R)를 고정하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:939
 #: src/components/organisms/KioskCourtCalib.re.mjs:940
@@ -107,12 +137,22 @@ msgid "Keep: this corner is on its painted mark"
 msgstr "저장: 이 모서리가 페인트 표시 위에 있습니다"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:986
-msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
-msgstr "렌즈 보정됨 (k1 {0}, 맞춤 {1}). 실선은 보정된 코트이고, 흰색 점선은 보정 전 맞춤입니다."
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+"렌즈 보정됨 (k1 {0}, 맞춤 {1}). 실선은 보정된 코트이고, 흰색 점선은 보정 전 "
+"맞춤입니다."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:973
-msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
-msgstr "렌즈 보정에는 앵커 {0}개가 필요합니다 (현재 {1}개): {2}개 더 고정하세요. 렌즈가 선을 가장 많이 휘게 하는 프레임 가장자리 근처의 주황색 +LENS 지점이 가장 도움이 됩니다."
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+"렌즈 보정에는 앵커 {0}개가 필요합니다 (현재 {1}개): {2}개 더 고정하세요. 렌즈"
+"가 선을 가장 많이 휘게 하는 프레임 가장자리 근처의 주황색 +LENS 지점이 가장 "
+"도움이 됩니다."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1001
 msgid "Lens preview unavailable — {0}."
@@ -123,8 +163,13 @@ msgid "Lens preview: {0}"
 msgstr "렌즈 미리보기: {0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:989
-msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
-msgstr "렌즈: 보정 미적용 — 직선 카메라보다 앵커를 더 잘 예측하지 못했습니다 (맞춤 {0}). 광각 렌즈인가요? 중심까지 맞출 수 있도록 7개 이상의 지점을 고정하세요."
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+"렌즈: 보정 미적용 — 직선 카메라보다 앵커를 더 잘 예측하지 못했습니다 (맞춤 "
+"{0}). 광각 렌즈인가요? 중심까지 맞출 수 있도록 7개 이상의 지점을 고정하세요."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:978
 #: src/components/organisms/KioskCourtCalib.re.mjs:1009

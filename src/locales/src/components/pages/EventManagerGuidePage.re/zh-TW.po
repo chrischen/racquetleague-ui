@@ -153,7 +153,7 @@ msgstr "手動調整賽事的球員評分。"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:200
 msgid "Mixed"
-msgstr "混合"
+msgstr "混雙"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."

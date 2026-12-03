@@ -80,6 +80,10 @@ msgstr "确认"
 msgid "Could not save your profile. Please try again."
 msgstr "无法保存您的个人资料，请重试。"
 
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "日期待定"
+
 #: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr "拒绝"
@@ -121,7 +125,7 @@ msgstr ""
 msgid "Email is required"
 msgstr "请输入电子邮件"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "活动标签：{tag}"
 
@@ -198,6 +202,22 @@ msgstr "男性"
 msgid "Matches will be submitted to DUPR."
 msgstr "比赛结果将提交至 DUPR。"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子双打。"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "混双"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "混合双打：两男两女。"
+
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr "没有技能等级限制。对所有球员开放。"
@@ -222,6 +242,10 @@ msgstr "待审核"
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "对战队列"
+
 #: src/components/organisms/PkEventRow.re.mjs:166
 #: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
@@ -232,8 +256,8 @@ msgstr "玩家"
 msgid "players"
 msgstr "球员"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "非公开"
 
@@ -250,16 +274,16 @@ msgstr "职业球员"
 msgid "provisional"
 msgstr "临时"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "计分赛"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "休闲"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "休闲比赛，不会提交至竞技评分系统和 DUPR。"
@@ -298,6 +322,10 @@ msgstr "技能练习和专注于技术提高的训练"
 msgid "That doesn't look like an email address."
 msgstr "这看起来不像邮箱地址。"
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "在球员商定时间之前，日期仅为暂定。"
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
 "The event's organizers will see that you declined. You can still join later "
@@ -314,11 +342,15 @@ msgid ""
 "the next person. Are you sure?"
 msgstr "候补名单中有球员。如果您退出，您的位置将会给下一位。确定吗？"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "这个活动是私人活动。请勿在没有组织者许可的情况下分享这个活动。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "这场比赛由俱乐部的对战队列匹配而成。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -339,6 +371,14 @@ msgstr "已在候补名单"
 #: src/components/organisms/ProfileModal.re.mjs:326
 msgid "We need a few details before you can join this event"
 msgstr "在您参加此活动之前，我们需要一些信息"
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "女子双打。"
 
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
@@ -363,43 +403,3 @@ msgstr "在您参加此活动之前，我们需要一些信息"
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "这是其他人会看到的名字"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "这场比赛由俱乐部的对战队列匹配而成。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "在球员商定时间之前，日期仅为暂定。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "混合双打：两男两女。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子双打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "女子双打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日期待定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "对战队列"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "混双"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"

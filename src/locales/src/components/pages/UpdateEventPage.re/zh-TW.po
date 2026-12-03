@@ -890,6 +890,10 @@ msgstr "沒有 Stripe 帳戶"
 #~ msgid "date and start time"
 #~ msgstr "日期和開始時間"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Date to be confirmed"
+#~ msgstr "日期待定"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "daytime"
 #~ msgstr "日間"
@@ -1015,6 +1019,14 @@ msgstr "沒有 Stripe 帳戶"
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "最大RSVP數（可選）"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's"
+#~ msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's doubles."
+#~ msgstr "男子雙打。"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:389
 #~ msgid "minimum rating"
 #~ msgstr "最低評分"
@@ -1022,6 +1034,14 @@ msgstr "沒有 Stripe 帳戶"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "最低評分（可選）"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed"
+#~ msgstr "混雙"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "混合雙打：兩男兩女。"
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -1059,6 +1079,10 @@ msgstr "沒有 Stripe 帳戶"
 #: src/components/atoms/EventTag.re.mjs:52
 #~ msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 #~ msgstr "僅限 DUPR+ 會員參加。比賽結果將提交至 DUPR。"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "對戰佇列"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
@@ -1135,6 +1159,10 @@ msgstr "沒有 Stripe 帳戶"
 #~ msgid "tell people about your club"
 #~ msgstr "告訴大家您俱樂部的情況"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "在球員商定時間之前，日期僅為暫定。"
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
 #~ msgid ""
 #~ "The participation fee is charged automatically and transferred to your "
@@ -1156,6 +1184,10 @@ msgstr "沒有 Stripe 帳戶"
 #~ "This event is private. Please do not share this event without permission "
 #~ "from the organizer."
 #~ msgstr "此活動為私人活動。未經主辦單位許可，請勿分享此活動。"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "這場比賽由社團的對戰佇列配對而成。"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:364
 #~ msgid "timezone"
@@ -1185,6 +1217,14 @@ msgstr "沒有 Stripe 帳戶"
 #~ msgid "Without Stripe"
 #~ msgstr "不使用 Stripe"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's"
+#~ msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's doubles."
+#~ msgstr "女子雙打。"
+
 #: src/components/organisms/CreateClubForm.re.mjs:182
 #~ msgid "yubibado"
 #~ msgstr "yubibado"
@@ -1192,43 +1232,3 @@ msgstr "沒有 Stripe 帳戶"
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr "手指羽毛球"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "這場比賽由社團的對戰佇列配對而成。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "在球員商定時間之前，日期僅為暫定。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "混合雙打：兩男兩女。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子雙打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "女子雙打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日期待定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "對戰佇列"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "混雙"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"

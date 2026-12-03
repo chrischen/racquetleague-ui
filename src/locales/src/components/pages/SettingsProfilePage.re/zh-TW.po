@@ -21,7 +21,7 @@ msgstr "\\\"加入主畫面\\\""
 msgid "Account email"
 msgstr "帳戶電子郵件"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:337
+#: src/components/organisms/SettingsProfileForm.re.mjs:339
 msgid "Active"
 msgstr "進行中"
 
@@ -41,11 +41,15 @@ msgstr "加入主畫面以啟用通知"
 msgid "Advanced"
 msgstr "進階"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "活動"
+
 #: src/components/organisms/InviteSuggestionsCard.re.mjs:143
 msgid "Anyone"
 msgstr "所有人"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:376
+#: src/components/organisms/SettingsProfileForm.re.mjs:378
 msgid ""
 "Attendees of your paid events save a card when they RSVP; nothing is charged "
 "up front. From an event's RSVP list you can charge one attendee or everyone, "
@@ -54,7 +58,7 @@ msgstr ""
 "你的付費活動參加者報名時會儲存卡片，事前不會扣款。你可從活動的報名名單向單一"
 "參加者或所有人收費，款項會進入此帳戶。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:370
+#: src/components/organisms/SettingsProfileForm.re.mjs:372
 msgid ""
 "Attendees of your paid events still save a card when they RSVP, but it can't "
 "be charged, so you collect the fee at the event. Connect a Stripe account to "
@@ -63,9 +67,13 @@ msgstr ""
 "你的付費活動參加者報名時仍會儲存卡片，但無法扣款，因此需於活動現場收費。連結 "
 "Stripe 帳戶即可從報名名單向已儲存的卡片收費，並在此收款。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:430
+#: src/components/organisms/SettingsProfileForm.re.mjs:432
 msgid "Australia"
 msgstr "澳洲"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "已為以下場次開啟自動加入："
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:406
 msgid "Awaiting confirmation"
@@ -75,7 +83,7 @@ msgstr "等待確認"
 msgid "Beginner"
 msgstr "初學者"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:568
+#: src/components/organisms/SettingsProfileForm.re.mjs:570
 msgid "Biography"
 msgstr "個人簡介"
 
@@ -94,7 +102,7 @@ msgstr ""
 "當您從這些地址轉寄預訂到 chris@pkuru.com 時，預訂會加入您的帳戶。請新增您接收"
 "預訂確認郵件的其他地址。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:434
+#: src/components/organisms/SettingsProfileForm.re.mjs:436
 msgid "Canada"
 msgstr "加拿大"
 
@@ -108,6 +116,14 @@ msgstr "取消"
 msgid "Change"
 msgstr "變更"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "變更密碼"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "確認中…"
+
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
 msgstr "完全初學者"
@@ -120,11 +136,11 @@ msgstr "確認"
 msgid "Confirmed"
 msgstr "已確認"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:399
+#: src/components/organisms/SettingsProfileForm.re.mjs:401
 msgid "Connect Stripe account"
 msgstr "連接 Stripe 帳戶"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:395
+#: src/components/organisms/SettingsProfileForm.re.mjs:397
 msgid "Connecting..."
 msgstr "連接中..."
 
@@ -138,7 +154,7 @@ msgstr "無法連線至 DUPR，請稍後再試。"
 msgid "Couldn't save your choice. Please try again."
 msgstr "無法儲存，請再試一次。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:415
+#: src/components/organisms/SettingsProfileForm.re.mjs:417
 msgid "Country"
 msgstr "國家"
 
@@ -158,11 +174,11 @@ msgstr "解除連結 DUPR"
 msgid "Disconnect DUPR?"
 msgstr "要解除連結 DUPR 嗎？"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:503
+#: src/components/organisms/SettingsProfileForm.re.mjs:505
 msgid "Display Name"
 msgstr "顯示名稱"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:520
+#: src/components/organisms/SettingsProfileForm.re.mjs:522
 msgid "Doe John"
 msgstr "李大明"
 
@@ -218,27 +234,31 @@ msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活�
 msgid "Enable notifications"
 msgstr "啟用通知"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "請輸入您的 PlayByPoint 密碼。"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Estimated DUPR"
 msgstr "預估 DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:542
+#: src/components/organisms/SettingsProfileForm.re.mjs:544
 msgid "Female"
 msgstr "女性"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:516
+#: src/components/organisms/SettingsProfileForm.re.mjs:518
 msgid "Full name"
 msgstr "全名"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:531
+#: src/components/organisms/SettingsProfileForm.re.mjs:533
 msgid "Gender"
 msgstr "性別"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:446
+#: src/components/organisms/SettingsProfileForm.re.mjs:448
 msgid "Hong Kong"
 msgstr "香港"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:507
+#: src/components/organisms/SettingsProfileForm.re.mjs:509
 msgid "How you appear to other players"
 msgstr "您在其他球員面前的顯示名稱"
 
@@ -258,17 +278,37 @@ msgstr "中級+"
 msgid "Invite suggestions"
 msgstr "邀請推薦"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:422
+#: src/components/organisms/SettingsProfileForm.re.mjs:424
 msgid "Japan"
 msgstr "日本"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr "上次同步"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:583
+#: src/components/organisms/SettingsProfileForm.re.mjs:585
 msgid "Level"
 msgstr "等級"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "連結"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "重新連結"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"連結您用來預約 Picklr 東京豐洲的 PlayByPoint 帳號。pkuru 會以您的身分登入，將"
+"您在 Picklr 的預約、課程與候補同步到您的活動中，並可在 Picklr 寄信通知您選擇"
+"的候補有名額空出時為您接受（限您的會員方案可免費參加的場次）。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -279,12 +319,23 @@ msgstr ""
 "數。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr "已連結"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:312
 msgid "Linking"
 msgstr "連結中"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr "此帳號已停用連結功能。若您認為有誤，請與我們聯絡。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "目前無法連結 PlayByPoint。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:435
 msgid "Linking your account…"
@@ -303,7 +354,7 @@ msgstr "載入中..."
 msgid "Log in with DUPR"
 msgstr "使用 DUPR 登入"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:538
+#: src/components/organisms/SettingsProfileForm.re.mjs:540
 msgid "Male"
 msgstr "男性"
 
@@ -316,7 +367,7 @@ msgstr "name@example.com"
 msgid "New account email"
 msgstr "新的帳戶電子郵件"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:357
+#: src/components/organisms/SettingsProfileForm.re.mjs:359
 msgid "No Stripe account is connected."
 msgstr "尚未連結 Stripe 帳戶。"
 
@@ -324,7 +375,7 @@ msgstr "尚未連結 Stripe 帳戶。"
 msgid "Nobody"
 msgstr "沒有人"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:331
+#: src/components/organisms/SettingsProfileForm.re.mjs:333
 msgid "Not connected"
 msgstr "未連接"
 
@@ -333,7 +384,7 @@ msgstr "未連接"
 msgid "Not linked"
 msgstr "未連結"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:648
+#: src/components/organisms/SettingsProfileForm.re.mjs:650
 msgid "Notifications"
 msgstr "通知"
 
@@ -359,13 +410,42 @@ msgstr "請在登入 pkuru 的狀態下開啟連結，以完成新增地址。"
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr "從主畫面開啟應用程式並啟用通知"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:334
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "密碼"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "需要密碼"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:336
 msgid "Pending"
 msgstr "待審核"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "pkuru"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint 未接受您的密碼，因此同步與自動加入已停止。請輸入目前的密碼以重新"
+"連結。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "PlayByPoint 電子郵件"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "PlayByPoint 密碼"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -382,7 +462,7 @@ msgid ""
 "settings for this site, then try again."
 msgstr "推播通知已被封鎖。請檢查此網站的瀏覽器或裝置通知設定，然後再試一次。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:656
+#: src/components/organisms/SettingsProfileForm.re.mjs:658
 msgid "Receive push notifications for event reminders and updates."
 msgstr "接收賽事提醒與更新的推播通知。"
 
@@ -402,11 +482,15 @@ msgstr "要移除此收件信箱嗎？"
 msgid "Resend"
 msgstr "重新傳送"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:402
+#: src/components/organisms/SettingsProfileForm.re.mjs:404
 msgid "Resume onboarding"
 msgstr "繼續設定"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:634
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "儲存"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:636
 msgid "Save profile"
 msgstr "儲存個人資料"
 
@@ -430,7 +514,11 @@ msgstr ""
 "登入 DUPR 以連結帳號。我們只會儲存你的 DUPR ID 與評分，絕不會儲存你的 DUPR 密"
 "碼。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:442
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "正在登入 PlayByPoint 以確認您的資料…"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:444
 msgid "Singapore"
 msgstr "新加坡"
 
@@ -438,24 +526,30 @@ msgstr "新加坡"
 msgid "singles"
 msgstr "單打"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:523
+#: src/components/organisms/SettingsProfileForm.re.mjs:525
 msgid "Some events require your legal name as shown on an ID card."
 msgstr "某些活動需要您在證件上顯示的法定姓名。"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:164
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:171
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
 msgid "Something went wrong. Please try again."
 msgstr "發生錯誤，請再試一次。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:454
+#: src/components/organisms/SettingsProfileForm.re.mjs:456
 msgid "South Korea"
 msgstr "南韓"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:690
+#: src/components/organisms/SettingsProfileForm.re.mjs:700
 msgid "Stripe Connect"
 msgstr "Stripe Connect"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:450
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "立即同步"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:452
 msgid "Taiwan"
 msgstr "台灣"
 
@@ -463,11 +557,11 @@ msgstr "台灣"
 msgid "Tap the Share button"
 msgstr "點按分享按鈕"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:574
+#: src/components/organisms/SettingsProfileForm.re.mjs:576
 msgid "tell us a little about yourself"
 msgstr "告訴我們一些關於您自己的事"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:572
+#: src/components/organisms/SettingsProfileForm.re.mjs:574
 msgid "Tell us a little about yourself..."
 msgstr "請告訴我們一些關於您自己的事..."
 
@@ -476,6 +570,7 @@ msgid "That address isn't on your account any more."
 msgstr "此地址已不在您的帳戶中。"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:152
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
 msgid "That doesn't look like an email address."
 msgstr "這看起來不像電子郵件地址。"
 
@@ -491,19 +586,35 @@ msgstr "此 DUPR 登入已逾期，請再試一次。"
 msgid "That's already your account email."
 msgstr "這已經是您的帳戶電子郵件。"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "嘗試次數過多，請一小時後再試。"
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:156
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr "傳送次數過多，請稍候再試。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:438
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "已停用"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:440
 msgid "United Kingdom"
 msgstr "英國"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:426
+#: src/components/organisms/SettingsProfileForm.re.mjs:428
 msgid "United States"
 msgstr "美國"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:373
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "解除連結"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "要解除連結 PlayByPoint 嗎？"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:375
 msgid ""
 "Until onboarding is complete, your paid events run on the platform account: "
 "attendees save a card when they RSVP, but you can't charge it. Collect the "
@@ -570,21 +681,46 @@ msgid ""
 "back."
 msgstr "此處將不再使用你的 DUPR 評分，並恢復自評分數選擇。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:605
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"您的密碼與登入工作階段將被刪除，自動加入也會停止。已同步的活動仍會保留在列表"
+"中。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"您的密碼會在儲存前加密，只有 pkuru 的同步服務能讀取。這並非 PlayByPoint 官方"
+"提供的功能，Picklr 可能會封鎖。您可隨時解除連結。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "您在 Picklr 的行程即將出現在您的活動中。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "請先重新連結您的 PlayByPoint 帳號。"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:607
 msgid ""
 "Your rating comes from DUPR. Disconnect DUPR below to set your own level "
 "again."
 msgstr "您的評分來自 DUPR。若要重新自訂等級，請在下方中斷 DUPR 連結。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Your self-reported skill level"
 msgstr "您自行申報的技術等級"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:360
+#: src/components/organisms/SettingsProfileForm.re.mjs:362
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr "你的 Stripe 帳戶已連結，但尚未完成設定。"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:363
+#: src/components/organisms/SettingsProfileForm.re.mjs:365
 msgid "Your Stripe account is connected."
 msgstr "你的 Stripe 帳戶已連結。"
 
@@ -657,111 +793,3 @@ msgstr "你的 Stripe 帳戶已連結。"
 #: src/components/organisms/SettingsProfileForm.re.mjs:350
 #~ msgid "Your Stripe account is connected but onboarding is not yet complete."
 #~ msgstr "您的 Stripe 帳戶已連接，但尚未完成設定。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Enter your PlayByPoint password."
-msgstr "請輸入您的 PlayByPoint 密碼。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
-msgstr "此帳號已停用連結功能。若您認為有誤，請與我們聯絡。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Your PlayByPoint account needs to be linked again first."
-msgstr "請先重新連結您的 PlayByPoint 帳號。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Linking PlayByPoint isn't available right now."
-msgstr "目前無法連結 PlayByPoint。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Too many attempts. Please wait an hour and try again."
-msgstr "嘗試次數過多，請一小時後再試。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "PlayByPoint email"
-msgstr "PlayByPoint 電子郵件"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "PlayByPoint password"
-msgstr "PlayByPoint 密碼"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Password"
-msgstr "密碼"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
-msgstr "您的密碼會在儲存前加密，只有 pkuru 的同步服務能讀取。這並非 PlayByPoint 官方提供的功能，Picklr 可能會封鎖。您可隨時解除連結。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Password needed"
-msgstr "需要密碼"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Checking…"
-msgstr "確認中…"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Turned off"
-msgstr "已停用"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Your Picklr schedule will appear in your events shortly."
-msgstr "您在 Picklr 的行程即將出現在您的活動中。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Signing in to PlayByPoint to check your details…"
-msgstr "正在登入 PlayByPoint 以確認您的資料…"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "an event"
-msgstr "活動"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Save"
-msgstr "儲存"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
-msgstr "PlayByPoint 未接受您的密碼，因此同步與自動加入已停止。請輸入目前的密碼以重新連結。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link again"
-msgstr "重新連結"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Sync now"
-msgstr "立即同步"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Change password"
-msgstr "變更密碼"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Unlink"
-msgstr "解除連結"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link"
-msgstr "連結"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Picklr (PlayByPoint)"
-msgstr "Picklr (PlayByPoint)"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Unlink PlayByPoint?"
-msgstr "要解除連結 PlayByPoint 嗎？"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
-msgstr "您的密碼與登入工作階段將被刪除，自動加入也會停止。已同步的活動仍會保留在列表中。"
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Auto-join is on for these sessions:"
-msgstr "已為以下場次開啟自動加入："
-
-#: src/components/organisms/PlayByPointConnectCard.re.mjs
-msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
-msgstr "連結您用來預約 Picklr 東京豐洲的 PlayByPoint 帳號。pkuru 會以您的身分登入，將您在 Picklr 的預約、課程與候補同步到您的活動中，並可在 Picklr 寄信通知您選擇的候補有名額空出時為您接受（限您的會員方案可免費參加的場次）。"

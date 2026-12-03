@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr "...เพิ่มเติม"
 
@@ -270,6 +270,10 @@ msgstr ""
 msgid "A message is required"
 msgstr "ต้องระบุข้อความ"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "มีที่ว่างแล้ว กำลังรับที่ให้คุณ…"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr "เกี่ยวกับ"
@@ -282,7 +286,7 @@ msgstr "กิจกรรม"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "เพิ่มรายละเอียดที่ผู้เข้าร่วมควรรู้ก่อนมาถึง"
 
@@ -304,7 +308,7 @@ msgid "Afternoon"
 msgstr "บ่าย"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 #: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "ทุกระดับ"
@@ -359,6 +363,39 @@ msgstr "คุณแน่ใจหรือไม่ว่าต้องกา
 #: src/components/organisms/EventLocationAvailability.re.mjs:436
 msgid "At {venue} now"
 msgstr "ตอนนี้อยู่ที่ {venue}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "เปิดเข้าร่วมอัตโนมัติอยู่: กำลังรอที่ว่าง"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: Picklr ไม่มีเซสชันนี้แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr ""
+"หยุดเข้าร่วมอัตโนมัติแล้ว: PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ "
+"โปรดเชื่อมต่อบัญชีอีกครั้งในการตั้งค่า"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"หยุดเข้าร่วมอัตโนมัติแล้ว: เซสชันนี้ไม่ฟรีสำหรับสมาชิกภาพของคุณ "
+"และการเข้าร่วมอัตโนมัติรับเฉพาะที่ว่างที่ฟรีเท่านั้น"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว: คุณไม่ได้อยู่ในรายชื่อรอของเซสชันนี้ใน Picklr แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "หยุดเข้าร่วมอัตโนมัติแล้ว"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -435,7 +472,7 @@ msgstr "ยกเลิก"
 msgid "Cancel editing availability"
 msgstr "ยกเลิกการแก้ไขความพร้อม"
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr "ยกเลิกกิจกรรม"
 
@@ -447,7 +484,7 @@ msgstr "ยกเลิกคำเชิญ"
 msgid "Canceled"
 msgstr "ยกเลิกแล้ว"
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr "ยกเลิก"
 
@@ -471,7 +508,7 @@ msgid ""
 "for {minutes} min."
 msgstr "เลยกำหนดเวลายกเลิกแล้ว แต่คุณเพิ่งเข้าร่วม จึงยังออกได้ภายใน {minutes} นาที"
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr "ไม่สามารถเข้าถึงตัวแปร \\\"title\\\""
 
@@ -631,11 +668,11 @@ msgid "Confirmed · {0}"
 msgstr "⊡ยืนยันแล้ว · {0}"
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr "คัดลอกแล้ว!"
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr "คัดลอกกิจกรรม"
 
@@ -684,11 +721,11 @@ msgid "Court reservations"
 msgstr "การจองคอร์ท"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr "สนาม"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr "คอร์ตที่ว่าง"
@@ -712,6 +749,10 @@ msgstr "สร้างบัญชีได้ที่ mydupr.com หรือ
 #: src/components/molecules/LocationFilterControl.re.mjs:108
 msgid "Current location is not supported by this browser."
 msgstr "เบราว์เซอร์นี้ไม่รองรับตำแหน่งที่ตั้งปัจจุบัน"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
 
 #: src/components/organisms/PkEventRow.re.mjs:613
 #: src/components/organisms/EventStickyFooter.re.mjs:834
@@ -769,7 +810,7 @@ msgstr "ยังไม่มีบัญชี DUPR?"
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr "แก้ไขเสร็จแล้ว"
 
@@ -874,19 +915,19 @@ msgstr "แก้ไข"
 msgid "Edit capacity"
 msgstr "แก้ไขความจุ"
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr "แก้ไขกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr "แก้ไขชื่ออีเวนต์"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr "แก้ไขในหน้านี้"
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr "แก้ไขระดับ"
 
@@ -894,7 +935,7 @@ msgstr "แก้ไขระดับ"
 msgid "Edit match"
 msgstr "แก้ไขการแข่งขัน"
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr "แก้ไขหมายเหตุจากผู้จัด"
 
@@ -902,7 +943,7 @@ msgstr "แก้ไขหมายเหตุจากผู้จัด"
 msgid "Edit time"
 msgstr "แก้ไขเวลา"
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "ช่องที่แก้ไขได้จะถูกไฮไลต์ คลิกเพื่อแก้ไข"
 
@@ -963,15 +1004,15 @@ msgstr "ตัวกรองกิจกรรม"
 msgid "Event level"
 msgstr "ระดับของอีเวนต์"
 
-#: src/components/pages/PkEventPage.re.mjs:1662
+#: src/components/pages/PkEventPage.re.mjs:1666
 msgid "Event not found"
 msgstr "ไม่พบกิจกรรม"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "แท็กกิจกรรม: {tag}"
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr "ชื่อกิจกรรม"
 
@@ -1011,7 +1052,7 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "สำหรับการอัปเดตกิจกรรมและการแจ้งเตือน เราจะส่งลิงก์ยืนยันไปทางอีเมล"
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "ฟรี"
 
@@ -1036,7 +1077,7 @@ msgstr "ไม่ได้ระบุเพศ"
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr "ซ่อนรายละเอียดสถานที่"
 
@@ -1056,7 +1097,7 @@ msgstr "จัดกิจกรรมในช่วงเวลานี้"
 msgid "Host event"
 msgstr "จัดกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr "จัดโดย"
 
@@ -1213,12 +1254,12 @@ msgstr "กำลังออก..."
 msgid "left the event"
 msgstr "ออกจากกิจกรรม"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr "ย่อ"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr "ระดับ"
 
@@ -1227,9 +1268,13 @@ msgstr "ระดับ"
 msgid "LEVEL RESTRICTION"
 msgstr "ข้อจำกัดระดับ"
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
 msgstr "ระดับ: {levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "เชื่อมต่อ PlayByPoint"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1238,6 +1283,11 @@ msgid ""
 msgstr ""
 "เชื่อมต่อบัญชี DUPR เพื่อใช้เรตติ้ง DUPR ที่ยืนยันแล้วที่นี่ ระหว่างที่เชื่อมต่ออยู่ "
 "ระบบจะใช้แทนเรตติ้งที่คุณประเมินเอง"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "เชื่อมต่อบัญชี Picklr ของคุณเพื่อให้ pkuru รับที่ว่างแทนคุณเมื่อมีที่ว่าง"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1267,7 +1317,7 @@ msgstr "กำลังโหลด..."
 msgid "Locating…"
 msgstr "กำลังระบุตำแหน่ง…"
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr "สถานที่"
@@ -1323,6 +1373,14 @@ msgstr "มัธยฐาน"
 msgid "Members notified:"
 msgstr "จำนวนสมาชิกที่แจ้งเตือน:"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
 msgstr "รวมจาก {count} กิจกรรม"
@@ -1346,6 +1404,14 @@ msgstr "ส่งข้อความถึงทุกคนในอีเว
 #: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "หลากหลาย"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
 
 #: src/components/organisms/PkEventsList.re.mjs:446
 msgid "Monday"
@@ -1388,7 +1454,7 @@ msgstr "ไม่มีคอร์ทที่ {venue} ที่ครอบค
 msgid "No court is currently available for an entire selected window."
 msgstr "ขณะนี้ไม่มีคอร์ตว่างตลอดช่วงเวลาที่เลือก"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr "ไม่มีคอร์ทว่าง"
 
@@ -1413,7 +1479,7 @@ msgstr "ไม่มีสถานที่ใกล้เคียงอื่
 msgid "No other same-day time at {venue} supports the full event duration."
 msgstr "ไม่มีช่วงเวลาอื่นในวันเดียวกันที่ {venue} ที่รองรับระยะเวลาของกิจกรรมได้"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "ไม่พบผู้เล่น"
 
@@ -1456,8 +1522,8 @@ msgstr "ยังไม่มีเรตติ้ง"
 msgid "Note (optional)"
 msgstr "ข้อความ (ไม่บังคับ)"
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr "หมายเหตุจากผู้จัด"
 
@@ -1574,6 +1640,10 @@ msgstr "เลือกช่วงเวลาเพื่อจัดกิจ
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru รับที่ใน Picklr ให้คุณแล้ว"
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
@@ -1585,6 +1655,10 @@ msgstr "เล่น{dayName}"
 #: src/components/organisms/PkEventsList.re.mjs:469
 msgid "Play next {dayName}"
 msgstr "เล่น{dayName}หน้า"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "คิวการเล่น"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:278
 msgid "Play today"
@@ -1612,11 +1686,11 @@ msgstr "การกระจายระดับผู้เล่นตั้
 msgid "players"
 msgstr "ผู้เล่น"
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr "นำเสนอโดย"
 
@@ -1628,8 +1702,8 @@ msgstr "ดูตัวอย่าง Smart RSVP"
 msgid "Previewing…"
 msgstr "กำลังแสดงตัวอย่าง…"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "ไม่เปิดเผย"
 
@@ -1655,8 +1729,8 @@ msgstr "ชั่วคราว"
 msgid "Pull to refresh"
 msgstr "ดึงเพื่อรีเฟรช"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "มีการจัดอันดับ"
 
@@ -1668,11 +1742,11 @@ msgstr "เรตติ้ง"
 msgid "Rebalance match"
 msgstr "ปรับสมดุลการแข่งขัน"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "นันทนาการ"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
@@ -1681,12 +1755,12 @@ msgstr "การเล่นเพื่อความบันเทิงท
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr "รีเฟรชรายละเอียดกิจกรรม"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
@@ -1824,11 +1898,11 @@ msgstr "บันทึกความจุ"
 msgid "Save card"
 msgstr "บันทึกบัตร"
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr "บันทึกระดับ"
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr "บันทึกหมายเหตุ"
 
@@ -1840,7 +1914,7 @@ msgstr "บันทึกโปรไฟล์"
 msgid "Save Score"
 msgstr "บันทึกคะแนน"
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr "บันทึกชื่อ"
 
@@ -1878,7 +1952,11 @@ msgstr "ส่งแล้ว"
 msgid "Set your time"
 msgstr "ตั้งเวลาของคุณ"
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr "แชร์"
 
@@ -1896,7 +1974,7 @@ msgstr "แสดงเพิ่มอีก {0} รายการ"
 msgid "Show less"
 msgstr "แสดงน้อยลง"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr "แสดงรายละเอียดสถานที่"
 
@@ -1943,6 +2021,8 @@ msgstr "รายชื่อรอแบบสมาร์ท"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 msgid "Something went wrong. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
@@ -2027,13 +2107,17 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "ไม่สามารถโหลดแบบฟอร์มบัตรได้ ปิดหน้านี้แล้วลองใหม่อีกครั้ง"
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง"
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr "คลับได้รับการแจ้งเตือนเกี่ยวกับกิจกรรมนี้เมื่อเร็วๆ นี้ โปรดลองอีกครั้งในภายหลัง"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
@@ -2101,6 +2185,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "ไม่สามารถยืนยันการชำระเงินได้"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "เซสชันเริ่มก่อนที่จะมีที่ว่าง"
+
 #: src/components/organisms/PkEventRow.re.mjs:1009
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
@@ -2137,7 +2225,7 @@ msgstr ""
 "กิจกรรมนี้มีค่าธรรมเนียม {unpaidFee} การบันทึกบัตรไม่ใช่การเรียกเก็บเงิน "
 "ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
@@ -2146,6 +2234,10 @@ msgstr "กิจกรรมนี้เป็นกิจกรรมส่ว
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "กิจกรรมนี้ถูกรวมก่อนที่จะเลิกทำการรวมได้"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -2176,11 +2268,11 @@ msgstr ""
 "การดำเนินการนี้จะย้ายกิจกรรมไปยังสถานที่อื่นและเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว "
 "แตะอีกครั้งเพื่อยืนยัน"
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "ผู้จัดงานรายนี้ไม่รับบัตร {blockedBrandNames}"
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2203,6 +2295,10 @@ msgstr "ผู้เล่นคนนี้ไม่ใช่สมาชิก
 #: src/components/organisms/EventLocationAvailability.re.mjs:471
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr "การดำเนินการนี้จะเปลี่ยนกำหนดการของทุกคนที่ตอบรับแล้ว แตะอีกครั้งเพื่อยืนยัน"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "เซสชันนี้เริ่มไปแล้ว"
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
 msgid ""
@@ -2254,7 +2350,15 @@ msgstr "ลองอีกครั้ง"
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "ปิด"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "เปิดเข้าร่วมอัตโนมัติ"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "เลิกยกเลิกกิจกรรม"
 
@@ -2295,7 +2399,7 @@ msgstr "ใช้เวลานี้"
 msgid "View all {totalCountStr} updates"
 msgstr "ดูอัปเดตทั้งหมด {totalCountStr} รายการ"
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr "ดูอีเวนต์ทั้งหมดที่สถานที่นี้"
 
@@ -2398,6 +2502,17 @@ msgstr "สุดสัปดาห์"
 msgid "When can you play {dayWord}?"
 msgstr "คุณเล่นได้เมื่อไหร่{dayWord}?"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"เมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง pkuru จะรับที่ให้คุณทันที "
+"ตั้งค่ากล่องอีเมลของคุณให้ส่งต่ออีเมลจาก Picklr มาที่ pkuru (ใช้ที่อยู่สำหรับส่งต่อของคลับได้) "
+"เพื่อให้อีเมลนั้นมาถึงเรา pkuru รับเฉพาะที่ว่างที่ฟรีสำหรับสมาชิกภาพของคุณ คุณจึงไม่ถูกเรียกเก็บเงิน"
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "ทีมชนะ (ทีม {0})"
@@ -2411,6 +2526,14 @@ msgstr "ยกเลิกคำขอ"
 #: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "กำลังยกเลิก..."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "หญิง"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "หญิงคู่"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
@@ -2439,6 +2562,14 @@ msgstr "คุณ:"
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "คุณเข้าร่วมแล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "คุณไม่ได้อยู่ในรายชื่อรอของเซสชันนี้แล้ว"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "คุณอยู่ในรายชื่อรอ"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:421
 msgid "Your availability in this slot"
@@ -2476,6 +2607,15 @@ msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."
 msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ของคุณที่นี่ และตัวเลือกประเมินเรตติ้งด้วยตนเองจะกลับมา"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "บัญชี PlayByPoint ของคุณต้องได้รับการแก้ไขก่อนจึงจะเปิดเข้าร่วมอัตโนมัติได้"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "คุณต้องเชื่อมต่อบัญชี PlayByPoint อีกครั้งก่อน"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -3006,43 +3146,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "ชายคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "หญิงคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "รอยืนยันวันที่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "คิวการเล่น"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "คู่ผสม"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "ชาย"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "หญิง"

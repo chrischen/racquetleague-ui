@@ -366,7 +366,7 @@ msgstr "無限制"
 msgid "No message left with the request"
 msgstr "請求未附留言"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "找不到球員"
 

@@ -73,7 +73,7 @@ msgstr "giải trí"
 msgid "all level"
 msgstr "mọi trình độ"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr "...thêm"
 
@@ -289,6 +289,10 @@ msgstr ""
 msgid "A message is required"
 msgstr "Bắt buộc phải có lời nhắn"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "Đã có chỗ trống. Đang nhận chỗ cho bạn…"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr "Giới thiệu"
@@ -305,7 +309,7 @@ msgstr "cần có môn thể thao"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "Thêm lời nhắn riêng — họ sẽ thấy nó trong lời mời."
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "Thêm chi tiết mà người tham gia cần biết trước khi đến"
 
@@ -347,7 +351,7 @@ msgid "Afternoon"
 msgstr "Buổi chiều"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 #: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "Tất cả cấp độ"
@@ -403,6 +407,41 @@ msgstr "Bạn có chắc muốn xóa người này khỏi sự kiện không?"
 #: src/components/organisms/EventLocationAvailability.re.mjs:436
 msgid "At {venue} now"
 msgstr "Hiện tại tại {venue}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "Tự động tham gia đang bật: đang chờ có chỗ trống."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "Đã dừng tự động tham gia: Picklr không còn liệt kê buổi này."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr ""
+"Đã dừng tự động tham gia: PlayByPoint không chấp nhận mật khẩu của bạn. Hãy "
+"liên kết lại tài khoản trong phần cài đặt."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"Đã dừng tự động tham gia: buổi này không miễn phí với gói thành viên của "
+"bạn, và tự động tham gia chỉ nhận chỗ miễn phí."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr ""
+"Đã dừng tự động tham gia: bạn không còn trong danh sách chờ của buổi này "
+"trên Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "Đã dừng tự động tham gia."
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -476,7 +515,7 @@ msgstr "Có thể thông báo lại:"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr "hủy sự kiện"
 
@@ -488,7 +527,7 @@ msgstr "Hủy lời mời"
 msgid "Canceled"
 msgstr "Đã hủy"
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr "ĐÃ HỦY"
 
@@ -513,7 +552,7 @@ msgid ""
 msgstr ""
 "Đã qua hạn hủy. Bạn vừa tham gia nên vẫn có thể rời đi trong {minutes} phút."
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr "Không thể truy cập biến \\\"title\\\""
 
@@ -677,11 +716,11 @@ msgid "Confirmed · {0}"
 msgstr "Đã xác nhận · {0}"
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr "sao chép sự kiện"
 
@@ -729,11 +768,11 @@ msgid "Court reservations"
 msgstr "Đặt sân"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr "Sân"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "Courts available"
 msgstr "Sân còn trống"
 
@@ -752,6 +791,10 @@ msgstr "Tạo sự kiện"
 #: src/components/organisms/DuprConnectCard.re.mjs:557
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "Tạo tài khoản tại mydupr.com hoặc trong ứng dụng DUPR"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "Chờ xác nhận ngày"
 
 #: src/components/organisms/PkEventRow.re.mjs:613
 #: src/components/organisms/EventStickyFooter.re.mjs:834
@@ -813,7 +856,7 @@ msgstr "Chưa có tài khoản DUPR?"
 msgid "Done"
 msgstr "Xong"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr "Xong chỉnh sửa"
 
@@ -922,19 +965,19 @@ msgstr "Chỉnh sửa"
 msgid "Edit capacity"
 msgstr "Sửa sức chứa"
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr "chỉnh sửa sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr "Sửa tên sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr "Chỉnh sửa tại chỗ"
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr "Sửa trình độ"
 
@@ -942,11 +985,11 @@ msgstr "Sửa trình độ"
 msgid "Edit match"
 msgstr "Chỉnh sửa trận đấu"
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr "Chỉnh sửa ghi chú từ người tổ chức"
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "Các trường có thể sửa được tô sáng. Nhấn vào một trường để sửa."
 
@@ -1017,15 +1060,15 @@ msgstr "Bộ lọc sự kiện"
 msgid "Event level"
 msgstr "Trình độ sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:1662
+#: src/components/pages/PkEventPage.re.mjs:1666
 msgid "Event not found"
 msgstr "Không tìm thấy sự kiện"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "Thẻ sự kiện: {tag}"
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr "Tiêu đề sự kiện"
 
@@ -1067,7 +1110,7 @@ msgstr ""
 "Dùng cho cập nhật sự kiện và thông báo. Chúng tôi sẽ gửi email liên kết để "
 "xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "Miễn phí"
 
@@ -1088,7 +1131,7 @@ msgstr "Chưa cung cấp giới tính"
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr "Ẩn chi tiết địa điểm"
 
@@ -1104,7 +1147,7 @@ msgstr "Tổ chức sự kiện vào thời điểm này"
 msgid "Host event"
 msgstr "Tổ chức sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr "Tổ chức bởi"
 
@@ -1274,12 +1317,12 @@ msgstr "Đang rời..."
 msgid "left the event"
 msgstr "đã rời sự kiện"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr "thu gọn"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr "Trình độ"
 
@@ -1288,9 +1331,13 @@ msgstr "Trình độ"
 msgid "LEVEL RESTRICTION"
 msgstr "GIỚI HẠN TRÌNH ĐỘ"
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
 msgstr "Trình độ: {levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "Liên kết PlayByPoint"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1299,6 +1346,11 @@ msgid ""
 msgstr ""
 "Liên kết tài khoản DUPR để dùng điểm DUPR đã xác minh tại đây. Khi đã liên "
 "kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Liên kết tài khoản Picklr để pkuru nhận chỗ cho bạn khi có chỗ trống."
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1324,7 +1376,7 @@ msgstr "Đang tải DUPR…"
 msgid "Loading..."
 msgstr "Đang tải..."
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 msgid "Location"
 msgstr "Địa điểm"
 
@@ -1366,6 +1418,14 @@ msgstr "TRUNG VỊ"
 msgid "Members notified:"
 msgstr "Số thành viên đã được thông báo:"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "Nam"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Đôi nam."
+
 #: src/components/organisms/ClubEventsMerge.re.mjs:303
 #: src/components/organisms/ClubEventsMerge.re.mjs:426
 msgid "Merge"
@@ -1398,6 +1458,14 @@ msgstr "Nhắn tin cho mọi người trong sự kiện này…"
 #: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "đa dạng"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "Đôi nam nữ"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Đôi nam nữ: hai nam và hai nữ."
 
 #: src/components/organisms/ClubEventsList.re.mjs:568
 msgid "Monday"
@@ -1432,7 +1500,7 @@ msgstr "Không có sân nào tại {venue} đáp ứng toàn bộ khung thời g
 msgid "No court is currently available for an entire selected window."
 msgstr "Hiện không có sân nào trống cho toàn bộ khoảng thời gian đã chọn."
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr "Không có sân nào"
 
@@ -1461,7 +1529,7 @@ msgstr ""
 "Không có khung giờ nào khác trong ngày tại {venue} phù hợp với toàn bộ thời "
 "lượng sự kiện."
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "Không tìm thấy người chơi"
 
@@ -1504,8 +1572,8 @@ msgstr "Chưa được xếp hạng"
 msgid "Note (optional)"
 msgstr "Ghi chú (không bắt buộc)"
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr "Ghi chú từ người tổ chức"
 
@@ -1644,9 +1712,17 @@ msgstr "Chọn một khung giờ để tổ chức sự kiện"
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru đã nhận chỗ cho bạn trên Picklr."
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "Đang thêm vào danh sách chờ…"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "Hàng chờ"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:278
 msgid "Play today"
@@ -1672,11 +1748,11 @@ msgstr ""
 msgid "players"
 msgstr "người chơi"
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "Vòng Chung Kết Draft"
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr "Được tài trợ bởi"
 
@@ -1688,8 +1764,8 @@ msgstr "Xem trước Smart RSVP"
 msgid "Previewing…"
 msgstr "Đang xem trước…"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "Riêng tư"
 
@@ -1715,8 +1791,8 @@ msgstr "tạm thời"
 msgid "Pull to refresh"
 msgstr "Kéo để làm mới"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "Có xếp hạng"
 
@@ -1728,11 +1804,11 @@ msgstr "Xếp hạng"
 msgid "Rebalance match"
 msgstr "Cân bằng lại trận đấu"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "Giải trí"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
@@ -1741,12 +1817,12 @@ msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr "Làm mới chi tiết sự kiện"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "Đang làm mới…"
@@ -1877,11 +1953,11 @@ msgstr "Lưu sức chứa"
 msgid "Save card"
 msgstr "Lưu thẻ"
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr "Lưu trình độ"
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr "Lưu ghi chú"
 
@@ -1893,7 +1969,7 @@ msgstr "Lưu hồ sơ"
 msgid "Save Score"
 msgstr "Lưu điểm số"
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr "Lưu tiêu đề"
 
@@ -1948,7 +2024,11 @@ msgstr "đã gửi"
 msgid "Set your time"
 msgstr "Đặt thời gian của bạn"
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr "Chia sẻ"
 
@@ -1964,7 +2044,7 @@ msgstr ""
 msgid "Show less"
 msgstr "Thu gọn"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr "Hiện chi tiết địa điểm"
 
@@ -2025,6 +2105,8 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 #: src/components/organisms/ClubEventsMerge.re.mjs:195
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
@@ -2113,7 +2195,7 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "Không thể tải biểu mẫu thẻ. Hãy đóng cửa sổ này và thử lại."
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr "Không thể lưu thay đổi. Hãy thử lại."
 
@@ -2121,6 +2203,10 @@ msgstr "Không thể lưu thay đổi. Hãy thử lại."
 msgid "The club was notified about this event recently. Try again later."
 msgstr ""
 "Câu lạc bộ đã được thông báo về sự kiện này gần đây. Vui lòng thử lại sau."
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
@@ -2200,6 +2286,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "Không thể xác nhận khoản thanh toán"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "Buổi đã bắt đầu trước khi có chỗ trống."
+
 #: src/components/organisms/PkEventRow.re.mjs:1009
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
@@ -2263,7 +2353,7 @@ msgstr ""
 "Sự kiện này có phí {unpaidFee}. Việc lưu thẻ không bị tính phí: ban tổ chức "
 "sẽ thu phí sau sự kiện."
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
@@ -2274,6 +2364,10 @@ msgstr ""
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "Sự kiện này được gộp từ trước khi có thể hoàn tác việc gộp."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -2305,11 +2399,11 @@ msgstr ""
 "Thao tác này sẽ chuyển sự kiện sang địa điểm khác và đổi lịch cho tất cả "
 "người đã RSVP. Nhấn lại để xác nhận."
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "Nhà tổ chức này không chấp nhận thẻ {blockedBrandNames}."
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2337,6 +2431,10 @@ msgstr ""
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 "Thao tác này sẽ đổi lịch cho tất cả người đã RSVP. Nhấn lại để xác nhận."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "Buổi này đã bắt đầu."
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
 msgid ""
@@ -2388,7 +2486,15 @@ msgstr "Thử lại"
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "Tắt"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "Bật tự động tham gia"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "khôi phục sự kiện"
 
@@ -2429,7 +2535,7 @@ msgstr "Dùng thời gian này"
 msgid "View all {totalCountStr} updates"
 msgstr "Xem tất cả {totalCountStr} cập nhật"
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr "Xem tất cả sự kiện tại địa điểm này"
 
@@ -2529,6 +2635,19 @@ msgstr "Cuối tuần"
 msgid "When can you play {dayWord}?"
 msgstr "Bạn có thể chơi {dayWord} lúc nào?"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"Khi Picklr gửi email báo có chỗ trống, pkuru sẽ nhận chỗ cho bạn ngay. Hãy "
+"cài đặt hộp thư để tự động chuyển tiếp email của Picklr đến pkuru (dùng địa "
+"chỉ chuyển tiếp của câu lạc bộ cũng được) để email đó đến được với chúng "
+"tôi. pkuru chỉ nhận những chỗ miễn phí với gói thành viên của bạn, nên bạn "
+"không bao giờ bị tính phí."
+
 #: src/components/organisms/ClubEventsMerge.re.mjs:330
 msgid "Which title and settings?"
 msgstr "Dùng tiêu đề và cài đặt nào?"
@@ -2546,6 +2665,14 @@ msgstr "Rút yêu cầu"
 #: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "Đang hủy..."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "Nữ"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Đôi nữ."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
@@ -2570,6 +2697,14 @@ msgstr "Bạn muốn chơi {dayWord}"
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "Bạn đã tham gia"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "Bạn không còn trong danh sách chờ của buổi này."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "Bạn đang trong danh sách chờ."
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid ""
@@ -2606,6 +2741,16 @@ msgid ""
 msgstr ""
 "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
 "lại."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr ""
+"Tài khoản PlayByPoint của bạn cần được xử lý trước khi bật tự động tham gia."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Bạn cần liên kết lại tài khoản PlayByPoint trước."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -2998,43 +3143,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP của bạn đang chờ quản trị viên phê duyệt"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Đôi nam nữ: hai nam và hai nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Đôi nam."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Đôi nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Chờ xác nhận ngày"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Hàng chờ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Đôi nam nữ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Nam"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Nữ"

@@ -1,33 +1,49 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-09-09 02:08+0900\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: ja\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-09 02:08+0900\n"
 "PO-Revision-Date: \n"
-"Last-Translator: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
 "Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:947
-msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "前回から{0}点を復元しました（青の?）— 各点をタップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"前回から{0}点を復元しました（青の?）— 各点をタップして拡大鏡で確認し、「保"
+"存」するか正しい位置へドラッグしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:949
-msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "コート検出が{0}点を提案しました（紫のAI）— 各点をタップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"コート検出が{0}点を提案しました（紫のAI）— 各点をタップして拡大鏡で確認し、"
+"「保存」するか正しい位置へドラッグしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:946
-msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "前回から1点を復元しました（青の?）— タップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"前回から1点を復元しました（青の?）— タップして拡大鏡で確認し、「保存」するか"
+"正しい位置へドラッグしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:948
-msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "コート検出が1点を提案しました（紫のAI）— タップして拡大鏡で確認し、「保存」するか正しい位置へドラッグしてください。"
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"コート検出が1点を提案しました（紫のAI）— タップして拡大鏡で確認し、「保存」す"
+"るか正しい位置へドラッグしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1511
 msgid "ANALYSIS REGION"
@@ -39,7 +55,9 @@ msgstr "あと{0}点を固定"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:933
 msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
-msgstr "完全な遠近補正のため、あと1点固定してください（3点が一直線上にならないように）。"
+msgstr ""
+"完全な遠近補正のため、あと1点固定してください（3点が一直線上にならないよう"
+"に）。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1104
 msgid "Clear all"
@@ -70,16 +88,28 @@ msgid "Detecting…"
 msgstr "検出中…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:941
-msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
-msgstr "点をドラッグして微調整できます。ベースラインが画面外の場合はキッチンの点（NK/FK）を使ってください。"
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
+msgstr ""
+"点をドラッグして微調整できます。ベースラインが画面外の場合はキッチンの点（NK/"
+"FK）を使ってください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
-msgstr "各点をコートのラインの位置へドラッグしてください。動かした点だけが移動します。同じライン上にない3点を合わせると、コート全体が追従します。"
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+"各点をコートのラインの位置へドラッグしてください。動かした点だけが移動しま"
+"す。同じライン上にない3点を合わせると、コート全体が追従します。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1031
-msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
-msgstr "フィットが不安定です — ベースラインが地平線の先に投影されています。見えているベースラインの角（FAR L/R または NEAR L/R）をアンカーしてください。"
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+"フィットが不安定です — ベースラインが地平線の先に投影されています。見えている"
+"ベースラインの角（FAR L/R または NEAR L/R）をアンカーしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:939
 #: src/components/organisms/KioskCourtCalib.re.mjs:940
@@ -107,12 +137,22 @@ msgid "Keep: this corner is on its painted mark"
 msgstr "保存: この角はコートのライン上にあります"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:986
-msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
-msgstr "レンズ補正済み（k1 {0}、フィット {1}）。実線は補正後のコート、白の破線は補正前のフィットです。"
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+"レンズ補正済み（k1 {0}、フィット {1}）。実線は補正後のコート、白の破線は補正"
+"前のフィットです。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:973
-msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
-msgstr "レンズ補正には{0}個のアンカーが必要です（現在{1}個）。あと{2}個アンカーしてください。レンズで線が最も曲がるフレーム端付近のオレンジ色の+LENSポイントが特に効果的です。"
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+"レンズ補正には{0}個のアンカーが必要です（現在{1}個）。あと{2}個アンカーしてく"
+"ださい。レンズで線が最も曲がるフレーム端付近のオレンジ色の+LENSポイントが特に"
+"効果的です。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1001
 msgid "Lens preview unavailable — {0}."
@@ -123,8 +163,14 @@ msgid "Lens preview: {0}"
 msgstr "レンズプレビュー: {0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:989
-msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
-msgstr "レンズ: 補正は適用されていません — 直線カメラよりアンカーの予測精度が向上しませんでした（フィット {0}）。広角レンズの場合は、中心もフィットできるよう7点以上アンカーしてください。"
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+"レンズ: 補正は適用されていません — 直線カメラよりアンカーの予測精度が向上しま"
+"せんでした（フィット {0}）。広角レンズの場合は、中心もフィットできるよう7点以"
+"上アンカーしてください。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:978
 #: src/components/organisms/KioskCourtCalib.re.mjs:1009

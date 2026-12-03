@@ -13,68 +13,80 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/Kiosk.re.mjs:6655
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· 直向"
+
+#: src/components/organisms/Kiosk.re.mjs:6719
 msgid "· with ball trails"
 msgstr "· 含球路軌跡"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
+#: src/components/organisms/Kiosk.re.mjs:6913
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6654
+#: src/components/organisms/Kiosk.re.mjs:6718
 msgid "{0} · {1} as one video"
 msgstr "{0} · {1} 合併為一支影片"
 
 #: src/components/organisms/Kiosk.re.mjs:3209
-msgid "{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its own court."
+msgid ""
+"{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its "
+"own court."
 msgstr "{0} · {1}。更換鏡頭、解析度或縮放會重新啟動緩衝並使用各自的球場。"
 
 #: src/components/organisms/Kiosk.re.mjs:129
 msgid "{0} clips"
 msgstr "{0} 個片段"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "{0} clips haven't been exported and will be deleted from this kiosk when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"{0} clips haven't been exported and will be deleted from this kiosk when the "
+"session ends."
 msgstr "{0} 個片段尚未匯出，將在此工作階段結束時從這台機台刪除。"
 
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "{0} deleted"
 msgstr "已刪除 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:4659
-#: src/components/organisms/Kiosk.re.mjs:7091
+#: src/components/organisms/Kiosk.re.mjs:4690
+#: src/components/organisms/Kiosk.re.mjs:7150
 msgid "{0} hot"
 msgstr "{0} 個熱門"
 
-#: src/components/organisms/Kiosk.re.mjs:4654
+#: src/components/organisms/Kiosk.re.mjs:4685
 msgid "{0} manual, {1} auto"
 msgstr "{0} 個手動、{1} 個自動"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "{0} not exported"
 msgstr "{0} 未匯出"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
+#: src/components/organisms/Kiosk.re.mjs:7626
 msgid "{0} on this device"
 msgstr "此裝置上有 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "{0} on this device · kept until you delete them"
 msgstr "此裝置上有 {0} · 保留至你刪除為止"
 
-#: src/components/organisms/Kiosk.re.mjs:9426
-#~ msgid "{0} on this device · kept until you save or share what they become"
-#~ msgstr "{0} 存於此裝置 · 保留至你儲存或分享產出的內容為止"
-
 #: src/components/organisms/KioskCourtCalib.re.mjs:947
-msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "已還原上次的 {0} 個點（藍色 ?）— 逐一點選，在放大鏡中確認，然後保留或拖到對應標線上。"
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"已還原上次的 {0} 個點（藍色 ?）— 逐一點選，在放大鏡中確認，然後保留或拖到對應"
+"標線上。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:949
-msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "球場偵測器建議了 {0} 個點（紫色 AI）— 逐一點選，在放大鏡中確認，然後保留或拖到對應標線上。"
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"球場偵測器建議了 {0} 個點（紫色 AI）— 逐一點選，在放大鏡中確認，然後保留或拖"
+"到對應標線上。"
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "{0} RALLIES"
 msgstr "{0} 個回合"
 
@@ -82,11 +94,11 @@ msgstr "{0} 個回合"
 msgid "{0} rallies ago"
 msgstr "{0} 個回合前"
 
-#: src/components/organisms/Kiosk.re.mjs:5917
+#: src/components/organisms/Kiosk.re.mjs:5948
 msgid "{0} seconds"
 msgstr "{0} 秒"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "{count} rallies · {length}"
 msgstr "{count} 次對打 · {length}"
 
@@ -102,41 +114,60 @@ msgstr "{name}（最新）"
 msgid "1 clip"
 msgstr "1 段剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "1 clip hasn't been exported and will be deleted from this kiosk when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"1 clip hasn't been exported and will be deleted from this kiosk when the "
+"session ends."
 msgstr "有 1 段剪輯尚未匯出，將在本次使用結束時從此服務機刪除。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:946
-msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "已還原上次的 1 個點（藍色 ?）— 點選它，在放大鏡中確認，然後保留或拖到對應標線上。"
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"已還原上次的 1 個點（藍色 ?）— 點選它，在放大鏡中確認，然後保留或拖到對應標線"
+"上。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:948
-msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "球場偵測器建議了 1 個點（紫色 AI）— 點選它，在放大鏡中確認，然後保留或拖到對應標線上。"
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"球場偵測器建議了 1 個點（紫色 AI）— 點選它，在放大鏡中確認，然後保留或拖到對"
+"應標線上。"
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "1 RALLY"
 msgstr "1 次對打"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "1 rally · {length}"
 msgstr "1 次對打 · {length}"
 
-#: src/components/organisms/Kiosk.re.mjs:6148
+#: src/components/organisms/Kiosk.re.mjs:6179
 msgid "24 shots analyzed · Game session"
 msgstr "已分析 24 次擊球・遊戲場次"
 
-#: src/components/organisms/Kiosk.re.mjs:5306
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
 msgid "A 9:16 video that follows the ball"
 msgstr "跟隨球移動的 9:16 影片"
 
 #: src/components/organisms/Kiosk.re.mjs:3555
-msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video."
-msgstr "校正場地線時會拍一張完整尺寸的場地照片；呼叫 Check 後，會在每次觸球處擷取小塊畫面。絕不錄影。"
+msgid ""
+"A full-size court photo when you correct the lines, and small crops around "
+"each ball contact after a Check call. Never video."
+msgstr ""
+"校正場地線時會拍一張完整尺寸的場地照片；呼叫 Check 後，會在每次觸球處擷取小塊"
+"畫面。絕不錄影。"
 
 #: src/components/organisms/Kiosk.re.mjs:3463
-msgid "A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it."
-msgstr "校正場地線時，相機會拍下一張完整尺寸的照片，並含你標記的點位。場上的人可能會入鏡。"
+msgid ""
+"A full-size photo from the camera when you correct the court lines, with the "
+"points you placed. People on the court may be in it."
+msgstr ""
+"校正場地線時，相機會拍下一張完整尺寸的照片，並含你標記的點位。場上的人可能會"
+"入鏡。"
 
 #: src/components/organisms/Kiosk.re.mjs:3755
 msgid "ABOUT"
@@ -146,29 +177,33 @@ msgstr "關於"
 msgid "ACTIVE SESSION"
 msgstr "進行中場次"
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Adding ball trails…"
 msgstr "正在加入球路軌跡…"
 
 #: src/components/organisms/Kiosk.re.mjs:3464
-msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
-msgstr "呼叫 Check 後，最多擷取 9 張每次觸球處的小塊畫面（256 px），另加一張縮小至 640 px 寬的完整畫面。"
+msgid ""
+"After a Check call, up to 9 small crops (256 px) around each ball contact, "
+"plus one copy of the whole frame scaled down to 640 px wide."
+msgstr ""
+"呼叫 Check 後，最多擷取 9 張每次觸球處的小塊畫面（256 px），另加一張縮小至 "
+"640 px 寬的完整畫面。"
 
-#: src/components/organisms/Kiosk.re.mjs:4687
-#: src/components/organisms/Kiosk.re.mjs:10171
+#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:10379
 msgid "All"
 msgstr "全部"
 
-#: src/components/organisms/Kiosk.re.mjs:7252
+#: src/components/organisms/Kiosk.re.mjs:7311
 msgid "All clips"
 msgstr "所有剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "all exported"
 msgstr "全部已匯出"
 
-#: src/components/organisms/Kiosk.re.mjs:10155
+#: src/components/organisms/Kiosk.re.mjs:10363
 msgid "All rallies"
 msgstr "所有回合"
 
@@ -176,11 +211,11 @@ msgstr "所有回合"
 msgid "Allow"
 msgstr "允許"
 
-#: src/components/organisms/Kiosk.re.mjs:12993
+#: src/components/organisms/Kiosk.re.mjs:13206
 msgid "Analysis"
 msgstr "分析"
 
-#: src/components/organisms/Kiosk.re.mjs:6318
+#: src/components/organisms/Kiosk.re.mjs:6349
 msgid "Analysis capture active"
 msgstr "分析擷取中"
 
@@ -188,7 +223,7 @@ msgstr "分析擷取中"
 msgid "ANALYSIS COMPLETE"
 msgstr "分析完成"
 
-#: src/components/organisms/Kiosk.re.mjs:13079
+#: src/components/organisms/Kiosk.re.mjs:13292
 msgid "Analysis modes"
 msgstr "分析模式"
 
@@ -196,11 +231,11 @@ msgstr "分析模式"
 msgid "ANALYSIS REGION"
 msgstr "分析區域"
 
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Analysis setup"
 msgstr "分析設定"
 
-#: src/components/organisms/Kiosk.re.mjs:6267
+#: src/components/organisms/Kiosk.re.mjs:6298
 msgid "Analyzing the play"
 msgstr "正在分析比賽"
 
@@ -216,25 +251,25 @@ msgstr "再固定一個點（不可三點共線），即可完整校正透視。
 msgid "At least 4 digits"
 msgstr "至少 4 位數"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Auto clip {number}"
 msgstr "自動剪輯 {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:4394
-#: src/components/organisms/Kiosk.re.mjs:4777
-#: src/components/organisms/Kiosk.re.mjs:4806
-#: src/components/organisms/Kiosk.re.mjs:4896
-#: src/components/organisms/Kiosk.re.mjs:4904
-#: src/components/organisms/Kiosk.re.mjs:8997
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
 msgid "Auto-Rallies"
 msgstr "自動對打"
 
 #: src/components/organisms/Kiosk.re.mjs:4054
-#: src/components/organisms/Kiosk.re.mjs:4388
+#: src/components/organisms/Kiosk.re.mjs:4418
 msgid "AUTO-RALLIES"
 msgstr "自動對打"
 
-#: src/components/organisms/Kiosk.re.mjs:4849
+#: src/components/organisms/Kiosk.re.mjs:4880
 msgid "Auto-Rallies settings"
 msgstr "自動對打設定"
 
@@ -246,46 +281,46 @@ msgstr "自動"
 msgid "Automatic follows the phone's language."
 msgstr "選擇「自動」會跟隨手機的語言。"
 
-#: src/components/organisms/Kiosk.re.mjs:11014
+#: src/components/organisms/Kiosk.re.mjs:11222
 msgid "Automatic Rally Clipping"
 msgstr "自動剪輯對打"
 
-#: src/components/organisms/Kiosk.re.mjs:13017
+#: src/components/organisms/Kiosk.re.mjs:13230
 msgid "Available while playing"
 msgstr "比賽中可用"
 
-#: src/components/organisms/Kiosk.re.mjs:7553
-#: src/components/organisms/Kiosk.re.mjs:9703
-#: src/components/organisms/Kiosk.re.mjs:10126
+#: src/components/organisms/Kiosk.re.mjs:7612
+#: src/components/organisms/Kiosk.re.mjs:9911
+#: src/components/organisms/Kiosk.re.mjs:10334
 msgid "Back"
 msgstr "返回"
 
-#: src/components/organisms/Kiosk.re.mjs:7071
+#: src/components/organisms/Kiosk.re.mjs:7130
 msgid "Back to live"
 msgstr "返回即時畫面"
 
-#: src/components/organisms/Kiosk.re.mjs:12823
+#: src/components/organisms/Kiosk.re.mjs:13036
 msgid "Back to modes"
 msgstr "返回模式"
 
-#: src/components/organisms/Kiosk.re.mjs:6202
+#: src/components/organisms/Kiosk.re.mjs:6233
 msgid "Backhand"
 msgstr "反手"
 
-#: src/components/organisms/Kiosk.re.mjs:5291
-#: src/components/organisms/Kiosk.re.mjs:6888
+#: src/components/organisms/Kiosk.re.mjs:5322
+#: src/components/organisms/Kiosk.re.mjs:6956
 msgid "Ball trails"
 msgstr "球路軌跡"
 
-#: src/components/organisms/Kiosk.re.mjs:6198
+#: src/components/organisms/Kiosk.re.mjs:6229
 msgid "Best target"
 msgstr "最佳目標"
 
-#: src/components/organisms/Kiosk.re.mjs:10581
+#: src/components/organisms/Kiosk.re.mjs:10789
 msgid "Beta"
-msgstr "Beta"
+msgstr "測試版"
 
-#: src/components/organisms/Kiosk.re.mjs:9408
+#: src/components/organisms/Kiosk.re.mjs:9616
 msgid "Black screen"
 msgstr "黑畫面"
 
@@ -297,11 +332,11 @@ msgstr "第 {0} 次落地"
 msgid "Bounce {0} · {at}"
 msgstr "第 {0} 次彈跳 · {at}"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER {0}s / {1}s"
 msgstr "緩衝 {0} 秒 / {1} 秒"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER READY"
 msgstr "緩衝完成"
 
@@ -310,7 +345,7 @@ msgstr "緩衝完成"
 msgid "Camera"
 msgstr "攝影機"
 
-#: src/components/organisms/Kiosk.re.mjs:4419
+#: src/components/organisms/Kiosk.re.mjs:4450
 msgid "CAMERA"
 msgstr "攝影機"
 
@@ -318,15 +353,15 @@ msgstr "攝影機"
 msgid "Camera {0}"
 msgstr "攝影機 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13158
+#: src/components/organisms/Kiosk.re.mjs:13371
 msgid "Camera connected"
 msgstr "相機已連接"
 
-#: src/components/organisms/Kiosk.re.mjs:4423
+#: src/components/organisms/Kiosk.re.mjs:4454
 msgid "Camera controls"
 msgstr "攝影機控制"
 
-#: src/components/organisms/Kiosk.re.mjs:12973
+#: src/components/organisms/Kiosk.re.mjs:13186
 msgid "Camera framing and connection look good"
 msgstr "相機取景與連接狀態良好"
 
@@ -334,7 +369,7 @@ msgstr "相機取景與連接狀態良好"
 msgid "Camera source"
 msgstr "攝影機來源"
 
-#: src/components/organisms/Kiosk.re.mjs:13201
+#: src/components/organisms/Kiosk.re.mjs:13414
 msgid "Camera unavailable — check permissions and try again"
 msgstr "相機無法使用 — 請檢查權限後重試"
 
@@ -343,9 +378,9 @@ msgid "Can't upload right now: trying again."
 msgstr "目前無法上傳：正在重試。"
 
 #: src/components/organisms/Kiosk.re.mjs:2492
-#: src/components/organisms/Kiosk.re.mjs:7595
-#: src/components/organisms/Kiosk.re.mjs:10450
-#: src/components/organisms/Kiosk.re.mjs:10514
+#: src/components/organisms/Kiosk.re.mjs:7654
+#: src/components/organisms/Kiosk.re.mjs:10658
+#: src/components/organisms/Kiosk.re.mjs:10722
 msgid "Cancel"
 msgstr "取消"
 
@@ -353,11 +388,11 @@ msgstr "取消"
 msgid "Capture several serves, then end to view the result."
 msgstr "拍攝數次發球後，結束以查看結果。"
 
-#: src/components/organisms/Kiosk.re.mjs:4597
+#: src/components/organisms/Kiosk.re.mjs:4628
 msgid "Captured clips"
 msgstr "已擷取的剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:6452
+#: src/components/organisms/Kiosk.re.mjs:6483
 msgid "Capturing the frame…"
 msgstr "正在擷取畫面…"
 
@@ -365,25 +400,25 @@ msgstr "正在擷取畫面…"
 msgid "Challenge"
 msgstr "挑戰"
 
-#: src/components/organisms/Kiosk.re.mjs:11021
+#: src/components/organisms/Kiosk.re.mjs:11229
 msgid "Challenge Mode"
 msgstr "挑戰模式"
 
-#: src/components/organisms/Kiosk.re.mjs:4951
+#: src/components/organisms/Kiosk.re.mjs:4982
 msgid "Check"
 msgstr "檢視"
 
 #: src/components/organisms/Kiosk.re.mjs:1888
-#: src/components/organisms/Kiosk.re.mjs:4947
-#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4978
+#: src/components/organisms/Kiosk.re.mjs:4986
 msgid "Check call"
 msgstr "申請重播"
 
-#: src/components/organisms/Kiosk.re.mjs:8898
+#: src/components/organisms/Kiosk.re.mjs:9106
 msgid "Check call review"
 msgstr "重播判定"
 
-#: src/components/organisms/Kiosk.re.mjs:10835
+#: src/components/organisms/Kiosk.re.mjs:11043
 msgid "Checking tracker…"
 msgstr "正在檢查追蹤器…"
 
@@ -392,23 +427,25 @@ msgid "Choose a PIN"
 msgstr "設定 PIN 碼"
 
 #: src/components/organisms/Kiosk.re.mjs:3941
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
 msgstr "選擇自助站使用的已連接攝影機。變更立即生效，包括正在進行的場次。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1104
 msgid "Clear all"
 msgstr "全部清除"
 
-#: src/components/organisms/Kiosk.re.mjs:4928
+#: src/components/organisms/Kiosk.re.mjs:4959
 msgid "Clip"
 msgstr "剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Clip {0}"
 msgstr "剪輯 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:7229
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7288
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "Clip deleted"
 msgstr "剪輯已刪除"
 
@@ -416,75 +453,75 @@ msgstr "剪輯已刪除"
 msgid "Clip last rally"
 msgstr "剪輯上一回合"
 
-#: src/components/organisms/Kiosk.re.mjs:7264
-#: src/components/organisms/Kiosk.re.mjs:7709
-#: src/components/organisms/Kiosk.re.mjs:8879
+#: src/components/organisms/Kiosk.re.mjs:7323
+#: src/components/organisms/Kiosk.re.mjs:7768
+#: src/components/organisms/Kiosk.re.mjs:9087
 msgid "Clip playback"
 msgstr "剪輯播放"
 
-#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6018
 msgid "Clip position"
 msgstr "剪輯位置"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
-#: src/components/organisms/Kiosk.re.mjs:4932
+#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4963
 msgid "Clip rally"
 msgstr "剪輯這一球"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved"
 msgstr "剪輯已儲存"
 
-#: src/components/organisms/Kiosk.re.mjs:5096
+#: src/components/organisms/Kiosk.re.mjs:5127
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr "剪輯已儲存 — 未儲存球場校正：{0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5092
+#: src/components/organisms/Kiosk.re.mjs:5123
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr "剪輯已儲存 — 球場校正仍在準備中"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved · live capture continues"
 msgstr "剪輯已儲存・直播擷取繼續進行"
 
-#: src/components/organisms/Kiosk.re.mjs:5094
+#: src/components/organisms/Kiosk.re.mjs:5125
 msgid "Clip saved with its court calibration"
 msgstr "剪輯已與球場校正一併儲存"
 
-#: src/components/organisms/Kiosk.re.mjs:5735
-#: src/components/organisms/Kiosk.re.mjs:5856
+#: src/components/organisms/Kiosk.re.mjs:5766
+#: src/components/organisms/Kiosk.re.mjs:5887
 msgid "Clip shared"
 msgstr "剪輯已分享"
 
-#: src/components/organisms/Kiosk.re.mjs:4360
+#: src/components/organisms/Kiosk.re.mjs:4390
 msgid "CLIPPING UNAVAILABLE"
 msgstr "剪輯功能不可用"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
+#: src/components/organisms/Kiosk.re.mjs:4955
 msgid "Clipping…"
 msgstr "擷取片段中…"
 
-#: src/components/organisms/Kiosk.re.mjs:4570
-#: src/components/organisms/Kiosk.re.mjs:4647
+#: src/components/organisms/Kiosk.re.mjs:4601
+#: src/components/organisms/Kiosk.re.mjs:4678
 msgid "Clips"
 msgstr "剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:6809
+#: src/components/organisms/Kiosk.re.mjs:6874
 msgid "Clips are joined in the order they happened."
 msgstr "剪輯會依發生順序串接。"
 
-#: src/components/organisms/Kiosk.re.mjs:6874
+#: src/components/organisms/Kiosk.re.mjs:6939
 msgid "Clips to include"
 msgstr "要包含的剪輯"
 
 #: src/components/organisms/Kiosk.re.mjs:2352
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:4791
-#: src/components/organisms/Kiosk.re.mjs:5247
-#: src/components/organisms/Kiosk.re.mjs:6464
-#: src/components/organisms/Kiosk.re.mjs:6819
-#: src/components/organisms/Kiosk.re.mjs:6925
-#: src/components/organisms/Kiosk.re.mjs:9349
+#: src/components/organisms/Kiosk.re.mjs:4705
+#: src/components/organisms/Kiosk.re.mjs:4822
+#: src/components/organisms/Kiosk.re.mjs:5278
+#: src/components/organisms/Kiosk.re.mjs:6495
+#: src/components/organisms/Kiosk.re.mjs:6884
+#: src/components/organisms/Kiosk.re.mjs:6984
+#: src/components/organisms/Kiosk.re.mjs:9557
 msgid "Close"
 msgstr "關閉"
 
@@ -496,7 +533,7 @@ msgstr "關閉相機控制"
 msgid "Close check call"
 msgstr "關閉判例確認"
 
-#: src/components/organisms/Kiosk.re.mjs:4629
+#: src/components/organisms/Kiosk.re.mjs:4660
 msgid "Close clips"
 msgstr "關閉剪輯"
 
@@ -536,28 +573,24 @@ msgstr "已複製"
 msgid "Copy URL"
 msgstr "複製網址"
 
-#: src/components/organisms/Kiosk.re.mjs:13204
+#: src/components/organisms/Kiosk.re.mjs:13417
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "無法建立片段 — 緩衝區持續錄製中"
 
-#: src/components/organisms/Kiosk.re.mjs:10442
+#: src/components/organisms/Kiosk.re.mjs:10650
 msgid "Court"
-msgstr "球場"
+msgstr "場地"
 
-#: src/components/organisms/Kiosk.re.mjs:4449
+#: src/components/organisms/Kiosk.re.mjs:4480
 msgid "COURT"
 msgstr "球場"
 
-#: src/components/organisms/Kiosk.re.mjs:8618
-#~ msgid "Court calibrated ({0}x{1})"
-#~ msgstr "球場已校正（{0}x{1}）"
-
-#: src/components/organisms/Kiosk.re.mjs:8614
-#~ msgid "Court not set up — the session opens Court setup first"
-#~ msgstr "尚未設定球場 — 此場次將先開啟球場設定"
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "球場輪廓"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1051
-#: src/components/organisms/Kiosk.re.mjs:4453
+#: src/components/organisms/Kiosk.re.mjs:4484
 msgid "Court setup"
 msgstr "球場設定"
 
@@ -565,18 +598,14 @@ msgstr "球場設定"
 msgid "Court suggestion failed"
 msgstr "球場建議失敗"
 
-#: src/components/organisms/Kiosk.re.mjs:8664
-#~ msgid "Courtside Kiosk"
-#~ msgstr "場邊資訊站"
-
 #: src/components/organisms/Kiosk.re.mjs:249
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "從滾動影片緩衝區建立乾淨且可分享的剪輯。"
 
-#: src/components/organisms/Kiosk.re.mjs:5480
-#: src/components/organisms/Kiosk.re.mjs:6114
-#: src/components/organisms/Kiosk.re.mjs:6673
-#: src/components/organisms/Kiosk.re.mjs:7637
+#: src/components/organisms/Kiosk.re.mjs:5511
+#: src/components/organisms/Kiosk.re.mjs:6145
+#: src/components/organisms/Kiosk.re.mjs:6738
+#: src/components/organisms/Kiosk.re.mjs:7696
 msgid "Delete"
 msgstr "刪除"
 
@@ -584,37 +613,39 @@ msgstr "刪除"
 msgid "Delete a digit"
 msgstr "刪除一位數字"
 
-#: src/components/organisms/Kiosk.re.mjs:6841
-#~ msgid "Delete any you don't want, then export the rest. Clips stay on this device until you delete them."
-#~ msgstr "刪除不需要的部分，再匯出其餘內容。剪輯會保留在此裝置上，直到你刪除為止。"
-
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. Clips that aren't exported "
+"are deleted when the session ends."
 msgstr "刪除不需要的部分，再匯出其餘內容。未匯出的剪輯會在場次結束時刪除。"
 
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
-msgstr "刪除不需要的剪輯，再匯出其餘剪輯。此裝置保留最近 200 段剪輯，較舊的會自動刪除。"
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. The last 200 clips stay on "
+"this device; older ones are deleted automatically."
+msgstr ""
+"刪除不需要的剪輯，再匯出其餘剪輯。此裝置保留最近 200 段剪輯，較舊的會自動刪"
+"除。"
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete it from this device?"
 msgstr "要從此裝置刪除嗎？"
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete the {0} from this device?"
 msgstr "要從此裝置刪除{0}嗎？"
 
-#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:5531
 msgid "Delete the exported clips"
 msgstr "刪除已匯出的剪輯"
 
-#: src/components/organisms/Kiosk.re.mjs:9668
+#: src/components/organisms/Kiosk.re.mjs:9876
 msgid "Delete the recording of {made}"
 msgstr "刪除 {made} 的錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Deselect all"
 msgstr "取消全選"
 
@@ -626,7 +657,7 @@ msgstr "正在偵測球場…"
 msgid "Detecting…"
 msgstr "偵測中…"
 
-#: src/components/organisms/Kiosk.re.mjs:10814
+#: src/components/organisms/Kiosk.re.mjs:11022
 msgid "dev attestation"
 msgstr "開發者認證"
 
@@ -634,13 +665,13 @@ msgstr "開發者認證"
 msgid "Dev attestation (debug build): the tracker must run with --dev-attest."
 msgstr "開發者認證（除錯版本）：追蹤器必須以 --dev-attest 執行。"
 
-#: src/components/organisms/Kiosk.re.mjs:5903
-#: src/components/organisms/Kiosk.re.mjs:6695
-#: src/components/organisms/Kiosk.re.mjs:10535
+#: src/components/organisms/Kiosk.re.mjs:5934
+#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:10743
 msgid "Done"
 msgstr "完成"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Download · {0}"
 msgstr "下載 · {0}"
 
@@ -648,27 +679,29 @@ msgstr "下載 · {0}"
 msgid "Download debug JSON"
 msgstr "下載除錯 JSON"
 
-#: src/components/organisms/Kiosk.re.mjs:6648
+#: src/components/organisms/Kiosk.re.mjs:6703
 msgid "Downloaded"
 msgstr "已下載"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:941
-msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
 msgstr "拖曳任一點以微調。底線不在畫面內時，請使用廚房區（NK/FK）的點。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
-msgstr "將點拖到球場標線上 — 只有你移動的點會改變。當其中 3 點不在同一條球場線上時，球場就會跟著對齊。"
-
-#: src/components/organisms/Kiosk.re.mjs:6892
-msgid "Draw the ball's path behind it"
-msgstr "繪製球的軌跡"
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+"將點拖到球場標線上 — 只有你移動的點會改變。當其中 3 點不在同一條球場線上時，"
+"球場就會跟著對齊。"
 
 #: src/components/organisms/Kiosk.re.mjs:265
 msgid "Drop shot analysis"
 msgstr "放短球分析"
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6178
 msgid "Drop shot placement"
 msgstr "放短球落點"
 
@@ -676,28 +709,28 @@ msgstr "放短球落點"
 msgid "Earlier"
 msgstr "稍早"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Edit"
 msgstr "編輯"
 
-#: src/components/organisms/Kiosk.re.mjs:4874
+#: src/components/organisms/Kiosk.re.mjs:4905
 msgid "End"
 msgstr "結束"
 
-#: src/components/organisms/Kiosk.re.mjs:6336
+#: src/components/organisms/Kiosk.re.mjs:6367
 msgid "End & analyze"
 msgstr "結束並分析"
 
-#: src/components/organisms/Kiosk.re.mjs:7787
+#: src/components/organisms/Kiosk.re.mjs:7846
 msgid "End and delete clips"
 msgstr "結束並刪除片段"
 
-#: src/components/organisms/Kiosk.re.mjs:4870
-#: src/components/organisms/Kiosk.re.mjs:4878
+#: src/components/organisms/Kiosk.re.mjs:4901
+#: src/components/organisms/Kiosk.re.mjs:4909
 msgid "End session"
 msgstr "結束場次"
 
-#: src/components/organisms/Kiosk.re.mjs:7767
+#: src/components/organisms/Kiosk.re.mjs:7826
 msgid "End session?"
 msgstr "結束這場比賽？"
 
@@ -705,7 +738,7 @@ msgstr "結束這場比賽？"
 msgid "End the session when you have collected enough shots."
 msgstr "收集足夠的擊球後結束場次。"
 
-#: src/components/organisms/Kiosk.re.mjs:8475
+#: src/components/organisms/Kiosk.re.mjs:8625
 msgid "Ended"
 msgstr "已結束"
 
@@ -718,7 +751,7 @@ msgid "Enter the PIN."
 msgstr "請輸入 PIN 碼。"
 
 #: src/components/organisms/Kiosk.re.mjs:3234
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Every rally"
 msgstr "每一球"
 
@@ -726,20 +759,24 @@ msgstr "每一球"
 msgid "Every rally the camera detects is kept; the hot ones are marked."
 msgstr "保留相機偵測到的每一球；精彩球會特別標記。"
 
-#: src/components/organisms/Kiosk.re.mjs:7652
+#: src/components/organisms/Kiosk.re.mjs:7711
 msgid "Export"
 msgstr "匯出"
 
-#: src/components/organisms/Kiosk.re.mjs:7114
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "匯出為單一影片"
+
+#: src/components/organisms/Kiosk.re.mjs:7173
 msgid "Export clips"
 msgstr "匯出片段"
 
-#: src/components/organisms/Kiosk.re.mjs:7171
-#: src/components/organisms/Kiosk.re.mjs:7470
+#: src/components/organisms/Kiosk.re.mjs:7230
+#: src/components/organisms/Kiosk.re.mjs:7529
 msgid "Exported"
 msgstr "已匯出"
 
-#: src/components/organisms/Kiosk.re.mjs:9581
+#: src/components/organisms/Kiosk.re.mjs:9789
 msgid "Exporting the whole recording…"
 msgstr "正在匯出完整錄影…"
 
@@ -755,35 +792,39 @@ msgstr "FELICA 卡片 · 測試"
 msgid "FELICA READER (TEST)"
 msgstr "FELICA 讀卡機（測試）"
 
-#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:4749
 msgid "Filter clips"
 msgstr "篩選片段"
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the ball: {percentDone}%"
 msgstr "正在尋找球：{percentDone}%"
 
-#: src/components/organisms/Kiosk.re.mjs:6271
+#: src/components/organisms/Kiosk.re.mjs:6302
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "正在尋找最清晰的鏡頭時刻並準備結果。"
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the rallies…"
 msgstr "正在尋找回合…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1031
-msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
-msgstr "擬合不穩定 — 有一條底線投影超出地平線。請錨定所有看得到的底線角點（FAR L/R 或 NEAR L/R）。"
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+"擬合不穩定 — 有一條底線投影超出地平線。請錨定所有看得到的底線角點（FAR L/R "
+"或 NEAR L/R）。"
 
 #: src/components/organisms/Kiosk.re.mjs:3192
 msgid "FOCUS · EXPOSURE"
 msgstr "對焦 · 曝光"
 
-#: src/components/organisms/Kiosk.re.mjs:9288
+#: src/components/organisms/Kiosk.re.mjs:9496
 msgid "Focus locked"
 msgstr "對焦已鎖定"
 
-#: src/components/organisms/Kiosk.re.mjs:9295
+#: src/components/organisms/Kiosk.re.mjs:9503
 msgid "Focus locked: let it go"
 msgstr "對焦已鎖定：解除鎖定"
 
@@ -796,11 +837,11 @@ msgstr "第 {0} 幀"
 msgid "Frame again"
 msgstr "重新取景"
 
-#: src/components/organisms/Kiosk.re.mjs:8645
+#: src/components/organisms/Kiosk.re.mjs:8845
 msgid "Frame the court"
 msgstr "將球場納入畫面"
 
-#: src/components/organisms/Kiosk.re.mjs:8622
+#: src/components/organisms/Kiosk.re.mjs:8822
 msgid "Frame the court — pinch to zoom"
 msgstr "將球場納入畫面 — 雙指縮放"
 
@@ -829,11 +870,11 @@ msgstr "前往第 {0} 次廚房區擊球，位於 {1} 秒，{3} 側廚房區 {2}
 msgid "Guided Access is on: the device stays in this app."
 msgstr "已開啟引導使用模式：裝置將停留在此應用程式。"
 
-#: src/components/organisms/Kiosk.re.mjs:6058
+#: src/components/organisms/Kiosk.re.mjs:6089
 msgid "Heat"
 msgstr "精彩度"
 
-#: src/components/organisms/Kiosk.re.mjs:4320
+#: src/components/organisms/Kiosk.re.mjs:4321
 msgid "HEAT"
 msgstr "精彩度"
 
@@ -854,26 +895,34 @@ msgstr "已遮擋"
 msgid "Hidden: a player covers this mark"
 msgstr "已遮擋：有球員擋住此標記"
 
-#: src/components/organisms/Kiosk.re.mjs:4705
-#: src/components/organisms/Kiosk.re.mjs:7161
-#: src/components/organisms/Kiosk.re.mjs:7460
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "隱藏"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "隱藏攝影機"
+
+#: src/components/organisms/Kiosk.re.mjs:4736
+#: src/components/organisms/Kiosk.re.mjs:7220
+#: src/components/organisms/Kiosk.re.mjs:7519
 msgid "Hot"
 msgstr "精彩"
 
-#: src/components/organisms/Kiosk.re.mjs:4341
+#: src/components/organisms/Kiosk.re.mjs:4342
 msgid "HOT"
 msgstr "精彩"
 
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Hot · {0}"
 msgstr "精彩 · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6628
+#: src/components/organisms/Kiosk.re.mjs:6687
 msgid "Hot clips only"
 msgstr "僅精彩片段"
 
-#: src/components/organisms/Kiosk.re.mjs:10150
-#: src/components/organisms/Kiosk.re.mjs:10154
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
 msgid "Hot from"
 msgstr "精彩起點"
 
@@ -885,42 +934,48 @@ msgstr "依精彩度判定"
 msgid "Hot rallies"
 msgstr "精彩球"
 
-#: src/components/organisms/Kiosk.re.mjs:13210
+#: src/components/organisms/Kiosk.re.mjs:13423
 msgid "Hot rally kept"
 msgstr "已保留精彩球"
 
-#: src/components/organisms/Kiosk.re.mjs:10418
-msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
-msgstr "影片會以裝置最快的速度讀取一次（不會播放），找出每個回合及其精彩度。之後可任意切分：精彩球、任一回合、任一段落。"
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid ""
+"It is read once, as fast as the device can — not played back — for every "
+"rally and its heat. Then slice it any way: the hot rallies, any rally, any "
+"stretch."
+msgstr ""
+"影片會以裝置最快的速度讀取一次（不會播放），找出每個回合及其精彩度。之後可任"
+"意切分：精彩球、任一回合、任一段落。"
 
-#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:6842
 msgid "Joining {0}…"
 msgstr "正在加入 {0}…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1363
-#: src/components/organisms/Kiosk.re.mjs:5489
-#: src/components/organisms/Kiosk.re.mjs:6683
+#: src/components/organisms/Kiosk.re.mjs:5520
+#: src/components/organisms/Kiosk.re.mjs:6748
 msgid "Keep"
 msgstr "保留"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep every rally as a clip"
 msgstr "將每一球都存為片段"
 
-#: src/components/organisms/Kiosk.re.mjs:10510
-msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid ""
+"Keep Pickle Tails open: processing pauses while it is in the background."
 msgstr "請保持 Pickle Tails 開啟：在背景時處理會暫停。"
 
-#: src/components/organisms/Kiosk.re.mjs:7751
-#: src/components/organisms/Kiosk.re.mjs:7795
+#: src/components/organisms/Kiosk.re.mjs:7810
+#: src/components/organisms/Kiosk.re.mjs:7854
 msgid "Keep playing"
 msgstr "繼續比賽"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep rallies hotter than {0}"
 msgstr "保留精彩度高於 {0} 的球"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Keep rally {0}"
 msgstr "保留第 {0} 回合"
 
@@ -936,7 +991,7 @@ msgstr "自助服務模式"
 msgid "KIOSK MODE"
 msgstr "自助服務模式"
 
-#: src/components/organisms/Kiosk.re.mjs:13381
+#: src/components/organisms/Kiosk.re.mjs:13594
 msgid "Kiosk mode is on."
 msgstr "自助服務模式已開啟。"
 
@@ -948,7 +1003,7 @@ msgstr "資訊站設定"
 msgid "KITCHEN"
 msgstr "廚房區"
 
-#: src/components/organisms/Kiosk.re.mjs:6185
+#: src/components/organisms/Kiosk.re.mjs:6216
 msgid "Kitchen accuracy"
 msgstr "廚房區準確度"
 
@@ -956,11 +1011,11 @@ msgstr "廚房區準確度"
 msgid "Kitchen contacts"
 msgstr "廚房區觸擊"
 
-#: src/components/organisms/Kiosk.re.mjs:11028
+#: src/components/organisms/Kiosk.re.mjs:11236
 msgid "Kitchen Fault Detection"
 msgstr "廚房區犯規偵測"
 
-#: src/components/organisms/Kiosk.re.mjs:6174
+#: src/components/organisms/Kiosk.re.mjs:6205
 msgid "LANDING HEATMAP"
 msgstr "落點熱圖"
 
@@ -986,12 +1041,20 @@ msgid "LENS"
 msgstr "鏡頭"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:986
-msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
-msgstr "已校正鏡頭（k1 {0}，擬合 {1}）。實線為校正後的球場；白色虛線為未校正的擬合。"
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+"已校正鏡頭（k1 {0}，擬合 {1}）。實線為校正後的球場；白色虛線為未校正的擬合。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:973
-msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
-msgstr "鏡頭校正需要 {0} 個錨點（目前 {1} 個）：還需錨定 {2} 個。靠近畫面邊緣、鏡頭最彎曲線條處的琥珀色 +LENS 點最有幫助。"
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+"鏡頭校正需要 {0} 個錨點（目前 {1} 個）：還需錨定 {2} 個。靠近畫面邊緣、鏡頭最"
+"彎曲線條處的琥珀色 +LENS 點最有幫助。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1001
 msgid "Lens preview unavailable — {0}."
@@ -1002,8 +1065,13 @@ msgid "Lens preview: {0}"
 msgstr "鏡頭預覽：{0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:989
-msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
-msgstr "鏡頭：未套用校正 — 預測錨點的效果並未優於直線相機（擬合 {0}）。廣角鏡頭？請錨定 7 個以上的點，以便一併擬合其中心。"
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+"鏡頭：未套用校正 — 預測錨點的效果並未優於直線相機（擬合 {0}）。廣角鏡頭？請錨"
+"定 7 個以上的點，以便一併擬合其中心。"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:978
 #: src/components/organisms/KioskCourtCalib.re.mjs:1009
@@ -1014,7 +1082,7 @@ msgstr "鏡頭：計算中…"
 msgid "Let the browser pick the default device"
 msgstr "讓瀏覽器選擇預設裝置"
 
-#: src/components/organisms/Kiosk.re.mjs:4841
+#: src/components/organisms/Kiosk.re.mjs:4872
 msgid "Level"
 msgstr "等級"
 
@@ -1022,7 +1090,7 @@ msgstr "等級"
 msgid "Licences"
 msgstr "授權"
 
-#: src/components/organisms/Kiosk.re.mjs:4485
+#: src/components/organisms/Kiosk.re.mjs:4516
 msgid "LIVE"
 msgstr "直播"
 
@@ -1030,33 +1098,33 @@ msgstr "直播"
 msgid "LIVE CAMERA"
 msgstr "即時攝影機"
 
-#: src/components/organisms/Kiosk.re.mjs:12989
+#: src/components/organisms/Kiosk.re.mjs:13202
 msgid "Live game"
 msgstr "即時比賽"
 
-#: src/components/organisms/Kiosk.re.mjs:12635
+#: src/components/organisms/Kiosk.re.mjs:12842
 msgid "Live rolling session"
 msgstr "即時滾動場次"
 
-#: src/components/organisms/Kiosk.re.mjs:11035
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:11243
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Live session"
 msgstr "即時場次"
 
-#: src/components/organisms/Kiosk.re.mjs:8918
+#: src/components/organisms/Kiosk.re.mjs:9126
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "即時場次進行中・緩衝區錄製中"
 
-#: src/components/organisms/Kiosk.re.mjs:4972
+#: src/components/organisms/Kiosk.re.mjs:5003
 msgid "Live session controls"
 msgstr "即時場次控制"
 
-#: src/components/organisms/Kiosk.re.mjs:13198
+#: src/components/organisms/Kiosk.re.mjs:13411
 msgid "Live session ended"
 msgstr "即時場次已結束"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "Loading…"
 msgstr "載入中…"
 
@@ -1072,25 +1140,30 @@ msgstr "鎖定球場"
 msgid "Locked on the court"
 msgstr "已鎖定球場"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Make video"
 msgstr "製作影片"
 
-#: src/components/organisms/Kiosk.re.mjs:5262
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
 msgid "Making the vertical video…"
 msgstr "正在製作直式影片…"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Making…"
 msgstr "製作中…"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Manual clip {number}"
 msgstr "手動剪輯 {number}"
 
 #: src/components/organisms/Kiosk.re.mjs:3349
-msgid "Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call"
-msgstr "將站在廚房線上或線內的球員標為紅色，當有人從該處擊球時發出警示，並在判定檢查中標記這些擊球"
+msgid ""
+"Mark players red on the kitchen line or inside it, sound an alarm when one "
+"hits the ball from there, and mark those hits in Check call"
+msgstr ""
+"將站在廚房線上或線內的球員標為紅色，當有人從該處擊球時發出警示，並在判定檢查"
+"中標記這些擊球"
 
 #: src/components/organisms/Kiosk.re.mjs:275
 msgid "Measure serve speed and review the detected serve clip."
@@ -1109,8 +1182,8 @@ msgid "Need 4 not on one line"
 msgstr "需要 4 個不在同一直線上的點"
 
 #: src/components/organisms/Kiosk.re.mjs:2040
-#: src/components/organisms/Kiosk.re.mjs:6025
-#: src/components/organisms/Kiosk.re.mjs:7993
+#: src/components/organisms/Kiosk.re.mjs:6056
+#: src/components/organisms/Kiosk.re.mjs:8052
 msgid "Next frame"
 msgstr "下一幀"
 
@@ -1118,7 +1191,7 @@ msgstr "下一幀"
 msgid "Next rally: {0}"
 msgstr "下一回合：{0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13021
+#: src/components/organisms/Kiosk.re.mjs:13234
 msgid "No action selection is needed before starting."
 msgstr "開始前無需選擇動作。"
 
@@ -1131,10 +1204,12 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "無相機：挑戰將使用伺服器上的固定測試影片執行。"
 
 #: src/components/organisms/Kiosk.re.mjs:4017
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
 msgstr "未偵測到攝影機。請連接攝影機或允許攝影機存取，然後重新開啟設定。"
 
-#: src/components/organisms/Kiosk.re.mjs:7137
+#: src/components/organisms/Kiosk.re.mjs:7196
 msgid "No clips in this session yet."
 msgstr "此場次尚無剪輯。"
 
@@ -1154,34 +1229,26 @@ msgstr "在緩衝影片中未偵測到任何落地。"
 msgid "No later rally"
 msgstr "沒有更晚的回合"
 
-#: src/components/organisms/Kiosk.re.mjs:10111
+#: src/components/organisms/Kiosk.re.mjs:10319
 msgid "No rally reaches heat {heat}: lower Hot from to see more."
 msgstr "沒有回合達到精彩度 {heat}：調低「精彩」門檻以查看更多。"
 
-#: src/components/organisms/Kiosk.re.mjs:9297
-#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
-#~ msgstr "沒有待處理的錄影。每段錄影都會保留在這裡，直到產生的影片儲存或分享為止。"
-
-#: src/components/organisms/Kiosk.re.mjs:9561
+#: src/components/organisms/Kiosk.re.mjs:9769
 msgid "No recordings. Record keeps each one here, whole, until you delete it."
 msgstr "尚無錄影檔。每次錄影都會完整保留在這裡，直到你刪除為止。"
 
-#: src/components/organisms/Kiosk.re.mjs:7132
-#~ msgid "No saved clips. The clips a session makes stay here until you delete them."
-#~ msgstr "沒有已儲存的剪輯。場次產生的剪輯會保留在此，直到您刪除為止。"
-
-#: src/components/organisms/Kiosk.re.mjs:7422
+#: src/components/organisms/Kiosk.re.mjs:7481
 msgid "No saved clips. The last 200 clips your sessions make stay here."
 msgstr "沒有已儲存的片段。場次產生的最近 200 段片段會保留在這裡。"
 
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "No sound: allow the microphone in Settings"
 msgstr "沒有聲音：請在「設定」中允許使用麥克風"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
-#: src/components/organisms/Kiosk.re.mjs:10886
-#: src/components/organisms/Kiosk.re.mjs:10887
-#: src/components/organisms/Kiosk.re.mjs:10939
+#: src/components/organisms/Kiosk.re.mjs:6913
+#: src/components/organisms/Kiosk.re.mjs:11094
+#: src/components/organisms/Kiosk.re.mjs:11095
+#: src/components/organisms/Kiosk.re.mjs:11147
 msgid "None yet"
 msgstr "尚無"
 
@@ -1208,9 +1275,9 @@ msgstr "向上微調"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "OFF"
 msgstr "關"
 
@@ -1221,9 +1288,9 @@ msgstr "確定"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "ON"
 msgstr "開"
 
@@ -1243,93 +1310,93 @@ msgstr "只保留最精彩的得分"
 msgid "Open"
 msgstr "開啟"
 
-#: src/components/organisms/Kiosk.re.mjs:4435
-#: src/components/organisms/Kiosk.re.mjs:10974
-#: src/components/organisms/Kiosk.re.mjs:13167
+#: src/components/organisms/Kiosk.re.mjs:4466
+#: src/components/organisms/Kiosk.re.mjs:11182
+#: src/components/organisms/Kiosk.re.mjs:13380
 msgid "Open kiosk settings"
 msgstr "開啟資訊站設定"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
-msgid "Opens the last rally"
-msgstr "開啟最後一個回合"
-
-#: src/components/organisms/Kiosk.re.mjs:13380
+#: src/components/organisms/Kiosk.re.mjs:13593
 msgid "Operator PIN"
 msgstr "操作員 PIN 碼"
-
-#: src/components/organisms/Kiosk.re.mjs:5005
-#~ msgid "Original"
-#~ msgstr "原始"
 
 #: src/components/organisms/Kiosk.re.mjs:1958
 msgid "Overlay"
 msgstr "疊加層"
 
 #: src/components/organisms/Kiosk.re.mjs:251
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "在緩衝影片上疊加偵測到的落地，並可重播任一次。"
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Pause"
 msgstr "暫停"
 
-#: src/components/organisms/Kiosk.re.mjs:8484
+#: src/components/organisms/Kiosk.re.mjs:8634
 msgid "Paused"
 msgstr "已暫停"
 
-#: src/components/organisms/Kiosk.re.mjs:6230
+#: src/components/organisms/Kiosk.re.mjs:6261
 msgid "Peak ball speed"
 msgstr "球速峰值"
 
-#: src/components/organisms/Kiosk.re.mjs:10136
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "手機過熱 — 影格率已降至 {0} fps"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
 msgid "Pick the rallies"
 msgstr "選擇回合"
 
-#: src/components/organisms/Kiosk.re.mjs:13141
+#: src/components/organisms/Kiosk.re.mjs:13354
 msgid "Pickleball camera kiosk"
 msgstr "匹克球攝影機資訊站"
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:8690
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:8890
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Play"
 msgstr "播放"
 
-#: src/components/organisms/Kiosk.re.mjs:7493
+#: src/components/organisms/Kiosk.re.mjs:7552
 msgid "Play {label}"
 msgstr "播放 {label}"
 
-#: src/components/organisms/Kiosk.re.mjs:10910
-#: src/components/organisms/Kiosk.re.mjs:12850
+#: src/components/organisms/Kiosk.re.mjs:11118
+#: src/components/organisms/Kiosk.re.mjs:13063
 msgid "Play a saved video"
 msgstr "播放已儲存的影片"
 
-#: src/components/organisms/Kiosk.re.mjs:6223
+#: src/components/organisms/Kiosk.re.mjs:6254
 msgid "Play serve replay"
 msgstr "播放發球回放"
 
 #: src/components/organisms/Kiosk.re.mjs:2864
-msgid "Players get their clips by QR code. Settings, ending a session and deleting clips need the PIN."
-msgstr "球員可透過 QR 碼取得自己的片段。設定、結束場次與刪除片段則需要 PIN 碼。"
+msgid ""
+"Players get their clips by QR code. Settings, ending a session and deleting "
+"clips need the PIN."
+msgstr ""
+"球員可透過 QR 碼取得自己的片段。設定、結束場次與刪除片段則需要 PIN 碼。"
 
 #: src/components/organisms/Kiosk.re.mjs:2236
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "將手機鏡頭對準此代碼，開啟本場地的直播串流。"
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:5970
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6001
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Preparing video…"
 msgstr "正在準備影片…"
 
 #: src/components/organisms/Kiosk.re.mjs:2029
-#: src/components/organisms/Kiosk.re.mjs:6013
-#: src/components/organisms/Kiosk.re.mjs:7982
+#: src/components/organisms/Kiosk.re.mjs:6044
+#: src/components/organisms/Kiosk.re.mjs:8041
 msgid "Previous frame"
 msgstr "上一格"
 
@@ -1347,24 +1414,24 @@ msgstr "隱私"
 msgid "Privacy policy"
 msgstr "隱私權政策"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Process"
 msgstr "處理"
 
-#: src/components/organisms/Kiosk.re.mjs:10924
+#: src/components/organisms/Kiosk.re.mjs:11132
 msgid "Process a video"
 msgstr "處理影片"
 
-#: src/components/organisms/Kiosk.re.mjs:10414
-#: src/components/organisms/Kiosk.re.mjs:10461
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
 msgid "Process this video"
 msgstr "處理這段影片"
 
-#: src/components/organisms/Kiosk.re.mjs:10433
+#: src/components/organisms/Kiosk.re.mjs:10641
 msgid "Process video"
 msgstr "處理影片"
 
-#: src/components/organisms/Kiosk.re.mjs:10374
+#: src/components/organisms/Kiosk.re.mjs:10582
 msgid "Processed video"
 msgstr "已處理的影片"
 
@@ -1372,12 +1439,12 @@ msgstr "已處理的影片"
 msgid "PROCESSING MODE"
 msgstr "處理模式"
 
-#: src/components/organisms/Kiosk.re.mjs:10489
-#: src/components/organisms/Kiosk.re.mjs:10556
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
 msgid "Processing video"
 msgstr "正在處理影片"
 
-#: src/components/organisms/Kiosk.re.mjs:7480
+#: src/components/organisms/Kiosk.re.mjs:7539
 msgid "QR"
 msgstr "QR"
 
@@ -1398,53 +1465,50 @@ msgid "Rallies to keep"
 msgstr "要保留的回合"
 
 #: src/components/organisms/Kiosk.re.mjs:1512
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Rally {0}"
 msgstr "回合 {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Rally {0} kept"
 msgstr "已保留第 {0} 回合"
 
-#: src/components/organisms/Kiosk.re.mjs:10324
+#: src/components/organisms/Kiosk.re.mjs:10532
 msgid "Rally {number} at {at}, heat {heat2}"
 msgstr "第 {number} 回合，於 {at}，精彩度 {heat2}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RALLY CLIP"
 msgstr "回合片段"
 
-#: src/components/organisms/Kiosk.re.mjs:8691
-#~ msgid "Rally clips"
-#~ msgstr "回合片段"
-
 #: src/components/organisms/Kiosk.re.mjs:4078
-msgid "Reads the players' shoes against the kitchens. Needs on-device tracking."
+msgid ""
+"Reads the players' shoes against the kitchens. Needs on-device tracking."
 msgstr "以廚房線為基準判讀球員鞋子位置。需要裝置端追蹤功能。"
 
 #: src/components/organisms/Kiosk.re.mjs:439
 msgid "REC · {minutes}:{seconds}"
 msgstr "錄影 · {minutes}:{seconds}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RECENT CLIP"
 msgstr "最近片段"
 
-#: src/components/organisms/Kiosk.re.mjs:9438
-#: src/components/organisms/Kiosk.re.mjs:10858
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
 msgid "Record"
 msgstr "錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:9741
+#: src/components/organisms/Kiosk.re.mjs:9949
 msgid "Recording deleted"
 msgstr "錄影已刪除"
 
-#: src/components/organisms/Kiosk.re.mjs:9722
-#: src/components/organisms/Kiosk.re.mjs:10881
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
 msgid "Recordings"
 msgstr "錄影檔"
 
-#: src/components/organisms/Kiosk.re.mjs:8690
+#: src/components/organisms/Kiosk.re.mjs:8890
 msgid "Replay"
 msgstr "重播"
 
@@ -1453,7 +1517,7 @@ msgid "Replay bounce {0} at {1} seconds"
 msgstr "重播第 {0} 次落地（第 {1} 秒）"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1400
-#: src/components/organisms/Kiosk.re.mjs:8715
+#: src/components/organisms/Kiosk.re.mjs:8915
 msgid "Reset"
 msgstr "重置"
 
@@ -1470,28 +1534,32 @@ msgstr "解析度 · 影格率"
 msgid "Retry"
 msgstr "重試"
 
-#: src/components/organisms/Kiosk.re.mjs:7779
+#: src/components/organisms/Kiosk.re.mjs:7838
 msgid "Review & export clips"
 msgstr "檢視並匯出片段"
 
-#: src/components/organisms/Kiosk.re.mjs:7081
-#: src/components/organisms/Kiosk.re.mjs:8928
+#: src/components/organisms/Kiosk.re.mjs:7140
+#: src/components/organisms/Kiosk.re.mjs:9136
 msgid "Review clips"
 msgstr "檢視片段"
 
-#: src/components/organisms/Kiosk.re.mjs:4745
+#: src/components/organisms/Kiosk.re.mjs:4776
 msgid "Review Clips"
 msgstr "檢視片段"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "回顧最後一回合，直到目前"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
 msgid "Reviews the last seconds of play"
 msgstr "回顧最後幾秒的對打"
 
-#: src/components/organisms/Kiosk.re.mjs:4957
+#: src/components/organisms/Kiosk.re.mjs:4988
 msgid "Reviews the rally in play"
 msgstr "回顧進行中的回合"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "滾動擷取並可選擇 YouTube 串流。"
 
@@ -1500,21 +1568,17 @@ msgid "ROUGH FIT"
 msgstr "粗略擬合"
 
 #: src/components/organisms/Kiosk.re.mjs:3025
-#: src/components/organisms/Kiosk.re.mjs:5956
-#: src/components/organisms/Kiosk.re.mjs:6083
-#: src/components/organisms/Kiosk.re.mjs:6098
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6114
+#: src/components/organisms/Kiosk.re.mjs:6129
 msgid "Save"
 msgstr "儲存"
 
-#: src/components/organisms/Kiosk.re.mjs:6804
-msgid "Save as one video"
-msgstr "儲存為單一影片"
-
-#: src/components/organisms/Kiosk.re.mjs:9642
+#: src/components/organisms/Kiosk.re.mjs:9850
 msgid "Save the whole recording of {made} to Photos"
 msgstr "將 {made} 的完整錄影儲存到照片"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Save to Photos · {0}"
 msgstr "儲存到照片 · {0}"
 
@@ -1522,18 +1586,18 @@ msgstr "儲存到照片 · {0}"
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/components/organisms/Kiosk.re.mjs:7563
-#: src/components/organisms/Kiosk.re.mjs:10938
+#: src/components/organisms/Kiosk.re.mjs:7622
+#: src/components/organisms/Kiosk.re.mjs:11146
 msgid "Saved clips"
 msgstr "已儲存的片段"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
-#: src/components/organisms/Kiosk.re.mjs:6648
-#: src/components/organisms/Kiosk.re.mjs:9493
+#: src/components/organisms/Kiosk.re.mjs:5786
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9701
 msgid "Saved to Photos"
 msgstr "已儲存到照片"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
+#: src/components/organisms/Kiosk.re.mjs:5786
 msgid "Saved with ball trails"
 msgstr "已儲存並含球路軌跡"
 
@@ -1554,35 +1618,35 @@ msgstr "掃描觀看"
 msgid "Scrub {rallyLine}"
 msgstr "拖曳瀏覽 {rallyLine}"
 
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:10263
 msgid "Scrub the rally"
 msgstr "拖曳瀏覽回合"
 
-#: src/components/organisms/Kiosk.re.mjs:7595
+#: src/components/organisms/Kiosk.re.mjs:7654
 msgid "Select"
 msgstr "選擇"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Select a mode, then start capture."
 msgstr "選擇模式，然後開始擷取。"
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Select all"
 msgstr "全選"
 
-#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:7685
 msgid "Select clips"
 msgstr "選擇片段"
 
-#: src/components/organisms/Kiosk.re.mjs:13083
+#: src/components/organisms/Kiosk.re.mjs:13296
 msgid "Select one before starting the camera."
 msgstr "請在啟動攝影機前選擇一項。"
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SELECTED ANALYSIS"
 msgstr "已選擇的分析"
 
-#: src/components/organisms/Kiosk.re.mjs:7694
+#: src/components/organisms/Kiosk.re.mjs:7753
 msgid "Selected clips"
 msgstr "已選片段"
 
@@ -1590,15 +1654,15 @@ msgstr "已選片段"
 msgid "Send training images"
 msgstr "傳送訓練影像"
 
-#: src/components/organisms/Kiosk.re.mjs:6219
+#: src/components/organisms/Kiosk.re.mjs:6250
 msgid "Serve 04 · Clean read"
 msgstr "發球 04・清晰讀取"
 
-#: src/components/organisms/Kiosk.re.mjs:6218
+#: src/components/organisms/Kiosk.re.mjs:6249
 msgid "Serve detected"
 msgstr "偵測到發球"
 
-#: src/components/organisms/Kiosk.re.mjs:6222
+#: src/components/organisms/Kiosk.re.mjs:6253
 msgid "Serve replay"
 msgstr "發球回放"
 
@@ -1606,15 +1670,15 @@ msgstr "發球回放"
 msgid "Serve speed analysis"
 msgstr "發球速度分析"
 
-#: src/components/organisms/Kiosk.re.mjs:13010
+#: src/components/organisms/Kiosk.re.mjs:13223
 msgid "Session category"
 msgstr "場次類別"
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SESSION SETUP"
 msgstr "課程設置"
 
-#: src/components/organisms/Kiosk.re.mjs:8636
+#: src/components/organisms/Kiosk.re.mjs:8836
 msgid "Set up the court"
 msgstr "設定球場"
 
@@ -1622,24 +1686,34 @@ msgstr "設定球場"
 msgid "Settings"
 msgstr "設定"
 
-#: src/components/organisms/Kiosk.re.mjs:5840
-#: src/components/organisms/Kiosk.re.mjs:5956
+#: src/components/organisms/Kiosk.re.mjs:5871
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6812
 msgid "Share"
 msgstr "分享"
 
-#: src/components/organisms/Kiosk.re.mjs:9655
+#: src/components/organisms/Kiosk.re.mjs:9863
 msgid "Share the whole recording of {made}"
 msgstr "分享 {made} 的完整錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:9489
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
 msgid "Shared"
 msgstr "已分享"
 
-#: src/components/organisms/Kiosk.re.mjs:12927
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "顯示"
+
+#: src/components/organisms/Kiosk.re.mjs:13140
 msgid "Show a viewer QR code during the session"
 msgstr "在課程中顯示觀看者 QR 碼"
 
-#: src/components/organisms/Kiosk.re.mjs:4473
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "顯示攝影機"
+
+#: src/components/organisms/Kiosk.re.mjs:4504
 msgid "Show stream QR code"
 msgstr "顯示串流 QR 碼"
 
@@ -1652,19 +1726,23 @@ msgid "Solving pose…"
 msgstr "正在計算姿態…"
 
 #: src/components/organisms/Kiosk.re.mjs:3881
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
-msgstr "透過 USB 連接 Sony RC-S300。感應交通 IC 卡（Suica、PASMO、ICOCA…）或已設定快速交通卡的手機，即會顯示卡片 ID。"
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
+msgstr ""
+"透過 USB 連接 Sony RC-S300。感應交通 IC 卡（Suica、PASMO、ICOCA…）或已設定快"
+"速交通卡的手機，即會顯示卡片 ID。"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:6076
 msgid "Sound off"
 msgstr "靜音"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:6076
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "Sound on"
 msgstr "開啟聲音"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start analysis"
 msgstr "開始分析"
 
@@ -1672,35 +1750,31 @@ msgstr "開始分析"
 msgid "Start another session"
 msgstr "開始另一個課程"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start live session"
 msgstr "開始直播課程"
 
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Start Live Session"
 msgstr "開始即時場次"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Start recording"
 msgstr "開始錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:8725
-#~ msgid "Start session"
-#~ msgstr "開始場次"
-
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Starting…"
 msgstr "啟動中…"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Stop recording"
 msgstr "停止錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:12923
+#: src/components/organisms/Kiosk.re.mjs:13136
 msgid "Stream on YouTube"
 msgstr "在 YouTube 上直播"
 
-#: src/components/organisms/Kiosk.re.mjs:4469
+#: src/components/organisms/Kiosk.re.mjs:4500
 msgid "STREAM QR"
 msgstr "串流 QR"
 
@@ -1716,13 +1790,17 @@ msgstr "建議"
 msgid "System default camera"
 msgstr "系統預設攝影機"
 
-#: src/components/organisms/Kiosk.re.mjs:10103
+#: src/components/organisms/Kiosk.re.mjs:10311
 msgid "Tap a rally on the heat graph to play it and keep it."
 msgstr "點選精彩度圖表上的回合即可播放並保留。"
 
-#: src/components/organisms/Kiosk.re.mjs:13207
-msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
-msgstr "找不到測試影片 — 請將 test_challenge.mov 放入 tails 資料夾（無需重新啟動，系統會即時偵測）"
+#: src/components/organisms/Kiosk.re.mjs:13420
+msgid ""
+"Test clip not found — put test_challenge.mov in the tails folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"找不到測試影片 — 請將 test_challenge.mov 放入 tails 資料夾（無需重新啟動，系"
+"統會即時偵測）"
 
 #: src/components/organisms/Kiosk.re.mjs:4185
 msgid "Test mode"
@@ -1732,45 +1810,42 @@ msgstr "測試模式"
 msgid "That PIN isn't right"
 msgstr "PIN 碼不正確"
 
-#: src/components/organisms/Kiosk.re.mjs:5292
+#: src/components/organisms/Kiosk.re.mjs:5323
+#: src/components/organisms/Kiosk.re.mjs:6957
 msgid "The ball's path and its bounces drawn over the video"
 msgstr "在影片上繪出球的軌跡與落點"
 
-#: src/components/organisms/Kiosk.re.mjs:13069
+#: src/components/organisms/Kiosk.re.mjs:13282
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "攝影機持續將近期比賽畫面保留備用。"
 
-#: src/components/organisms/Kiosk.re.mjs:9253
+#: src/components/organisms/Kiosk.re.mjs:9461
 msgid "The camera could not record"
 msgstr "攝影機無法錄影"
 
-#: src/components/organisms/Kiosk.re.mjs:13226
+#: src/components/organisms/Kiosk.re.mjs:13439
 msgid "The camera did not take that: {0}"
 msgstr "相機未拍攝：{0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6460
+#: src/components/organisms/Kiosk.re.mjs:6491
 msgid "The camera frame could not be captured: {0}"
 msgstr "無法擷取相機畫面：{0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13213
+#: src/components/organisms/Kiosk.re.mjs:13426
 msgid "The camera moved — check the court's points"
 msgstr "相機已移動 — 請檢查球場定位點"
 
 #: src/components/organisms/Kiosk.re.mjs:3465
-msgid "The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device."
-msgstr "這些影像用於訓練與檢驗偵測器，並保存在 Pickle Tails 伺服器上。你的影片片段與設定仍留在本裝置。"
+msgid ""
+"The images are used to train and check the detectors and are kept on Pickle "
+"Tails servers. Your clips and settings stay on this device."
+msgstr ""
+"這些影像用於訓練與檢驗偵測器，並保存在 Pickle Tails 伺服器上。你的影片片段與"
+"設定仍留在本裝置。"
 
-#: src/components/organisms/Kiosk.re.mjs:8692
-#~ msgid "The last 20 seconds, saved with one tap."
-#~ msgstr "一鍵儲存最後 20 秒。"
-
-#: src/components/organisms/Kiosk.re.mjs:13349
+#: src/components/organisms/Kiosk.re.mjs:13562
 msgid "The recording stays under Recordings, whole, until you delete it there."
 msgstr "錄影會完整保留在「錄影檔」中，直到你在那裡刪除為止。"
-
-#: src/components/organisms/Kiosk.re.mjs:13047
-#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
-#~ msgstr "錄影會保留在「錄影」中，直到以其製作的影片儲存或分享為止，之後只會保留該影片。"
 
 #: src/components/organisms/Kiosk.re.mjs:3000
 msgid "The server this kiosk sends detections to and solves courts with."
@@ -1782,9 +1857,9 @@ msgstr "無法連線到追蹤器以檢查 QR 下載。"
 
 #: src/components/organisms/Kiosk.re.mjs:1924
 msgid "The video could not be loaded (error {0})."
-msgstr ""
+msgstr "無法載入影片（錯誤 {0}）。"
 
-#: src/components/organisms/Kiosk.re.mjs:10527
+#: src/components/organisms/Kiosk.re.mjs:10735
 msgid "The video could not be processed"
 msgstr "無法處理影片"
 
@@ -1802,16 +1877,21 @@ msgid "This rally"
 msgstr "本回合"
 
 #: src/components/organisms/Kiosk.re.mjs:2778
-msgid "This tracker isn't set up for QR downloads yet: clips stay on the device."
+msgid ""
+"This tracker isn't set up for QR downloads yet: clips stay on the device."
 msgstr "此追蹤器尚未設定 QR 下載：片段會留在裝置上。"
 
-#: src/components/organisms/Kiosk.re.mjs:13220
+#: src/components/organisms/Kiosk.re.mjs:13433
 msgid "This video can't be played: {0}"
 msgstr "無法播放此影片：{0}"
 
 #: src/components/organisms/Kiosk.re.mjs:2776
-msgid "To keep the device in this app, turn on Settings → Accessibility → Guided Access, then triple-click the side or top button here."
-msgstr "若要讓裝置停留在此應用程式，請開啟「設定 → 輔助使用 → 引導使用模式」，然後在此連按三下側邊或頂端按鈕。"
+msgid ""
+"To keep the device in this app, turn on Settings → Accessibility → Guided "
+"Access, then triple-click the side or top button here."
+msgstr ""
+"若要讓裝置停留在此應用程式，請開啟「設定 → 輔助使用 → 引導使用模式」，然後在"
+"此連按三下側邊或頂端按鈕。"
 
 #: src/components/organisms/Kiosk.re.mjs:151
 msgid "Today"
@@ -1822,27 +1902,23 @@ msgid "Track drop-shot placement and reveal landing patterns."
 msgstr "追蹤放短球落點並揭示落球規律。"
 
 #: src/components/organisms/Kiosk.re.mjs:2996
-#: src/components/organisms/Kiosk.re.mjs:4397
+#: src/components/organisms/Kiosk.re.mjs:4427
 msgid "TRACKER"
 msgstr "追蹤器"
 
-#: src/components/organisms/Kiosk.re.mjs:4380
+#: src/components/organisms/Kiosk.re.mjs:4410
 msgid "TRACKER · {streamError}"
 msgstr "追蹤器 · {streamError}"
 
-#: src/components/organisms/Kiosk.re.mjs:4401
+#: src/components/organisms/Kiosk.re.mjs:4431
 msgid "TRACKER · STARTING…"
 msgstr "追蹤器 · 啟動中…"
 
-#: src/components/organisms/Kiosk.re.mjs:10823
+#: src/components/organisms/Kiosk.re.mjs:11031
 msgid "Tracker offline"
 msgstr "追蹤器離線"
 
-#: src/components/organisms/Kiosk.re.mjs:8638
-#~ msgid "Tracker offline — {0}"
-#~ msgstr "追蹤器離線 — {0}"
-
-#: src/components/organisms/Kiosk.re.mjs:10810
+#: src/components/organisms/Kiosk.re.mjs:11018
 msgid "Tracker online"
 msgstr "追蹤器連線中"
 
@@ -1852,7 +1928,7 @@ msgstr "追蹤器伺服器網址"
 
 #: src/components/organisms/Kiosk.re.mjs:1927
 msgid "Try again"
-msgstr ""
+msgstr "再試一次"
 
 #: src/components/organisms/Kiosk.re.mjs:2814
 msgid "Turn kiosk mode off"
@@ -1867,9 +1943,9 @@ msgstr "關閉"
 msgid "Turning this off also deletes any images still waiting to be sent."
 msgstr "關閉此項也會刪除尚未傳送的影像。"
 
-#: src/components/organisms/Kiosk.re.mjs:7236
-#: src/components/organisms/Kiosk.re.mjs:7678
-#: src/components/organisms/Kiosk.re.mjs:9748
+#: src/components/organisms/Kiosk.re.mjs:7295
+#: src/components/organisms/Kiosk.re.mjs:7737
+#: src/components/organisms/Kiosk.re.mjs:9956
 msgid "Undo"
 msgstr "復原"
 
@@ -1885,23 +1961,24 @@ msgstr "版本 {appVersion}（{appBuild}）"
 msgid "Version unknown"
 msgstr "版本不明"
 
-#: src/components/organisms/Kiosk.re.mjs:5305
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
 msgid "Vertical"
 msgstr "直向"
 
-#: src/components/organisms/Kiosk.re.mjs:4371
+#: src/components/organisms/Kiosk.re.mjs:4401
 msgid "VIDEO ENDED"
 msgstr "影片結束"
 
-#: src/components/organisms/Kiosk.re.mjs:8021
+#: src/components/organisms/Kiosk.re.mjs:8080
 msgid "Video playback"
 msgstr "影片播放"
 
-#: src/components/organisms/Kiosk.re.mjs:7950
+#: src/components/organisms/Kiosk.re.mjs:8009
 msgid "Video position"
 msgstr "影片播放位置"
 
-#: src/components/organisms/Kiosk.re.mjs:11046
+#: src/components/organisms/Kiosk.re.mjs:11254
 msgid "Videos"
 msgstr "影片"
 
@@ -1917,29 +1994,27 @@ msgstr "等待感應卡片"
 msgid "Waiting to upload…"
 msgstr "等待上傳中…"
 
-#: src/components/organisms/Kiosk.re.mjs:9430
+#: src/components/organisms/Kiosk.re.mjs:9638
 msgid "Wake the screen"
 msgstr "喚醒螢幕"
 
-#: src/components/organisms/Kiosk.re.mjs:8700
-#~ msgid "Was it in? The last 8 seconds with every bounce marked."
-#~ msgstr "球進了嗎？最後 8 秒，標示每一次落點。"
-
-#: src/components/organisms/Kiosk.re.mjs:4781
+#: src/components/organisms/Kiosk.re.mjs:4812
 msgid "What gets kept of each rally."
 msgstr "每個回合保留的內容。"
 
 #: src/components/organisms/Kiosk.re.mjs:4058
-msgid "While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
+msgid ""
+"While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
 msgstr "開啟自動回合時，追蹤器結束的回合會保留為影片片段。"
 
-#: src/components/organisms/Kiosk.re.mjs:5025
-#~ msgid "With ball trails"
-#~ msgstr "含球路軌跡"
-
 #: src/components/organisms/Kiosk.re.mjs:3458
-msgid "With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy."
-msgstr "經你同意後，本應用程式會傳送少量靜態影像給 Pickle Tails，以訓練場地與球體偵測器。絕不錄影。你隨時可在「設定 → 隱私」中變更。"
+msgid ""
+"With your permission, this app sends a few still images to Pickle Tails to "
+"train its court and ball detectors. Never video. You can change this any "
+"time in Settings → Privacy."
+msgstr ""
+"經你同意後，本應用程式會傳送少量靜態影像給 Pickle Tails，以訓練場地與球體偵測"
+"器。絕不錄影。你隨時可在「設定 → 隱私」中變更。"
 
 #: src/components/organisms/Kiosk.re.mjs:2661
 msgid "Works until {0}"
@@ -1958,7 +2033,7 @@ msgid "Your clip's QR code is coming"
 msgstr "你的片段 QR 碼即將產生"
 
 #: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:8225
+#: src/components/organisms/Kiosk.re.mjs:8290
 msgid "Zoom"
 msgstr "縮放"
 
@@ -1966,7 +2041,7 @@ msgstr "縮放"
 msgid "ZOOM"
 msgstr "縮放"
 
-#: src/components/organisms/Kiosk.re.mjs:8208
+#: src/components/organisms/Kiosk.re.mjs:8273
 msgid "Zoom {0}"
 msgstr "縮放 {0}"
 
@@ -1977,3 +2052,86 @@ msgstr "放大"
 #: src/components/organisms/KioskCourtCalib.re.mjs:1304
 msgid "Zoom out"
 msgstr "縮小"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "{0} 存於此裝置 · 保留至你儲存或分享產出的內容為止"
+
+#: src/components/organisms/Kiosk.re.mjs:8618
+#~ msgid "Court calibrated ({0}x{1})"
+#~ msgstr "球場已校正（{0}x{1}）"
+
+#: src/components/organisms/Kiosk.re.mjs:8614
+#~ msgid "Court not set up — the session opens Court setup first"
+#~ msgstr "尚未設定球場 — 此場次將先開啟球場設定"
+
+#: src/components/organisms/Kiosk.re.mjs:8664
+#~ msgid "Courtside Kiosk"
+#~ msgstr "場邊資訊站"
+
+#: src/components/organisms/Kiosk.re.mjs:6841
+#~ msgid ""
+#~ "Delete any you don't want, then export the rest. Clips stay on this "
+#~ "device until you delete them."
+#~ msgstr ""
+#~ "刪除不需要的部分，再匯出其餘內容。剪輯會保留在此裝置上，直到你刪除為止。"
+
+#: src/components/organisms/Kiosk.re.mjs:6892
+#~ msgid "Draw the ball's path behind it"
+#~ msgstr "繪製球的軌跡"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid ""
+#~ "No recordings waiting. Record keeps each one here until the video it "
+#~ "becomes is saved or shared."
+#~ msgstr ""
+#~ "沒有待處理的錄影。每段錄影都會保留在這裡，直到產生的影片儲存或分享為止。"
+
+#: src/components/organisms/Kiosk.re.mjs:7132
+#~ msgid ""
+#~ "No saved clips. The clips a session makes stay here until you delete them."
+#~ msgstr "沒有已儲存的剪輯。場次產生的剪輯會保留在此，直到您刪除為止。"
+
+#: src/components/organisms/Kiosk.re.mjs:4958
+#~ msgid "Opens the last rally"
+#~ msgstr "開啟最後一個回合"
+
+#: src/components/organisms/Kiosk.re.mjs:5005
+#~ msgid "Original"
+#~ msgstr "原始"
+
+#: src/components/organisms/Kiosk.re.mjs:8691
+#~ msgid "Rally clips"
+#~ msgstr "回合片段"
+
+#: src/components/organisms/Kiosk.re.mjs:6804
+#~ msgid "Save as one video"
+#~ msgstr "儲存為單一影片"
+
+#: src/components/organisms/Kiosk.re.mjs:8725
+#~ msgid "Start session"
+#~ msgstr "開始場次"
+
+#: src/components/organisms/Kiosk.re.mjs:8692
+#~ msgid "The last 20 seconds, saved with one tap."
+#~ msgstr "一鍵儲存最後 20 秒。"
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid ""
+#~ "The recording waits under Recordings until a video made from it is saved "
+#~ "or shared — then only that video is kept."
+#~ msgstr ""
+#~ "錄影會保留在「錄影」中，直到以其製作的影片儲存或分享為止，之後只會保留該影"
+#~ "片。"
+
+#: src/components/organisms/Kiosk.re.mjs:8638
+#~ msgid "Tracker offline — {0}"
+#~ msgstr "追蹤器離線 — {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:8700
+#~ msgid "Was it in? The last 8 seconds with every bounce marked."
+#~ msgstr "球進了嗎？最後 8 秒，標示每一次落點。"
+
+#: src/components/organisms/Kiosk.re.mjs:5025
+#~ msgid "With ball trails"
+#~ msgstr "含球路軌跡"

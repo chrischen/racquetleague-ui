@@ -13,31 +13,118 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "{0}コート"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0}コート"
+
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "{0} open"
 msgstr "{0} オープン"
 
-#: src/components/pages/ClubPage.re.mjs:246
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count}人待機中"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"現在{size}人中{joined}人。キューに参加したメンバーが、満員になるまであなたの"
+"ゲームに追加されます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size}人"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText}人が待機中"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "パーティーは最大3人までです。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "男女のパーティーはミックスダブルスになります。"
+
+#: src/components/pages/ClubPage.re.mjs:247
 msgid "Active players"
 msgstr "アクティブプレイヤー"
 
-#: src/components/pages/ClubPage.re.mjs:226
+#: src/components/pages/ClubPage.re.mjs:227
 msgid "Add a description of the club"
 msgstr "クラブの説明を追加"
 
-#: src/components/pages/ClubPage.re.mjs:1177
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "プレーヤーを追加"
+
+#: src/components/pages/ClubPage.re.mjs:1184
 msgid "Add Court"
 msgstr "コートを追加"
 
-#: src/components/pages/ClubPage.re.mjs:1005
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "時間を追加"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"サークルのメンバーを2人まで追加できます。同じゲームに入ります。追加された人に"
+"は通知が届き、抜けることもできます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "午後"
+
+#: src/components/pages/ClubPage.re.mjs:1006
 msgid "All clubs"
 msgstr "すべてのクラブ"
 
-#: src/components/pages/ClubPage.re.mjs:309
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "終日"
+
+#: src/components/pages/ClubPage.re.mjs:310
 msgid "All levels"
 msgstr "全レベル"
 
-#: src/components/pages/ClubPage.re.mjs:972
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"同じ時間にプレーできるメンバーが参加するとすぐにイベントが作成されます。通知"
+"が届くので、このページを離れても大丈夫です。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr ""
+"あなたのゲームのイベントが作成されました。日時がまだ決まっていない場合は、イ"
+"ベントページで他の参加者と決めましょう。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "いつでも"
+
+#: src/components/pages/ClubPage.re.mjs:973
 msgid "Booking email"
 msgstr "予約用メールアドレス"
 
@@ -45,67 +132,151 @@ msgstr "予約用メールアドレス"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/pages/ClubPage.re.mjs:857
+#: src/components/pages/ClubPage.re.mjs:858
 msgid "Cancel Request"
 msgstr "リクエストをキャンセル"
 
-#: src/components/pages/ClubPage.re.mjs:515
+#: src/components/pages/ClubPage.re.mjs:516
 msgid "Check back when the club publishes its next schedule."
 msgstr "クラブが次のスケジュールを公開したら確認してください。"
 
-#: src/components/pages/ClubPage.re.mjs:199
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "各日の開始時刻と終了時刻を選んでください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "時間を選択"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "プレーできる時間を選んでください"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "キューを選択"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "閉じる"
+
+#: src/components/pages/ClubPage.re.mjs:200
 msgid "Club description"
 msgstr "クラブの説明"
 
-#: src/components/pages/ClubPage.re.mjs:250
+#: src/components/pages/ClubPage.re.mjs:251
 msgid "Club level"
 msgstr "クラブレベル"
 
-#: src/components/pages/ClubPage.re.mjs:149
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "クラブマッチメイキング"
+
+#: src/components/pages/ClubPage.re.mjs:150
 msgid "Club name"
 msgstr "クラブ名"
 
-#: src/components/pages/ClubPage.re.mjs:1206
+#: src/components/pages/ClubPage.re.mjs:1213
 msgid "club not found"
 msgstr "サークルが見つかりません"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "クラブレーティング"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "クラブレーティング · DUPR優先"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "コンペティティブ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "コンペティティブマッチ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "コンペティティブキュー"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "内容を確認"
+
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copy"
 msgstr "コピー"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Done editing"
 msgstr "編集を完了"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPRにより、このアカウントはレーティングマッチに参加できません。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr ""
+"DUPRがまだアカウントを確認していません。しばらくしてからもう一度お試しくださ"
+"い。"
 
 #: src/components/molecules/EditableInline.re.mjs:28
 msgid "Edit"
 msgstr "編集"
 
-#: src/components/pages/ClubPage.re.mjs:191
+#: src/components/pages/ClubPage.re.mjs:192
 msgid "Edit club description"
 msgstr "クラブの説明を編集"
 
-#: src/components/pages/ClubPage.re.mjs:141
+#: src/components/pages/ClubPage.re.mjs:142
 msgid "Edit club name"
 msgstr "クラブ名を編集"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Edit in place"
 msgstr "その場で編集"
 
-#: src/components/pages/ClubPage.re.mjs:1036
+#: src/components/pages/ClubPage.re.mjs:1037
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "編集可能な項目がハイライトされています。クリックして編集してください。"
 
-#: src/components/pages/ClubPage.re.mjs:1137
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "夜"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "パーティー全員がこのサークルのメンバーである必要があります。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "DUPRマッチには、パーティー全員のDUPRアカウント連携が必要です。"
+
+#: src/components/pages/ClubPage.re.mjs:1144
 msgid "Exempt club members from event fees"
 msgstr "クラブメンバーをイベント参加費の対象外にする"
 
-#: src/components/pages/ClubPage.re.mjs:980
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "練習相手を見つけよう"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "次のランクマッチを見つけよう"
+
+#: src/components/pages/ClubPage.re.mjs:981
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -115,45 +286,112 @@ msgstr ""
 "このクラブのイベントが作成され、あなたが予約者として記録されます。この方法で"
 "イベントを追加できるのは、クラブのオーナーと正会員だけです。"
 
-#: src/components/pages/ClubPage.re.mjs:312
 #: src/components/pages/ClubPage.re.mjs:313
+#: src/components/pages/ClubPage.re.mjs:314
 msgid "Free"
 msgstr "無料"
 
-#: src/components/pages/ClubPage.re.mjs:466
+#: src/components/pages/ClubPage.re.mjs:467
 msgid "Friday"
 msgstr "金曜日"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "Full"
 msgstr "満員"
 
-#: src/components/pages/ClubPage.re.mjs:525
-#: src/components/pages/ClubPage.re.mjs:568
+#: src/components/pages/ClubPage.re.mjs:526
+#: src/components/pages/ClubPage.re.mjs:569
 msgid "Full club schedule"
 msgstr "クラブの全スケジュール"
 
-#: src/components/pages/ClubPage.re.mjs:904
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "レーティングを気にせず、反復練習やプレーの時間を確保できます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "時間"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "これ以上メンバーは募集されません。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "イベントの日付は、日時が決まるまで仮に明日になっています。"
+
+#: src/components/pages/ClubPage.re.mjs:905
 msgid "Join Club"
 msgstr "サークルに参加"
 
-#: src/components/pages/ClubPage.re.mjs:590
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "コンペティティブに参加"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "練習に参加"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "参加中..."
+
+#: src/components/pages/ClubPage.re.mjs:591
 msgid "Leaderboard"
 msgstr "リーダーボード"
 
-#: src/components/pages/ClubPage.re.mjs:832
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr ""
+"同じくDUPRを希望するプレーヤーとマッチしやすくなります。4人全員がDUPR希望の場"
+"合、結果はDUPRに送信されます。"
+
+#: src/components/pages/ClubPage.re.mjs:833
 msgid "Leave club"
 msgstr "サークルを退会"
 
-#: src/components/pages/ClubPage.re.mjs:1075
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "キューから抜ける"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "DUPRを連携"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "DUPRマッチに参加するにはDUPRアカウントを連携してください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "メンバーを読み込み中..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "メンバーを探しています"
+
+#: src/components/pages/ClubPage.re.mjs:1076
 msgid "Manage Members"
 msgstr "メンバー管理"
 
-#: src/components/pages/ClubPage.re.mjs:827
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "次に合うグループとマッチします。日時はその後で決めます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "{needed}人集まるか、{wait}経過でマッチ成立"
+
+#: src/components/pages/ClubPage.re.mjs:828
 msgid "Member"
 msgstr "メンバー"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -161,19 +399,35 @@ msgstr ""
 "メンバーはカードを登録せずに有料イベントに参加できます。それ以外の方は通常ど"
 "おりStripeアカウントへお支払いいただきます。"
 
-#: src/components/pages/ClubPage.re.mjs:454
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "分"
+
+#: src/components/pages/ClubPage.re.mjs:455
 msgid "Monday"
 msgstr "月曜日"
 
-#: src/components/pages/ClubPage.re.mjs:476
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "午前"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "有効なDUPRアカウントの連携が必要です。"
+
+#: src/components/pages/ClubPage.re.mjs:477
 msgid "Next {dayName}"
 msgstr "来週{dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:608
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "メンバーが見つかりません"
+
+#: src/components/pages/ClubPage.re.mjs:609
 msgid "No ratings yet"
 msgstr "まだレーティングがありません"
 
-#: src/components/pages/ClubPage.re.mjs:511
+#: src/components/pages/ClubPage.re.mjs:512
 msgid "No upcoming events"
 msgstr "今後のイベントはありません"
 
@@ -181,7 +435,15 @@ msgstr "今後のイベントはありません"
 msgid "Open Play"
 msgstr "オープンプレー"
 
-#: src/components/pages/ClubPage.re.mjs:987
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "イベントを開く"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "または"
+
+#: src/components/pages/ClubPage.re.mjs:988
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -192,83 +454,279 @@ msgstr ""
 "のアドレスを知っている人は誰でもイベントを追加できるため、信頼できる人とだけ"
 "共有してください。"
 
-#: src/components/pages/ClubPage.re.mjs:1099
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "{members}人のパーティー"
+
+#: src/components/pages/ClubPage.re.mjs:1106
 msgid "Payments"
 msgstr "お支払い"
 
-#: src/components/pages/ClubPage.re.mjs:852
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "プレイヤーの空き時間ヒートマップ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "練習"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "練習キュー"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "練習セッション"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "DUPRを優先"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "レーティング戦"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"レベルの近い{clubName}のメンバーとレーティング対象のダブルスをプレーします。4"
+"人全員がプレーできる時間に、4人のためのイベントが作成されます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr ""
+"クラブレーティングに基づいてバランスを取った、レーティング対象の試合です。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "レーティングなし"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "レーティングあり"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "参加の準備完了"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "削除"
+
+#: src/components/pages/ClubPage.re.mjs:853
 msgid "Request pending"
 msgstr "リクエスト保留中"
 
-#: src/components/pages/ClubPage.re.mjs:883
+#: src/components/pages/ClubPage.re.mjs:884
 msgid "Request to join"
 msgstr "参加をリクエスト"
 
-#: src/components/pages/ClubPage.re.mjs:256
+#: src/components/pages/ClubPage.re.mjs:257
 msgid "Retention"
 msgstr "継続率"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:470
 msgid "Saturday"
 msgstr "土曜日"
 
-#: src/components/pages/ClubPage.re.mjs:192
+#: src/components/pages/ClubPage.re.mjs:193
 msgid "Save description"
 msgstr "説明を保存"
 
-#: src/components/pages/ClubPage.re.mjs:142
+#: src/components/pages/ClubPage.re.mjs:143
 msgid "Save name"
 msgstr "名前を保存"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "サークルメンバーを検索..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "対戦相手を探しています"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "サークルのイベントを見る"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "1つまたは両方を選択"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "プロフィールで設定する"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "プレーキューを利用するには、プロフィールで性別を設定してください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "プレーキューを利用するにはログインしてください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "ソロ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "パーティーの誰かがまだプロフィールで性別を設定していません。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "パーティーの誰かがすでにこのキューに参加しています。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "日を指定"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "メンバー募集をやめる"
+
+#: src/components/pages/ClubPage.re.mjs:452
 msgid "Sunday"
 msgstr "日曜日"
 
-#: src/components/pages/ClubPage.re.mjs:719
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "タップして時間を追加"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "その時間はすでに過ぎています。もっと遅い時間を選んでください。"
+
+#: src/components/pages/ClubPage.re.mjs:720
 msgid "The change couldn't be saved. Try again."
 msgstr "変更を保存できませんでした。もう一度お試しください。"
 
-#: src/components/pages/ClubPage.re.mjs:463
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "プレーキューはこのサークルのメンバー専用です。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "このサークルのプレーキューは利用できません。"
+
+#: src/components/pages/ClubPage.re.mjs:464
 msgid "Thursday"
 msgstr "木曜日"
 
-#: src/components/pages/ClubPage.re.mjs:438
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "時間は下で設定"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:439
 msgid "Today"
 msgstr "今日"
 
-#: src/components/pages/ClubPage.re.mjs:443
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:444
 msgid "Tomorrow"
 msgstr "明日"
 
-#: src/components/pages/ClubPage.re.mjs:242
+#: src/components/pages/ClubPage.re.mjs:243
 msgid "Total members"
 msgstr "総メンバー数"
 
-#: src/components/pages/ClubPage.re.mjs:457
+#: src/components/pages/ClubPage.re.mjs:458
 msgid "Tuesday"
 msgstr "火曜日"
 
-#: src/components/pages/ClubPage.re.mjs:1164
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "レーティング対象外"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"{clubName}のメンバーとのレーティング対象外のプレーやドリル練習です。同じ時間"
+"にプレーできる2人がそろうとすぐにイベントが作成され、その後に参加したメンバー"
+"は4人になるまで追加されます。"
+
+#: src/components/pages/ClubPage.re.mjs:1171
 msgid "Upcoming Events"
 msgstr "今後のイベント"
 
-#: src/components/pages/ClubPage.re.mjs:600
+#: src/components/pages/ClubPage.re.mjs:601
 msgid "View All"
 msgstr "すべて表示"
 
-#: src/components/pages/ClubPage.re.mjs:460
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "マッチが決まったらお知らせします。"
+
+#: src/components/pages/ClubPage.re.mjs:461
 msgid "Wednesday"
 msgstr "水曜日"
 
-#: src/components/pages/ClubPage.re.mjs:207
+#: src/components/pages/ClubPage.re.mjs:208
 msgid "What the club plays, when and where, and who it's for"
 msgstr "クラブのプレー内容、日時と場所、対象となる人"
 
-#: src/components/pages/ClubPage.re.mjs:475
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "いつプレーできますか？"
+
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Yesterday"
 msgstr "昨日"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "ゲームが成立したら通知します。このページを離れても大丈夫です。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "すでにこのキューに参加しています。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "このキューには参加していません。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr ""
+"同じ時間にプレーできるメンバーとだけマッチし、その時間がイベントの日時になり"
+"ます。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "マッチが成立しました！"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr ""
+"十分にお待ちいただきました。一緒にプレーできる4人がそろい次第、ゲームが成立し"
+"ます。"
+
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "
@@ -277,6 +735,30 @@ msgstr ""
 "お客様のクラブにはStripeアカウントが連携されていないため、メンバーは常に支払"
 "いなしで参加でき、他のプレーヤーのカードは登録のみされます。イベント参加費を"
 "請求するには、プロフィール設定でStripeを連携してください。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"一緒にプレーできる人が{needed}人待機するとゲームが成立します。あと{left}経つ"
+"と、4人そろい次第成立します。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "あなたのパーティー"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "選択した種目の中に、このパーティーではプレーできないものがあります。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "あなたの練習ゲーム"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "練習ゲームのメンバーが決まりました。"
 
 #: src/components/organisms/ClubEventsList.re.mjs:691
 #~ msgid "...load past events"

@@ -79,7 +79,7 @@ msgstr "プレイヤー名をクリックしてチェックインステータス
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:192
 msgid "Competitive"
-msgstr "競争力"
+msgstr "コンペティティブ"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:420
 msgid "Complete guide to running events with the Event Manager."
@@ -167,7 +167,7 @@ msgstr "イベントのプレイヤーレーティングを手動で調整しま
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:200
 msgid "Mixed"
-msgstr "混合"
+msgstr "ミックス"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."

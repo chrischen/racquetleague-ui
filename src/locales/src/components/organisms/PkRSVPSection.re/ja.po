@@ -371,7 +371,7 @@ msgstr "制限なし"
 msgid "No message left with the request"
 msgstr "リクエストにメッセージはありません"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "プレイヤーが見つかりません"
 

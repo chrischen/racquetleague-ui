@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 18:03+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh-TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "有名額空出，正在為您接受…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "自動加入已開啟：正在等待名額空出。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "自動加入已停止：Picklr 已不再列出此場次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr "自動加入已停止：PlayByPoint 未接受您的密碼。請在設定中重新連結帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"自動加入已停止：此場次在您的會員方案下並非免費，自動加入只接受免費名額。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "自動加入已停止：您已不在 Picklr 此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "自動加入已停止。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "連結 PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "連結您的 Picklr 帳號，名額空出時 pkuru 就能為您接受。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru 已在 Picklr 為您接受名額。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "設定"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
+msgid "Something went wrong. Please try again."
+msgstr "發生錯誤，請再試一次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "在名額空出前場次已開始。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "此場次已開始。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "關閉"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "開啟自動加入"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"當 Picklr 寄信通知您有名額空出時，pkuru 會立即為您接受。請設定信箱將 Picklr "
+"的郵件自動轉寄到 pkuru（使用您俱樂部的轉寄地址即可），讓這封郵件送達我們。"
+"pkuru 只會接受您的會員方案可免費參加的名額，因此不會產生費用。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "您已不在此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "您在候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "開啟自動加入前，需要先處理您的 PlayByPoint 帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "請先重新連結您的 PlayByPoint 帳號。"

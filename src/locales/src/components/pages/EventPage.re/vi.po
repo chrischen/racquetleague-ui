@@ -213,6 +213,10 @@ msgstr "Các sân:"
 msgid "Date TBD"
 msgstr "Ngày TBD"
 
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "Chờ xác nhận ngày"
+
 #: src/components/organisms/MatchCardEdit.re.mjs:63
 #: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
@@ -294,7 +298,7 @@ msgstr "Chi tiết sự kiện"
 msgid "Event not found"
 msgstr "Không tìm thấy sự kiện"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "Thẻ sự kiện: {tag}"
 
@@ -405,9 +409,25 @@ msgstr "Nam"
 msgid "Matches will be submitted to DUPR."
 msgstr "Kết quả trận đấu sẽ được gửi lên DUPR."
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "Nam"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Đôi nam."
+
 #: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr "Tin nhắn"
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "Đôi nam nữ"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Đôi nam nữ: hai nam và hai nữ."
 
 #: src/components/organisms/RsvpOptions.re.mjs:252
 #: src/components/organisms/RsvpOptions.re.mjs:471
@@ -418,7 +438,7 @@ msgstr "Chuyển vào danh sách chờ duyệt"
 msgid "No activity yet"
 msgstr "Chưa có hoạt động"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "Không tìm thấy người chơi"
 
@@ -464,6 +484,10 @@ msgstr "pkuru"
 msgid "Placing on the waitlist…"
 msgstr "Đang thêm vào danh sách chờ…"
 
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "Hàng chờ"
+
 #: src/components/organisms/EventRsvp.re.mjs:61
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 msgid "Player"
@@ -477,8 +501,8 @@ msgstr "Xem trước Smart RSVP"
 msgid "Previewing…"
 msgstr "Đang xem trước…"
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr "Riêng tư"
 
@@ -500,8 +524,8 @@ msgstr "Người chơi chuyên nghiệp"
 msgid "provisional"
 msgstr "tạm thời"
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr "Có xếp hạng"
 
@@ -509,11 +533,11 @@ msgstr "Có xếp hạng"
 msgid "Rebalance match"
 msgstr "Cân bằng lại trận đấu"
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr "Giải trí"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "Chơi giải trí, không tính vào xếp hạng thi đấu hay DUPR."
@@ -652,6 +676,10 @@ msgstr "ĐỘI 2"
 msgid "That doesn't look like an email address."
 msgstr "Đây có vẻ không phải là địa chỉ email."
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
+
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:467
 msgid ""
@@ -688,13 +716,17 @@ msgstr ""
 "Sự kiện này là riêng tư và không thể tham gia trên Pkuru.com. Không đến sự "
 "kiện mà không có sự cho phép."
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr ""
 "Sự kiện này là riêng tư. Vui lòng không chia sẻ mà không có sự cho phép của "
 "ban tổ chức."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
 
 #: src/components/organisms/RsvpOptions.re.mjs:367
 msgid "This player"
@@ -792,6 +824,14 @@ msgstr ""
 msgid "Winning Team (Team {0})"
 msgstr "Đội thắng (Đội {0})"
 
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "Nữ"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Đôi nữ."
+
 #: src/components/organisms/PendingRsvps.re.mjs:82
 msgid "Would be admitted"
 msgstr "Sẽ được chấp nhận"
@@ -862,43 +902,3 @@ msgstr ""
 #: src/components/organisms/PkEventMessages.re.mjs:
 #~ msgid "updated the event's details"
 #~ msgstr "đã cập nhật chi tiết sự kiện"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Đôi nam nữ: hai nam và hai nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Đôi nam."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Đôi nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Chờ xác nhận ngày"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Hàng chờ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Đôi nam nữ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Nam"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Nữ"

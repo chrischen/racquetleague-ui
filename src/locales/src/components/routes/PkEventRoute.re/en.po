@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr ""
 
@@ -158,6 +158,10 @@ msgstr ""
 #~ msgid "A small hold will be placed on your card and fully refunded after the event."
 #~ msgstr ""
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr ""
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr ""
@@ -174,7 +178,7 @@ msgstr ""
 msgid "Add a personal note — they'll see this in their invite."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr ""
 
@@ -192,7 +196,7 @@ msgid "Advanced players"
 msgstr ""
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 msgid "All levels"
 msgstr ""
 
@@ -236,6 +240,30 @@ msgstr ""
 #: src/components/organisms/StripePaymentEmbed.tsx:92
 #~ msgid "Authorize deposit"
 #~ msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr ""
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -306,7 +334,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr ""
 
@@ -318,7 +346,7 @@ msgstr ""
 #~ msgid "Cancel RSVP"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr ""
 
@@ -347,7 +375,7 @@ msgstr ""
 #~ msgid "Cancelling..."
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr ""
 
@@ -508,11 +536,11 @@ msgid "Confirmed · {0}"
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr ""
 
@@ -559,11 +587,11 @@ msgid "Court reservations"
 msgstr ""
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "Courts available"
 msgstr ""
 
@@ -586,6 +614,10 @@ msgstr ""
 #: src/components/pages/PkEventPage.re.mjs:424
 #~ msgid "Dallas Flash Swag"
 #~ msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "Date to be confirmed"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
 #~ msgid "Declared rating"
@@ -646,7 +678,7 @@ msgstr ""
 msgid "Don't have a DUPR account?"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr ""
 
@@ -728,19 +760,19 @@ msgstr ""
 msgid "Edit capacity"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr ""
 
@@ -748,7 +780,7 @@ msgstr ""
 msgid "Edit match"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr ""
 
@@ -756,7 +788,7 @@ msgstr ""
 #~ msgid "Editable fields are highlighted below. Click one to edit it."
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr ""
 
@@ -802,15 +834,15 @@ msgstr ""
 msgid "Event chat"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1720
+#: src/components/pages/PkEventPage.re.mjs:1724
 msgid "Event not found"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr ""
 
@@ -843,7 +875,7 @@ msgstr ""
 msgid "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "For event updates and notifications. We'll email you a link to confirm it."
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr ""
 
@@ -856,7 +888,7 @@ msgstr ""
 msgid "Gender not provided"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr ""
 
@@ -868,7 +900,7 @@ msgstr ""
 #~ msgid "Host"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr ""
 
@@ -1024,12 +1056,12 @@ msgstr ""
 msgid "left the event"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr ""
 
@@ -1038,12 +1070,20 @@ msgstr ""
 msgid "LEVEL RESTRICTION"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
@@ -1070,7 +1110,7 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 msgid "Location"
 msgstr ""
 
@@ -1108,6 +1148,14 @@ msgstr ""
 msgid "Members notified:"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Men's doubles."
+
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
 msgstr ""
@@ -1137,6 +1185,14 @@ msgstr ""
 msgid "mixed"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "Mixed"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Mixed doubles: two men and two women."
+
 #: src/components/organisms/RsvpOptions.re.mjs:252
 #: src/components/organisms/RsvpOptions.re.mjs:471
 msgid "Move to Pending List"
@@ -1150,7 +1206,7 @@ msgstr ""
 msgid "No court at {venue} covers the full event window."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr ""
 
@@ -1175,7 +1231,7 @@ msgstr ""
 msgid "No other same-day time at {venue} supports the full event duration."
 msgstr ""
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr ""
 
@@ -1218,8 +1274,8 @@ msgstr ""
 msgid "Note (optional)"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr ""
 
@@ -1335,9 +1391,17 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr ""
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "Play queue"
 
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 #~ msgid "Player"
@@ -1351,7 +1415,7 @@ msgstr ""
 #~ msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {topSkill}."
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr ""
 
@@ -1363,7 +1427,7 @@ msgstr ""
 #~ msgid "Prefer not to say"
 #~ msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr ""
 
@@ -1375,8 +1439,8 @@ msgstr ""
 msgid "Previewing…"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr ""
 
@@ -1402,8 +1466,8 @@ msgstr ""
 msgid "Pull to refresh"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr ""
 
@@ -1415,20 +1479,20 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr ""
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refreshing…"
 msgstr ""
 
@@ -1556,11 +1620,11 @@ msgstr ""
 msgid "Save card"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr ""
 
@@ -1572,7 +1636,7 @@ msgstr ""
 msgid "Save Score"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr ""
 
@@ -1619,7 +1683,11 @@ msgstr ""
 msgid "sent"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr ""
 
@@ -1635,7 +1703,7 @@ msgstr ""
 msgid "Show less"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr ""
 
@@ -1677,6 +1745,8 @@ msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -1744,13 +1814,17 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr ""
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "The date is a placeholder until the players agree on a time."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid "The event's organizers will see that you declined. You can still join later if there's room."
@@ -1801,6 +1875,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr ""
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr ""
+
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
@@ -1829,13 +1907,17 @@ msgstr ""
 msgid "This event has a {unpaidFee} fee. Saving a card does not charge it: the organizer charges the fee after the event."
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid "This event is private. Please do not share this event without permission from the organizer."
 msgstr ""
 
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "This game was made by the club's play queue."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -1869,11 +1951,11 @@ msgstr ""
 msgid "This moves the event to another venue and reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid "This organizer can't take {refusedName} cards. Save a different card to hold your spot."
 msgstr ""
 
@@ -1893,6 +1975,10 @@ msgstr ""
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:471
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
 msgstr ""
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
@@ -1919,7 +2005,15 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr ""
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr ""
 
@@ -1956,7 +2050,7 @@ msgstr ""
 msgid "View all {totalCountStr} updates"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr ""
 
@@ -2039,6 +2133,10 @@ msgstr ""
 msgid "We're short a player — can you make it?"
 msgstr ""
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr ""
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr ""
@@ -2057,6 +2155,14 @@ msgstr ""
 msgid "Withdrawing..."
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "Women's"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Women's doubles."
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
 msgstr ""
@@ -2067,6 +2173,14 @@ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:342
@@ -2117,6 +2231,14 @@ msgstr ""
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr ""
+
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 msgstr ""
@@ -2136,43 +2258,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't take {refusedBrand} cards. Save a different card to hold your spot; the organizer charges {unpaidFee} after the event."
 msgstr ""
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "This game was made by the club's play queue."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "The date is a placeholder until the players agree on a time."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Mixed doubles: two men and two women."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Men's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Women's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Date to be confirmed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Play queue"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Mixed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Men's"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Women's"

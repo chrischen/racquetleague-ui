@@ -139,6 +139,10 @@ msgstr "접기"
 msgid "Confirm"
 msgstr "확인"
 
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "날짜 미정"
+
 #: src/components/pages/Event.re.mjs:584
 msgid "details"
 msgstr "세부 정보"
@@ -174,7 +178,7 @@ msgstr "이벤트 @"
 msgid "event doesn't exist"
 msgstr "이벤트가 존재하지 않습니다"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "이벤트 태그: {tag}"
 
@@ -258,9 +262,25 @@ msgstr "경기 결과가 DUPR에 제출됩니다."
 msgid "media"
 msgstr "미디어"
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "남자 복식."
+
 #: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr "메시지"
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "혼합 복식: 남자 2명과 여자 2명."
 
 #: src/components/organisms/RsvpOptions.re.mjs:252
 #: src/components/organisms/RsvpOptions.re.mjs:471
@@ -271,7 +291,7 @@ msgstr "대기 목록으로 이동"
 msgid "No activity yet"
 msgstr "아직 활동이 없습니다"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "플레이어를 찾을 수 없습니다"
 
@@ -307,6 +327,10 @@ msgstr "대기 중"
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
 
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "플레이 대기열"
+
 #: src/components/organisms/EventRsvp.re.mjs:61
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 msgid "Player"
@@ -320,8 +344,8 @@ msgstr "스마트 RSVP 미리보기"
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr "비공개"
 
@@ -329,16 +353,16 @@ msgstr "비공개"
 msgid "Professional players"
 msgstr "프로 플레이어"
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr "레이팅"
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr "레크리에이션"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 플레이입니다."
@@ -440,6 +464,10 @@ msgstr "모든 {activityName} 이벤트 구독"
 msgid "sync calendar"
 msgstr "캘린더 동기화"
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
+
 #: src/components/organisms/RSVPSection.re.mjs:653
 msgid ""
 "This event admits players automatically. Your request will be reviewed and "
@@ -457,11 +485,15 @@ msgstr ""
 "이벤트가 꽉 찼습니다. 나가면 대기자에게 자리가 넘어갑니다. 다시 참가하면 대기"
 "자 명단에 들어갑니다. 정말 나가시겠습니까?"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "이 이벤트는 비공개입니다. 주최자의 허가 없이 공유하지 마세요."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
 
 #: src/components/pages/Event.re.mjs:309
 msgid ""
@@ -543,6 +575,14 @@ msgstr "이벤트에 초대되었습니다"
 msgid "was removed from the event by admin"
 msgstr "관리자에 의해 이벤트에서 제거되었습니다"
 
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "여자"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "여자 복식."
+
 #: src/components/organisms/PendingRsvps.re.mjs:82
 msgid "Would be admitted"
 msgstr "수락 예정"
@@ -584,43 +624,3 @@ msgstr ""
 #: src/components/organisms/PkEventMessages.re.mjs:
 #~ msgid "updated the event's details"
 #~ msgstr "님이 이벤트 세부 정보를 업데이트했습니다"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "혼합 복식: 남자 2명과 여자 2명."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "남자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "여자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "날짜 미정"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "플레이 대기열"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "혼합"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "남자"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "여자"

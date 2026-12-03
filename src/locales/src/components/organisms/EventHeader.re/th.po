@@ -57,7 +57,11 @@ msgstr "ยกเลิก"
 msgid "Date TBD"
 msgstr "วันที่ยังไม่กำหนด"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
+
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "แท็กกิจกรรม: {tag}"
 
@@ -77,6 +81,22 @@ msgstr "ระดับกลางขั้นต้นขึ้นไป"
 msgid "Matches will be submitted to DUPR."
 msgstr "การแข่งขันจะถูกส่งไปยัง DUPR"
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
+
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr "ไม่จำกัดระดับทักษะ เปิดให้ผู้เล่นทุกคน"
@@ -85,8 +105,12 @@ msgstr "ไม่จำกัดระดับทักษะ เปิดใ�
 msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 msgstr "เฉพาะสมาชิก DUPR+ เท่านั้นที่เข้าร่วมได้ ผลการแข่งขันจะถูกส่งไปยัง DUPR"
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "คิวการเล่น"
+
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr "ไม่เปิดเผย"
 
@@ -94,16 +118,16 @@ msgstr "ไม่เปิดเผย"
 msgid "Professional players"
 msgstr "ผู้เล่นมืออาชีพ"
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr "มีการจัดอันดับ"
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr "นันทนาการ"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
@@ -120,11 +144,19 @@ msgstr "การฝึกฝนทักษะและการซ้อมเ
 msgid "sync calendar"
 msgstr "ซิงค์ปฏิทิน"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "กิจกรรมนี้เป็นกิจกรรมส่วนตัว กรุณาอย่าแชร์กิจกรรมนี้โดยไม่ได้รับอนุญาต จากผู้จัดงาน"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
 
 #: src/components/organisms/EventHeader.re.mjs:221
 msgid "Time TBD"
@@ -142,46 +174,14 @@ msgstr "สถานที่ที่ไม่ทราบ"
 msgid "Upper intermediate and above"
 msgstr "ระดับกลางขั้นบนขึ้นไป"
 
-#: src/components/organisms/EventHeader.re.mjs:56
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0} ชั่วโมง {1} นาที"
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "หญิง"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "ชายคู่"
-
-#: src/components/atoms/EventTag.re.mjs
+#: src/components/atoms/EventTag.re.mjs:66
 msgid "Women's doubles."
 msgstr "หญิงคู่"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "รอยืนยันวันที่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "คิวการเล่น"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "คู่ผสม"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "ชาย"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "หญิง"
+#: src/components/organisms/EventHeader.re.mjs:56
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0} ชั่วโมง {1} นาที"

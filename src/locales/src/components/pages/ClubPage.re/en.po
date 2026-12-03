@@ -33,6 +33,14 @@ msgstr ""
 #~ msgid "{0, plural, one {{1}} other {{2}}}"
 #~ msgstr ""
 
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr ""
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr ""
+
 #: src/components/organisms/CreateEventsButton.re.mjs:113
 #~ msgid "{0} events created!"
 #~ msgstr ""
@@ -61,13 +69,25 @@ msgstr ""
 #~ msgid "{0} minutes"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "{0} open"
 msgstr ""
 
 #: src/components/organisms/ClubEventsList.re.mjs:552
 #~ msgid "{0} private {shadowCountDesc} hidden"
 #~ msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count} waiting"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+msgstr "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} players"
 
 #: src/components/organisms/EventItem.re.mjs:227
 #: src/components/organisms/ClubEventsList.re.mjs:180
@@ -78,9 +98,17 @@ msgstr ""
 #~ msgid "{playersCount, plural, one {player} other {players}}"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} ready"
+
 #: src/components/organisms/ClubEventsList.re.mjs:526
 #~ msgid "{shadowCount, plural, one {event} other {events}}"
 #~ msgstr ""
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr ""
 
 #: src/components/organisms/ClubEventsList.re.mjs:186
 #~ msgid "🚫 CANCELED"
@@ -90,41 +118,84 @@ msgstr ""
 #~ msgid "47 Members"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "A party can be three players at most."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "A party of men and women plays mixed doubles."
+
 #: src/components/pages/ClubPage.re.mjs:94
 #~ msgid "Active members"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:246
+#: src/components/pages/ClubPage.re.mjs:247
 msgid "Active players"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:226
+#: src/components/pages/ClubPage.re.mjs:227
 msgid "Add a description of the club"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "Add a player"
 
 #: src/components/organisms/AddEventButton.re.mjs:79
 #~ msgid "Add an Event"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1177
+#: src/components/pages/ClubPage.re.mjs:1184
 msgid "Add Court"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "Add time"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "Afternoon"
 
 #: src/components/organisms/AIAssistantModal.re.mjs:175
 #~ msgid "AI Assistant"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1005
+#: src/components/pages/ClubPage.re.mjs:1006
 msgid "All clubs"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:309
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "All day"
+
+#: src/components/pages/ClubPage.re.mjs:310
 msgid "All levels"
 msgstr ""
 
 #: src/components/organisms/AIAssistantModal.re.mjs:120
 #~ msgid "An error occurred. Please try again."
 #~ msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+msgstr "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid "An event was created for your game. If it has no time yet, agree on one with the other players there."
+msgstr "An event was created for your game. If it has no time yet, agree on one with the other players there."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "Anytime"
 
 #: src/components/organisms/AIAssistantModal.re.mjs:269
 #~ msgid "Ask"
@@ -134,7 +205,7 @@ msgstr ""
 #~ msgid "Badminton every thursday next month at Akabane Elementary 7-9pm."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:972
+#: src/components/pages/ClubPage.re.mjs:973
 msgid "Booking email"
 msgstr ""
 
@@ -142,13 +213,30 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:857
+#: src/components/pages/ClubPage.re.mjs:858
 msgid "Cancel Request"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:515
+#: src/components/pages/ClubPage.re.mjs:516
 msgid "Check back when the club publishes its next schedule."
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "Choose a start and an end time for each day."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "Choose a time"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "Choose when you can play"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "Choose your queue"
 
 #: src/components/organisms/ClubEventsList.re.mjs:443
 #~ msgid "clear filter"
@@ -162,31 +250,66 @@ msgstr ""
 #~ msgid "close"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "Close"
+
 #: src/components/pages/ClubPage.re.mjs:250
 #~ msgid "club"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:199
+#: src/components/pages/ClubPage.re.mjs:200
 msgid "Club description"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:250
+#: src/components/pages/ClubPage.re.mjs:251
 msgid "Club level"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:149
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "Club matchmaking"
+
+#: src/components/pages/ClubPage.re.mjs:150
 msgid "Club name"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1206
+#: src/components/pages/ClubPage.re.mjs:1213
 msgid "club not found"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "Club rating"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "Club rating · prefers DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "Competitive"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "Competitive match"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "Competitive queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "Confirm details"
+
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copied!"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copy"
 msgstr ""
 
@@ -219,27 +342,36 @@ msgstr ""
 #~ msgid "details"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Done editing"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR doesn't allow your account to play rated matches."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR hasn't confirmed your account yet. Try again later."
 
 #: src/components/molecules/EditableInline.re.mjs:28
 msgid "Edit"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:191
+#: src/components/pages/ClubPage.re.mjs:192
 msgid "Edit club description"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:141
+#: src/components/pages/ClubPage.re.mjs:142
 msgid "Edit club name"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Edit in place"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1036
+#: src/components/pages/ClubPage.re.mjs:1037
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr ""
 
@@ -247,11 +379,23 @@ msgstr ""
 #~ msgid "Error creating events. Please try again."
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "Evening"
+
 #: src/components/molecules/AIResponseCard.re.mjs:36
 #~ msgid "Event Details"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1137
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "Everyone in your party must be a member of this club."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "Everyone in your party needs a linked DUPR account for DUPR matches."
+
+#: src/components/pages/ClubPage.re.mjs:1144
 msgid "Exempt club members from event fees"
 msgstr ""
 
@@ -259,27 +403,45 @@ msgstr ""
 #~ msgid "filtering by date"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:980
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "Find players to practice with"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "Find your next ranked match"
+
+#: src/components/pages/ClubPage.re.mjs:981
 msgid "Forward court booking confirmations from your own email to this address, and each booking becomes an event in this club with you as its booker. Only the club's owner and full members can add events this way."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:312
 #: src/components/pages/ClubPage.re.mjs:313
+#: src/components/pages/ClubPage.re.mjs:314
 msgid "Free"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:466
+#: src/components/pages/ClubPage.re.mjs:467
 msgid "Friday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "Full"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:525
-#: src/components/pages/ClubPage.re.mjs:568
+#: src/components/pages/ClubPage.re.mjs:526
+#: src/components/pages/ClubPage.re.mjs:569
 msgid "Full club schedule"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "Get repetitions and play time without rating pressure."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "h"
 
 #: src/components/organisms/AIAssistantModal.re.mjs:180
 #~ msgid "I can create events for you. Just give me your schedule."
@@ -289,23 +451,49 @@ msgstr ""
 #~ msgid "I couldn't process that request. Please try again."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:904
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "It's no longer looking for players."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "Its event is dated tomorrow until you agree on a time."
+
+#: src/components/pages/ClubPage.re.mjs:905
 msgid "Join Club"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "Join competitive"
 
 #: src/components/organisms/EventItem.re.mjs:313
 #~ msgid "join event"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "Join practice"
+
 #: src/components/organisms/EventItem.re.mjs:260
 #~ msgid "joined"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:590
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "Joining..."
+
+#: src/components/pages/ClubPage.re.mjs:591
 msgid "Leaderboard"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:832
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+msgstr "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+
+#: src/components/pages/ClubPage.re.mjs:833
 msgid "Leave club"
 msgstr ""
 
@@ -313,52 +501,96 @@ msgstr ""
 #~ msgid "leave event"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "Leave queue"
+
 #: src/components/organisms/AIAssistantModal.re.mjs:180
 #~ msgid "Let me know when and where you'd like to play, and I'll help you create an event. You can continue talking to me in a conversation to refine any details."
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "Link DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "Link your DUPR account to queue for DUPR matches."
+
 #: src/components/organisms/EventsList.re.mjs:598
 #~ msgid "load more"
 #~ msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "Loading members..."
 
 #: src/components/molecules/AIResponseCard.re.mjs:90
 #: src/components/molecules/AIResponseCard.re.mjs:194
 #~ msgid "Location:"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1075
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "Looking for players"
+
+#: src/components/pages/ClubPage.re.mjs:1076
 msgid "Manage Members"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:827
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "Match me with the next suitable group; we'll agree on a time after."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "Matches at {needed} players, or after {wait}"
+
+#: src/components/pages/ClubPage.re.mjs:828
 msgid "Member"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid "Members join priced events without saving a card. Everyone else pays to your Stripe account as usual."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:454
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "min"
+
+#: src/components/pages/ClubPage.re.mjs:455
 msgid "Monday"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "Morning"
 
 #: src/components/organisms/AIAssistantModal.re.mjs:149
 #~ msgid "Need 5 players for KPI Park tomorrow 6-9pm. Split the cost."
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "Needs a linked DUPR account in good standing."
+
 #: src/components/organisms/AIAssistantModal.re.mjs:279
 #~ msgid "New"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:476
+#: src/components/pages/ClubPage.re.mjs:477
 msgid "Next {dayName}"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:608
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "No members found"
+
+#: src/components/pages/ClubPage.re.mjs:609
 msgid "No ratings yet"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:511
+#: src/components/pages/ClubPage.re.mjs:512
 msgid "No upcoming events"
 msgstr ""
 
@@ -366,7 +598,15 @@ msgstr ""
 msgid "Open Play"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:987
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "Open the event"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "or"
+
+#: src/components/pages/ClubPage.re.mjs:988
 msgid "Or give this address to a booking site in place of an email, and its confirmations become events in this club, credited to the club owner. Anyone who has it can add events, so share it only with people you trust."
 msgstr ""
 
@@ -374,7 +614,11 @@ msgstr ""
 #~ msgid "page not found"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1099
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "Party of {members}"
+
+#: src/components/pages/ClubPage.re.mjs:1106
 msgid "Payments"
 msgstr ""
 
@@ -382,41 +626,122 @@ msgstr ""
 #~ msgid "pending"
 #~ msgstr ""
 
+#: src/components/pages/ClubPage.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "Play queue"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr ""
+
 #: src/components/organisms/EventItem.re.mjs:292
 #~ msgid "players"
 #~ msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "Practice"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "Practice queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "Practice session"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "Prefer DUPR"
 
 #: src/components/organisms/AIAssistantModal.re.mjs:265
 #~ msgid "Processing..."
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "Rated"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+msgstr "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "Rated matches balanced around your club rating."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "Rating off"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "Rating on"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "Ready to queue"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "Remove"
+
 #: src/components/organisms/AIAssistantModal.re.mjs:269
 #~ msgid "Reply"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:852
+#: src/components/pages/ClubPage.re.mjs:853
 msgid "Request pending"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:883
+#: src/components/pages/ClubPage.re.mjs:884
 msgid "Request to join"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:256
+#: src/components/pages/ClubPage.re.mjs:257
 msgid "Retention"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:470
 msgid "Saturday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:192
+#: src/components/pages/ClubPage.re.mjs:193
 msgid "Save description"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:142
+#: src/components/pages/ClubPage.re.mjs:143
 msgid "Save name"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "Search club members..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "Searching for a match"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "See the club's events"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "Select one or both"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "Set it in your profile"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "Set your gender in your profile to use the play queue."
 
 #: src/components/organisms/ClubEventsList.re.mjs:399
 #~ msgid "share as text"
@@ -430,25 +755,74 @@ msgstr ""
 #~ msgid "show"
 #~ msgstr ""
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "Sign in to use the play queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "Solo"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "Someone in your party hasn't set their gender in their profile yet."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "Someone in your party is already in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "Specific days"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "Stop looking for players"
+
 #: src/components/molecules/AIResponseCard.re.mjs:138
 #~ msgid "Suggested Events"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/pages/ClubPage.re.mjs:452
 msgid "Sunday"
+msgstr ""
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
 msgstr ""
 
 #: src/components/organisms/AIAssistantModal.re.mjs:230
 #~ msgid "Tell me the time and place of your event, or any other details. You can also let me know the details to include and I can even add the translations."
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:719
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "That time has already passed. Choose a later one."
+
+#: src/components/pages/ClubPage.re.mjs:720
 msgid "The change couldn't be saved. Try again."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:463
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "The play queue is for members of this club."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "This club's play queue isn't available."
+
+#: src/components/pages/ClubPage.re.mjs:464
 msgid "Thursday"
 msgstr ""
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "Time set below"
 
 #: src/components/molecules/AIResponseCard.re.mjs:68
 #~ msgid "Time:"
@@ -458,27 +832,42 @@ msgstr ""
 #~ msgid "Title:"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:438
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:439
 msgid "Today"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:443
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:444
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:242
+#: src/components/pages/ClubPage.re.mjs:243
 msgid "Total members"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:457
+#: src/components/pages/ClubPage.re.mjs:458
 msgid "Tuesday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1164
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "Unrated"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+msgstr "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+
+#: src/components/pages/ClubPage.re.mjs:1171
 msgid "Upcoming Events"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:600
+#: src/components/pages/ClubPage.re.mjs:601
 msgid "View All"
 msgstr ""
 
@@ -486,22 +875,70 @@ msgstr ""
 #~ msgid "waitlist"
 #~ msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:460
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "We'll notify you when your match is ready."
+
+#: src/components/pages/ClubPage.re.mjs:461
 msgid "Wednesday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:207
+#: src/components/pages/ClubPage.re.mjs:208
 msgid "What the club plays, when and where, and who it's for"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:475
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "When can you play?"
+
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Yesterday"
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "You'll be notified when your game is made. You can leave this page."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "You're already in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "You're not in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid "You're only matched with members who can play at the same time, and that's when your event is."
+msgstr "You're only matched with members who can play at the same time, and that's when your event is."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "You've been matched!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "You've waited long enough: your game is made as soon as any four players can play together."
+
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid "Your club has no connected Stripe account, so members always join without paying and other players' cards are only kept on file. Connect Stripe in your profile settings to charge event fees."
 msgstr ""
 
-#: src/components/pages/ClubPage.re.mjs
-msgid "Play queue"
-msgstr "Play queue"
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "Your party"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "Your party can't play one of the kinds of game you chose."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "Your practice game"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "Your practice game is set."

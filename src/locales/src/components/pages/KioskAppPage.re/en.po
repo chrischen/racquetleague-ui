@@ -13,7 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/Kiosk.re.mjs:6655
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:6719
 msgid "· with ball trails"
 msgstr ""
 
@@ -25,11 +29,11 @@ msgstr ""
 #~ msgid "(latest)"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6848
+#: src/components/organisms/Kiosk.re.mjs:6913
 msgid "{0} · {1}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6654
+#: src/components/organisms/Kiosk.re.mjs:6718
 msgid "{0} · {1} as one video"
 msgstr ""
 
@@ -53,16 +57,16 @@ msgstr ""
 msgid "{0} clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7772
+#: src/components/organisms/Kiosk.re.mjs:7831
 msgid "{0} clips haven't been exported and will be deleted from this kiosk when the session ends."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "{0} deleted"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4659
-#: src/components/organisms/Kiosk.re.mjs:7091
+#: src/components/organisms/Kiosk.re.mjs:4690
+#: src/components/organisms/Kiosk.re.mjs:7150
 msgid "{0} hot"
 msgstr ""
 
@@ -74,11 +78,11 @@ msgstr ""
 #~ msgid "{0} KEPT"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4654
+#: src/components/organisms/Kiosk.re.mjs:4685
 msgid "{0} manual, {1} auto"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "{0} not exported"
 msgstr ""
 
@@ -86,11 +90,11 @@ msgstr ""
 #~ msgid "{0} of dead time removed"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7567
+#: src/components/organisms/Kiosk.re.mjs:7626
 msgid "{0} on this device"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "{0} on this device · kept until you delete them"
 msgstr ""
 
@@ -110,7 +114,7 @@ msgstr ""
 #~ msgid "{0} rallies"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "{0} RALLIES"
 msgstr ""
 
@@ -122,11 +126,11 @@ msgstr ""
 msgid "{0} rallies ago"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5917
+#: src/components/organisms/Kiosk.re.mjs:5948
 msgid "{0} seconds"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "{count} rallies · {length}"
 msgstr ""
 
@@ -150,7 +154,7 @@ msgstr ""
 msgid "1 clip"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7772
+#: src/components/organisms/Kiosk.re.mjs:7831
 msgid "1 clip hasn't been exported and will be deleted from this kiosk when the session ends."
 msgstr ""
 
@@ -166,19 +170,20 @@ msgstr ""
 #~ msgid "1 rally"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "1 RALLY"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "1 rally · {length}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6148
+#: src/components/organisms/Kiosk.re.mjs:6179
 msgid "24 shots analyzed · Game session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5306
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
 msgid "A 9:16 video that follows the ball"
 msgstr ""
 
@@ -202,8 +207,8 @@ msgstr ""
 msgid "ACTIVE SESSION"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Adding ball trails…"
 msgstr ""
 
@@ -219,8 +224,8 @@ msgstr ""
 msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4687
-#: src/components/organisms/Kiosk.re.mjs:10171
+#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:10379
 msgid "All"
 msgstr ""
 
@@ -228,15 +233,15 @@ msgstr ""
 #~ msgid "All auto clips"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7252
+#: src/components/organisms/Kiosk.re.mjs:7311
 msgid "All clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "all exported"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10155
+#: src/components/organisms/Kiosk.re.mjs:10363
 msgid "All rallies"
 msgstr ""
 
@@ -244,11 +249,11 @@ msgstr ""
 msgid "Allow"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12993
+#: src/components/organisms/Kiosk.re.mjs:13206
 msgid "Analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6318
+#: src/components/organisms/Kiosk.re.mjs:6349
 msgid "Analysis capture active"
 msgstr ""
 
@@ -256,7 +261,7 @@ msgstr ""
 msgid "ANALYSIS COMPLETE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13079
+#: src/components/organisms/Kiosk.re.mjs:13292
 msgid "Analysis modes"
 msgstr ""
 
@@ -264,11 +269,11 @@ msgstr ""
 msgid "ANALYSIS REGION"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Analysis setup"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6267
+#: src/components/organisms/Kiosk.re.mjs:6298
 msgid "Analyzing the play"
 msgstr ""
 
@@ -288,7 +293,7 @@ msgstr ""
 #~ msgid "AUTO CLIP"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Auto clip {number}"
 msgstr ""
 
@@ -309,21 +314,21 @@ msgstr ""
 #~ msgid "AUTO-CLIP SENSITIVITY"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4394
-#: src/components/organisms/Kiosk.re.mjs:4777
-#: src/components/organisms/Kiosk.re.mjs:4806
-#: src/components/organisms/Kiosk.re.mjs:4896
-#: src/components/organisms/Kiosk.re.mjs:4904
-#: src/components/organisms/Kiosk.re.mjs:8997
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
 msgid "Auto-Rallies"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:4054
-#: src/components/organisms/Kiosk.re.mjs:4388
+#: src/components/organisms/Kiosk.re.mjs:4418
 msgid "AUTO-RALLIES"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4849
+#: src/components/organisms/Kiosk.re.mjs:4880
 msgid "Auto-Rallies settings"
 msgstr ""
 
@@ -335,17 +340,17 @@ msgstr ""
 msgid "Automatic follows the phone's language."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:11014
+#: src/components/organisms/Kiosk.re.mjs:11222
 msgid "Automatic Rally Clipping"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13017
+#: src/components/organisms/Kiosk.re.mjs:13230
 msgid "Available while playing"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7553
-#: src/components/organisms/Kiosk.re.mjs:9703
-#: src/components/organisms/Kiosk.re.mjs:10126
+#: src/components/organisms/Kiosk.re.mjs:7612
+#: src/components/organisms/Kiosk.re.mjs:9911
+#: src/components/organisms/Kiosk.re.mjs:10334
 msgid "Back"
 msgstr ""
 
@@ -353,32 +358,32 @@ msgstr ""
 #~ msgid "Back 10 seconds"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7071
+#: src/components/organisms/Kiosk.re.mjs:7130
 msgid "Back to live"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12823
+#: src/components/organisms/Kiosk.re.mjs:13036
 msgid "Back to modes"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6202
+#: src/components/organisms/Kiosk.re.mjs:6233
 msgid "Backhand"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5291
-#: src/components/organisms/Kiosk.re.mjs:6888
+#: src/components/organisms/Kiosk.re.mjs:5322
+#: src/components/organisms/Kiosk.re.mjs:6956
 msgid "Ball trails"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6198
+#: src/components/organisms/Kiosk.re.mjs:6229
 msgid "Best target"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10581
+#: src/components/organisms/Kiosk.re.mjs:10789
 msgid "Beta"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9408
+#: src/components/organisms/Kiosk.re.mjs:9616
 msgid "Black screen"
 msgstr ""
 
@@ -406,11 +411,11 @@ msgstr ""
 #~ msgid "Bounces"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER {0}s / {1}s"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER READY"
 msgstr ""
 
@@ -419,7 +424,7 @@ msgstr ""
 msgid "Camera"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4419
+#: src/components/organisms/Kiosk.re.mjs:4450
 msgid "CAMERA"
 msgstr ""
 
@@ -427,15 +432,15 @@ msgstr ""
 msgid "Camera {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13158
+#: src/components/organisms/Kiosk.re.mjs:13371
 msgid "Camera connected"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4423
+#: src/components/organisms/Kiosk.re.mjs:4454
 msgid "Camera controls"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12973
+#: src/components/organisms/Kiosk.re.mjs:13186
 msgid "Camera framing and connection look good"
 msgstr ""
 
@@ -443,7 +448,7 @@ msgstr ""
 msgid "Camera source"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13201
+#: src/components/organisms/Kiosk.re.mjs:13414
 msgid "Camera unavailable — check permissions and try again"
 msgstr ""
 
@@ -452,9 +457,9 @@ msgid "Can't upload right now: trying again."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2492
-#: src/components/organisms/Kiosk.re.mjs:7595
-#: src/components/organisms/Kiosk.re.mjs:10450
-#: src/components/organisms/Kiosk.re.mjs:10514
+#: src/components/organisms/Kiosk.re.mjs:7654
+#: src/components/organisms/Kiosk.re.mjs:10658
+#: src/components/organisms/Kiosk.re.mjs:10722
 msgid "Cancel"
 msgstr ""
 
@@ -462,11 +467,11 @@ msgstr ""
 msgid "Capture several serves, then end to view the result."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4597
+#: src/components/organisms/Kiosk.re.mjs:4628
 msgid "Captured clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6452
+#: src/components/organisms/Kiosk.re.mjs:6483
 msgid "Capturing the frame…"
 msgstr ""
 
@@ -478,7 +483,7 @@ msgstr ""
 #~ msgid "CHALLENGE"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:11021
+#: src/components/organisms/Kiosk.re.mjs:11229
 msgid "Challenge Mode"
 msgstr ""
 
@@ -486,13 +491,13 @@ msgstr ""
 #~ msgid "Challenge review"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4951
+#: src/components/organisms/Kiosk.re.mjs:4982
 msgid "Check"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1888
-#: src/components/organisms/Kiosk.re.mjs:4947
-#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4978
+#: src/components/organisms/Kiosk.re.mjs:4986
 msgid "Check call"
 msgstr ""
 
@@ -500,11 +505,11 @@ msgstr ""
 #~ msgid "CHECK CALL"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8898
+#: src/components/organisms/Kiosk.re.mjs:9106
 msgid "Check call review"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10835
+#: src/components/organisms/Kiosk.re.mjs:11043
 msgid "Checking tracker…"
 msgstr ""
 
@@ -520,16 +525,16 @@ msgstr ""
 msgid "Clear all"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4928
+#: src/components/organisms/Kiosk.re.mjs:4959
 msgid "Clip"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Clip {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7229
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7288
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "Clip deleted"
 msgstr ""
 
@@ -537,75 +542,75 @@ msgstr ""
 msgid "Clip last rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7264
-#: src/components/organisms/Kiosk.re.mjs:7709
-#: src/components/organisms/Kiosk.re.mjs:8879
+#: src/components/organisms/Kiosk.re.mjs:7323
+#: src/components/organisms/Kiosk.re.mjs:7768
+#: src/components/organisms/Kiosk.re.mjs:9087
 msgid "Clip playback"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6018
 msgid "Clip position"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4924
-#: src/components/organisms/Kiosk.re.mjs:4932
+#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4963
 msgid "Clip rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5096
+#: src/components/organisms/Kiosk.re.mjs:5127
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5092
+#: src/components/organisms/Kiosk.re.mjs:5123
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved · live capture continues"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5094
+#: src/components/organisms/Kiosk.re.mjs:5125
 msgid "Clip saved with its court calibration"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5735
-#: src/components/organisms/Kiosk.re.mjs:5856
+#: src/components/organisms/Kiosk.re.mjs:5766
+#: src/components/organisms/Kiosk.re.mjs:5887
 msgid "Clip shared"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4360
+#: src/components/organisms/Kiosk.re.mjs:4390
 msgid "CLIPPING UNAVAILABLE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4924
+#: src/components/organisms/Kiosk.re.mjs:4955
 msgid "Clipping…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4570
-#: src/components/organisms/Kiosk.re.mjs:4647
+#: src/components/organisms/Kiosk.re.mjs:4601
+#: src/components/organisms/Kiosk.re.mjs:4678
 msgid "Clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6809
+#: src/components/organisms/Kiosk.re.mjs:6874
 msgid "Clips are joined in the order they happened."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6874
+#: src/components/organisms/Kiosk.re.mjs:6939
 msgid "Clips to include"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2352
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:4791
-#: src/components/organisms/Kiosk.re.mjs:5247
-#: src/components/organisms/Kiosk.re.mjs:6464
-#: src/components/organisms/Kiosk.re.mjs:6819
-#: src/components/organisms/Kiosk.re.mjs:6925
-#: src/components/organisms/Kiosk.re.mjs:9349
+#: src/components/organisms/Kiosk.re.mjs:4705
+#: src/components/organisms/Kiosk.re.mjs:4822
+#: src/components/organisms/Kiosk.re.mjs:5278
+#: src/components/organisms/Kiosk.re.mjs:6495
+#: src/components/organisms/Kiosk.re.mjs:6884
+#: src/components/organisms/Kiosk.re.mjs:6984
+#: src/components/organisms/Kiosk.re.mjs:9557
 msgid "Close"
 msgstr ""
 
@@ -621,7 +626,7 @@ msgstr ""
 msgid "Close check call"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4629
+#: src/components/organisms/Kiosk.re.mjs:4660
 msgid "Close clips"
 msgstr ""
 
@@ -661,15 +666,15 @@ msgstr ""
 msgid "Copy URL"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13204
+#: src/components/organisms/Kiosk.re.mjs:13417
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10442
+#: src/components/organisms/Kiosk.re.mjs:10650
 msgid "Court"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4449
+#: src/components/organisms/Kiosk.re.mjs:4480
 msgid "COURT"
 msgstr ""
 
@@ -681,8 +686,12 @@ msgstr ""
 #~ msgid "Court not set up — the session opens Court setup first"
 #~ msgstr ""
 
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr ""
+
 #: src/components/organisms/KioskCourtCalib.re.mjs:1051
-#: src/components/organisms/Kiosk.re.mjs:4453
+#: src/components/organisms/Kiosk.re.mjs:4484
 msgid "Court setup"
 msgstr ""
 
@@ -702,10 +711,10 @@ msgstr ""
 #~ msgid "CUT"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5480
-#: src/components/organisms/Kiosk.re.mjs:6114
-#: src/components/organisms/Kiosk.re.mjs:6673
-#: src/components/organisms/Kiosk.re.mjs:7637
+#: src/components/organisms/Kiosk.re.mjs:5511
+#: src/components/organisms/Kiosk.re.mjs:6145
+#: src/components/organisms/Kiosk.re.mjs:6738
+#: src/components/organisms/Kiosk.re.mjs:7696
 msgid "Delete"
 msgstr ""
 
@@ -721,33 +730,33 @@ msgstr ""
 #~ msgid "Delete any you don't want, then export the rest. Clips stay on this device until you delete them."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7133
+#: src/components/organisms/Kiosk.re.mjs:7192
 msgid "Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7133
+#: src/components/organisms/Kiosk.re.mjs:7192
 msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete it from this device?"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete the {0} from this device?"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:5531
 msgid "Delete the exported clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9668
+#: src/components/organisms/Kiosk.re.mjs:9876
 msgid "Delete the recording of {made}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Deselect all"
 msgstr ""
 
@@ -759,7 +768,7 @@ msgstr ""
 msgid "Detecting…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10814
+#: src/components/organisms/Kiosk.re.mjs:11022
 msgid "dev attestation"
 msgstr ""
 
@@ -767,9 +776,9 @@ msgstr ""
 msgid "Dev attestation (debug build): the tracker must run with --dev-attest."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5903
-#: src/components/organisms/Kiosk.re.mjs:6695
-#: src/components/organisms/Kiosk.re.mjs:10535
+#: src/components/organisms/Kiosk.re.mjs:5934
+#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:10743
 msgid "Done"
 msgstr ""
 
@@ -777,7 +786,7 @@ msgstr ""
 #~ msgid "Download"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Download · {0}"
 msgstr ""
 
@@ -793,7 +802,7 @@ msgstr ""
 #~ msgid "Download the full game"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6648
+#: src/components/organisms/Kiosk.re.mjs:6703
 msgid "Downloaded"
 msgstr ""
 
@@ -806,14 +815,14 @@ msgid "Drag points onto their painted marks — only the points you move will mo
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:6892
-msgid "Draw the ball's path behind it"
-msgstr ""
+#~ msgid "Draw the ball's path behind it"
+#~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:265
 msgid "Drop shot analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6178
 msgid "Drop shot placement"
 msgstr ""
 
@@ -821,28 +830,28 @@ msgstr ""
 msgid "Earlier"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Edit"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4874
+#: src/components/organisms/Kiosk.re.mjs:4905
 msgid "End"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6336
+#: src/components/organisms/Kiosk.re.mjs:6367
 msgid "End & analyze"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7787
+#: src/components/organisms/Kiosk.re.mjs:7846
 msgid "End and delete clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4870
-#: src/components/organisms/Kiosk.re.mjs:4878
+#: src/components/organisms/Kiosk.re.mjs:4901
+#: src/components/organisms/Kiosk.re.mjs:4909
 msgid "End session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7767
+#: src/components/organisms/Kiosk.re.mjs:7826
 msgid "End session?"
 msgstr ""
 
@@ -850,7 +859,7 @@ msgstr ""
 msgid "End the session when you have collected enough shots."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8475
+#: src/components/organisms/Kiosk.re.mjs:8625
 msgid "Ended"
 msgstr ""
 
@@ -863,7 +872,7 @@ msgid "Enter the PIN."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3234
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Every rally"
 msgstr ""
 
@@ -871,20 +880,24 @@ msgstr ""
 msgid "Every rally the camera detects is kept; the hot ones are marked."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7652
+#: src/components/organisms/Kiosk.re.mjs:7711
 msgid "Export"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7114
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7173
 msgid "Export clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7171
-#: src/components/organisms/Kiosk.re.mjs:7470
+#: src/components/organisms/Kiosk.re.mjs:7230
+#: src/components/organisms/Kiosk.re.mjs:7529
 msgid "Exported"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9581
+#: src/components/organisms/Kiosk.re.mjs:9789
 msgid "Exporting the whole recording…"
 msgstr ""
 
@@ -900,7 +913,7 @@ msgstr ""
 msgid "FELICA READER (TEST)"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:4749
 msgid "Filter clips"
 msgstr ""
 
@@ -908,15 +921,15 @@ msgstr ""
 #~ msgid "Finding rallies: {percentDone}% · {ralliesFound} so far"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the ball: {percentDone}%"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6271
+#: src/components/organisms/Kiosk.re.mjs:6302
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the rallies…"
 msgstr ""
 
@@ -928,11 +941,11 @@ msgstr ""
 msgid "FOCUS · EXPOSURE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9288
+#: src/components/organisms/Kiosk.re.mjs:9496
 msgid "Focus locked"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9295
+#: src/components/organisms/Kiosk.re.mjs:9503
 msgid "Focus locked: let it go"
 msgstr ""
 
@@ -949,11 +962,11 @@ msgstr ""
 msgid "Frame again"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8645
+#: src/components/organisms/Kiosk.re.mjs:8845
 msgid "Frame the court"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8622
+#: src/components/organisms/Kiosk.re.mjs:8822
 msgid "Frame the court — pinch to zoom"
 msgstr ""
 
@@ -990,11 +1003,11 @@ msgstr ""
 msgid "Guided Access is on: the device stays in this app."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6058
+#: src/components/organisms/Kiosk.re.mjs:6089
 msgid "Heat"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4320
+#: src/components/organisms/Kiosk.re.mjs:4321
 msgid "HEAT"
 msgstr ""
 
@@ -1023,26 +1036,34 @@ msgstr ""
 msgid "Hidden: a player covers this mark"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4705
-#: src/components/organisms/Kiosk.re.mjs:7161
-#: src/components/organisms/Kiosk.re.mjs:7460
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4736
+#: src/components/organisms/Kiosk.re.mjs:7220
+#: src/components/organisms/Kiosk.re.mjs:7519
 msgid "Hot"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4341
+#: src/components/organisms/Kiosk.re.mjs:4342
 msgid "HOT"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Hot · {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6628
+#: src/components/organisms/Kiosk.re.mjs:6687
 msgid "Hot clips only"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10150
-#: src/components/organisms/Kiosk.re.mjs:10154
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
 msgid "Hot from"
 msgstr ""
 
@@ -1058,7 +1079,7 @@ msgstr ""
 #~ msgid "Hot rallies only"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13210
+#: src/components/organisms/Kiosk.re.mjs:13423
 msgid "Hot rally kept"
 msgstr ""
 
@@ -1066,7 +1087,7 @@ msgstr ""
 #~ msgid "In"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10418
+#: src/components/organisms/Kiosk.re.mjs:10626
 msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
 msgstr ""
 
@@ -1074,7 +1095,7 @@ msgstr ""
 #~ msgid "Its rallies are found as fast as the device can, not played back, and stitched into one video. Save or share it next, with or without the ball's trail."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:6842
 msgid "Joining {0}…"
 msgstr ""
 
@@ -1083,12 +1104,12 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1363
-#: src/components/organisms/Kiosk.re.mjs:5489
-#: src/components/organisms/Kiosk.re.mjs:6683
+#: src/components/organisms/Kiosk.re.mjs:5520
+#: src/components/organisms/Kiosk.re.mjs:6748
 msgid "Keep"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep every rally as a clip"
 msgstr ""
 
@@ -1100,16 +1121,16 @@ msgstr ""
 #~ msgid "Keep more rallies"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10510
+#: src/components/organisms/Kiosk.re.mjs:10718
 msgid "Keep Pickle Tails open: processing pauses while it is in the background."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7751
-#: src/components/organisms/Kiosk.re.mjs:7795
+#: src/components/organisms/Kiosk.re.mjs:7810
+#: src/components/organisms/Kiosk.re.mjs:7854
 msgid "Keep playing"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep rallies hotter than {0}"
 msgstr ""
 
@@ -1117,7 +1138,7 @@ msgstr ""
 #~ msgid "Keep rallies hotter than {0}, as one video at the end"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Keep rally {0}"
 msgstr ""
 
@@ -1133,7 +1154,7 @@ msgstr ""
 msgid "KIOSK MODE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13381
+#: src/components/organisms/Kiosk.re.mjs:13594
 msgid "Kiosk mode is on."
 msgstr ""
 
@@ -1145,7 +1166,7 @@ msgstr ""
 msgid "KITCHEN"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6185
+#: src/components/organisms/Kiosk.re.mjs:6216
 msgid "Kitchen accuracy"
 msgstr ""
 
@@ -1153,11 +1174,11 @@ msgstr ""
 msgid "Kitchen contacts"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:11028
+#: src/components/organisms/Kiosk.re.mjs:11236
 msgid "Kitchen Fault Detection"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6174
+#: src/components/organisms/Kiosk.re.mjs:6205
 msgid "LANDING HEATMAP"
 msgstr ""
 
@@ -1211,7 +1232,7 @@ msgstr ""
 msgid "Let the browser pick the default device"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4841
+#: src/components/organisms/Kiosk.re.mjs:4872
 msgid "Level"
 msgstr ""
 
@@ -1219,7 +1240,7 @@ msgstr ""
 msgid "Licences"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4485
+#: src/components/organisms/Kiosk.re.mjs:4516
 msgid "LIVE"
 msgstr ""
 
@@ -1227,33 +1248,33 @@ msgstr ""
 msgid "LIVE CAMERA"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12989
+#: src/components/organisms/Kiosk.re.mjs:13202
 msgid "Live game"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12635
+#: src/components/organisms/Kiosk.re.mjs:12842
 msgid "Live rolling session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:11035
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:11243
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Live session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8918
+#: src/components/organisms/Kiosk.re.mjs:9126
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4972
+#: src/components/organisms/Kiosk.re.mjs:5003
 msgid "Live session controls"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13198
+#: src/components/organisms/Kiosk.re.mjs:13411
 msgid "Live session ended"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7567
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "Loading…"
 msgstr ""
 
@@ -1273,19 +1294,20 @@ msgstr ""
 #~ msgid "Looping"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Make video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5262
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
 msgid "Making the vertical video…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Making…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Manual clip {number}"
 msgstr ""
 
@@ -1314,8 +1336,8 @@ msgid "Need 4 not on one line"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2040
-#: src/components/organisms/Kiosk.re.mjs:6025
-#: src/components/organisms/Kiosk.re.mjs:7993
+#: src/components/organisms/Kiosk.re.mjs:6056
+#: src/components/organisms/Kiosk.re.mjs:8052
 msgid "Next frame"
 msgstr ""
 
@@ -1323,7 +1345,7 @@ msgstr ""
 msgid "Next rally: {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13021
+#: src/components/organisms/Kiosk.re.mjs:13234
 msgid "No action selection is needed before starting."
 msgstr ""
 
@@ -1339,7 +1361,7 @@ msgstr ""
 msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7137
+#: src/components/organisms/Kiosk.re.mjs:7196
 msgid "No clips in this session yet."
 msgstr ""
 
@@ -1363,7 +1385,7 @@ msgstr ""
 msgid "No later rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10111
+#: src/components/organisms/Kiosk.re.mjs:10319
 msgid "No rally reaches heat {heat}: lower Hot from to see more."
 msgstr ""
 
@@ -1371,7 +1393,7 @@ msgstr ""
 #~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9561
+#: src/components/organisms/Kiosk.re.mjs:9769
 msgid "No recordings. Record keeps each one here, whole, until you delete it."
 msgstr ""
 
@@ -1379,18 +1401,18 @@ msgstr ""
 #~ msgid "No saved clips. The clips a session makes stay here until you delete them."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7422
+#: src/components/organisms/Kiosk.re.mjs:7481
 msgid "No saved clips. The last 200 clips your sessions make stay here."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "No sound: allow the microphone in Settings"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6848
-#: src/components/organisms/Kiosk.re.mjs:10886
-#: src/components/organisms/Kiosk.re.mjs:10887
-#: src/components/organisms/Kiosk.re.mjs:10939
+#: src/components/organisms/Kiosk.re.mjs:6913
+#: src/components/organisms/Kiosk.re.mjs:11094
+#: src/components/organisms/Kiosk.re.mjs:11095
+#: src/components/organisms/Kiosk.re.mjs:11147
 msgid "None yet"
 msgstr ""
 
@@ -1417,9 +1439,9 @@ msgstr ""
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "OFF"
 msgstr ""
 
@@ -1430,9 +1452,9 @@ msgstr ""
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "ON"
 msgstr ""
 
@@ -1456,9 +1478,9 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4435
-#: src/components/organisms/Kiosk.re.mjs:10974
-#: src/components/organisms/Kiosk.re.mjs:13167
+#: src/components/organisms/Kiosk.re.mjs:4466
+#: src/components/organisms/Kiosk.re.mjs:11182
+#: src/components/organisms/Kiosk.re.mjs:13380
 msgid "Open kiosk settings"
 msgstr ""
 
@@ -1471,10 +1493,10 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:4958
-msgid "Opens the last rally"
-msgstr ""
+#~ msgid "Opens the last rally"
+#~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13380
+#: src/components/organisms/Kiosk.re.mjs:13593
 msgid "Operator PIN"
 msgstr ""
 
@@ -1503,46 +1525,50 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Pause"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8484
+#: src/components/organisms/Kiosk.re.mjs:8634
 msgid "Paused"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6230
+#: src/components/organisms/Kiosk.re.mjs:6261
 msgid "Peak ball speed"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10136
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10344
 msgid "Pick the rallies"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13141
+#: src/components/organisms/Kiosk.re.mjs:13354
 msgid "Pickleball camera kiosk"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:8690
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:8890
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Play"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7493
+#: src/components/organisms/Kiosk.re.mjs:7552
 msgid "Play {label}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10910
-#: src/components/organisms/Kiosk.re.mjs:12850
+#: src/components/organisms/Kiosk.re.mjs:11118
+#: src/components/organisms/Kiosk.re.mjs:13063
 msgid "Play a saved video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6223
+#: src/components/organisms/Kiosk.re.mjs:6254
 msgid "Play serve replay"
 msgstr ""
 
@@ -1558,15 +1584,15 @@ msgstr ""
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:5970
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6001
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Preparing video…"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2029
-#: src/components/organisms/Kiosk.re.mjs:6013
-#: src/components/organisms/Kiosk.re.mjs:7982
+#: src/components/organisms/Kiosk.re.mjs:6044
+#: src/components/organisms/Kiosk.re.mjs:8041
 msgid "Previous frame"
 msgstr ""
 
@@ -1584,24 +1610,24 @@ msgstr ""
 msgid "Privacy policy"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Process"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10924
+#: src/components/organisms/Kiosk.re.mjs:11132
 msgid "Process a video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10414
-#: src/components/organisms/Kiosk.re.mjs:10461
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
 msgid "Process this video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10433
+#: src/components/organisms/Kiosk.re.mjs:10641
 msgid "Process video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10374
+#: src/components/organisms/Kiosk.re.mjs:10582
 msgid "Processed video"
 msgstr ""
 
@@ -1609,12 +1635,12 @@ msgstr ""
 msgid "PROCESSING MODE"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10489
-#: src/components/organisms/Kiosk.re.mjs:10556
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
 msgid "Processing video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7480
+#: src/components/organisms/Kiosk.re.mjs:7539
 msgid "QR"
 msgstr ""
 
@@ -1655,11 +1681,11 @@ msgid "Rallies to keep"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1512
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Rally {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Rally {0} kept"
 msgstr ""
 
@@ -1667,7 +1693,7 @@ msgstr ""
 #~ msgid "Rally {number} at {at}, heat {heat}"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10324
+#: src/components/organisms/Kiosk.re.mjs:10532
 msgid "Rally {number} at {at}, heat {heat2}"
 msgstr ""
 
@@ -1675,7 +1701,7 @@ msgstr ""
 #~ msgid "Rally at {at2}, heat {heat}"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RALLY CLIP"
 msgstr ""
 
@@ -1719,7 +1745,7 @@ msgstr ""
 msgid "REC · {minutes}:{seconds}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RECENT CLIP"
 msgstr ""
 
@@ -1727,8 +1753,8 @@ msgstr ""
 #~ msgid "Recent clips"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9438
-#: src/components/organisms/Kiosk.re.mjs:10858
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
 msgid "Record"
 msgstr ""
 
@@ -1736,12 +1762,12 @@ msgstr ""
 #~ msgid "Record rallies"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9741
+#: src/components/organisms/Kiosk.re.mjs:9949
 msgid "Recording deleted"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9722
-#: src/components/organisms/Kiosk.re.mjs:10881
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
 msgid "Recordings"
 msgstr ""
 
@@ -1754,7 +1780,7 @@ msgstr ""
 #~ msgid "Remove"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8690
+#: src/components/organisms/Kiosk.re.mjs:8890
 msgid "Replay"
 msgstr ""
 
@@ -1763,7 +1789,7 @@ msgid "Replay bounce {0} at {1} seconds"
 msgstr ""
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1400
-#: src/components/organisms/Kiosk.re.mjs:8715
+#: src/components/organisms/Kiosk.re.mjs:8915
 msgid "Reset"
 msgstr ""
 
@@ -1780,16 +1806,16 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7779
+#: src/components/organisms/Kiosk.re.mjs:7838
 msgid "Review & export clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7081
-#: src/components/organisms/Kiosk.re.mjs:8928
+#: src/components/organisms/Kiosk.re.mjs:7140
+#: src/components/organisms/Kiosk.re.mjs:9136
 msgid "Review clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4745
+#: src/components/organisms/Kiosk.re.mjs:4776
 msgid "Review Clips"
 msgstr ""
 
@@ -1797,15 +1823,19 @@ msgstr ""
 #~ msgid "Review the last {seconds} seconds"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4958
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4989
 msgid "Reviews the last seconds of play"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4957
+#: src/components/organisms/Kiosk.re.mjs:4988
 msgid "Reviews the rally in play"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Rolling capture with optional YouTube streaming."
 msgstr ""
 
@@ -1814,9 +1844,9 @@ msgid "ROUGH FIT"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:3025
-#: src/components/organisms/Kiosk.re.mjs:5956
-#: src/components/organisms/Kiosk.re.mjs:6083
-#: src/components/organisms/Kiosk.re.mjs:6098
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6114
+#: src/components/organisms/Kiosk.re.mjs:6129
 msgid "Save"
 msgstr ""
 
@@ -1829,8 +1859,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:6804
-msgid "Save as one video"
-msgstr ""
+#~ msgid "Save as one video"
+#~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:6641
 #~ msgid "Save every rally as one game video"
@@ -1844,7 +1874,7 @@ msgstr ""
 #~ msgid "Save the full game with dead time cut out"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9642
+#: src/components/organisms/Kiosk.re.mjs:9850
 msgid "Save the whole recording of {made} to Photos"
 msgstr ""
 
@@ -1852,7 +1882,7 @@ msgstr ""
 #~ msgid "Save to Photos"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Save to Photos · {0}"
 msgstr ""
 
@@ -1860,8 +1890,8 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7563
-#: src/components/organisms/Kiosk.re.mjs:10938
+#: src/components/organisms/Kiosk.re.mjs:7622
+#: src/components/organisms/Kiosk.re.mjs:11146
 msgid "Saved clips"
 msgstr ""
 
@@ -1869,13 +1899,13 @@ msgstr ""
 #~ msgid "saved to Photos"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5755
-#: src/components/organisms/Kiosk.re.mjs:6648
-#: src/components/organisms/Kiosk.re.mjs:9493
+#: src/components/organisms/Kiosk.re.mjs:5786
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9701
 msgid "Saved to Photos"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5755
+#: src/components/organisms/Kiosk.re.mjs:5786
 msgid "Saved with ball trails"
 msgstr ""
 
@@ -1904,35 +1934,35 @@ msgstr ""
 msgid "Scrub {rallyLine}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:10263
 msgid "Scrub the rally"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7595
+#: src/components/organisms/Kiosk.re.mjs:7654
 msgid "Select"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Select a mode, then start capture."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Select all"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:7685
 msgid "Select clips"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13083
+#: src/components/organisms/Kiosk.re.mjs:13296
 msgid "Select one before starting the camera."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SELECTED ANALYSIS"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7694
+#: src/components/organisms/Kiosk.re.mjs:7753
 msgid "Selected clips"
 msgstr ""
 
@@ -1940,15 +1970,15 @@ msgstr ""
 msgid "Send training images"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6219
+#: src/components/organisms/Kiosk.re.mjs:6250
 msgid "Serve 04 · Clean read"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6218
+#: src/components/organisms/Kiosk.re.mjs:6249
 msgid "Serve detected"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6222
+#: src/components/organisms/Kiosk.re.mjs:6253
 msgid "Serve replay"
 msgstr ""
 
@@ -1956,7 +1986,7 @@ msgstr ""
 msgid "Serve speed analysis"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13010
+#: src/components/organisms/Kiosk.re.mjs:13223
 msgid "Session category"
 msgstr ""
 
@@ -1964,11 +1994,11 @@ msgstr ""
 #~ msgid "Session complete"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SESSION SETUP"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8636
+#: src/components/organisms/Kiosk.re.mjs:8836
 msgid "Set up the court"
 msgstr ""
 
@@ -1976,24 +2006,34 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5840
-#: src/components/organisms/Kiosk.re.mjs:5956
+#: src/components/organisms/Kiosk.re.mjs:5871
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6812
 msgid "Share"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9655
+#: src/components/organisms/Kiosk.re.mjs:9863
 msgid "Share the whole recording of {made}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9489
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
 msgid "Shared"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12927
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:13140
 msgid "Show a viewer QR code during the session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4473
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4504
 msgid "Show stream QR code"
 msgstr ""
 
@@ -2021,16 +2061,16 @@ msgstr ""
 msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:6076
 msgid "Sound off"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6045
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:6076
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "Sound on"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start analysis"
 msgstr ""
 
@@ -2038,15 +2078,15 @@ msgstr ""
 msgid "Start another session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start live session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Start Live Session"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Start recording"
 msgstr ""
 
@@ -2054,7 +2094,7 @@ msgstr ""
 #~ msgid "Start session"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Starting…"
 msgstr ""
 
@@ -2062,15 +2102,15 @@ msgstr ""
 #~ msgid "Stitching the rallies into one video…"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Stop recording"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:12923
+#: src/components/organisms/Kiosk.re.mjs:13136
 msgid "Stream on YouTube"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4469
+#: src/components/organisms/Kiosk.re.mjs:4500
 msgid "STREAM QR"
 msgstr ""
 
@@ -2090,11 +2130,11 @@ msgstr ""
 #~ msgid "Take it with you"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10103
+#: src/components/organisms/Kiosk.re.mjs:10311
 msgid "Tap a rally on the heat graph to play it and keep it."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13207
+#: src/components/organisms/Kiosk.re.mjs:13420
 msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
 msgstr ""
 
@@ -2106,27 +2146,28 @@ msgstr ""
 msgid "That PIN isn't right"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5292
+#: src/components/organisms/Kiosk.re.mjs:5323
+#: src/components/organisms/Kiosk.re.mjs:6957
 msgid "The ball's path and its bounces drawn over the video"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13069
+#: src/components/organisms/Kiosk.re.mjs:13282
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9253
+#: src/components/organisms/Kiosk.re.mjs:9461
 msgid "The camera could not record"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13226
+#: src/components/organisms/Kiosk.re.mjs:13439
 msgid "The camera did not take that: {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:6460
+#: src/components/organisms/Kiosk.re.mjs:6491
 msgid "The camera frame could not be captured: {0}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13213
+#: src/components/organisms/Kiosk.re.mjs:13426
 msgid "The camera moved — check the court's points"
 msgstr ""
 
@@ -2158,7 +2199,7 @@ msgstr ""
 #~ msgid "The rallies could not be joined: {0}"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13349
+#: src/components/organisms/Kiosk.re.mjs:13562
 msgid "The recording stays under Recordings, whole, until you delete it there."
 msgstr ""
 
@@ -2182,7 +2223,7 @@ msgstr ""
 msgid "The video could not be loaded (error {0})."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10527
+#: src/components/organisms/Kiosk.re.mjs:10735
 msgid "The video could not be processed"
 msgstr ""
 
@@ -2203,7 +2244,7 @@ msgstr ""
 msgid "This tracker isn't set up for QR downloads yet: clips stay on the device."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:13220
+#: src/components/organisms/Kiosk.re.mjs:13433
 msgid "This video can't be played: {0}"
 msgstr ""
 
@@ -2220,19 +2261,19 @@ msgid "Track drop-shot placement and reveal landing patterns."
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:2996
-#: src/components/organisms/Kiosk.re.mjs:4397
+#: src/components/organisms/Kiosk.re.mjs:4427
 msgid "TRACKER"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4380
+#: src/components/organisms/Kiosk.re.mjs:4410
 msgid "TRACKER · {streamError}"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4401
+#: src/components/organisms/Kiosk.re.mjs:4431
 msgid "TRACKER · STARTING…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10823
+#: src/components/organisms/Kiosk.re.mjs:11031
 msgid "Tracker offline"
 msgstr ""
 
@@ -2240,7 +2281,7 @@ msgstr ""
 #~ msgid "Tracker offline — {0}"
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:10810
+#: src/components/organisms/Kiosk.re.mjs:11018
 msgid "Tracker online"
 msgstr ""
 
@@ -2265,9 +2306,9 @@ msgstr ""
 msgid "Turning this off also deletes any images still waiting to be sent."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7236
-#: src/components/organisms/Kiosk.re.mjs:7678
-#: src/components/organisms/Kiosk.re.mjs:9748
+#: src/components/organisms/Kiosk.re.mjs:7295
+#: src/components/organisms/Kiosk.re.mjs:7737
+#: src/components/organisms/Kiosk.re.mjs:9956
 msgid "Undo"
 msgstr ""
 
@@ -2283,23 +2324,24 @@ msgstr ""
 msgid "Version unknown"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:5305
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
 msgid "Vertical"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4371
+#: src/components/organisms/Kiosk.re.mjs:4401
 msgid "VIDEO ENDED"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8021
+#: src/components/organisms/Kiosk.re.mjs:8080
 msgid "Video playback"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:7950
+#: src/components/organisms/Kiosk.re.mjs:8009
 msgid "Video position"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:11046
+#: src/components/organisms/Kiosk.re.mjs:11254
 msgid "Videos"
 msgstr ""
 
@@ -2315,7 +2357,7 @@ msgstr ""
 msgid "Waiting to upload…"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:9430
+#: src/components/organisms/Kiosk.re.mjs:9638
 msgid "Wake the screen"
 msgstr ""
 
@@ -2323,7 +2365,7 @@ msgstr ""
 #~ msgid "Was it in? The last 8 seconds with every bounce marked."
 #~ msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:4781
+#: src/components/organisms/Kiosk.re.mjs:4812
 msgid "What gets kept of each rally."
 msgstr ""
 
@@ -2364,7 +2406,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:8225
+#: src/components/organisms/Kiosk.re.mjs:8290
 msgid "Zoom"
 msgstr ""
 
@@ -2372,7 +2414,7 @@ msgstr ""
 msgid "ZOOM"
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:8208
+#: src/components/organisms/Kiosk.re.mjs:8273
 msgid "Zoom {0}"
 msgstr ""
 

@@ -82,6 +82,10 @@ msgstr "確認"
 msgid "Could not save your profile. Please try again."
 msgstr "プロフィールを保存できませんでした。もう一度お試しください。"
 
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "日時未定"
+
 #: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr "辞退する"
@@ -123,7 +127,7 @@ msgstr ""
 msgid "Email is required"
 msgstr "メールアドレスは必須です"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "イベントタグ: {tag}"
 
@@ -200,6 +204,22 @@ msgstr "男性"
 msgid "Matches will be submitted to DUPR."
 msgstr "試合結果はDUPRに提出されます。"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "ミックスダブルス：男性2人と女性2人。"
+
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr "スキルレベルに制限なし。すべてのプレイヤーに開放。"
@@ -224,6 +244,10 @@ msgstr "保留中"
 msgid "pkuru"
 msgstr "ピックル"
 
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "プレーキュー"
+
 #: src/components/organisms/PkEventRow.re.mjs:166
 #: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
@@ -234,8 +258,8 @@ msgstr "プレイヤー"
 msgid "players"
 msgstr "プレイヤー"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "非公開"
 
@@ -252,16 +276,16 @@ msgstr "プロプレイヤー"
 msgid "provisional"
 msgstr "暫定"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "レーティング戦"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "レクリエーション"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "競技レーティングやDUPRに提出されないレクリエーショナルプレイ。"
@@ -302,6 +326,10 @@ msgstr "技術向上に焦点を当てたスキル練習とドリル"
 msgid "That doesn't look like an email address."
 msgstr "メールアドレスの形式ではないようです。"
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
 "The event's organizers will see that you declined. You can still join later "
@@ -322,11 +350,15 @@ msgstr ""
 "キャンセル待ちのプレイヤーがいます。退出すると、あなたの枠は次の人に渡されま"
 "す。よろしいですか？"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "このイベントは非公開です。主催者の許可なく共有しないでください。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "このゲームはサークルのプレーキューで成立しました。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -347,6 +379,14 @@ msgstr "キャンセル待ち中"
 #: src/components/organisms/ProfileModal.re.mjs:326
 msgid "We need a few details before you can join this event"
 msgstr "イベント参加に必要な情報を入力してください"
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "女子ダブルス。"
 
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
@@ -371,43 +411,3 @@ msgstr "イベント参加に必要な情報を入力してください"
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
 #~ msgstr "他の人に表示される名前です"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "このゲームはサークルのプレーキューで成立しました。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "ミックスダブルス：男性2人と女性2人。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子ダブルス。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "女子ダブルス。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日時未定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "プレーキュー"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "ミックス"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"

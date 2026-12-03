@@ -1,0 +1,497 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 18:03+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Plural-Forms: \n"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "{0}코트"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0}코트"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count}명 대기 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"현재 {size}명 중 {joined}명입니다. 대기열에 참여하는 회원이 정원이 찰 때까지 "
+"경기에 추가됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size}명"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText}명 준비됨"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "파티는 최대 3명까지입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "남녀가 함께한 파티는 혼합 복식으로 진행됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "선수 추가"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "시간 추가"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"클럽 회원을 최대 2명까지 추가할 수 있습니다. 같은 경기에 배정되며, 추가된 회"
+"원에게 알림이 가고 나갈 수 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "오후"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "하루 종일"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"같은 시간에 가능한 다른 회원이 참여하면 바로 이벤트가 만들어집니다. 알림을 보"
+"내 드리니 이 페이지를 떠나도 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr ""
+"경기를 위한 이벤트가 만들어졌습니다. 아직 시간이 정해지지 않았다면 이벤트에"
+"서 다른 참가자들과 정하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "언제든지"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "각 날짜의 시작 시간과 종료 시간을 선택하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "시간 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "가능한 시간을 선택하세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "대기열 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "닫기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "클럽 매치메이킹"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "클럽 레이팅"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "클럽 레이팅 · DUPR 선호"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "경쟁"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "경쟁전 경기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "경쟁전 대기열"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "세부 정보 확인"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR에서 이 계정의 레이팅 경기 참여를 허용하지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR에서 아직 계정을 확인하지 않았습니다. 나중에 다시 시도하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "저녁"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "파티원 모두가 이 클럽의 회원이어야 합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "DUPR 경기에는 파티원 모두의 DUPR 계정 연결이 필요합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "함께 연습할 상대를 찾아보세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "다음 랭크 경기를 찾아보세요"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "레이팅 부담 없이 반복 연습과 경기 시간을 가져 보세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "시간"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "더 이상 참가자를 찾지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "시간을 정할 때까지 이벤트 날짜는 내일로 표시됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "경쟁전 참여"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "연습 참여"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "참가 중..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr ""
+"DUPR 경기를 원하는 다른 플레이어와 매칭될 가능성이 높아집니다. 네 명 모두 원"
+"하면 결과가 DUPR에 반영됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "대기열 나가기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "DUPR 연결"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "DUPR 경기를 대기하려면 DUPR 계정을 연결하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "멤버 불러오는 중..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "참가자를 찾는 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "다음으로 맞는 그룹과 매칭해 주세요. 시간은 그 후에 정합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "{needed}명이 모이거나 {wait} 후 매칭"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "분"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "오전"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "정상 상태의 연결된 DUPR 계정이 필요합니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "멤버를 찾을 수 없습니다"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "이벤트 열기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "또는"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "{members}명 파티"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "플레이어 가용성 히트맵"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "연습"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "연습 대기열"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "연습 세션"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "DUPR 선호"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "레이팅"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"수준이 비슷한 {clubName} 회원들과 레이팅 복식 경기를 합니다. 네 명 모두 가능"
+"한 시간에 네 명을 위한 이벤트가 만들어집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "클럽 레이팅을 기준으로 균형을 맞춘 레이팅 경기입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "레이팅 미반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "레이팅 반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "대기열 참여 준비 완료"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "제거"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "클럽 회원 검색..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "경기를 찾는 중"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "클럽 이벤트 보기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "하나 또는 둘 다 선택"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "프로필에서 설정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "플레이 대기열을 이용하려면 프로필에서 성별을 설정하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "플레이 대기열을 이용하려면 로그인하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "솔로"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "파티원 중 누군가가 아직 프로필에 성별을 설정하지 않았습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "파티원 중 누군가가 이미 이 대기열에 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "문제가 발생했습니다. 다시 시도하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "날짜 지정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "참가자 찾기 중단"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "탭하여 시간 추가"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "이미 지난 시간입니다. 더 늦은 시간을 선택하세요."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "플레이 대기열은 이 클럽 회원 전용입니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "이 클럽의 플레이 대기열을 이용할 수 없습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "아래에서 시간 설정"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+msgid "Today"
+msgstr "오늘"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+msgid "Tomorrow"
+msgstr "내일"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "레이팅 미반영"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"{clubName} 회원들과 레이팅에 반영되지 않는 경기와 드릴 연습을 합니다. 같은 시"
+"간에 가능한 두 명이 모이면 바로 이벤트가 만들어지고, 이후 참여하는 회원은 네 "
+"명이 될 때까지 추가됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "경기가 준비되면 알려 드립니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "언제 플레이할 수 있나요?"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "경기가 성사되면 알려드립니다. 이 페이지를 떠나도 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "이미 이 대기열에 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "이 대기열에 있지 않습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr "같은 시간에 가능한 회원과만 매칭되며, 그 시간이 이벤트 시간이 됩니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "매칭되었습니다!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr ""
+"충분히 기다리셨습니다. 함께 경기할 수 있는 네 명이 모이는 즉시 경기가 만들어"
+"집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"함께 경기할 수 있는 선수가 {needed}명 대기하면 경기가 만들어집니다. {left} 후"
+"에는 네 명이 모이는 즉시 만들어집니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "내 파티"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "선택한 경기 종류 중 파티가 참여할 수 없는 것이 있습니다."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "내 연습 경기"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "연습 경기 인원이 확정되었습니다."

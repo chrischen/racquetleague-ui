@@ -769,6 +769,10 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "Create Event"
 #~ msgstr "이벤트 만들기"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Date to be confirmed"
+#~ msgstr "날짜 미정"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "daytime"
 #~ msgstr "낮 시간"
@@ -838,9 +842,25 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "최대 RSVP (선택 사항)"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's"
+#~ msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's doubles."
+#~ msgstr "남자 복식."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "최소 레이팅 (선택 사항)"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed"
+#~ msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "혼합 복식: 남자 2명과 여자 2명."
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -866,6 +886,10 @@ msgstr "Stripe 계정이 없는 경우"
 #: src/components/atoms/EventTag.re.mjs:52
 #~ msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 #~ msgstr "DUPR+ 회원만 참여할 수 있습니다. 경기 결과는 DUPR에 제출됩니다."
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "플레이 대기열"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
@@ -899,6 +923,10 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "start time"
 #~ msgstr "시작 시간"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
 #~ msgid ""
 #~ "The participation fee is charged automatically and transferred to your "
@@ -915,6 +943,10 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "This event is private"
 #~ msgstr "비공개 이벤트입니다"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1453
 #~ msgid "Update Event"
 #~ msgstr "이벤트 업데이트"
@@ -927,42 +959,10 @@ msgstr "Stripe 계정이 없는 경우"
 #~ msgid "Without Stripe"
 #~ msgstr "Stripe 미사용"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's"
+#~ msgstr "여자"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "혼합 복식: 남자 2명과 여자 2명."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "남자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "여자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "날짜 미정"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "플레이 대기열"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "혼합"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "남자"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "여자"
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's doubles."
+#~ msgstr "여자 복식."

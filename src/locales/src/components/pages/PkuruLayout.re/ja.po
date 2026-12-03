@@ -389,7 +389,7 @@ msgstr "クラブ"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1033
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1255
 msgid "Competitive"
-msgstr "競争力"
+msgstr "コンペティティブ"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1198
 msgid "Connect a Stripe account to enable this"

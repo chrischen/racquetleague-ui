@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr "...더 보기"
 
@@ -270,6 +270,10 @@ msgstr ""
 msgid "A message is required"
 msgstr "메시지를 입력해야 합니다"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "자리가 났습니다. 대신 수락하는 중…"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr "소개"
@@ -282,7 +286,7 @@ msgstr "종목"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "개인 메시지를 남겨보세요 — 초대장에 표시됩니다."
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "참가자가 도착 전에 알아야 할 세부 정보를 추가하세요"
 
@@ -304,7 +308,7 @@ msgid "Afternoon"
 msgstr "오후"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 #: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "모든 레벨"
@@ -360,6 +364,39 @@ msgstr "이 사람을 이벤트에서 제거하시겠습니까?"
 #: src/components/organisms/EventLocationAvailability.re.mjs:436
 msgid "At {venue} now"
 msgstr "{venue}에서 진행 중"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "자동 참가 켜짐: 자리가 나기를 기다리는 중입니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "자동 참가 중지: Picklr에 이 세션이 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr ""
+"자동 참가 중지: PlayByPoint에서 비밀번호를 받지 않았습니다. 설정에서 계정을 "
+"다시 연결하세요."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"자동 참가 중지: 이 세션은 회원님의 멤버십으로 무료가 아니며, 자동 참가는 무"
+"료 자리만 수락합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "자동 참가 중지: Picklr에서 이 세션의 대기 목록에 더 이상 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "자동 참가가 중지되었습니다."
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -436,7 +473,7 @@ msgstr "취소"
 msgid "Cancel editing availability"
 msgstr "가용성 편집 취소"
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr "이벤트 취소"
 
@@ -448,7 +485,7 @@ msgstr "초대 취소"
 msgid "Canceled"
 msgstr "취소됨"
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr "취소됨"
 
@@ -475,7 +512,7 @@ msgstr ""
 "취소 마감이 지났습니다. 방금 참가하셨으므로 {minutes}분 동안은 나갈 수 있습니"
 "다."
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr "변수 \\\"title\\\"에 접근할 수 없습니다"
 
@@ -637,11 +674,11 @@ msgid "Confirmed · {0}"
 msgstr "확인됨 · {0}"
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr "복사됨!"
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr "이벤트 복사"
 
@@ -690,11 +727,11 @@ msgid "Court reservations"
 msgstr "코트 예약"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr "코트"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr "이용 가능한 코트"
@@ -718,6 +755,10 @@ msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 #: src/components/molecules/LocationFilterControl.re.mjs:108
 msgid "Current location is not supported by this browser."
 msgstr "현재 위치는 이 브라우저에서 지원되지 않습니다."
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "날짜 미정"
 
 #: src/components/organisms/PkEventRow.re.mjs:613
 #: src/components/organisms/EventStickyFooter.re.mjs:834
@@ -775,7 +816,7 @@ msgstr "DUPR 계정이 없으신가요?"
 msgid "Done"
 msgstr "완료"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr "편집 완료"
 
@@ -888,19 +929,19 @@ msgstr "편집"
 msgid "Edit capacity"
 msgstr "정원 수정"
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr "이벤트 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr "이벤트 제목 수정"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr "바로 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr "레벨 수정"
 
@@ -908,7 +949,7 @@ msgstr "레벨 수정"
 msgid "Edit match"
 msgstr "경기 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr "주최자 안내사항 편집"
 
@@ -916,7 +957,7 @@ msgstr "주최자 안내사항 편집"
 msgid "Edit time"
 msgstr "시간 편집"
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "수정 가능한 항목이 강조 표시됩니다. 클릭해 수정하세요."
 
@@ -979,15 +1020,15 @@ msgstr "이벤트 필터"
 msgid "Event level"
 msgstr "이벤트 레벨"
 
-#: src/components/pages/PkEventPage.re.mjs:1662
+#: src/components/pages/PkEventPage.re.mjs:1666
 msgid "Event not found"
 msgstr "이벤트를 찾을 수 없습니다"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "이벤트 태그: {tag}"
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr "이벤트 제목"
 
@@ -1027,7 +1068,7 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "이벤트 업데이트 및 알림용입니다. 확인 링크를 이메일로 보내 드립니다."
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "무료"
 
@@ -1052,7 +1093,7 @@ msgstr "성별 미제공"
 msgid "Google Calendar"
 msgstr "Google 캘린더"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr "위치 상세 정보 숨기기"
 
@@ -1072,7 +1113,7 @@ msgstr "이 시간에 이벤트 주최하기"
 msgid "Host event"
 msgstr "이벤트 주최"
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr "주최자"
 
@@ -1234,12 +1275,12 @@ msgstr "나가는 중..."
 msgid "left the event"
 msgstr "이벤트에서 나갔습니다"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr "간략히"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr "레벨"
 
@@ -1248,9 +1289,13 @@ msgstr "레벨"
 msgid "LEVEL RESTRICTION"
 msgstr "레벨 제한"
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
 msgstr "레벨: {levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "PlayByPoint 연결"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1259,6 +1304,11 @@ msgid ""
 msgstr ""
 "DUPR 계정을 연결하면 인증된 DUPR 레이팅을 여기서 사용할 수 있습니다. 연결된 "
 "동안에는 자가 평가를 대체합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "Picklr 계정을 연결하면 자리가 났을 때 pkuru가 대신 수락합니다."
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1288,7 +1338,7 @@ msgstr "로딩 중..."
 msgid "Locating…"
 msgstr "위치 확인 중…"
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr "장소"
@@ -1340,6 +1390,14 @@ msgstr "중간값"
 msgid "Members notified:"
 msgstr "알림 받은 회원:"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "남자"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "남자 복식."
+
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
 msgstr "이벤트 {count}개를 통합"
@@ -1363,6 +1421,14 @@ msgstr "이 이벤트의 모든 참가자에게 메시지 보내기…"
 #: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "혼합"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "혼합 복식: 남자 2명과 여자 2명."
 
 #: src/components/organisms/PkEventsList.re.mjs:446
 msgid "Monday"
@@ -1405,7 +1471,7 @@ msgstr "{venue}에는 전체 이벤트 시간을 커버하는 코트가 없습�
 msgid "No court is currently available for an entire selected window."
 msgstr "현재 선택한 전체 시간대에 이용 가능한 코트가 없습니다."
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr "사용 가능한 코트 없음"
 
@@ -1430,7 +1496,7 @@ msgstr "근처 다른 장소에는 이벤트 시간 동안 사용 가능한 코�
 msgid "No other same-day time at {venue} supports the full event duration."
 msgstr "{venue}에는 이벤트 전체 시간을 지원하는 다른 당일 시간대가 없습니다."
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "플레이어를 찾을 수 없습니다"
 
@@ -1473,8 +1539,8 @@ msgstr "아직 평가되지 않음"
 msgid "Note (optional)"
 msgstr "메모 (선택)"
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr "주최자 메모"
 
@@ -1592,6 +1658,10 @@ msgstr "이벤트를 주최할 시간대를 선택하세요"
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru가 Picklr에서 자리를 수락했습니다."
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
@@ -1603,6 +1673,10 @@ msgstr "{dayName}에 경기"
 #: src/components/organisms/PkEventsList.re.mjs:469
 msgid "Play next {dayName}"
 msgstr "다음 {dayName}에 경기"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "플레이 대기열"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:278
 msgid "Play today"
@@ -1631,11 +1705,11 @@ msgstr ""
 msgid "players"
 msgstr "플레이어"
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "플레이오프 드래프트"
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr "제공"
 
@@ -1647,8 +1721,8 @@ msgstr "스마트 RSVP 미리보기"
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "비공개"
 
@@ -1674,8 +1748,8 @@ msgstr "잠정"
 msgid "Pull to refresh"
 msgstr "당겨서 새로 고침"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "레이팅"
 
@@ -1687,11 +1761,11 @@ msgstr "레이팅"
 msgid "Rebalance match"
 msgstr "경기 재조정"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "레크리에이션"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 플레이입니다."
@@ -1700,12 +1774,12 @@ msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 �
 msgid "Refresh"
 msgstr "새로 고침"
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr "이벤트 세부 정보 새로 고침"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "새로 고침 중…"
@@ -1843,11 +1917,11 @@ msgstr "정원 저장"
 msgid "Save card"
 msgstr "카드 저장"
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr "레벨 저장"
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr "안내사항 저장"
 
@@ -1859,7 +1933,7 @@ msgstr "프로필 저장"
 msgid "Save Score"
 msgstr "점수 저장"
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr "제목 저장"
 
@@ -1897,7 +1971,11 @@ msgstr "전송됨"
 msgid "Set your time"
 msgstr "시간을 설정하세요"
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "설정"
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr "공유"
 
@@ -1917,7 +1995,7 @@ msgstr "{0}개 더 보기"
 msgid "Show less"
 msgstr "간략히 보기"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr "위치 상세 정보 보기"
 
@@ -1966,6 +2044,8 @@ msgstr "스마트 대기자 명단"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 
@@ -2053,13 +2133,17 @@ msgstr ""
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "카드 양식을 불러올 수 없습니다. 닫은 후 다시 시도하세요."
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr "최근에 이 이벤트를 클럽에 알렸습니다. 나중에 다시 시도해 주세요."
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
@@ -2130,6 +2214,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "결제를 확인할 수 없습니다"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "자리가 나기 전에 세션이 시작되었습니다."
+
 #: src/components/organisms/PkEventRow.re.mjs:1009
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
@@ -2170,7 +2258,7 @@ msgstr ""
 "이 행사는 참가비 {unpaidFee}이(가) 있습니다. 카드를 저장해도 바로 결제되지 않"
 "으며, 행사 종료 후 주최자가 참가비를 청구합니다."
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
@@ -2179,6 +2267,10 @@ msgstr "이 이벤트는 비공개입니다. 주최자의 허가 없이 공유�
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "이 이벤트는 통합을 되돌릴 수 있게 되기 전에 통합되었습니다."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -2209,11 +2301,11 @@ msgstr ""
 "이 작업은 이벤트를 다른 장소로 이동하고 이미 참석 확인한 모든 참가자의 일정"
 "을 변경합니다. 다시 탭하여 확인하세요."
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "이 주최자는 {blockedBrandNames} 카드를 받지 않습니다."
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2240,6 +2332,10 @@ msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr ""
 "이 작업은 이미 참석 확인한 모든 참가자의 일정을 변경합니다. 다시 탭하여 확인"
 "하세요."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "이 세션은 이미 시작되었습니다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
 msgid ""
@@ -2291,7 +2387,15 @@ msgstr "다시 시도"
 msgid "Tuesday"
 msgstr "화요일"
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "끄기"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "자동 참가 켜기"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "이벤트 취소 해제"
 
@@ -2332,7 +2436,7 @@ msgstr "시간 사용"
 msgid "View all {totalCountStr} updates"
 msgstr "업데이트 {totalCountStr}개 모두 보기"
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr "이 장소의 모든 이벤트 보기"
 
@@ -2435,6 +2539,18 @@ msgstr "주말"
 msgid "When can you play {dayWord}?"
 msgstr "{dayWord}에 언제 플레이할 수 있나요?"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"Picklr에서 자리가 났다는 이메일이 오면 pkuru가 바로 대신 수락합니다. 그 이메"
+"일이 pkuru에 도착하도록 메일함에서 Picklr 이메일을 pkuru로 자동 전달하도록 설"
+"정해 주세요(클럽 전달 주소도 됩니다). pkuru는 멤버십으로 무료인 자리만 수락하"
+"므로 요금이 청구되지 않습니다."
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "승리 팀 (팀 {0})"
@@ -2448,6 +2564,14 @@ msgstr "요청 취소"
 #: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "취소 중..."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "여자"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "여자 복식."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
@@ -2476,6 +2600,14 @@ msgstr "나:"
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "참가 완료"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "더 이상 이 세션의 대기 목록에 없습니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "대기 목록에 있습니다."
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:421
 msgid "Your availability in this slot"
@@ -2515,6 +2647,15 @@ msgid ""
 "back."
 msgstr ""
 "DUPR 레이팅이 더 이상 사용되지 않으며 자가 평가 선택이 다시 표시됩니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "자동 참가를 켜기 전에 PlayByPoint 계정을 확인해야 합니다."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "먼저 PlayByPoint 계정을 다시 연결해야 합니다."
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -3068,43 +3209,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "참가 신청이 관리자 승인을 기다리고 있습니다"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "선수들이 시간을 정할 때까지 날짜는 임시입니다."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "혼합 복식: 남자 2명과 여자 2명."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "남자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "여자 복식."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "날짜 미정"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "플레이 대기열"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "혼합"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "남자"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "여자"

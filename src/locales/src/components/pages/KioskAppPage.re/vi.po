@@ -13,68 +13,83 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/Kiosk.re.mjs:6655
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· dọc"
+
+#: src/components/organisms/Kiosk.re.mjs:6719
 msgid "· with ball trails"
 msgstr "· có vệt bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
+#: src/components/organisms/Kiosk.re.mjs:6913
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6654
+#: src/components/organisms/Kiosk.re.mjs:6718
 msgid "{0} · {1} as one video"
 msgstr "{0} · {1} thành một video"
 
 #: src/components/organisms/Kiosk.re.mjs:3209
-msgid "{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its own court."
-msgstr "{0} · {1}. Thay ống kính, độ phân giải hoặc thu phóng sẽ khởi động lại bộ đệm và dùng sân riêng."
+msgid ""
+"{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its "
+"own court."
+msgstr ""
+"{0} · {1}. Thay ống kính, độ phân giải hoặc thu phóng sẽ khởi động lại bộ "
+"đệm và dùng sân riêng."
 
 #: src/components/organisms/Kiosk.re.mjs:129
 msgid "{0} clips"
 msgstr "{0} clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "{0} clips haven't been exported and will be deleted from this kiosk when the session ends."
-msgstr "{0} clip chưa được xuất và sẽ bị xóa khỏi kiosk này khi phiên kết thúc."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"{0} clips haven't been exported and will be deleted from this kiosk when the "
+"session ends."
+msgstr ""
+"{0} clip chưa được xuất và sẽ bị xóa khỏi kiosk này khi phiên kết thúc."
 
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "{0} deleted"
 msgstr "Đã xóa {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:4659
-#: src/components/organisms/Kiosk.re.mjs:7091
+#: src/components/organisms/Kiosk.re.mjs:4690
+#: src/components/organisms/Kiosk.re.mjs:7150
 msgid "{0} hot"
 msgstr "{0} đang nóng"
 
-#: src/components/organisms/Kiosk.re.mjs:4654
+#: src/components/organisms/Kiosk.re.mjs:4685
 msgid "{0} manual, {1} auto"
 msgstr "{0} thủ công, {1} tự động"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "{0} not exported"
 msgstr "{0} chưa xuất"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
+#: src/components/organisms/Kiosk.re.mjs:7626
 msgid "{0} on this device"
 msgstr "{0} trên thiết bị này"
 
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "{0} on this device · kept until you delete them"
 msgstr "{0} trên thiết bị này · được giữ đến khi bạn xoá"
 
-#: src/components/organisms/Kiosk.re.mjs:9426
-#~ msgid "{0} on this device · kept until you save or share what they become"
-#~ msgstr "{0} trên thiết bị này · được giữ đến khi bạn lưu hoặc chia sẻ thành phẩm"
-
 #: src/components/organisms/KioskCourtCalib.re.mjs:947
-msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "{0} điểm được khôi phục từ lần trước (? màu xanh) — chạm vào từng điểm, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"{0} điểm được khôi phục từ lần trước (? màu xanh) — chạm vào từng điểm, kiểm "
+"tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:949
-msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "{0} điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào từng điểm, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"{0} điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào từng điểm, kiểm "
+"tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "{0} RALLIES"
 msgstr "{0} LƯỢT ĐÁNH"
 
@@ -82,11 +97,11 @@ msgstr "{0} LƯỢT ĐÁNH"
 msgid "{0} rallies ago"
 msgstr "{0} lượt đánh trước"
 
-#: src/components/organisms/Kiosk.re.mjs:5917
+#: src/components/organisms/Kiosk.re.mjs:5948
 msgid "{0} seconds"
 msgstr "{0} giây"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "{count} rallies · {length}"
 msgstr "{count} pha bóng · {length}"
 
@@ -102,41 +117,60 @@ msgstr "{name} (mới nhất)"
 msgid "1 clip"
 msgstr "1 đoạn clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "1 clip hasn't been exported and will be deleted from this kiosk when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"1 clip hasn't been exported and will be deleted from this kiosk when the "
+"session ends."
 msgstr "1 clip chưa được xuất và sẽ bị xóa khỏi ki-ốt này khi phiên kết thúc."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:946
-msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "1 điểm được khôi phục từ lần trước (? màu xanh) — chạm vào điểm đó, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"1 điểm được khôi phục từ lần trước (? màu xanh) — chạm vào điểm đó, kiểm tra "
+"trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:948
-msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "1 điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào điểm đó, kiểm tra trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"1 điểm do bộ phát hiện sân gợi ý (AI màu tím) — chạm vào điểm đó, kiểm tra "
+"trong kính lúp, rồi Giữ hoặc kéo vào đúng vạch."
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "1 RALLY"
 msgstr "1 PHA BÓNG"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "1 rally · {length}"
 msgstr "1 pha bóng · {length}"
 
-#: src/components/organisms/Kiosk.re.mjs:6148
+#: src/components/organisms/Kiosk.re.mjs:6179
 msgid "24 shots analyzed · Game session"
 msgstr "24 cú đánh đã phân tích · Phiên thi đấu"
 
-#: src/components/organisms/Kiosk.re.mjs:5306
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
 msgid "A 9:16 video that follows the ball"
 msgstr "Video 9:16 bám theo bóng"
 
 #: src/components/organisms/Kiosk.re.mjs:3555
-msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video."
-msgstr "Một ảnh sân đầy đủ khi bạn chỉnh lại các đường biên, và các ảnh cắt nhỏ quanh mỗi điểm chạm bóng sau khi gọi Check. Không bao giờ quay video."
+msgid ""
+"A full-size court photo when you correct the lines, and small crops around "
+"each ball contact after a Check call. Never video."
+msgstr ""
+"Một ảnh sân đầy đủ khi bạn chỉnh lại các đường biên, và các ảnh cắt nhỏ "
+"quanh mỗi điểm chạm bóng sau khi gọi Check. Không bao giờ quay video."
 
 #: src/components/organisms/Kiosk.re.mjs:3463
-msgid "A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it."
-msgstr "Một ảnh đầy đủ từ máy ảnh khi bạn chỉnh lại đường biên sân, kèm các điểm bạn đã đặt. Có thể có người trên sân trong ảnh."
+msgid ""
+"A full-size photo from the camera when you correct the court lines, with the "
+"points you placed. People on the court may be in it."
+msgstr ""
+"Một ảnh đầy đủ từ máy ảnh khi bạn chỉnh lại đường biên sân, kèm các điểm bạn "
+"đã đặt. Có thể có người trên sân trong ảnh."
 
 #: src/components/organisms/Kiosk.re.mjs:3755
 msgid "ABOUT"
@@ -146,29 +180,33 @@ msgstr "GIỚI THIỆU"
 msgid "ACTIVE SESSION"
 msgstr "PHIÊN ĐANG HOẠT ĐỘNG"
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Adding ball trails…"
 msgstr "Đang thêm vệt bóng…"
 
 #: src/components/organisms/Kiosk.re.mjs:3464
-msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
-msgstr "Sau khi gọi Check, tối đa 9 ảnh cắt nhỏ (256 px) quanh mỗi điểm chạm bóng, cộng thêm một bản của toàn khung hình thu nhỏ còn 640 px chiều ngang."
+msgid ""
+"After a Check call, up to 9 small crops (256 px) around each ball contact, "
+"plus one copy of the whole frame scaled down to 640 px wide."
+msgstr ""
+"Sau khi gọi Check, tối đa 9 ảnh cắt nhỏ (256 px) quanh mỗi điểm chạm bóng, "
+"cộng thêm một bản của toàn khung hình thu nhỏ còn 640 px chiều ngang."
 
-#: src/components/organisms/Kiosk.re.mjs:4687
-#: src/components/organisms/Kiosk.re.mjs:10171
+#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:10379
 msgid "All"
 msgstr "Tất cả"
 
-#: src/components/organisms/Kiosk.re.mjs:7252
+#: src/components/organisms/Kiosk.re.mjs:7311
 msgid "All clips"
 msgstr "Tất cả clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "all exported"
 msgstr "đã xuất tất cả"
 
-#: src/components/organisms/Kiosk.re.mjs:10155
+#: src/components/organisms/Kiosk.re.mjs:10363
 msgid "All rallies"
 msgstr "Tất cả pha bóng"
 
@@ -176,11 +214,11 @@ msgstr "Tất cả pha bóng"
 msgid "Allow"
 msgstr "Cho phép"
 
-#: src/components/organisms/Kiosk.re.mjs:12993
+#: src/components/organisms/Kiosk.re.mjs:13206
 msgid "Analysis"
 msgstr "Phân Tích"
 
-#: src/components/organisms/Kiosk.re.mjs:6318
+#: src/components/organisms/Kiosk.re.mjs:6349
 msgid "Analysis capture active"
 msgstr "Đang thu thập phân tích"
 
@@ -188,7 +226,7 @@ msgstr "Đang thu thập phân tích"
 msgid "ANALYSIS COMPLETE"
 msgstr "PHÂN TÍCH HOÀN TẤT"
 
-#: src/components/organisms/Kiosk.re.mjs:13079
+#: src/components/organisms/Kiosk.re.mjs:13292
 msgid "Analysis modes"
 msgstr "Chế độ phân tích"
 
@@ -196,11 +234,11 @@ msgstr "Chế độ phân tích"
 msgid "ANALYSIS REGION"
 msgstr "VÙNG PHÂN TÍCH"
 
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Analysis setup"
 msgstr "Cài đặt phân tích"
 
-#: src/components/organisms/Kiosk.re.mjs:6267
+#: src/components/organisms/Kiosk.re.mjs:6298
 msgid "Analyzing the play"
 msgstr "Đang phân tích lối chơi"
 
@@ -210,31 +248,32 @@ msgstr "Neo thêm {0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:933
 msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
-msgstr "Neo thêm một điểm (không để 3 điểm thẳng hàng) để khớp phối cảnh đầy đủ."
+msgstr ""
+"Neo thêm một điểm (không để 3 điểm thẳng hàng) để khớp phối cảnh đầy đủ."
 
 #: src/components/organisms/Kiosk.re.mjs:2504
 msgid "At least 4 digits"
 msgstr "Ít nhất 4 chữ số"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Auto clip {number}"
 msgstr "Clip tự động {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:4394
-#: src/components/organisms/Kiosk.re.mjs:4777
-#: src/components/organisms/Kiosk.re.mjs:4806
-#: src/components/organisms/Kiosk.re.mjs:4896
-#: src/components/organisms/Kiosk.re.mjs:4904
-#: src/components/organisms/Kiosk.re.mjs:8997
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
 msgid "Auto-Rallies"
 msgstr "Pha bóng tự động"
 
 #: src/components/organisms/Kiosk.re.mjs:4054
-#: src/components/organisms/Kiosk.re.mjs:4388
+#: src/components/organisms/Kiosk.re.mjs:4418
 msgid "AUTO-RALLIES"
 msgstr "PHA BÓNG TỰ ĐỘNG"
 
-#: src/components/organisms/Kiosk.re.mjs:4849
+#: src/components/organisms/Kiosk.re.mjs:4880
 msgid "Auto-Rallies settings"
 msgstr "Cài đặt Pha bóng tự động"
 
@@ -246,46 +285,46 @@ msgstr "Tự động"
 msgid "Automatic follows the phone's language."
 msgstr "Tự động theo ngôn ngữ của điện thoại."
 
-#: src/components/organisms/Kiosk.re.mjs:11014
+#: src/components/organisms/Kiosk.re.mjs:11222
 msgid "Automatic Rally Clipping"
 msgstr "Tự động cắt clip pha bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:13017
+#: src/components/organisms/Kiosk.re.mjs:13230
 msgid "Available while playing"
 msgstr "Khả dụng khi đang thi đấu"
 
-#: src/components/organisms/Kiosk.re.mjs:7553
-#: src/components/organisms/Kiosk.re.mjs:9703
-#: src/components/organisms/Kiosk.re.mjs:10126
+#: src/components/organisms/Kiosk.re.mjs:7612
+#: src/components/organisms/Kiosk.re.mjs:9911
+#: src/components/organisms/Kiosk.re.mjs:10334
 msgid "Back"
 msgstr "Quay lại"
 
-#: src/components/organisms/Kiosk.re.mjs:7071
+#: src/components/organisms/Kiosk.re.mjs:7130
 msgid "Back to live"
 msgstr "Quay lại trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:12823
+#: src/components/organisms/Kiosk.re.mjs:13036
 msgid "Back to modes"
 msgstr "Quay lại chế độ"
 
-#: src/components/organisms/Kiosk.re.mjs:6202
+#: src/components/organisms/Kiosk.re.mjs:6233
 msgid "Backhand"
 msgstr "Trái tay"
 
-#: src/components/organisms/Kiosk.re.mjs:5291
-#: src/components/organisms/Kiosk.re.mjs:6888
+#: src/components/organisms/Kiosk.re.mjs:5322
+#: src/components/organisms/Kiosk.re.mjs:6956
 msgid "Ball trails"
 msgstr "Vệt bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:6198
+#: src/components/organisms/Kiosk.re.mjs:6229
 msgid "Best target"
 msgstr "Mục tiêu tốt nhất"
 
-#: src/components/organisms/Kiosk.re.mjs:10581
+#: src/components/organisms/Kiosk.re.mjs:10789
 msgid "Beta"
 msgstr "Beta"
 
-#: src/components/organisms/Kiosk.re.mjs:9408
+#: src/components/organisms/Kiosk.re.mjs:9616
 msgid "Black screen"
 msgstr "Màn hình đen"
 
@@ -297,11 +336,11 @@ msgstr "lần nảy {0}"
 msgid "Bounce {0} · {at}"
 msgstr "Nảy {0} · {at}"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER {0}s / {1}s"
 msgstr "BỘ ĐỆM {0}s / {1}s"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER READY"
 msgstr "BỘ ĐỆM SẴN SÀNG"
 
@@ -310,7 +349,7 @@ msgstr "BỘ ĐỆM SẴN SÀNG"
 msgid "Camera"
 msgstr "Camera"
 
-#: src/components/organisms/Kiosk.re.mjs:4419
+#: src/components/organisms/Kiosk.re.mjs:4450
 msgid "CAMERA"
 msgstr "CAMERA"
 
@@ -318,15 +357,15 @@ msgstr "CAMERA"
 msgid "Camera {0}"
 msgstr "Camera {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13158
+#: src/components/organisms/Kiosk.re.mjs:13371
 msgid "Camera connected"
 msgstr "Camera đã kết nối"
 
-#: src/components/organisms/Kiosk.re.mjs:4423
+#: src/components/organisms/Kiosk.re.mjs:4454
 msgid "Camera controls"
 msgstr "Điều khiển camera"
 
-#: src/components/organisms/Kiosk.re.mjs:12973
+#: src/components/organisms/Kiosk.re.mjs:13186
 msgid "Camera framing and connection look good"
 msgstr "Góc quay và kết nối camera ổn"
 
@@ -334,7 +373,7 @@ msgstr "Góc quay và kết nối camera ổn"
 msgid "Camera source"
 msgstr "Nguồn camera"
 
-#: src/components/organisms/Kiosk.re.mjs:13201
+#: src/components/organisms/Kiosk.re.mjs:13414
 msgid "Camera unavailable — check permissions and try again"
 msgstr "Camera không khả dụng — kiểm tra quyền truy cập và thử lại"
 
@@ -343,9 +382,9 @@ msgid "Can't upload right now: trying again."
 msgstr "Hiện không tải lên được: đang thử lại."
 
 #: src/components/organisms/Kiosk.re.mjs:2492
-#: src/components/organisms/Kiosk.re.mjs:7595
-#: src/components/organisms/Kiosk.re.mjs:10450
-#: src/components/organisms/Kiosk.re.mjs:10514
+#: src/components/organisms/Kiosk.re.mjs:7654
+#: src/components/organisms/Kiosk.re.mjs:10658
+#: src/components/organisms/Kiosk.re.mjs:10722
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -353,11 +392,11 @@ msgstr "Hủy"
 msgid "Capture several serves, then end to view the result."
 msgstr "Thực hiện một vài cú giao bóng, sau đó kết thúc để xem kết quả."
 
-#: src/components/organisms/Kiosk.re.mjs:4597
+#: src/components/organisms/Kiosk.re.mjs:4628
 msgid "Captured clips"
 msgstr "Clip đã quay"
 
-#: src/components/organisms/Kiosk.re.mjs:6452
+#: src/components/organisms/Kiosk.re.mjs:6483
 msgid "Capturing the frame…"
 msgstr "Đang chụp khung hình…"
 
@@ -365,25 +404,25 @@ msgstr "Đang chụp khung hình…"
 msgid "Challenge"
 msgstr "Khiếu nại"
 
-#: src/components/organisms/Kiosk.re.mjs:11021
+#: src/components/organisms/Kiosk.re.mjs:11229
 msgid "Challenge Mode"
 msgstr "Chế độ Khiếu nại"
 
-#: src/components/organisms/Kiosk.re.mjs:4951
+#: src/components/organisms/Kiosk.re.mjs:4982
 msgid "Check"
 msgstr "Kiểm tra"
 
 #: src/components/organisms/Kiosk.re.mjs:1888
-#: src/components/organisms/Kiosk.re.mjs:4947
-#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4978
+#: src/components/organisms/Kiosk.re.mjs:4986
 msgid "Check call"
 msgstr "Xem lại tình huống"
 
-#: src/components/organisms/Kiosk.re.mjs:8898
+#: src/components/organisms/Kiosk.re.mjs:9106
 msgid "Check call review"
 msgstr "Xem lại tình huống bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:10835
+#: src/components/organisms/Kiosk.re.mjs:11043
 msgid "Checking tracker…"
 msgstr "Đang kiểm tra bộ theo dõi…"
 
@@ -392,23 +431,27 @@ msgid "Choose a PIN"
 msgstr "Chọn mã PIN"
 
 #: src/components/organisms/Kiosk.re.mjs:3941
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "Chọn camera đã kết nối mà kiosk sử dụng. Thay đổi áp dụng ngay lập tức, kể cả khi phiên đang chạy."
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"Chọn camera đã kết nối mà kiosk sử dụng. Thay đổi áp dụng ngay lập tức, kể "
+"cả khi phiên đang chạy."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1104
 msgid "Clear all"
 msgstr "Xoá tất cả"
 
-#: src/components/organisms/Kiosk.re.mjs:4928
+#: src/components/organisms/Kiosk.re.mjs:4959
 msgid "Clip"
 msgstr "Clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Clip {0}"
 msgstr "Clip {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:7229
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7288
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "Clip deleted"
 msgstr "Đã xóa clip"
 
@@ -416,75 +459,75 @@ msgstr "Đã xóa clip"
 msgid "Clip last rally"
 msgstr "Cắt clip pha bóng vừa rồi"
 
-#: src/components/organisms/Kiosk.re.mjs:7264
-#: src/components/organisms/Kiosk.re.mjs:7709
-#: src/components/organisms/Kiosk.re.mjs:8879
+#: src/components/organisms/Kiosk.re.mjs:7323
+#: src/components/organisms/Kiosk.re.mjs:7768
+#: src/components/organisms/Kiosk.re.mjs:9087
 msgid "Clip playback"
 msgstr "Phát clip"
 
-#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6018
 msgid "Clip position"
 msgstr "Vị trí clip"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
-#: src/components/organisms/Kiosk.re.mjs:4932
+#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4963
 msgid "Clip rally"
 msgstr "Cắt pha bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved"
 msgstr "Đã lưu clip"
 
-#: src/components/organisms/Kiosk.re.mjs:5096
+#: src/components/organisms/Kiosk.re.mjs:5127
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr "Đã lưu clip — chưa lưu hiệu chỉnh sân: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5092
+#: src/components/organisms/Kiosk.re.mjs:5123
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr "Đã lưu clip — hiệu chỉnh sân vẫn đang được chuẩn bị"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved · live capture continues"
 msgstr "Clip đã lưu · tiếp tục ghi hình trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:5094
+#: src/components/organisms/Kiosk.re.mjs:5125
 msgid "Clip saved with its court calibration"
 msgstr "Đã lưu clip kèm hiệu chỉnh sân"
 
-#: src/components/organisms/Kiosk.re.mjs:5735
-#: src/components/organisms/Kiosk.re.mjs:5856
+#: src/components/organisms/Kiosk.re.mjs:5766
+#: src/components/organisms/Kiosk.re.mjs:5887
 msgid "Clip shared"
 msgstr "Đã chia sẻ clip"
 
-#: src/components/organisms/Kiosk.re.mjs:4360
+#: src/components/organisms/Kiosk.re.mjs:4390
 msgid "CLIPPING UNAVAILABLE"
 msgstr "KHÔNG THỂ CẮT CLIP"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
+#: src/components/organisms/Kiosk.re.mjs:4955
 msgid "Clipping…"
 msgstr "Đang cắt clip…"
 
-#: src/components/organisms/Kiosk.re.mjs:4570
-#: src/components/organisms/Kiosk.re.mjs:4647
+#: src/components/organisms/Kiosk.re.mjs:4601
+#: src/components/organisms/Kiosk.re.mjs:4678
 msgid "Clips"
 msgstr "Clip"
 
-#: src/components/organisms/Kiosk.re.mjs:6809
+#: src/components/organisms/Kiosk.re.mjs:6874
 msgid "Clips are joined in the order they happened."
 msgstr "Các clip được ghép theo thứ tự xảy ra."
 
-#: src/components/organisms/Kiosk.re.mjs:6874
+#: src/components/organisms/Kiosk.re.mjs:6939
 msgid "Clips to include"
 msgstr "Clip cần đưa vào"
 
 #: src/components/organisms/Kiosk.re.mjs:2352
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:4791
-#: src/components/organisms/Kiosk.re.mjs:5247
-#: src/components/organisms/Kiosk.re.mjs:6464
-#: src/components/organisms/Kiosk.re.mjs:6819
-#: src/components/organisms/Kiosk.re.mjs:6925
-#: src/components/organisms/Kiosk.re.mjs:9349
+#: src/components/organisms/Kiosk.re.mjs:4705
+#: src/components/organisms/Kiosk.re.mjs:4822
+#: src/components/organisms/Kiosk.re.mjs:5278
+#: src/components/organisms/Kiosk.re.mjs:6495
+#: src/components/organisms/Kiosk.re.mjs:6884
+#: src/components/organisms/Kiosk.re.mjs:6984
+#: src/components/organisms/Kiosk.re.mjs:9557
 msgid "Close"
 msgstr "Đóng"
 
@@ -496,7 +539,7 @@ msgstr "Đóng điều khiển máy quay"
 msgid "Close check call"
 msgstr "Đóng phần kiểm tra"
 
-#: src/components/organisms/Kiosk.re.mjs:4629
+#: src/components/organisms/Kiosk.re.mjs:4660
 msgid "Close clips"
 msgstr "Đóng clip"
 
@@ -536,28 +579,24 @@ msgstr "Đã sao chép"
 msgid "Copy URL"
 msgstr "Sao chép URL"
 
-#: src/components/organisms/Kiosk.re.mjs:13204
+#: src/components/organisms/Kiosk.re.mjs:13417
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "Không thể tạo clip — bộ đệm vẫn đang ghi"
 
-#: src/components/organisms/Kiosk.re.mjs:10442
+#: src/components/organisms/Kiosk.re.mjs:10650
 msgid "Court"
 msgstr "Sân"
 
-#: src/components/organisms/Kiosk.re.mjs:4449
+#: src/components/organisms/Kiosk.re.mjs:4480
 msgid "COURT"
 msgstr "SÂN"
 
-#: src/components/organisms/Kiosk.re.mjs:8618
-#~ msgid "Court calibrated ({0}x{1})"
-#~ msgstr "Đã hiệu chỉnh sân ({0}x{1})"
-
-#: src/components/organisms/Kiosk.re.mjs:8614
-#~ msgid "Court not set up — the session opens Court setup first"
-#~ msgstr "Chưa thiết lập sân — phiên sẽ mở phần Thiết lập sân trước"
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "Đường viền sân"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1051
-#: src/components/organisms/Kiosk.re.mjs:4453
+#: src/components/organisms/Kiosk.re.mjs:4484
 msgid "Court setup"
 msgstr "Thiết lập sân"
 
@@ -565,18 +604,14 @@ msgstr "Thiết lập sân"
 msgid "Court suggestion failed"
 msgstr "Không gợi ý được sân"
 
-#: src/components/organisms/Kiosk.re.mjs:8664
-#~ msgid "Courtside Kiosk"
-#~ msgstr "Ki-ốt bên sân"
-
 #: src/components/organisms/Kiosk.re.mjs:249
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "Tạo clip gọn gàng, có thể chia sẻ từ bộ đệm video liên tục."
 
-#: src/components/organisms/Kiosk.re.mjs:5480
-#: src/components/organisms/Kiosk.re.mjs:6114
-#: src/components/organisms/Kiosk.re.mjs:6673
-#: src/components/organisms/Kiosk.re.mjs:7637
+#: src/components/organisms/Kiosk.re.mjs:5511
+#: src/components/organisms/Kiosk.re.mjs:6145
+#: src/components/organisms/Kiosk.re.mjs:6738
+#: src/components/organisms/Kiosk.re.mjs:7696
 msgid "Delete"
 msgstr "Xoá"
 
@@ -584,37 +619,41 @@ msgstr "Xoá"
 msgid "Delete a digit"
 msgstr "Xoá một chữ số"
 
-#: src/components/organisms/Kiosk.re.mjs:6841
-#~ msgid "Delete any you don't want, then export the rest. Clips stay on this device until you delete them."
-#~ msgstr "Xoá những clip bạn không muốn, rồi xuất phần còn lại. Clip vẫn lưu trên thiết bị này cho đến khi bạn xoá."
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. Clips that aren't exported "
+"are deleted when the session ends."
+msgstr ""
+"Xoá những clip bạn không muốn, rồi xuất phần còn lại. Clip chưa xuất sẽ bị "
+"xoá khi phiên kết thúc."
 
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends."
-msgstr "Xoá những clip bạn không muốn, rồi xuất phần còn lại. Clip chưa xuất sẽ bị xoá khi phiên kết thúc."
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. The last 200 clips stay on "
+"this device; older ones are deleted automatically."
+msgstr ""
+"Xoá những clip bạn không muốn, rồi xuất phần còn lại. 200 clip gần nhất được "
+"giữ trên thiết bị này; các clip cũ hơn sẽ tự động bị xoá."
 
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
-msgstr "Xoá những clip bạn không muốn, rồi xuất phần còn lại. 200 clip gần nhất được giữ trên thiết bị này; các clip cũ hơn sẽ tự động bị xoá."
-
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete it from this device?"
 msgstr "Xoá khỏi thiết bị này?"
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete the {0} from this device?"
 msgstr "Xoá {0} khỏi thiết bị này?"
 
-#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:5531
 msgid "Delete the exported clips"
 msgstr "Xoá các clip đã xuất"
 
-#: src/components/organisms/Kiosk.re.mjs:9668
+#: src/components/organisms/Kiosk.re.mjs:9876
 msgid "Delete the recording of {made}"
 msgstr "Xoá bản ghi {made}"
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Deselect all"
 msgstr "Bỏ chọn tất cả"
 
@@ -626,7 +665,7 @@ msgstr "Đang phát hiện sân…"
 msgid "Detecting…"
 msgstr "Đang phát hiện…"
 
-#: src/components/organisms/Kiosk.re.mjs:10814
+#: src/components/organisms/Kiosk.re.mjs:11022
 msgid "dev attestation"
 msgstr "xác thực dev"
 
@@ -634,13 +673,13 @@ msgstr "xác thực dev"
 msgid "Dev attestation (debug build): the tracker must run with --dev-attest."
 msgstr "Xác thực dev (bản gỡ lỗi): trình theo dõi phải chạy với --dev-attest."
 
-#: src/components/organisms/Kiosk.re.mjs:5903
-#: src/components/organisms/Kiosk.re.mjs:6695
-#: src/components/organisms/Kiosk.re.mjs:10535
+#: src/components/organisms/Kiosk.re.mjs:5934
+#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:10743
 msgid "Done"
 msgstr "Xong"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Download · {0}"
 msgstr "Tải xuống · {0}"
 
@@ -648,27 +687,31 @@ msgstr "Tải xuống · {0}"
 msgid "Download debug JSON"
 msgstr "Tải JSON gỡ lỗi"
 
-#: src/components/organisms/Kiosk.re.mjs:6648
+#: src/components/organisms/Kiosk.re.mjs:6703
 msgid "Downloaded"
 msgstr "Đã tải xuống"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:941
-msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
-msgstr "Kéo bất kỳ điểm nào để tinh chỉnh. Dùng các điểm kitchen (NK/FK) khi đường cuối sân nằm ngoài khung hình."
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
+msgstr ""
+"Kéo bất kỳ điểm nào để tinh chỉnh. Dùng các điểm kitchen (NK/FK) khi đường "
+"cuối sân nằm ngoài khung hình."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
-msgstr "Kéo các điểm vào đúng vạch sơn — chỉ những điểm bạn di chuyển mới thay đổi. Sân sẽ khớp theo khi có 3 điểm không nằm trên cùng một đường kẻ sân."
-
-#: src/components/organisms/Kiosk.re.mjs:6892
-msgid "Draw the ball's path behind it"
-msgstr "Vẽ đường đi của bóng phía sau bóng"
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+"Kéo các điểm vào đúng vạch sơn — chỉ những điểm bạn di chuyển mới thay đổi. "
+"Sân sẽ khớp theo khi có 3 điểm không nằm trên cùng một đường kẻ sân."
 
 #: src/components/organisms/Kiosk.re.mjs:265
 msgid "Drop shot analysis"
 msgstr "Phân tích cú đánh thả"
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6178
 msgid "Drop shot placement"
 msgstr "Vị trí đánh thả"
 
@@ -676,28 +719,28 @@ msgstr "Vị trí đánh thả"
 msgid "Earlier"
 msgstr "Trước đó"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Edit"
-msgstr "Sửa"
+msgstr "Chỉnh sửa"
 
-#: src/components/organisms/Kiosk.re.mjs:4874
+#: src/components/organisms/Kiosk.re.mjs:4905
 msgid "End"
 msgstr "Kết thúc"
 
-#: src/components/organisms/Kiosk.re.mjs:6336
+#: src/components/organisms/Kiosk.re.mjs:6367
 msgid "End & analyze"
 msgstr "Kết thúc & phân tích"
 
-#: src/components/organisms/Kiosk.re.mjs:7787
+#: src/components/organisms/Kiosk.re.mjs:7846
 msgid "End and delete clips"
 msgstr "Kết thúc và xóa clip"
 
-#: src/components/organisms/Kiosk.re.mjs:4870
-#: src/components/organisms/Kiosk.re.mjs:4878
+#: src/components/organisms/Kiosk.re.mjs:4901
+#: src/components/organisms/Kiosk.re.mjs:4909
 msgid "End session"
 msgstr "Kết thúc phiên"
 
-#: src/components/organisms/Kiosk.re.mjs:7767
+#: src/components/organisms/Kiosk.re.mjs:7826
 msgid "End session?"
 msgstr "Kết thúc phiên?"
 
@@ -705,7 +748,7 @@ msgstr "Kết thúc phiên?"
 msgid "End the session when you have collected enough shots."
 msgstr "Kết thúc phiên khi bạn đã thu thập đủ cú đánh."
 
-#: src/components/organisms/Kiosk.re.mjs:8475
+#: src/components/organisms/Kiosk.re.mjs:8625
 msgid "Ended"
 msgstr "Đã kết thúc"
 
@@ -718,28 +761,34 @@ msgid "Enter the PIN."
 msgstr "Nhập mã PIN."
 
 #: src/components/organisms/Kiosk.re.mjs:3234
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Every rally"
 msgstr "Mọi pha bóng"
 
 #: src/components/organisms/Kiosk.re.mjs:3268
 msgid "Every rally the camera detects is kept; the hot ones are marked."
-msgstr "Mọi pha bóng mà camera phát hiện đều được giữ lại; những pha hay sẽ được đánh dấu."
+msgstr ""
+"Mọi pha bóng mà camera phát hiện đều được giữ lại; những pha hay sẽ được "
+"đánh dấu."
 
-#: src/components/organisms/Kiosk.re.mjs:7652
+#: src/components/organisms/Kiosk.re.mjs:7711
 msgid "Export"
 msgstr "Xuất"
 
-#: src/components/organisms/Kiosk.re.mjs:7114
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "Xuất thành một video"
+
+#: src/components/organisms/Kiosk.re.mjs:7173
 msgid "Export clips"
 msgstr "Xuất clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7171
-#: src/components/organisms/Kiosk.re.mjs:7470
+#: src/components/organisms/Kiosk.re.mjs:7230
+#: src/components/organisms/Kiosk.re.mjs:7529
 msgid "Exported"
 msgstr "Đã xuất"
 
-#: src/components/organisms/Kiosk.re.mjs:9581
+#: src/components/organisms/Kiosk.re.mjs:9789
 msgid "Exporting the whole recording…"
 msgstr "Đang xuất toàn bộ bản ghi…"
 
@@ -755,35 +804,39 @@ msgstr "THẺ FELICA · THỬ NGHIỆM"
 msgid "FELICA READER (TEST)"
 msgstr "ĐẦU ĐỌC FELICA (THỬ NGHIỆM)"
 
-#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:4749
 msgid "Filter clips"
 msgstr "Lọc clip"
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the ball: {percentDone}%"
 msgstr "Đang tìm bóng: {percentDone}%"
 
-#: src/components/organisms/Kiosk.re.mjs:6271
+#: src/components/organisms/Kiosk.re.mjs:6302
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "Đang tìm khung hình rõ nhất và chuẩn bị kết quả."
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the rallies…"
 msgstr "Đang tìm các pha bóng…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1031
-msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
-msgstr "Khớp chưa ổn định — một đường cuối sân bị chiếu vượt quá đường chân trời. Hãy neo các góc cuối sân bạn nhìn thấy (FAR L/R hoặc NEAR L/R)."
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+"Khớp chưa ổn định — một đường cuối sân bị chiếu vượt quá đường chân trời. "
+"Hãy neo các góc cuối sân bạn nhìn thấy (FAR L/R hoặc NEAR L/R)."
 
 #: src/components/organisms/Kiosk.re.mjs:3192
 msgid "FOCUS · EXPOSURE"
 msgstr "LẤY NÉT · PHƠI SÁNG"
 
-#: src/components/organisms/Kiosk.re.mjs:9288
+#: src/components/organisms/Kiosk.re.mjs:9496
 msgid "Focus locked"
 msgstr "Đã khóa lấy nét"
 
-#: src/components/organisms/Kiosk.re.mjs:9295
+#: src/components/organisms/Kiosk.re.mjs:9503
 msgid "Focus locked: let it go"
 msgstr "Đã khóa lấy nét: bỏ khóa"
 
@@ -796,11 +849,11 @@ msgstr "KHUNG {0}"
 msgid "Frame again"
 msgstr "Căn khung lại"
 
-#: src/components/organisms/Kiosk.re.mjs:8645
+#: src/components/organisms/Kiosk.re.mjs:8845
 msgid "Frame the court"
 msgstr "Căn khung sân"
 
-#: src/components/organisms/Kiosk.re.mjs:8622
+#: src/components/organisms/Kiosk.re.mjs:8822
 msgid "Frame the court — pinch to zoom"
 msgstr "Căn khung sân — chụm ngón tay để thu phóng"
 
@@ -829,11 +882,11 @@ msgstr "Đến pha đánh ở vùng bếp {0} tại giây {1}, {2} cm trong vùn
 msgid "Guided Access is on: the device stays in this app."
 msgstr "Guided Access đang bật: thiết bị sẽ ở lại trong ứng dụng này."
 
-#: src/components/organisms/Kiosk.re.mjs:6058
+#: src/components/organisms/Kiosk.re.mjs:6089
 msgid "Heat"
 msgstr "Độ hay"
 
-#: src/components/organisms/Kiosk.re.mjs:4320
+#: src/components/organisms/Kiosk.re.mjs:4321
 msgid "HEAT"
 msgstr "ĐỘ HAY"
 
@@ -854,26 +907,34 @@ msgstr "Bị che"
 msgid "Hidden: a player covers this mark"
 msgstr "Bị che: một người chơi đang che điểm này"
 
-#: src/components/organisms/Kiosk.re.mjs:4705
-#: src/components/organisms/Kiosk.re.mjs:7161
-#: src/components/organisms/Kiosk.re.mjs:7460
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "ẨN"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "Ẩn camera"
+
+#: src/components/organisms/Kiosk.re.mjs:4736
+#: src/components/organisms/Kiosk.re.mjs:7220
+#: src/components/organisms/Kiosk.re.mjs:7519
 msgid "Hot"
 msgstr "Hay"
 
-#: src/components/organisms/Kiosk.re.mjs:4341
+#: src/components/organisms/Kiosk.re.mjs:4342
 msgid "HOT"
 msgstr "HAY"
 
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Hot · {0}"
 msgstr "Hay · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6628
+#: src/components/organisms/Kiosk.re.mjs:6687
 msgid "Hot clips only"
 msgstr "Chỉ clip hay"
 
-#: src/components/organisms/Kiosk.re.mjs:10150
-#: src/components/organisms/Kiosk.re.mjs:10154
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
 msgid "Hot from"
 msgstr "Hay từ"
 
@@ -885,42 +946,50 @@ msgstr "Hay theo độ hay"
 msgid "Hot rallies"
 msgstr "Pha bóng hay"
 
-#: src/components/organisms/Kiosk.re.mjs:13210
+#: src/components/organisms/Kiosk.re.mjs:13423
 msgid "Hot rally kept"
 msgstr "Đã giữ pha bóng hay"
 
-#: src/components/organisms/Kiosk.re.mjs:10418
-msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
-msgstr "Video được đọc một lần, nhanh nhất thiết bị cho phép — không phát lại — để tìm mọi pha bóng và độ hay của nó. Sau đó cắt tùy ý: pha bóng hay, pha bóng bất kỳ, đoạn bất kỳ."
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid ""
+"It is read once, as fast as the device can — not played back — for every "
+"rally and its heat. Then slice it any way: the hot rallies, any rally, any "
+"stretch."
+msgstr ""
+"Video được đọc một lần, nhanh nhất thiết bị cho phép — không phát lại — để "
+"tìm mọi pha bóng và độ hay của nó. Sau đó cắt tùy ý: pha bóng hay, pha bóng "
+"bất kỳ, đoạn bất kỳ."
 
-#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:6842
 msgid "Joining {0}…"
 msgstr "Đang tham gia {0}…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1363
-#: src/components/organisms/Kiosk.re.mjs:5489
-#: src/components/organisms/Kiosk.re.mjs:6683
+#: src/components/organisms/Kiosk.re.mjs:5520
+#: src/components/organisms/Kiosk.re.mjs:6748
 msgid "Keep"
 msgstr "Giữ"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep every rally as a clip"
 msgstr "Giữ mọi pha bóng thành clip"
 
-#: src/components/organisms/Kiosk.re.mjs:10510
-msgid "Keep Pickle Tails open: processing pauses while it is in the background."
-msgstr "Hãy giữ Pickle Tails mở: quá trình xử lý sẽ tạm dừng khi ứng dụng chạy nền."
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid ""
+"Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr ""
+"Hãy giữ Pickle Tails mở: quá trình xử lý sẽ tạm dừng khi ứng dụng chạy nền."
 
-#: src/components/organisms/Kiosk.re.mjs:7751
-#: src/components/organisms/Kiosk.re.mjs:7795
+#: src/components/organisms/Kiosk.re.mjs:7810
+#: src/components/organisms/Kiosk.re.mjs:7854
 msgid "Keep playing"
 msgstr "Tiếp tục chơi"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep rallies hotter than {0}"
 msgstr "Giữ pha bóng hay hơn {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Keep rally {0}"
 msgstr "Giữ pha bóng {0}"
 
@@ -936,7 +1005,7 @@ msgstr "Chế độ kiosk"
 msgid "KIOSK MODE"
 msgstr "CHẾ ĐỘ KIOSK"
 
-#: src/components/organisms/Kiosk.re.mjs:13381
+#: src/components/organisms/Kiosk.re.mjs:13594
 msgid "Kiosk mode is on."
 msgstr "Chế độ kiosk đang bật."
 
@@ -948,7 +1017,7 @@ msgstr "CÀI ĐẶT KIOSK"
 msgid "KITCHEN"
 msgstr "KITCHEN"
 
-#: src/components/organisms/Kiosk.re.mjs:6185
+#: src/components/organisms/Kiosk.re.mjs:6216
 msgid "Kitchen accuracy"
 msgstr "Độ chính xác vào bếp"
 
@@ -956,11 +1025,11 @@ msgstr "Độ chính xác vào bếp"
 msgid "Kitchen contacts"
 msgstr "Chạm vạch kitchen"
 
-#: src/components/organisms/Kiosk.re.mjs:11028
+#: src/components/organisms/Kiosk.re.mjs:11236
 msgid "Kitchen Fault Detection"
 msgstr "Phát hiện lỗi kitchen"
 
-#: src/components/organisms/Kiosk.re.mjs:6174
+#: src/components/organisms/Kiosk.re.mjs:6205
 msgid "LANDING HEATMAP"
 msgstr "BẢN ĐỒ NHIỆT ĐIỂM RƠI"
 
@@ -986,12 +1055,22 @@ msgid "LENS"
 msgstr "ỐNG KÍNH"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:986
-msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
-msgstr "Đã chỉnh ống kính (k1 {0}, khớp {1}). Nét liền là sân đã chỉnh; nét đứt trắng là khớp chưa chỉnh."
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+"Đã chỉnh ống kính (k1 {0}, khớp {1}). Nét liền là sân đã chỉnh; nét đứt "
+"trắng là khớp chưa chỉnh."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:973
-msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
-msgstr "Chỉnh ống kính cần {0} điểm neo (hiện có {1}): neo thêm {2}. Các điểm +LENS màu hổ phách, gần mép khung nơi ống kính làm cong đường nhiều nhất, giúp ích nhất."
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+"Chỉnh ống kính cần {0} điểm neo (hiện có {1}): neo thêm {2}. Các điểm +LENS "
+"màu hổ phách, gần mép khung nơi ống kính làm cong đường nhiều nhất, giúp ích "
+"nhất."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1001
 msgid "Lens preview unavailable — {0}."
@@ -1002,8 +1081,14 @@ msgid "Lens preview: {0}"
 msgstr "Xem trước ống kính: {0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:989
-msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
-msgstr "Ống kính: không áp dụng chỉnh — không dự đoán điểm neo tốt hơn camera đường thẳng (khớp {0}). Ống kính góc rộng? Hãy neo từ 7 điểm để khớp cả tâm ống kính."
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+"Ống kính: không áp dụng chỉnh — không dự đoán điểm neo tốt hơn camera đường "
+"thẳng (khớp {0}). Ống kính góc rộng? Hãy neo từ 7 điểm để khớp cả tâm ống "
+"kính."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:978
 #: src/components/organisms/KioskCourtCalib.re.mjs:1009
@@ -1014,7 +1099,7 @@ msgstr "Ống kính: đang tính…"
 msgid "Let the browser pick the default device"
 msgstr "Để trình duyệt chọn thiết bị mặc định"
 
-#: src/components/organisms/Kiosk.re.mjs:4841
+#: src/components/organisms/Kiosk.re.mjs:4872
 msgid "Level"
 msgstr "Trình độ"
 
@@ -1022,7 +1107,7 @@ msgstr "Trình độ"
 msgid "Licences"
 msgstr "Giấy phép"
 
-#: src/components/organisms/Kiosk.re.mjs:4485
+#: src/components/organisms/Kiosk.re.mjs:4516
 msgid "LIVE"
 msgstr "TRỰC TIẾP"
 
@@ -1030,33 +1115,33 @@ msgstr "TRỰC TIẾP"
 msgid "LIVE CAMERA"
 msgstr "CAMERA TRỰC TIẾP"
 
-#: src/components/organisms/Kiosk.re.mjs:12989
+#: src/components/organisms/Kiosk.re.mjs:13202
 msgid "Live game"
 msgstr "Trận đấu trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:12635
+#: src/components/organisms/Kiosk.re.mjs:12842
 msgid "Live rolling session"
 msgstr "Phiên quay vòng trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:11035
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:11243
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Live session"
 msgstr "Phiên trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:8918
+#: src/components/organisms/Kiosk.re.mjs:9126
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "PHIÊN TRỰC TIẾP TIẾP TỤC · ĐANG GHI BỘ ĐỆM"
 
-#: src/components/organisms/Kiosk.re.mjs:4972
+#: src/components/organisms/Kiosk.re.mjs:5003
 msgid "Live session controls"
 msgstr "Điều khiển phiên trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:13198
+#: src/components/organisms/Kiosk.re.mjs:13411
 msgid "Live session ended"
 msgstr "Phiên trực tiếp đã kết thúc"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "Loading…"
 msgstr "Đang tải…"
 
@@ -1072,25 +1157,30 @@ msgstr "Khóa vào sân"
 msgid "Locked on the court"
 msgstr "Đã khóa vào sân"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Make video"
 msgstr "Tạo video"
 
-#: src/components/organisms/Kiosk.re.mjs:5262
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
 msgid "Making the vertical video…"
 msgstr "Đang tạo video dọc…"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Making…"
 msgstr "Đang tạo…"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Manual clip {number}"
 msgstr "Clip thủ công {number}"
 
 #: src/components/organisms/Kiosk.re.mjs:3349
-msgid "Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call"
-msgstr "Đánh dấu đỏ người chơi đứng trên hoặc trong vạch kitchen, phát cảnh báo khi họ đánh bóng từ đó, và đánh dấu các cú đánh đó trong Kiểm tra pha bóng"
+msgid ""
+"Mark players red on the kitchen line or inside it, sound an alarm when one "
+"hits the ball from there, and mark those hits in Check call"
+msgstr ""
+"Đánh dấu đỏ người chơi đứng trên hoặc trong vạch kitchen, phát cảnh báo khi "
+"họ đánh bóng từ đó, và đánh dấu các cú đánh đó trong Kiểm tra pha bóng"
 
 #: src/components/organisms/Kiosk.re.mjs:275
 msgid "Measure serve speed and review the detected serve clip."
@@ -1109,8 +1199,8 @@ msgid "Need 4 not on one line"
 msgstr "Cần 4 điểm không thẳng hàng"
 
 #: src/components/organisms/Kiosk.re.mjs:2040
-#: src/components/organisms/Kiosk.re.mjs:6025
-#: src/components/organisms/Kiosk.re.mjs:7993
+#: src/components/organisms/Kiosk.re.mjs:6056
+#: src/components/organisms/Kiosk.re.mjs:8052
 msgid "Next frame"
 msgstr "Khung hình kế tiếp"
 
@@ -1118,7 +1208,7 @@ msgstr "Khung hình kế tiếp"
 msgid "Next rally: {0}"
 msgstr "Pha bóng kế tiếp: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13021
+#: src/components/organisms/Kiosk.re.mjs:13234
 msgid "No action selection is needed before starting."
 msgstr "Không cần chọn hành động trước khi bắt đầu."
 
@@ -1128,13 +1218,19 @@ msgstr "Không có khung hình camera để phát hiện"
 
 #: src/components/organisms/Kiosk.re.mjs:4189
 msgid "No camera: Challenge runs on the server's fixed test clip."
-msgstr "Không có camera: Challenge chạy trên đoạn video thử nghiệm cố định của máy chủ."
+msgstr ""
+"Không có camera: Challenge chạy trên đoạn video thử nghiệm cố định của máy "
+"chủ."
 
 #: src/components/organisms/Kiosk.re.mjs:4017
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
-msgstr "Không phát hiện camera nào. Hãy kết nối camera hoặc cấp quyền truy cập camera, sau đó mở lại cài đặt."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
+msgstr ""
+"Không phát hiện camera nào. Hãy kết nối camera hoặc cấp quyền truy cập "
+"camera, sau đó mở lại cài đặt."
 
-#: src/components/organisms/Kiosk.re.mjs:7137
+#: src/components/organisms/Kiosk.re.mjs:7196
 msgid "No clips in this session yet."
 msgstr "Chưa có clip nào trong phiên này."
 
@@ -1154,34 +1250,31 @@ msgstr "Không phát hiện lần bóng nảy đất nào trong đoạn phim đ�
 msgid "No later rally"
 msgstr "Không có pha bóng sau đó"
 
-#: src/components/organisms/Kiosk.re.mjs:10111
+#: src/components/organisms/Kiosk.re.mjs:10319
 msgid "No rally reaches heat {heat}: lower Hot from to see more."
-msgstr "Không pha bóng nào đạt độ hay {heat}: hạ mức Hay theo độ hay để xem thêm."
+msgstr ""
+"Không pha bóng nào đạt độ hay {heat}: hạ mức Hay theo độ hay để xem thêm."
 
-#: src/components/organisms/Kiosk.re.mjs:9297
-#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
-#~ msgstr "Không có bản ghi nào đang chờ. Mỗi bản ghi được giữ ở đây cho đến khi video tạo từ nó được lưu hoặc chia sẻ."
-
-#: src/components/organisms/Kiosk.re.mjs:9561
+#: src/components/organisms/Kiosk.re.mjs:9769
 msgid "No recordings. Record keeps each one here, whole, until you delete it."
-msgstr "Chưa có bản ghi. Ghi hình sẽ giữ nguyên vẹn từng bản ghi ở đây cho đến khi bạn xoá."
+msgstr ""
+"Chưa có bản ghi. Ghi hình sẽ giữ nguyên vẹn từng bản ghi ở đây cho đến khi "
+"bạn xoá."
 
-#: src/components/organisms/Kiosk.re.mjs:7132
-#~ msgid "No saved clips. The clips a session makes stay here until you delete them."
-#~ msgstr "Chưa có clip nào được lưu. Clip của mỗi phiên sẽ ở đây cho đến khi bạn xóa."
-
-#: src/components/organisms/Kiosk.re.mjs:7422
+#: src/components/organisms/Kiosk.re.mjs:7481
 msgid "No saved clips. The last 200 clips your sessions make stay here."
-msgstr "Chưa có clip đã lưu. 200 clip gần nhất từ các phiên của bạn sẽ được giữ ở đây."
+msgstr ""
+"Chưa có clip đã lưu. 200 clip gần nhất từ các phiên của bạn sẽ được giữ ở "
+"đây."
 
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "No sound: allow the microphone in Settings"
 msgstr "Không có âm thanh: hãy cho phép micrô trong Cài đặt"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
-#: src/components/organisms/Kiosk.re.mjs:10886
-#: src/components/organisms/Kiosk.re.mjs:10887
-#: src/components/organisms/Kiosk.re.mjs:10939
+#: src/components/organisms/Kiosk.re.mjs:6913
+#: src/components/organisms/Kiosk.re.mjs:11094
+#: src/components/organisms/Kiosk.re.mjs:11095
+#: src/components/organisms/Kiosk.re.mjs:11147
 msgid "None yet"
 msgstr "Chưa có"
 
@@ -1208,9 +1301,9 @@ msgstr "Dịch lên"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "OFF"
 msgstr "TẮT"
 
@@ -1221,9 +1314,9 @@ msgstr "OK"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "ON"
 msgstr "BẬT"
 
@@ -1243,93 +1336,96 @@ msgstr "Chỉ những pha bóng đỉnh nhất"
 msgid "Open"
 msgstr "Mở"
 
-#: src/components/organisms/Kiosk.re.mjs:4435
-#: src/components/organisms/Kiosk.re.mjs:10974
-#: src/components/organisms/Kiosk.re.mjs:13167
+#: src/components/organisms/Kiosk.re.mjs:4466
+#: src/components/organisms/Kiosk.re.mjs:11182
+#: src/components/organisms/Kiosk.re.mjs:13380
 msgid "Open kiosk settings"
 msgstr "Mở cài đặt kiosk"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
-msgid "Opens the last rally"
-msgstr "Mở pha bóng cuối cùng"
-
-#: src/components/organisms/Kiosk.re.mjs:13380
+#: src/components/organisms/Kiosk.re.mjs:13593
 msgid "Operator PIN"
 msgstr "Mã PIN người vận hành"
-
-#: src/components/organisms/Kiosk.re.mjs:5005
-#~ msgid "Original"
-#~ msgstr "Bản gốc"
 
 #: src/components/organisms/Kiosk.re.mjs:1958
 msgid "Overlay"
 msgstr "Lớp phủ"
 
 #: src/components/organisms/Kiosk.re.mjs:251
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
-msgstr "Hiển thị các lần bóng nảy được phát hiện trên đoạn phim đã lưu đệm và xem lại bất kỳ lần nào."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
+msgstr ""
+"Hiển thị các lần bóng nảy được phát hiện trên đoạn phim đã lưu đệm và xem "
+"lại bất kỳ lần nào."
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Pause"
 msgstr "Tạm dừng"
 
-#: src/components/organisms/Kiosk.re.mjs:8484
+#: src/components/organisms/Kiosk.re.mjs:8634
 msgid "Paused"
 msgstr "Đã tạm dừng"
 
-#: src/components/organisms/Kiosk.re.mjs:6230
+#: src/components/organisms/Kiosk.re.mjs:6261
 msgid "Peak ball speed"
 msgstr "Tốc độ bóng cao nhất"
 
-#: src/components/organisms/Kiosk.re.mjs:10136
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "Điện thoại bị nóng — đã giảm tốc độ khung hình xuống {0} fps"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
 msgid "Pick the rallies"
 msgstr "Chọn pha bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:13141
+#: src/components/organisms/Kiosk.re.mjs:13354
 msgid "Pickleball camera kiosk"
 msgstr "Kiosk camera Pickleball"
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:8690
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:8890
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Play"
 msgstr "Phát"
 
-#: src/components/organisms/Kiosk.re.mjs:7493
+#: src/components/organisms/Kiosk.re.mjs:7552
 msgid "Play {label}"
 msgstr "Phát {label}"
 
-#: src/components/organisms/Kiosk.re.mjs:10910
-#: src/components/organisms/Kiosk.re.mjs:12850
+#: src/components/organisms/Kiosk.re.mjs:11118
+#: src/components/organisms/Kiosk.re.mjs:13063
 msgid "Play a saved video"
 msgstr "Phát video đã lưu"
 
-#: src/components/organisms/Kiosk.re.mjs:6223
+#: src/components/organisms/Kiosk.re.mjs:6254
 msgid "Play serve replay"
 msgstr "Phát lại giao bóng"
 
 #: src/components/organisms/Kiosk.re.mjs:2864
-msgid "Players get their clips by QR code. Settings, ending a session and deleting clips need the PIN."
-msgstr "Người chơi nhận clip qua mã QR. Cài đặt, kết thúc phiên và xóa clip cần mã PIN."
+msgid ""
+"Players get their clips by QR code. Settings, ending a session and deleting "
+"clips need the PIN."
+msgstr ""
+"Người chơi nhận clip qua mã QR. Cài đặt, kết thúc phiên và xóa clip cần mã "
+"PIN."
 
 #: src/components/organisms/Kiosk.re.mjs:2236
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "Hướng camera điện thoại vào mã để xem trực tiếp sân này."
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:5970
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6001
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Preparing video…"
 msgstr "Đang chuẩn bị video…"
 
 #: src/components/organisms/Kiosk.re.mjs:2029
-#: src/components/organisms/Kiosk.re.mjs:6013
-#: src/components/organisms/Kiosk.re.mjs:7982
+#: src/components/organisms/Kiosk.re.mjs:6044
+#: src/components/organisms/Kiosk.re.mjs:8041
 msgid "Previous frame"
 msgstr "Khung hình trước"
 
@@ -1347,24 +1443,24 @@ msgstr "QUYỀN RIÊNG TƯ"
 msgid "Privacy policy"
 msgstr "Chính sách quyền riêng tư"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Process"
 msgstr "Xử lý"
 
-#: src/components/organisms/Kiosk.re.mjs:10924
+#: src/components/organisms/Kiosk.re.mjs:11132
 msgid "Process a video"
 msgstr "Xử lý video"
 
-#: src/components/organisms/Kiosk.re.mjs:10414
-#: src/components/organisms/Kiosk.re.mjs:10461
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
 msgid "Process this video"
 msgstr "Xử lý video này"
 
-#: src/components/organisms/Kiosk.re.mjs:10433
+#: src/components/organisms/Kiosk.re.mjs:10641
 msgid "Process video"
 msgstr "Xử lý video"
 
-#: src/components/organisms/Kiosk.re.mjs:10374
+#: src/components/organisms/Kiosk.re.mjs:10582
 msgid "Processed video"
 msgstr "Video đã xử lý"
 
@@ -1372,18 +1468,19 @@ msgstr "Video đã xử lý"
 msgid "PROCESSING MODE"
 msgstr "CHẾ ĐỘ XỬ LÝ"
 
-#: src/components/organisms/Kiosk.re.mjs:10489
-#: src/components/organisms/Kiosk.re.mjs:10556
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
 msgid "Processing video"
 msgstr "Đang xử lý video"
 
-#: src/components/organisms/Kiosk.re.mjs:7480
+#: src/components/organisms/Kiosk.re.mjs:7539
 msgid "QR"
 msgstr "QR"
 
 #: src/components/organisms/Kiosk.re.mjs:2778
 msgid "QR downloads are on: each clip goes up as it's made, for 7 days."
-msgstr "Tải về bằng QR đang bật: mỗi clip được tải lên ngay khi tạo, trong 7 ngày."
+msgstr ""
+"Tải về bằng QR đang bật: mỗi clip được tải lên ngay khi tạo, trong 7 ngày."
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1326
 msgid "Quarter-pixel steps"
@@ -1398,53 +1495,52 @@ msgid "Rallies to keep"
 msgstr "Pha bóng cần giữ"
 
 #: src/components/organisms/Kiosk.re.mjs:1512
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Rally {0}"
 msgstr "Pha bóng {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Rally {0} kept"
 msgstr "Đã giữ pha bóng {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10324
+#: src/components/organisms/Kiosk.re.mjs:10532
 msgid "Rally {number} at {at}, heat {heat2}"
 msgstr "Pha bóng {number} lúc {at}, độ hay {heat2}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RALLY CLIP"
 msgstr "CLIP PHA BÓNG"
 
-#: src/components/organisms/Kiosk.re.mjs:8691
-#~ msgid "Rally clips"
-#~ msgstr "Clip pha bóng"
-
 #: src/components/organisms/Kiosk.re.mjs:4078
-msgid "Reads the players' shoes against the kitchens. Needs on-device tracking."
-msgstr "Nhận diện giày của người chơi so với vùng kitchen. Cần bật theo dõi trên thiết bị."
+msgid ""
+"Reads the players' shoes against the kitchens. Needs on-device tracking."
+msgstr ""
+"Nhận diện giày của người chơi so với vùng kitchen. Cần bật theo dõi trên "
+"thiết bị."
 
 #: src/components/organisms/Kiosk.re.mjs:439
 msgid "REC · {minutes}:{seconds}"
 msgstr "GHI · {minutes}:{seconds}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RECENT CLIP"
 msgstr "CLIP GẦN ĐÂY"
 
-#: src/components/organisms/Kiosk.re.mjs:9438
-#: src/components/organisms/Kiosk.re.mjs:10858
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
 msgid "Record"
 msgstr "Ghi hình"
 
-#: src/components/organisms/Kiosk.re.mjs:9741
+#: src/components/organisms/Kiosk.re.mjs:9949
 msgid "Recording deleted"
 msgstr "Đã xoá bản ghi"
 
-#: src/components/organisms/Kiosk.re.mjs:9722
-#: src/components/organisms/Kiosk.re.mjs:10881
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
 msgid "Recordings"
 msgstr "Bản ghi"
 
-#: src/components/organisms/Kiosk.re.mjs:8690
+#: src/components/organisms/Kiosk.re.mjs:8890
 msgid "Replay"
 msgstr "Xem lại"
 
@@ -1453,7 +1549,7 @@ msgid "Replay bounce {0} at {1} seconds"
 msgstr "Xem lại cú nảy {0} tại giây {1}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1400
-#: src/components/organisms/Kiosk.re.mjs:8715
+#: src/components/organisms/Kiosk.re.mjs:8915
 msgid "Reset"
 msgstr "Đặt lại"
 
@@ -1470,28 +1566,32 @@ msgstr "ĐỘ PHÂN GIẢI · TỐC ĐỘ KHUNG HÌNH"
 msgid "Retry"
 msgstr "Thử lại"
 
-#: src/components/organisms/Kiosk.re.mjs:7779
+#: src/components/organisms/Kiosk.re.mjs:7838
 msgid "Review & export clips"
 msgstr "Xem lại & xuất clip"
 
-#: src/components/organisms/Kiosk.re.mjs:7081
-#: src/components/organisms/Kiosk.re.mjs:8928
+#: src/components/organisms/Kiosk.re.mjs:7140
+#: src/components/organisms/Kiosk.re.mjs:9136
 msgid "Review clips"
 msgstr "Xem lại clip"
 
-#: src/components/organisms/Kiosk.re.mjs:4745
+#: src/components/organisms/Kiosk.re.mjs:4776
 msgid "Review Clips"
 msgstr "Xem lại clip"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "Xem lại pha bóng gần nhất, tính đến hiện tại"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
 msgid "Reviews the last seconds of play"
 msgstr "Xem lại vài giây chơi cuối cùng"
 
-#: src/components/organisms/Kiosk.re.mjs:4957
+#: src/components/organisms/Kiosk.re.mjs:4988
 msgid "Reviews the rally in play"
 msgstr "Xem lại pha bóng đang diễn ra"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "Quay liên tục với tùy chọn phát trực tiếp YouTube."
 
@@ -1500,21 +1600,17 @@ msgid "ROUGH FIT"
 msgstr "KHỚP TƯƠNG ĐỐI"
 
 #: src/components/organisms/Kiosk.re.mjs:3025
-#: src/components/organisms/Kiosk.re.mjs:5956
-#: src/components/organisms/Kiosk.re.mjs:6083
-#: src/components/organisms/Kiosk.re.mjs:6098
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6114
+#: src/components/organisms/Kiosk.re.mjs:6129
 msgid "Save"
 msgstr "Lưu"
 
-#: src/components/organisms/Kiosk.re.mjs:6804
-msgid "Save as one video"
-msgstr "Lưu thành một video"
-
-#: src/components/organisms/Kiosk.re.mjs:9642
+#: src/components/organisms/Kiosk.re.mjs:9850
 msgid "Save the whole recording of {made} to Photos"
 msgstr "Lưu toàn bộ bản ghi lúc {made} vào Ảnh"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Save to Photos · {0}"
 msgstr "Lưu vào Ảnh · {0}"
 
@@ -1522,18 +1618,18 @@ msgstr "Lưu vào Ảnh · {0}"
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/components/organisms/Kiosk.re.mjs:7563
-#: src/components/organisms/Kiosk.re.mjs:10938
+#: src/components/organisms/Kiosk.re.mjs:7622
+#: src/components/organisms/Kiosk.re.mjs:11146
 msgid "Saved clips"
 msgstr "Clip đã lưu"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
-#: src/components/organisms/Kiosk.re.mjs:6648
-#: src/components/organisms/Kiosk.re.mjs:9493
+#: src/components/organisms/Kiosk.re.mjs:5786
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9701
 msgid "Saved to Photos"
 msgstr "Đã lưu vào Ảnh"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
+#: src/components/organisms/Kiosk.re.mjs:5786
 msgid "Saved with ball trails"
 msgstr "Đã lưu kèm vệt bóng"
 
@@ -1554,35 +1650,35 @@ msgstr "Quét để xem"
 msgid "Scrub {rallyLine}"
 msgstr "Tua {rallyLine}"
 
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:10263
 msgid "Scrub the rally"
 msgstr "Tua pha bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:7595
+#: src/components/organisms/Kiosk.re.mjs:7654
 msgid "Select"
 msgstr "Chọn"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Select a mode, then start capture."
 msgstr "Chọn chế độ, sau đó bắt đầu quay."
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Select all"
 msgstr "Chọn tất cả"
 
-#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:7685
 msgid "Select clips"
 msgstr "Chọn clip"
 
-#: src/components/organisms/Kiosk.re.mjs:13083
+#: src/components/organisms/Kiosk.re.mjs:13296
 msgid "Select one before starting the camera."
 msgstr "Vui lòng chọn một tùy chọn trước khi khởi động camera."
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SELECTED ANALYSIS"
 msgstr "PHÂN TÍCH ĐÃ CHỌN"
 
-#: src/components/organisms/Kiosk.re.mjs:7694
+#: src/components/organisms/Kiosk.re.mjs:7753
 msgid "Selected clips"
 msgstr "Clip đã chọn"
 
@@ -1590,15 +1686,15 @@ msgstr "Clip đã chọn"
 msgid "Send training images"
 msgstr "Gửi ảnh huấn luyện"
 
-#: src/components/organisms/Kiosk.re.mjs:6219
+#: src/components/organisms/Kiosk.re.mjs:6250
 msgid "Serve 04 · Clean read"
 msgstr "Giao bóng 04 · Đọc rõ"
 
-#: src/components/organisms/Kiosk.re.mjs:6218
+#: src/components/organisms/Kiosk.re.mjs:6249
 msgid "Serve detected"
 msgstr "Đã phát hiện giao bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:6222
+#: src/components/organisms/Kiosk.re.mjs:6253
 msgid "Serve replay"
 msgstr "Phát lại giao bóng"
 
@@ -1606,15 +1702,15 @@ msgstr "Phát lại giao bóng"
 msgid "Serve speed analysis"
 msgstr "Phân tích tốc độ giao bóng"
 
-#: src/components/organisms/Kiosk.re.mjs:13010
+#: src/components/organisms/Kiosk.re.mjs:13223
 msgid "Session category"
 msgstr "Loại phiên"
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SESSION SETUP"
 msgstr "THIẾT LẬP PHIÊN"
 
-#: src/components/organisms/Kiosk.re.mjs:8636
+#: src/components/organisms/Kiosk.re.mjs:8836
 msgid "Set up the court"
 msgstr "Thiết lập sân"
 
@@ -1622,24 +1718,34 @@ msgstr "Thiết lập sân"
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: src/components/organisms/Kiosk.re.mjs:5840
-#: src/components/organisms/Kiosk.re.mjs:5956
+#: src/components/organisms/Kiosk.re.mjs:5871
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6812
 msgid "Share"
 msgstr "Chia sẻ"
 
-#: src/components/organisms/Kiosk.re.mjs:9655
+#: src/components/organisms/Kiosk.re.mjs:9863
 msgid "Share the whole recording of {made}"
 msgstr "Chia sẻ toàn bộ bản ghi lúc {made}"
 
-#: src/components/organisms/Kiosk.re.mjs:9489
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
 msgid "Shared"
 msgstr "Đã chia sẻ"
 
-#: src/components/organisms/Kiosk.re.mjs:12927
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "HIỆN"
+
+#: src/components/organisms/Kiosk.re.mjs:13140
 msgid "Show a viewer QR code during the session"
 msgstr "Hiển thị mã QR cho người xem trong phiên"
 
-#: src/components/organisms/Kiosk.re.mjs:4473
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "Hiện camera"
+
+#: src/components/organisms/Kiosk.re.mjs:4504
 msgid "Show stream QR code"
 msgstr "Hiện mã QR phát trực tiếp"
 
@@ -1652,19 +1758,23 @@ msgid "Solving pose…"
 msgstr "Đang tính tư thế camera…"
 
 #: src/components/organisms/Kiosk.re.mjs:3881
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
-msgstr "Sony RC-S300 qua USB. Chạm thẻ IC giao thông (Suica, PASMO, ICOCA, …) hoặc điện thoại đã đặt thẻ Express Transit sẽ hiện ID thẻ."
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
+msgstr ""
+"Sony RC-S300 qua USB. Chạm thẻ IC giao thông (Suica, PASMO, ICOCA, …) hoặc "
+"điện thoại đã đặt thẻ Express Transit sẽ hiện ID thẻ."
 
-#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:6076
 msgid "Sound off"
 msgstr "Tắt tiếng"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:6076
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "Sound on"
 msgstr "Bật tiếng"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start analysis"
 msgstr "Bắt đầu phân tích"
 
@@ -1672,35 +1782,31 @@ msgstr "Bắt đầu phân tích"
 msgid "Start another session"
 msgstr "Bắt đầu phiên khác"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start live session"
 msgstr "Bắt đầu phiên trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Start Live Session"
 msgstr "Bắt đầu phiên trực tiếp"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Start recording"
 msgstr "Bắt đầu quay"
 
-#: src/components/organisms/Kiosk.re.mjs:8725
-#~ msgid "Start session"
-#~ msgstr "Bắt đầu phiên"
-
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Starting…"
 msgstr "Đang khởi động…"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Stop recording"
 msgstr "Dừng quay"
 
-#: src/components/organisms/Kiosk.re.mjs:12923
+#: src/components/organisms/Kiosk.re.mjs:13136
 msgid "Stream on YouTube"
 msgstr "Phát trên YouTube"
 
-#: src/components/organisms/Kiosk.re.mjs:4469
+#: src/components/organisms/Kiosk.re.mjs:4500
 msgid "STREAM QR"
 msgstr "QR PHÁT TRỰC TIẾP"
 
@@ -1716,13 +1822,17 @@ msgstr "Gợi ý"
 msgid "System default camera"
 msgstr "Camera mặc định của hệ thống"
 
-#: src/components/organisms/Kiosk.re.mjs:10103
+#: src/components/organisms/Kiosk.re.mjs:10311
 msgid "Tap a rally on the heat graph to play it and keep it."
 msgstr "Chạm vào một pha bóng trên biểu đồ độ hay để phát và giữ lại."
 
-#: src/components/organisms/Kiosk.re.mjs:13207
-msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
-msgstr "Không tìm thấy đoạn video thử nghiệm — hãy đặt test_challenge.mov vào thư mục tails (không cần khởi động lại gì; hệ thống sẽ nhận ngay)"
+#: src/components/organisms/Kiosk.re.mjs:13420
+msgid ""
+"Test clip not found — put test_challenge.mov in the tails folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"Không tìm thấy đoạn video thử nghiệm — hãy đặt test_challenge.mov vào thư "
+"mục tails (không cần khởi động lại gì; hệ thống sẽ nhận ngay)"
 
 #: src/components/organisms/Kiosk.re.mjs:4185
 msgid "Test mode"
@@ -1732,45 +1842,45 @@ msgstr "Chế độ thử nghiệm"
 msgid "That PIN isn't right"
 msgstr "Mã PIN không đúng"
 
-#: src/components/organisms/Kiosk.re.mjs:5292
+#: src/components/organisms/Kiosk.re.mjs:5323
+#: src/components/organisms/Kiosk.re.mjs:6957
 msgid "The ball's path and its bounces drawn over the video"
 msgstr "Đường đi của bóng và các điểm nảy được vẽ trên video"
 
-#: src/components/organisms/Kiosk.re.mjs:13069
+#: src/components/organisms/Kiosk.re.mjs:13282
 msgid "The camera continuously keeps recent play ready for either action."
-msgstr "Camera liên tục lưu trữ các pha bóng gần nhất sẵn sàng cho mọi tình huống."
+msgstr ""
+"Camera liên tục lưu trữ các pha bóng gần nhất sẵn sàng cho mọi tình huống."
 
-#: src/components/organisms/Kiosk.re.mjs:9253
+#: src/components/organisms/Kiosk.re.mjs:9461
 msgid "The camera could not record"
 msgstr "Camera không thể quay"
 
-#: src/components/organisms/Kiosk.re.mjs:13226
+#: src/components/organisms/Kiosk.re.mjs:13439
 msgid "The camera did not take that: {0}"
 msgstr "Máy quay không chụp được: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6460
+#: src/components/organisms/Kiosk.re.mjs:6491
 msgid "The camera frame could not be captured: {0}"
 msgstr "Không thể chụp khung hình từ máy quay: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13213
+#: src/components/organisms/Kiosk.re.mjs:13426
 msgid "The camera moved — check the court's points"
 msgstr "Máy quay đã bị xê dịch — kiểm tra các điểm của sân"
 
 #: src/components/organisms/Kiosk.re.mjs:3465
-msgid "The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device."
-msgstr "Các ảnh được dùng để huấn luyện và kiểm tra bộ nhận diện và được lưu trên máy chủ Pickle Tails. Các đoạn clip và cài đặt của bạn vẫn ở trên thiết bị này."
+msgid ""
+"The images are used to train and check the detectors and are kept on Pickle "
+"Tails servers. Your clips and settings stay on this device."
+msgstr ""
+"Các ảnh được dùng để huấn luyện và kiểm tra bộ nhận diện và được lưu trên "
+"máy chủ Pickle Tails. Các đoạn clip và cài đặt của bạn vẫn ở trên thiết bị "
+"này."
 
-#: src/components/organisms/Kiosk.re.mjs:8692
-#~ msgid "The last 20 seconds, saved with one tap."
-#~ msgstr "20 giây cuối, lưu lại chỉ với một chạm."
-
-#: src/components/organisms/Kiosk.re.mjs:13349
+#: src/components/organisms/Kiosk.re.mjs:13562
 msgid "The recording stays under Recordings, whole, until you delete it there."
-msgstr "Bản ghi được giữ nguyên vẹn trong mục Bản ghi cho đến khi bạn xoá ở đó."
-
-#: src/components/organisms/Kiosk.re.mjs:13047
-#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
-#~ msgstr "Bản quay được giữ trong mục Bản quay cho đến khi một video tạo từ nó được lưu hoặc chia sẻ — khi đó chỉ video đó được giữ lại."
+msgstr ""
+"Bản ghi được giữ nguyên vẹn trong mục Bản ghi cho đến khi bạn xoá ở đó."
 
 #: src/components/organisms/Kiosk.re.mjs:3000
 msgid "The server this kiosk sends detections to and solves courts with."
@@ -1782,9 +1892,9 @@ msgstr "Không thể kết nối tới bộ theo dõi để kiểm tra tải xu�
 
 #: src/components/organisms/Kiosk.re.mjs:1924
 msgid "The video could not be loaded (error {0})."
-msgstr ""
+msgstr "Không thể tải video (lỗi {0})."
 
-#: src/components/organisms/Kiosk.re.mjs:10527
+#: src/components/organisms/Kiosk.re.mjs:10735
 msgid "The video could not be processed"
 msgstr "Không thể xử lý video"
 
@@ -1794,7 +1904,9 @@ msgstr "Thin client"
 
 #: src/components/organisms/Kiosk.re.mjs:3870
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
-msgstr "Trình duyệt này không hỗ trợ WebUSB — hãy dùng Chrome hoặc Edge trên máy tính này."
+msgstr ""
+"Trình duyệt này không hỗ trợ WebUSB — hãy dùng Chrome hoặc Edge trên máy "
+"tính này."
 
 #: src/components/organisms/Kiosk.re.mjs:897
 #: src/components/organisms/Kiosk.re.mjs:1524
@@ -1802,16 +1914,23 @@ msgid "This rally"
 msgstr "Pha bóng này"
 
 #: src/components/organisms/Kiosk.re.mjs:2778
-msgid "This tracker isn't set up for QR downloads yet: clips stay on the device."
-msgstr "Bộ theo dõi này chưa được thiết lập để tải xuống bằng QR: clip sẽ được giữ trên thiết bị."
+msgid ""
+"This tracker isn't set up for QR downloads yet: clips stay on the device."
+msgstr ""
+"Bộ theo dõi này chưa được thiết lập để tải xuống bằng QR: clip sẽ được giữ "
+"trên thiết bị."
 
-#: src/components/organisms/Kiosk.re.mjs:13220
+#: src/components/organisms/Kiosk.re.mjs:13433
 msgid "This video can't be played: {0}"
 msgstr "Không thể phát video này: {0}"
 
 #: src/components/organisms/Kiosk.re.mjs:2776
-msgid "To keep the device in this app, turn on Settings → Accessibility → Guided Access, then triple-click the side or top button here."
-msgstr "Để giữ thiết bị trong ứng dụng này, hãy bật Cài đặt → Trợ năng → Truy cập có hướng dẫn, rồi nhấn ba lần nút cạnh bên hoặc nút trên cùng tại đây."
+msgid ""
+"To keep the device in this app, turn on Settings → Accessibility → Guided "
+"Access, then triple-click the side or top button here."
+msgstr ""
+"Để giữ thiết bị trong ứng dụng này, hãy bật Cài đặt → Trợ năng → Truy cập có "
+"hướng dẫn, rồi nhấn ba lần nút cạnh bên hoặc nút trên cùng tại đây."
 
 #: src/components/organisms/Kiosk.re.mjs:151
 msgid "Today"
@@ -1822,27 +1941,23 @@ msgid "Track drop-shot placement and reveal landing patterns."
 msgstr "Theo dõi vị trí cú đánh chìm và hiển thị mẫu điểm rơi."
 
 #: src/components/organisms/Kiosk.re.mjs:2996
-#: src/components/organisms/Kiosk.re.mjs:4397
+#: src/components/organisms/Kiosk.re.mjs:4427
 msgid "TRACKER"
 msgstr "BỘ THEO DÕI"
 
-#: src/components/organisms/Kiosk.re.mjs:4380
+#: src/components/organisms/Kiosk.re.mjs:4410
 msgid "TRACKER · {streamError}"
 msgstr "BỘ THEO DÕI · {streamError}"
 
-#: src/components/organisms/Kiosk.re.mjs:4401
+#: src/components/organisms/Kiosk.re.mjs:4431
 msgid "TRACKER · STARTING…"
 msgstr "BỘ THEO DÕI · ĐANG KHỞI ĐỘNG…"
 
-#: src/components/organisms/Kiosk.re.mjs:10823
+#: src/components/organisms/Kiosk.re.mjs:11031
 msgid "Tracker offline"
 msgstr "Bộ theo dõi ngoại tuyến"
 
-#: src/components/organisms/Kiosk.re.mjs:8638
-#~ msgid "Tracker offline — {0}"
-#~ msgstr "Bộ theo dõi ngoại tuyến — {0}"
-
-#: src/components/organisms/Kiosk.re.mjs:10810
+#: src/components/organisms/Kiosk.re.mjs:11018
 msgid "Tracker online"
 msgstr "Bộ theo dõi trực tuyến"
 
@@ -1852,7 +1967,7 @@ msgstr "URL máy chủ bộ theo dõi"
 
 #: src/components/organisms/Kiosk.re.mjs:1927
 msgid "Try again"
-msgstr ""
+msgstr "Thử lại"
 
 #: src/components/organisms/Kiosk.re.mjs:2814
 msgid "Turn kiosk mode off"
@@ -1867,9 +1982,9 @@ msgstr "Tắt"
 msgid "Turning this off also deletes any images still waiting to be sent."
 msgstr "Tắt tùy chọn này cũng sẽ xóa mọi ảnh còn đang chờ gửi."
 
-#: src/components/organisms/Kiosk.re.mjs:7236
-#: src/components/organisms/Kiosk.re.mjs:7678
-#: src/components/organisms/Kiosk.re.mjs:9748
+#: src/components/organisms/Kiosk.re.mjs:7295
+#: src/components/organisms/Kiosk.re.mjs:7737
+#: src/components/organisms/Kiosk.re.mjs:9956
 msgid "Undo"
 msgstr "Hoàn tác"
 
@@ -1885,23 +2000,24 @@ msgstr "Phiên bản {appVersion} ({appBuild})"
 msgid "Version unknown"
 msgstr "Phiên bản không xác định"
 
-#: src/components/organisms/Kiosk.re.mjs:5305
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
 msgid "Vertical"
 msgstr "Dọc"
 
-#: src/components/organisms/Kiosk.re.mjs:4371
+#: src/components/organisms/Kiosk.re.mjs:4401
 msgid "VIDEO ENDED"
 msgstr "VIDEO ĐÃ KẾT THÚC"
 
-#: src/components/organisms/Kiosk.re.mjs:8021
+#: src/components/organisms/Kiosk.re.mjs:8080
 msgid "Video playback"
 msgstr "Phát video"
 
-#: src/components/organisms/Kiosk.re.mjs:7950
+#: src/components/organisms/Kiosk.re.mjs:8009
 msgid "Video position"
 msgstr "Vị trí video"
 
-#: src/components/organisms/Kiosk.re.mjs:11046
+#: src/components/organisms/Kiosk.re.mjs:11254
 msgid "Videos"
 msgstr "Video"
 
@@ -1917,29 +2033,30 @@ msgstr "đang chờ thẻ"
 msgid "Waiting to upload…"
 msgstr "Đang chờ tải lên…"
 
-#: src/components/organisms/Kiosk.re.mjs:9430
+#: src/components/organisms/Kiosk.re.mjs:9638
 msgid "Wake the screen"
 msgstr "Đánh thức màn hình"
 
-#: src/components/organisms/Kiosk.re.mjs:8700
-#~ msgid "Was it in? The last 8 seconds with every bounce marked."
-#~ msgstr "Bóng có trong sân không? 8 giây cuối với mọi điểm chạm được đánh dấu."
-
-#: src/components/organisms/Kiosk.re.mjs:4781
+#: src/components/organisms/Kiosk.re.mjs:4812
 msgid "What gets kept of each rally."
 msgstr "Phần được giữ lại của mỗi pha bóng."
 
 #: src/components/organisms/Kiosk.re.mjs:4058
-msgid "While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
-msgstr "Khi bật Pha bóng tự động, các pha bóng do bộ theo dõi kết thúc sẽ được lưu thành clip."
-
-#: src/components/organisms/Kiosk.re.mjs:5025
-#~ msgid "With ball trails"
-#~ msgstr "Có vệt bóng"
+msgid ""
+"While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
+msgstr ""
+"Khi bật Pha bóng tự động, các pha bóng do bộ theo dõi kết thúc sẽ được lưu "
+"thành clip."
 
 #: src/components/organisms/Kiosk.re.mjs:3458
-msgid "With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy."
-msgstr "Nếu bạn cho phép, ứng dụng sẽ gửi một vài ảnh tĩnh tới Pickle Tails để huấn luyện bộ nhận diện sân và bóng. Không bao giờ quay video. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt → Quyền riêng tư."
+msgid ""
+"With your permission, this app sends a few still images to Pickle Tails to "
+"train its court and ball detectors. Never video. You can change this any "
+"time in Settings → Privacy."
+msgstr ""
+"Nếu bạn cho phép, ứng dụng sẽ gửi một vài ảnh tĩnh tới Pickle Tails để huấn "
+"luyện bộ nhận diện sân và bóng. Không bao giờ quay video. Bạn có thể thay "
+"đổi bất cứ lúc nào trong Cài đặt → Quyền riêng tư."
 
 #: src/components/organisms/Kiosk.re.mjs:2661
 msgid "Works until {0}"
@@ -1958,7 +2075,7 @@ msgid "Your clip's QR code is coming"
 msgstr "Mã QR cho clip của bạn sắp sẵn sàng"
 
 #: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:8225
+#: src/components/organisms/Kiosk.re.mjs:8290
 msgid "Zoom"
 msgstr "Thu phóng"
 
@@ -1966,7 +2083,7 @@ msgstr "Thu phóng"
 msgid "ZOOM"
 msgstr "THU PHÓNG"
 
-#: src/components/organisms/Kiosk.re.mjs:8208
+#: src/components/organisms/Kiosk.re.mjs:8273
 msgid "Zoom {0}"
 msgstr "Thu phóng {0}"
 
@@ -1977,3 +2094,92 @@ msgstr "Phóng to"
 #: src/components/organisms/KioskCourtCalib.re.mjs:1304
 msgid "Zoom out"
 msgstr "Thu nhỏ"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr ""
+#~ "{0} trên thiết bị này · được giữ đến khi bạn lưu hoặc chia sẻ thành phẩm"
+
+#: src/components/organisms/Kiosk.re.mjs:8618
+#~ msgid "Court calibrated ({0}x{1})"
+#~ msgstr "Đã hiệu chỉnh sân ({0}x{1})"
+
+#: src/components/organisms/Kiosk.re.mjs:8614
+#~ msgid "Court not set up — the session opens Court setup first"
+#~ msgstr "Chưa thiết lập sân — phiên sẽ mở phần Thiết lập sân trước"
+
+#: src/components/organisms/Kiosk.re.mjs:8664
+#~ msgid "Courtside Kiosk"
+#~ msgstr "Ki-ốt bên sân"
+
+#: src/components/organisms/Kiosk.re.mjs:6841
+#~ msgid ""
+#~ "Delete any you don't want, then export the rest. Clips stay on this "
+#~ "device until you delete them."
+#~ msgstr ""
+#~ "Xoá những clip bạn không muốn, rồi xuất phần còn lại. Clip vẫn lưu trên "
+#~ "thiết bị này cho đến khi bạn xoá."
+
+#: src/components/organisms/Kiosk.re.mjs:6892
+#~ msgid "Draw the ball's path behind it"
+#~ msgstr "Vẽ đường đi của bóng phía sau bóng"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid ""
+#~ "No recordings waiting. Record keeps each one here until the video it "
+#~ "becomes is saved or shared."
+#~ msgstr ""
+#~ "Không có bản ghi nào đang chờ. Mỗi bản ghi được giữ ở đây cho đến khi "
+#~ "video tạo từ nó được lưu hoặc chia sẻ."
+
+#: src/components/organisms/Kiosk.re.mjs:7132
+#~ msgid ""
+#~ "No saved clips. The clips a session makes stay here until you delete them."
+#~ msgstr ""
+#~ "Chưa có clip nào được lưu. Clip của mỗi phiên sẽ ở đây cho đến khi bạn "
+#~ "xóa."
+
+#: src/components/organisms/Kiosk.re.mjs:4958
+#~ msgid "Opens the last rally"
+#~ msgstr "Mở pha bóng cuối cùng"
+
+#: src/components/organisms/Kiosk.re.mjs:5005
+#~ msgid "Original"
+#~ msgstr "Bản gốc"
+
+#: src/components/organisms/Kiosk.re.mjs:8691
+#~ msgid "Rally clips"
+#~ msgstr "Clip pha bóng"
+
+#: src/components/organisms/Kiosk.re.mjs:6804
+#~ msgid "Save as one video"
+#~ msgstr "Lưu thành một video"
+
+#: src/components/organisms/Kiosk.re.mjs:8725
+#~ msgid "Start session"
+#~ msgstr "Bắt đầu phiên"
+
+#: src/components/organisms/Kiosk.re.mjs:8692
+#~ msgid "The last 20 seconds, saved with one tap."
+#~ msgstr "20 giây cuối, lưu lại chỉ với một chạm."
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid ""
+#~ "The recording waits under Recordings until a video made from it is saved "
+#~ "or shared — then only that video is kept."
+#~ msgstr ""
+#~ "Bản quay được giữ trong mục Bản quay cho đến khi một video tạo từ nó được "
+#~ "lưu hoặc chia sẻ — khi đó chỉ video đó được giữ lại."
+
+#: src/components/organisms/Kiosk.re.mjs:8638
+#~ msgid "Tracker offline — {0}"
+#~ msgstr "Bộ theo dõi ngoại tuyến — {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:8700
+#~ msgid "Was it in? The last 8 seconds with every bounce marked."
+#~ msgstr ""
+#~ "Bóng có trong sân không? 8 giây cuối với mọi điểm chạm được đánh dấu."
+
+#: src/components/organisms/Kiosk.re.mjs:5025
+#~ msgid "With ball trails"
+#~ msgstr "Có vệt bóng"

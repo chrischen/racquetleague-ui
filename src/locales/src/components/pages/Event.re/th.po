@@ -139,6 +139,10 @@ msgstr "ย่อ"
 msgid "Confirm"
 msgstr "ยืนยัน"
 
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "รอยืนยันวันที่"
+
 #: src/components/pages/Event.re.mjs:584
 msgid "details"
 msgstr "รายละเอียด"
@@ -170,7 +174,7 @@ msgstr "กิจกรรม @"
 msgid "event doesn't exist"
 msgstr "ไม่มีกิจกรรมนี้"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "แท็กกิจกรรม: {tag}"
 
@@ -254,9 +258,25 @@ msgstr "การแข่งขันจะถูกส่งไปยัง DU
 msgid "media"
 msgstr "สื่อ"
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "ชาย"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "ชายคู่"
+
 #: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr "ข้อความ"
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "คู่ผสม"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
 
 #: src/components/organisms/RsvpOptions.re.mjs:252
 #: src/components/organisms/RsvpOptions.re.mjs:471
@@ -267,7 +287,7 @@ msgstr "ย้ายไปรายชื่อรอ"
 msgid "No activity yet"
 msgstr "ยังไม่มีกิจกรรม"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "ไม่พบผู้เล่น"
 
@@ -303,6 +323,10 @@ msgstr "รอการอนุมัติ"
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
 
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "คิวการเล่น"
+
 #: src/components/organisms/EventRsvp.re.mjs:61
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 msgid "Player"
@@ -316,8 +340,8 @@ msgstr "ดูตัวอย่าง Smart RSVP"
 msgid "Previewing…"
 msgstr "กำลังแสดงตัวอย่าง…"
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr "ไม่เปิดเผย"
 
@@ -325,16 +349,16 @@ msgstr "ไม่เปิดเผย"
 msgid "Professional players"
 msgstr "ผู้เล่นมืออาชีพ"
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr "มีการจัดอันดับ"
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr "นันทนาการ"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
@@ -434,6 +458,10 @@ msgstr "ติดตามกิจกรรม {activityName} ทั้งห�
 msgid "sync calendar"
 msgstr "ซิงค์ปฏิทิน"
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
+
 #: src/components/organisms/RSVPSection.re.mjs:653
 msgid ""
 "This event admits players automatically. Your request will be reviewed and "
@@ -450,11 +478,15 @@ msgstr ""
 "กิจกรรมนี้เต็มแล้ว การออกจากกิจกรรมจะให้ที่นั่งของคุณกับคนใน รายชื่อคอย หากคุณเข้าร่วมใหม่ "
 "คุณจะเข้าสู่รายชื่อคอย คุณแน่ใจ ว่าต้องการออกจากกิจกรรมนี้หรือไม่?"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "กิจกรรมนี้เป็นกิจกรรมส่วนตัว กรุณาอย่าแชร์กิจกรรมนี้โดยไม่ได้รับอนุญาต จากผู้จัดงาน"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
 
 #: src/components/pages/Event.re.mjs:309
 msgid ""
@@ -536,6 +568,14 @@ msgstr "ได้รับเชิญเข้าร่วมกิจกรร
 msgid "was removed from the event by admin"
 msgstr "ถูกลบออกจากกิจกรรมโดยผู้ดูแลระบบ"
 
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "หญิง"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "หญิงคู่"
+
 #: src/components/organisms/PendingRsvps.re.mjs:82
 msgid "Would be admitted"
 msgstr "จะได้รับการตอบรับ"
@@ -585,43 +625,3 @@ msgstr ""
 #: src/components/organisms/PkEventMessages.re.mjs:
 #~ msgid "updated the event's details"
 #~ msgstr "อัปเดตรายละเอียดกิจกรรมแล้ว"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "เกมนี้ถูกจัดโดยคิวการเล่นของคลับ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "วันที่เป็นเพียงกำหนดชั่วคราวจนกว่าผู้เล่นจะตกลงเวลากัน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "ชายคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "หญิงคู่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "รอยืนยันวันที่"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "คิวการเล่น"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "คู่ผสม"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "ชาย"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "หญิง"

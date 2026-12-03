@@ -457,6 +457,10 @@ msgstr ""
 #~ msgid "date and start time"
 #~ msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Date to be confirmed"
+#~ msgstr "Date to be confirmed"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "daytime"
 #~ msgstr ""
@@ -798,6 +802,14 @@ msgstr ""
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's"
+#~ msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's doubles."
+#~ msgstr "Men's doubles."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:389
 #~ msgid "minimum rating"
 #~ msgstr ""
@@ -809,6 +821,14 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed"
+#~ msgstr "Mixed"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "Mixed doubles: two men and two women."
 
 #: src/components/molecules/TimeZoneField.re.mjs:74
 msgid "Mountain Time"
@@ -890,6 +910,10 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1135
 msgid "Participation fee"
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "Play queue"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:431
 msgid "Player availability heatmap"
@@ -1056,6 +1080,10 @@ msgstr ""
 msgid "The date and times on this form are in this zone."
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "The date is a placeholder until the players agree on a time."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
 #~ msgid "The participation fee is charged automatically and transferred to your Stripe account."
 #~ msgstr ""
@@ -1079,6 +1107,10 @@ msgstr ""
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1394
 msgid "This event is public"
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "This game was made by the club's play queue."
 
 #: src/components/molecules/TimeZoneField.re.mjs:163
 #: src/components/molecules/TimeZoneField.re.mjs:195
@@ -1153,6 +1185,14 @@ msgstr ""
 #~ msgid "Without Stripe"
 #~ msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's"
+#~ msgstr "Women's"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's doubles."
+#~ msgstr "Women's doubles."
+
 #: src/components/organisms/CreateClubForm.re.mjs:182
 #~ msgid "yubibado"
 #~ msgstr ""
@@ -1160,43 +1200,3 @@ msgstr ""
 #: src/components/organisms/CreateClubForm.re.mjs:165
 #~ msgid "ゆびバド"
 #~ msgstr ""
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "This game was made by the club's play queue."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "The date is a placeholder until the players agree on a time."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Mixed doubles: two men and two women."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Men's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Women's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Date to be confirmed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Play queue"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Mixed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Men's"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Women's"

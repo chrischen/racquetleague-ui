@@ -37,7 +37,7 @@ msgstr ""
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "Hỗn hợp"
+msgstr "Đôi nam nữ"
 
 #: src/components/organisms/CompMatch.re.mjs:408
 msgid ""

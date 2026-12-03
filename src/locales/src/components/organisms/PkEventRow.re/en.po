@@ -83,6 +83,10 @@ msgstr ""
 msgid "Could not save your profile. Please try again."
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "Date to be confirmed"
+
 #: src/components/organisms/PkEventRow.re.mjs:613
 msgid "Decline"
 msgstr ""
@@ -124,7 +128,7 @@ msgstr ""
 msgid "Email is required"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr ""
 
@@ -204,6 +208,22 @@ msgstr ""
 msgid "Matches will be submitted to DUPR."
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Men's doubles."
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "Mixed"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Mixed doubles: two men and two women."
+
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr ""
@@ -228,6 +248,10 @@ msgstr ""
 msgid "pkuru"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "Play queue"
+
 #: src/components/organisms/PkEventRow.re.mjs:166
 #: src/components/organisms/PkEventRow.re.mjs:237
 msgid "player"
@@ -242,8 +266,8 @@ msgstr ""
 #~ msgid "Prefer not to say"
 #~ msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr ""
 
@@ -260,16 +284,16 @@ msgstr ""
 msgid "provisional"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr ""
 
@@ -309,6 +333,10 @@ msgstr ""
 msgid "That doesn't look like an email address."
 msgstr "That doesn't look like an email address."
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "The date is a placeholder until the players agree on a time."
+
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid "The event's organizers will see that you declined. You can still join later if there's room."
 msgstr ""
@@ -321,9 +349,13 @@ msgstr ""
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid "This event is private. Please do not share this event without permission from the organizer."
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "This game was made by the club's play queue."
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -349,42 +381,10 @@ msgstr ""
 msgid "We need a few details before you can join this event"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "This game was made by the club's play queue."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "The date is a placeholder until the players agree on a time."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Mixed doubles: two men and two women."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Men's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Women's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Date to be confirmed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Play queue"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Mixed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Men's"
-
-#: src/components/atoms/EventTag.re.mjs
+#: src/components/atoms/EventTag.re.mjs:146
 msgid "Women's"
 msgstr "Women's"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Women's doubles."

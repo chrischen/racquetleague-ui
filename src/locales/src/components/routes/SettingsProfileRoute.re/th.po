@@ -21,7 +21,7 @@ msgstr "\\\"เพิ่มไปยังหน้าจอหลัก\\\""
 msgid "Account email"
 msgstr "อีเมลบัญชี"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:337
+#: src/components/organisms/SettingsProfileForm.re.mjs:339
 msgid "Active"
 msgstr "ใช้งานอยู่"
 
@@ -41,11 +41,15 @@ msgstr "เพิ่มไปยังหน้าจอหลักเพื่
 msgid "Advanced"
 msgstr "ขั้นสูง"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "กิจกรรม"
+
 #: src/components/organisms/InviteSuggestionsCard.re.mjs:143
 msgid "Anyone"
 msgstr "ทุกคน"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:376
+#: src/components/organisms/SettingsProfileForm.re.mjs:378
 msgid ""
 "Attendees of your paid events save a card when they RSVP; nothing is charged "
 "up front. From an event's RSVP list you can charge one attendee or everyone, "
@@ -55,7 +59,7 @@ msgstr ""
 "จากรายการตอบรับของกิจกรรม คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายเดียวหรือทุกคนได้ "
 "และเงินจะเข้าบัญชีนี้"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:370
+#: src/components/organisms/SettingsProfileForm.re.mjs:372
 msgid ""
 "Attendees of your paid events still save a card when they RSVP, but it can't "
 "be charged, so you collect the fee at the event. Connect a Stripe account to "
@@ -65,9 +69,13 @@ msgstr ""
 "คุณจึงต้องเก็บค่าธรรมเนียมที่หน้างาน เชื่อมต่อบัญชี Stripe "
 "เพื่อเรียกเก็บเงินจากบัตรที่บันทึกไว้ผ่านรายการตอบรับ และรับเงินที่นี่"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:430
+#: src/components/organisms/SettingsProfileForm.re.mjs:432
 msgid "Australia"
 msgstr "ออสเตรเลีย"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "เปิดเข้าร่วมอัตโนมัติสำหรับเซสชันเหล่านี้:"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:406
 msgid "Awaiting confirmation"
@@ -77,7 +85,7 @@ msgstr "รอการยืนยัน"
 msgid "Beginner"
 msgstr "ผู้เริ่มต้น"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:568
+#: src/components/organisms/SettingsProfileForm.re.mjs:570
 msgid "Biography"
 msgstr "ประวัติส่วนตัว"
 
@@ -96,7 +104,7 @@ msgstr ""
 "การจองที่คุณส่งต่อไปยัง chris@pkuru.com จะถูกเพิ่มในบัญชีของคุณเมื่อส่งมาจากที่อยู่เหล่านี้ "
 "เพิ่มที่อยู่อื่นที่คุณใช้รับอีเมลยืนยันการจอง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:434
+#: src/components/organisms/SettingsProfileForm.re.mjs:436
 msgid "Canada"
 msgstr "แคนาดา"
 
@@ -110,6 +118,14 @@ msgstr "ยกเลิก"
 msgid "Change"
 msgstr "เปลี่ยน"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "เปลี่ยนรหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
 msgstr "ผู้เริ่มต้นสมบูรณ์"
@@ -122,11 +138,11 @@ msgstr "ยืนยัน"
 msgid "Confirmed"
 msgstr "ยืนยันแล้ว"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:399
+#: src/components/organisms/SettingsProfileForm.re.mjs:401
 msgid "Connect Stripe account"
 msgstr "เชื่อมต่อบัญชี Stripe"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:395
+#: src/components/organisms/SettingsProfileForm.re.mjs:397
 msgid "Connecting..."
 msgstr "กำลังเชื่อมต่อ..."
 
@@ -140,7 +156,7 @@ msgstr "เชื่อมต่อ DUPR ไม่ได้ กรุณาล�
 msgid "Couldn't save your choice. Please try again."
 msgstr "บันทึกไม่สำเร็จ โปรดลองอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:415
+#: src/components/organisms/SettingsProfileForm.re.mjs:417
 msgid "Country"
 msgstr "ประเทศ"
 
@@ -160,11 +176,11 @@ msgstr "ยกเลิกเชื่อมต่อ DUPR"
 msgid "Disconnect DUPR?"
 msgstr "ยกเลิกเชื่อมต่อ DUPR?"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:503
+#: src/components/organisms/SettingsProfileForm.re.mjs:505
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:520
+#: src/components/organisms/SettingsProfileForm.re.mjs:522
 msgid "Doe John"
 msgstr "Doe John"
 
@@ -221,27 +237,31 @@ msgstr "DUPR จำกัดบัญชีนี้จากการเล่�
 msgid "Enable notifications"
 msgstr "เปิดการแจ้งเตือน"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "กรอกรหัสผ่าน PlayByPoint ของคุณ"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Estimated DUPR"
 msgstr "DUPR ที่คาดการณ์"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:542
+#: src/components/organisms/SettingsProfileForm.re.mjs:544
 msgid "Female"
 msgstr "หญิง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:516
+#: src/components/organisms/SettingsProfileForm.re.mjs:518
 msgid "Full name"
 msgstr "ชื่อเต็ม"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:531
+#: src/components/organisms/SettingsProfileForm.re.mjs:533
 msgid "Gender"
 msgstr "เพศ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:446
+#: src/components/organisms/SettingsProfileForm.re.mjs:448
 msgid "Hong Kong"
 msgstr "ฮ่องกง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:507
+#: src/components/organisms/SettingsProfileForm.re.mjs:509
 msgid "How you appear to other players"
 msgstr "ชื่อที่ผู้เล่นคนอื่นจะเห็น"
 
@@ -261,17 +281,38 @@ msgstr "ระดับกลาง+"
 msgid "Invite suggestions"
 msgstr "รายชื่อแนะนำสำหรับการเชิญ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:422
+#: src/components/organisms/SettingsProfileForm.re.mjs:424
 msgid "Japan"
 msgstr "ญี่ปุ่น"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr "ซิงค์ล่าสุด"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:583
+#: src/components/organisms/SettingsProfileForm.re.mjs:585
 msgid "Level"
 msgstr "ระดับ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "เชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "เชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"เชื่อมต่อบัญชี PlayByPoint ที่คุณใช้จอง Picklr Tokyo Toyosu แล้ว pkuru "
+"จะลงชื่อเข้าใช้ในนามคุณเพื่อนำการจอง โปรแกรม และรายชื่อรอของ Picklr มาไว้ในกิจกรรมของคุณ "
+"และสามารถรับที่ว่างแทนคุณในรายชื่อรอที่คุณเลือกเมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง "
+"หากเซสชันนั้นฟรีสำหรับสมาชิกภาพของคุณ"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -282,12 +323,23 @@ msgstr ""
 "ระบบจะใช้แทนเรตติ้งที่คุณประเมินเอง"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr "เชื่อมต่อแล้ว"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:312
 msgid "Linking"
 msgstr "กำลังเชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr "การเชื่อมต่อถูกปิดสำหรับบัญชีนี้ หากคิดว่าเป็นข้อผิดพลาด โปรดติดต่อเรา"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "ขณะนี้ยังไม่สามารถเชื่อมต่อ PlayByPoint ได้"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:435
 msgid "Linking your account…"
@@ -306,7 +358,7 @@ msgstr "กำลังโหลด..."
 msgid "Log in with DUPR"
 msgstr "เข้าสู่ระบบด้วย DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:538
+#: src/components/organisms/SettingsProfileForm.re.mjs:540
 msgid "Male"
 msgstr "ชาย"
 
@@ -319,7 +371,7 @@ msgstr "name@example.com"
 msgid "New account email"
 msgstr "อีเมลบัญชีใหม่"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:357
+#: src/components/organisms/SettingsProfileForm.re.mjs:359
 msgid "No Stripe account is connected."
 msgstr "ยังไม่ได้เชื่อมต่อบัญชี Stripe"
 
@@ -327,7 +379,7 @@ msgstr "ยังไม่ได้เชื่อมต่อบัญชี St
 msgid "Nobody"
 msgstr "ไม่มีใคร"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:331
+#: src/components/organisms/SettingsProfileForm.re.mjs:333
 msgid "Not connected"
 msgstr "ยังไม่ได้เชื่อมต่อ"
 
@@ -336,7 +388,7 @@ msgstr "ยังไม่ได้เชื่อมต่อ"
 msgid "Not linked"
 msgstr "ยังไม่ได้เชื่อมต่อ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:648
+#: src/components/organisms/SettingsProfileForm.re.mjs:650
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
@@ -364,13 +416,42 @@ msgstr "เปิดลิงก์ขณะลงชื่อเข้าใช
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr "เปิดแอปจากหน้าจอหลักและเปิดใช้การแจ้งเตือน"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:334
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "ต้องใช้รหัสผ่าน"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:336
 msgid "Pending"
 msgstr "รอการอนุมัติ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "pkuru"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ การซิงค์และการเข้าร่วมอัตโนมัติจึงหยุดลง "
+"กรอกรหัสผ่านปัจจุบันเพื่อเชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "อีเมล PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "รหัสผ่าน PlayByPoint"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -389,7 +470,7 @@ msgstr ""
 "การแจ้งเตือนแบบพุชถูกบล็อก "
 "ตรวจสอบการตั้งค่าการแจ้งเตือนของเบราว์เซอร์หรืออุปกรณ์สำหรับเว็บไซต์นี้ แล้วลองอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:656
+#: src/components/organisms/SettingsProfileForm.re.mjs:658
 msgid "Receive push notifications for event reminders and updates."
 msgstr "รับการแจ้งเตือนแบบพุชสำหรับการเตือนและอัปเดตกิจกรรม"
 
@@ -409,11 +490,15 @@ msgstr "ลบอีเมลรับการจองนี้หรือไ
 msgid "Resend"
 msgstr "ส่งอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:402
+#: src/components/organisms/SettingsProfileForm.re.mjs:404
 msgid "Resume onboarding"
 msgstr "ดำเนินการต่อ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:634
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "บันทึก"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:636
 msgid "Save profile"
 msgstr "บันทึกโปรไฟล์"
 
@@ -437,7 +522,11 @@ msgstr ""
 "ลงชื่อเข้าใช้ DUPR เพื่อเชื่อมต่อบัญชีของคุณ เราจัดเก็บเฉพาะ DUPR ID และเรตติ้งของคุณ — "
 "ไม่เก็บรหัสผ่าน DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:442
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "กำลังลงชื่อเข้าใช้ PlayByPoint เพื่อตรวจสอบข้อมูลของคุณ…"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:444
 msgid "Singapore"
 msgstr "สิงคโปร์"
 
@@ -445,24 +534,30 @@ msgstr "สิงคโปร์"
 msgid "singles"
 msgstr "เดี่ยว"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:523
+#: src/components/organisms/SettingsProfileForm.re.mjs:525
 msgid "Some events require your legal name as shown on an ID card."
 msgstr "กิจกรรมบางกิจกรรมต้องการชื่อจริงของคุณตามที่แสดงในบัตรประจำตัว"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:164
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:171
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
 msgid "Something went wrong. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:454
+#: src/components/organisms/SettingsProfileForm.re.mjs:456
 msgid "South Korea"
 msgstr "เกาหลีใต้"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:690
+#: src/components/organisms/SettingsProfileForm.re.mjs:700
 msgid "Stripe Connect"
 msgstr "Stripe Connect"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:450
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "ซิงค์ตอนนี้"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:452
 msgid "Taiwan"
 msgstr "ไต้หวัน"
 
@@ -470,11 +565,11 @@ msgstr "ไต้หวัน"
 msgid "Tap the Share button"
 msgstr "แตะปุ่มแชร์"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:574
+#: src/components/organisms/SettingsProfileForm.re.mjs:576
 msgid "tell us a little about yourself"
 msgstr "เล่าให้ฟังเกี่ยวกับตัวคุณสักนิด"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:572
+#: src/components/organisms/SettingsProfileForm.re.mjs:574
 msgid "Tell us a little about yourself..."
 msgstr "บอกเราเกี่ยวกับตัวคุณสักหน่อย..."
 
@@ -483,6 +578,7 @@ msgid "That address isn't on your account any more."
 msgstr "ที่อยู่นี้ไม่ได้อยู่ในบัญชีของคุณแล้ว"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:152
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
 msgid "That doesn't look like an email address."
 msgstr "ดูเหมือนไม่ใช่ที่อยู่อีเมล"
 
@@ -498,19 +594,35 @@ msgstr "การลงชื่อเข้าใช้ DUPR หมดอาย
 msgid "That's already your account email."
 msgstr "นี่คืออีเมลบัญชีของคุณอยู่แล้ว"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "ลองหลายครั้งเกินไป โปรดรอหนึ่งชั่วโมงแล้วลองอีกครั้ง"
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:156
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr "ส่งอีเมลมากเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:438
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "ปิดอยู่"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:440
 msgid "United Kingdom"
 msgstr "สหราชอาณาจักร"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:426
+#: src/components/organisms/SettingsProfileForm.re.mjs:428
 msgid "United States"
 msgstr "สหรัฐอเมริกา"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:373
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "ยกเลิกการเชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "ยกเลิกการเชื่อมต่อ PlayByPoint?"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:375
 msgid ""
 "Until onboarding is complete, your paid events run on the platform account: "
 "attendees save a card when they RSVP, but you can't charge it. Collect the "
@@ -578,22 +690,48 @@ msgid ""
 "back."
 msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ของคุณที่นี่ และตัวเลือกประเมินเรตติ้งด้วยตนเองจะกลับมา"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:605
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"รหัสผ่านและเซสชันของคุณจะถูกลบ และการเข้าร่วมอัตโนมัติจะหยุด "
+"กิจกรรมที่ซิงค์แล้วจะยังอยู่ในรายการของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"รหัสผ่านของคุณจะถูกเข้ารหัสก่อนจัดเก็บ และมีเพียงบริการซิงค์ของ pkuru เท่านั้นที่อ่านได้ "
+"PlayByPoint ไม่ได้รองรับการใช้งานนี้อย่างเป็นทางการ Picklr จึงอาจบล็อกได้ "
+"คุณยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "ตารางของคุณใน Picklr จะปรากฏในกิจกรรมของคุณในไม่ช้า"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "คุณต้องเชื่อมต่อบัญชี PlayByPoint อีกครั้งก่อน"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:607
 msgid ""
 "Your rating comes from DUPR. Disconnect DUPR below to set your own level "
 "again."
 msgstr ""
 "เรตติ้งของคุณมาจาก DUPR ยกเลิกการเชื่อมต่อ DUPR ด้านล่างเพื่อกำหนดระดับของคุณเองอีกครั้ง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Your self-reported skill level"
 msgstr "ระดับทักษะที่คุณประเมินเอง"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:360
+#: src/components/organisms/SettingsProfileForm.re.mjs:362
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr "บัญชี Stripe ของคุณเชื่อมต่อแล้ว แต่การตั้งค่าบัญชียังไม่เสร็จสมบูรณ์"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:363
+#: src/components/organisms/SettingsProfileForm.re.mjs:365
 msgid "Your Stripe account is connected."
 msgstr "บัญชี Stripe ของคุณเชื่อมต่อแล้ว"
 

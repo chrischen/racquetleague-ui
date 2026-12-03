@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 18:03+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "イベント"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "自動参加がオンになっているセッション:"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:33
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "パスワードを変更"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "確認中…"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:41
+msgid "Confirm"
+msgstr "確認"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "PlayByPointのパスワードを入力してください。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
+msgid "Last synced"
+msgstr "最終同期"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "連携"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "再連携"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"Picklr東京豊洲の予約に使っているPlayByPointアカウントを連携します。pkuruがあ"
+"なたとしてサインインし、Picklrの予約・プログラム・キャンセル待ちをイベントに"
+"反映します。選んだキャンセル待ちに空きが出たとPicklrからメールが届くと、ご利"
+"用のメンバーシップで無料のセッションであれば、代わりに参加を確定することもで"
+"きます。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
+msgid "Linked"
+msgstr "連携済み"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr ""
+"このアカウントでは連携が無効になっています。誤りだと思われる場合はお問い合わ"
+"せください。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "現在PlayByPointの連携はご利用いただけません。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "パスワード"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "パスワードが必要"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPointでパスワードが承認されなかったため、同期と自動参加を停止しました。"
+"現在のパスワードを入力して再連携してください。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "PlayByPointのメールアドレス"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "PlayByPointのパスワード"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "保存"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "PlayByPointにサインインして確認しています…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "今すぐ同期"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
+msgid "That doesn't look like an email address."
+msgstr "メールアドレスの形式ではないようです。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "試行回数が多すぎます。1時間ほどおいてから再度お試しください。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "無効"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "連携解除"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "PlayByPointの連携を解除しますか？"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"パスワードとセッションは削除され、自動参加は停止します。同期済みのイベントは"
+"リストに残ります。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"パスワードは暗号化して保存され、読み取れるのはpkuruの同期サービスだけです。"
+"PlayByPointが公式に提供している機能ではないため、Picklrによってブロックされる"
+"可能性があります。連携はいつでも解除できます。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Picklrの予定はまもなくイベントに表示されます。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "先にPlayByPointアカウントを再連携してください。"

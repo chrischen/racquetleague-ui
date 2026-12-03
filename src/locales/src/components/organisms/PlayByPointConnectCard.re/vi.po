@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 18:03+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Plural-Forms: \n"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "một sự kiện"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "Tự động tham gia đang bật cho các buổi này:"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:33
+msgid "Cancel"
+msgstr "Hủy"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "Đổi mật khẩu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:41
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "Nhập mật khẩu PlayByPoint của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
+msgid "Last synced"
+msgstr "Đồng bộ lần cuối"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "Liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "Liên kết lại"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"Liên kết tài khoản PlayByPoint bạn dùng để đặt chỗ ở Picklr Tokyo Toyosu. "
+"pkuru sẽ đăng nhập thay bạn để đưa lịch đặt, chương trình và danh sách chờ "
+"trên Picklr vào sự kiện của bạn, và có thể nhận chỗ cho bạn trong các danh "
+"sách chờ bạn chọn khi Picklr gửi email báo có chỗ trống, nếu buổi đó miễn "
+"phí với gói thành viên của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
+msgid "Linked"
+msgstr "Đã liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr ""
+"Tính năng liên kết đã bị tắt cho tài khoản này. Hãy liên hệ với chúng tôi "
+"nếu bạn cho rằng đây là nhầm lẫn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "Hiện chưa thể liên kết PlayByPoint."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "Mật khẩu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "Cần mật khẩu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint không chấp nhận mật khẩu của bạn nên việc đồng bộ và tự động "
+"tham gia đã dừng. Nhập mật khẩu hiện tại để liên kết lại."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "Email PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "Mật khẩu PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "Lưu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "Đang đăng nhập PlayByPoint để kiểm tra thông tin của bạn…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
+msgid "Something went wrong. Please try again."
+msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "Đồng bộ ngay"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
+msgid "That doesn't look like an email address."
+msgstr "Đây có vẻ không phải là địa chỉ email."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "Bạn đã thử quá nhiều lần. Vui lòng đợi một giờ rồi thử lại."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "Đã tắt"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "Hủy liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "Hủy liên kết PlayByPoint?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"Mật khẩu và phiên đăng nhập của bạn sẽ bị xóa, tự động tham gia sẽ dừng. Các "
+"sự kiện đã đồng bộ vẫn ở trong danh sách của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"Mật khẩu của bạn được mã hóa trước khi lưu và chỉ dịch vụ đồng bộ của pkuru "
+"mới đọc được. PlayByPoint không hỗ trợ chính thức tính năng này nên Picklr "
+"có thể chặn. Bạn có thể hủy liên kết bất cứ lúc nào."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Lịch Picklr của bạn sẽ sớm xuất hiện trong sự kiện của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Bạn cần liên kết lại tài khoản PlayByPoint trước."

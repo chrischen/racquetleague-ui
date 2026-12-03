@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr "...もっと見る"
 
@@ -154,6 +154,10 @@ msgstr ""
 msgid "A message is required"
 msgstr "メッセージを入力してください"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "空きが出ました。代わりに確定しています…"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr "について"
@@ -166,7 +170,7 @@ msgstr "アクティビティ"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "ひとことメッセージを追加 — 招待に表示されます。"
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "参加者が到着前に知っておくべき詳細を追加"
 
@@ -184,7 +188,7 @@ msgid "Advanced players"
 msgstr "上級プレイヤー"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 msgid "All levels"
 msgstr "全レベル"
 
@@ -227,6 +231,41 @@ msgstr "この人をイベントから削除してもよろしいですか？"
 #: src/components/organisms/EventLocationAvailability.re.mjs:436
 msgid "At {venue} now"
 msgstr "{venue}で開催中"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "自動参加オン:空きが出るのを待っています。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "自動参加を停止しました：このセッションはPicklrに掲載されていません。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr ""
+"自動参加を停止しました：PlayByPointでパスワードが承認されませんでした。設定か"
+"らアカウントを再連携してください。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"自動参加を停止しました：このセッションはご利用のメンバーシップでは無料ではあ"
+"りません。自動参加は無料の枠のみが対象です。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr ""
+"自動参加を停止しました：Picklrでこのセッションのキャンセル待ちから外れていま"
+"す。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "自動参加を停止しました。"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -297,7 +336,7 @@ msgstr "次に通知できる日時:"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr "イベントをキャンセル"
 
@@ -305,7 +344,7 @@ msgstr "イベントをキャンセル"
 msgid "Cancel invite"
 msgstr "招待をキャンセル"
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr "キャンセル"
 
@@ -333,7 +372,7 @@ msgstr ""
 "キャンセル期限は過ぎています。たった今参加したため、あと{minutes}分間は退出で"
 "きます。"
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr "変数 \\\"title\\\" にアクセスできません"
 
@@ -485,11 +524,11 @@ msgid "Confirmed · {0}"
 msgstr "確定 · {0}"
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr "イベントをコピー"
 
@@ -536,11 +575,11 @@ msgid "Court reservations"
 msgstr "コート予約"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr "コート"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "Courts available"
 msgstr "利用可能なコート"
 
@@ -555,6 +594,10 @@ msgstr "イベントを作成"
 #: src/components/organisms/DuprConnectCard.re.mjs:557
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com またはDUPRアプリで作成できます"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "日時未定"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
@@ -607,7 +650,7 @@ msgstr "表示名は必須です"
 msgid "Don't have a DUPR account?"
 msgstr "DUPRアカウントをお持ちではありませんか？"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr "編集を完了"
 
@@ -715,19 +758,19 @@ msgstr "編集"
 msgid "Edit capacity"
 msgstr "定員を編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr "イベントを編集"
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr "イベント名を編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr "その場で編集"
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr "レベルを編集"
 
@@ -735,11 +778,11 @@ msgstr "レベルを編集"
 msgid "Edit match"
 msgstr "試合を編集"
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr "主催者からのメモを編集"
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "編集可能な項目がハイライトされています。クリックして編集してください。"
 
@@ -785,15 +828,15 @@ msgstr "均等"
 msgid "Event chat"
 msgstr "イベントチャット"
 
-#: src/components/pages/PkEventPage.re.mjs:1662
+#: src/components/pages/PkEventPage.re.mjs:1666
 msgid "Event not found"
 msgstr "イベントが見つかりません"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "イベントタグ: {tag}"
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr "イベントタイトル"
 
@@ -825,7 +868,7 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "イベントの更新と通知用です。確認用のリンクをメールでお送りします。"
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "無料"
 
@@ -838,7 +881,7 @@ msgstr "性別"
 msgid "Gender not provided"
 msgstr "性別未提供"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr "開催場所の詳細を隠す"
 
@@ -846,7 +889,7 @@ msgstr "開催場所の詳細を隠す"
 msgid "Highly skilled players"
 msgstr "高技能プレイヤー"
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr "主催者"
 
@@ -989,12 +1032,12 @@ msgstr "キャンセル中..."
 msgid "left the event"
 msgstr "離れました"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr "閉じる"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr "レベル"
 
@@ -1003,9 +1046,13 @@ msgstr "レベル"
 msgid "LEVEL RESTRICTION"
 msgstr "レベル制限"
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
 msgstr "レベル：{levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "PlayByPointを連携"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1014,6 +1061,13 @@ msgid ""
 msgstr ""
 "DUPRアカウントを連携すると、認証済みのDUPRレーティングをここで使用できます。"
 "連携中は自己評価の代わりに適用されます。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr ""
+"Picklrアカウントを連携すると、空きが出たときにpkuruが代わりに参加を確定しま"
+"す。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1039,7 +1093,7 @@ msgstr "DUPRを読み込み中…"
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 msgid "Location"
 msgstr "場所"
 
@@ -1077,6 +1131,14 @@ msgstr "中央値"
 msgid "Members notified:"
 msgstr "通知したメンバー数:"
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子ダブルス。"
+
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
 msgstr "{count}件のイベントを統合"
@@ -1101,6 +1163,14 @@ msgstr "このイベントの全員にメッセージを送信…"
 msgid "mixed"
 msgstr "混合"
 
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "ミックスダブルス：男性2人と女性2人。"
+
 #: src/components/organisms/RsvpOptions.re.mjs:252
 #: src/components/organisms/RsvpOptions.re.mjs:471
 msgid "Move to Pending List"
@@ -1114,7 +1184,7 @@ msgstr "まだアクティビティがありません"
 msgid "No court at {venue} covers the full event window."
 msgstr "{venue}にはイベント全時間帯をカバーするコートがありません。"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr "利用可能なコートがありません"
 
@@ -1140,7 +1210,7 @@ msgid "No other same-day time at {venue} supports the full event duration."
 msgstr ""
 "{venue}で同日の他の時間帯にイベント全時間をサポートする枠はありません。"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "プレイヤーが見つかりません"
 
@@ -1183,8 +1253,8 @@ msgstr "未評価"
 msgid "Note (optional)"
 msgstr "メモ（任意）"
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr "ホストからのメモ"
 
@@ -1287,19 +1357,27 @@ msgstr "承認待ち"
 msgid "pkuru"
 msgstr "ピックル"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuruがPicklrで参加を確定しました。"
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "キャンセル待ちに登録中…"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "プレーキュー"
 
 #: src/components/molecules/SkillDistributionChart.re.mjs:166
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
 msgstr "DUPR 2.0〜8.0のプレーヤーレベル分布。最上位コートのDUPRは{0}です。"
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "プレーオフドラフト"
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr "提供："
 
@@ -1311,8 +1389,8 @@ msgstr "スマートRSVPをプレビュー"
 msgid "Previewing…"
 msgstr "プレビュー中…"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "非公開"
 
@@ -1338,8 +1416,8 @@ msgstr "暫定"
 msgid "Pull to refresh"
 msgstr "引っ張って更新"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "レーティング戦"
 
@@ -1351,21 +1429,21 @@ msgstr "評価"
 msgid "Rebalance match"
 msgstr "試合を再調整"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "レクリエーション"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "競技レーティングやDUPRに提出されないレクリエーショナルプレイ。"
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr "イベント詳細を更新"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refreshing…"
 msgstr "更新中…"
 
@@ -1481,11 +1559,11 @@ msgstr "定員を保存"
 msgid "Save card"
 msgstr "カードを保存"
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr "レベルを保存"
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr "メモを保存"
 
@@ -1497,7 +1575,7 @@ msgstr "プロフィールを保存"
 msgid "Save Score"
 msgstr "スコアを保存"
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr "タイトルを保存"
 
@@ -1531,7 +1609,11 @@ msgstr "送信中…"
 msgid "sent"
 msgstr "送信済み"
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "設定"
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr "共有"
 
@@ -1547,7 +1629,7 @@ msgstr ""
 msgid "Show less"
 msgstr "折りたたむ"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr "開催場所の詳細を表示"
 
@@ -1596,6 +1678,8 @@ msgstr "スマートキャンセル待ち"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
@@ -1664,7 +1748,7 @@ msgid "The card form could not be loaded. Close this and try again."
 msgstr ""
 "カードフォームを読み込めませんでした。これを閉じて、もう一度お試しください。"
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr "変更を保存できませんでした。もう一度お試しください。"
 
@@ -1673,6 +1757,10 @@ msgid "The club was notified about this event recently. Try again later."
 msgstr ""
 "このイベントは最近クラブに通知済みです。しばらくしてからもう一度お試しくださ"
 "い。"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
@@ -1743,6 +1831,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "支払いを確認できませんでした"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "空きが出る前にセッションが始まりました。"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
@@ -1782,7 +1874,7 @@ msgstr ""
 "このイベントには{unpaidFee}の参加費があります。カードを登録しても請求はされま"
 "せん。主催者がイベント後に請求します。"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
@@ -1791,6 +1883,10 @@ msgstr "このイベントは非公開です。主催者の許可なく共有し
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "このイベントは、統合を元に戻せるようになる前に統合されました。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "このゲームはサークルのプレーキューで成立しました。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -1821,11 +1917,11 @@ msgstr ""
 "イベントが別の会場に移動され、すでにRSVP済みの全員のスケジュールが変更されま"
 "す。もう一度タップして確認してください。"
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "この主催者は{blockedBrandNames}のカードをご利用いただけません。"
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -1854,6 +1950,10 @@ msgstr ""
 "すでにRSVP済みの全員のスケジュールが変更されます。もう一度タップして確認して"
 "ください。"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "このセッションはすでに始まっています。"
+
 #: src/components/organisms/RsvpOptions.re.mjs:472
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
@@ -1878,7 +1978,15 @@ msgstr "トップコートのDUPR"
 msgid "Try again"
 msgstr "もう一度試す"
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "オフにする"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "自動参加をオンにする"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "イベントをキャンセル解除"
 
@@ -1915,7 +2023,7 @@ msgstr "時間を使用"
 msgid "View all {totalCountStr} updates"
 msgstr "{totalCountStr}件の更新をすべて表示"
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr "この会場のすべてのイベントを表示"
 
@@ -1994,6 +2102,18 @@ msgstr "イベント参加に必要な情報を入力してください"
 msgid "We're short a player — can you make it?"
 msgstr "人数が足りません — 参加できますか？"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"Picklrから空きが出たというメールが届くと、pkuruがすぐに代わりに参加を確定しま"
+"す。そのメールがpkuruに届くよう、Picklrからのメールをpkuruへ自動転送するよう"
+"設定してください（クラブの転送用アドレスでも構いません）。対象はメンバーシッ"
+"プで無料になるセッションのみなので、料金が発生することはありません。"
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "勝利チーム（チーム{0}）"
@@ -2007,6 +2127,14 @@ msgstr "リクエストを取り消す"
 #: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "取り消し中..."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "女子ダブルス。"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
@@ -2023,6 +2151,14 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "参加済み"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "このセッションのキャンセル待ちに登録されていません。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "キャンセル待ちに登録されています。"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:342
 msgid ""
@@ -2057,6 +2193,15 @@ msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."
 msgstr "DUPRレーティングはここで使用されなくなり、自己評価の選択に戻ります。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "自動参加をオンにする前に、PlayByPointアカウントの確認が必要です。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "先にPlayByPointアカウントを再連携してください。"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -2347,43 +2492,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "あなたの参加登録は管理者の承認待ちです"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "このゲームはサークルのプレーキューで成立しました。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "ミックスダブルス：男性2人と女性2人。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子ダブルス。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "女子ダブルス。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日時未定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "プレーキュー"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "ミックス"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"

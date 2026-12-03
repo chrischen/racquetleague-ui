@@ -189,7 +189,7 @@ msgstr "แมทช์ถูกจัดตามทักษะโดยผส
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "ผสม"
+msgstr "คู่ผสม"
 
 #: src/components/organisms/SelectMatch.re.mjs:59
 msgid "no players yet"

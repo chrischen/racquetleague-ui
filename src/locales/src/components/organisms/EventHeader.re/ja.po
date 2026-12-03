@@ -57,7 +57,11 @@ msgstr "キャンセル"
 msgid "Date TBD"
 msgstr "日程未定"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "日時未定"
+
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "イベントタグ: {tag}"
 
@@ -77,6 +81,22 @@ msgstr "初中級以上"
 msgid "Matches will be submitted to DUPR."
 msgstr "試合結果はDUPRに提出されます。"
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子ダブルス。"
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "ミックス"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "ミックスダブルス：男性2人と女性2人。"
+
 #: src/components/atoms/EventTag.re.mjs:44
 msgid "No restriction on skill level. Open to all players."
 msgstr "スキルレベルに制限なし。すべてのプレイヤーに開放。"
@@ -85,8 +105,12 @@ msgstr "スキルレベルに制限なし。すべてのプレイヤーに開放
 msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
 msgstr "DUPR+会員のみ参加できます。試合結果はDUPRに送信されます。"
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "プレーキュー"
+
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr "非公開"
 
@@ -94,16 +118,16 @@ msgstr "非公開"
 msgid "Professional players"
 msgstr "プロプレイヤー"
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr "レーティング戦"
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr "レクリエーション"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "競技レーティングやDUPRに提出されないレクリエーショナルプレイ。"
@@ -120,11 +144,19 @@ msgstr "技術向上に焦点を当てたスキル練習とドリル"
 msgid "sync calendar"
 msgstr "カレンダー同期"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
+
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
 msgstr "このイベントは非公開です。主催者の許可なく共有しないでください。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "このゲームはサークルのプレーキューで成立しました。"
 
 #: src/components/organisms/EventHeader.re.mjs:221
 msgid "Time TBD"
@@ -142,46 +174,14 @@ msgstr "不明な場所"
 msgid "Upper intermediate and above"
 msgstr "中上級以上"
 
-#: src/components/organisms/EventHeader.re.mjs:56
-#~ msgid "{0} hours and {1} minutes"
-#~ msgstr "{0}時間{1}分"
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "女子"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "このゲームはサークルのプレーキューで成立しました。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "プレーヤー同士で決めるまで、日時は仮のものです。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "ミックスダブルス：男性2人と女性2人。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子ダブルス。"
-
-#: src/components/atoms/EventTag.re.mjs
+#: src/components/atoms/EventTag.re.mjs:66
 msgid "Women's doubles."
 msgstr "女子ダブルス。"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日時未定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "プレーキュー"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "ミックス"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"
+#: src/components/organisms/EventHeader.re.mjs:56
+#~ msgid "{0} hours and {1} minutes"
+#~ msgstr "{0}時間{1}分"

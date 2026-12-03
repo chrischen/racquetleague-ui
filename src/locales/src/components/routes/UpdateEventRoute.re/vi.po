@@ -861,6 +861,10 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "Create Event"
 #~ msgstr "Tạo sự kiện"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Date to be confirmed"
+#~ msgstr "Chờ xác nhận ngày"
+
 #: src/components/molecules/ClockRangePicker.re.mjs:452
 #~ msgid "daytime"
 #~ msgstr "ban ngày"
@@ -932,9 +936,25 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "Max RSVPs (optional)"
 #~ msgstr "RSVP tối đa (tùy chọn)"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's"
+#~ msgstr "Nam"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Men's doubles."
+#~ msgstr "Đôi nam."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:990
 #~ msgid "Minimum rating (optional)"
 #~ msgstr "Xếp hạng tối thiểu (tùy chọn)"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed"
+#~ msgstr "Đôi nam nữ"
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "Đôi nam nữ: hai nam và hai nữ."
 
 #: src/components/molecules/ClockRangePicker.re.mjs:503
 #~ msgid "Move start and end to daytime hours"
@@ -964,6 +984,10 @@ msgstr "Không có tài khoản Stripe"
 #~ msgstr ""
 #~ "Chỉ thành viên DUPR+ mới có thể tham gia. Kết quả trận đấu sẽ được gửi "
 #~ "lên DUPR."
+
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "Hàng chờ"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:834
 #~ msgid "Price"
@@ -997,6 +1021,10 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "start time"
 #~ msgstr "giờ bắt đầu"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:785
 #~ msgid ""
 #~ "The participation fee is charged automatically and transferred to your "
@@ -1016,6 +1044,10 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "This event is private"
 #~ msgstr "Sự kiện này ở chế độ riêng tư"
 
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
+
 #: src/components/organisms/CreateLocationEventForm.re.mjs:773
 #~ msgid "With Stripe"
 #~ msgstr "Với Stripe"
@@ -1024,42 +1056,10 @@ msgstr "Không có tài khoản Stripe"
 #~ msgid "Without Stripe"
 #~ msgstr "Không có Stripe"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "Trận này được tạo từ hàng chờ của câu lạc bộ."
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's"
+#~ msgstr "Nữ"
 
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "Ngày chỉ là tạm thời cho đến khi người chơi thống nhất thời gian."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Đôi nam nữ: hai nam và hai nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Đôi nam."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Đôi nữ."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Chờ xác nhận ngày"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Hàng chờ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Đôi nam nữ"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Nam"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Nữ"
+#: src/components/atoms/EventTag.re.mjs:
+#~ msgid "Women's doubles."
+#~ msgstr "Đôi nữ."

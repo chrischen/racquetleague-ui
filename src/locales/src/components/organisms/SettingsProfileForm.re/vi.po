@@ -21,7 +21,7 @@ msgstr "\\\"Thêm vào Màn hình chính\\\""
 msgid "Account email"
 msgstr "Email tài khoản"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:337
+#: src/components/organisms/SettingsProfileForm.re.mjs:339
 msgid "Active"
 msgstr "Đang hoạt động"
 
@@ -41,11 +41,15 @@ msgstr "Thêm vào Màn hình chính để bật thông báo"
 msgid "Advanced"
 msgstr "Nâng cao"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "một sự kiện"
+
 #: src/components/organisms/InviteSuggestionsCard.re.mjs:143
 msgid "Anyone"
 msgstr "Mọi người"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:376
+#: src/components/organisms/SettingsProfileForm.re.mjs:378
 msgid ""
 "Attendees of your paid events save a card when they RSVP; nothing is charged "
 "up front. From an event's RSVP list you can charge one attendee or everyone, "
@@ -55,7 +59,7 @@ msgstr ""
 "khoản nào bị trừ trước. Từ danh sách RSVP của sự kiện, bạn có thể thu tiền "
 "một người hoặc tất cả, và tiền sẽ vào tài khoản này."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:370
+#: src/components/organisms/SettingsProfileForm.re.mjs:372
 msgid ""
 "Attendees of your paid events still save a card when they RSVP, but it can't "
 "be charged, so you collect the fee at the event. Connect a Stripe account to "
@@ -66,9 +70,13 @@ msgstr ""
 "khoản Stripe để thu tiền từ thẻ đã lưu trong danh sách RSVP và nhận tiền tại "
 "đây."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:430
+#: src/components/organisms/SettingsProfileForm.re.mjs:432
 msgid "Australia"
 msgstr "Úc"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "Tự động tham gia đang bật cho các buổi này:"
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:406
 msgid "Awaiting confirmation"
@@ -78,7 +86,7 @@ msgstr "Đang chờ xác nhận"
 msgid "Beginner"
 msgstr "Người mới bắt đầu"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:568
+#: src/components/organisms/SettingsProfileForm.re.mjs:570
 msgid "Biography"
 msgstr "Tiểu sử"
 
@@ -100,7 +108,7 @@ msgstr ""
 "khi chúng được gửi từ một trong các địa chỉ này. Hãy thêm các địa chỉ khác "
 "mà bạn nhận email xác nhận đặt chỗ."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:434
+#: src/components/organisms/SettingsProfileForm.re.mjs:436
 msgid "Canada"
 msgstr "Canada"
 
@@ -114,6 +122,14 @@ msgstr "Hủy"
 msgid "Change"
 msgstr "Thay đổi"
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "Đổi mật khẩu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
 msgstr "Hoàn toàn mới bắt đầu"
@@ -126,11 +142,11 @@ msgstr "Xác nhận"
 msgid "Confirmed"
 msgstr "Đã xác nhận"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:399
+#: src/components/organisms/SettingsProfileForm.re.mjs:401
 msgid "Connect Stripe account"
 msgstr "Kết nối tài khoản Stripe"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:395
+#: src/components/organisms/SettingsProfileForm.re.mjs:397
 msgid "Connecting..."
 msgstr "Đang kết nối..."
 
@@ -144,7 +160,7 @@ msgstr "Không kết nối được DUPR. Vui lòng thử lại sau giây lát."
 msgid "Couldn't save your choice. Please try again."
 msgstr "Không lưu được. Vui lòng thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:415
+#: src/components/organisms/SettingsProfileForm.re.mjs:417
 msgid "Country"
 msgstr "Quốc gia"
 
@@ -164,11 +180,11 @@ msgstr "Ngắt liên kết DUPR"
 msgid "Disconnect DUPR?"
 msgstr "Ngắt liên kết DUPR?"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:503
+#: src/components/organisms/SettingsProfileForm.re.mjs:505
 msgid "Display Name"
 msgstr "Tên hiển thị"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:520
+#: src/components/organisms/SettingsProfileForm.re.mjs:522
 msgid "Doe John"
 msgstr "Doe John"
 
@@ -228,27 +244,31 @@ msgstr ""
 msgid "Enable notifications"
 msgstr "Bật thông báo"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "Nhập mật khẩu PlayByPoint của bạn."
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Estimated DUPR"
 msgstr "DUPR ước tính"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:542
+#: src/components/organisms/SettingsProfileForm.re.mjs:544
 msgid "Female"
 msgstr "Nữ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:516
+#: src/components/organisms/SettingsProfileForm.re.mjs:518
 msgid "Full name"
 msgstr "Họ và tên"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:531
+#: src/components/organisms/SettingsProfileForm.re.mjs:533
 msgid "Gender"
 msgstr "Giới tính"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:446
+#: src/components/organisms/SettingsProfileForm.re.mjs:448
 msgid "Hong Kong"
 msgstr "Hồng Kông"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:507
+#: src/components/organisms/SettingsProfileForm.re.mjs:509
 msgid "How you appear to other players"
 msgstr "Tên hiển thị với người chơi khác"
 
@@ -268,17 +288,39 @@ msgstr "Trung cấp+"
 msgid "Invite suggestions"
 msgstr "Gợi ý mời"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:422
+#: src/components/organisms/SettingsProfileForm.re.mjs:424
 msgid "Japan"
 msgstr "Nhật Bản"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr "Đồng bộ lần cuối"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:583
+#: src/components/organisms/SettingsProfileForm.re.mjs:585
 msgid "Level"
 msgstr "Trình độ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "Liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "Liên kết lại"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"Liên kết tài khoản PlayByPoint bạn dùng để đặt chỗ ở Picklr Tokyo Toyosu. "
+"pkuru sẽ đăng nhập thay bạn để đưa lịch đặt, chương trình và danh sách chờ "
+"trên Picklr vào sự kiện của bạn, và có thể nhận chỗ cho bạn trong các danh "
+"sách chờ bạn chọn khi Picklr gửi email báo có chỗ trống, nếu buổi đó miễn "
+"phí với gói thành viên của bạn."
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -289,12 +331,25 @@ msgstr ""
 "kết, điểm này sẽ thay cho điểm tự đánh giá của bạn."
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr "Đã liên kết"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:312
 msgid "Linking"
 msgstr "Đang liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr ""
+"Tính năng liên kết đã bị tắt cho tài khoản này. Hãy liên hệ với chúng tôi "
+"nếu bạn cho rằng đây là nhầm lẫn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "Hiện chưa thể liên kết PlayByPoint."
 
 #: src/components/organisms/DuprConnectCard.re.mjs:435
 msgid "Linking your account…"
@@ -313,7 +368,7 @@ msgstr "Đang tải..."
 msgid "Log in with DUPR"
 msgstr "Đăng nhập bằng DUPR"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:538
+#: src/components/organisms/SettingsProfileForm.re.mjs:540
 msgid "Male"
 msgstr "Nam"
 
@@ -326,7 +381,7 @@ msgstr "name@example.com"
 msgid "New account email"
 msgstr "Email tài khoản mới"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:357
+#: src/components/organisms/SettingsProfileForm.re.mjs:359
 msgid "No Stripe account is connected."
 msgstr "Chưa có tài khoản Stripe nào được kết nối."
 
@@ -334,7 +389,7 @@ msgstr "Chưa có tài khoản Stripe nào được kết nối."
 msgid "Nobody"
 msgstr "Không ai"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:331
+#: src/components/organisms/SettingsProfileForm.re.mjs:333
 msgid "Not connected"
 msgstr "Chưa kết nối"
 
@@ -343,7 +398,7 @@ msgstr "Chưa kết nối"
 msgid "Not linked"
 msgstr "Chưa liên kết"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:648
+#: src/components/organisms/SettingsProfileForm.re.mjs:650
 msgid "Notifications"
 msgstr "Thông báo"
 
@@ -373,13 +428,42 @@ msgstr ""
 msgid "Open the app from your Home Screen and enable notifications"
 msgstr "Mở ứng dụng từ Màn hình chính và bật thông báo"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:334
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "Mật khẩu"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "Cần mật khẩu"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:336
 msgid "Pending"
 msgstr "Đang chờ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "pkuru"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint không chấp nhận mật khẩu của bạn nên việc đồng bộ và tự động "
+"tham gia đã dừng. Nhập mật khẩu hiện tại để liên kết lại."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "Email PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "Mật khẩu PlayByPoint"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -398,7 +482,7 @@ msgstr ""
 "Thông báo đẩy đã bị chặn. Kiểm tra cài đặt thông báo trên trình duyệt hoặc "
 "thiết bị cho trang này, rồi thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:656
+#: src/components/organisms/SettingsProfileForm.re.mjs:658
 msgid "Receive push notifications for event reminders and updates."
 msgstr "Nhận thông báo đẩy về nhắc nhở và cập nhật sự kiện."
 
@@ -418,11 +502,15 @@ msgstr "Xóa email nhận này?"
 msgid "Resend"
 msgstr "Gửi lại"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:402
+#: src/components/organisms/SettingsProfileForm.re.mjs:404
 msgid "Resume onboarding"
 msgstr "Tiếp tục đăng ký"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:634
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "Lưu"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:636
 msgid "Save profile"
 msgstr "Lưu hồ sơ"
 
@@ -446,7 +534,11 @@ msgstr ""
 "Đăng nhập DUPR để liên kết tài khoản. Chúng tôi chỉ lưu DUPR ID và điểm của "
 "bạn — không bao giờ lưu mật khẩu DUPR."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:442
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "Đang đăng nhập PlayByPoint để kiểm tra thông tin của bạn…"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:444
 msgid "Singapore"
 msgstr "Singapore"
 
@@ -454,24 +546,30 @@ msgstr "Singapore"
 msgid "singles"
 msgstr "đơn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:523
+#: src/components/organisms/SettingsProfileForm.re.mjs:525
 msgid "Some events require your legal name as shown on an ID card."
 msgstr "Một số sự kiện yêu cầu tên hợp pháp của bạn như trên thẻ căn cước."
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:164
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:171
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
 msgid "Something went wrong. Please try again."
 msgstr "Đã xảy ra lỗi. Vui lòng thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:454
+#: src/components/organisms/SettingsProfileForm.re.mjs:456
 msgid "South Korea"
 msgstr "Hàn Quốc"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:690
+#: src/components/organisms/SettingsProfileForm.re.mjs:700
 msgid "Stripe Connect"
 msgstr "Stripe Connect"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:450
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "Đồng bộ ngay"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:452
 msgid "Taiwan"
 msgstr "Đài Loan"
 
@@ -479,11 +577,11 @@ msgstr "Đài Loan"
 msgid "Tap the Share button"
 msgstr "Nhấn nút Chia sẻ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:574
+#: src/components/organisms/SettingsProfileForm.re.mjs:576
 msgid "tell us a little about yourself"
 msgstr "hãy cho chúng tôi biết một chút về bản thân bạn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:572
+#: src/components/organisms/SettingsProfileForm.re.mjs:574
 msgid "Tell us a little about yourself..."
 msgstr "Hãy cho chúng tôi biết một chút về bạn..."
 
@@ -492,6 +590,7 @@ msgid "That address isn't on your account any more."
 msgstr "Địa chỉ đó không còn trong tài khoản của bạn."
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:152
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
 msgid "That doesn't look like an email address."
 msgstr "Đây có vẻ không phải là địa chỉ email."
 
@@ -507,19 +606,35 @@ msgstr "Phiên đăng nhập DUPR đã hết hạn. Vui lòng thử lại."
 msgid "That's already your account email."
 msgstr "Đó đã là email tài khoản của bạn."
 
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "Bạn đã thử quá nhiều lần. Vui lòng đợi một giờ rồi thử lại."
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:156
 msgid "Too many emails sent. Please wait a minute and try again."
 msgstr "Đã gửi quá nhiều email. Vui lòng đợi một chút rồi thử lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:438
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "Đã tắt"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:440
 msgid "United Kingdom"
 msgstr "Anh"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:426
+#: src/components/organisms/SettingsProfileForm.re.mjs:428
 msgid "United States"
 msgstr "Mỹ"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:373
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "Hủy liên kết"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "Hủy liên kết PlayByPoint?"
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:375
 msgid ""
 "Until onboarding is complete, your paid events run on the platform account: "
 "attendees save a card when they RSVP, but you can't charge it. Collect the "
@@ -596,7 +711,33 @@ msgstr ""
 "Điểm DUPR của bạn sẽ không còn được dùng tại đây và mục tự đánh giá sẽ trở "
 "lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:605
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"Mật khẩu và phiên đăng nhập của bạn sẽ bị xóa, tự động tham gia sẽ dừng. Các "
+"sự kiện đã đồng bộ vẫn ở trong danh sách của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"Mật khẩu của bạn được mã hóa trước khi lưu và chỉ dịch vụ đồng bộ của pkuru "
+"mới đọc được. PlayByPoint không hỗ trợ chính thức tính năng này nên Picklr "
+"có thể chặn. Bạn có thể hủy liên kết bất cứ lúc nào."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Lịch Picklr của bạn sẽ sớm xuất hiện trong sự kiện của bạn."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Bạn cần liên kết lại tài khoản PlayByPoint trước."
+
+#: src/components/organisms/SettingsProfileForm.re.mjs:607
 msgid ""
 "Your rating comes from DUPR. Disconnect DUPR below to set your own level "
 "again."
@@ -604,16 +745,16 @@ msgstr ""
 "Trình độ của bạn được lấy từ DUPR. Hãy ngắt kết nối DUPR bên dưới để tự đặt "
 "trình độ của bạn lại."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:620
+#: src/components/organisms/SettingsProfileForm.re.mjs:622
 msgid "Your self-reported skill level"
 msgstr "Trình độ kỹ năng tự đánh giá của bạn"
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:360
+#: src/components/organisms/SettingsProfileForm.re.mjs:362
 msgid "Your Stripe account is connected, but onboarding isn't complete yet."
 msgstr ""
 "Tài khoản Stripe của bạn đã được kết nối, nhưng chưa hoàn tất thiết lập."
 
-#: src/components/organisms/SettingsProfileForm.re.mjs:363
+#: src/components/organisms/SettingsProfileForm.re.mjs:365
 msgid "Your Stripe account is connected."
 msgstr "Tài khoản Stripe của bạn đã được kết nối."
 

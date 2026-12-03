@@ -13,17 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/LicencesPage.re.mjs:230
-#~ msgid "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here."
-#~ msgstr "Apple 的框架（Core ML、AVFoundation、App Attest）屬於 iOS 的一部分，故未列於此。"
-
 #: src/components/pages/LicencesPage.re.mjs:122
 msgid "Ball detector"
 msgstr "球體偵測器"
-
-#: src/components/pages/LicencesPage.re.mjs:90
-#~ msgid "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage."
-#~ msgstr "以 BlurBall（MIT 授權）為基礎建構，其又以 HRNet（MIT 授權）為基礎，並以我們自行標註的匹克球影像進行微調。"
 
 #: src/components/pages/LicencesPage.re.mjs:137
 msgid "Court detector"
@@ -32,10 +24,6 @@ msgstr "場地偵測器"
 #: src/components/pages/LicencesPage.re.mjs:192
 msgid "Every notice, with its licence text"
 msgstr "所有聲明及其授權條款全文"
-
-#: src/components/pages/LicencesPage.re.mjs:235
-#~ msgid "Every package, with its version and licence text"
-#~ msgstr "所有套件及其版本與授權條款全文"
 
 #: src/components/pages/LicencesPage.re.mjs:143
 msgid "Its training data includes these Roboflow Universe datasets, under"
@@ -46,32 +34,25 @@ msgid "Its weights are converted to Core ML."
 msgstr "其權重已轉換為 Core ML 格式。"
 
 #: src/components/pages/LicencesPage.re.mjs:175
-msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
-msgstr "Mediabunny 與 UniFFI 未經修改使用，採用 Mozilla Public License 2.0 授權。其原始碼可從各自的儲存庫取得："
-
-#: src/components/pages/LicencesPage.re.mjs:227
-#~ msgid "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below."
-#~ msgstr "Mediabunny 與 UniFFI 均未經修改使用。Mozilla Public License 2.0 要求提供其原始碼：原始碼可於上述儲存庫取得，版本如下所列。"
+msgid ""
+"Mediabunny and UniFFI are used unmodified, under the Mozilla Public License "
+"2.0. Their source code is available from their repositories:"
+msgstr ""
+"Mediabunny 與 UniFFI 未經修改使用，採用 Mozilla Public License 2.0 授權。其原"
+"始碼可從各自的儲存庫取得："
 
 #: src/components/pages/LicencesPage.re.mjs:117
 msgid "Models"
 msgstr "模型"
 
-#: src/components/pages/LicencesPage.re.mjs:82
-#~ msgid "Models and training data"
-#~ msgstr "模型與訓練資料"
-
-#: src/components/pages/LicencesPage.re.mjs:134
-#~ msgid "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:"
-#~ msgstr "我們自行開發的場地關鍵點偵測器，採用 torchvision ResNet 主幹（BSD 3-Clause 授權），並自其 ImageNet 權重開始訓練。其訓練資料包含以下 Roboflow Universe 資料集（依 CC BY 4.0 授權）；這些資料集的影像均未隨應用程式一併提供："
-
 #: src/components/pages/LicencesPage.re.mjs:114
-msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
-msgstr "Pickle Tails 依各自授權條款包含下列第三方模型與軟體。所有授權條款全文皆收錄於本頁末尾的 NOTICES.txt。"
-
-#: src/components/pages/LicencesPage.re.mjs:79
-#~ msgid "Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences."
-#~ msgstr "Pickle Tails 以開放原始碼軟體建構，並使用以開放授權資料訓練的模型。本頁面列出其名稱與授權條款。"
+msgid ""
+"Pickle Tails includes the third-party models and software below, under their "
+"licences. Every licence's full text is in NOTICES.txt, at the end of this "
+"page."
+msgstr ""
+"Pickle Tails 依各自授權條款包含下列第三方模型與軟體。所有授權條款全文皆收錄於"
+"本頁末尾的 NOTICES.txt。"
 
 #: src/components/pages/LicencesPage.re.mjs:107
 #: src/components/pages/LicencesPage.re.mjs:111
@@ -82,18 +63,80 @@ msgstr "Pickle Tails 第三方聲明"
 msgid "Player detector"
 msgstr "球員偵測器"
 
-#: src/components/pages/LicencesPage.re.mjs:112
-#~ msgid "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0)."
-#~ msgstr "採用 OpenMMLab MMDetection 的 RTMDet-Ins 及其 COCO 訓練權重（Apache License 2.0；COCO 標註採 CC BY 4.0）。"
-
 #: src/components/pages/LicencesPage.re.mjs:168
 msgid "Software"
 msgstr "軟體"
 
-#: src/components/pages/LicencesPage.re.mjs:185
-#~ msgid "The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:"
-#~ msgstr "本應用程式是以 Tauri 外殼包覆網頁介面，追蹤器以 Rust 撰寫。主要組成如下："
-
 #: src/components/pages/LicencesPage.re.mjs:171
-msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgid ""
+"The open-source packages in the app, with their versions and licences, are "
+"listed in NOTICES.txt."
 msgstr "App 中使用的開放原始碼套件及其版本與授權條款，均列於 NOTICES.txt。"
+
+#: src/components/pages/LicencesPage.re.mjs:230
+#~ msgid ""
+#~ "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS "
+#~ "and not listed here."
+#~ msgstr ""
+#~ "Apple 的框架（Core ML、AVFoundation、App Attest）屬於 iOS 的一部分，故未列"
+#~ "於此。"
+
+#: src/components/pages/LicencesPage.re.mjs:90
+#~ msgid ""
+#~ "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and "
+#~ "fine-tuned on our own labelled pickleball footage."
+#~ msgstr ""
+#~ "以 BlurBall（MIT 授權）為基礎建構，其又以 HRNet（MIT 授權）為基礎，並以我"
+#~ "們自行標註的匹克球影像進行微調。"
+
+#: src/components/pages/LicencesPage.re.mjs:235
+#~ msgid "Every package, with its version and licence text"
+#~ msgstr "所有套件及其版本與授權條款全文"
+
+#: src/components/pages/LicencesPage.re.mjs:227
+#~ msgid ""
+#~ "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 "
+#~ "asks that their source code be available: it is, at the repositories "
+#~ "above, at the versions listed below."
+#~ msgstr ""
+#~ "Mediabunny 與 UniFFI 均未經修改使用。Mozilla Public License 2.0 要求提供其"
+#~ "原始碼：原始碼可於上述儲存庫取得，版本如下所列。"
+
+#: src/components/pages/LicencesPage.re.mjs:82
+#~ msgid "Models and training data"
+#~ msgstr "模型與訓練資料"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+#~ msgid ""
+#~ "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-"
+#~ "Clause License) started from its ImageNet weights. Its training data "
+#~ "includes these Roboflow Universe datasets, under CC BY 4.0; none of their "
+#~ "images ship in the app:"
+#~ msgstr ""
+#~ "我們自行開發的場地關鍵點偵測器，採用 torchvision ResNet 主幹（BSD 3-"
+#~ "Clause 授權），並自其 ImageNet 權重開始訓練。其訓練資料包含以下 Roboflow "
+#~ "Universe 資料集（依 CC BY 4.0 授權）；這些資料集的影像均未隨應用程式一併提"
+#~ "供："
+
+#: src/components/pages/LicencesPage.re.mjs:79
+#~ msgid ""
+#~ "Pickle Tails is built with open-source software and with models trained "
+#~ "on openly licensed data. This page credits them and names their licences."
+#~ msgstr ""
+#~ "Pickle Tails 以開放原始碼軟體建構，並使用以開放授權資料訓練的模型。本頁面"
+#~ "列出其名稱與授權條款。"
+
+#: src/components/pages/LicencesPage.re.mjs:112
+#~ msgid ""
+#~ "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights "
+#~ "(Apache License 2.0; COCO annotations CC BY 4.0)."
+#~ msgstr ""
+#~ "採用 OpenMMLab MMDetection 的 RTMDet-Ins 及其 COCO 訓練權重（Apache "
+#~ "License 2.0；COCO 標註採 CC BY 4.0）。"
+
+#: src/components/pages/LicencesPage.re.mjs:185
+#~ msgid ""
+#~ "The app is a Tauri shell around a web interface, with a tracker written "
+#~ "in Rust. The main pieces:"
+#~ msgstr ""
+#~ "本應用程式是以 Tauri 外殼包覆網頁介面，追蹤器以 Rust 撰寫。主要組成如下："

@@ -114,7 +114,7 @@ msgstr "訊息"
 msgid "Move to Pending List"
 msgstr "移至待審核名單"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "找不到球員"
 

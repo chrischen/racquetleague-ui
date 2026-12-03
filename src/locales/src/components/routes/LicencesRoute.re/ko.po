@@ -13,17 +13,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/LicencesPage.re.mjs:230
-#~ msgid "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS and not listed here."
-#~ msgstr "Apple의 프레임워크(Core ML, AVFoundation, App Attest)는 iOS의 일부이므로 여기에 표시하지 않습니다."
-
 #: src/components/pages/LicencesPage.re.mjs:122
 msgid "Ball detector"
 msgstr "공 감지기"
-
-#: src/components/pages/LicencesPage.re.mjs:90
-#~ msgid "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and fine-tuned on our own labelled pickleball footage."
-#~ msgstr "BlurBall(MIT 라이선스)을 기반으로 하며, BlurBall은 HRNet(MIT 라이선스)을 기반으로 합니다. 자체 라벨링한 피클볼 영상으로 미세 조정했습니다."
 
 #: src/components/pages/LicencesPage.re.mjs:137
 msgid "Court detector"
@@ -33,45 +25,35 @@ msgstr "코트 감지기"
 msgid "Every notice, with its licence text"
 msgstr "모든 고지 및 라이선스 전문"
 
-#: src/components/pages/LicencesPage.re.mjs:235
-#~ msgid "Every package, with its version and licence text"
-#~ msgstr "모든 패키지의 버전 및 라이선스 전문"
-
 #: src/components/pages/LicencesPage.re.mjs:143
 msgid "Its training data includes these Roboflow Universe datasets, under"
-msgstr "학습 데이터에는 다음 Roboflow Universe 데이터셋이 포함되며, 적용 라이선스:"
+msgstr ""
+"학습 데이터에는 다음 Roboflow Universe 데이터셋이 포함되며, 적용 라이선스:"
 
 #: src/components/pages/LicencesPage.re.mjs:134
 msgid "Its weights are converted to Core ML."
 msgstr "가중치는 Core ML로 변환되어 있습니다."
 
 #: src/components/pages/LicencesPage.re.mjs:175
-msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
-msgstr "Mediabunny와 UniFFI는 수정 없이 Mozilla Public License 2.0에 따라 사용됩니다. 소스 코드는 각 저장소에서 받을 수 있습니다:"
-
-#: src/components/pages/LicencesPage.re.mjs:227
-#~ msgid "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 asks that their source code be available: it is, at the repositories above, at the versions listed below."
-#~ msgstr "Mediabunny와 UniFFI는 수정 없이 사용합니다. Mozilla Public License 2.0은 소스 코드 공개를 요구하며, 위 저장소에서 아래에 표시된 버전으로 확인할 수 있습니다."
+msgid ""
+"Mediabunny and UniFFI are used unmodified, under the Mozilla Public License "
+"2.0. Their source code is available from their repositories:"
+msgstr ""
+"Mediabunny와 UniFFI는 수정 없이 Mozilla Public License 2.0에 따라 사용됩니"
+"다. 소스 코드는 각 저장소에서 받을 수 있습니다:"
 
 #: src/components/pages/LicencesPage.re.mjs:117
 msgid "Models"
 msgstr "모델"
 
-#: src/components/pages/LicencesPage.re.mjs:82
-#~ msgid "Models and training data"
-#~ msgstr "모델 및 학습 데이터"
-
-#: src/components/pages/LicencesPage.re.mjs:134
-#~ msgid "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-Clause License) started from its ImageNet weights. Its training data includes these Roboflow Universe datasets, under CC BY 4.0; none of their images ship in the app:"
-#~ msgstr "자체 개발한 코트 키포인트 감지기로, torchvision ResNet 백본(BSD 3-Clause 라이선스)의 ImageNet 가중치에서 시작했습니다. 학습 데이터에는 CC BY 4.0으로 제공되는 다음 Roboflow Universe 데이터셋이 포함되며, 해당 이미지는 앱에 포함되지 않습니다:"
-
 #: src/components/pages/LicencesPage.re.mjs:114
-msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
-msgstr "Pickle Tails에는 아래의 제3자 모델과 소프트웨어가 각 라이선스에 따라 포함되어 있습니다. 모든 라이선스 전문은 이 페이지 끝의 NOTICES.txt에 있습니다."
-
-#: src/components/pages/LicencesPage.re.mjs:79
-#~ msgid "Pickle Tails is built with open-source software and with models trained on openly licensed data. This page credits them and names their licences."
-#~ msgstr "Pickle Tails는 오픈소스 소프트웨어와 공개 라이선스 데이터로 학습한 모델로 만들어졌습니다. 이 페이지에서 해당 프로젝트와 라이선스를 밝힙니다."
+msgid ""
+"Pickle Tails includes the third-party models and software below, under their "
+"licences. Every licence's full text is in NOTICES.txt, at the end of this "
+"page."
+msgstr ""
+"Pickle Tails에는 아래의 제3자 모델과 소프트웨어가 각 라이선스에 따라 포함되"
+"어 있습니다. 모든 라이선스 전문은 이 페이지 끝의 NOTICES.txt에 있습니다."
 
 #: src/components/pages/LicencesPage.re.mjs:107
 #: src/components/pages/LicencesPage.re.mjs:111
@@ -82,18 +64,84 @@ msgstr "Pickle Tails 제3자 고지"
 msgid "Player detector"
 msgstr "선수 감지기"
 
-#: src/components/pages/LicencesPage.re.mjs:112
-#~ msgid "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights (Apache License 2.0; COCO annotations CC BY 4.0)."
-#~ msgstr "OpenMMLab MMDetection의 RTMDet-Ins 및 COCO로 학습된 가중치(Apache License 2.0, COCO 주석은 CC BY 4.0)."
-
 #: src/components/pages/LicencesPage.re.mjs:168
 msgid "Software"
 msgstr "소프트웨어"
 
-#: src/components/pages/LicencesPage.re.mjs:185
-#~ msgid "The app is a Tauri shell around a web interface, with a tracker written in Rust. The main pieces:"
-#~ msgstr "이 앱은 웹 인터페이스를 감싼 Tauri 셸이며, 트래커는 Rust로 작성되었습니다. 주요 구성 요소는 다음과 같습니다:"
-
 #: src/components/pages/LicencesPage.re.mjs:171
-msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
-msgstr "앱에 포함된 오픈 소스 패키지와 그 버전 및 라이선스는 NOTICES.txt에 나와 있습니다."
+msgid ""
+"The open-source packages in the app, with their versions and licences, are "
+"listed in NOTICES.txt."
+msgstr ""
+"앱에 포함된 오픈 소스 패키지와 그 버전 및 라이선스는 NOTICES.txt에 나와 있습"
+"니다."
+
+#: src/components/pages/LicencesPage.re.mjs:230
+#~ msgid ""
+#~ "Apple's frameworks (Core ML, AVFoundation, App Attest) are part of iOS "
+#~ "and not listed here."
+#~ msgstr ""
+#~ "Apple의 프레임워크(Core ML, AVFoundation, App Attest)는 iOS의 일부이므로 "
+#~ "여기에 표시하지 않습니다."
+
+#: src/components/pages/LicencesPage.re.mjs:90
+#~ msgid ""
+#~ "Built on BlurBall (MIT License), which builds on HRNet (MIT License), and "
+#~ "fine-tuned on our own labelled pickleball footage."
+#~ msgstr ""
+#~ "BlurBall(MIT 라이선스)을 기반으로 하며, BlurBall은 HRNet(MIT 라이선스)을 "
+#~ "기반으로 합니다. 자체 라벨링한 피클볼 영상으로 미세 조정했습니다."
+
+#: src/components/pages/LicencesPage.re.mjs:235
+#~ msgid "Every package, with its version and licence text"
+#~ msgstr "모든 패키지의 버전 및 라이선스 전문"
+
+#: src/components/pages/LicencesPage.re.mjs:227
+#~ msgid ""
+#~ "Mediabunny and UniFFI are used unmodified. The Mozilla Public License 2.0 "
+#~ "asks that their source code be available: it is, at the repositories "
+#~ "above, at the versions listed below."
+#~ msgstr ""
+#~ "Mediabunny와 UniFFI는 수정 없이 사용합니다. Mozilla Public License 2.0은 "
+#~ "소스 코드 공개를 요구하며, 위 저장소에서 아래에 표시된 버전으로 확인할 수 "
+#~ "있습니다."
+
+#: src/components/pages/LicencesPage.re.mjs:82
+#~ msgid "Models and training data"
+#~ msgstr "모델 및 학습 데이터"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+#~ msgid ""
+#~ "Our own court keypoint detector, on a torchvision ResNet backbone (BSD 3-"
+#~ "Clause License) started from its ImageNet weights. Its training data "
+#~ "includes these Roboflow Universe datasets, under CC BY 4.0; none of their "
+#~ "images ship in the app:"
+#~ msgstr ""
+#~ "자체 개발한 코트 키포인트 감지기로, torchvision ResNet 백본(BSD 3-Clause "
+#~ "라이선스)의 ImageNet 가중치에서 시작했습니다. 학습 데이터에는 CC BY 4.0으"
+#~ "로 제공되는 다음 Roboflow Universe 데이터셋이 포함되며, 해당 이미지는 앱"
+#~ "에 포함되지 않습니다:"
+
+#: src/components/pages/LicencesPage.re.mjs:79
+#~ msgid ""
+#~ "Pickle Tails is built with open-source software and with models trained "
+#~ "on openly licensed data. This page credits them and names their licences."
+#~ msgstr ""
+#~ "Pickle Tails는 오픈소스 소프트웨어와 공개 라이선스 데이터로 학습한 모델로 "
+#~ "만들어졌습니다. 이 페이지에서 해당 프로젝트와 라이선스를 밝힙니다."
+
+#: src/components/pages/LicencesPage.re.mjs:112
+#~ msgid ""
+#~ "RTMDet-Ins from OpenMMLab's MMDetection, with its COCO-trained weights "
+#~ "(Apache License 2.0; COCO annotations CC BY 4.0)."
+#~ msgstr ""
+#~ "OpenMMLab MMDetection의 RTMDet-Ins 및 COCO로 학습된 가중치(Apache License "
+#~ "2.0, COCO 주석은 CC BY 4.0)."
+
+#: src/components/pages/LicencesPage.re.mjs:185
+#~ msgid ""
+#~ "The app is a Tauri shell around a web interface, with a tracker written "
+#~ "in Rust. The main pieces:"
+#~ msgstr ""
+#~ "이 앱은 웹 인터페이스를 감싼 Tauri 셸이며, 트래커는 Rust로 작성되었습니"
+#~ "다. 주요 구성 요소는 다음과 같습니다:"

@@ -35,7 +35,7 @@ msgstr "แมทช์ถูกจัดตามทักษะโดยผส
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "ผสม"
+msgstr "คู่ผสม"
 
 #: src/components/organisms/CompMatch.re.mjs:408
 msgid ""

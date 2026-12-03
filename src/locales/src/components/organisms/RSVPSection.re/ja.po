@@ -119,7 +119,7 @@ msgstr "メッセージ"
 msgid "Move to Pending List"
 msgstr "保留リストに移動"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "プレイヤーが見つかりません"
 

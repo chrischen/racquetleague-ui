@@ -90,7 +90,7 @@ msgstr "trận đấu"
 
 #: src/components/organisms/RoundSection.re.mjs:532
 msgid "Mixed"
-msgstr "Hỗn hợp"
+msgstr "Đôi nam nữ"
 
 #: src/components/organisms/RoundSection.re.mjs:536
 msgid "Mixed · {mixedOfTotal} of {courtTotal} courts"

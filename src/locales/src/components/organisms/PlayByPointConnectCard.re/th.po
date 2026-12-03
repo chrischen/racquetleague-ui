@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 18:03+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "กิจกรรม"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "เปิดเข้าร่วมอัตโนมัติสำหรับเซสชันเหล่านี้:"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:33
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "เปลี่ยนรหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:41
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "กรอกรหัสผ่าน PlayByPoint ของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:399
+msgid "Last synced"
+msgstr "ซิงค์ล่าสุด"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "เชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "เชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"เชื่อมต่อบัญชี PlayByPoint ที่คุณใช้จอง Picklr Tokyo Toyosu แล้ว pkuru "
+"จะลงชื่อเข้าใช้ในนามคุณเพื่อนำการจอง โปรแกรม และรายชื่อรอของ Picklr มาไว้ในกิจกรรมของคุณ "
+"และสามารถรับที่ว่างแทนคุณในรายชื่อรอที่คุณเลือกเมื่อ Picklr ส่งอีเมลแจ้งว่ามีที่ว่าง "
+"หากเซสชันนั้นฟรีสำหรับสมาชิกภาพของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:359
+msgid "Linked"
+msgstr "เชื่อมต่อแล้ว"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr "การเชื่อมต่อถูกปิดสำหรับบัญชีนี้ หากคิดว่าเป็นข้อผิดพลาด โปรดติดต่อเรา"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "ขณะนี้ยังไม่สามารถเชื่อมต่อ PlayByPoint ได้"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "ต้องใช้รหัสผ่าน"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint ไม่ยอมรับรหัสผ่านของคุณ การซิงค์และการเข้าร่วมอัตโนมัติจึงหยุดลง "
+"กรอกรหัสผ่านปัจจุบันเพื่อเชื่อมต่ออีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "อีเมล PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "รหัสผ่าน PlayByPoint"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
+msgid "Save"
+msgstr "บันทึก"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "กำลังลงชื่อเข้าใช้ PlayByPoint เพื่อตรวจสอบข้อมูลของคุณ…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:209
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:214
+msgid "Something went wrong. Please try again."
+msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "ซิงค์ตอนนี้"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:196
+msgid "That doesn't look like an email address."
+msgstr "ดูเหมือนไม่ใช่ที่อยู่อีเมล"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "ลองหลายครั้งเกินไป โปรดรอหนึ่งชั่วโมงแล้วลองอีกครั้ง"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "ปิดอยู่"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "ยกเลิกการเชื่อมต่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "ยกเลิกการเชื่อมต่อ PlayByPoint?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"รหัสผ่านและเซสชันของคุณจะถูกลบ และการเข้าร่วมอัตโนมัติจะหยุด "
+"กิจกรรมที่ซิงค์แล้วจะยังอยู่ในรายการของคุณ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"รหัสผ่านของคุณจะถูกเข้ารหัสก่อนจัดเก็บ และมีเพียงบริการซิงค์ของ pkuru เท่านั้นที่อ่านได้ "
+"PlayByPoint ไม่ได้รองรับการใช้งานนี้อย่างเป็นทางการ Picklr จึงอาจบล็อกได้ "
+"คุณยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "ตารางของคุณใน Picklr จะปรากฏในกิจกรรมของคุณในไม่ช้า"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:202
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "คุณต้องเชื่อมต่อบัญชี PlayByPoint อีกครั้งก่อน"

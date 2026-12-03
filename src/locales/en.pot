@@ -1019,9 +1019,10 @@ msgstr ""
 msgid "Analyzed {0} matches."
 msgstr ""
 
-#: src/components/organisms/CompMatch.re.mjs:344
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
 msgid "Competitive"
-msgstr ""
+msgstr "Competitive"
 
 #: src/components/organisms/CompMatch.re.mjs:339
 msgid "Competitive Plus"
@@ -1039,9 +1040,9 @@ msgstr ""
 msgid "Matches are arranged by skill while mixing strong and weak players."
 msgstr ""
 
-#: src/components/organisms/CompMatch.re.mjs:349
+#: src/components/atoms/EventTag.re.mjs:107
 msgid "Mixed"
-msgstr ""
+msgstr "Mixed"
 
 #: src/components/organisms/CompMatch.re.mjs:356
 msgid "Totally random teams."
@@ -1323,9 +1324,9 @@ msgstr ""
 msgid "Unique combination of matches."
 msgstr ""
 
-#: src/components/organisms/NavViewer.re.mjs:71
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
 msgid "Settings"
-msgstr ""
+msgstr "Settings"
 
 #: src/components/organisms/SeekingPartnerInput.re.mjs:36
 msgid "seeking a doubles partner"
@@ -1631,9 +1632,9 @@ msgstr ""
 msgid "Enter Score"
 msgstr ""
 
-#: src/components/organisms/SortableSubmitMatch.re.mjs:439
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:474
 msgid "Save"
-msgstr ""
+msgstr "Save"
 
 #: src/components/organisms/EventRsvps.re.mjs:123
 #: src/components/organisms/EventRsvps.re.mjs:124
@@ -2087,9 +2088,9 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
-#: src/components/pages/ClubMembersPage.re.mjs:359
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
 msgid "No members found"
-msgstr ""
+msgstr "No members found"
 
 #: src/components/pages/ClubMembersPage.re.mjs:334
 msgid "Pending"
@@ -3159,9 +3160,9 @@ msgstr ""
 msgid "Alex Johnson"
 msgstr ""
 
-#: src/components/organisms/AddGuestPlayersModal.re.mjs:57
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
 msgid "Close"
-msgstr ""
+msgstr "Close"
 
 #: src/components/organisms/AddGuestPlayersModal.re.mjs:84
 msgid "Enter each guest player's name on a new line"
@@ -4033,10 +4034,9 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: src/components/pkuru/PkEventRow.re.mjs:655
-#: src/components/pages/PkEventPage.re.mjs:565
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
 msgid "Rated"
-msgstr ""
+msgstr "Rated"
 
 #: src/components/organisms/ClubEventsList.re.mjs:209
 msgid "Saturday"
@@ -4215,10 +4215,9 @@ msgstr ""
 msgid "hr"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:361
-#: src/components/pages/PkEventPage.re.mjs:366
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
 msgid "min"
-msgstr ""
+msgstr "min"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:735
 msgid "1 hour before"
@@ -4837,13 +4836,15 @@ msgstr ""
 msgid "3 · What kind?"
 msgstr ""
 
-#: src/components/organisms/NewPlanModal.re.mjs:92
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
 msgid "Afternoon"
-msgstr ""
+msgstr "Afternoon"
 
-#: src/components/organisms/NewPlanModal.re.mjs:80
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
 msgid "Anytime"
-msgstr ""
+msgstr "Anytime"
 
 #: src/components/organisms/NewPlanModal.re.mjs:399
 msgid ""
@@ -4851,9 +4852,9 @@ msgid ""
 "rules."
 msgstr ""
 
-#: src/components/organisms/NewPlanModal.re.mjs:98
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
 msgid "Evening"
-msgstr ""
+msgstr "Evening"
 
 #: src/components/organisms/NewPlanModal.re.mjs:392
 msgid "Host an event"
@@ -4867,9 +4868,9 @@ msgstr ""
 msgid "Mark available"
 msgstr ""
 
-#: src/components/organisms/NewPlanModal.re.mjs:86
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
 msgid "Morning"
-msgstr ""
+msgstr "Morning"
 
 #: src/components/organisms/NewPlanModal.re.mjs:203
 msgid "New plan"
@@ -4943,9 +4944,9 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
-#: src/components/organisms/AvailabilityGrid.re.mjs:218
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
 msgid "When can you play?"
-msgstr ""
+msgstr "When can you play?"
 
 #: src/components/organisms/AvailabilityGrid.re.mjs:378
 msgid "Your availability"
@@ -6879,9 +6880,9 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: src/components/pages/ClubMembersPage.re.mjs:470
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
 msgid "Loading members..."
-msgstr ""
+msgstr "Loading members..."
 
 #: src/components/pages/ClubMembersPage.re.mjs:270
 msgid "Owner"
@@ -9883,9 +9884,9 @@ msgstr ""
 msgid "Join with saved card"
 msgstr ""
 
-#: src/components/organisms/EventStickyFooter.re.mjs:188
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
 msgid "Joining..."
-msgstr ""
+msgstr "Joining..."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:233
 msgid "Use a different card"
@@ -10950,10 +10951,9 @@ msgstr ""
 msgid "This browser has no WebUSB — use Chrome or Edge on this computer."
 msgstr ""
 
-#: src/components/organisms/Kiosk.re.mjs:1646
-#: src/components/organisms/Kiosk.re.mjs:1655
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
 msgid "Turn off"
-msgstr ""
+msgstr "Turn off"
 
 #: src/components/organisms/Kiosk.re.mjs:1642
 msgid "waiting for a card"
@@ -13518,6 +13518,1248 @@ msgstr ""
 
 #: src/components/pages/SupportPage.re.mjs:52
 msgid "What you need"
+msgstr ""
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "A spot opened. Accepting it for you…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "Auto-join is on: waiting for a spot to open."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "Auto-join stopped: Picklr no longer lists this session."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "Auto-join stopped."
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "Date to be confirmed"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "Link PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Men's doubles."
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Mixed doubles: two men and two women."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru accepted a spot for you on Picklr."
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "Play queue"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "The date is a placeholder until the players agree on a time."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "The session started before a spot opened."
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "This game was made by the club's play queue."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "This session has already started."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "Turn on auto-join"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "Women's"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Women's doubles."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "You're no longer on this session's waitlist."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "You're on the waitlist."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "Your PlayByPoint account needs to be linked again first."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count} waiting"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} players"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} ready"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "A party can be three players at most."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "A party of men and women plays mixed doubles."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "Add a player"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "Add time"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "All day"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "Choose a start and an end time for each day."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "Choose a time"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "Choose when you can play"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "Choose your queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "Club matchmaking"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "Club rating"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "Club rating · prefers DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "Competitive match"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "Competitive queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "Confirm details"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR doesn't allow your account to play rated matches."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR hasn't confirmed your account yet. Try again later."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "Everyone in your party must be a member of this club."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "Everyone in your party needs a linked DUPR account for DUPR matches."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "Find players to practice with"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "Find your next ranked match"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "Get repetitions and play time without rating pressure."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "h"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "It's no longer looking for players."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "Its event is dated tomorrow until you agree on a time."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "Join competitive"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "Join practice"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "Leave queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "Link DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "Link your DUPR account to queue for DUPR matches."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "Looking for players"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "Match me with the next suitable group; we'll agree on a time after."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "Matches at {needed} players, or after {wait}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "Needs a linked DUPR account in good standing."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "Open the event"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "or"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "Party of {members}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "Practice"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "Practice queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "Practice session"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "Prefer DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "Rated matches balanced around your club rating."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "Rating off"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "Rating on"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "Ready to queue"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "Search club members..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "Searching for a match"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "See the club's events"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "Select one or both"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "Set it in your profile"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "Set your gender in your profile to use the play queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "Sign in to use the play queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "Solo"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "Someone in your party hasn't set their gender in their profile yet."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "Someone in your party is already in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "Specific days"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "Stop looking for players"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "That time has already passed. Choose a later one."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "The play queue is for members of this club."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "This club's play queue isn't available."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "Time set below"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "Unrated"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "We'll notify you when your match is ready."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "You'll be notified when your game is made. You can leave this page."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "You're already in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "You're not in this queue."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "You've been matched!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "Your party"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "Your party can't play one of the kinds of game you chose."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "Your practice game"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "Your practice game is set."
+
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9934
+msgid "{0} on this device · kept until you delete them"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "{count} rallies · {length}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "1 rally · {length}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
+msgid "A 9:16 video that follows the ball"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10363
+msgid "All rallies"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
+msgid "Auto-Rallies"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3668
+msgid "Automatic"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3695
+msgid "Automatic follows the phone's language."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11222
+msgid "Automatic Rally Clipping"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9616
+msgid "Black screen"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:1747
+msgid "bounce {0}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4628
+msgid "Captured clips"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11229
+msgid "Challenge Mode"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. The last 200 clips stay on "
+"this device; older ones are deleted automatically."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9876
+msgid "Delete the recording of {made}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9789
+msgid "Exporting the whole recording…"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:2360
+msgid "FeliCa card"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the ball: {percentDone}%"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the rallies…"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9496
+msgid "Focus locked"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9503
+msgid "Focus locked: let it go"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:1543
+#: src/components/organisms/Kiosk.re.mjs:1547
+msgid "FRAME {0}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3148
+msgid "Frame again"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8845
+msgid "Frame the court"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8822
+msgid "Frame the court — pinch to zoom"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3138
+msgid "FRAMING"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
+msgid "Hot from"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid ""
+"It is read once, as fast as the device can — not played back — for every "
+"rally and its heat. Then slice it any way: the hot rallies, any rally, any "
+"stretch."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid ""
+"Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Keep rally {0}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11236
+msgid "Kitchen Fault Detection"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3690
+msgid "Language"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3658
+msgid "LANGUAGE"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4516
+msgid "LIVE"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:5003
+msgid "Live session controls"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Make video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
+msgid "Making the vertical video…"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Making…"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10319
+msgid "No rally reaches heat {heat}: lower Hot from to see more."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9769
+msgid "No recordings. Record keeps each one here, whole, until you delete it."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7481
+msgid "No saved clips. The last 200 clips your sessions make stay here."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9535
+msgid "No sound: allow the microphone in Settings"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10344
+msgid "Pick the rallies"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9835
+msgid "Process"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11132
+msgid "Process a video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
+msgid "Process this video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10641
+msgid "Process video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10582
+msgid "Processed video"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
+msgid "Processing video"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:1109
+msgid "R{0}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Rally {0} kept"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10532
+msgid "Rally {number} at {at}, heat {heat2}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:439
+msgid "REC · {minutes}:{seconds}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
+msgid "Record"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9949
+msgid "Recording deleted"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
+msgid "Recordings"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9850
+msgid "Save the whole recording of {made} to Photos"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10263
+msgid "Scrub the rally"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:13223
+msgid "Session category"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8836
+msgid "Set up the court"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9863
+msgid "Share the whole recording of {made}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
+msgid "Shared"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11206
+msgid "Start Live Session"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Start recording"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Stop recording"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10311
+msgid "Tap a rally on the heat graph to play it and keep it."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9461
+msgid "The camera could not record"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:13562
+msgid "The recording stays under Recordings, whole, until you delete it there."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:1924
+msgid "The video could not be loaded (error {0})."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:10735
+msgid "The video could not be processed"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4410
+msgid "TRACKER · {streamError}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11031
+msgid "Tracker offline"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
+msgid "Vertical"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:11254
+msgid "Videos"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9638
+msgid "Wake the screen"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:8273
+msgid "Zoom {0}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr ""
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "an event"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "Auto-join is on for these sessions:"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "Change password"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "Checking…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "Enter your PlayByPoint password."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "Link"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "Link again"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+msgstr ""
+"Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs "
+"in as you to keep your Picklr bookings, programs and waitlists in your "
+"events, and can accept a spot for you on the waitlists you choose when "
+"Picklr emails that one opened, if the session is free with your membership."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+msgstr ""
+"Linking is turned off for this account. Contact us if you think this is a "
+"mistake."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "Linking PlayByPoint isn't available right now."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "Password"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "Password needed"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+msgstr ""
+"PlayByPoint didn't accept your password, so syncing and auto-join have "
+"stopped. Enter your current password to link again."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "PlayByPoint email"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "PlayByPoint password"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "Signing in to PlayByPoint to check your details…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "Sync now"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "Too many attempts. Please wait an hour and try again."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "Turned off"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "Unlink"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "Unlink PlayByPoint?"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+msgstr ""
+"Your password and session are deleted and auto-join stops. Events already "
+"synced stay in your list."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+msgstr ""
+"Your password is encrypted before it's stored, and only pkuru's sync service "
+"can read it. PlayByPoint doesn't offer this officially, so Picklr could "
+"block it. You can unlink at any time."
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "Your Picklr schedule will appear in your events shortly."
+
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:134
+msgid "Its weights are converted to Core ML."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid ""
+"Mediabunny and UniFFI are used unmodified, under the Mozilla Public License "
+"2.0. Their source code is available from their repositories:"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid ""
+"Pickle Tails includes the third-party models and software below, under their "
+"licences. Every licence's full text is in NOTICES.txt, at the end of this "
+"page."
+msgstr ""
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid ""
+"The open-source packages in the app, with their versions and licences, are "
+"listed in NOTICES.txt."
 msgstr ""
 
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:

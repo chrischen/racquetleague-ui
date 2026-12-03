@@ -189,7 +189,7 @@ msgstr "比賽按技能安排，同時將強弱球員混合搭配。"
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "混合"
+msgstr "混雙"
 
 #: src/components/organisms/SelectMatch.re.mjs:59
 msgid "no players yet"

@@ -19,7 +19,7 @@ msgstr "{0}試合を分析しました。"
 
 #: src/components/organisms/CompMatch.re.mjs:228
 msgid "Competitive"
-msgstr "競争力"
+msgstr "コンペティティブ"
 
 #: src/components/organisms/CompMatch.re.mjs:357
 msgid "Gender Mixed Doubles"
@@ -38,7 +38,7 @@ msgstr ""
 
 #: src/components/organisms/CompMatch.re.mjs:233
 msgid "Mixed"
-msgstr "混合"
+msgstr "ミックス"
 
 #: src/components/organisms/CompMatch.re.mjs:408
 msgid ""

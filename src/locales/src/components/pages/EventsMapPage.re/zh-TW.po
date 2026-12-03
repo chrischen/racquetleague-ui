@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "...more"
 msgstr "...更多"
 
@@ -269,6 +269,10 @@ msgstr ""
 msgid "A message is required"
 msgstr "必須填寫訊息"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "有名額空出，正在為您接受…"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
 msgid "About"
 msgstr "關於"
@@ -281,7 +285,7 @@ msgstr "活動"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "加上個人留言——對方會在邀請中看到。"
 
-#: src/components/pages/PkEventPage.re.mjs:773
+#: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "新增參加者抵達前應知道的詳細資訊"
 
@@ -303,7 +307,7 @@ msgid "Afternoon"
 msgstr "下午"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
-#: src/components/pages/PkEventPage.re.mjs:353
+#: src/components/pages/PkEventPage.re.mjs:354
 #: src/components/molecules/EventFiltersToolbar.re.mjs:71
 msgid "All levels"
 msgstr "所有級別"
@@ -357,6 +361,36 @@ msgstr "您確定要將此人從活動中移除嗎？"
 #: src/components/organisms/EventLocationAvailability.re.mjs:436
 msgid "At {venue} now"
 msgstr "現在在 {venue}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "自動加入已開啟：正在等待名額空出。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "自動加入已停止：Picklr 已不再列出此場次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid ""
+"Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+"account again in settings."
+msgstr "自動加入已停止：PlayByPoint 未接受您的密碼。請在設定中重新連結帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid ""
+"Auto-join stopped: this session isn't free with your membership, and auto-"
+"join only takes free spots."
+msgstr ""
+"自動加入已停止：此場次在您的會員方案下並非免費，自動加入只接受免費名額。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid ""
+"Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "自動加入已停止：您已不在 Picklr 此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "自動加入已停止。"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
 msgid "Availability not shared for this day"
@@ -433,7 +467,7 @@ msgstr "取消"
 msgid "Cancel editing availability"
 msgstr "取消編輯可用時間"
 
-#: src/components/pages/PkEventPage.re.mjs:1218
+#: src/components/pages/PkEventPage.re.mjs:1219
 msgid "cancel event"
 msgstr "取消活動"
 
@@ -445,7 +479,7 @@ msgstr "取消邀請"
 msgid "Canceled"
 msgstr "已取消"
 
-#: src/components/pages/PkEventPage.re.mjs:398
+#: src/components/pages/PkEventPage.re.mjs:399
 msgid "CANCELED"
 msgstr "已取消"
 
@@ -469,7 +503,7 @@ msgid ""
 "for {minutes} min."
 msgstr "取消期限已過。因為你剛剛才報名，仍可在 {minutes} 分鐘內退出。"
 
-#: src/components/pages/PkEventPage.re.mjs:1182
+#: src/components/pages/PkEventPage.re.mjs:1183
 msgid "Cannot access variable \\\"title\\\""
 msgstr "無法存取變數 \\\"title\\\""
 
@@ -629,11 +663,11 @@ msgid "Confirmed · {0}"
 msgstr "已確認 · {0}"
 
 #: src/components/molecules/EventBookings.re.mjs:255
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Copied!"
 msgstr "已複製！"
 
-#: src/components/pages/PkEventPage.re.mjs:1202
+#: src/components/pages/PkEventPage.re.mjs:1203
 msgid "copy event"
 msgstr "複製賽事"
 
@@ -682,11 +716,11 @@ msgid "Court reservations"
 msgstr "場地預訂"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:365
-#: src/components/pages/PkEventPage.re.mjs:895
+#: src/components/pages/PkEventPage.re.mjs:896
 msgid "Courts"
 msgstr "場地"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:201
 msgid "Courts available"
 msgstr "可用場地"
@@ -710,6 +744,10 @@ msgstr "可至 mydupr.com 或 DUPR App 建立帳號"
 #: src/components/molecules/LocationFilterControl.re.mjs:108
 msgid "Current location is not supported by this browser."
 msgstr "目前的瀏覽器不支援定位功能。"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "日期待定"
 
 #: src/components/organisms/PkEventRow.re.mjs:613
 #: src/components/organisms/EventStickyFooter.re.mjs:834
@@ -767,7 +805,7 @@ msgstr "還沒有 DUPR 帳號？"
 msgid "Done"
 msgstr "完成"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Done editing"
 msgstr "完成編輯"
 
@@ -870,19 +908,19 @@ msgstr "編輯"
 msgid "Edit capacity"
 msgstr "編輯人數上限"
 
-#: src/components/pages/PkEventPage.re.mjs:1195
+#: src/components/pages/PkEventPage.re.mjs:1196
 msgid "edit event"
 msgstr "編輯活動"
 
-#: src/components/pages/PkEventPage.re.mjs:424
+#: src/components/pages/PkEventPage.re.mjs:425
 msgid "Edit event title"
 msgstr "編輯活動標題"
 
-#: src/components/pages/PkEventPage.re.mjs:1236
+#: src/components/pages/PkEventPage.re.mjs:1237
 msgid "Edit in place"
 msgstr "就地編輯"
 
-#: src/components/pages/PkEventPage.re.mjs:529
+#: src/components/pages/PkEventPage.re.mjs:530
 msgid "Edit level"
 msgstr "編輯程度"
 
@@ -890,7 +928,7 @@ msgstr "編輯程度"
 msgid "Edit match"
 msgstr "編輯比賽"
 
-#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:778
 msgid "Edit notes from the host"
 msgstr "編輯主辦者備註"
 
@@ -898,7 +936,7 @@ msgstr "編輯主辦者備註"
 msgid "Edit time"
 msgstr "編輯時間"
 
-#: src/components/pages/PkEventPage.re.mjs:1252
+#: src/components/pages/PkEventPage.re.mjs:1253
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "可編輯的欄位已標示，點選即可編輯。"
 
@@ -961,15 +999,15 @@ msgstr "活動篩選"
 msgid "Event level"
 msgstr "活動程度"
 
-#: src/components/pages/PkEventPage.re.mjs:1662
+#: src/components/pages/PkEventPage.re.mjs:1666
 msgid "Event not found"
 msgstr "找不到活動"
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr "活動標籤：{tag}"
 
-#: src/components/pages/PkEventPage.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:433
 msgid "Event title"
 msgstr "活動標題"
 
@@ -1009,7 +1047,7 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "用於活動更新和通知。我們會寄送確認連結給您。"
 
-#: src/components/pages/PkEventPage.re.mjs:498
+#: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "免費"
 
@@ -1034,7 +1072,7 @@ msgstr "未提供性別"
 msgid "Google Calendar"
 msgstr "Google 日曆"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
 msgstr "隱藏地點詳細資訊"
 
@@ -1054,7 +1092,7 @@ msgstr "在此時段舉辦活動"
 msgid "Host event"
 msgstr "舉辦活動"
 
-#: src/components/pages/PkEventPage.re.mjs:376
+#: src/components/pages/PkEventPage.re.mjs:377
 msgid "Hosted by"
 msgstr "主辦者"
 
@@ -1211,12 +1249,12 @@ msgstr "離開中..."
 msgid "left the event"
 msgstr "退出了活動"
 
-#: src/components/pages/PkEventPage.re.mjs:664
+#: src/components/pages/PkEventPage.re.mjs:665
 msgid "less"
 msgstr "收起"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
-#: src/components/pages/PkEventPage.re.mjs:541
+#: src/components/pages/PkEventPage.re.mjs:542
 msgid "Level"
 msgstr "等級"
 
@@ -1225,9 +1263,13 @@ msgstr "等級"
 msgid "LEVEL RESTRICTION"
 msgstr "等級限制"
 
-#: src/components/pages/PkEventPage.re.mjs:546
+#: src/components/pages/PkEventPage.re.mjs:547
 msgid "Level: {levelNames}"
 msgstr "程度：{levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "連結 PlayByPoint"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1236,6 +1278,11 @@ msgid ""
 msgstr ""
 "連結你的 DUPR 帳號，即可在此使用已驗證的 DUPR 評分。連結期間將取代你的自評分"
 "數。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid ""
+"Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "連結您的 Picklr 帳號，名額空出時 pkuru 就能為您接受。"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:307
 msgid "Linked"
@@ -1265,7 +1312,7 @@ msgstr "載入中..."
 msgid "Locating…"
 msgstr "定位中…"
 
-#: src/components/pages/PkEventPage.re.mjs:619
+#: src/components/pages/PkEventPage.re.mjs:620
 #: src/components/molecules/LocationFilter.re.mjs:80
 msgid "Location"
 msgstr "地點"
@@ -1317,6 +1364,14 @@ msgstr "中位數"
 msgid "Members notified:"
 msgstr "已通知成員："
 
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子雙打。"
+
 #: src/components/molecules/EventMergeNotes.re.mjs:119
 msgid "Merged from {count} events"
 msgstr "由 {count} 個活動合併而成"
@@ -1340,6 +1395,14 @@ msgstr "傳訊息給此活動的所有人…"
 #: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "混合"
+
+#: src/components/atoms/EventTag.re.mjs:107
+msgid "Mixed"
+msgstr "混雙"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "混合雙打：兩男兩女。"
 
 #: src/components/organisms/PkEventsList.re.mjs:446
 msgid "Monday"
@@ -1382,7 +1445,7 @@ msgstr "{venue} 沒有球場能涵蓋完整的活動時段。"
 msgid "No court is currently available for an entire selected window."
 msgstr "目前沒有任何場地在整個選定時段內可用。"
 
-#: src/components/pages/PkEventPage.re.mjs:587
+#: src/components/pages/PkEventPage.re.mjs:588
 msgid "No courts available"
 msgstr "沒有可用球場"
 
@@ -1407,7 +1470,7 @@ msgstr "附近沒有其他場地在活動時段內有空閒球場。"
 msgid "No other same-day time at {venue} supports the full event duration."
 msgstr "{venue} 當天沒有其他時間可支援完整的活動時長。"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "找不到球員"
 
@@ -1450,8 +1513,8 @@ msgstr "尚未評級"
 msgid "Note (optional)"
 msgstr "備註（選填）"
 
-#: src/components/pages/PkEventPage.re.mjs:776
-#: src/components/pages/PkEventPage.re.mjs:785
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
 msgid "Notes from the host"
 msgstr "主持人的備註"
 
@@ -1567,6 +1630,10 @@ msgstr "選擇一個時間段來舉辦活動"
 msgid "pkuru"
 msgstr "pkuru"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru 已在 Picklr 為您接受名額。"
+
 #: src/components/organisms/PkRSVPSection.re.mjs:1362
 msgid "Placing on the waitlist…"
 msgstr "正在加入候補名單…"
@@ -1578,6 +1645,10 @@ msgstr "{dayName}打球"
 #: src/components/organisms/PkEventsList.re.mjs:469
 msgid "Play next {dayName}"
 msgstr "下個{dayName}打球"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "對戰佇列"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:278
 msgid "Play today"
@@ -1605,11 +1676,11 @@ msgstr "球員程度分佈為 DUPR 2.0 至 8.0。本場地最高 DUPR 為 {0}。
 msgid "players"
 msgstr "球員"
 
-#: src/components/pages/PkEventPage.re.mjs:748
+#: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "季後賽選秀"
 
-#: src/components/pages/PkEventPage.re.mjs:723
+#: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
 msgstr "由...呈獻"
 
@@ -1621,8 +1692,8 @@ msgstr "預覽智慧報名"
 msgid "Previewing…"
 msgstr "預覽中…"
 
-#: src/components/atoms/EventTag.re.mjs:103
-#: src/components/atoms/EventTag.re.mjs:105
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
 msgid "Private"
 msgstr "非公開"
 
@@ -1648,8 +1719,8 @@ msgstr "暫定"
 msgid "Pull to refresh"
 msgstr "下拉以重新整理"
 
-#: src/components/atoms/EventTag.re.mjs:76
-#: src/components/atoms/EventTag.re.mjs:78
+#: src/components/atoms/EventTag.re.mjs:86
+#: src/components/atoms/EventTag.re.mjs:88
 msgid "Rated"
 msgstr "計分賽"
 
@@ -1661,11 +1732,11 @@ msgstr "評分"
 msgid "Rebalance match"
 msgstr "重新平衡比賽"
 
-#: src/components/atoms/EventTag.re.mjs:91
+#: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "休閒"
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "休閒比賽，不會提交至競技評分或 DUPR。"
@@ -1674,12 +1745,12 @@ msgstr "休閒比賽，不會提交至競技評分或 DUPR。"
 msgid "Refresh"
 msgstr "重新整理"
 
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 msgid "Refresh event details"
 msgstr "重新整理活動詳情"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
-#: src/components/pages/PkEventPage.re.mjs:1448
+#: src/components/pages/PkEventPage.re.mjs:1449
 #: src/components/shared/EventsListView.re.mjs:153
 msgid "Refreshing…"
 msgstr "重新整理中…"
@@ -1817,11 +1888,11 @@ msgstr "儲存人數上限"
 msgid "Save card"
 msgstr "儲存卡片"
 
-#: src/components/pages/PkEventPage.re.mjs:530
+#: src/components/pages/PkEventPage.re.mjs:531
 msgid "Save level"
 msgstr "儲存程度"
 
-#: src/components/pages/PkEventPage.re.mjs:778
+#: src/components/pages/PkEventPage.re.mjs:779
 msgid "Save notes"
 msgstr "儲存備註"
 
@@ -1833,7 +1904,7 @@ msgstr "儲存個人資料"
 msgid "Save Score"
 msgstr "保存比分"
 
-#: src/components/pages/PkEventPage.re.mjs:425
+#: src/components/pages/PkEventPage.re.mjs:426
 msgid "Save title"
 msgstr "儲存標題"
 
@@ -1871,7 +1942,11 @@ msgstr "已發送"
 msgid "Set your time"
 msgstr "設定您的時間"
 
-#: src/components/pages/PkEventPage.re.mjs:477
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+msgid "Settings"
+msgstr "設定"
+
+#: src/components/pages/PkEventPage.re.mjs:478
 msgid "Share"
 msgstr "分享"
 
@@ -1889,7 +1964,7 @@ msgstr "顯示更多 {0} 筆"
 msgid "Show less"
 msgstr "顯示更少"
 
-#: src/components/pages/PkEventPage.re.mjs:589
+#: src/components/pages/PkEventPage.re.mjs:590
 msgid "Show location details"
 msgstr "顯示地點詳細資訊"
 
@@ -1936,6 +2011,8 @@ msgstr "智慧候補名單"
 
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
 msgid "Something went wrong. Please try again."
 msgstr "發生錯誤，請再試一次。"
 
@@ -2019,13 +2096,17 @@ msgstr "無法載入卡片表單。請檢查網路連線或關閉內容封鎖程
 msgid "The card form could not be loaded. Close this and try again."
 msgstr "無法載入卡片表單。請關閉後再試一次。"
 
-#: src/components/pages/PkEventPage.re.mjs:922
+#: src/components/pages/PkEventPage.re.mjs:923
 msgid "The change couldn't be saved. Try again."
 msgstr "無法儲存變更，請再試一次。"
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:102
 msgid "The club was notified about this event recently. Try again later."
 msgstr "最近已就此活動通知過俱樂部，請稍後再試。"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "在球員商定時間之前，日期僅為暫定。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:116
 msgid ""
@@ -2092,6 +2173,10 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "無法確認付款"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "在名額空出前場次已開始。"
+
 #: src/components/organisms/PkEventRow.re.mjs:1009
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
@@ -2126,7 +2211,7 @@ msgid ""
 msgstr ""
 "此活動費用為 {unpaidFee}。儲存卡片不會立即扣款：主辦人將於活動後收取費用。"
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid ""
 "This event is private. Please do not share this event without permission "
 "from the organizer."
@@ -2135,6 +2220,10 @@ msgstr "此活動為私人活動。未經主辦單位許可，請勿分享此活
 #: src/components/molecules/EventUnmerge.re.mjs:37
 msgid "This event was merged before merges could be undone."
 msgstr "此活動是在合併可以復原之前合併的。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "這場比賽由社團的對戰佇列配對而成。"
 
 #: src/components/organisms/DeclineInviteDialog.re.mjs:51
 msgid "This invitation is no longer open."
@@ -2165,11 +2254,11 @@ msgstr ""
 "此操作將把活動移至另一場地，並為所有已回覆出席的人重新安排時間。再次點擊以確"
 "認。"
 
-#: src/components/pages/PkEventPage.re.mjs:1322
+#: src/components/pages/PkEventPage.re.mjs:1323
 msgid "This organizer can't take {blockedBrandNames} cards."
 msgstr "此主辦方無法接受 {blockedBrandNames} 卡。"
 
-#: src/components/pages/PkEventPage.re.mjs:1088
+#: src/components/pages/PkEventPage.re.mjs:1089
 msgid ""
 "This organizer can't take {refusedName} cards. Save a different card to hold "
 "your spot."
@@ -2192,6 +2281,10 @@ msgstr "這位球員不是 DUPR+ 會員，因此無法參加 DUPR+ 活動。"
 #: src/components/organisms/EventLocationAvailability.re.mjs:471
 msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
 msgstr "此操作將為所有已回覆出席的人重新安排時間。再次點擊以確認。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "此場次已開始。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:472
 msgid ""
@@ -2243,7 +2336,15 @@ msgstr "再試一次"
 msgid "Tuesday"
 msgstr "星期二"
 
-#: src/components/pages/PkEventPage.re.mjs:1207
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+msgid "Turn off"
+msgstr "關閉"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "開啟自動加入"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "取消取消活動"
 
@@ -2284,7 +2385,7 @@ msgstr "使用此時間"
 msgid "View all {totalCountStr} updates"
 msgstr "查看全部 {totalCountStr} 則更新"
 
-#: src/components/pages/PkEventPage.re.mjs:695
+#: src/components/pages/PkEventPage.re.mjs:696
 msgid "View all events at this location"
 msgstr "查看此地點的所有活動"
 
@@ -2387,6 +2488,17 @@ msgstr "週末"
 msgid "When can you play {dayWord}?"
 msgstr "你{dayWord}什麼時候可以打球？"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid ""
+"When Picklr emails you that a spot opened, pkuru accepts it for you right "
+"away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+"forwarding address works) so that email reaches us. pkuru only takes spots "
+"that are free with your membership, so you're never charged."
+msgstr ""
+"當 Picklr 寄信通知您有名額空出時，pkuru 會立即為您接受。請設定信箱將 Picklr "
+"的郵件自動轉寄到 pkuru（使用您俱樂部的轉寄地址即可），讓這封郵件送達我們。"
+"pkuru 只會接受您的會員方案可免費參加的名額，因此不會產生費用。"
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Winning Team (Team {0})"
 msgstr "獲勝隊（隊伍 {0}）"
@@ -2400,6 +2512,14 @@ msgstr "撤回申請"
 #: src/components/organisms/EventStickyFooter.re.mjs:614
 msgid "Withdrawing..."
 msgstr "取消中..."
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "女子雙打。"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:1420
 msgid "Would be admitted"
@@ -2427,6 +2547,14 @@ msgstr "您："
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
 msgstr "已報名"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "您已不在此場次的候補名單中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "您在候補名單中。"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:421
 msgid "Your availability in this slot"
@@ -2463,6 +2591,15 @@ msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."
 msgstr "此處將不再使用你的 DUPR 評分，並恢復自評分數選擇。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid ""
+"Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "開啟自動加入前，需要先處理您的 PlayByPoint 帳號。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "請先重新連結您的 PlayByPoint 帳號。"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -3010,43 +3147,3 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "您的報名正在等待管理員審核"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "這場比賽由社團的對戰佇列配對而成。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "在球員商定時間之前，日期僅為暫定。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "混合雙打：兩男兩女。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "男子雙打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "女子雙打。"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "日期待定"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "對戰佇列"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "混雙"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "男子"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "女子"

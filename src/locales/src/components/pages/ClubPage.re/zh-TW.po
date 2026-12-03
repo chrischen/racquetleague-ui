@@ -13,31 +13,116 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "{0} 場"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0} 場"
+
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "{0} open"
 msgstr "{0} 開放"
 
-#: src/components/pages/ClubPage.re.mjs:246
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count} 人等待中"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"目前 {size} 人中已有 {joined} 人。加入排隊的會員會被加入你的練習局，直到額"
+"滿。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} 人"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} 已就緒"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "隊伍最多三人。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "男女同隊將進行混雙。"
+
+#: src/components/pages/ClubPage.re.mjs:247
 msgid "Active players"
 msgstr "活躍球員"
 
-#: src/components/pages/ClubPage.re.mjs:226
+#: src/components/pages/ClubPage.re.mjs:227
 msgid "Add a description of the club"
 msgstr "新增俱樂部簡介"
 
-#: src/components/pages/ClubPage.re.mjs:1177
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "新增球員"
+
+#: src/components/pages/ClubPage.re.mjs:1184
 msgid "Add Court"
 msgstr "新增球場"
 
-#: src/components/pages/ClubPage.re.mjs:1005
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "新增時間"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"最多可加入兩位社團成員，你們會被安排在同一場比賽；他們會收到通知，也可以退"
+"出。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "下午"
+
+#: src/components/pages/ClubPage.re.mjs:1006
 msgid "All clubs"
 msgstr "所有俱樂部"
 
-#: src/components/pages/ClubPage.re.mjs:309
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "全天"
+
+#: src/components/pages/ClubPage.re.mjs:310
 msgid "All levels"
 msgstr "所有級別"
 
-#: src/components/pages/ClubPage.re.mjs:972
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"只要再有一位能在同一時間打球的會員加入，就會立即建立活動。屆時會通知你，你可"
+"以離開此頁面。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr "已為你的比賽建立活動。若尚未定時間，請在活動頁與其他球員商定。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "任何時間"
+
+#: src/components/pages/ClubPage.re.mjs:973
 msgid "Booking email"
 msgstr "預訂電子郵件"
 
@@ -45,67 +130,149 @@ msgstr "預訂電子郵件"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/pages/ClubPage.re.mjs:857
+#: src/components/pages/ClubPage.re.mjs:858
 msgid "Cancel Request"
 msgstr "取消申請"
 
-#: src/components/pages/ClubPage.re.mjs:515
+#: src/components/pages/ClubPage.re.mjs:516
 msgid "Check back when the club publishes its next schedule."
 msgstr "請在俱樂部發布下一個時間表時再回來查看。"
 
-#: src/components/pages/ClubPage.re.mjs:199
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "請為每一天選擇開始與結束時間。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "選擇時間"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "請選擇你可以打球的時間"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "選擇排隊類型"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "關閉"
+
+#: src/components/pages/ClubPage.re.mjs:200
 msgid "Club description"
 msgstr "俱樂部簡介"
 
-#: src/components/pages/ClubPage.re.mjs:250
+#: src/components/pages/ClubPage.re.mjs:251
 msgid "Club level"
 msgstr "俱樂部等級"
 
-#: src/components/pages/ClubPage.re.mjs:149
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "俱樂部配對"
+
+#: src/components/pages/ClubPage.re.mjs:150
 msgid "Club name"
 msgstr "俱樂部名稱"
 
-#: src/components/pages/ClubPage.re.mjs:1206
+#: src/components/pages/ClubPage.re.mjs:1213
 msgid "club not found"
 msgstr "找不到俱樂部"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "俱樂部評分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "俱樂部評分 · 優先 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "競技模式"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "競技賽"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "競技排隊"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "確認詳情"
+
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copied!"
 msgstr "已複製！"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copy"
 msgstr "複製"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Done editing"
 msgstr "完成編輯"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR 不允許你的帳號參加積分賽。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR 尚未確認你的帳號，請稍後再試。"
 
 #: src/components/molecules/EditableInline.re.mjs:28
 msgid "Edit"
 msgstr "編輯"
 
-#: src/components/pages/ClubPage.re.mjs:191
+#: src/components/pages/ClubPage.re.mjs:192
 msgid "Edit club description"
 msgstr "編輯俱樂部簡介"
 
-#: src/components/pages/ClubPage.re.mjs:141
+#: src/components/pages/ClubPage.re.mjs:142
 msgid "Edit club name"
 msgstr "編輯俱樂部名稱"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Edit in place"
 msgstr "就地編輯"
 
-#: src/components/pages/ClubPage.re.mjs:1036
+#: src/components/pages/ClubPage.re.mjs:1037
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "可編輯的欄位已標示，點選即可編輯。"
 
-#: src/components/pages/ClubPage.re.mjs:1137
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "傍晚"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "隊伍中的每個人都必須是本社團成員。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "參加 DUPR 比賽需要隊伍中每個人都連結 DUPR 帳號。"
+
+#: src/components/pages/ClubPage.re.mjs:1144
 msgid "Exempt club members from event fees"
 msgstr "免除俱樂部會員的活動費用"
 
-#: src/components/pages/ClubPage.re.mjs:980
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "尋找一起練習的球員"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "尋找你的下一場排名賽"
+
+#: src/components/pages/ClubPage.re.mjs:981
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -114,64 +281,145 @@ msgstr ""
 "從自己的電子郵件將球場預訂確認信轉寄到這個地址，每筆預訂就會成為這個俱樂部的"
 "一個活動，並以你為預訂人。只有俱樂部擁有者和正式會員可以用這種方式新增活動。"
 
-#: src/components/pages/ClubPage.re.mjs:312
 #: src/components/pages/ClubPage.re.mjs:313
+#: src/components/pages/ClubPage.re.mjs:314
 msgid "Free"
 msgstr "免費"
 
-#: src/components/pages/ClubPage.re.mjs:466
+#: src/components/pages/ClubPage.re.mjs:467
 msgid "Friday"
 msgstr "星期五"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "Full"
 msgstr "已額滿"
 
-#: src/components/pages/ClubPage.re.mjs:525
-#: src/components/pages/ClubPage.re.mjs:568
+#: src/components/pages/ClubPage.re.mjs:526
+#: src/components/pages/ClubPage.re.mjs:569
 msgid "Full club schedule"
 msgstr "完整俱樂部時間表"
 
-#: src/components/pages/ClubPage.re.mjs:904
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "沒有評分壓力，盡情練球與對打。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "小時"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "已不再尋找球員。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "活動日期暫定為明天，直到你們商定時間。"
+
+#: src/components/pages/ClubPage.re.mjs:905
 msgid "Join Club"
 msgstr "加入俱樂部"
 
-#: src/components/pages/ClubPage.re.mjs:590
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "加入競技"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "加入練習"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "加入中…"
+
+#: src/components/pages/ClubPage.re.mjs:591
 msgid "Leaderboard"
 msgstr "排行榜"
 
-#: src/components/pages/ClubPage.re.mjs:832
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr "優先與同樣想打 DUPR 的球員配對。四人都選擇時，比賽結果會送交 DUPR。"
+
+#: src/components/pages/ClubPage.re.mjs:833
 msgid "Leave club"
 msgstr "退出俱樂部"
 
-#: src/components/pages/ClubPage.re.mjs:1075
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "離開佇列"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "連結 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "請連結 DUPR 帳號以排隊參加 DUPR 比賽。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "載入成員中..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "正在尋找球員"
+
+#: src/components/pages/ClubPage.re.mjs:1076
 msgid "Manage Members"
 msgstr "管理成員"
 
-#: src/components/pages/ClubPage.re.mjs:827
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "與下一組合適的球員配對，時間之後再商定。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "滿 {needed} 人或等待 {wait} 後配對"
+
+#: src/components/pages/ClubPage.re.mjs:828
 msgid "Member"
 msgstr "會員"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
 msgstr ""
 "會員無需綁定信用卡即可報名收費活動。其他人則照常付款至您的 Stripe 帳戶。"
 
-#: src/components/pages/ClubPage.re.mjs:454
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "分鐘"
+
+#: src/components/pages/ClubPage.re.mjs:455
 msgid "Monday"
 msgstr "星期一"
 
-#: src/components/pages/ClubPage.re.mjs:476
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "上午"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "需要已連結且狀態正常的 DUPR 帳號。"
+
+#: src/components/pages/ClubPage.re.mjs:477
 msgid "Next {dayName}"
 msgstr "下週{dayName}"
 
-#: src/components/pages/ClubPage.re.mjs:608
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "找不到成員"
+
+#: src/components/pages/ClubPage.re.mjs:609
 msgid "No ratings yet"
 msgstr "尚無評分"
 
-#: src/components/pages/ClubPage.re.mjs:511
+#: src/components/pages/ClubPage.re.mjs:512
 msgid "No upcoming events"
 msgstr "沒有即將舉行的活動"
 
@@ -179,7 +427,15 @@ msgstr "沒有即將舉行的活動"
 msgid "Open Play"
 msgstr "自由對打"
 
-#: src/components/pages/ClubPage.re.mjs:987
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "開啟活動"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "或"
+
+#: src/components/pages/ClubPage.re.mjs:988
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -188,83 +444,273 @@ msgstr ""
 "或在預訂網站上以此地址代替電子郵件，確認信就會成為這個俱樂部的活動，並歸於俱"
 "樂部擁有者。任何知道此地址的人都能新增活動，請只與你信任的人分享。"
 
-#: src/components/pages/ClubPage.re.mjs:1099
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "{members} 人隊伍"
+
+#: src/components/pages/ClubPage.re.mjs:1106
 msgid "Payments"
 msgstr "付款"
 
-#: src/components/pages/ClubPage.re.mjs:852
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "球員可用性熱力圖"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "練習"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "練習排隊"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "練習局"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "優先 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "計分賽"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"與程度相近的 {clubName} 會員進行計分雙打。系統會在四人都能打的時間為你們建立"
+"活動。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "依你的俱樂部評分平衡配對的計分賽。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "不計分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "計分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "準備排隊"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "移除"
+
+#: src/components/pages/ClubPage.re.mjs:853
 msgid "Request pending"
 msgstr "申請待審中"
 
-#: src/components/pages/ClubPage.re.mjs:883
+#: src/components/pages/ClubPage.re.mjs:884
 msgid "Request to join"
 msgstr "申請加入"
 
-#: src/components/pages/ClubPage.re.mjs:256
+#: src/components/pages/ClubPage.re.mjs:257
 msgid "Retention"
 msgstr "留存率"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:470
 msgid "Saturday"
 msgstr "星期六"
 
-#: src/components/pages/ClubPage.re.mjs:192
+#: src/components/pages/ClubPage.re.mjs:193
 msgid "Save description"
 msgstr "儲存簡介"
 
-#: src/components/pages/ClubPage.re.mjs:142
+#: src/components/pages/ClubPage.re.mjs:143
 msgid "Save name"
 msgstr "儲存名稱"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "搜尋社團成員..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "正在尋找比賽"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "查看社團活動"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "可選一天或兩天"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "在個人檔案中設定"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "請在個人檔案中設定性別以使用對戰佇列。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "請登入以使用對戰佇列。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "單人"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "你的隊伍中有人尚未在個人檔案中設定性別。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "你的隊伍中已有人在這個佇列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "發生錯誤，請再試一次。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "指定日期"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "停止尋找球員"
+
+#: src/components/pages/ClubPage.re.mjs:452
 msgid "Sunday"
 msgstr "星期日"
 
-#: src/components/pages/ClubPage.re.mjs:719
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "點擊新增您的時間"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "該時段已過，請選擇較晚的時間。"
+
+#: src/components/pages/ClubPage.re.mjs:720
 msgid "The change couldn't be saved. Try again."
 msgstr "無法儲存變更，請再試一次。"
 
-#: src/components/pages/ClubPage.re.mjs:463
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "對戰佇列僅限本社團成員使用。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "本社團的對戰佇列目前無法使用。"
+
+#: src/components/pages/ClubPage.re.mjs:464
 msgid "Thursday"
 msgstr "星期四"
 
-#: src/components/pages/ClubPage.re.mjs:438
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "時間於下方設定"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:439
 msgid "Today"
 msgstr "今天"
 
-#: src/components/pages/ClubPage.re.mjs:443
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:444
 msgid "Tomorrow"
 msgstr "明天"
 
-#: src/components/pages/ClubPage.re.mjs:242
+#: src/components/pages/ClubPage.re.mjs:243
 msgid "Total members"
 msgstr "會員總數"
 
-#: src/components/pages/ClubPage.re.mjs:457
+#: src/components/pages/ClubPage.re.mjs:458
 msgid "Tuesday"
 msgstr "星期二"
 
-#: src/components/pages/ClubPage.re.mjs:1164
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "不計分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"與 {clubName} 會員進行不計分的對打與練習。只要有兩人能在同一時間打球就會立即"
+"建立活動，之後加入的會員會被加入，直到滿四人。"
+
+#: src/components/pages/ClubPage.re.mjs:1171
 msgid "Upcoming Events"
 msgstr "即將舉行的活動"
 
-#: src/components/pages/ClubPage.re.mjs:600
+#: src/components/pages/ClubPage.re.mjs:601
 msgid "View All"
 msgstr "查看全部"
 
-#: src/components/pages/ClubPage.re.mjs:460
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "比賽配對完成時會通知你。"
+
+#: src/components/pages/ClubPage.re.mjs:461
 msgid "Wednesday"
 msgstr "星期三"
 
-#: src/components/pages/ClubPage.re.mjs:207
+#: src/components/pages/ClubPage.re.mjs:208
 msgid "What the club plays, when and where, and who it's for"
 msgstr "俱樂部的活動內容、時間地點，以及適合的對象"
 
-#: src/components/pages/ClubPage.re.mjs:475
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "你什麼時候可以打球？"
+
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Yesterday"
 msgstr "昨天"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "比賽成立時會通知你，你可以離開此頁面。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "你已經在這個佇列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "你不在這個佇列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr "你只會與同一時間可以打球的會員配對，該時間就是活動時間。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "配對成功！"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr "你已經等得夠久了：只要有四位球員可以一起打，就會立即為你配對。"
+
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "
@@ -272,6 +718,30 @@ msgid ""
 msgstr ""
 "您的俱樂部尚未連結 Stripe 帳戶，因此會員一律可免付款報名，其他球友的信用卡僅"
 "會建檔保存。請在個人設定中連結 Stripe 以收取活動費用。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"當有 {needed} 位可以一起打的球員在等候時就會為你配對。再過 {left}，只要有四人"
+"可以一起打就會立即配對。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "你的隊伍"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "你的隊伍無法參加所選的其中一種比賽。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "你的練習局"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "你的練習局已確定。"
 
 #: src/components/organisms/EventItem.re.mjs:423
 #: src/components/organisms/ClubEventsList.re.mjs:209
@@ -453,6 +923,10 @@ msgstr ""
 #~ msgid "pending"
 #~ msgstr "待審核"
 
+#: src/components/pages/ClubPage.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "對戰佇列"
+
 #: src/components/organisms/EventItem.re.mjs:292
 #~ msgid "players"
 #~ msgstr "球員"
@@ -501,7 +975,3 @@ msgstr ""
 #: src/components/organisms/EventItem.re.mjs:266
 #~ msgid "waitlist"
 #~ msgstr "等待列表"
-
-#: src/components/pages/ClubPage.re.mjs
-msgid "Play queue"
-msgstr "對戰佇列"

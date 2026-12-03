@@ -214,6 +214,10 @@ msgstr ""
 msgid "Date TBD"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:219
+msgid "Date to be confirmed"
+msgstr "Date to be confirmed"
+
 #: src/components/organisms/MatchCardEdit.re.mjs:63
 #: src/components/organisms/MatchCard.re.mjs:462
 msgid "Delete match"
@@ -288,7 +292,7 @@ msgstr ""
 msgid "Event not found"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:58
+#: src/components/atoms/EventTag.re.mjs:68
 msgid "Event tag: {tag}"
 msgstr ""
 
@@ -416,9 +420,25 @@ msgstr ""
 #~ msgid "Maybe"
 #~ msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:195
+msgid "Men's"
+msgstr "Men's"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "Men's doubles."
+
 #: src/components/organisms/RsvpOptions.re.mjs:443
 msgid "Message"
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:201
+msgid "Mixed"
+msgstr "Mixed"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "Mixed doubles: two men and two women."
 
 #: src/components/organisms/RSVPSection.re.mjs:407
 #~ msgid "more"
@@ -441,7 +461,7 @@ msgstr ""
 #~ msgid "No location details provided."
 #~ msgstr ""
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr ""
 
@@ -485,6 +505,10 @@ msgstr ""
 msgid "Placing on the waitlist…"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:207
+msgid "Play queue"
+msgstr "Play queue"
+
 #: src/components/organisms/EventRsvp.re.mjs:61
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 msgid "Player"
@@ -502,8 +526,8 @@ msgstr ""
 msgid "Previewing…"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:167
-#: src/components/atoms/EventTag.re.mjs:169
+#: src/components/atoms/EventTag.re.mjs:231
+#: src/components/atoms/EventTag.re.mjs:233
 msgid "Private"
 msgstr ""
 
@@ -525,8 +549,8 @@ msgstr ""
 msgid "provisional"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:140
-#: src/components/atoms/EventTag.re.mjs:142
+#: src/components/atoms/EventTag.re.mjs:180
+#: src/components/atoms/EventTag.re.mjs:182
 msgid "Rated"
 msgstr ""
 
@@ -534,11 +558,11 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:155
+#: src/components/atoms/EventTag.re.mjs:213
 msgid "Recreational"
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:54
+#: src/components/atoms/EventTag.re.mjs:60
 msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr ""
 
@@ -694,6 +718,10 @@ msgstr ""
 msgid "That doesn't look like an email address."
 msgstr "That doesn't look like an email address."
 
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "The date is a placeholder until the players agree on a time."
+
 #: src/components/organisms/MatchCardEdit.re.mjs:68
 #: src/components/organisms/MatchCard.re.mjs:467
 msgid "The match will be removed from this round. You can restore the originally scheduled matches using the round reset icon."
@@ -712,9 +740,13 @@ msgstr ""
 msgid "This event is private and cannot be joined on Pkuru.com. Do not show up to the event without permission."
 msgstr ""
 
-#: src/components/atoms/EventTag.re.mjs:56
+#: src/components/atoms/EventTag.re.mjs:64
 msgid "This event is private. Please do not share this event without permission from the organizer."
 msgstr ""
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "This game was made by the club's play queue."
 
 #: src/components/organisms/ProfileModal.re.mjs:278
 #~ msgid "This is how others will see you"
@@ -820,6 +852,14 @@ msgstr ""
 msgid "Winning Team (Team {0})"
 msgstr ""
 
+#: src/components/atoms/EventTag.re.mjs:240
+msgid "Women's"
+msgstr "Women's"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "Women's doubles."
+
 #: src/components/organisms/PendingRsvps.re.mjs:82
 msgid "Would be admitted"
 msgstr ""
@@ -839,43 +879,3 @@ msgstr ""
 #: src/components/organisms/RSVPSection.re.mjs:667
 msgid "Your rating {0} ~ {1} (DUPR {2} ~ {3}) is too low. You will be placed in the pending list until the rating limit is lowered. Please join another JPL rated event to boost your rating."
 msgstr ""
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "This game was made by the club's play queue."
-msgstr "This game was made by the club's play queue."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "The date is a placeholder until the players agree on a time."
-msgstr "The date is a placeholder until the players agree on a time."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed doubles: two men and two women."
-msgstr "Mixed doubles: two men and two women."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's doubles."
-msgstr "Men's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's doubles."
-msgstr "Women's doubles."
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Date to be confirmed"
-msgstr "Date to be confirmed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Play queue"
-msgstr "Play queue"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Mixed"
-msgstr "Mixed"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Men's"
-msgstr "Men's"
-
-#: src/components/atoms/EventTag.re.mjs
-msgid "Women's"
-msgstr "Women's"

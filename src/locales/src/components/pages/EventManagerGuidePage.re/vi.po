@@ -169,7 +169,7 @@ msgstr "Điều chỉnh thủ công xếp hạng người chơi cho sự kiện.
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:200
 msgid "Mixed"
-msgstr "Hỗn hợp"
+msgstr "Đôi nam nữ"
 
 #: src/components/pages/EventManagerGuidePage.re.mjs:403
 msgid "Note: If you clear your browser data, local event data will be lost."

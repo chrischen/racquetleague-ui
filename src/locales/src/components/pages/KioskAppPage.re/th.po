@@ -13,68 +13,81 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/Kiosk.re.mjs:6655
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· แนวตั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:6719
 msgid "· with ball trails"
 msgstr "· พร้อมเส้นทางลูกบอล"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
+#: src/components/organisms/Kiosk.re.mjs:6913
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
-#: src/components/organisms/Kiosk.re.mjs:6654
+#: src/components/organisms/Kiosk.re.mjs:6718
 msgid "{0} · {1} as one video"
 msgstr "{0} · {1} เป็นวิดีโอเดียว"
 
 #: src/components/organisms/Kiosk.re.mjs:3209
-msgid "{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its own court."
-msgstr "{0} · {1} การเปลี่ยนเลนส์ ความละเอียด หรือซูม จะเริ่มบัฟเฟอร์ใหม่และใช้คอร์ตของตัวเอง"
+msgid ""
+"{0} · {1}. A new lens, resolution or zoom restarts the buffer and uses its "
+"own court."
+msgstr ""
+"{0} · {1} การเปลี่ยนเลนส์ ความละเอียด หรือซูม จะเริ่มบัฟเฟอร์ใหม่และใช้คอร์ตของตัวเอง"
 
 #: src/components/organisms/Kiosk.re.mjs:129
 msgid "{0} clips"
 msgstr "{0} คลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "{0} clips haven't been exported and will be deleted from this kiosk when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"{0} clips haven't been exported and will be deleted from this kiosk when the "
+"session ends."
 msgstr "{0} คลิปยังไม่ถูกส่งออกและจะถูกลบจากคีออสก์นี้เมื่อจบเซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "{0} deleted"
 msgstr "ลบ {0} แล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:4659
-#: src/components/organisms/Kiosk.re.mjs:7091
+#: src/components/organisms/Kiosk.re.mjs:4690
+#: src/components/organisms/Kiosk.re.mjs:7150
 msgid "{0} hot"
 msgstr "{0} กำลังมาแรง"
 
-#: src/components/organisms/Kiosk.re.mjs:4654
+#: src/components/organisms/Kiosk.re.mjs:4685
 msgid "{0} manual, {1} auto"
 msgstr "{0} แบบแมนนวล, {1} แบบอัตโนมัติ"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "{0} not exported"
 msgstr "{0} ยังไม่ส่งออก"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
+#: src/components/organisms/Kiosk.re.mjs:7626
 msgid "{0} on this device"
 msgstr "{0} บนอุปกรณ์นี้"
 
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "{0} on this device · kept until you delete them"
 msgstr "{0} ในเครื่องนี้ · เก็บไว้จนกว่าคุณจะลบ"
 
-#: src/components/organisms/Kiosk.re.mjs:9426
-#~ msgid "{0} on this device · kept until you save or share what they become"
-#~ msgstr "{0} ในเครื่องนี้ · เก็บไว้จนกว่าคุณจะบันทึกหรือแชร์ผลลัพธ์"
-
 #: src/components/organisms/KioskCourtCalib.re.mjs:947
-msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "กู้คืน {0} จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+msgid ""
+"{0} points restored from last time (blue ?) — tap each, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"กู้คืน {0} จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะแต่ละจุด ตรวจดูในแว่นขยาย "
+"แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:949
-msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "ตัวตรวจจับคอร์ตแนะนำ {0} จุด (AI สีม่วง) — แตะแต่ละจุด ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+msgid ""
+"{0} points suggested by the court detector (violet AI) — tap each, check it "
+"in the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"ตัวตรวจจับคอร์ตแนะนำ {0} จุด (AI สีม่วง) — แตะแต่ละจุด ตรวจดูในแว่นขยาย "
+"แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "{0} RALLIES"
 msgstr "{0} แรลลี"
 
@@ -82,11 +95,11 @@ msgstr "{0} แรลลี"
 msgid "{0} rallies ago"
 msgstr "{0} แรลลีที่แล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:5917
+#: src/components/organisms/Kiosk.re.mjs:5948
 msgid "{0} seconds"
 msgstr "{0} วินาที"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "{count} rallies · {length}"
 msgstr "{count} แรลลี่ · {length}"
 
@@ -102,41 +115,59 @@ msgstr "{name} (ล่าสุด)"
 msgid "1 clip"
 msgstr "1 คลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:7772
-msgid "1 clip hasn't been exported and will be deleted from this kiosk when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7831
+msgid ""
+"1 clip hasn't been exported and will be deleted from this kiosk when the "
+"session ends."
 msgstr "ยังไม่ได้ส่งออก 1 คลิป และจะถูกลบออกจากคีออสก์นี้เมื่อจบเซสชัน"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:946
-msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "กู้คืน 1 จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+msgid ""
+"1 point restored from last time (blue ?) — tap it, check it in the "
+"magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"กู้คืน 1 จุดจากครั้งที่แล้ว (? สีน้ำเงิน) — แตะจุดนั้น ตรวจดูในแว่นขยาย "
+"แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:948
-msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
-msgstr "ตัวตรวจจับคอร์ตแนะนำ 1 จุด (AI สีม่วง) — แตะจุดนั้น ตรวจดูในแว่นขยาย แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
+msgid ""
+"1 point suggested by the court detector (violet AI) — tap it, check it in "
+"the magnifier, then Keep it or drag it onto its mark."
+msgstr ""
+"ตัวตรวจจับคอร์ตแนะนำ 1 จุด (AI สีม่วง) — แตะจุดนั้น ตรวจดูในแว่นขยาย "
+"แล้วกดเก็บไว้หรือลากไปวางบนเส้น"
 
-#: src/components/organisms/Kiosk.re.mjs:4392
+#: src/components/organisms/Kiosk.re.mjs:4422
 msgid "1 RALLY"
 msgstr "1 แรลลี่"
 
-#: src/components/organisms/Kiosk.re.mjs:10043
+#: src/components/organisms/Kiosk.re.mjs:10251
 msgid "1 rally · {length}"
 msgstr "1 แรลลี่ · {length}"
 
-#: src/components/organisms/Kiosk.re.mjs:6148
+#: src/components/organisms/Kiosk.re.mjs:6179
 msgid "24 shots analyzed · Game session"
 msgstr "วิเคราะห์ 24 ช็อต · เซสชันเกม"
 
-#: src/components/organisms/Kiosk.re.mjs:5306
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
 msgid "A 9:16 video that follows the ball"
 msgstr "วิดีโอ 9:16 ที่ติดตามลูกบอล"
 
 #: src/components/organisms/Kiosk.re.mjs:3555
-msgid "A full-size court photo when you correct the lines, and small crops around each ball contact after a Check call. Never video."
-msgstr "ภาพคอร์ตแบบเต็มเมื่อคุณแก้ไขเส้นคอร์ต และภาพครอปเล็ก ๆ รอบจุดที่สัมผัสลูกแต่ละครั้งหลังการเรียกเช็ค ไม่มีวิดีโอ"
+msgid ""
+"A full-size court photo when you correct the lines, and small crops around "
+"each ball contact after a Check call. Never video."
+msgstr ""
+"ภาพคอร์ตแบบเต็มเมื่อคุณแก้ไขเส้นคอร์ต และภาพครอปเล็ก ๆ "
+"รอบจุดที่สัมผัสลูกแต่ละครั้งหลังการเรียกเช็ค ไม่มีวิดีโอ"
 
 #: src/components/organisms/Kiosk.re.mjs:3463
-msgid "A full-size photo from the camera when you correct the court lines, with the points you placed. People on the court may be in it."
-msgstr "ภาพถ่ายเต็มภาพจากกล้องเมื่อคุณแก้ไขเส้นคอร์ต พร้อมจุดที่คุณวางไว้ อาจมีผู้คนในคอร์ตติดมาด้วย"
+msgid ""
+"A full-size photo from the camera when you correct the court lines, with the "
+"points you placed. People on the court may be in it."
+msgstr ""
+"ภาพถ่ายเต็มภาพจากกล้องเมื่อคุณแก้ไขเส้นคอร์ต พร้อมจุดที่คุณวางไว้ อาจมีผู้คนในคอร์ตติดมาด้วย"
 
 #: src/components/organisms/Kiosk.re.mjs:3755
 msgid "ABOUT"
@@ -146,29 +177,33 @@ msgstr "เกี่ยวกับ"
 msgid "ACTIVE SESSION"
 msgstr "เซสชันที่ใช้งานอยู่"
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Adding ball trails…"
 msgstr "กำลังเพิ่มเส้นทางลูกบอล…"
 
 #: src/components/organisms/Kiosk.re.mjs:3464
-msgid "After a Check call, up to 9 small crops (256 px) around each ball contact, plus one copy of the whole frame scaled down to 640 px wide."
-msgstr "หลังการเรียกเช็ค จะมีภาพครอปเล็ก ๆ สูงสุด 9 ภาพ (256 พิกเซล) รอบจุดที่สัมผัสลูกแต่ละครั้ง พร้อมสำเนาเฟรมทั้งภาพหนึ่งภาพที่ย่อเหลือกว้าง 640 พิกเซล"
+msgid ""
+"After a Check call, up to 9 small crops (256 px) around each ball contact, "
+"plus one copy of the whole frame scaled down to 640 px wide."
+msgstr ""
+"หลังการเรียกเช็ค จะมีภาพครอปเล็ก ๆ สูงสุด 9 ภาพ (256 พิกเซล) รอบจุดที่สัมผัสลูกแต่ละครั้ง "
+"พร้อมสำเนาเฟรมทั้งภาพหนึ่งภาพที่ย่อเหลือกว้าง 640 พิกเซล"
 
-#: src/components/organisms/Kiosk.re.mjs:4687
-#: src/components/organisms/Kiosk.re.mjs:10171
+#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:10379
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: src/components/organisms/Kiosk.re.mjs:7252
+#: src/components/organisms/Kiosk.re.mjs:7311
 msgid "All clips"
 msgstr "คลิปทั้งหมด"
 
-#: src/components/organisms/Kiosk.re.mjs:7097
+#: src/components/organisms/Kiosk.re.mjs:7156
 msgid "all exported"
 msgstr "ส่งออกครบแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:10155
+#: src/components/organisms/Kiosk.re.mjs:10363
 msgid "All rallies"
 msgstr "แรลลี่ทั้งหมด"
 
@@ -176,11 +211,11 @@ msgstr "แรลลี่ทั้งหมด"
 msgid "Allow"
 msgstr "อนุญาต"
 
-#: src/components/organisms/Kiosk.re.mjs:12993
+#: src/components/organisms/Kiosk.re.mjs:13206
 msgid "Analysis"
 msgstr "การวิเคราะห์"
 
-#: src/components/organisms/Kiosk.re.mjs:6318
+#: src/components/organisms/Kiosk.re.mjs:6349
 msgid "Analysis capture active"
 msgstr "การบันทึกการวิเคราะห์ทำงานอยู่"
 
@@ -188,7 +223,7 @@ msgstr "การบันทึกการวิเคราะห์ทำง
 msgid "ANALYSIS COMPLETE"
 msgstr "การวิเคราะห์เสร็จสมบูรณ์"
 
-#: src/components/organisms/Kiosk.re.mjs:13079
+#: src/components/organisms/Kiosk.re.mjs:13292
 msgid "Analysis modes"
 msgstr "โหมดการวิเคราะห์"
 
@@ -196,11 +231,11 @@ msgstr "โหมดการวิเคราะห์"
 msgid "ANALYSIS REGION"
 msgstr "พื้นที่วิเคราะห์"
 
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Analysis setup"
 msgstr "ตั้งค่าการวิเคราะห์"
 
-#: src/components/organisms/Kiosk.re.mjs:6267
+#: src/components/organisms/Kiosk.re.mjs:6298
 msgid "Analyzing the play"
 msgstr "กำลังวิเคราะห์การเล่น"
 
@@ -216,25 +251,25 @@ msgstr "ปักหมุดอีกหนึ่งจุด (ห้ามม�
 msgid "At least 4 digits"
 msgstr "อย่างน้อย 4 หลัก"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Auto clip {number}"
 msgstr "คลิปอัตโนมัติ {number}"
 
-#: src/components/organisms/Kiosk.re.mjs:4394
-#: src/components/organisms/Kiosk.re.mjs:4777
-#: src/components/organisms/Kiosk.re.mjs:4806
-#: src/components/organisms/Kiosk.re.mjs:4896
-#: src/components/organisms/Kiosk.re.mjs:4904
-#: src/components/organisms/Kiosk.re.mjs:8997
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
 msgid "Auto-Rallies"
 msgstr "แรลลี่อัตโนมัติ"
 
 #: src/components/organisms/Kiosk.re.mjs:4054
-#: src/components/organisms/Kiosk.re.mjs:4388
+#: src/components/organisms/Kiosk.re.mjs:4418
 msgid "AUTO-RALLIES"
 msgstr "แรลลี่อัตโนมัติ"
 
-#: src/components/organisms/Kiosk.re.mjs:4849
+#: src/components/organisms/Kiosk.re.mjs:4880
 msgid "Auto-Rallies settings"
 msgstr "การตั้งค่าแรลลี่อัตโนมัติ"
 
@@ -246,46 +281,46 @@ msgstr "อัตโนมัติ"
 msgid "Automatic follows the phone's language."
 msgstr "อัตโนมัติจะใช้ภาษาตามโทรศัพท์"
 
-#: src/components/organisms/Kiosk.re.mjs:11014
+#: src/components/organisms/Kiosk.re.mjs:11222
 msgid "Automatic Rally Clipping"
 msgstr "ตัดคลิปแรลลี่อัตโนมัติ"
 
-#: src/components/organisms/Kiosk.re.mjs:13017
+#: src/components/organisms/Kiosk.re.mjs:13230
 msgid "Available while playing"
 msgstr "ใช้งานได้ขณะเล่น"
 
-#: src/components/organisms/Kiosk.re.mjs:7553
-#: src/components/organisms/Kiosk.re.mjs:9703
-#: src/components/organisms/Kiosk.re.mjs:10126
+#: src/components/organisms/Kiosk.re.mjs:7612
+#: src/components/organisms/Kiosk.re.mjs:9911
+#: src/components/organisms/Kiosk.re.mjs:10334
 msgid "Back"
 msgstr "ย้อนกลับ"
 
-#: src/components/organisms/Kiosk.re.mjs:7071
+#: src/components/organisms/Kiosk.re.mjs:7130
 msgid "Back to live"
 msgstr "กลับไปถ่ายทอดสด"
 
-#: src/components/organisms/Kiosk.re.mjs:12823
+#: src/components/organisms/Kiosk.re.mjs:13036
 msgid "Back to modes"
 msgstr "กลับไปที่โหมด"
 
-#: src/components/organisms/Kiosk.re.mjs:6202
+#: src/components/organisms/Kiosk.re.mjs:6233
 msgid "Backhand"
 msgstr "แบ็คแฮนด์"
 
-#: src/components/organisms/Kiosk.re.mjs:5291
-#: src/components/organisms/Kiosk.re.mjs:6888
+#: src/components/organisms/Kiosk.re.mjs:5322
+#: src/components/organisms/Kiosk.re.mjs:6956
 msgid "Ball trails"
 msgstr "เส้นทางลูกบอล"
 
-#: src/components/organisms/Kiosk.re.mjs:6198
+#: src/components/organisms/Kiosk.re.mjs:6229
 msgid "Best target"
 msgstr "เป้าหมายที่ดีที่สุด"
 
-#: src/components/organisms/Kiosk.re.mjs:10581
+#: src/components/organisms/Kiosk.re.mjs:10789
 msgid "Beta"
 msgstr "เบต้า"
 
-#: src/components/organisms/Kiosk.re.mjs:9408
+#: src/components/organisms/Kiosk.re.mjs:9616
 msgid "Black screen"
 msgstr "หน้าจอดำ"
 
@@ -297,11 +332,11 @@ msgstr "การกระดอน {0}"
 msgid "Bounce {0} · {at}"
 msgstr "เด้ง {0} · {at}"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER {0}s / {1}s"
 msgstr "บัฟเฟอร์ {0}วิ / {1}วิ"
 
-#: src/components/organisms/Kiosk.re.mjs:4359
+#: src/components/organisms/Kiosk.re.mjs:4389
 msgid "BUFFER READY"
 msgstr "บัฟเฟอร์พร้อม"
 
@@ -310,7 +345,7 @@ msgstr "บัฟเฟอร์พร้อม"
 msgid "Camera"
 msgstr "กล้อง"
 
-#: src/components/organisms/Kiosk.re.mjs:4419
+#: src/components/organisms/Kiosk.re.mjs:4450
 msgid "CAMERA"
 msgstr "กล้อง"
 
@@ -318,15 +353,15 @@ msgstr "กล้อง"
 msgid "Camera {0}"
 msgstr "กล้อง {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13158
+#: src/components/organisms/Kiosk.re.mjs:13371
 msgid "Camera connected"
 msgstr "เชื่อมต่อกล้องแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:4423
+#: src/components/organisms/Kiosk.re.mjs:4454
 msgid "Camera controls"
 msgstr "การควบคุมกล้อง"
 
-#: src/components/organisms/Kiosk.re.mjs:12973
+#: src/components/organisms/Kiosk.re.mjs:13186
 msgid "Camera framing and connection look good"
 msgstr "มุมกล้องและการเชื่อมต่ออยู่ในเกณฑ์ดี"
 
@@ -334,7 +369,7 @@ msgstr "มุมกล้องและการเชื่อมต่ออ
 msgid "Camera source"
 msgstr "แหล่งสัญญาณกล้อง"
 
-#: src/components/organisms/Kiosk.re.mjs:13201
+#: src/components/organisms/Kiosk.re.mjs:13414
 msgid "Camera unavailable — check permissions and try again"
 msgstr "กล้องไม่พร้อมใช้งาน — ตรวจสอบสิทธิ์และลองอีกครั้ง"
 
@@ -343,9 +378,9 @@ msgid "Can't upload right now: trying again."
 msgstr "อัปโหลดไม่ได้ตอนนี้: กำลังลองใหม่"
 
 #: src/components/organisms/Kiosk.re.mjs:2492
-#: src/components/organisms/Kiosk.re.mjs:7595
-#: src/components/organisms/Kiosk.re.mjs:10450
-#: src/components/organisms/Kiosk.re.mjs:10514
+#: src/components/organisms/Kiosk.re.mjs:7654
+#: src/components/organisms/Kiosk.re.mjs:10658
+#: src/components/organisms/Kiosk.re.mjs:10722
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -353,11 +388,11 @@ msgstr "ยกเลิก"
 msgid "Capture several serves, then end to view the result."
 msgstr "บันทึกเสิร์ฟหลายครั้ง จากนั้นสิ้นสุดเพื่อดูผลลัพธ์"
 
-#: src/components/organisms/Kiosk.re.mjs:4597
+#: src/components/organisms/Kiosk.re.mjs:4628
 msgid "Captured clips"
 msgstr "คลิปที่บันทึกได้"
 
-#: src/components/organisms/Kiosk.re.mjs:6452
+#: src/components/organisms/Kiosk.re.mjs:6483
 msgid "Capturing the frame…"
 msgstr "กำลังจับภาพเฟรม…"
 
@@ -365,25 +400,25 @@ msgstr "กำลังจับภาพเฟรม…"
 msgid "Challenge"
 msgstr "ท้าชิง"
 
-#: src/components/organisms/Kiosk.re.mjs:11021
+#: src/components/organisms/Kiosk.re.mjs:11229
 msgid "Challenge Mode"
 msgstr "โหมดท้าชิง"
 
-#: src/components/organisms/Kiosk.re.mjs:4951
+#: src/components/organisms/Kiosk.re.mjs:4982
 msgid "Check"
 msgstr "ตรวจสอบ"
 
 #: src/components/organisms/Kiosk.re.mjs:1888
-#: src/components/organisms/Kiosk.re.mjs:4947
-#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4978
+#: src/components/organisms/Kiosk.re.mjs:4986
 msgid "Check call"
 msgstr "ขอตรวจสอบ"
 
-#: src/components/organisms/Kiosk.re.mjs:8898
+#: src/components/organisms/Kiosk.re.mjs:9106
 msgid "Check call review"
 msgstr "รีวิวการขอตรวจสอบ"
 
-#: src/components/organisms/Kiosk.re.mjs:10835
+#: src/components/organisms/Kiosk.re.mjs:11043
 msgid "Checking tracker…"
 msgstr "กำลังตรวจสอบตัวติดตาม…"
 
@@ -392,23 +427,26 @@ msgid "Choose a PIN"
 msgstr "เลือก PIN"
 
 #: src/components/organisms/Kiosk.re.mjs:3941
-msgid "Choose which connected camera the kiosk uses. The change applies immediately, including to a running session."
-msgstr "เลือกกล้องที่เชื่อมต่อที่คีออสก์จะใช้ การเปลี่ยนแปลงมีผลทันที รวมถึงในระหว่างเซสชันที่กำลังดำเนินอยู่"
+msgid ""
+"Choose which connected camera the kiosk uses. The change applies "
+"immediately, including to a running session."
+msgstr ""
+"เลือกกล้องที่เชื่อมต่อที่คีออสก์จะใช้ การเปลี่ยนแปลงมีผลทันที รวมถึงในระหว่างเซสชันที่กำลังดำเนินอยู่"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1104
 msgid "Clear all"
 msgstr "ล้างทั้งหมด"
 
-#: src/components/organisms/Kiosk.re.mjs:4928
+#: src/components/organisms/Kiosk.re.mjs:4959
 msgid "Clip"
 msgstr "คลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Clip {0}"
 msgstr "คลิป {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:7229
-#: src/components/organisms/Kiosk.re.mjs:7671
+#: src/components/organisms/Kiosk.re.mjs:7288
+#: src/components/organisms/Kiosk.re.mjs:7730
 msgid "Clip deleted"
 msgstr "ลบคลิปแล้ว"
 
@@ -416,75 +454,75 @@ msgstr "ลบคลิปแล้ว"
 msgid "Clip last rally"
 msgstr "คลิปการตีครั้งล่าสุด"
 
-#: src/components/organisms/Kiosk.re.mjs:7264
-#: src/components/organisms/Kiosk.re.mjs:7709
-#: src/components/organisms/Kiosk.re.mjs:8879
+#: src/components/organisms/Kiosk.re.mjs:7323
+#: src/components/organisms/Kiosk.re.mjs:7768
+#: src/components/organisms/Kiosk.re.mjs:9087
 msgid "Clip playback"
 msgstr "การเล่นคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6018
 msgid "Clip position"
 msgstr "ตำแหน่งคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
-#: src/components/organisms/Kiosk.re.mjs:4932
+#: src/components/organisms/Kiosk.re.mjs:4955
+#: src/components/organisms/Kiosk.re.mjs:4963
 msgid "Clip rally"
 msgstr "ตัดคลิปแรลลี"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved"
 msgstr "บันทึกคลิปแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:5096
+#: src/components/organisms/Kiosk.re.mjs:5127
 msgid "Clip saved — court calibration not saved: {0}"
 msgstr "บันทึกคลิปแล้ว — ไม่ได้บันทึกการปรับเทียบคอร์ต: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:5092
+#: src/components/organisms/Kiosk.re.mjs:5123
 msgid "Clip saved — the court calibration was still being prepared"
 msgstr "บันทึกคลิปแล้ว — การปรับเทียบคอร์ตยังอยู่ระหว่างเตรียมการ"
 
-#: src/components/organisms/Kiosk.re.mjs:13195
+#: src/components/organisms/Kiosk.re.mjs:13408
 msgid "Clip saved · live capture continues"
 msgstr "บันทึกคลิปแล้ว · การบันทึกสดดำเนินต่อ"
 
-#: src/components/organisms/Kiosk.re.mjs:5094
+#: src/components/organisms/Kiosk.re.mjs:5125
 msgid "Clip saved with its court calibration"
 msgstr "บันทึกคลิปพร้อมการปรับเทียบคอร์ตแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:5735
-#: src/components/organisms/Kiosk.re.mjs:5856
+#: src/components/organisms/Kiosk.re.mjs:5766
+#: src/components/organisms/Kiosk.re.mjs:5887
 msgid "Clip shared"
 msgstr "แชร์คลิปแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:4360
+#: src/components/organisms/Kiosk.re.mjs:4390
 msgid "CLIPPING UNAVAILABLE"
 msgstr "ไม่สามารถคลิปได้"
 
-#: src/components/organisms/Kiosk.re.mjs:4924
+#: src/components/organisms/Kiosk.re.mjs:4955
 msgid "Clipping…"
 msgstr "กำลังตัดคลิป…"
 
-#: src/components/organisms/Kiosk.re.mjs:4570
-#: src/components/organisms/Kiosk.re.mjs:4647
+#: src/components/organisms/Kiosk.re.mjs:4601
+#: src/components/organisms/Kiosk.re.mjs:4678
 msgid "Clips"
 msgstr "คลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:6809
+#: src/components/organisms/Kiosk.re.mjs:6874
 msgid "Clips are joined in the order they happened."
 msgstr "คลิปจะถูกต่อกันตามลำดับที่เกิดขึ้น"
 
-#: src/components/organisms/Kiosk.re.mjs:6874
+#: src/components/organisms/Kiosk.re.mjs:6939
 msgid "Clips to include"
 msgstr "คลิปที่จะรวม"
 
 #: src/components/organisms/Kiosk.re.mjs:2352
-#: src/components/organisms/Kiosk.re.mjs:4674
-#: src/components/organisms/Kiosk.re.mjs:4791
-#: src/components/organisms/Kiosk.re.mjs:5247
-#: src/components/organisms/Kiosk.re.mjs:6464
-#: src/components/organisms/Kiosk.re.mjs:6819
-#: src/components/organisms/Kiosk.re.mjs:6925
-#: src/components/organisms/Kiosk.re.mjs:9349
+#: src/components/organisms/Kiosk.re.mjs:4705
+#: src/components/organisms/Kiosk.re.mjs:4822
+#: src/components/organisms/Kiosk.re.mjs:5278
+#: src/components/organisms/Kiosk.re.mjs:6495
+#: src/components/organisms/Kiosk.re.mjs:6884
+#: src/components/organisms/Kiosk.re.mjs:6984
+#: src/components/organisms/Kiosk.re.mjs:9557
 msgid "Close"
 msgstr "ปิด"
 
@@ -496,7 +534,7 @@ msgstr "ปิดการควบคุมกล้อง"
 msgid "Close check call"
 msgstr "ปิดการขอตรวจสอบ"
 
-#: src/components/organisms/Kiosk.re.mjs:4629
+#: src/components/organisms/Kiosk.re.mjs:4660
 msgid "Close clips"
 msgstr "ปิดคลิป"
 
@@ -536,28 +574,24 @@ msgstr "คัดลอกแล้ว"
 msgid "Copy URL"
 msgstr "คัดลอก URL"
 
-#: src/components/organisms/Kiosk.re.mjs:13204
+#: src/components/organisms/Kiosk.re.mjs:13417
 msgid "Could not create the clip — the buffer keeps recording"
 msgstr "ไม่สามารถสร้างคลิปได้ — บัฟเฟอร์กำลังบันทึกอยู่"
 
-#: src/components/organisms/Kiosk.re.mjs:10442
+#: src/components/organisms/Kiosk.re.mjs:10650
 msgid "Court"
-msgstr "คอร์ต"
+msgstr "คอร์ท"
 
-#: src/components/organisms/Kiosk.re.mjs:4449
+#: src/components/organisms/Kiosk.re.mjs:4480
 msgid "COURT"
 msgstr "คอร์ต"
 
-#: src/components/organisms/Kiosk.re.mjs:8618
-#~ msgid "Court calibrated ({0}x{1})"
-#~ msgstr "ปรับเทียบคอร์ตแล้ว ({0}x{1})"
-
-#: src/components/organisms/Kiosk.re.mjs:8614
-#~ msgid "Court not set up — the session opens Court setup first"
-#~ msgstr "ยังไม่ได้ตั้งค่าคอร์ต — เซสชันจะเปิดการตั้งค่าคอร์ตก่อน"
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "เส้นขอบสนาม"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1051
-#: src/components/organisms/Kiosk.re.mjs:4453
+#: src/components/organisms/Kiosk.re.mjs:4484
 msgid "Court setup"
 msgstr "การตั้งค่าคอร์ต"
 
@@ -565,18 +599,14 @@ msgstr "การตั้งค่าคอร์ต"
 msgid "Court suggestion failed"
 msgstr "แนะนำคอร์ตไม่สำเร็จ"
 
-#: src/components/organisms/Kiosk.re.mjs:8664
-#~ msgid "Courtside Kiosk"
-#~ msgstr "คีออสก์ข้างคอร์ต"
-
 #: src/components/organisms/Kiosk.re.mjs:249
 msgid "Create a clean, shareable clip from the rolling video buffer."
 msgstr "สร้างคลิปที่สะอาดและแชร์ได้จากบัฟเฟอร์วิดีโอต่อเนื่อง"
 
-#: src/components/organisms/Kiosk.re.mjs:5480
-#: src/components/organisms/Kiosk.re.mjs:6114
-#: src/components/organisms/Kiosk.re.mjs:6673
-#: src/components/organisms/Kiosk.re.mjs:7637
+#: src/components/organisms/Kiosk.re.mjs:5511
+#: src/components/organisms/Kiosk.re.mjs:6145
+#: src/components/organisms/Kiosk.re.mjs:6738
+#: src/components/organisms/Kiosk.re.mjs:7696
 msgid "Delete"
 msgstr "ลบ"
 
@@ -584,37 +614,39 @@ msgstr "ลบ"
 msgid "Delete a digit"
 msgstr "ลบตัวเลขหนึ่งหลัก"
 
-#: src/components/organisms/Kiosk.re.mjs:6841
-#~ msgid "Delete any you don't want, then export the rest. Clips stay on this device until you delete them."
-#~ msgstr "ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ คลิปจะอยู่ในอุปกรณ์นี้จนกว่าคุณจะลบ"
-
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. Clips that aren't exported are deleted when the session ends."
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. Clips that aren't exported "
+"are deleted when the session ends."
 msgstr "ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ คลิปที่ไม่ได้ส่งออกจะถูกลบเมื่อจบเซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:7133
-msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
-msgstr "ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ เครื่องนี้เก็บคลิปล่าสุด 200 คลิป คลิปที่เก่ากว่าจะถูกลบโดยอัตโนมัติ"
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid ""
+"Delete any you don't want, then export the rest. The last 200 clips stay on "
+"this device; older ones are deleted automatically."
+msgstr ""
+"ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ เครื่องนี้เก็บคลิปล่าสุด 200 คลิป "
+"คลิปที่เก่ากว่าจะถูกลบโดยอัตโนมัติ"
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete it from this device?"
 msgstr "ลบออกจากอุปกรณ์นี้ไหม"
 
-#: src/components/organisms/Kiosk.re.mjs:5469
-#: src/components/organisms/Kiosk.re.mjs:6662
+#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:6727
 msgid "Delete the {0} from this device?"
 msgstr "ลบ {0} ออกจากอุปกรณ์นี้ไหม"
 
-#: src/components/organisms/Kiosk.re.mjs:5500
+#: src/components/organisms/Kiosk.re.mjs:5531
 msgid "Delete the exported clips"
 msgstr "ลบคลิปที่ส่งออกแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:9668
+#: src/components/organisms/Kiosk.re.mjs:9876
 msgid "Delete the recording of {made}"
 msgstr "ลบวิดีโอที่บันทึกเมื่อ {made}"
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Deselect all"
 msgstr "ยกเลิกเลือกทั้งหมด"
 
@@ -626,7 +658,7 @@ msgstr "กำลังตรวจจับคอร์ต…"
 msgid "Detecting…"
 msgstr "กำลังตรวจจับ…"
 
-#: src/components/organisms/Kiosk.re.mjs:10814
+#: src/components/organisms/Kiosk.re.mjs:11022
 msgid "dev attestation"
 msgstr "dev attestation"
 
@@ -634,13 +666,13 @@ msgstr "dev attestation"
 msgid "Dev attestation (debug build): the tracker must run with --dev-attest."
 msgstr "Dev attestation (บิลด์ดีบัก): ตัวติดตามต้องรันด้วย --dev-attest"
 
-#: src/components/organisms/Kiosk.re.mjs:5903
-#: src/components/organisms/Kiosk.re.mjs:6695
-#: src/components/organisms/Kiosk.re.mjs:10535
+#: src/components/organisms/Kiosk.re.mjs:5934
+#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:10743
 msgid "Done"
 msgstr "เสร็จ"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Download · {0}"
 msgstr "ดาวน์โหลด · {0}"
 
@@ -648,27 +680,29 @@ msgstr "ดาวน์โหลด · {0}"
 msgid "Download debug JSON"
 msgstr "ดาวน์โหลด JSON สำหรับดีบัก"
 
-#: src/components/organisms/Kiosk.re.mjs:6648
+#: src/components/organisms/Kiosk.re.mjs:6703
 msgid "Downloaded"
 msgstr "ดาวน์โหลดแล้ว"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:941
-msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgid ""
+"Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
+"are out of frame."
 msgstr "ลากจุดใดก็ได้เพื่อปรับให้แม่นยำ ใช้จุดคิตเช่น (NK/FK) เมื่อเส้นหลังอยู่นอกเฟรม"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
-msgstr "ลากจุดไปวางบนเส้นที่ทาสีไว้ — จะขยับเฉพาะจุดที่คุณย้าย คอร์ตจะปรับตามเมื่อมี 3 จุดที่ไม่อยู่บนเส้นคอร์ตเดียวกัน"
-
-#: src/components/organisms/Kiosk.re.mjs:6892
-msgid "Draw the ball's path behind it"
-msgstr "วาดเส้นทางของลูกบอลตามหลัง"
+msgid ""
+"Drag points onto their painted marks — only the points you move will move. "
+"The court follows once 3 of them are not on one court line."
+msgstr ""
+"ลากจุดไปวางบนเส้นที่ทาสีไว้ — จะขยับเฉพาะจุดที่คุณย้าย คอร์ตจะปรับตามเมื่อมี 3 "
+"จุดที่ไม่อยู่บนเส้นคอร์ตเดียวกัน"
 
 #: src/components/organisms/Kiosk.re.mjs:265
 msgid "Drop shot analysis"
 msgstr "การวิเคราะห์ดรอปช็อต"
 
-#: src/components/organisms/Kiosk.re.mjs:6147
+#: src/components/organisms/Kiosk.re.mjs:6178
 msgid "Drop shot placement"
 msgstr "ตำแหน่งดรอปช็อต"
 
@@ -676,28 +710,28 @@ msgstr "ตำแหน่งดรอปช็อต"
 msgid "Earlier"
 msgstr "ก่อนหน้านี้"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: src/components/organisms/Kiosk.re.mjs:4874
+#: src/components/organisms/Kiosk.re.mjs:4905
 msgid "End"
 msgstr "สิ้นสุด"
 
-#: src/components/organisms/Kiosk.re.mjs:6336
+#: src/components/organisms/Kiosk.re.mjs:6367
 msgid "End & analyze"
 msgstr "สิ้นสุดและวิเคราะห์"
 
-#: src/components/organisms/Kiosk.re.mjs:7787
+#: src/components/organisms/Kiosk.re.mjs:7846
 msgid "End and delete clips"
 msgstr "จบและลบคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:4870
-#: src/components/organisms/Kiosk.re.mjs:4878
+#: src/components/organisms/Kiosk.re.mjs:4901
+#: src/components/organisms/Kiosk.re.mjs:4909
 msgid "End session"
 msgstr "สิ้นสุดเซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:7767
+#: src/components/organisms/Kiosk.re.mjs:7826
 msgid "End session?"
 msgstr "จบเซสชันไหม?"
 
@@ -705,7 +739,7 @@ msgstr "จบเซสชันไหม?"
 msgid "End the session when you have collected enough shots."
 msgstr "สิ้นสุดเซสชันเมื่อเก็บข้อมูลช็อตเพียงพอแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:8475
+#: src/components/organisms/Kiosk.re.mjs:8625
 msgid "Ended"
 msgstr "สิ้นสุดแล้ว"
 
@@ -718,7 +752,7 @@ msgid "Enter the PIN."
 msgstr "ใส่ PIN"
 
 #: src/components/organisms/Kiosk.re.mjs:3234
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Every rally"
 msgstr "ทุกแรลลี่"
 
@@ -726,20 +760,24 @@ msgstr "ทุกแรลลี่"
 msgid "Every rally the camera detects is kept; the hot ones are marked."
 msgstr "ทุกแรลลี่ที่กล้องตรวจจับได้จะถูกเก็บไว้ และแรลลี่ที่เด็ดจะถูกทำเครื่องหมายไว้"
 
-#: src/components/organisms/Kiosk.re.mjs:7652
+#: src/components/organisms/Kiosk.re.mjs:7711
 msgid "Export"
 msgstr "ส่งออก"
 
-#: src/components/organisms/Kiosk.re.mjs:7114
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "ส่งออกเป็นวิดีโอเดียว"
+
+#: src/components/organisms/Kiosk.re.mjs:7173
 msgid "Export clips"
 msgstr "ส่งออกคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:7171
-#: src/components/organisms/Kiosk.re.mjs:7470
+#: src/components/organisms/Kiosk.re.mjs:7230
+#: src/components/organisms/Kiosk.re.mjs:7529
 msgid "Exported"
 msgstr "ส่งออกแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:9581
+#: src/components/organisms/Kiosk.re.mjs:9789
 msgid "Exporting the whole recording…"
 msgstr "กำลังส่งออกการบันทึกทั้งหมด…"
 
@@ -755,35 +793,39 @@ msgstr "บัตร FELICA · ทดสอบ"
 msgid "FELICA READER (TEST)"
 msgstr "เครื่องอ่าน FELICA (ทดสอบ)"
 
-#: src/components/organisms/Kiosk.re.mjs:4718
+#: src/components/organisms/Kiosk.re.mjs:4749
 msgid "Filter clips"
 msgstr "กรองคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the ball: {percentDone}%"
 msgstr "กำลังหาลูกบอล: {percentDone}%"
 
-#: src/components/organisms/Kiosk.re.mjs:6271
+#: src/components/organisms/Kiosk.re.mjs:6302
 msgid "Finding the clearest camera moments and preparing your result."
 msgstr "กำลังค้นหาช่วงกล้องที่ชัดเจนที่สุดและเตรียมผลลัพธ์"
 
-#: src/components/organisms/Kiosk.re.mjs:10485
+#: src/components/organisms/Kiosk.re.mjs:10693
 msgid "Finding the rallies…"
 msgstr "กำลังหาแรลลี่…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1031
-msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
-msgstr "การจับคู่ไม่เสถียร — เส้นหลังยื่นเลยเส้นขอบฟ้า ปักหมุดมุมเส้นหลังที่มองเห็นได้ (FAR L/R หรือ NEAR L/R)"
+msgid ""
+"Fit is unstable — a baseline projects beyond the horizon. Anchor any "
+"baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr ""
+"การจับคู่ไม่เสถียร — เส้นหลังยื่นเลยเส้นขอบฟ้า ปักหมุดมุมเส้นหลังที่มองเห็นได้ (FAR L/R หรือ NEAR "
+"L/R)"
 
 #: src/components/organisms/Kiosk.re.mjs:3192
 msgid "FOCUS · EXPOSURE"
 msgstr "โฟกัส · ค่าแสง"
 
-#: src/components/organisms/Kiosk.re.mjs:9288
+#: src/components/organisms/Kiosk.re.mjs:9496
 msgid "Focus locked"
 msgstr "ล็อกโฟกัสแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:9295
+#: src/components/organisms/Kiosk.re.mjs:9503
 msgid "Focus locked: let it go"
 msgstr "ล็อกโฟกัสแล้ว: ปลดล็อก"
 
@@ -796,11 +838,11 @@ msgstr "เฟรม {0}"
 msgid "Frame again"
 msgstr "จัดเฟรมอีกครั้ง"
 
-#: src/components/organisms/Kiosk.re.mjs:8645
+#: src/components/organisms/Kiosk.re.mjs:8845
 msgid "Frame the court"
 msgstr "จัดเฟรมคอร์ต"
 
-#: src/components/organisms/Kiosk.re.mjs:8622
+#: src/components/organisms/Kiosk.re.mjs:8822
 msgid "Frame the court — pinch to zoom"
 msgstr "จัดเฟรมคอร์ต — จีบนิ้วเพื่อซูม"
 
@@ -829,11 +871,11 @@ msgstr "ไปที่การตีในคิตเช่น {0} ที่�
 msgid "Guided Access is on: the device stays in this app."
 msgstr "Guided Access เปิดอยู่: อุปกรณ์จะอยู่ในแอปนี้"
 
-#: src/components/organisms/Kiosk.re.mjs:6058
+#: src/components/organisms/Kiosk.re.mjs:6089
 msgid "Heat"
 msgstr "ความเด็ด"
 
-#: src/components/organisms/Kiosk.re.mjs:4320
+#: src/components/organisms/Kiosk.re.mjs:4321
 msgid "HEAT"
 msgstr "ความเด็ด"
 
@@ -854,26 +896,34 @@ msgstr "ถูกบัง"
 msgid "Hidden: a player covers this mark"
 msgstr "ถูกบัง: มีผู้เล่นบังจุดนี้"
 
-#: src/components/organisms/Kiosk.re.mjs:4705
-#: src/components/organisms/Kiosk.re.mjs:7161
-#: src/components/organisms/Kiosk.re.mjs:7460
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "ซ่อน"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "ซ่อนกล้อง"
+
+#: src/components/organisms/Kiosk.re.mjs:4736
+#: src/components/organisms/Kiosk.re.mjs:7220
+#: src/components/organisms/Kiosk.re.mjs:7519
 msgid "Hot"
 msgstr "เด็ด"
 
-#: src/components/organisms/Kiosk.re.mjs:4341
+#: src/components/organisms/Kiosk.re.mjs:4342
 msgid "HOT"
 msgstr "เด็ด"
 
-#: src/components/organisms/Kiosk.re.mjs:4833
+#: src/components/organisms/Kiosk.re.mjs:4864
 msgid "Hot · {0}"
 msgstr "เด็ด · {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6628
+#: src/components/organisms/Kiosk.re.mjs:6687
 msgid "Hot clips only"
 msgstr "เฉพาะคลิปเด็ด"
 
-#: src/components/organisms/Kiosk.re.mjs:10150
-#: src/components/organisms/Kiosk.re.mjs:10154
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
 msgid "Hot from"
 msgstr "เด็ดตั้งแต่"
 
@@ -885,42 +935,48 @@ msgstr "เด็ดจากค่าความเด็ด"
 msgid "Hot rallies"
 msgstr "แรลลี่เด็ด"
 
-#: src/components/organisms/Kiosk.re.mjs:13210
+#: src/components/organisms/Kiosk.re.mjs:13423
 msgid "Hot rally kept"
 msgstr "เก็บแรลลี่เด็ดแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:10418
-msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
-msgstr "วิดีโอจะถูกอ่านครั้งเดียวเร็วที่สุดเท่าที่เครื่องทำได้ — ไม่ได้เล่น — เพื่อหาทุกแรลลี่และความเด็ด จากนั้นตัดได้ตามใจ: แรลลี่เด็ด แรลลี่ใดก็ได้ หรือช่วงใดก็ได้"
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid ""
+"It is read once, as fast as the device can — not played back — for every "
+"rally and its heat. Then slice it any way: the hot rallies, any rally, any "
+"stretch."
+msgstr ""
+"วิดีโอจะถูกอ่านครั้งเดียวเร็วที่สุดเท่าที่เครื่องทำได้ — ไม่ได้เล่น — เพื่อหาทุกแรลลี่และความเด็ด "
+"จากนั้นตัดได้ตามใจ: แรลลี่เด็ด แรลลี่ใดก็ได้ หรือช่วงใดก็ได้"
 
-#: src/components/organisms/Kiosk.re.mjs:6760
+#: src/components/organisms/Kiosk.re.mjs:6842
 msgid "Joining {0}…"
 msgstr "กำลังเข้าร่วม {0}…"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1363
-#: src/components/organisms/Kiosk.re.mjs:5489
-#: src/components/organisms/Kiosk.re.mjs:6683
+#: src/components/organisms/Kiosk.re.mjs:5520
+#: src/components/organisms/Kiosk.re.mjs:6748
 msgid "Keep"
 msgstr "เก็บไว้"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep every rally as a clip"
 msgstr "เก็บทุกแรลลี่เป็นคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:10510
-msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid ""
+"Keep Pickle Tails open: processing pauses while it is in the background."
 msgstr "เปิด Pickle Tails ค้างไว้: การประมวลผลจะหยุดชั่วคราวเมื่อแอปอยู่เบื้องหลัง"
 
-#: src/components/organisms/Kiosk.re.mjs:7751
-#: src/components/organisms/Kiosk.re.mjs:7795
+#: src/components/organisms/Kiosk.re.mjs:7810
+#: src/components/organisms/Kiosk.re.mjs:7854
 msgid "Keep playing"
 msgstr "เล่นต่อ"
 
-#: src/components/organisms/Kiosk.re.mjs:8982
+#: src/components/organisms/Kiosk.re.mjs:9190
 msgid "Keep rallies hotter than {0}"
 msgstr "เก็บแรลลี่ที่เด็ดกว่า {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Keep rally {0}"
 msgstr "เก็บแรลลี่ {0}"
 
@@ -936,7 +992,7 @@ msgstr "โหมดคีออสก์"
 msgid "KIOSK MODE"
 msgstr "โหมดคีออสก์"
 
-#: src/components/organisms/Kiosk.re.mjs:13381
+#: src/components/organisms/Kiosk.re.mjs:13594
 msgid "Kiosk mode is on."
 msgstr "โหมดคีออสก์เปิดอยู่"
 
@@ -948,7 +1004,7 @@ msgstr "การตั้งค่าคีออสก์"
 msgid "KITCHEN"
 msgstr "คิตเช่น"
 
-#: src/components/organisms/Kiosk.re.mjs:6185
+#: src/components/organisms/Kiosk.re.mjs:6216
 msgid "Kitchen accuracy"
 msgstr "ความแม่นยำในครัว"
 
@@ -956,11 +1012,11 @@ msgstr "ความแม่นยำในครัว"
 msgid "Kitchen contacts"
 msgstr "การสัมผัสในเขตคิตเช่น"
 
-#: src/components/organisms/Kiosk.re.mjs:11028
+#: src/components/organisms/Kiosk.re.mjs:11236
 msgid "Kitchen Fault Detection"
 msgstr "ตรวจจับฟาวล์คิตเช่น"
 
-#: src/components/organisms/Kiosk.re.mjs:6174
+#: src/components/organisms/Kiosk.re.mjs:6205
 msgid "LANDING HEATMAP"
 msgstr "แผนที่ความร้อนจุดลงบอล"
 
@@ -986,12 +1042,20 @@ msgid "LENS"
 msgstr "เลนส์"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:986
-msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
-msgstr "แก้เลนส์แล้ว (k1 {0}, การจับคู่ {1}) เส้นทึบคือคอร์ตที่แก้แล้ว เส้นประสีขาวคือการจับคู่ก่อนแก้"
+msgid ""
+"Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
+"dashed white is the uncorrected fit."
+msgstr ""
+"แก้เลนส์แล้ว (k1 {0}, การจับคู่ {1}) เส้นทึบคือคอร์ตที่แก้แล้ว เส้นประสีขาวคือการจับคู่ก่อนแก้"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:973
-msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
-msgstr "การแก้เลนส์ต้องใช้ {0} หมุด (ตอนนี้ {1}): ปักอีก {2} จุด จุด +LENS สีเหลืองอำพันใกล้ขอบเฟรมที่เลนส์ทำให้เส้นโค้งมากที่สุดช่วยได้มากที่สุด"
+msgid ""
+"Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
+"+LENS points, near the frame edges where the lens bends lines most, help "
+"most."
+msgstr ""
+"การแก้เลนส์ต้องใช้ {0} หมุด (ตอนนี้ {1}): ปักอีก {2} จุด จุด +LENS "
+"สีเหลืองอำพันใกล้ขอบเฟรมที่เลนส์ทำให้เส้นโค้งมากที่สุดช่วยได้มากที่สุด"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1001
 msgid "Lens preview unavailable — {0}."
@@ -1002,8 +1066,13 @@ msgid "Lens preview: {0}"
 msgstr "ตัวอย่างเลนส์: {0}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:989
-msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
-msgstr "เลนส์: ไม่ได้แก้ — ไม่ได้ทำนายหมุดของคุณได้ดีกว่ากล้องเส้นตรง (การจับคู่ {0}) ใช้เลนส์มุมกว้างหรือไม่? ปักหมุด 7+ จุดเพื่อให้หาจุดกึ่งกลางได้ด้วย"
+msgid ""
+"Lens: no correction applied — it didn't predict your anchors better than a "
+"straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
+"can be fitted too."
+msgstr ""
+"เลนส์: ไม่ได้แก้ — ไม่ได้ทำนายหมุดของคุณได้ดีกว่ากล้องเส้นตรง (การจับคู่ {0}) "
+"ใช้เลนส์มุมกว้างหรือไม่? ปักหมุด 7+ จุดเพื่อให้หาจุดกึ่งกลางได้ด้วย"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:978
 #: src/components/organisms/KioskCourtCalib.re.mjs:1009
@@ -1014,7 +1083,7 @@ msgstr "เลนส์: กำลังคำนวณ…"
 msgid "Let the browser pick the default device"
 msgstr "ให้เบราว์เซอร์เลือกอุปกรณ์เริ่มต้น"
 
-#: src/components/organisms/Kiosk.re.mjs:4841
+#: src/components/organisms/Kiosk.re.mjs:4872
 msgid "Level"
 msgstr "ระดับ"
 
@@ -1022,7 +1091,7 @@ msgstr "ระดับ"
 msgid "Licences"
 msgstr "ใบอนุญาต"
 
-#: src/components/organisms/Kiosk.re.mjs:4485
+#: src/components/organisms/Kiosk.re.mjs:4516
 msgid "LIVE"
 msgstr "สด"
 
@@ -1030,33 +1099,33 @@ msgstr "สด"
 msgid "LIVE CAMERA"
 msgstr "กล้องถ่ายทอดสด"
 
-#: src/components/organisms/Kiosk.re.mjs:12989
+#: src/components/organisms/Kiosk.re.mjs:13202
 msgid "Live game"
 msgstr "เกมสด"
 
-#: src/components/organisms/Kiosk.re.mjs:12635
+#: src/components/organisms/Kiosk.re.mjs:12842
 msgid "Live rolling session"
 msgstr "เซสชันต่อเนื่องสด"
 
-#: src/components/organisms/Kiosk.re.mjs:11035
-#: src/components/organisms/Kiosk.re.mjs:12872
+#: src/components/organisms/Kiosk.re.mjs:11243
+#: src/components/organisms/Kiosk.re.mjs:13085
 msgid "Live session"
 msgstr "เซสชันสด"
 
-#: src/components/organisms/Kiosk.re.mjs:8918
+#: src/components/organisms/Kiosk.re.mjs:9126
 msgid "LIVE SESSION CONTINUES · BUFFER RECORDING"
 msgstr "เซสชันสดดำเนินต่อ · กำลังบันทึกบัฟเฟอร์"
 
-#: src/components/organisms/Kiosk.re.mjs:4972
+#: src/components/organisms/Kiosk.re.mjs:5003
 msgid "Live session controls"
 msgstr "การควบคุมเซสชันสด"
 
-#: src/components/organisms/Kiosk.re.mjs:13198
+#: src/components/organisms/Kiosk.re.mjs:13411
 msgid "Live session ended"
 msgstr "เซสชันสดสิ้นสุดแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:7567
-#: src/components/organisms/Kiosk.re.mjs:9726
+#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:9934
 msgid "Loading…"
 msgstr "กำลังโหลด…"
 
@@ -1072,25 +1141,30 @@ msgstr "ล็อกที่สนาม"
 msgid "Locked on the court"
 msgstr "ล็อกที่สนามแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Make video"
 msgstr "สร้างวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:5262
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
 msgid "Making the vertical video…"
 msgstr "กำลังสร้างวิดีโอแนวตั้ง…"
 
-#: src/components/organisms/Kiosk.re.mjs:10183
+#: src/components/organisms/Kiosk.re.mjs:10391
 msgid "Making…"
 msgstr "กำลังสร้าง…"
 
-#: src/components/organisms/Kiosk.re.mjs:7195
+#: src/components/organisms/Kiosk.re.mjs:7254
 msgid "Manual clip {number}"
 msgstr "คลิปแบบแมนนวล {number}"
 
 #: src/components/organisms/Kiosk.re.mjs:3349
-msgid "Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call"
-msgstr "ทำเครื่องหมายสีแดงให้ผู้เล่นที่อยู่บนเส้นคิตเช่นหรือในเขตคิตเช่น ส่งเสียงเตือนเมื่อมีการตีลูกจากตรงนั้น และทำเครื่องหมายการตีเหล่านั้นใน Check call"
+msgid ""
+"Mark players red on the kitchen line or inside it, sound an alarm when one "
+"hits the ball from there, and mark those hits in Check call"
+msgstr ""
+"ทำเครื่องหมายสีแดงให้ผู้เล่นที่อยู่บนเส้นคิตเช่นหรือในเขตคิตเช่น ส่งเสียงเตือนเมื่อมีการตีลูกจากตรงนั้น "
+"และทำเครื่องหมายการตีเหล่านั้นใน Check call"
 
 #: src/components/organisms/Kiosk.re.mjs:275
 msgid "Measure serve speed and review the detected serve clip."
@@ -1109,8 +1183,8 @@ msgid "Need 4 not on one line"
 msgstr "ต้องมี 4 จุดที่ไม่อยู่ในแนวเดียวกัน"
 
 #: src/components/organisms/Kiosk.re.mjs:2040
-#: src/components/organisms/Kiosk.re.mjs:6025
-#: src/components/organisms/Kiosk.re.mjs:7993
+#: src/components/organisms/Kiosk.re.mjs:6056
+#: src/components/organisms/Kiosk.re.mjs:8052
 msgid "Next frame"
 msgstr "เฟรมถัดไป"
 
@@ -1118,7 +1192,7 @@ msgstr "เฟรมถัดไป"
 msgid "Next rally: {0}"
 msgstr "แรลลี่ถัดไป: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13021
+#: src/components/organisms/Kiosk.re.mjs:13234
 msgid "No action selection is needed before starting."
 msgstr "ไม่จำเป็นต้องเลือกการกระทำก่อนเริ่ม"
 
@@ -1131,10 +1205,12 @@ msgid "No camera: Challenge runs on the server's fixed test clip."
 msgstr "ไม่มีกล้อง: Challenge จะใช้คลิปทดสอบที่กำหนดไว้บนเซิร์ฟเวอร์"
 
 #: src/components/organisms/Kiosk.re.mjs:4017
-msgid "No cameras detected. Connect a camera or allow camera access, then reopen settings."
+msgid ""
+"No cameras detected. Connect a camera or allow camera access, then reopen "
+"settings."
 msgstr "ไม่พบกล้อง กรุณาเชื่อมต่อกล้องหรืออนุญาตการเข้าถึงกล้อง แล้วเปิดการตั้งค่าใหม่อีกครั้ง"
 
-#: src/components/organisms/Kiosk.re.mjs:7137
+#: src/components/organisms/Kiosk.re.mjs:7196
 msgid "No clips in this session yet."
 msgstr "ยังไม่มีคลิปในเซสชันนี้"
 
@@ -1154,34 +1230,26 @@ msgstr "ไม่พบการเด้งลงพื้นในภาพท
 msgid "No later rally"
 msgstr "ไม่มีแรลลี่ถัดไป"
 
-#: src/components/organisms/Kiosk.re.mjs:10111
+#: src/components/organisms/Kiosk.re.mjs:10319
 msgid "No rally reaches heat {heat}: lower Hot from to see more."
 msgstr "ไม่มีแรลลี่ที่ถึงค่าความเด็ด {heat}: ลดค่า \"เด็ดจาก\" เพื่อดูเพิ่ม"
 
-#: src/components/organisms/Kiosk.re.mjs:9297
-#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
-#~ msgstr "ไม่มีการบันทึกที่รออยู่ การบันทึกแต่ละรายการจะอยู่ที่นี่จนกว่าวิดีโอที่ได้จะถูกบันทึกหรือแชร์"
-
-#: src/components/organisms/Kiosk.re.mjs:9561
+#: src/components/organisms/Kiosk.re.mjs:9769
 msgid "No recordings. Record keeps each one here, whole, until you delete it."
 msgstr "ยังไม่มีการบันทึก ทุกครั้งที่กดบันทึก วิดีโอจะถูกเก็บไว้ที่นี่ทั้งไฟล์ จนกว่าคุณจะลบ"
 
-#: src/components/organisms/Kiosk.re.mjs:7132
-#~ msgid "No saved clips. The clips a session makes stay here until you delete them."
-#~ msgstr "ไม่มีคลิปที่บันทึกไว้ คลิปที่สร้างในเซสชันจะอยู่ที่นี่จนกว่าคุณจะลบ"
-
-#: src/components/organisms/Kiosk.re.mjs:7422
+#: src/components/organisms/Kiosk.re.mjs:7481
 msgid "No saved clips. The last 200 clips your sessions make stay here."
 msgstr "ไม่มีคลิปที่บันทึกไว้ คลิป 200 คลิปล่าสุดจากเซสชันของคุณจะอยู่ที่นี่"
 
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "No sound: allow the microphone in Settings"
 msgstr "ไม่มีเสียง: อนุญาตไมโครโฟนในการตั้งค่า"
 
-#: src/components/organisms/Kiosk.re.mjs:6848
-#: src/components/organisms/Kiosk.re.mjs:10886
-#: src/components/organisms/Kiosk.re.mjs:10887
-#: src/components/organisms/Kiosk.re.mjs:10939
+#: src/components/organisms/Kiosk.re.mjs:6913
+#: src/components/organisms/Kiosk.re.mjs:11094
+#: src/components/organisms/Kiosk.re.mjs:11095
+#: src/components/organisms/Kiosk.re.mjs:11147
 msgid "None yet"
 msgstr "ยังไม่มี"
 
@@ -1208,9 +1276,9 @@ msgstr "ขยับขึ้น"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "OFF"
 msgstr "ปิด"
 
@@ -1221,9 +1289,9 @@ msgstr "ตกลง"
 #: src/components/organisms/Kiosk.re.mjs:2871
 #: src/components/organisms/Kiosk.re.mjs:3358
 #: src/components/organisms/Kiosk.re.mjs:3562
-#: src/components/organisms/Kiosk.re.mjs:4900
-#: src/components/organisms/Kiosk.re.mjs:9010
-#: src/components/organisms/Kiosk.re.mjs:12936
+#: src/components/organisms/Kiosk.re.mjs:4931
+#: src/components/organisms/Kiosk.re.mjs:9218
+#: src/components/organisms/Kiosk.re.mjs:13149
 msgid "ON"
 msgstr "เปิด"
 
@@ -1243,93 +1311,92 @@ msgstr "เฉพาะแต้มที่มันที่สุด"
 msgid "Open"
 msgstr "เปิด"
 
-#: src/components/organisms/Kiosk.re.mjs:4435
-#: src/components/organisms/Kiosk.re.mjs:10974
-#: src/components/organisms/Kiosk.re.mjs:13167
+#: src/components/organisms/Kiosk.re.mjs:4466
+#: src/components/organisms/Kiosk.re.mjs:11182
+#: src/components/organisms/Kiosk.re.mjs:13380
 msgid "Open kiosk settings"
 msgstr "เปิดการตั้งค่าคีออสก์"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
-msgid "Opens the last rally"
-msgstr "เปิดแรลลี่ล่าสุด"
-
-#: src/components/organisms/Kiosk.re.mjs:13380
+#: src/components/organisms/Kiosk.re.mjs:13593
 msgid "Operator PIN"
 msgstr "PIN ผู้ดูแล"
-
-#: src/components/organisms/Kiosk.re.mjs:5005
-#~ msgid "Original"
-#~ msgstr "ต้นฉบับ"
 
 #: src/components/organisms/Kiosk.re.mjs:1958
 msgid "Overlay"
 msgstr "โอเวอร์เลย์"
 
 #: src/components/organisms/Kiosk.re.mjs:251
-msgid "Overlay detected bounces on the buffered footage and replay any of them."
+msgid ""
+"Overlay detected bounces on the buffered footage and replay any of them."
 msgstr "ซ้อนทับจุดที่ตรวจพบการเด้งบนภาพที่บัฟเฟอร์ไว้ และเล่นซ้ำได้ทุกจุด"
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Pause"
 msgstr "หยุดชั่วคราว"
 
-#: src/components/organisms/Kiosk.re.mjs:8484
+#: src/components/organisms/Kiosk.re.mjs:8634
 msgid "Paused"
 msgstr "หยุดชั่วคราวอยู่"
 
-#: src/components/organisms/Kiosk.re.mjs:6230
+#: src/components/organisms/Kiosk.re.mjs:6261
 msgid "Peak ball speed"
 msgstr "ความเร็วสูงสุดของลูกบอล"
 
-#: src/components/organisms/Kiosk.re.mjs:10136
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "โทรศัพท์ร้อน — ลดอัตราเฟรมเหลือ {0} fps"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
 msgid "Pick the rallies"
 msgstr "เลือกแรลลี่"
 
-#: src/components/organisms/Kiosk.re.mjs:13141
+#: src/components/organisms/Kiosk.re.mjs:13354
 msgid "Pickleball camera kiosk"
 msgstr "คีออสก์กล้องพิกเกิลบอล"
 
 #: src/components/organisms/Kiosk.re.mjs:2014
-#: src/components/organisms/Kiosk.re.mjs:5998
-#: src/components/organisms/Kiosk.re.mjs:7961
-#: src/components/organisms/Kiosk.re.mjs:8690
-#: src/components/organisms/Kiosk.re.mjs:10244
+#: src/components/organisms/Kiosk.re.mjs:6029
+#: src/components/organisms/Kiosk.re.mjs:8020
+#: src/components/organisms/Kiosk.re.mjs:8890
+#: src/components/organisms/Kiosk.re.mjs:10452
 msgid "Play"
 msgstr "เล่น"
 
-#: src/components/organisms/Kiosk.re.mjs:7493
+#: src/components/organisms/Kiosk.re.mjs:7552
 msgid "Play {label}"
 msgstr "เล่น {label}"
 
-#: src/components/organisms/Kiosk.re.mjs:10910
-#: src/components/organisms/Kiosk.re.mjs:12850
+#: src/components/organisms/Kiosk.re.mjs:11118
+#: src/components/organisms/Kiosk.re.mjs:13063
 msgid "Play a saved video"
 msgstr "เล่นวิดีโอที่บันทึกไว้"
 
-#: src/components/organisms/Kiosk.re.mjs:6223
+#: src/components/organisms/Kiosk.re.mjs:6254
 msgid "Play serve replay"
 msgstr "เล่นการเสิร์ฟซ้ำ"
 
 #: src/components/organisms/Kiosk.re.mjs:2864
-msgid "Players get their clips by QR code. Settings, ending a session and deleting clips need the PIN."
+msgid ""
+"Players get their clips by QR code. Settings, ending a session and deleting "
+"clips need the PIN."
 msgstr "ผู้เล่นรับคลิปของตนได้ด้วยคิวอาร์โค้ด ส่วนการตั้งค่า การจบเซสชัน และการลบคลิปต้องใช้ PIN"
 
 #: src/components/organisms/Kiosk.re.mjs:2236
 msgid "Point a phone camera at the code to open this court's live stream."
 msgstr "ชี้กล้องโทรศัพท์ไปที่โค้ดเพื่อเปิดสตรีมสดของคอร์ตนี้"
 
-#: src/components/organisms/Kiosk.re.mjs:5263
-#: src/components/organisms/Kiosk.re.mjs:5970
-#: src/components/organisms/Kiosk.re.mjs:6749
+#: src/components/organisms/Kiosk.re.mjs:5294
+#: src/components/organisms/Kiosk.re.mjs:6001
+#: src/components/organisms/Kiosk.re.mjs:6833
 msgid "Preparing video…"
 msgstr "กำลังเตรียมวิดีโอ…"
 
 #: src/components/organisms/Kiosk.re.mjs:2029
-#: src/components/organisms/Kiosk.re.mjs:6013
-#: src/components/organisms/Kiosk.re.mjs:7982
+#: src/components/organisms/Kiosk.re.mjs:6044
+#: src/components/organisms/Kiosk.re.mjs:8041
 msgid "Previous frame"
 msgstr "เฟรมก่อนหน้า"
 
@@ -1347,24 +1414,24 @@ msgstr "ความเป็นส่วนตัว"
 msgid "Privacy policy"
 msgstr "นโยบายความเป็นส่วนตัว"
 
-#: src/components/organisms/Kiosk.re.mjs:9627
+#: src/components/organisms/Kiosk.re.mjs:9835
 msgid "Process"
 msgstr "ประมวลผล"
 
-#: src/components/organisms/Kiosk.re.mjs:10924
+#: src/components/organisms/Kiosk.re.mjs:11132
 msgid "Process a video"
 msgstr "ประมวลผลวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:10414
-#: src/components/organisms/Kiosk.re.mjs:10461
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
 msgid "Process this video"
 msgstr "ประมวลผลวิดีโอนี้"
 
-#: src/components/organisms/Kiosk.re.mjs:10433
+#: src/components/organisms/Kiosk.re.mjs:10641
 msgid "Process video"
 msgstr "ประมวลผลวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:10374
+#: src/components/organisms/Kiosk.re.mjs:10582
 msgid "Processed video"
 msgstr "วิดีโอที่ประมวลผลแล้ว"
 
@@ -1372,12 +1439,12 @@ msgstr "วิดีโอที่ประมวลผลแล้ว"
 msgid "PROCESSING MODE"
 msgstr "โหมดการประมวลผล"
 
-#: src/components/organisms/Kiosk.re.mjs:10489
-#: src/components/organisms/Kiosk.re.mjs:10556
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
 msgid "Processing video"
 msgstr "กำลังประมวลผลวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:7480
+#: src/components/organisms/Kiosk.re.mjs:7539
 msgid "QR"
 msgstr "คิวอาร์"
 
@@ -1398,53 +1465,50 @@ msgid "Rallies to keep"
 msgstr "แรลลี่ที่จะเก็บไว้"
 
 #: src/components/organisms/Kiosk.re.mjs:1512
-#: src/components/organisms/Kiosk.re.mjs:7441
+#: src/components/organisms/Kiosk.re.mjs:7500
 msgid "Rally {0}"
 msgstr "แรลลี่ {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:10083
+#: src/components/organisms/Kiosk.re.mjs:10291
 msgid "Rally {0} kept"
 msgstr "เก็บแรลลี่ {0} แล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:10324
+#: src/components/organisms/Kiosk.re.mjs:10532
 msgid "Rally {number} at {at}, heat {heat2}"
 msgstr "แรลลี่ {number} เวลา {at}, ความเด็ด {heat2}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RALLY CLIP"
 msgstr "คลิปแรลลี่"
 
-#: src/components/organisms/Kiosk.re.mjs:8691
-#~ msgid "Rally clips"
-#~ msgstr "คลิปแรลลี่"
-
 #: src/components/organisms/Kiosk.re.mjs:4078
-msgid "Reads the players' shoes against the kitchens. Needs on-device tracking."
+msgid ""
+"Reads the players' shoes against the kitchens. Needs on-device tracking."
 msgstr "อ่านตำแหน่งรองเท้าผู้เล่นเทียบกับโซนคิทเช่น ต้องใช้การติดตามบนอุปกรณ์"
 
 #: src/components/organisms/Kiosk.re.mjs:439
 msgid "REC · {minutes}:{seconds}"
 msgstr "บันทึก · {minutes}:{seconds}"
 
-#: src/components/organisms/Kiosk.re.mjs:5794
+#: src/components/organisms/Kiosk.re.mjs:5825
 msgid "RECENT CLIP"
 msgstr "คลิปล่าสุด"
 
-#: src/components/organisms/Kiosk.re.mjs:9438
-#: src/components/organisms/Kiosk.re.mjs:10858
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
 msgid "Record"
 msgstr "บันทึก"
 
-#: src/components/organisms/Kiosk.re.mjs:9741
+#: src/components/organisms/Kiosk.re.mjs:9949
 msgid "Recording deleted"
 msgstr "ลบการบันทึกแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:9722
-#: src/components/organisms/Kiosk.re.mjs:10881
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
 msgid "Recordings"
 msgstr "การบันทึก"
 
-#: src/components/organisms/Kiosk.re.mjs:8690
+#: src/components/organisms/Kiosk.re.mjs:8890
 msgid "Replay"
 msgstr "เล่นซ้ำ"
 
@@ -1453,7 +1517,7 @@ msgid "Replay bounce {0} at {1} seconds"
 msgstr "เล่นซ้ำการเด้ง {0} ที่วินาทีที่ {1}"
 
 #: src/components/organisms/KioskCourtCalib.re.mjs:1400
-#: src/components/organisms/Kiosk.re.mjs:8715
+#: src/components/organisms/Kiosk.re.mjs:8915
 msgid "Reset"
 msgstr "รีเซ็ต"
 
@@ -1470,28 +1534,32 @@ msgstr "ความละเอียด · อัตราเฟรม"
 msgid "Retry"
 msgstr "ลองอีกครั้ง"
 
-#: src/components/organisms/Kiosk.re.mjs:7779
+#: src/components/organisms/Kiosk.re.mjs:7838
 msgid "Review & export clips"
 msgstr "ตรวจดูและส่งออกคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:7081
-#: src/components/organisms/Kiosk.re.mjs:8928
+#: src/components/organisms/Kiosk.re.mjs:7140
+#: src/components/organisms/Kiosk.re.mjs:9136
 msgid "Review clips"
 msgstr "ตรวจดูคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:4745
+#: src/components/organisms/Kiosk.re.mjs:4776
 msgid "Review Clips"
 msgstr "ตรวจดูคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:4958
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "ดูย้อนหลังแร็ลลี่ล่าสุดจนถึงตอนนี้"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
 msgid "Reviews the last seconds of play"
 msgstr "ดูย้อนหลังการเล่นไม่กี่วินาทีล่าสุด"
 
-#: src/components/organisms/Kiosk.re.mjs:4957
+#: src/components/organisms/Kiosk.re.mjs:4988
 msgid "Reviews the rally in play"
 msgstr "ดูย้อนหลังแรลลี่ที่กำลังเล่น"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Rolling capture with optional YouTube streaming."
 msgstr "การบันทึกต่อเนื่องพร้อมสตรีม YouTube แบบเลือกได้"
 
@@ -1500,21 +1568,17 @@ msgid "ROUGH FIT"
 msgstr "พอดีคร่าวๆ"
 
 #: src/components/organisms/Kiosk.re.mjs:3025
-#: src/components/organisms/Kiosk.re.mjs:5956
-#: src/components/organisms/Kiosk.re.mjs:6083
-#: src/components/organisms/Kiosk.re.mjs:6098
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6114
+#: src/components/organisms/Kiosk.re.mjs:6129
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/components/organisms/Kiosk.re.mjs:6804
-msgid "Save as one video"
-msgstr "บันทึกเป็นวิดีโอเดียว"
-
-#: src/components/organisms/Kiosk.re.mjs:9642
+#: src/components/organisms/Kiosk.re.mjs:9850
 msgid "Save the whole recording of {made} to Photos"
 msgstr "บันทึกการบันทึกทั้งหมดของ {made} ลงรูปภาพ"
 
-#: src/components/organisms/Kiosk.re.mjs:6730
+#: src/components/organisms/Kiosk.re.mjs:6797
 msgid "Save to Photos · {0}"
 msgstr "บันทึกลงรูปภาพ · {0}"
 
@@ -1522,18 +1586,18 @@ msgstr "บันทึกลงรูปภาพ · {0}"
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:7563
-#: src/components/organisms/Kiosk.re.mjs:10938
+#: src/components/organisms/Kiosk.re.mjs:7622
+#: src/components/organisms/Kiosk.re.mjs:11146
 msgid "Saved clips"
 msgstr "คลิปที่บันทึกไว้"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
-#: src/components/organisms/Kiosk.re.mjs:6648
-#: src/components/organisms/Kiosk.re.mjs:9493
+#: src/components/organisms/Kiosk.re.mjs:5786
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9701
 msgid "Saved to Photos"
 msgstr "บันทึกลงรูปภาพแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:5755
+#: src/components/organisms/Kiosk.re.mjs:5786
 msgid "Saved with ball trails"
 msgstr "บันทึกพร้อมเส้นทางลูกบอล"
 
@@ -1554,35 +1618,35 @@ msgstr "สแกนเพื่อดู"
 msgid "Scrub {rallyLine}"
 msgstr "เลื่อนดู {rallyLine}"
 
-#: src/components/organisms/Kiosk.re.mjs:10055
+#: src/components/organisms/Kiosk.re.mjs:10263
 msgid "Scrub the rally"
 msgstr "เลื่อนดูแรลลี่"
 
-#: src/components/organisms/Kiosk.re.mjs:7595
+#: src/components/organisms/Kiosk.re.mjs:7654
 msgid "Select"
 msgstr "เลือก"
 
-#: src/components/organisms/Kiosk.re.mjs:12883
+#: src/components/organisms/Kiosk.re.mjs:13096
 msgid "Select a mode, then start capture."
 msgstr "เลือกโหมด แล้วเริ่มการบันทึก"
 
-#: src/components/organisms/Kiosk.re.mjs:7579
+#: src/components/organisms/Kiosk.re.mjs:7638
 msgid "Select all"
 msgstr "เลือกทั้งหมด"
 
-#: src/components/organisms/Kiosk.re.mjs:7626
+#: src/components/organisms/Kiosk.re.mjs:7685
 msgid "Select clips"
 msgstr "เลือกคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:13083
+#: src/components/organisms/Kiosk.re.mjs:13296
 msgid "Select one before starting the camera."
 msgstr "เลือกหนึ่งรายการก่อนเริ่มกล้อง"
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SELECTED ANALYSIS"
 msgstr "การวิเคราะห์ที่เลือก"
 
-#: src/components/organisms/Kiosk.re.mjs:7694
+#: src/components/organisms/Kiosk.re.mjs:7753
 msgid "Selected clips"
 msgstr "คลิปที่เลือก"
 
@@ -1590,15 +1654,15 @@ msgstr "คลิปที่เลือก"
 msgid "Send training images"
 msgstr "ส่งภาพสำหรับฝึกโมเดล"
 
-#: src/components/organisms/Kiosk.re.mjs:6219
+#: src/components/organisms/Kiosk.re.mjs:6250
 msgid "Serve 04 · Clean read"
 msgstr "เสิร์ฟ 04 · อ่านค่าชัดเจน"
 
-#: src/components/organisms/Kiosk.re.mjs:6218
+#: src/components/organisms/Kiosk.re.mjs:6249
 msgid "Serve detected"
 msgstr "ตรวจจับการเสิร์ฟแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:6222
+#: src/components/organisms/Kiosk.re.mjs:6253
 msgid "Serve replay"
 msgstr "การเสิร์ฟซ้ำ"
 
@@ -1606,15 +1670,15 @@ msgstr "การเสิร์ฟซ้ำ"
 msgid "Serve speed analysis"
 msgstr "การวิเคราะห์ความเร็วเสิร์ฟ"
 
-#: src/components/organisms/Kiosk.re.mjs:13010
+#: src/components/organisms/Kiosk.re.mjs:13223
 msgid "Session category"
 msgstr "หมวดหมู่เซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:12889
+#: src/components/organisms/Kiosk.re.mjs:13102
 msgid "SESSION SETUP"
 msgstr "การตั้งค่าเซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:8636
+#: src/components/organisms/Kiosk.re.mjs:8836
 msgid "Set up the court"
 msgstr "ตั้งค่าคอร์ต"
 
@@ -1622,24 +1686,34 @@ msgstr "ตั้งค่าคอร์ต"
 msgid "Settings"
 msgstr "การตั้งค่า"
 
-#: src/components/organisms/Kiosk.re.mjs:5840
-#: src/components/organisms/Kiosk.re.mjs:5956
+#: src/components/organisms/Kiosk.re.mjs:5871
+#: src/components/organisms/Kiosk.re.mjs:5987
+#: src/components/organisms/Kiosk.re.mjs:6812
 msgid "Share"
 msgstr "แชร์"
 
-#: src/components/organisms/Kiosk.re.mjs:9655
+#: src/components/organisms/Kiosk.re.mjs:9863
 msgid "Share the whole recording of {made}"
 msgstr "แชร์การบันทึกทั้งหมดของ {made}"
 
-#: src/components/organisms/Kiosk.re.mjs:9489
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
 msgid "Shared"
 msgstr "แชร์แล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:12927
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "แสดง"
+
+#: src/components/organisms/Kiosk.re.mjs:13140
 msgid "Show a viewer QR code during the session"
 msgstr "แสดง QR code สำหรับผู้ชมระหว่างเซสชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:4473
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "แสดงกล้อง"
+
+#: src/components/organisms/Kiosk.re.mjs:4504
 msgid "Show stream QR code"
 msgstr "แสดงคิวอาร์โค้ดสตรีม"
 
@@ -1652,19 +1726,23 @@ msgid "Solving pose…"
 msgstr "กำลังคำนวณมุมกล้อง…"
 
 #: src/components/organisms/Kiosk.re.mjs:3881
-msgid "Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or a phone with one set as its Express Transit card pops up the card ID."
-msgstr "Sony RC-S300 ผ่าน USB แตะบัตร IC สำหรับระบบขนส่ง (Suica, PASMO, ICOCA, …) หรือโทรศัพท์ที่ตั้งเป็นบัตร Express Transit แล้ว ระบบจะแสดงรหัสบัตรขึ้นมา"
+msgid ""
+"Sony RC-S300 over USB. Tapping a transit IC card (Suica, PASMO, ICOCA, …) or "
+"a phone with one set as its Express Transit card pops up the card ID."
+msgstr ""
+"Sony RC-S300 ผ่าน USB แตะบัตร IC สำหรับระบบขนส่ง (Suica, PASMO, ICOCA, …) "
+"หรือโทรศัพท์ที่ตั้งเป็นบัตร Express Transit แล้ว ระบบจะแสดงรหัสบัตรขึ้นมา"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
+#: src/components/organisms/Kiosk.re.mjs:6076
 msgid "Sound off"
 msgstr "ปิดเสียง"
 
-#: src/components/organisms/Kiosk.re.mjs:6045
-#: src/components/organisms/Kiosk.re.mjs:9327
+#: src/components/organisms/Kiosk.re.mjs:6076
+#: src/components/organisms/Kiosk.re.mjs:9535
 msgid "Sound on"
 msgstr "เปิดเสียง"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start analysis"
 msgstr "เริ่มการวิเคราะห์"
 
@@ -1672,35 +1750,31 @@ msgstr "เริ่มการวิเคราะห์"
 msgid "Start another session"
 msgstr "เริ่มเซสชันใหม่"
 
-#: src/components/organisms/Kiosk.re.mjs:12957
+#: src/components/organisms/Kiosk.re.mjs:13170
 msgid "Start live session"
 msgstr "เริ่มเซสชันสด"
 
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Start Live Session"
 msgstr "เริ่มเซสชันสด"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Start recording"
 msgstr "เริ่มบันทึกวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:8725
-#~ msgid "Start session"
-#~ msgstr "เริ่มเซสชัน"
-
-#: src/components/organisms/Kiosk.re.mjs:10998
+#: src/components/organisms/Kiosk.re.mjs:11206
 msgid "Starting…"
 msgstr "กำลังเริ่มต้น…"
 
-#: src/components/organisms/Kiosk.re.mjs:9361
+#: src/components/organisms/Kiosk.re.mjs:9569
 msgid "Stop recording"
 msgstr "หยุดบันทึกวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:12923
+#: src/components/organisms/Kiosk.re.mjs:13136
 msgid "Stream on YouTube"
 msgstr "สตรีมบน YouTube"
 
-#: src/components/organisms/Kiosk.re.mjs:4469
+#: src/components/organisms/Kiosk.re.mjs:4500
 msgid "STREAM QR"
 msgstr "คิวอาร์สตรีม"
 
@@ -1716,13 +1790,17 @@ msgstr "แนะนำ"
 msgid "System default camera"
 msgstr "กล้องเริ่มต้นของระบบ"
 
-#: src/components/organisms/Kiosk.re.mjs:10103
+#: src/components/organisms/Kiosk.re.mjs:10311
 msgid "Tap a rally on the heat graph to play it and keep it."
 msgstr "แตะแรลลี่บนกราฟความเด็ดเพื่อเล่นและเก็บไว้"
 
-#: src/components/organisms/Kiosk.re.mjs:13207
-msgid "Test clip not found — put test_challenge.mov in the tails folder (and restart nothing; it is picked up live)"
-msgstr "ไม่พบคลิปทดสอบ — วางไฟล์ test_challenge.mov ในโฟลเดอร์ tails (ไม่ต้องรีสตาร์ทอะไร ระบบจะตรวจพบทันที)"
+#: src/components/organisms/Kiosk.re.mjs:13420
+msgid ""
+"Test clip not found — put test_challenge.mov in the tails folder (and "
+"restart nothing; it is picked up live)"
+msgstr ""
+"ไม่พบคลิปทดสอบ — วางไฟล์ test_challenge.mov ในโฟลเดอร์ tails (ไม่ต้องรีสตาร์ทอะไร "
+"ระบบจะตรวจพบทันที)"
 
 #: src/components/organisms/Kiosk.re.mjs:4185
 msgid "Test mode"
@@ -1732,45 +1810,42 @@ msgstr "โหมดทดสอบ"
 msgid "That PIN isn't right"
 msgstr "PIN ไม่ถูกต้อง"
 
-#: src/components/organisms/Kiosk.re.mjs:5292
+#: src/components/organisms/Kiosk.re.mjs:5323
+#: src/components/organisms/Kiosk.re.mjs:6957
 msgid "The ball's path and its bounces drawn over the video"
 msgstr "เส้นทางของลูกบอลและจุดที่กระดอน วาดทับบนวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:13069
+#: src/components/organisms/Kiosk.re.mjs:13282
 msgid "The camera continuously keeps recent play ready for either action."
 msgstr "กล้องจะบันทึกการเล่นล่าสุดไว้พร้อมใช้งานตลอดเวลา"
 
-#: src/components/organisms/Kiosk.re.mjs:9253
+#: src/components/organisms/Kiosk.re.mjs:9461
 msgid "The camera could not record"
 msgstr "กล้องไม่สามารถบันทึกวิดีโอได้"
 
-#: src/components/organisms/Kiosk.re.mjs:13226
+#: src/components/organisms/Kiosk.re.mjs:13439
 msgid "The camera did not take that: {0}"
 msgstr "กล้องไม่ได้ถ่ายสิ่งนั้น: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:6460
+#: src/components/organisms/Kiosk.re.mjs:6491
 msgid "The camera frame could not be captured: {0}"
 msgstr "ไม่สามารถจับภาพจากกล้องได้: {0}"
 
-#: src/components/organisms/Kiosk.re.mjs:13213
+#: src/components/organisms/Kiosk.re.mjs:13426
 msgid "The camera moved — check the court's points"
 msgstr "กล้องขยับ — ตรวจสอบจุดของคอร์ต"
 
 #: src/components/organisms/Kiosk.re.mjs:3465
-msgid "The images are used to train and check the detectors and are kept on Pickle Tails servers. Your clips and settings stay on this device."
-msgstr "ภาพเหล่านี้ใช้เพื่อฝึกและตรวจสอบตัวตรวจจับ และเก็บไว้บนเซิร์ฟเวอร์ของ Pickle Tails คลิปและการตั้งค่าของคุณยังคงอยู่บนอุปกรณ์นี้"
+msgid ""
+"The images are used to train and check the detectors and are kept on Pickle "
+"Tails servers. Your clips and settings stay on this device."
+msgstr ""
+"ภาพเหล่านี้ใช้เพื่อฝึกและตรวจสอบตัวตรวจจับ และเก็บไว้บนเซิร์ฟเวอร์ของ Pickle Tails "
+"คลิปและการตั้งค่าของคุณยังคงอยู่บนอุปกรณ์นี้"
 
-#: src/components/organisms/Kiosk.re.mjs:8692
-#~ msgid "The last 20 seconds, saved with one tap."
-#~ msgstr "20 วินาทีล่าสุด บันทึกได้ด้วยการแตะเพียงครั้งเดียว"
-
-#: src/components/organisms/Kiosk.re.mjs:13349
+#: src/components/organisms/Kiosk.re.mjs:13562
 msgid "The recording stays under Recordings, whole, until you delete it there."
 msgstr "การบันทึกจะอยู่ในส่วนการบันทึกทั้งไฟล์ จนกว่าคุณจะลบที่นั่น"
-
-#: src/components/organisms/Kiosk.re.mjs:13047
-#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
-#~ msgstr "วิดีโอที่บันทึกจะรออยู่ในส่วนการบันทึกจนกว่าวิดีโอที่สร้างจากมันจะถูกบันทึกหรือแชร์ — จากนั้นจะเก็บไว้เฉพาะวิดีโอนั้น"
 
 #: src/components/organisms/Kiosk.re.mjs:3000
 msgid "The server this kiosk sends detections to and solves courts with."
@@ -1782,9 +1857,9 @@ msgstr "ไม่สามารถเชื่อมต่อตัวติด
 
 #: src/components/organisms/Kiosk.re.mjs:1924
 msgid "The video could not be loaded (error {0})."
-msgstr ""
+msgstr "ไม่สามารถโหลดวิดีโอได้ (ข้อผิดพลาด {0})"
 
-#: src/components/organisms/Kiosk.re.mjs:10527
+#: src/components/organisms/Kiosk.re.mjs:10735
 msgid "The video could not be processed"
 msgstr "ไม่สามารถประมวลผลวิดีโอได้"
 
@@ -1802,16 +1877,21 @@ msgid "This rally"
 msgstr "แรลลี่นี้"
 
 #: src/components/organisms/Kiosk.re.mjs:2778
-msgid "This tracker isn't set up for QR downloads yet: clips stay on the device."
+msgid ""
+"This tracker isn't set up for QR downloads yet: clips stay on the device."
 msgstr "ตัวติดตามนี้ยังไม่ได้ตั้งค่าสำหรับดาวน์โหลดผ่านคิวอาร์: คลิปจะอยู่ในอุปกรณ์"
 
-#: src/components/organisms/Kiosk.re.mjs:13220
+#: src/components/organisms/Kiosk.re.mjs:13433
 msgid "This video can't be played: {0}"
 msgstr "ไม่สามารถเล่นวิดีโอนี้ได้: {0}"
 
 #: src/components/organisms/Kiosk.re.mjs:2776
-msgid "To keep the device in this app, turn on Settings → Accessibility → Guided Access, then triple-click the side or top button here."
-msgstr "หากต้องการล็อกอุปกรณ์ไว้ในแอปนี้ ให้เปิด การตั้งค่า → การช่วยการเข้าถึง → Guided Access แล้วกดปุ่มด้านข้างหรือด้านบนสามครั้งที่นี่"
+msgid ""
+"To keep the device in this app, turn on Settings → Accessibility → Guided "
+"Access, then triple-click the side or top button here."
+msgstr ""
+"หากต้องการล็อกอุปกรณ์ไว้ในแอปนี้ ให้เปิด การตั้งค่า → การช่วยการเข้าถึง → Guided Access "
+"แล้วกดปุ่มด้านข้างหรือด้านบนสามครั้งที่นี่"
 
 #: src/components/organisms/Kiosk.re.mjs:151
 msgid "Today"
@@ -1822,27 +1902,23 @@ msgid "Track drop-shot placement and reveal landing patterns."
 msgstr "ติดตามตำแหน่ง drop-shot และเผยรูปแบบการลงของลูก"
 
 #: src/components/organisms/Kiosk.re.mjs:2996
-#: src/components/organisms/Kiosk.re.mjs:4397
+#: src/components/organisms/Kiosk.re.mjs:4427
 msgid "TRACKER"
 msgstr "ตัวติดตาม"
 
-#: src/components/organisms/Kiosk.re.mjs:4380
+#: src/components/organisms/Kiosk.re.mjs:4410
 msgid "TRACKER · {streamError}"
 msgstr "ตัวติดตาม · {streamError}"
 
-#: src/components/organisms/Kiosk.re.mjs:4401
+#: src/components/organisms/Kiosk.re.mjs:4431
 msgid "TRACKER · STARTING…"
 msgstr "ตัวติดตาม · กำลังเริ่ม…"
 
-#: src/components/organisms/Kiosk.re.mjs:10823
+#: src/components/organisms/Kiosk.re.mjs:11031
 msgid "Tracker offline"
 msgstr "ตัวติดตามออฟไลน์"
 
-#: src/components/organisms/Kiosk.re.mjs:8638
-#~ msgid "Tracker offline — {0}"
-#~ msgstr "ตัวติดตามออฟไลน์ — {0}"
-
-#: src/components/organisms/Kiosk.re.mjs:10810
+#: src/components/organisms/Kiosk.re.mjs:11018
 msgid "Tracker online"
 msgstr "ตัวติดตามออนไลน์"
 
@@ -1852,7 +1928,7 @@ msgstr "URL เซิร์ฟเวอร์ตัวติดตาม"
 
 #: src/components/organisms/Kiosk.re.mjs:1927
 msgid "Try again"
-msgstr ""
+msgstr "ลองอีกครั้ง"
 
 #: src/components/organisms/Kiosk.re.mjs:2814
 msgid "Turn kiosk mode off"
@@ -1867,9 +1943,9 @@ msgstr "ปิด"
 msgid "Turning this off also deletes any images still waiting to be sent."
 msgstr "การปิดตัวเลือกนี้จะลบภาพที่ยังรอส่งอยู่ทั้งหมดด้วย"
 
-#: src/components/organisms/Kiosk.re.mjs:7236
-#: src/components/organisms/Kiosk.re.mjs:7678
-#: src/components/organisms/Kiosk.re.mjs:9748
+#: src/components/organisms/Kiosk.re.mjs:7295
+#: src/components/organisms/Kiosk.re.mjs:7737
+#: src/components/organisms/Kiosk.re.mjs:9956
 msgid "Undo"
 msgstr "เลิกทำ"
 
@@ -1885,23 +1961,24 @@ msgstr "เวอร์ชัน {appVersion} ({appBuild})"
 msgid "Version unknown"
 msgstr "ไม่ทราบเวอร์ชัน"
 
-#: src/components/organisms/Kiosk.re.mjs:5305
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
 msgid "Vertical"
 msgstr "แนวตั้ง"
 
-#: src/components/organisms/Kiosk.re.mjs:4371
+#: src/components/organisms/Kiosk.re.mjs:4401
 msgid "VIDEO ENDED"
 msgstr "วิดีโอจบแล้ว"
 
-#: src/components/organisms/Kiosk.re.mjs:8021
+#: src/components/organisms/Kiosk.re.mjs:8080
 msgid "Video playback"
 msgstr "การเล่นวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:7950
+#: src/components/organisms/Kiosk.re.mjs:8009
 msgid "Video position"
 msgstr "ตำแหน่งวิดีโอ"
 
-#: src/components/organisms/Kiosk.re.mjs:11046
+#: src/components/organisms/Kiosk.re.mjs:11254
 msgid "Videos"
 msgstr "วิดีโอ"
 
@@ -1917,29 +1994,27 @@ msgstr "กำลังรอบัตร"
 msgid "Waiting to upload…"
 msgstr "รอการอัปโหลด…"
 
-#: src/components/organisms/Kiosk.re.mjs:9430
+#: src/components/organisms/Kiosk.re.mjs:9638
 msgid "Wake the screen"
 msgstr "ปลุกหน้าจอ"
 
-#: src/components/organisms/Kiosk.re.mjs:8700
-#~ msgid "Was it in? The last 8 seconds with every bounce marked."
-#~ msgstr "ลูกเข้าไหม? 8 วินาทีสุดท้ายพร้อมจุดตกของลูกทุกครั้ง"
-
-#: src/components/organisms/Kiosk.re.mjs:4781
+#: src/components/organisms/Kiosk.re.mjs:4812
 msgid "What gets kept of each rally."
 msgstr "สิ่งที่จะถูกเก็บไว้จากแต่ละแร็ลลี"
 
 #: src/components/organisms/Kiosk.re.mjs:4058
-msgid "While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
+msgid ""
+"While Auto-Rallies is on, the rallies the tracker ends are kept as clips."
 msgstr "เมื่อเปิดแร็ลลีอัตโนมัติ แร็ลลีที่ตัวติดตามจบให้จะถูกเก็บเป็นคลิป"
 
-#: src/components/organisms/Kiosk.re.mjs:5025
-#~ msgid "With ball trails"
-#~ msgstr "พร้อมเส้นทางของลูก"
-
 #: src/components/organisms/Kiosk.re.mjs:3458
-msgid "With your permission, this app sends a few still images to Pickle Tails to train its court and ball detectors. Never video. You can change this any time in Settings → Privacy."
-msgstr "หากคุณอนุญาต แอปนี้จะส่งภาพนิ่งจำนวนหนึ่งไปยัง Pickle Tails เพื่อฝึกตัวตรวจจับคอร์ตและลูกบอล ไม่มีวิดีโอ คุณเปลี่ยนได้ทุกเมื่อที่ การตั้งค่า → ความเป็นส่วนตัว"
+msgid ""
+"With your permission, this app sends a few still images to Pickle Tails to "
+"train its court and ball detectors. Never video. You can change this any "
+"time in Settings → Privacy."
+msgstr ""
+"หากคุณอนุญาต แอปนี้จะส่งภาพนิ่งจำนวนหนึ่งไปยัง Pickle Tails เพื่อฝึกตัวตรวจจับคอร์ตและลูกบอล "
+"ไม่มีวิดีโอ คุณเปลี่ยนได้ทุกเมื่อที่ การตั้งค่า → ความเป็นส่วนตัว"
 
 #: src/components/organisms/Kiosk.re.mjs:2661
 msgid "Works until {0}"
@@ -1958,7 +2033,7 @@ msgid "Your clip's QR code is coming"
 msgstr "กำลังสร้างคิวอาร์โค้ดของคลิปคุณ"
 
 #: src/components/organisms/Kiosk.re.mjs:1945
-#: src/components/organisms/Kiosk.re.mjs:8225
+#: src/components/organisms/Kiosk.re.mjs:8290
 msgid "Zoom"
 msgstr "ซูม"
 
@@ -1966,7 +2041,7 @@ msgstr "ซูม"
 msgid "ZOOM"
 msgstr "ซูม"
 
-#: src/components/organisms/Kiosk.re.mjs:8208
+#: src/components/organisms/Kiosk.re.mjs:8273
 msgid "Zoom {0}"
 msgstr "ซูม {0}"
 
@@ -1977,3 +2052,84 @@ msgstr "ซูมเข้า"
 #: src/components/organisms/KioskCourtCalib.re.mjs:1304
 msgid "Zoom out"
 msgstr "ซูมออก"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "{0} ในเครื่องนี้ · เก็บไว้จนกว่าคุณจะบันทึกหรือแชร์ผลลัพธ์"
+
+#: src/components/organisms/Kiosk.re.mjs:8618
+#~ msgid "Court calibrated ({0}x{1})"
+#~ msgstr "ปรับเทียบคอร์ตแล้ว ({0}x{1})"
+
+#: src/components/organisms/Kiosk.re.mjs:8614
+#~ msgid "Court not set up — the session opens Court setup first"
+#~ msgstr "ยังไม่ได้ตั้งค่าคอร์ต — เซสชันจะเปิดการตั้งค่าคอร์ตก่อน"
+
+#: src/components/organisms/Kiosk.re.mjs:8664
+#~ msgid "Courtside Kiosk"
+#~ msgstr "คีออสก์ข้างคอร์ต"
+
+#: src/components/organisms/Kiosk.re.mjs:6841
+#~ msgid ""
+#~ "Delete any you don't want, then export the rest. Clips stay on this "
+#~ "device until you delete them."
+#~ msgstr "ลบคลิปที่ไม่ต้องการ แล้วส่งออกที่เหลือ คลิปจะอยู่ในอุปกรณ์นี้จนกว่าคุณจะลบ"
+
+#: src/components/organisms/Kiosk.re.mjs:6892
+#~ msgid "Draw the ball's path behind it"
+#~ msgstr "วาดเส้นทางของลูกบอลตามหลัง"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid ""
+#~ "No recordings waiting. Record keeps each one here until the video it "
+#~ "becomes is saved or shared."
+#~ msgstr "ไม่มีการบันทึกที่รออยู่ การบันทึกแต่ละรายการจะอยู่ที่นี่จนกว่าวิดีโอที่ได้จะถูกบันทึกหรือแชร์"
+
+#: src/components/organisms/Kiosk.re.mjs:7132
+#~ msgid ""
+#~ "No saved clips. The clips a session makes stay here until you delete them."
+#~ msgstr "ไม่มีคลิปที่บันทึกไว้ คลิปที่สร้างในเซสชันจะอยู่ที่นี่จนกว่าคุณจะลบ"
+
+#: src/components/organisms/Kiosk.re.mjs:4958
+#~ msgid "Opens the last rally"
+#~ msgstr "เปิดแรลลี่ล่าสุด"
+
+#: src/components/organisms/Kiosk.re.mjs:5005
+#~ msgid "Original"
+#~ msgstr "ต้นฉบับ"
+
+#: src/components/organisms/Kiosk.re.mjs:8691
+#~ msgid "Rally clips"
+#~ msgstr "คลิปแรลลี่"
+
+#: src/components/organisms/Kiosk.re.mjs:6804
+#~ msgid "Save as one video"
+#~ msgstr "บันทึกเป็นวิดีโอเดียว"
+
+#: src/components/organisms/Kiosk.re.mjs:8725
+#~ msgid "Start session"
+#~ msgstr "เริ่มเซสชัน"
+
+#: src/components/organisms/Kiosk.re.mjs:8692
+#~ msgid "The last 20 seconds, saved with one tap."
+#~ msgstr "20 วินาทีล่าสุด บันทึกได้ด้วยการแตะเพียงครั้งเดียว"
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid ""
+#~ "The recording waits under Recordings until a video made from it is saved "
+#~ "or shared — then only that video is kept."
+#~ msgstr ""
+#~ "วิดีโอที่บันทึกจะรออยู่ในส่วนการบันทึกจนกว่าวิดีโอที่สร้างจากมันจะถูกบันทึกหรือแชร์ — "
+#~ "จากนั้นจะเก็บไว้เฉพาะวิดีโอนั้น"
+
+#: src/components/organisms/Kiosk.re.mjs:8638
+#~ msgid "Tracker offline — {0}"
+#~ msgstr "ตัวติดตามออฟไลน์ — {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:8700
+#~ msgid "Was it in? The last 8 seconds with every bounce marked."
+#~ msgstr "ลูกเข้าไหม? 8 วินาทีสุดท้ายพร้อมจุดตกของลูกทุกครั้ง"
+
+#: src/components/organisms/Kiosk.re.mjs:5025
+#~ msgid "With ball trails"
+#~ msgstr "พร้อมเส้นทางของลูก"

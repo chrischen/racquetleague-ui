@@ -371,7 +371,7 @@ msgstr "제한 없음"
 msgid "No message left with the request"
 msgstr "요청과 함께 남긴 메시지가 없습니다"
 
-#: src/components/organisms/AutocompleteUser.re.mjs:208
+#: src/components/organisms/AutocompleteUser.re.mjs:215
 msgid "No players found"
 msgstr "플레이어를 찾을 수 없습니다"
 

@@ -13,31 +13,118 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "{0} sân"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0} sân"
+
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "{0} open"
 msgstr "{0} mở"
 
-#: src/components/pages/ClubPage.re.mjs:246
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count} người đang chờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"Hiện có {joined}/{size} người chơi. Thành viên vào hàng chờ sẽ được thêm vào "
+"trận của bạn cho đến khi đủ người."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} người chơi"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} sẵn sàng"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "Một nhóm tối đa ba người chơi."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "Nhóm có cả nam và nữ sẽ chơi đôi nam nữ."
+
+#: src/components/pages/ClubPage.re.mjs:247
 msgid "Active players"
 msgstr "Người chơi tích cực"
 
-#: src/components/pages/ClubPage.re.mjs:226
+#: src/components/pages/ClubPage.re.mjs:227
 msgid "Add a description of the club"
 msgstr "Thêm mô tả cho câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:1177
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "Thêm người chơi"
+
+#: src/components/pages/ClubPage.re.mjs:1184
 msgid "Add Court"
 msgstr "Thêm sân"
 
-#: src/components/pages/ClubPage.re.mjs:1005
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "Thêm giờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid ""
+"Add up to two club members. You'll be put in the same game; they're told, "
+"and can leave."
+msgstr ""
+"Thêm tối đa hai thành viên câu lạc bộ. Các bạn sẽ vào cùng một trận; họ được "
+"thông báo và có thể rời đi."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:902
+msgid "Afternoon"
+msgstr "Buổi chiều"
+
+#: src/components/pages/ClubPage.re.mjs:1006
 msgid "All clubs"
 msgstr "Tất cả câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:309
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "Cả ngày"
+
+#: src/components/pages/ClubPage.re.mjs:310
 msgid "All levels"
 msgstr "Tất cả cấp độ"
 
-#: src/components/pages/ClubPage.re.mjs:972
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"Sự kiện sẽ được tạo ngay khi có thêm một thành viên chơi được cùng thời gian "
+"tham gia. Bạn sẽ được thông báo; bạn có thể rời trang này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid ""
+"An event was created for your game. If it has no time yet, agree on one with "
+"the other players there."
+msgstr ""
+"Một sự kiện đã được tạo cho trận của bạn. Nếu chưa có thời gian, hãy thống "
+"nhất với những người chơi khác tại đó."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1298
+#: src/components/organisms/ClubPlayQueue.re.mjs:1413
+#: src/components/organisms/ClubPlayQueue.re.mjs:1513
+msgid "Anytime"
+msgstr "Bất kỳ lúc nào"
+
+#: src/components/pages/ClubPage.re.mjs:973
 msgid "Booking email"
 msgstr "Email đặt sân"
 
@@ -45,67 +132,149 @@ msgstr "Email đặt sân"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/pages/ClubPage.re.mjs:857
+#: src/components/pages/ClubPage.re.mjs:858
 msgid "Cancel Request"
 msgstr "Hủy yêu cầu"
 
-#: src/components/pages/ClubPage.re.mjs:515
+#: src/components/pages/ClubPage.re.mjs:516
 msgid "Check back when the club publishes its next schedule."
 msgstr "Hãy quay lại khi câu lạc bộ công bố lịch tiếp theo."
 
-#: src/components/pages/ClubPage.re.mjs:199
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "Hãy chọn giờ bắt đầu và giờ kết thúc cho mỗi ngày."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "Chọn giờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "Hãy chọn thời gian bạn chơi được"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "Chọn hàng chờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:400
+msgid "Close"
+msgstr "Đóng"
+
+#: src/components/pages/ClubPage.re.mjs:200
 msgid "Club description"
 msgstr "Mô tả câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:250
+#: src/components/pages/ClubPage.re.mjs:251
 msgid "Club level"
 msgstr "Cấp độ câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:149
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "Ghép trận câu lạc bộ"
+
+#: src/components/pages/ClubPage.re.mjs:150
 msgid "Club name"
 msgstr "Tên câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:1206
+#: src/components/pages/ClubPage.re.mjs:1213
 msgid "club not found"
 msgstr "không tìm thấy câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "Điểm câu lạc bộ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "Điểm câu lạc bộ · ưu tiên DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1810
+#: src/components/organisms/ClubPlayQueue.re.mjs:1892
+msgid "Competitive"
+msgstr "Thi đấu"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "Trận thi đấu"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "Hàng chờ thi đấu"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "Xác nhận chi tiết"
+
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: src/components/pages/ClubPage.re.mjs:932
+#: src/components/pages/ClubPage.re.mjs:933
 msgid "Copy"
 msgstr "Sao chép"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Done editing"
 msgstr "Xong chỉnh sửa"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR không cho phép tài khoản của bạn chơi trận tính điểm."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR chưa xác nhận tài khoản của bạn. Hãy thử lại sau."
 
 #: src/components/molecules/EditableInline.re.mjs:28
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
-#: src/components/pages/ClubPage.re.mjs:191
+#: src/components/pages/ClubPage.re.mjs:192
 msgid "Edit club description"
 msgstr "Sửa mô tả câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:141
+#: src/components/pages/ClubPage.re.mjs:142
 msgid "Edit club name"
 msgstr "Sửa tên câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:1055
+#: src/components/pages/ClubPage.re.mjs:1056
 msgid "Edit in place"
 msgstr "Chỉnh sửa tại chỗ"
 
-#: src/components/pages/ClubPage.re.mjs:1036
+#: src/components/pages/ClubPage.re.mjs:1037
 msgid "Editable fields are highlighted. Click one to edit it."
 msgstr "Các trường có thể sửa được tô sáng. Nhấn vào một trường để sửa."
 
-#: src/components/pages/ClubPage.re.mjs:1137
+#: src/components/organisms/ClubPlayQueue.re.mjs:908
+msgid "Evening"
+msgstr "Buổi tối"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "Mọi người trong nhóm phải là thành viên câu lạc bộ này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "Mọi người trong nhóm cần liên kết tài khoản DUPR để chơi trận DUPR."
+
+#: src/components/pages/ClubPage.re.mjs:1144
 msgid "Exempt club members from event fees"
 msgstr "Miễn phí sự kiện cho thành viên câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:980
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "Tìm người cùng tập"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "Tìm trận xếp hạng tiếp theo của bạn"
+
+#: src/components/pages/ClubPage.re.mjs:981
 msgid ""
 "Forward court booking confirmations from your own email to this address, and "
 "each booking becomes an event in this club with you as its booker. Only the "
@@ -116,45 +285,113 @@ msgstr ""
 "Chỉ chủ câu lạc bộ và thành viên chính thức mới có thể thêm sự kiện theo "
 "cách này."
 
-#: src/components/pages/ClubPage.re.mjs:312
 #: src/components/pages/ClubPage.re.mjs:313
+#: src/components/pages/ClubPage.re.mjs:314
 msgid "Free"
 msgstr "Miễn phí"
 
-#: src/components/pages/ClubPage.re.mjs:466
+#: src/components/pages/ClubPage.re.mjs:467
 msgid "Friday"
 msgstr "Thứ Sáu"
 
-#: src/components/pages/ClubPage.re.mjs:391
+#: src/components/pages/ClubPage.re.mjs:392
 msgid "Full"
 msgstr "Đầy"
 
-#: src/components/pages/ClubPage.re.mjs:525
-#: src/components/pages/ClubPage.re.mjs:568
+#: src/components/pages/ClubPage.re.mjs:526
+#: src/components/pages/ClubPage.re.mjs:569
 msgid "Full club schedule"
 msgstr "Lịch đầy đủ của câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:904
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "Luyện tập và có thời gian chơi mà không lo về điểm số."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "giờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "Trận không còn tìm thêm người chơi."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "Sự kiện tạm ghi ngày mai cho đến khi các bạn thống nhất thời gian."
+
+#: src/components/pages/ClubPage.re.mjs:905
 msgid "Join Club"
 msgstr "Gia nhập câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:590
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "Tham gia thi đấu"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "Tham gia tập luyện"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1435
+msgid "Joining..."
+msgstr "Đang tham gia..."
+
+#: src/components/pages/ClubPage.re.mjs:591
 msgid "Leaderboard"
 msgstr "Bảng xếp hạng"
 
-#: src/components/pages/ClubPage.re.mjs:832
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr ""
+"Ưu tiên ghép bạn với những người cũng muốn đấu tính DUPR. Khi cả bốn người "
+"đều chọn, kết quả sẽ được gửi lên DUPR."
+
+#: src/components/pages/ClubPage.re.mjs:833
 msgid "Leave club"
 msgstr "Rời câu lạc bộ"
 
-#: src/components/pages/ClubPage.re.mjs:1075
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "Rời hàng chờ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "Liên kết DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "Hãy liên kết tài khoản DUPR để xếp hàng cho trận DUPR."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1132
+msgid "Loading members..."
+msgstr "Đang tải thành viên..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "Đang tìm người chơi"
+
+#: src/components/pages/ClubPage.re.mjs:1076
 msgid "Manage Members"
 msgstr "Quản lý thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:827
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr ""
+"Ghép tôi với nhóm phù hợp tiếp theo; chúng tôi sẽ thống nhất thời gian sau."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "Ghép trận khi đủ {needed} người, hoặc sau {wait}"
+
+#: src/components/pages/ClubPage.re.mjs:828
 msgid "Member"
 msgstr "Thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Members join priced events without saving a card. Everyone else pays to your "
 "Stripe account as usual."
@@ -162,19 +399,35 @@ msgstr ""
 "Thành viên tham gia các sự kiện có phí mà không cần lưu thẻ. Những người "
 "khác vẫn thanh toán vào tài khoản Stripe của bạn như bình thường."
 
-#: src/components/pages/ClubPage.re.mjs:454
+#: src/components/organisms/ClubPlayQueue.re.mjs:250
+msgid "min"
+msgstr "phút"
+
+#: src/components/pages/ClubPage.re.mjs:455
 msgid "Monday"
 msgstr "Thứ Hai"
 
-#: src/components/pages/ClubPage.re.mjs:476
+#: src/components/organisms/ClubPlayQueue.re.mjs:896
+msgid "Morning"
+msgstr "Buổi sáng"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "Cần tài khoản DUPR đã liên kết và hợp lệ."
+
+#: src/components/pages/ClubPage.re.mjs:477
 msgid "Next {dayName}"
 msgstr "{dayName} tới"
 
-#: src/components/pages/ClubPage.re.mjs:608
+#: src/components/organisms/ClubPlayQueue.re.mjs:412
+msgid "No members found"
+msgstr "Không tìm thấy thành viên"
+
+#: src/components/pages/ClubPage.re.mjs:609
 msgid "No ratings yet"
 msgstr "Chưa có xếp hạng"
 
-#: src/components/pages/ClubPage.re.mjs:511
+#: src/components/pages/ClubPage.re.mjs:512
 msgid "No upcoming events"
 msgstr "Không có sự kiện sắp tới"
 
@@ -182,7 +435,15 @@ msgstr "Không có sự kiện sắp tới"
 msgid "Open Play"
 msgstr "Open Play"
 
-#: src/components/pages/ClubPage.re.mjs:987
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "Mở sự kiện"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "hoặc"
+
+#: src/components/pages/ClubPage.re.mjs:988
 msgid ""
 "Or give this address to a booking site in place of an email, and its "
 "confirmations become events in this club, credited to the club owner. Anyone "
@@ -193,83 +454,278 @@ msgstr ""
 "kỳ ai có địa chỉ này đều có thể thêm sự kiện, vì vậy chỉ chia sẻ với người "
 "bạn tin tưởng."
 
-#: src/components/pages/ClubPage.re.mjs:1099
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "Nhóm {members} người"
+
+#: src/components/pages/ClubPage.re.mjs:1106
 msgid "Payments"
 msgstr "Thanh toán"
 
-#: src/components/pages/ClubPage.re.mjs:852
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "Tập luyện"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "Hàng chờ tập luyện"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "Buổi tập"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "Ưu tiên DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Rated"
+msgstr "Có xếp hạng"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid ""
+"Rated doubles with {clubName} members near your level. An event is created "
+"for the four of you at a time you can all play."
+msgstr ""
+"Đánh đôi tính điểm với các thành viên {clubName} có trình độ gần bạn. Một sự "
+"kiện sẽ được tạo cho bốn người vào thời gian cả bốn đều chơi được."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "Các trận tính điểm được cân bằng theo điểm câu lạc bộ của bạn."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "Không tính điểm"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "Có tính điểm"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "Sẵn sàng vào hàng chờ"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/ClubPlayQueue.re.mjs:1070
+msgid "Remove"
+msgstr "Xóa"
+
+#: src/components/pages/ClubPage.re.mjs:853
 msgid "Request pending"
 msgstr "Yêu cầu đang chờ xử lý"
 
-#: src/components/pages/ClubPage.re.mjs:883
+#: src/components/pages/ClubPage.re.mjs:884
 msgid "Request to join"
 msgstr "Yêu cầu gia nhập"
 
-#: src/components/pages/ClubPage.re.mjs:256
+#: src/components/pages/ClubPage.re.mjs:257
 msgid "Retention"
 msgstr "Tỷ lệ giữ chân"
 
-#: src/components/pages/ClubPage.re.mjs:469
+#: src/components/pages/ClubPage.re.mjs:470
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
-#: src/components/pages/ClubPage.re.mjs:192
+#: src/components/pages/ClubPage.re.mjs:193
 msgid "Save description"
 msgstr "Lưu mô tả"
 
-#: src/components/pages/ClubPage.re.mjs:142
+#: src/components/pages/ClubPage.re.mjs:143
 msgid "Save name"
 msgstr "Lưu tên"
 
-#: src/components/pages/ClubPage.re.mjs:451
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "Tìm thành viên câu lạc bộ..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "Đang tìm trận"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "Xem sự kiện của câu lạc bộ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "Chọn một hoặc cả hai"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "Đặt trong hồ sơ"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "Hãy đặt giới tính trong hồ sơ để dùng hàng chờ."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "Đăng nhập để dùng hàng chờ."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "Một mình"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "Có người trong nhóm chưa đặt giới tính trong hồ sơ."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "Có người trong nhóm của bạn đã ở trong hàng chờ này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "Đã xảy ra lỗi. Hãy thử lại."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "Ngày cụ thể"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "Ngừng tìm người chơi"
+
+#: src/components/pages/ClubPage.re.mjs:452
 msgid "Sunday"
 msgstr "Chủ Nhật"
 
-#: src/components/pages/ClubPage.re.mjs:719
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "Nhấn để thêm thời gian của bạn"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "Thời gian đó đã qua. Hãy chọn thời gian muộn hơn."
+
+#: src/components/pages/ClubPage.re.mjs:720
 msgid "The change couldn't be saved. Try again."
 msgstr "Không thể lưu thay đổi. Hãy thử lại."
 
-#: src/components/pages/ClubPage.re.mjs:463
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "Hàng chờ chỉ dành cho thành viên câu lạc bộ này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "Hàng chờ của câu lạc bộ này hiện không khả dụng."
+
+#: src/components/pages/ClubPage.re.mjs:464
 msgid "Thursday"
 msgstr "Thứ Năm"
 
-#: src/components/pages/ClubPage.re.mjs:438
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "Đặt giờ bên dưới"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:542
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:439
 msgid "Today"
 msgstr "Hôm nay"
 
-#: src/components/pages/ClubPage.re.mjs:443
+#: src/components/organisms/ClubPlayQueue.re.mjs:543
+#: src/components/organisms/ClubPlayQueue.re.mjs:991
+#: src/components/organisms/ClubPlayQueue.re.mjs:1421
+#: src/components/pages/ClubPage.re.mjs:444
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-#: src/components/pages/ClubPage.re.mjs:242
+#: src/components/pages/ClubPage.re.mjs:243
 msgid "Total members"
 msgstr "Tổng số thành viên"
 
-#: src/components/pages/ClubPage.re.mjs:457
+#: src/components/pages/ClubPage.re.mjs:458
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
-#: src/components/pages/ClubPage.re.mjs:1164
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "Không tính điểm"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid ""
+"Unrated play and drilling with {clubName} members. An event is created as "
+"soon as two of you can play at the same time, and members who join after are "
+"added until it has four."
+msgstr ""
+"Chơi không tính điểm và tập kỹ thuật cùng các thành viên {clubName}. Sự kiện "
+"được tạo ngay khi có hai người chơi được cùng thời gian, và thành viên tham "
+"gia sau sẽ được thêm vào cho đến khi đủ bốn người."
+
+#: src/components/pages/ClubPage.re.mjs:1171
 msgid "Upcoming Events"
 msgstr "Sự kiện sắp tới"
 
-#: src/components/pages/ClubPage.re.mjs:600
+#: src/components/pages/ClubPage.re.mjs:601
 msgid "View All"
 msgstr "Xem tất cả"
 
-#: src/components/pages/ClubPage.re.mjs:460
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "Chúng tôi sẽ thông báo khi trận của bạn sẵn sàng."
+
+#: src/components/pages/ClubPage.re.mjs:461
 msgid "Wednesday"
 msgstr "Thứ Tư"
 
-#: src/components/pages/ClubPage.re.mjs:207
+#: src/components/pages/ClubPage.re.mjs:208
 msgid "What the club plays, when and where, and who it's for"
 msgstr "Câu lạc bộ chơi gì, khi nào, ở đâu và dành cho ai"
 
-#: src/components/pages/ClubPage.re.mjs:475
+#: src/components/organisms/ClubPlayQueue.re.mjs:1250
+msgid "When can you play?"
+msgstr "Bạn có thể chơi lúc nào?"
+
+#: src/components/pages/ClubPage.re.mjs:476
 msgid "Yesterday"
 msgstr "Hôm qua"
 
-#: src/components/pages/ClubPage.re.mjs:1141
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "Bạn sẽ được thông báo khi trận được tạo. Bạn có thể rời trang này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "Bạn đã ở trong hàng chờ này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "Bạn không ở trong hàng chờ này."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid ""
+"You're only matched with members who can play at the same time, and that's "
+"when your event is."
+msgstr ""
+"Bạn chỉ được ghép với những thành viên chơi được cùng thời gian, và đó cũng "
+"là thời gian của sự kiện."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "Bạn đã được ghép trận!"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr ""
+"Bạn đã chờ đủ lâu: trận của bạn sẽ được tạo ngay khi có bốn người chơi có "
+"thể chơi cùng nhau."
+
+#: src/components/pages/ClubPage.re.mjs:1148
 msgid ""
 "Your club has no connected Stripe account, so members always join without "
 "paying and other players' cards are only kept on file. Connect Stripe in "
@@ -279,6 +735,30 @@ msgstr ""
 "gia mà không phải trả phí và thẻ của những người chơi khác chỉ được lưu lại. "
 "Hãy liên kết Stripe trong cài đặt trang cá nhân để thu phí sự kiện."
 
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"Trận của bạn được tạo khi có {needed} người chơi có thể chơi cùng nhau đang "
+"chờ. Sau {left} nữa, trận sẽ được tạo ngay khi có đủ bốn người."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "Nhóm của bạn"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "Nhóm của bạn không thể chơi một trong các thể loại đã chọn."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "Trận tập của bạn"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "Trận tập của bạn đã chốt."
+
 #: src/components/pages/ClubPage.re.mjs:94
 #~ msgid "Active members"
 #~ msgstr "Thành viên đang hoạt động"
@@ -287,6 +767,6 @@ msgstr ""
 #~ msgid "Create event"
 #~ msgstr "Tạo sự kiện"
 
-#: src/components/pages/ClubPage.re.mjs
-msgid "Play queue"
-msgstr "Hàng chờ"
+#: src/components/pages/ClubPage.re.mjs:
+#~ msgid "Play queue"
+#~ msgstr "Hàng chờ"

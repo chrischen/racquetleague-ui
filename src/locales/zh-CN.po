@@ -201,7 +201,7 @@ msgstr "比赛按技能安排，同时将强弱球员混合搭配。"
 
 #: src/components/organisms/CompMatch.re.mjs:235
 msgid "Mixed"
-msgstr "混合"
+msgstr "混双"
 
 #: src/components/organisms/SelectMatch.re.mjs:136
 msgid "no players yet"
@@ -11449,6 +11449,1123 @@ msgstr "第三方声明"
 msgid "What you need"
 msgstr "所需条件"
 
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+msgid "A spot opened. Accepting it for you…"
+msgstr "有名额空出，正在为您接受…"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+msgid "Auto-join is on: waiting for a spot to open."
+msgstr "自动加入已开启：正在等待名额空出。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+msgid "Auto-join stopped: Picklr no longer lists this session."
+msgstr "自动加入已停止：Picklr 已不再列出此场次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+msgid "Auto-join stopped: PlayByPoint didn't accept your password. Link your account again in settings."
+msgstr "自动加入已停止：PlayByPoint 未接受您的密码。请在设置中重新关联账号。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+msgid "Auto-join stopped: this session isn't free with your membership, and auto-join only takes free spots."
+msgstr "自动加入已停止：此场次在您的会员方案下并非免费，自动加入只接受免费名额。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+msgid "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+msgstr "自动加入已停止：您已不在 Picklr 此场次的候补名单中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+msgid "Auto-join stopped."
+msgstr "自动加入已停止。"
+
+#: src/components/atoms/EventTag.re.mjs:125
+msgid "Date to be confirmed"
+msgstr "日期待定"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+msgid "Link PlayByPoint"
+msgstr "关联 PlayByPoint"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
+msgstr "关联您的 Picklr 账号，名额空出时 pkuru 就能为您接受。"
+
+#: src/components/atoms/EventTag.re.mjs:101
+msgid "Men's"
+msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+msgid "Men's doubles."
+msgstr "男子双打。"
+
+#: src/components/atoms/EventTag.re.mjs:56
+msgid "Mixed doubles: two men and two women."
+msgstr "混合双打：两男两女。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+msgid "pkuru accepted a spot for you on Picklr."
+msgstr "pkuru 已在 Picklr 为您接受名额。"
+
+#: src/components/atoms/EventTag.re.mjs:113
+msgid "Play queue"
+msgstr "对战队列"
+
+#: src/components/atoms/EventTag.re.mjs:62
+msgid "The date is a placeholder until the players agree on a time."
+msgstr "在球员商定时间之前，日期仅为暂定。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+msgid "The session started before a spot opened."
+msgstr "在名额空出前场次已开始。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+msgid "This game was made by the club's play queue."
+msgstr "这场比赛由俱乐部的对战队列匹配而成。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+msgid "This session has already started."
+msgstr "此场次已开始。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+msgid "Turn on auto-join"
+msgstr "开启自动加入"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
+msgstr "当 Picklr 发邮件通知您有名额空出时，pkuru 会立即为您接受。请设置邮箱将 Picklr 的邮件自动转发到 pkuru（使用您俱乐部的转发地址即可），让这封邮件送达我们。pkuru 只会接受您的会员方案可免费参加的名额，因此不会产生费用。"
+
+#: src/components/atoms/EventTag.re.mjs:146
+msgid "Women's"
+msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+msgid "Women's doubles."
+msgstr "女子双打。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+msgid "You're no longer on this session's waitlist."
+msgstr "您已不在此场次的候补名单中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+msgid "You're on the waitlist."
+msgstr "您在候补名单中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
+msgstr "开启自动加入前，需要先处理您的 PlayByPoint 账号。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+msgid "Your PlayByPoint account needs to be linked again first."
+msgstr "请先重新关联您的 PlayByPoint 账号。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:482
+msgid "{count} waiting"
+msgstr "{count} 人等待中"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:506
+msgid "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+msgstr "目前 {size} 人中已有 {joined} 人。加入排队的会员会被加入你的练习局，直到满员。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:500
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} 人"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:494
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} 已就绪"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:235
+msgid "A party can be three players at most."
+msgstr "队伍最多三人。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1379
+msgid "A party of men and women plays mixed doubles."
+msgstr "男女同队将进行混双。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1089
+#: src/components/organisms/ClubPlayQueue.re.mjs:1091
+msgid "Add a player"
+msgstr "添加球员"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Add time"
+msgstr "添加时间"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1104
+msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+msgstr "最多可添加两位俱乐部成员，你们会被安排在同一场比赛；他们会收到通知，也可以退出。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:890
+msgid "All day"
+msgstr "全天"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1582
+msgid "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+msgstr "只要再有一位能在同一时间打球的会员加入，就会立即创建活动。届时会通知你，你可以离开此页面。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1917
+msgid "An event was created for your game. If it has no time yet, agree on one with the other players there."
+msgstr "已为你的比赛创建活动。如果还没有时间，请在活动页与其他球员商定。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:216
+msgid "Choose a start and an end time for each day."
+msgstr "请为每一天选择开始和结束时间。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:957
+msgid "Choose a time"
+msgstr "选择时间"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1428
+msgid "Choose when you can play"
+msgstr "请选择你可以打球的时间"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1799
+#: src/components/organisms/ClubPlayQueue.re.mjs:1832
+msgid "Choose your queue"
+msgstr "选择排队类型"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1863
+#: src/components/organisms/ClubPlayQueue.re.mjs:1884
+#: src/components/organisms/ClubPlayQueue.re.mjs:1895
+msgid "Club matchmaking"
+msgstr "俱乐部匹配"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating"
+msgstr "俱乐部评分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1369
+msgid "Club rating · prefers DUPR"
+msgstr "俱乐部评分 · 优先 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Competitive match"
+msgstr "竞技赛"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Competitive queue"
+msgstr "竞技排队"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1167
+msgid "Confirm details"
+msgstr "确认详情"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:210
+#: src/components/organisms/ClubPlayQueue.re.mjs:1225
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR 不允许你的账号参加积分赛。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:212
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR 尚未确认你的账号，请稍后再试。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:233
+msgid "Everyone in your party must be a member of this club."
+msgstr "队伍中的每个人都必须是本俱乐部成员。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:226
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "参加 DUPR 比赛需要队伍中每个人都关联 DUPR 账号。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+msgid "Find players to practice with"
+msgstr "寻找一起练习的球员"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1189
+#: src/components/organisms/ClubPlayQueue.re.mjs:1843
+msgid "Find your next ranked match"
+msgstr "寻找你的下一场排位赛"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1825
+msgid "Get repetitions and play time without rating pressure."
+msgstr "没有评分压力，尽情练球与对打。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:252
+#: src/components/organisms/ClubPlayQueue.re.mjs:962
+msgid "h"
+msgstr "小时"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1939
+msgid "It's no longer looking for players."
+msgstr "已不再寻找球员。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1564
+#: src/components/organisms/ClubPlayQueue.re.mjs:1566
+#: src/components/organisms/ClubPlayQueue.re.mjs:1567
+msgid "Its event is dated tomorrow until you agree on a time."
+msgstr "活动日期暂定为明天，直到你们商定时间。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join competitive"
+msgstr "加入竞技"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1436
+msgid "Join practice"
+msgstr "加入练习"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1224
+msgid "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+msgstr "优先与同样想打 DUPR 的球员匹配。四人都选择时，比赛结果会提交到 DUPR。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Leave queue"
+msgstr "离开队列"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1231
+msgid "Link DUPR"
+msgstr "关联 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:208
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "请关联 DUPR 账号以排队参加 DUPR 比赛。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Looking for players"
+msgstr "正在寻找球员"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1302
+msgid "Match me with the next suitable group; we'll agree on a time after."
+msgstr "与下一组合适的球员匹配，时间之后再商定。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:488
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "满 {needed} 人或等待 {wait} 后配对"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1227
+msgid "Needs a linked DUPR account in good standing."
+msgstr "需要已关联且状态正常的 DUPR 账号。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1572
+msgid "Open the event"
+msgstr "打开活动"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1283
+msgid "or"
+msgstr "或"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:517
+msgid "Party of {members}"
+msgstr "{members} 人队伍"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1824
+#: src/components/organisms/ClubPlayQueue.re.mjs:1893
+msgid "Practice"
+msgstr "练习"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1185
+msgid "Practice queue"
+msgstr "练习排队"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1623
+msgid "Practice session"
+msgstr "练习局"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1220
+msgid "Prefer DUPR"
+msgstr "优先 DUPR"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:521
+msgid "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+msgstr "与水平相近的 {clubName} 会员进行计分双打。系统会在四人都能打的时间为你们创建活动。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1811
+msgid "Rated matches balanced around your club rating."
+msgstr "根据你的俱乐部评分平衡匹配的计分赛。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1826
+msgid "Rating off"
+msgstr "不计分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1812
+msgid "Rating on"
+msgstr "计分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1394
+msgid "Ready to queue"
+msgstr "准备排队"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:376
+#: src/components/organisms/ClubPlayQueue.re.mjs:379
+msgid "Search club members..."
+msgstr "搜索俱乐部成员..."
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1619
+msgid "Searching for a match"
+msgstr "正在寻找比赛"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1921
+#: src/components/organisms/ClubPlayQueue.re.mjs:1943
+msgid "See the club's events"
+msgstr "查看俱乐部活动"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1264
+msgid "Select one or both"
+msgstr "可选一天或两天"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1853
+msgid "Set it in your profile"
+msgstr "在个人资料中设置"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:214
+#: src/components/organisms/ClubPlayQueue.re.mjs:1849
+msgid "Set your gender in your profile to use the play queue."
+msgstr "请在个人资料中设置性别以使用对战队列。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:220
+msgid "Sign in to use the play queue."
+msgstr "请登录以使用对战队列。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1400
+msgid "Solo"
+msgstr "单人"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:228
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "你的队伍中有人尚未在个人资料中设置性别。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:224
+msgid "Someone in your party is already in this queue."
+msgstr "你的队伍中已有人在这个队列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:242
+msgid "Something went wrong. Try again."
+msgstr "出了点问题，请重试。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1260
+msgid "Specific days"
+msgstr "指定日期"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1717
+msgid "Stop looking for players"
+msgstr "停止寻找球员"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:240
+#: src/components/organisms/ClubPlayQueue.re.mjs:966
+msgid "That time has already passed. Choose a later one."
+msgstr "该时段已过，请选择较晚的时间。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:218
+msgid "The play queue is for members of this club."
+msgstr "对战队列仅限本俱乐部成员使用。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:238
+msgid "This club's play queue isn't available."
+msgstr "本俱乐部的对战队列目前无法使用。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1005
+msgid "Time set below"
+msgstr "时间在下方设置"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1368
+#: src/components/organisms/ClubPlayQueue.re.mjs:1407
+msgid "Unrated"
+msgstr "不计分"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:525
+msgid "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+msgstr "与 {clubName} 会员进行不计分的对打与练习。只要有两人能在同一时间打球就会立即创建活动，之后加入的会员会被加入，直到满四人。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1501
+msgid "We'll notify you when your match is ready."
+msgstr "比赛匹配完成时会通知你。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1590
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "比赛成立时会通知你，你可以离开此页面。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:204
+msgid "You're already in this queue."
+msgstr "你已经在这个队列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:222
+msgid "You're not in this queue."
+msgstr "你不在这个队列中。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1254
+msgid "You're only matched with members who can play at the same time, and that's when your event is."
+msgstr "你只会与同一时间可以打球的会员匹配，该时间就是活动时间。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1912
+msgid "You've been matched!"
+msgstr "匹配成功！"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1594
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
+msgstr "你已经等得够久了：只要有四位球员可以一起打，就会立即为你匹配。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:512
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr "当有 {needed} 位可以一起打的球员在等待时就会为你匹配。再过 {left}，只要有四人可以一起打就会立即匹配。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1054
+msgid "Your party"
+msgstr "你的队伍"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:206
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "你的队伍无法参加所选的其中一种比赛。"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1618
+msgid "Your practice game"
+msgstr "你的练习局"
+
+#: src/components/organisms/ClubPlayQueue.re.mjs:1934
+msgid "Your practice game is set."
+msgstr "你的练习局已确定。"
+
+#: src/components/organisms/Kiosk.re.mjs:6720
+msgid "· vertical"
+msgstr "· 竖屏"
+
+#: src/components/organisms/Kiosk.re.mjs:9934
+msgid "{0} on this device · kept until you delete them"
+msgstr "本设备上有 {0} · 保留至你删除为止"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:947
+msgid "{0} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "已恢复上次的 {0} 个点（蓝色 ?）— 逐个点按，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "{0} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "球场检测器建议了 {0} 个点（紫色 AI）— 逐个点按，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "{count} rallies · {length}"
+msgstr "{count} 个回合 · {length}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:946
+msgid "1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "已恢复上次的 1 个点（蓝色 ?）— 点按它，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:948
+msgid "1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark."
+msgstr "球场检测器建议了 1 个点（紫色 AI）— 点按它，在放大镜中核对，然后点“保留”或将其拖到对应标记上。"
+
+#: src/components/organisms/Kiosk.re.mjs:10251
+msgid "1 rally · {length}"
+msgstr "1 个回合 · {length}"
+
+#: src/components/organisms/Kiosk.re.mjs:5337
+#: src/components/organisms/Kiosk.re.mjs:6971
+msgid "A 9:16 video that follows the ball"
+msgstr "跟随球移动的 9:16 视频"
+
+#: src/components/organisms/Kiosk.re.mjs:10363
+msgid "All rallies"
+msgstr "所有回合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+msgid "ANALYSIS REGION"
+msgstr "分析区域"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Anchor {0} more"
+msgstr "再锚定 {0} 个"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
+msgstr "再锚定一个点（不可三点共线）以完成完整透视校准。"
+
+#: src/components/organisms/Kiosk.re.mjs:4424
+#: src/components/organisms/Kiosk.re.mjs:4808
+#: src/components/organisms/Kiosk.re.mjs:4837
+#: src/components/organisms/Kiosk.re.mjs:4927
+#: src/components/organisms/Kiosk.re.mjs:4935
+#: src/components/organisms/Kiosk.re.mjs:9205
+msgid "Auto-Rallies"
+msgstr "自动回合"
+
+#: src/components/organisms/Kiosk.re.mjs:3668
+msgid "Automatic"
+msgstr "自动"
+
+#: src/components/organisms/Kiosk.re.mjs:3695
+msgid "Automatic follows the phone's language."
+msgstr "“自动”将跟随手机语言。"
+
+#: src/components/organisms/Kiosk.re.mjs:11222
+msgid "Automatic Rally Clipping"
+msgstr "自动剪辑回合"
+
+#: src/components/organisms/Kiosk.re.mjs:9616
+msgid "Black screen"
+msgstr "黑屏"
+
+#: src/components/organisms/Kiosk.re.mjs:1747
+msgid "bounce {0}"
+msgstr "落地 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:4628
+msgid "Captured clips"
+msgstr "已捕获的片段"
+
+#: src/components/organisms/Kiosk.re.mjs:11229
+msgid "Challenge Mode"
+msgstr "挑战模式"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+msgid "Clear all"
+msgstr "全部清除"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+msgid "Close magnifier"
+msgstr "关闭放大镜"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+msgid "Confirm court ({0} anchored)"
+msgstr "确认球场（已锚定 {0} 个）"
+
+#: src/components/organisms/Kiosk.re.mjs:8798
+msgid "Court outline"
+msgstr "球场轮廓"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:616
+msgid "Court suggestion failed"
+msgstr "球场建议失败"
+
+#: src/components/organisms/Kiosk.re.mjs:7192
+msgid "Delete any you don't want, then export the rest. The last 200 clips stay on this device; older ones are deleted automatically."
+msgstr "删除不需要的片段，然后导出其余片段。本设备保留最近 200 个片段，更早的会自动删除。"
+
+#: src/components/organisms/Kiosk.re.mjs:9876
+msgid "Delete the recording of {made}"
+msgstr "删除 {made} 的录像"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:579
+msgid "Detecting the court…"
+msgstr "正在检测球场…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Detecting…"
+msgstr "检测中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:941
+msgid "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines are out of frame."
+msgstr "拖动任意点进行微调。底线不在画面内时，请使用厨房区（NK/FK）点。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+msgid "Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line."
+msgstr "将各点拖到场地上的对应标线处——只有你移动的点会改变。当其中 3 个点不在同一条场地线上时，球场将随之调整。"
+
+#: src/components/organisms/Kiosk.re.mjs:6869
+msgid "Export as one video"
+msgstr "导出为一个视频"
+
+#: src/components/organisms/Kiosk.re.mjs:9789
+msgid "Exporting the whole recording…"
+msgstr "正在导出完整录像…"
+
+#: src/components/organisms/Kiosk.re.mjs:2360
+msgid "FeliCa card"
+msgstr "FeliCa 卡"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the ball: {percentDone}%"
+msgstr "正在寻找球：{percentDone}%"
+
+#: src/components/organisms/Kiosk.re.mjs:10693
+msgid "Finding the rallies…"
+msgstr "正在查找回合…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+msgid "Fit is unstable — a baseline projects beyond the horizon. Anchor any baseline corners you can see (FAR L/R or NEAR L/R)."
+msgstr "拟合不稳定——有一条底线投影到了地平线之外。请锚定所有可见的底线角点（FAR L/R 或 NEAR L/R）。"
+
+#: src/components/organisms/Kiosk.re.mjs:9496
+msgid "Focus locked"
+msgstr "对焦已锁定"
+
+#: src/components/organisms/Kiosk.re.mjs:9503
+msgid "Focus locked: let it go"
+msgstr "对焦已锁定：解除锁定"
+
+#: src/components/organisms/Kiosk.re.mjs:1543
+#: src/components/organisms/Kiosk.re.mjs:1547
+msgid "FRAME {0}"
+msgstr "第 {0} 帧"
+
+#: src/components/organisms/Kiosk.re.mjs:3148
+msgid "Frame again"
+msgstr "重新取景"
+
+#: src/components/organisms/Kiosk.re.mjs:8845
+msgid "Frame the court"
+msgstr "对准球场取景"
+
+#: src/components/organisms/Kiosk.re.mjs:8822
+msgid "Frame the court — pinch to zoom"
+msgstr "对准球场取景——双指缩放"
+
+#: src/components/organisms/Kiosk.re.mjs:3138
+msgid "FRAMING"
+msgstr "取景中"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:940
+msgid "FULL FIT"
+msgstr "完整拟合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:939
+msgid "FULL FIT · LENS CORRECTED"
+msgstr "完整拟合 · 镜头已校正"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+msgid "Hidden"
+msgstr "已遮挡"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+msgid "Hidden: a player covers this mark"
+msgstr "已遮挡：球员挡住了此标记"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "HIDE"
+msgstr "隐藏"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Hide camera"
+msgstr "隐藏摄像头"
+
+#: src/components/organisms/Kiosk.re.mjs:10358
+#: src/components/organisms/Kiosk.re.mjs:10362
+msgid "Hot from"
+msgstr "精彩度起点"
+
+#: src/components/organisms/Kiosk.re.mjs:10626
+msgid "It is read once, as fast as the device can — not played back — for every rally and its heat. Then slice it any way: the hot rallies, any rally, any stretch."
+msgstr "视频只会以设备最快速度读取一次（不会播放），找出每个回合及其精彩度。之后可任意截取：精彩回合、任一回合或任意时段。"
+
+#: src/components/organisms/Kiosk.re.mjs:10718
+msgid "Keep Pickle Tails open: processing pauses while it is in the background."
+msgstr "请保持 Pickle Tails 在前台：切到后台时处理会暂停。"
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Keep rally {0}"
+msgstr "保留第 {0} 回合"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+msgid "Keep: this corner is on its painted mark"
+msgstr "保留：此角点位于场地标线上"
+
+#: src/components/organisms/Kiosk.re.mjs:11236
+msgid "Kitchen Fault Detection"
+msgstr "厨房区违例检测"
+
+#: src/components/organisms/Kiosk.re.mjs:3690
+msgid "Language"
+msgstr "语言"
+
+#: src/components/organisms/Kiosk.re.mjs:3658
+msgid "LANGUAGE"
+msgstr "语言"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:986
+msgid "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; dashed white is the uncorrected fit."
+msgstr "镜头已校正（k1 {0}，拟合 {1}）。实线为校正后的球场；白色虚线为未校正的拟合。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
+msgid "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most."
+msgstr "镜头校正需要 {0} 个锚点（已有 {1} 个）：还需锚定 {2} 个。靠近画面边缘、镜头畸变最大的琥珀色 +LENS 点最有帮助。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+msgid "Lens preview unavailable — {0}."
+msgstr "镜头预览不可用——{0}。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:995
+msgid "Lens preview: {0}"
+msgstr "镜头预览：{0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:989
+msgid "Lens: no correction applied — it didn't predict your anchors better than a straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre can be fitted too."
+msgstr "镜头：未应用校正——它对锚点的预测并不优于直线相机模型（拟合 {0}）。广角镜头？请锚定 7 个以上点，以便同时拟合其中心。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:978
+#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+msgid "Lens: solving…"
+msgstr "镜头：计算中…"
+
+#: src/components/organisms/Kiosk.re.mjs:4516
+msgid "LIVE"
+msgstr "直播"
+
+#: src/components/organisms/Kiosk.re.mjs:5003
+msgid "Live session controls"
+msgstr "实时会话控制"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Make video"
+msgstr "生成视频"
+
+#: src/components/organisms/Kiosk.re.mjs:5293
+#: src/components/organisms/Kiosk.re.mjs:6832
+msgid "Making the vertical video…"
+msgstr "正在生成竖屏视频…"
+
+#: src/components/organisms/Kiosk.re.mjs:10391
+msgid "Making…"
+msgstr "生成中…"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+msgid "Need 4 not on one line"
+msgstr "需要 4 个不共线的点"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:587
+msgid "No camera frame to detect on"
+msgstr "没有可供检测的摄像头画面"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+msgid "NO FIT · {0} ANCHORED"
+msgstr "未拟合 · 已锚定 {0} 个"
+
+#: src/components/organisms/Kiosk.re.mjs:10319
+msgid "No rally reaches heat {heat}: lower Hot from to see more."
+msgstr "没有回合达到精彩度 {heat}：调低“按精彩度筛选”以查看更多。"
+
+#: src/components/organisms/Kiosk.re.mjs:9769
+msgid "No recordings. Record keeps each one here, whole, until you delete it."
+msgstr "暂无录像。每次录制都会完整保存在这里，直到你删除。"
+
+#: src/components/organisms/Kiosk.re.mjs:7481
+msgid "No saved clips. The last 200 clips your sessions make stay here."
+msgstr "暂无已保存片段。会话生成的最近 200 个片段会保留在这里。"
+
+#: src/components/organisms/Kiosk.re.mjs:9535
+msgid "No sound: allow the microphone in Settings"
+msgstr "无声音：请在设置中允许使用麦克风"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+msgid "Nudge down"
+msgstr "向下微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+msgid "Nudge left"
+msgstr "向左微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+msgid "Nudge right"
+msgstr "向右微调"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+msgid "Nudge up"
+msgstr "向上微调"
+
+#: src/components/organisms/Kiosk.re.mjs:8770
+msgid "Phone is hot — frame rate reduced to {0} fps"
+msgstr "手机发热 — 帧率已降至 {0} fps"
+
+#: src/components/organisms/Kiosk.re.mjs:10344
+msgid "Pick the rallies"
+msgstr "选择回合"
+
+#: src/components/organisms/Kiosk.re.mjs:9835
+msgid "Process"
+msgstr "处理"
+
+#: src/components/organisms/Kiosk.re.mjs:11132
+msgid "Process a video"
+msgstr "处理视频"
+
+#: src/components/organisms/Kiosk.re.mjs:10622
+#: src/components/organisms/Kiosk.re.mjs:10669
+msgid "Process this video"
+msgstr "处理此视频"
+
+#: src/components/organisms/Kiosk.re.mjs:10641
+msgid "Process video"
+msgstr "处理视频"
+
+#: src/components/organisms/Kiosk.re.mjs:10582
+msgid "Processed video"
+msgstr "已处理的视频"
+
+#: src/components/organisms/Kiosk.re.mjs:10697
+#: src/components/organisms/Kiosk.re.mjs:10764
+msgid "Processing video"
+msgstr "正在处理视频"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+msgid "Quarter-pixel steps"
+msgstr "四分之一像素步进"
+
+#: src/components/organisms/Kiosk.re.mjs:1109
+msgid "R{0}"
+msgstr "R{0}"
+
+#: src/components/organisms/Kiosk.re.mjs:10291
+msgid "Rally {0} kept"
+msgstr "已保留回合 {0}"
+
+#: src/components/organisms/Kiosk.re.mjs:10532
+msgid "Rally {number} at {at}, heat {heat2}"
+msgstr "回合 {number}，{at}，精彩度 {heat2}"
+
+#: src/components/organisms/Kiosk.re.mjs:439
+msgid "REC · {minutes}:{seconds}"
+msgstr "录制 · {minutes}:{seconds}"
+
+#: src/components/organisms/Kiosk.re.mjs:9646
+#: src/components/organisms/Kiosk.re.mjs:11066
+msgid "Record"
+msgstr "录制"
+
+#: src/components/organisms/Kiosk.re.mjs:9949
+msgid "Recording deleted"
+msgstr "录像已删除"
+
+#: src/components/organisms/Kiosk.re.mjs:9930
+#: src/components/organisms/Kiosk.re.mjs:11089
+msgid "Recordings"
+msgstr "录像"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+msgid "Reset: this corner is inferred from the others again"
+msgstr "已重置：此角将重新根据其他角推算"
+
+#: src/components/organisms/Kiosk.re.mjs:4989
+msgid "Reviews the last rally, up to now"
+msgstr "回看最近一回合，直到当前"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:932
+msgid "ROUGH FIT"
+msgstr "粗略拟合"
+
+#: src/components/organisms/Kiosk.re.mjs:9850
+msgid "Save the whole recording of {made} to Photos"
+msgstr "将 {made} 的完整录像保存到相册"
+
+#: src/components/organisms/Kiosk.re.mjs:10263
+msgid "Scrub the rally"
+msgstr "拖动浏览回合"
+
+#: src/components/organisms/Kiosk.re.mjs:13223
+msgid "Session category"
+msgstr "会话类别"
+
+#: src/components/organisms/Kiosk.re.mjs:8836
+msgid "Set up the court"
+msgstr "设置球场"
+
+#: src/components/organisms/Kiosk.re.mjs:9863
+msgid "Share the whole recording of {made}"
+msgstr "分享 {made} 的完整录像"
+
+#: src/components/organisms/Kiosk.re.mjs:6702
+#: src/components/organisms/Kiosk.re.mjs:9697
+msgid "Shared"
+msgstr "已分享"
+
+#: src/components/organisms/Kiosk.re.mjs:4368
+msgid "SHOW"
+msgstr "显示"
+
+#: src/components/organisms/Kiosk.re.mjs:4372
+msgid "Show camera"
+msgstr "显示摄像头"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+msgid "Skip"
+msgstr "跳过"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+msgid "Solving pose…"
+msgstr "正在计算姿态…"
+
+#: src/components/organisms/Kiosk.re.mjs:11206
+msgid "Start Live Session"
+msgstr "开始实时会话"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Start recording"
+msgstr "开始录制"
+
+#: src/components/organisms/Kiosk.re.mjs:9569
+msgid "Stop recording"
+msgstr "停止录制"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+msgid "Suggest"
+msgstr "建议"
+
+#: src/components/organisms/Kiosk.re.mjs:10311
+msgid "Tap a rally on the heat graph to play it and keep it."
+msgstr "点按精彩度图表上的回合即可播放并保留。"
+
+#: src/components/organisms/Kiosk.re.mjs:9461
+msgid "The camera could not record"
+msgstr "摄像头无法录制"
+
+#: src/components/organisms/Kiosk.re.mjs:13562
+msgid "The recording stays under Recordings, whole, until you delete it there."
+msgstr "录像会完整保留在“录像”中，直到你在那里删除。"
+
+#: src/components/organisms/Kiosk.re.mjs:1924
+msgid "The video could not be loaded (error {0})."
+msgstr "无法加载该视频（错误 {0}）。"
+
+#: src/components/organisms/Kiosk.re.mjs:10735
+msgid "The video could not be processed"
+msgstr "无法处理该视频"
+
+#: src/components/organisms/Kiosk.re.mjs:4410
+msgid "TRACKER · {streamError}"
+msgstr "追踪器 · {streamError}"
+
+#: src/components/organisms/Kiosk.re.mjs:11031
+msgid "Tracker offline"
+msgstr "追踪器离线"
+
+#: src/components/organisms/Kiosk.re.mjs:5336
+#: src/components/organisms/Kiosk.re.mjs:6970
+msgid "Vertical"
+msgstr "竖屏"
+
+#: src/components/organisms/Kiosk.re.mjs:11254
+msgid "Videos"
+msgstr "视频"
+
+#: src/components/organisms/Kiosk.re.mjs:9638
+msgid "Wake the screen"
+msgstr "唤醒屏幕"
+
+#: src/components/organisms/Kiosk.re.mjs:8273
+msgid "Zoom {0}"
+msgstr "缩放 {0}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+msgid "Zoom in"
+msgstr "放大"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+msgid "Zoom out"
+msgstr "缩小"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:441
+msgid "an event"
+msgstr "活动"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:432
+msgid "Auto-join is on for these sessions:"
+msgstr "已为以下场次开启自动加入："
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:521
+msgid "Change password"
+msgstr "更改密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:374
+msgid "Checking…"
+msgstr "确认中…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:198
+msgid "Enter your PlayByPoint password."
+msgstr "请输入您的 PlayByPoint 密码。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:561
+msgid "Link"
+msgstr "关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:483
+msgid "Link again"
+msgstr "重新关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:558
+msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
+msgstr "关联您用来预约 Picklr 东京丰洲的 PlayByPoint 账号。pkuru 会以您的身份登录，将您在 Picklr 的预约、课程和候补同步到您的活动中，并可在 Picklr 发邮件通知您选择的候补有名额空出时为您接受（限您的会员方案可免费参加的场次）。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:200
+msgid "Linking is turned off for this account. Contact us if you think this is a mistake."
+msgstr "此账号已停用关联功能。如果您认为有误，请联系我们。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:205
+msgid "Linking PlayByPoint isn't available right now."
+msgstr "目前无法关联 PlayByPoint。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:314
+msgid "Password"
+msgstr "密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:368
+msgid "Password needed"
+msgstr "需要密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:569
+msgid "Picklr (PlayByPoint)"
+msgstr "Picklr (PlayByPoint)"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:480
+msgid "PlayByPoint didn't accept your password, so syncing and auto-join have stopped. Enter your current password to link again."
+msgstr "PlayByPoint 未接受您的密码，因此同步和自动加入已停止。请输入当前密码以重新关联。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:287
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:295
+msgid "PlayByPoint email"
+msgstr "PlayByPoint 邮箱"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:306
+msgid "PlayByPoint password"
+msgstr "PlayByPoint 密码"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:416
+msgid "Signing in to PlayByPoint to check your details…"
+msgstr "正在登录 PlayByPoint 以确认您的信息…"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:512
+msgid "Sync now"
+msgstr "立即同步"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:207
+msgid "Too many attempts. Please wait an hour and try again."
+msgstr "尝试次数过多，请一小时后再试。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:385
+msgid "Turned off"
+msgstr "已停用"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:533
+msgid "Unlink"
+msgstr "解除关联"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:585
+msgid "Unlink PlayByPoint?"
+msgstr "要解除关联 PlayByPoint 吗？"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:586
+msgid "Your password and session are deleted and auto-join stops. Events already synced stay in your list."
+msgstr "您的密码和登录会话将被删除，自动加入也会停止。已同步的活动仍会保留在列表中。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:336
+msgid "Your password is encrypted before it's stored, and only pkuru's sync service can read it. PlayByPoint doesn't offer this officially, so Picklr could block it. You can unlink at any time."
+msgstr "您的密码会在存储前加密，只有 pkuru 的同步服务能读取。这不是 PlayByPoint 官方提供的功能，Picklr 可能会屏蔽。您可以随时解除关联。"
+
+#: src/components/organisms/PlayByPointConnectCard.re.mjs:409
+msgid "Your Picklr schedule will appear in your events shortly."
+msgstr "您在 Picklr 的日程即将出现在您的活动中。"
+
+#: src/components/pages/LicencesPage.re.mjs:192
+msgid "Every notice, with its licence text"
+msgstr "所有声明及其许可证文本"
+
+#: src/components/pages/LicencesPage.re.mjs:143
+msgid "Its training data includes these Roboflow Universe datasets, under"
+msgstr "其训练数据包含以下 Roboflow Universe 数据集，依据"
+
+#: src/components/pages/LicencesPage.re.mjs:134
+msgid "Its weights are converted to Core ML."
+msgstr "其权重已转换为 Core ML 格式。"
+
+#: src/components/pages/LicencesPage.re.mjs:175
+msgid "Mediabunny and UniFFI are used unmodified, under the Mozilla Public License 2.0. Their source code is available from their repositories:"
+msgstr "Mediabunny 和 UniFFI 未经修改，依据 Mozilla Public License 2.0 使用。其源代码可从各自的代码仓库获取："
+
+#: src/components/pages/LicencesPage.re.mjs:117
+msgid "Models"
+msgstr "模型"
+
+#: src/components/pages/LicencesPage.re.mjs:114
+msgid "Pickle Tails includes the third-party models and software below, under their licences. Every licence's full text is in NOTICES.txt, at the end of this page."
+msgstr "Pickle Tails 包含以下第三方模型和软件，依据其各自的许可证使用。所有许可证的完整文本均收录于本页末尾的 NOTICES.txt 中。"
+
+#: src/components/pages/LicencesPage.re.mjs:171
+msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
+msgstr "应用中使用的开源软件包及其版本和许可证，均列于 NOTICES.txt 中。"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -11670,3 +12787,15 @@ msgstr "所需条件"
 #: src/components/molecules/EventBookings.re.mjs:
 #~ msgid "Bookings"
 #~ msgstr "预订"
+
+#: src/components/organisms/Kiosk.re.mjs:9426
+#~ msgid "{0} on this device · kept until you save or share what they become"
+#~ msgstr "本设备上 {0} · 保留至你保存或分享其生成的内容"
+
+#: src/components/organisms/Kiosk.re.mjs:9297
+#~ msgid "No recordings waiting. Record keeps each one here until the video it becomes is saved or shared."
+#~ msgstr "没有待处理的录像。每段录像都会保留在这里，直到生成的视频被保存或分享。"
+
+#: src/components/organisms/Kiosk.re.mjs:13047
+#~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
+#~ msgstr "录像会保留在“录像”中，直到用它制作的视频被保存或分享——之后只保留该视频。"
