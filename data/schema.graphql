@@ -281,6 +281,12 @@ type Club implements Node {
   playQueue: PlayQueue
 
   """
+  The club's practice queue: unrated play and drilling, from two players.
+   Null for a club that has no queues, or has this one switched off.
+  """
+  practiceQueue: PlayQueue
+
+  """
   The value this club was ranked by, set only on clubs returned from the public `clubs` listing. Elsewhere it is null — use `stats.topPlayersMedianSkill` for a club fetched on its own.
   """
   score: Float
@@ -1197,7 +1203,10 @@ type JoinEventResult implements HasErrors {
 }
 
 input JoinPlayQueueInput {
-  """What the viewer will play: at least one."""
+  """
+  What the viewer will play: at least one. The practice queue takes
+     `open` and ignores the rest, and `dupr`.
+  """
   categories: [PlayQueueCategory!]!
 
   """
@@ -1214,6 +1223,12 @@ input JoinPlayQueueInput {
 
   """The queue's id (`PlayQueue.id`)."""
   queueId: ID!
+
+  """
+  When the viewer can play: at most one stretch for today and one for
+     tomorrow. Left out or empty: any time.
+  """
+  windows: [PlayQueueWindowInput!]
 }
 
 type JoinPlayQueueResult implements HasErrors {
@@ -1768,7 +1783,9 @@ type Mutation {
   Join a play queue, alone or with up to two others. When that brings a
    match due (`PlayQueue.minPlayers`, `maxWaitMinutes`) an event is made for
    its four at once and they are told, the viewer's own being `event`;
-   otherwise the viewer waits (`ticket`). Error codes: NOT_LOGGED_IN,
+   otherwise the viewer waits (`ticket`). In a practice queue an event is made
+   or joined as soon as anyone else is waiting, and the viewer has both an
+   `event` and, until that event has four players, a `ticket`. Error codes: NOT_LOGGED_IN,
    INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_A_MEMBER, NO_CATEGORIES,
    GENDER_REQUIRED (the viewer's profile has no gender), PARTNER_GENDER_REQUIRED,
    CATEGORY_MISMATCH (the party cannot play a category it ticked: Same-gender
@@ -1782,7 +1799,9 @@ type Mutation {
 
   """
   Leave a play queue. Whoever queued a ticket takes it with them; someone
-   added to one steps off it and the rest keep their place. Error codes:
+   added to one steps off it and the rest keep their place. Leaving a practice
+   ticket that has an event only stops the search for more players: nobody is
+   taken off the event. Error codes:
    NOT_LOGGED_IN, INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_QUEUED.
   """
   leavePlayQueue(queueId: ID!): LeavePlayQueueResult!
@@ -2146,6 +2165,15 @@ type PlayQueue {
   maxWaitMinutes: Int!
 
   """
+  Who the viewer could queue with: everyone who may use this queue, the
+   viewer included. Empty for anyone who may not use it themselves. A club's
+   full roster (`clubMembers`) is for its full members only; this is the part
+   of it every member already sees a piece of in `tickets`, and what a party
+   is picked from.
+  """
+  members: [User!]!
+
+  """
   A waiting ticket is matched once this many players it could play with
      are waiting, itself included, so that its match is chosen from more than
      the first four to arrive.
@@ -2153,10 +2181,26 @@ type PlayQueue {
   minPlayers: Int!
 
   """
+  The club's practice queue rather than its competitive one: unrated,
+     nothing to choose when joining, an event from two players on, and tickets
+     that wait on their event (`PlayQueueTicket.event`) until it has four.
+     `minPlayers`, `maxWaitMinutes` and `viewerChoice` mean nothing in it.
+  """
+  practice: Boolean!
+
+  """
   Who is waiting, longest wait first. Empty for anyone who may not use
      the queue (a club's queue is for its members).
   """
   tickets: [PlayQueueTicket!]!
+
+  """
+  While the viewer waits: how many players their game would be chosen
+     from right now, their own ticket's included. It is what `minPlayers` is
+     measured against, and can be fewer than everyone waiting, since not
+     everyone will play in the same kind of four.
+  """
+  viewerChoice: Int
 
   """
   The ticket the viewer is waiting on, whether they queued it or were
@@ -2166,13 +2210,37 @@ type PlayQueue {
 }
 
 """
-What a player will play. There is no open category: `SameGender` is four
- players of one gender (men's or women's doubles, by the player's own), and
- `Mixed` two men and two women.
+What a player will play. `open` is any four and what a join should
+ normally send: the queue is one pool. `mixed` (two men and two women) and
+ `same` (four of the player's own gender) narrow it: a ticket with only those
+ is put in no other kind of four. With `open` the other two add nothing.
 """
 enum PlayQueueCategory {
   mixed
+  open
   same
+}
+
+"""A day a ticket can play on, at the queue's venue."""
+enum PlayQueueDay {
+  today
+  tomorrow
+}
+
+"""A stretch of time a ticket can play in."""
+type PlayQueueWindow {
+  endDate: Datetime!
+  startDate: Datetime!
+}
+
+"""
+A stretch of one day, in whole hours on the venue's clock: `startHour` 19
+ and `endHour` 22 is 19:00 to 22:00, and 24 is midnight at the day's end.
+"""
+input PlayQueueWindowInput {
+  day: PlayQueueDay!
+  endHour: Int!
+  startHour: Int!
 }
 
 """
@@ -2182,13 +2250,30 @@ One wait in a play queue: a player, or a party of up to three who will be
 type PlayQueueTicket {
   categories: [PlayQueueCategory!]!
 
-  """They would rather play a DUPR match: one where everyone ticked this."""
+  """
+  They would rather play with others who ticked this. A match is a DUPR
+     match when everyone in it did.
+  """
   dupr: Boolean!
+
+  """
+  In the practice queue: the event made for this ticket, once there is one.
+   The ticket goes on waiting, for the event's other players, until the event
+   has four.
+  """
+  event: Event
   id: ID!
 
   """The ticket's players, whoever queued it first."""
   players: [User!]!
   queuedAt: Datetime!
+
+  """
+  When they can play: up to one stretch today and one tomorrow. Empty is
+     any time. They are only matched with tickets whose times share some of
+     one, and that shared time is when the event is.
+  """
+  windows: [PlayQueueWindow!]!
 }
 
 input PredictMatchInput {

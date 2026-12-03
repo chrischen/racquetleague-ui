@@ -7,42 +7,33 @@ import { playQueueWorld } from "./_play-queue-world.mjs";
 // you wait.
 //
 // The queue uses the production settings: a match is held until six who can
-// play together are waiting, or a ticket has waited four hours. Nobody has
-// waited long, and each group is one short: five women for women's doubles
-// (Lena, Saki, Yui, Sora, Rina) and five for mixed (Emma, Yui, Haruto, Daniel,
-// Ken). You are the sixth either way:
-//   - Women's doubles: Lena, waiting longest, hosts and takes the three
-//     nearest her level: you, Saki and Yui. Sora and Rina keep waiting.
-//   - Mixed: Emma hosts with you, Daniel and Haruto. Yui and Ken keep waiting.
-//   - Both ticked: Lena has waited longer than Emma, so it's women's doubles.
-// You land on the new event, dated tomorrow, "Date to be confirmed". Open the
-// queue again to see who is left; a second join then waits, with too few left
-// to choose from.
+// play together are waiting, or a ticket has waited four hours. Five wait,
+// nobody for long and all for any time: Lena, Haruto, Yui and Daniel for any
+// game, and Sora for mixed only. You are the sixth:
+//   - Competitive > Anytime > Join: Lena, waiting longest, hosts and takes
+//     the three nearest her level, Daniel, Haruto and you. Two of each, so
+//     the event is "Play Queue · Mixed"; nobody said a time, so it is dated
+//     tomorrow, "Date to be confirmed". Yui and Sora keep waiting.
+//   - Say a time instead (Tomorrow > Morning, say): the same four, and the
+//     event is at that time, tomorrow 9:00 to 11:00.
 
 const world = playQueueWorld({
   minPlayers: 6,
   maxWaitMinutes: 240,
   waiting: [
-    { players: [cast.lena], categories: ["same"], minutes: 70 },
-    { players: [cast.saki], categories: ["same"], minutes: 55 },
-    { players: [cast.emma], categories: ["mixed"], minutes: 50 },
-    { players: [cast.yui], categories: ["same", "mixed"], dupr: true, minutes: 45 },
-    { players: [cast.sora], categories: ["same"], minutes: 30 },
-    { players: [cast.haruto], categories: ["mixed"], minutes: 26 },
-    { players: [cast.daniel], categories: ["mixed"], minutes: 20 },
-    { players: [cast.rina], categories: ["same"], minutes: 15 },
-    { players: [cast.ken], categories: ["mixed"], minutes: 8 },
+    { players: [cast.lena], minutes: 70 },
+    { players: [cast.haruto], minutes: 55 },
+    { players: [cast.yui], dupr: true, minutes: 45 },
+    { players: [cast.daniel], minutes: 30 },
+    { players: [cast.sora], categories: ["mixed"], minutes: 15 },
   ],
 });
 
 export default {
   description:
-    "Shibaura Pickleball Club's play queue one player short of a match: five women wait for women's doubles and five players for mixed, held until there are six to choose from. Join alone for either and you're matched at once onto a new event dated tomorrow.",
-  start: `/clubs/${SLUG}/queue`,
-  pages: [
-    { label: "The play queue", path: `/clubs/${SLUG}/queue` },
-    { label: "The club's page (Play queue link)", path: `/clubs/${SLUG}` },
-  ],
+    "Shibaura Pickleball Club's page with its play queue one player short of a match: five wait for any time, held until there are six to choose from. Join for Anytime and you're matched at once onto a new event dated tomorrow, date to be confirmed; say a time and the event is at that time.",
+  start: `/clubs/${SLUG}`,
+  pages: [{ label: "The club's page, with its play queue", path: `/clubs/${SLUG}` }],
   reset: world.reset,
   mocks: world.mocks,
 };

@@ -2,44 +2,73 @@ import { SLUG } from "./_club-notify-world.mjs";
 import { cast } from "./_invites-world.mjs";
 import { playQueueWorld } from "./_play-queue-world.mjs";
 
-// A club's play queue (ClubQueuePage, /clubs/<slug>/queue), where joining
-// alone leaves you waiting. See _play-queue-world.mjs for how it answers, and
-// play-queue-match for a queue that matches you the moment you join.
+// A club's play queues (the card at the top of the club's page). See
+// _play-queue-world.mjs for how they answer, and play-queue-match for a queue
+// that matches you the moment you join.
 //
-// Waiting when you arrive: Aki and Jun as a party for men's doubles; Yui for
-// women's or mixed, preferring DUPR; Emma for women's; Ken for mixed.
+// The card is three steps: choose Competitive or Practice, say when you can
+// play (Today and/or Tomorrow with a stretch of hours each, or Anytime) and
+// who with, then join. When is the one hard rule: you are only matched with
+// members whose time shares some of yours, and that shared time is the
+// event's.
 //
-// The queue holds a match until six who can play together are waiting, or a
-// ticket has waited 30 minutes (4 hours in production). Yui has waited 40, so
-// she is matched as soon as any four that include her can play:
-//   - Women's doubles alone: you wait. Yui and Emma are there, so a fourth
-//     woman would make it; add Rina as your party and you're matched at once.
-//   - Mixed alone: Yui, Ken and one more man are needed, and only Ken waits
-//     alone, so you wait.
-//   - Mixed with Daniel: you, Daniel, Yui and Ken make two men and two women,
-//     and you land on the new event, dated tomorrow, "Date to be confirmed".
-//   - "Prefer a DUPR match" with Lena (no DUPR link): PARTNER_DUPR_REQUIRED.
-// Leave queue takes your ticket out.
+// Competitive. Waiting when you arrive: Aki and Jun as a party, for tomorrow
+// 19:00 to 22:00; Emma for tomorrow 9:00 to 12:00; Yui for any time,
+// preferring DUPR. The queue holds a match until six who can play together
+// are waiting, or a ticket has waited 30 minutes (4 hours in production);
+// Aki, Jun and Emma have waited longer, so each is matched as soon as any
+// four that include them can play:
+//   - Join for Anytime, or for Tomorrow > Evening: Aki, Jun, Yui and you are
+//     four who share tomorrow evening, and you land on the new event, "Play
+//     Queue", tomorrow 19:00 to 21:00. A real time: no "Date to be
+//     confirmed".
+//   - Join for Tomorrow > Morning: Emma, Yui and you are three. You wait: the
+//     card shows "Searching for a match", your time, a running clock and
+//     Leave queue.
+//   - Add Rina to your party, then Tomorrow > Morning: four women, and the
+//     event is "Play Queue · Women's", tomorrow 9:00 to 11:00.
+//   - Join for Today only: nobody else said today, so you wait with Yui.
+//   - Add Daniel: a man and a woman queue for mixed doubles, which the card
+//     says under the party. You wait: nobody waiting makes two of each.
+//   - "Prefer DUPR" with Lena in your party (no DUPR link):
+//     PARTNER_DUPR_REQUIRED.
+//
+// Practice: unrated, an event from two players who can play at the same
+// time. Haruto is waiting there for tomorrow 19:00 to 22:00:
+//   - Join for Anytime or Tomorrow > Evening: you and Haruto get "Play Queue
+//     · Practice" at once, tomorrow 19:00 to 21:00, and the card shows the
+//     game, who is on it (2 of 4) and a link to its event, while you both
+//     stay in the queue. About 20 seconds later Sora (any time) is added
+//     (3 of 4); about 45 seconds in, Noah is, and the game is full: the card
+//     says it is set.
+//   - Join for Tomorrow > Morning instead: Haruto can't play then, so you
+//     wait. Sora and then Noah (any time) go to Haruto's evening game, which
+//     has waited longer; at about 70 seconds Ken arrives for tomorrow
+//     morning and the two of you get a game of your own, 9:00 to 11:00.
+//   - "Stop looking for players" takes you out of the queue, not off the
+//     event.
 
 const world = playQueueWorld({
   minPlayers: 6,
   maxWaitMinutes: 30,
+  practice: [{ players: [cast.haruto], minutes: 8, windows: [{ day: 1, start: 19, end: 22 }] }],
+  arrivals: [
+    { afterSeconds: 20, players: [cast.sora] },
+    { afterSeconds: 45, players: [cast.noah] },
+    { afterSeconds: 70, players: [cast.ken], windows: [{ day: 1, start: 9, end: 12 }] },
+  ],
   waiting: [
-    { players: [cast.aki, cast.jun], categories: ["same"], minutes: 95 },
-    { players: [cast.yui], categories: ["same", "mixed"], dupr: true, minutes: 40 },
-    { players: [cast.emma], categories: ["same"], minutes: 12 },
-    { players: [cast.ken], categories: ["mixed"], minutes: 3 },
+    { players: [cast.aki, cast.jun], minutes: 95, windows: [{ day: 1, start: 19, end: 22 }] },
+    { players: [cast.emma], minutes: 40, windows: [{ day: 1, start: 9, end: 12 }] },
+    { players: [cast.yui], dupr: true, minutes: 12 },
   ],
 });
 
 export default {
   description:
-    "Shibaura Pickleball Club's play queue, with a men's party, a woman waiting for women's or mixed (DUPR preferred), another for women's and a man for mixed. Join alone and you wait; add Rina for women's doubles, or Daniel for mixed, and you're matched onto a new event dated tomorrow.",
-  start: `/clubs/${SLUG}/queue`,
-  pages: [
-    { label: "The play queue", path: `/clubs/${SLUG}/queue` },
-    { label: "The club's page (Play queue link)", path: `/clubs/${SLUG}` },
-  ],
+    "Shibaura Pickleball Club's page with its play queues, where you say when you can play. Competitive: Aki and Jun wait for tomorrow evening, Emma for tomorrow morning, Yui for any time. Join for Anytime or tomorrow evening and you're matched onto an event at 19:00 tomorrow; join for tomorrow morning and you wait. Practice: Haruto waits for tomorrow evening, so joining for then (or Anytime) gives the two of you an event at once, and two more members are added to it over the next 45 seconds.",
+  start: `/clubs/${SLUG}`,
+  pages: [{ label: "The club's page, with its play queue", path: `/clubs/${SLUG}` }],
   reset: world.reset,
   mocks: world.mocks,
 };

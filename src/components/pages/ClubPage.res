@@ -57,7 +57,7 @@ module Query = %relay(`
       eventsInboxAddress
       eventsForwardingAddress
       viewerMembership { status isAdmin isOwner }
-      playQueue { id }
+      ...ClubPlayQueue_club
       stats {
         totalMembers
         activeParticipants
@@ -86,6 +86,7 @@ module Query = %relay(`
     }
     viewer {
       user { id }
+      ...ClubPlayQueue_viewer
     }
   }
   `)
@@ -890,12 +891,6 @@ let make = () => {
                         {editModeActive ? t`Done editing` : t`Edit in place`}
                       </button>
                     : React.null}
-                  {club.playQueue->Option.isSome
-                    ? <Link to="./queue" className=secondaryAction>
-                        <Lucide.Users size=13 \"aria-hidden"="true" />
-                        {t`Play queue`}
-                      </Link>
-                    : React.null}
                   {viewerIsAdmin
                     ? <Link to="./members" className=primaryAction>
                         <Lucide.Settings size=13 \"aria-hidden"="true" />
@@ -907,6 +902,9 @@ let make = () => {
             </div>
           </header>
           <main className="mx-auto max-w-6xl space-y-6 px-4 py-5 pb-24 md:px-6 md:pb-10">
+            <ClubPlayQueue
+              club=club.fragmentRefs viewer={query.viewer->Option.map(v => v.fragmentRefs)}
+            />
             {switch club.stats {
             | Some(stats) => <StatsGrid stats />
             | None => React.null

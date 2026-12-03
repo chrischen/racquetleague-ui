@@ -154,6 +154,7 @@ type enum_PlayByPointLinkStatus_input =
 @live @unboxed
 type enum_PlayQueueCategory = 
   | @as("mixed") Mixed
+  | @as("open") Open
   | @as("same") Same
   | FutureAddedValue(string)
 
@@ -161,7 +162,21 @@ type enum_PlayQueueCategory =
 @live @unboxed
 type enum_PlayQueueCategory_input = 
   | @as("mixed") Mixed
+  | @as("open") Open
   | @as("same") Same
+
+
+@live @unboxed
+type enum_PlayQueueDay = 
+  | @as("today") Today
+  | @as("tomorrow") Tomorrow
+  | FutureAddedValue(string)
+
+
+@live @unboxed
+type enum_PlayQueueDay_input = 
+  | @as("today") Today
+  | @as("tomorrow") Tomorrow
 
 
 @live @unboxed
@@ -651,6 +666,7 @@ and input_JoinPlayQueueInput = {
   dupr: bool,
   partnerIds?: array<string>,
   queueId: string,
+  windows?: array<input_PlayQueueWindowInput>,
 }
 
 @live
@@ -659,6 +675,7 @@ and input_JoinPlayQueueInput_nullable = {
   dupr: bool,
   partnerIds?: Js.Null.t<array<string>>,
   queueId: string,
+  windows?: Js.Null.t<array<input_PlayQueueWindowInput_nullable>>,
 }
 
 @live
@@ -733,6 +750,20 @@ and input_OverlapScopeInput_nullable = {
   clubId?: Js.Null.t<string>,
   clubSlug?: Js.Null.t<string>,
   userIds?: Js.Null.t<array<string>>,
+}
+
+@live
+and input_PlayQueueWindowInput = {
+  day: enum_PlayQueueDay_input,
+  endHour: int,
+  startHour: int,
+}
+
+@live
+and input_PlayQueueWindowInput_nullable = {
+  day: enum_PlayQueueDay_input,
+  endHour: int,
+  startHour: int,
 }
 
 @live

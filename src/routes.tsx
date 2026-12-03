@@ -137,9 +137,11 @@ const mainRoutes: RouteObject[] =
           handle: "src/components/routes/ClubMembersRoute.gen.tsx",
         },
         {
+          // The play queue was briefly a page of its own; it is a card on
+          // the club's page now.
           path: ":slug/queue",
-          lazy: () => import("./components/routes/ClubQueueRoute.gen"),
-          handle: "src/components/routes/ClubQueueRoute.gen.tsx",
+          loader: ({ params }) =>
+            redirect(`${params.lang ? `/${params.lang}` : ""}/clubs/${params.slug}`),
         },
       ],
     },

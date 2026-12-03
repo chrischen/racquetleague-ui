@@ -14,6 +14,7 @@ import * as UseEditable from "../../helpers/UseEditable.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
+import * as ClubPlayQueue from "../organisms/ClubPlayQueue.re.mjs";
 import * as RelayRuntime from "relay-runtime";
 import * as EditableInline from "../molecules/EditableInline.re.mjs";
 import * as CreateEventLink from "../shared/CreateEventLink.re.mjs";
@@ -1065,17 +1066,6 @@ function ClubPage(props) {
                                                                                                 });
                                                                                           })
                                                                                       }) : null,
-                                                                                Core__Option.isSome(club.playQueue) ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
-                                                                                        to: "./queue",
-                                                                                        children: [
-                                                                                          JsxRuntime.jsx(LucideReact.Users, {
-                                                                                                size: 13,
-                                                                                                "aria-hidden": "true"
-                                                                                              }),
-                                                                                          t`Play queue`
-                                                                                        ],
-                                                                                        className: secondaryAction
-                                                                                      }) : null,
                                                                                 viewerIsAdmin ? JsxRuntime.jsxs(LangProvider.Router.Link.make, {
                                                                                         to: "./members",
                                                                                         children: [
@@ -1100,6 +1090,12 @@ function ClubPage(props) {
                                                       }),
                                                   JsxRuntime.jsxs("main", {
                                                         children: [
+                                                          JsxRuntime.jsx(ClubPlayQueue.make, {
+                                                                club: club.fragmentRefs,
+                                                                viewer: Core__Option.map(query.viewer, (function (v) {
+                                                                        return v.fragmentRefs;
+                                                                      }))
+                                                              }),
                                                           stats !== undefined ? JsxRuntime.jsx(ClubPage$StatsGrid, {
                                                                   stats: stats
                                                                 }) : null,
