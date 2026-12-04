@@ -1792,7 +1792,8 @@ type Mutation {
    with both genders, or Mixed with three of one), PARTY_TOO_LARGE,
    INVALID_PARTNER, PARTNER_IS_SELF, PARTNER_DUPLICATE, PARTNER_NOT_A_MEMBER,
    ALREADY_QUEUED, PARTNER_ALREADY_QUEUED, and with `dupr`: DUPR_LINK_REQUIRED,
-   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED.
+   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED; and with
+   `windows`: INVALID_WINDOW, WINDOW_PASSED (every time given has gone by).
   """
   joinPlayQueue(input: JoinPlayQueueInput!): JoinPlayQueueResult!
   leaveEvent(eventId: ID!): LeaveEventResult!
@@ -2227,22 +2228,6 @@ enum PlayQueueDay {
   tomorrow
 }
 
-"""A stretch of time a ticket can play in."""
-type PlayQueueWindow {
-  endDate: Datetime!
-  startDate: Datetime!
-}
-
-"""
-A stretch of one day, in whole hours on the venue's clock: `startHour` 19
- and `endHour` 22 is 19:00 to 22:00, and 24 is midnight at the day's end.
-"""
-input PlayQueueWindowInput {
-  day: PlayQueueDay!
-  endHour: Int!
-  startHour: Int!
-}
-
 """
 One wait in a play queue: a player, or a party of up to three who will be
  put in the same event.
@@ -2274,6 +2259,22 @@ type PlayQueueTicket {
      one, and that shared time is when the event is.
   """
   windows: [PlayQueueWindow!]!
+}
+
+"""A stretch of time a ticket can play in."""
+type PlayQueueWindow {
+  endDate: Datetime!
+  startDate: Datetime!
+}
+
+"""
+A stretch of one day, in whole hours on the venue's clock: `startHour` 19
+ and `endHour` 22 is 19:00 to 22:00, and 24 is midnight at the day's end.
+"""
+input PlayQueueWindowInput {
+  day: PlayQueueDay!
+  endHour: Int!
+  startHour: Int!
 }
 
 input PredictMatchInput {
