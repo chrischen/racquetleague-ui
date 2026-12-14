@@ -13,6 +13,7 @@ import RpmDarkSvg from "./rpm-dark.svg";
 import RpmLightSvg from "./rpm-light.svg";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
+import RpmDieselWebp from "./rpm-diesel.webp";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
 import * as TopPlayerAwardsBanner from "./TopPlayerAwardsBanner.re.mjs";
@@ -143,6 +144,8 @@ var rpmLightLogo = RpmLightSvg;
 
 var rpmDarkLogo = RpmDarkSvg;
 
+var dieselPaddle = RpmDieselWebp;
+
 function LeagueRankingsPage$DraftPrizeBanner(props) {
   return JsxRuntime.jsxs("div", {
               children: [
@@ -206,7 +209,7 @@ function LeagueRankingsPage$DraftPrizeBanner(props) {
                                       className: "flex items-center flex-wrap gap-x-2 gap-y-1.5"
                                     }),
                                 JsxRuntime.jsx("p", {
-                                      children: t`The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM Friction Pro V2 16mm paddle. The winning pair for mens and womens doubles receive the prize, along with 1 bonus category to be decided for the 5th winner. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft.`,
+                                      children: t`The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth about ￥180,000 in total. The winning pair in men's doubles and the winning pair in women's doubles each receive 2 paddles. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft.`,
                                       className: "text-xs md:text-sm text-gray-600 dark:text-gray-300 mt-2 leading-snug"
                                     }),
                                 JsxRuntime.jsxs("p", {
@@ -244,23 +247,26 @@ function LeagueRankingsPage$DraftPrizeBanner(props) {
                                     }),
                                 JsxRuntime.jsxs("div", {
                                       children: [
-                                        JsxRuntime.jsx("div", {
-                                              children: JsxRuntime.jsx(LucideReact.Gift, {
-                                                    size: 16,
-                                                    strokeWidth: 2.25,
-                                                    className: "text-amber-600 dark:text-amber-400"
-                                                  }),
-                                              className: "flex-shrink-0 w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/50 flex items-center justify-center"
+                                        JsxRuntime.jsx("img", {
+                                              className: "h-24 w-auto flex-shrink-0 drop-shadow-md",
+                                              alt: t`RPM Diesel paddle`,
+                                              src: dieselPaddle
                                             }),
-                                        JsxRuntime.jsx("div", {
-                                              children: JsxRuntime.jsx("div", {
-                                                    children: t`Over ￥200,000 in prizes`,
-                                                    className: "font-black text-sm md:text-base leading-snug text-amber-700 dark:text-amber-300"
-                                                  }),
+                                        JsxRuntime.jsxs("div", {
+                                              children: [
+                                                JsxRuntime.jsx("div", {
+                                                      children: t`4 × RPM Diesel`,
+                                                      className: "font-mono text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400"
+                                                    }),
+                                                JsxRuntime.jsx("div", {
+                                                      children: t`About ￥180,000 in prizes`,
+                                                      className: "mt-1 font-black text-sm md:text-base leading-snug text-amber-700 dark:text-amber-300"
+                                                    })
+                                              ],
                                               className: "min-w-0"
                                             })
                                       ],
-                                      className: "flex items-center gap-2.5 px-3 py-2.5"
+                                      className: "flex items-center gap-3 px-3 py-2.5"
                                     })
                               ],
                               className: "flex-shrink-0 w-full md:w-52 rounded-lg border border-amber-400/50 bg-white dark:bg-[#1e1f23] overflow-hidden"

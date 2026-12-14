@@ -178,7 +178,7 @@ var Banner = {
   make: TopPlayerAwardsBanner$Banner
 };
 
-var prizePool = "¥200,000+";
+var prizePool = "¥180,000";
 
 export {
   sponsorLogoLight ,

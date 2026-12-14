@@ -115,6 +115,8 @@ module BracketIllustration = {
 // Playoff Draft sponsor logo — light/dark variants swapped via the `.dark` class.
 @module("./rpm-light.svg") external rpmLightLogo: string = "default"
 @module("./rpm-dark.svg") external rpmDarkLogo: string = "default"
+// The prize: the RPM Diesel paddle, trimmed from the 1080px product shot.
+@module("./rpm-diesel.webp") external dieselPaddle: string = "default"
 
 // Playoff draft + prize banner — the active RPM campaign (see `usePlayoffDraft`).
 // Prize details are still a placeholder until the draft prize data is wired up.
@@ -164,7 +166,7 @@ module DraftPrizeBanner = {
             </span>
           </div>
           <p className="text-xs md:text-sm text-gray-600 dark:text-gray-300 mt-2 leading-snug">
-            {t`The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM Friction Pro V2 16mm paddle. The winning pair for mens and womens doubles receive the prize, along with 1 bonus category to be decided for the 5th winner. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft.`}
+            {t`The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth about ￥180,000 in total. The winning pair in men's doubles and the winning pair in women's doubles each receive 2 paddles. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft.`}
           </p>
           <p>
             {t`Players ranked higher than James Ignatowich can receive up to 28% off RPM paddles from the RPM official website. For women, top 20 women players can receive this same discount. 15% will be from the PKURU15 code and the remaining 13% via cash back. Contact Chris Chen for redemption after you place an order. All other players can receive 15% off RPM paddles at any time: 15% off at rpmpb.com with code:`}<a href="https://rpmpb.com/PKURU15">{" PKURU15"->React.string}</a>
@@ -190,17 +192,20 @@ module DraftPrizeBanner = {
               alt={ts`Sponsor logo`}
             />
           </div>
-          <div className="flex items-center gap-2.5 px-3 py-2.5">
-            <div
-              className="flex-shrink-0 w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
-              <Lucide.Gift
-                size={16} className="text-amber-600 dark:text-amber-400" strokeWidth={2.25}
-              />
-            </div>
+          <div className="flex items-center gap-3 px-3 py-2.5">
+            <img
+              className="h-24 w-auto flex-shrink-0 drop-shadow-md"
+              src={dieselPaddle}
+              alt={ts`RPM Diesel paddle`}
+            />
             <div className="min-w-0">
               <div
-                className="font-black text-sm md:text-base leading-snug text-amber-700 dark:text-amber-300">
-                {t`Over ￥200,000 in prizes`}
+                className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                {t`4 × RPM Diesel`}
+              </div>
+              <div
+                className="mt-1 font-black text-sm md:text-base leading-snug text-amber-700 dark:text-amber-300">
+                {t`About ￥180,000 in prizes`}
               </div>
             </div>
           </div>

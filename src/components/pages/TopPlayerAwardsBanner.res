@@ -28,7 +28,7 @@ module SponsorLogo = {
 // Total prize pool — single source shared by the rankings prize card and the
 // event-page strip. `prizePool` is the compact figure for tight spots (chips);
 // the rankings card shows the fuller summary phrase.
-let prizePool = "¥200,000+"
+let prizePool = "¥180,000"
 
 // Next Top Player awards date. Rendered in UTC so this calendar date never
 // shifts across time zones.
