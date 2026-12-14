@@ -138,10 +138,10 @@ module DraftPrizeBanner = {
             <BracketIllustration />
           </div>
           <span
-            title={ts`Draft starts Tuesday, September 15, 2026`}
+            title={ts`Draft starts Sunday, January 31, 2027`}
             className="inline-flex items-center gap-1 rounded-md bg-amber-400/15 border border-amber-400/40 px-2 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap">
             <Lucide.CalendarClock size={12} strokeWidth={2.5} />
-            {t`Sep 15, 2026`}
+            {t`Jan 31, 2027`}
           </span>
         </div>
         // Heading + draft info
@@ -159,10 +159,10 @@ module DraftPrizeBanner = {
             </h2>
             // Countdown merged into header (mobile)
             <span
-              title={ts`Draft starts Tuesday, September 15, 2026`}
+              title={ts`Draft starts Sunday, January 31, 2027`}
               className="sm:hidden inline-flex items-center gap-1 rounded-md bg-amber-400/15 border border-amber-400/40 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap">
               <Lucide.CalendarClock size={12} strokeWidth={2.5} />
-              {t`Sep 15, 2026`}
+              {t`Jan 31, 2027`}
             </span>
           </div>
           <p className="text-xs md:text-sm text-gray-600 dark:text-gray-300 mt-2 leading-snug">

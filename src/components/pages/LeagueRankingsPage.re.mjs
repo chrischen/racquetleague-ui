@@ -166,10 +166,10 @@ function LeagueRankingsPage$DraftPrizeBanner(props) {
                                               size: 12,
                                               strokeWidth: 2.5
                                             }),
-                                        t`Sep 15, 2026`
+                                        t`Jan 31, 2027`
                                       ],
                                       className: "inline-flex items-center gap-1 rounded-md bg-amber-400/15 border border-amber-400/40 px-2 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap",
-                                      title: t`Draft starts Tuesday, September 15, 2026`
+                                      title: t`Draft starts Sunday, January 31, 2027`
                                     })
                               ],
                               className: "flex-shrink-0 hidden sm:flex flex-col items-center justify-center gap-2 w-24 md:w-28 self-stretch"
@@ -200,10 +200,10 @@ function LeagueRankingsPage$DraftPrizeBanner(props) {
                                                       size: 12,
                                                       strokeWidth: 2.5
                                                     }),
-                                                t`Sep 15, 2026`
+                                                t`Jan 31, 2027`
                                               ],
                                               className: "sm:hidden inline-flex items-center gap-1 rounded-md bg-amber-400/15 border border-amber-400/40 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap",
-                                              title: t`Draft starts Tuesday, September 15, 2026`
+                                              title: t`Draft starts Sunday, January 31, 2027`
                                             })
                                       ],
                                       className: "flex items-center flex-wrap gap-x-2 gap-y-1.5"
