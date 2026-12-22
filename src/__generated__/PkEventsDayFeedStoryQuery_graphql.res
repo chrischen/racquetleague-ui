@@ -226,20 +226,21 @@ v16 = {
   "name": "name",
   "storageKey": null
 },
-v17 = {
+v17 = [
+  (v3/*: any*/),
+  (v16/*: any*/)
+],
+v18 = {
   "alias": null,
   "args": null,
   "concreteType": "Location",
   "kind": "LinkedField",
   "name": "location",
   "plural": false,
-  "selections": [
-    (v3/*: any*/),
-    (v16/*: any*/)
-  ],
+  "selections": (v17/*: any*/),
   "storageKey": null
 },
-v18 = [
+v19 = [
   (v13/*: any*/)
 ];
 return {
@@ -561,7 +562,17 @@ return {
             ],
             "storageKey": null
           },
-          (v12/*: any*/)
+          (v12/*: any*/),
+          {
+            "alias": null,
+            "args": null,
+            "concreteType": "Location",
+            "kind": "LinkedField",
+            "name": "queueLocation",
+            "plural": false,
+            "selections": (v17/*: any*/),
+            "storageKey": null
+          }
         ],
         "storageKey": "availabilityUsersForDateRange(fromDate:\"2026-10-14\",scope:{\"activityId\":\"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\",\"clubSlug\":null},toDate:\"2026-10-28\")"
       },
@@ -582,7 +593,7 @@ return {
             "name": "link",
             "storageKey": null
           },
-          (v17/*: any*/),
+          (v18/*: any*/),
           (v12/*: any*/),
           {
             "alias": null,
@@ -661,7 +672,7 @@ return {
                   (v4/*: any*/),
                   (v5/*: any*/),
                   (v14/*: any*/),
-                  (v17/*: any*/),
+                  (v18/*: any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -684,7 +695,7 @@ return {
                   },
                   {
                     "alias": null,
-                    "args": (v18/*: any*/),
+                    "args": (v19/*: any*/),
                     "concreteType": "EventRsvpConnection",
                     "kind": "LinkedField",
                     "name": "rsvps",
@@ -800,7 +811,7 @@ return {
                   },
                   {
                     "alias": null,
-                    "args": (v18/*: any*/),
+                    "args": (v19/*: any*/),
                     "filters": null,
                     "handle": "connection",
                     "key": "PkEventRow_event_rsvps",
@@ -881,12 +892,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "9600695898dcdc2031d6ca5972e460fa",
+    "cacheID": "1c1de522062c9f39c328d6525183cd72",
     "id": null,
     "metadata": {},
     "name": "PkEventsDayFeedStoryQuery",
     "operationKind": "query",
-    "text": "query PkEventsDayFeedStoryQuery {\n  ...UseProfileGate_query\n  ...PkEventsAvailabilityDay_query_1roeXN\n  viewer {\n    user {\n      ...PkEventRow_user\n      id\n    }\n  }\n  events(first: 50) {\n    edges {\n      node {\n        id\n        startDate\n        timezone\n        ...PkEventRow_event\n      }\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n\nfragment PkEventRow_user on User {\n  id\n  lineUsername\n  email\n}\n\nfragment PkEventsAvailabilityDay_query_1roeXN on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: \"2026-10-14\", toDate: \"2026-10-28\", scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
+    "text": "query PkEventsDayFeedStoryQuery {\n  ...UseProfileGate_query\n  ...PkEventsAvailabilityDay_query_1roeXN\n  viewer {\n    user {\n      ...PkEventRow_user\n      id\n    }\n  }\n  events(first: 50) {\n    edges {\n      node {\n        id\n        startDate\n        timezone\n        ...PkEventRow_event\n      }\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n\nfragment PkEventRow_user on User {\n  id\n  lineUsername\n  email\n}\n\nfragment PkEventsAvailabilityDay_query_1roeXN on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: \"2026-10-14\", toDate: \"2026-10-28\", scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    queueLocation {\n      id\n      name\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n\nfragment ProfileModal_viewer on Query {\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      fullName\n      biography\n      gender\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n\nfragment UseProfileGate_query on Query {\n  ...ProfileModal_viewer\n  viewer {\n    profile {\n      id\n      lineUsername\n      email\n      biography\n      selfRating\n      dupr {\n        doubles\n        doublesReliable\n        doublesReliability\n      }\n      rating(activitySlug: \"pickleball\") {\n        id\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

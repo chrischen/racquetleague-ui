@@ -150,6 +150,14 @@ type AvailabilityDay implements Node {
   id: ID!
   intervals: [AvailabilityInterval!]!
   localDate: String!
+
+  """
+  The venue whose play queue this player is waiting in (its queues are
+     `Location.playQueue` and `Location.practiceQueue`): joining it is how to
+     play with them. Null for someone in no queue, and outside
+     `availabilityUsersForDateRange`.
+  """
+  queueLocation: Location
   updatedAt: Datetime!
   user: User
   userId: ID!
@@ -274,17 +282,13 @@ type Club implements Node {
   id: ID!
   name: String
 
-  """
-  The club's play queue. Null for a club that has none: one is set up per
-   club, with the venue its events are held at.
-  """
-  playQueue: PlayQueue
+  """Always null: a queue belongs to a venue now (`Location.playQueue`)."""
+  playQueue: PlayQueue @deprecated(reason: "Use Location.playQueue")
 
   """
-  The club's practice queue: unrated play and drilling, from two players.
-   Null for a club that has no queues, or has this one switched off.
+  Always null: a queue belongs to a venue now (`Location.practiceQueue`).
   """
-  practiceQueue: PlayQueue
+  practiceQueue: PlayQueue @deprecated(reason: "Use Location.practiceQueue")
 
   """
   The value this club was ranked by, set only on clubs returned from the public `clubs` listing. Elsewhere it is null — use `stats.topPlayersMedianSkill` for a club fetched on its own.
@@ -1204,10 +1208,27 @@ type JoinEventResult implements HasErrors {
 
 input JoinPlayQueueInput {
   """
+  No time in particular (`PlayQueueTicket.anytime`): be matched with
+     whoever is there and settle when afterwards. This is what joining does
+     when neither this nor `days` is given. With it, `days` is ignored and the
+     viewer's availability is left as it is.
+  """
+  anytime: Boolean
+
+  """
   What the viewer will play: at least one. The practice queue takes
      `open` and ignores the rest, and `dupr`.
   """
   categories: [PlayQueueCategory!]!
+
+  """
+  When the viewer can play, for a ticket held to times: days of their
+     availability to set, each one of `PlayQueue.dates` and replacing what that
+     day held, exactly as `setAvailabilityDays` would. Their own hours, or
+     another ticket's (`PlayQueueTicket.availability`) to play when it does.
+     They need some time ahead.
+  """
+  days: [AvailabilityDayInput!]
 
   """
   Prefer a DUPR match. Everyone on the ticket needs a linked DUPR account
@@ -1223,12 +1244,6 @@ input JoinPlayQueueInput {
 
   """The queue's id (`PlayQueue.id`)."""
   queueId: ID!
-
-  """
-  When the viewer can play: at most one stretch for today and one for
-     tomorrow. Left out or empty: any time.
-  """
-  windows: [PlayQueueWindowInput!]
 }
 
 type JoinPlayQueueResult implements HasErrors {
@@ -1412,6 +1427,19 @@ type Location implements Node {
   listed: Boolean
   media: [Media!]
   name: String
+
+  """
+  The venue's play queue. Every venue that is active and listed has one
+   once it has had an event, with nothing to set up; null for any other venue,
+   and for one whose queues were switched off.
+  """
+  playQueue: PlayQueue
+
+  """
+  The venue's practice queue: unrated play and drilling, from two players.
+   Null for a venue that has no queues, or has this one switched off.
+  """
+  practiceQueue: PlayQueue
 }
 
 """
@@ -1786,14 +1814,17 @@ type Mutation {
    otherwise the viewer waits (`ticket`). In a practice queue an event is made
    or joined as soon as anyone else is waiting, and the viewer has both an
    `event` and, until that event has four players, a `ticket`. Error codes: NOT_LOGGED_IN,
-   INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_A_MEMBER, NO_CATEGORIES,
+   INVALID_QUEUE, QUEUE_UNAVAILABLE, NOT_A_MEMBER (the viewer is not a player
+   the queue knows), NO_CATEGORIES,
    GENDER_REQUIRED (the viewer's profile has no gender), PARTNER_GENDER_REQUIRED,
    CATEGORY_MISMATCH (the party cannot play a category it ticked: Same-gender
    with both genders, or Mixed with three of one), PARTY_TOO_LARGE,
    INVALID_PARTNER, PARTNER_IS_SELF, PARTNER_DUPLICATE, PARTNER_NOT_A_MEMBER,
    ALREADY_QUEUED, PARTNER_ALREADY_QUEUED, and with `dupr`: DUPR_LINK_REQUIRED,
-   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED; and with
-   `windows`: INVALID_WINDOW, WINDOW_PASSED (every time given has gone by).
+   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED; INVALID_WINDOW (a
+   day that is not one of the queue's, or hours that are not hours) and
+   TIME_REQUIRED (`days` given, and the viewer has no availability ahead on the
+   queue's days).
   """
   joinPlayQueue(input: JoinPlayQueueInput!): JoinPlayQueueResult!
   leaveEvent(eventId: ID!): LeaveEventResult!
@@ -1916,6 +1947,17 @@ type Mutation {
   """
   setEventAutoJoin(input: SetEventAutoJoinInput!): EventAutoJoinResult!
   setMembershipAdmin(input: SetMembershipAdminInput!): SetMembershipAdminResult!
+
+  """
+  Change when the viewer's waiting ticket plays: sets their availability
+   on the given days and matches the queue again, their place in it kept. For
+   someone who is waiting and sees a time others have said that they could
+   play at too. Only whoever queued a ticket can, and they must be left with
+   some time ahead. Error codes: NOT_LOGGED_IN, INVALID_QUEUE,
+   QUEUE_UNAVAILABLE, NOT_QUEUED, NOT_TICKET_OWNER (added to someone else's
+   ticket), INVALID_WINDOW, TIME_REQUIRED.
+  """
+  setPlayQueueAvailability(input: SetPlayQueueAvailabilityInput!): SetPlayQueueAvailabilityResult!
 
   """
   Sets whether organizers see the viewer among their invite suggestions.
@@ -2154,6 +2196,12 @@ type PlayByPointResult implements HasErrors {
 type PlayQueue {
   """The sport its events are for."""
   activitySlug: String!
+
+  """
+  The days its tickets can play on, soonest first: today and tomorrow on
+     the venue's calendar (YYYY-MM-DD).
+  """
+  dates: [String!]!
   id: ID!
 
   """Where the queue's events are held."""
@@ -2166,13 +2214,12 @@ type PlayQueue {
   maxWaitMinutes: Int!
 
   """
-  Who the viewer could queue with: everyone who may use this queue, the
-   viewer included. Empty for anyone who may not use it themselves. A club's
-   full roster (`clubMembers`) is for its full members only; this is the part
-   of it every member already sees a piece of in `tickets`, and what a party
-   is picked from.
+  Who the viewer could queue with: the players whose name contains
+   `search`, at most twenty, the viewer included. A queue is open to everyone,
+   so there is no list to give without a name to look for: empty when `search`
+   is left out or shorter than two characters, and for anyone not signed in.
   """
-  members: [User!]!
+  members(search: String): [User!]!
 
   """
   A waiting ticket is matched once this many players it could play with
@@ -2182,7 +2229,7 @@ type PlayQueue {
   minPlayers: Int!
 
   """
-  The club's practice queue rather than its competitive one: unrated,
+  The venue's practice queue rather than its competitive one: unrated,
      nothing to choose when joining, an event from two players on, and tickets
      that wait on their event (`PlayQueueTicket.event`) until it has four.
      `minPlayers`, `maxWaitMinutes` and `viewerChoice` mean nothing in it.
@@ -2191,9 +2238,15 @@ type PlayQueue {
 
   """
   Who is waiting, longest wait first. Empty for anyone who may not use
-     the queue (a club's queue is for its members).
+     the queue (someone not signed in).
   """
   tickets: [PlayQueueTicket!]!
+
+  """
+  The viewer's own availability on those days, whether they are waiting
+     or not: what joining with no `days` would play at.
+  """
+  viewerAvailability: [PlayQueueAvailabilityDay!]!
 
   """
   While the viewer waits: how many players their game would be chosen
@@ -2211,6 +2264,16 @@ type PlayQueue {
 }
 
 """
+A day of a player's availability as the queue reads it: a date on the
+ venue's calendar (YYYY-MM-DD) and their hours on it. The same days
+ `setAvailabilityDay` writes and `User.availability` reads.
+"""
+type PlayQueueAvailabilityDay {
+  intervals: [AvailabilityInterval!]!
+  localDate: String!
+}
+
+"""
 What a player will play. `open` is any four and what a join should
  normally send: the queue is one pool. `mixed` (two men and two women) and
  `same` (four of the player's own gender) narrow it: a ticket with only those
@@ -2222,17 +2285,25 @@ enum PlayQueueCategory {
   same
 }
 
-"""A day a ticket can play on, at the queue's venue."""
-enum PlayQueueDay {
-  today
-  tomorrow
-}
-
 """
 One wait in a play queue: a player, or a party of up to three who will be
  put in the same event.
 """
 type PlayQueueTicket {
+  """
+  They asked for no time in particular: they play whenever the tickets
+     they are matched with do, and when none of those says, the event's time is
+     settled by its players afterwards (it is made with a placeholder date and
+     the `tbd` tag). Such a ticket has no `windows` and no `availability`, and
+     is kept for a week.
+  """
+  anytime: Boolean!
+
+  """
+  The same as the days of availability it is read from: what another
+     player sends back (`JoinPlayQueueInput.days`) to play at the same times.
+  """
+  availability: [PlayQueueAvailabilityDay!]!
   categories: [PlayQueueCategory!]!
 
   """
@@ -2254,9 +2325,10 @@ type PlayQueueTicket {
   queuedAt: Datetime!
 
   """
-  When they can play: up to one stretch today and one tomorrow. Empty is
-     any time. They are only matched with tickets whose times share some of
-     one, and that shared time is when the event is.
+  When they can play, as times: the availability of whoever queued the
+     ticket, today and tomorrow at the venue. They are only matched with
+     tickets whose times share some of one, and that shared time is when the
+     event is.
   """
   windows: [PlayQueueWindow!]!
 }
@@ -2265,16 +2337,6 @@ type PlayQueueTicket {
 type PlayQueueWindow {
   endDate: Datetime!
   startDate: Datetime!
-}
-
-"""
-A stretch of one day, in whole hours on the venue's clock: `startHour` 19
- and `endHour` 22 is 19:00 to 22:00, and 24 is midnight at the day's end.
-"""
-input PlayQueueWindowInput {
-  day: PlayQueueDay!
-  endHour: Int!
-  startHour: Int!
 }
 
 input PredictMatchInput {
@@ -2304,6 +2366,15 @@ type Query {
   availabilityDailyCounts(activityId: ID!, fromDate: String!, location: LocationInput, toDate: String!, userIds: [ID!]!): [AvailabilityDayCount!]!
   availabilityHourlyCounts(activityId: ID!, clubId: ID, clubSlug: String, localDate: String!, location: LocationInput): [AvailabilityHourCount!]!
   availabilityOverlap(fromDate: String!, location: LocationInput, scope: OverlapScopeInput!, toDate: String!): [AvailabilityOverlapDay!]!
+
+  """
+  Everyone who wants to play on each day of a range: those who set their
+   availability for it, and those waiting in a venue's play queue. A queued
+   player who asked for no time in particular (`PlayQueueTicket.anytime`) has
+   no day of their own, so they are answered as free all day on every day of
+   the range from today on. A day of someone waiting in a queue says which
+   venue's (`AvailabilityDay.queueLocation`).
+  """
   availabilityUsersForDateRange(fromDate: String!, location: LocationInput, scope: OverlapScopeInput!, toDate: String!): [AvailabilityDay!]!
   availabilityUsersForDay(localDate: String!, location: LocationInput, scope: OverlapScopeInput!): [AvailabilityDay!]!
   chatMessages(limit: Int): [ChatEntry!]!
@@ -2364,6 +2435,12 @@ type Query {
   messagesByTopic(after: String, before: String, first: Int, topic: String!): EventMessageConnection
   node(id: ID!): Node
   parseBulkEvents(input: String!): String!
+
+  """
+  The play queue with this id (`PlayQueue.id`). Null for an id that is not
+   a queue's, or a queue that is not set up or is switched off.
+  """
+  playQueue(id: ID!): PlayQueue
   predictMatchOutcome(input: PredictMatchInput!): PredictMatchOutcome
 
   """
@@ -2612,6 +2689,35 @@ input SetMembershipAdminInput {
 type SetMembershipAdminResult implements HasErrors {
   errors: [Error!]
   membership: Membership
+}
+
+input SetPlayQueueAvailabilityInput {
+  """
+  Play at no time in particular from now on (`PlayQueueTicket.anytime`);
+     `days` is then ignored.
+  """
+  anytime: Boolean
+
+  """
+  The days to set, as in `JoinPlayQueueInput.days`. A day with no
+     intervals is cleared. Setting days holds the ticket to its times, also
+     one that played at any time before.
+  """
+  days: [AvailabilityDayInput!]
+
+  """The queue's id (`PlayQueue.id`)."""
+  queueId: ID!
+}
+
+type SetPlayQueueAvailabilityResult implements HasErrors {
+  errors: [Error!]
+
+  """The event made for the viewer, when the change completed a match."""
+  event: Event
+  playQueue: PlayQueue
+
+  """The viewer's ticket, while they still wait."""
+  ticket: PlayQueueTicket
 }
 
 input SetSuggestForInvitesInput {

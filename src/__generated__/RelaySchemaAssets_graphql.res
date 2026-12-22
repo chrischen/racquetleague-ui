@@ -167,19 +167,6 @@ type enum_PlayQueueCategory_input =
 
 
 @live @unboxed
-type enum_PlayQueueDay = 
-  | @as("today") Today
-  | @as("tomorrow") Tomorrow
-  | FutureAddedValue(string)
-
-
-@live @unboxed
-type enum_PlayQueueDay_input = 
-  | @as("today") Today
-  | @as("tomorrow") Tomorrow
-
-
-@live @unboxed
 type enum_RatingSource = 
   | @as("dupr") Dupr
   | @as("pkuru") Pkuru
@@ -662,20 +649,22 @@ and input_JoinClubInput_nullable = {
 
 @live
 and input_JoinPlayQueueInput = {
+  anytime?: bool,
   categories: array<enum_PlayQueueCategory_input>,
+  days?: array<input_AvailabilityDayInput>,
   dupr: bool,
   partnerIds?: array<string>,
   queueId: string,
-  windows?: array<input_PlayQueueWindowInput>,
 }
 
 @live
 and input_JoinPlayQueueInput_nullable = {
+  anytime?: Js.Null.t<bool>,
   categories: array<enum_PlayQueueCategory_input>,
+  days?: Js.Null.t<array<input_AvailabilityDayInput_nullable>>,
   dupr: bool,
   partnerIds?: Js.Null.t<array<string>>,
   queueId: string,
-  windows?: Js.Null.t<array<input_PlayQueueWindowInput_nullable>>,
 }
 
 @live
@@ -750,20 +739,6 @@ and input_OverlapScopeInput_nullable = {
   clubId?: Js.Null.t<string>,
   clubSlug?: Js.Null.t<string>,
   userIds?: Js.Null.t<array<string>>,
-}
-
-@live
-and input_PlayQueueWindowInput = {
-  day: enum_PlayQueueDay_input,
-  endHour: int,
-  startHour: int,
-}
-
-@live
-and input_PlayQueueWindowInput_nullable = {
-  day: enum_PlayQueueDay_input,
-  endHour: int,
-  startHour: int,
 }
 
 @live
@@ -874,6 +849,20 @@ and input_SetMembershipAdminInput = {
 and input_SetMembershipAdminInput_nullable = {
   isAdmin: bool,
   membershipId: string,
+}
+
+@live
+and input_SetPlayQueueAvailabilityInput = {
+  anytime?: bool,
+  days?: array<input_AvailabilityDayInput>,
+  queueId: string,
+}
+
+@live
+and input_SetPlayQueueAvailabilityInput_nullable = {
+  anytime?: Js.Null.t<bool>,
+  days?: Js.Null.t<array<input_AvailabilityDayInput_nullable>>,
+  queueId: string,
 }
 
 @live

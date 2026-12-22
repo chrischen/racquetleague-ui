@@ -25,8 +25,8 @@ msgstr ""
 msgid "· +{0} waitlist"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:497
-#: src/components/molecules/PlayIntentRow.re.mjs:635
+#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:633
 msgid "· peak {0}–{1}"
 msgstr ""
 
@@ -46,8 +46,8 @@ msgstr ""
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:516
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:61
 #: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:493
-#: src/components/organisms/PkEventsList.re.mjs:243
+#: src/components/molecules/PlayIntentRow.re.mjs:491
+#: src/components/organisms/PkEventsList.re.mjs:236
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgstr ""
 #~ msgid "{0} others want to play {dayWord}"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:493
 msgid "{0} people"
 msgstr ""
 
@@ -171,11 +171,11 @@ msgstr ""
 #~ msgid "{0} people looking to play"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:631
 msgid "{0} people want to play"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:494
+#: src/components/molecules/PlayIntentRow.re.mjs:492
 msgid "{0} person"
 msgstr ""
 
@@ -183,7 +183,7 @@ msgstr ""
 #~ msgid "{0} person looking to play"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:632
+#: src/components/molecules/PlayIntentRow.re.mjs:630
 msgid "{0} person wants to play"
 msgstr ""
 
@@ -231,8 +231,16 @@ msgstr ""
 #~ msgid "{cancelTimeLeft} left to cancel"
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:528
+msgid "{count} waiting"
+msgstr ""
+
 #: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:629
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -261,6 +269,22 @@ msgstr ""
 #: src/components/molecules/CourtOpeningCard.re.mjs:54
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:287
 msgid "{hs}h {ms}m"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:527
+#~ msgid "{joined} of {size} players so far. Members who join the queue are added to your game until it's full."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid "{joined} of {size5} players so far. Members who join the queue are added to your game until it's full."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:521
+#~ msgid "{joined}/{size} players"
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size5} players"
 msgstr ""
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:105
@@ -308,6 +332,10 @@ msgstr ""
 msgid "{position} in queue"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:540
+msgid "{readyText}/{slotsText} ready"
+msgstr ""
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:174
 #~ msgid "{segLocations, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -324,7 +352,7 @@ msgstr ""
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:138
+#: src/components/shared/EventsListView.re.mjs:164
 msgid "{totalEvents, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -332,7 +360,7 @@ msgstr ""
 #~ msgid "{totalHiddenCount, plural, one {event} other {events}}"
 #~ msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:173
+#: src/components/shared/EventsListView.re.mjs:199
 msgid "← previous"
 msgstr ""
 
@@ -342,6 +370,10 @@ msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:54
 msgid "1 court reservation"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:508
@@ -358,6 +390,14 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:78
 msgid "A message is required"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:249
+msgid "A party can be three players at most."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1666
+msgid "A party of men and women plays mixed doubles."
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:195
@@ -384,6 +424,15 @@ msgstr ""
 msgid "Add a personal note — they'll see this in their invite."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1350
+#: src/components/organisms/PlayQueueCard.re.mjs:1352
+msgid "Add a player"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid "Add a time to your availability to be matched with them. You keep your place."
+msgstr ""
+
 #: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr ""
@@ -392,9 +441,21 @@ msgstr ""
 msgid "Add player"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+msgid "Add time"
+msgstr ""
+
 #: src/components/organisms/PkEventsList.re.mjs:243
 #~ msgid "Add to {0}"
 #~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+#~ msgid "Add up to two club members. You'll be put in the same game; they're told, and can leave."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1365
+msgid "Add up to two players. You'll be put in the same game; they're told, and can leave."
+msgstr ""
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 #: src/components/molecules/SkillDistributionChart.re.mjs:41
@@ -406,7 +467,12 @@ msgid "Advanced players"
 msgstr ""
 
 #: src/components/molecules/PlayIntentRow.re.mjs:261
+#: src/components/organisms/PlayQueueCard.re.mjs:1171
 msgid "Afternoon"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1159
+msgid "All day"
 msgstr ""
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
@@ -415,9 +481,21 @@ msgstr ""
 msgid "All levels"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1882
+msgid "An event is created as soon as another member who can play at the same time joins. You'll be notified; you can leave this page."
+msgstr ""
+
 #: src/components/molecules/EventUnmerge.re.mjs:39
 msgid "An event just like one of the originals has been made since. Cancel it first, then undo the merge."
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1984
+#~ msgid "An event was created for your game. If it has no time yet, agree on one with the other players there."
+#~ msgstr ""
 
 #: src/components/molecules/EventFiltersToolbar.re.mjs:67
 msgid "Any level"
@@ -567,7 +645,7 @@ msgstr ""
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
-#: src/components/molecules/PlayIntentRow.re.mjs:392
+#: src/components/molecules/PlayIntentRow.re.mjs:390
 msgid "Cancel"
 msgstr ""
 
@@ -656,7 +734,7 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:659
+#: src/components/molecules/PlayIntentRow.re.mjs:657
 msgid "Change times"
 msgstr ""
 
@@ -689,6 +767,27 @@ msgstr ""
 #~ msgid "Choose a segment up to four hours to plan this time."
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:228
+msgid "Choose a start and an end time for each day."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1285
+msgid "Choose a time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1713
+msgid "Choose when you can play"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2192
+#: src/components/organisms/PlayQueueCard.re.mjs:2225
+msgid "Choose your queue"
+msgstr ""
+
 #: src/components/organisms/EventStickyFooter.re.mjs:796
 #: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
@@ -711,6 +810,7 @@ msgid "Click to edit"
 msgstr ""
 
 #: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/PlayQueueCard.re.mjs:476
 msgid "Close"
 msgstr ""
 
@@ -730,9 +830,21 @@ msgstr ""
 msgid "Club last notified:"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+#~ msgid "Club matchmaking"
+#~ msgstr ""
+
 #: src/components/organisms/ClubNotifyButton.re.mjs:229
 msgid "Club members who aren't on this event yet will get a notification about it, by push or email. You can do this once every three days."
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1424
+#~ msgid "Club rating"
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+#~ msgid "Club rating · prefers DUPR"
+#~ msgstr ""
 
 #: src/components/molecules/EventMergeNotes.re.mjs:120
 msgid "Combined with {count} other events"
@@ -744,6 +856,19 @@ msgstr ""
 
 #: src/components/organisms/InviteMessageComposer.re.mjs:39
 msgid "Come play with us!"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2203
+#: src/components/organisms/PlayQueueCard.re.mjs:2285
+msgid "Competitive"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+msgid "Competitive match"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+msgid "Competitive queue"
 msgstr ""
 
 #: src/components/molecules/LevelPicker.re.mjs:22
@@ -773,6 +898,10 @@ msgstr ""
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 #: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1423
+msgid "Confirm details"
 msgstr ""
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:488
@@ -871,7 +1000,7 @@ msgstr ""
 #~ msgid "Courts available during your time"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:472
+#: src/components/molecules/PlayIntentRow.re.mjs:470
 msgid "Courts covering your complete time"
 msgstr ""
 
@@ -998,6 +1127,11 @@ msgstr ""
 msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+#: src/components/organisms/PlayQueueCard.re.mjs:1481
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr ""
+
 #: src/components/organisms/DuprJoinGate.re.mjs:101
 msgid "DUPR has restricted your account"
 msgstr ""
@@ -1008,6 +1142,10 @@ msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:369
 msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:224
+msgid "DUPR hasn't confirmed your account yet. Try again later."
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:392
@@ -1128,11 +1266,12 @@ msgid "even"
 msgstr ""
 
 #: src/components/molecules/PlayIntentRow.re.mjs:267
+#: src/components/organisms/PlayQueueCard.re.mjs:1177
 msgid "Evening"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:139
-#: src/components/organisms/PkEventsList.re.mjs:246
+#: src/components/shared/EventsListView.re.mjs:165
+#: src/components/organisms/PkEventsList.re.mjs:239
 msgid "event"
 msgstr ""
 
@@ -1165,13 +1304,25 @@ msgstr ""
 msgid "Event updated"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:140
-#: src/components/organisms/PkEventsList.re.mjs:247
+#: src/components/shared/EventsListView.re.mjs:166
+#: src/components/organisms/PkEventsList.re.mjs:240
 msgid "events"
 msgstr ""
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:196
 msgid "Every member is already on this event, so nobody was notified."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:260
+#~ msgid "Everyone in your party must be a member of this club."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:247
+msgid "Everyone in your party must be able to use this queue."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:240
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
 msgstr ""
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
@@ -1192,8 +1343,21 @@ msgstr ""
 #~ msgid "Filter by location"
 #~ msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:114
+#: src/components/shared/EventsListView.re.mjs:140
 msgid "Filtered by date"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+msgid "Find players to practice with"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+#: src/components/organisms/PlayQueueCard.re.mjs:2236
+msgid "Find your next ranked match"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
 msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:363
@@ -1208,7 +1372,7 @@ msgstr "For event updates and notifications. We'll email you a link to confirm i
 msgid "Free"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:458
+#: src/components/organisms/PkEventsList.re.mjs:444
 msgid "Friday"
 msgstr ""
 
@@ -1225,8 +1389,16 @@ msgstr ""
 msgid "Gender not provided"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2218
+msgid "Get repetitions and play time without rating pressure."
+msgstr ""
+
 #: src/components/molecules/AddToCalendar.re.mjs:27
 msgid "Google Calendar"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:266
+msgid "h"
 msgstr ""
 
 #: src/components/pages/PkEventPage.re.mjs:590
@@ -1245,11 +1417,11 @@ msgstr ""
 #~ msgid "Host"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:556
 msgid "Host an event at this time"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:555
+#: src/components/molecules/PlayIntentRow.re.mjs:553
 msgid "Host event"
 msgstr ""
 
@@ -1332,8 +1504,22 @@ msgstr ""
 msgid "It is saved now, not charged: the organizer charges the fee after the event."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2327
+msgid "It's no longer looking for players."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1620
+#: src/components/organisms/PlayQueueCard.re.mjs:1622
+#: src/components/organisms/PlayQueueCard.re.mjs:1623
+#~ msgid "Its event is dated tomorrow until you agree on a time."
+#~ msgstr ""
+
 #: src/components/organisms/PkEventRow.re.mjs:615
 msgid "Join"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+msgid "Join competitive"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:195
@@ -1342,6 +1528,10 @@ msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+msgid "Join practice"
 msgstr ""
 
 #: src/components/organisms/PkEventMessages.re.mjs:338
@@ -1373,6 +1563,7 @@ msgid "joined the event"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:482
+#: src/components/organisms/PlayQueueCard.re.mjs:1719
 msgid "Joining..."
 msgstr ""
 
@@ -1400,6 +1591,10 @@ msgstr ""
 msgid "Last synced"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1480
+msgid "Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR."
+msgstr ""
+
 #: src/components/organisms/PkEventRow.re.mjs:614
 msgid "Leave"
 msgstr ""
@@ -1408,6 +1603,10 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:743
 #: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+msgid "Leave queue"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:743
@@ -1440,8 +1639,16 @@ msgstr ""
 msgid "Level: {levelNames}"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1487
+msgid "Link DUPR"
+msgstr ""
+
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:270
 msgid "Link PlayByPoint"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+msgid "Link your DUPR account to queue for DUPR matches."
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
@@ -1468,6 +1675,10 @@ msgstr ""
 msgid "Loading DUPR…"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1184
+#~ msgid "Loading members..."
+#~ msgstr ""
+
 #: src/components/organisms/EventStickyFooter.re.mjs:354
 #: src/components/organisms/EventStickyFooter.re.mjs:366
 #: src/components/organisms/EventStickyFooter.re.mjs:430
@@ -1489,7 +1700,7 @@ msgstr ""
 msgid "Location access was denied. Allow access or choose a venue."
 msgstr ""
 
-#: src/components/pages/PkLocationPage.re.mjs:106
+#: src/components/pages/PkLocationPage.re.mjs:118
 msgid "Location not found"
 msgstr ""
 
@@ -1507,6 +1718,10 @@ msgstr ""
 #~ msgid "Long opening"
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+msgid "Looking for players"
+msgstr ""
+
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
 msgstr ""
@@ -1521,9 +1736,13 @@ msgid "Male"
 msgstr ""
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:376
-#: src/components/molecules/PlayIntentRow.re.mjs:578
+#: src/components/molecules/PlayIntentRow.re.mjs:576
 msgid "Mark available"
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1354
+#~ msgid "Match me with the next suitable group; we'll agree on a time after."
+#~ msgstr ""
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
@@ -1533,8 +1752,16 @@ msgstr ""
 #~ msgid "Match your availability to the selected segment, then invite players."
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:534
+msgid "Matches at {needed} players, or after {wait}"
+msgstr ""
+
 #: src/components/atoms/EventTag.re.mjs:50
 msgid "Matches will be submitted to DUPR."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2162
+msgid "Matchmaking"
 msgstr ""
 
 #: src/components/organisms/PkRSVPSection.re.mjs:920
@@ -1577,10 +1804,9 @@ msgstr ""
 msgid "Message everyone in this event…"
 msgstr ""
 
-#: src/components/pages/PkEventPage.re.mjs:361
-#: src/components/pages/PkEventPage.re.mjs:366
-#~ msgid "min"
-#~ msgstr ""
+#: src/components/organisms/PlayQueueCard.re.mjs:264
+msgid "min"
+msgstr ""
 
 #: src/components/molecules/EventFiltersToolbar.re.mjs:36
 #~ msgid "Minimum event level"
@@ -1598,15 +1824,16 @@ msgstr "Mixed"
 msgid "Mixed doubles: two men and two women."
 msgstr "Mixed doubles: two men and two women."
 
-#: src/components/organisms/PkEventsList.re.mjs:446
+#: src/components/organisms/PkEventsList.re.mjs:432
 msgid "Monday"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:196
+#: src/components/shared/EventsListView.re.mjs:218
 msgid "more →"
 msgstr ""
 
 #: src/components/molecules/PlayIntentRow.re.mjs:255
+#: src/components/organisms/PlayQueueCard.re.mjs:1165
 msgid "Morning"
 msgstr ""
 
@@ -1623,7 +1850,11 @@ msgstr ""
 msgid "Near me · {radius} km"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:467
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
+msgid "Needs a linked DUPR account in good standing."
+msgstr ""
+
+#: src/components/organisms/PkEventsList.re.mjs:453
 msgid "Next {dayName}"
 msgstr ""
 
@@ -1635,7 +1866,7 @@ msgstr ""
 msgid "No court at {venue} covers the full event window."
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:480
+#: src/components/molecules/PlayIntentRow.re.mjs:478
 msgid "No court is currently available for an entire selected window."
 msgstr ""
 
@@ -1646,6 +1877,10 @@ msgstr ""
 #: src/components/organisms/PkRSVPSection.re.mjs:930
 msgid "No limit"
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:433
+#~ msgid "No members found"
+#~ msgstr ""
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:261
 msgid "No message left with the request"
@@ -1665,6 +1900,7 @@ msgid "No other same-day time at {venue} supports the full event duration."
 msgstr ""
 
 #: src/components/organisms/AutocompleteUser.re.mjs:215
+#: src/components/organisms/PlayQueueCard.re.mjs:367
 msgid "No players found"
 msgstr ""
 
@@ -1748,6 +1984,10 @@ msgstr ""
 msgid "Only the event's host and the club's owners and full members can notify the club."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr ""
+
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"
 #~ msgstr ""
@@ -1780,6 +2020,14 @@ msgstr ""
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1872
+msgid "Open the event"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1595
+msgid "or"
+msgstr ""
+
 #: src/components/molecules/PlayIntentRow.re.mjs:301
 #~ msgid "other"
 #~ msgstr ""
@@ -1796,8 +2044,16 @@ msgstr ""
 #~ msgid "others"
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr ""
+
 #: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:563
+msgid "Party of {members}"
 msgstr ""
 
 #: src/components/organisms/EventStickyFooter.re.mjs:194
@@ -1852,7 +2108,7 @@ msgstr ""
 #~ msgid "Pick a location or use your current location."
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:556
 msgid "Pick one time window to host an event"
 msgstr ""
 
@@ -1876,11 +2132,11 @@ msgstr ""
 #~ msgid "Plan this time"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:469
+#: src/components/organisms/PkEventsList.re.mjs:455
 msgid "Play {dayName}"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:469
+#: src/components/organisms/PkEventsList.re.mjs:455
 msgid "Play next {dayName}"
 msgstr ""
 
@@ -1892,8 +2148,12 @@ msgstr "Play queue"
 msgid "Play today"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:433
+#: src/components/organisms/PkEventsList.re.mjs:419
 msgid "Play tomorrow"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
 msgstr ""
 
 #: src/components/organisms/PkEventRow.re.mjs:166
@@ -1933,6 +2193,23 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:182
 #~ msgid "Please save your card again"
 #~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2217
+#: src/components/organisms/PlayQueueCard.re.mjs:2286
+msgid "Practice"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+msgid "Practice queue"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+msgid "Practice session"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1476
+msgid "Prefer DUPR"
+msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:397
 #~ msgid "Prefer not to say"
@@ -1979,11 +2256,45 @@ msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:86
 #: src/components/atoms/EventTag.re.mjs:88
+#: src/components/organisms/PlayQueueCard.re.mjs:1694
 msgid "Rated"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:543
+#~ msgid "Rated doubles with {clubName} members near your level. An event is created for the four of you at a time you can all play."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+msgid "Rated doubles with players near your level. An event is created for the four of you at a time you can all play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+#~ msgid "Rated matches balanced around your club rating."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2204
+msgid "Rated matches balanced around your rating."
+msgstr ""
+
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:364
+#: src/components/organisms/PlayQueueCard.re.mjs:1656
 msgid "Rating"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1656
+msgid "Rating · prefers DUPR"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2219
+msgid "Rating off"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2205
+msgid "Rating on"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1681
+msgid "Ready to queue"
 msgstr ""
 
 #: src/components/organisms/MatchCard.re.mjs:429
@@ -1998,7 +2309,7 @@ msgstr ""
 msgid "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:153
+#: src/components/shared/EventsListView.re.mjs:179
 msgid "Refresh"
 msgstr ""
 
@@ -2008,7 +2319,7 @@ msgstr ""
 
 #: src/components/shared/PullToRefresh.re.mjs:243
 #: src/components/pages/PkEventPage.re.mjs:1449
-#: src/components/shared/EventsListView.re.mjs:153
+#: src/components/shared/EventsListView.re.mjs:179
 msgid "Refreshing…"
 msgstr ""
 
@@ -2037,11 +2348,14 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/PlayQueueCard.re.mjs:1331
+#: src/components/organisms/PlayQueueCard.re.mjs:1940
+#: src/components/organisms/PlayQueueCard.re.mjs:1942
 msgid "Remove"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:534
-#: src/components/molecules/PlayIntentRow.re.mjs:669
+#: src/components/molecules/PlayIntentRow.re.mjs:532
+#: src/components/molecules/PlayIntentRow.re.mjs:667
 msgid "Remove all"
 msgstr ""
 
@@ -2122,7 +2436,7 @@ msgstr ""
 msgid "Same as your last invite. Write this one for them."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:461
+#: src/components/organisms/PkEventsList.re.mjs:447
 msgid "Saturday"
 msgstr ""
 
@@ -2186,6 +2500,36 @@ msgstr ""
 #~ msgid "Score"
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:397
+#: src/components/organisms/PlayQueueCard.re.mjs:400
+#~ msgid "Search club members..."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:452
+#: src/components/organisms/PlayQueueCard.re.mjs:455
+msgid "Search players..."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1919
+msgid "Searching for a match"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1842
+#~ msgid "See the club's events"
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1316
+#~ msgid "Select one or both"
+#~ msgstr ""
+
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr ""
@@ -2220,6 +2564,19 @@ msgstr ""
 msgid "sent"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2246
+msgid "Set it in your profile"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:226
+#: src/components/organisms/PlayQueueCard.re.mjs:2242
+msgid "Set your gender in your profile to use the play queue."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr ""
+
 #: src/components/molecules/PlayIntentRow.re.mjs:312
 msgid "Set your time"
 msgstr ""
@@ -2236,7 +2593,7 @@ msgstr ""
 msgid "Share a little about yourself so organizers or other players can see why they should invite you."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:323
+#: src/components/organisms/PkEventsList.re.mjs:309
 msgid "Show {0} more"
 msgstr ""
 
@@ -2258,6 +2615,10 @@ msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:453
 msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:232
+msgid "Sign in to use the play queue."
 msgstr ""
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
@@ -2288,6 +2649,18 @@ msgstr ""
 msgid "Smart Waitlist"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1687
+msgid "Solo"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:242
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:238
+msgid "Someone in your party is already in this queue."
+msgstr ""
+
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:87
@@ -2295,9 +2668,17 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:141
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: src/components/shared/EventsListView.re.mjs:167
 msgid "SORTED BY START TIME"
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1312
+#~ msgid "Specific days"
+#~ msgstr ""
 
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:175
 #~ msgid "Sponsor logo"
@@ -2311,11 +2692,15 @@ msgstr ""
 msgid "SPREAD"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+msgid "Stop looking for players"
+msgstr ""
+
 #: src/components/organisms/StripePaymentEmbed.re.mjs:311
 msgid "Stripe could not be loaded. Check your connection or turn off any content blocker, then try again."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:443
+#: src/components/organisms/PkEventsList.re.mjs:429
 msgid "Sunday"
 msgstr ""
 
@@ -2373,6 +2758,10 @@ msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:178
 msgid "That DUPR sign-in has expired. Please try again."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+msgid "That time has already passed. Choose a later one."
 msgstr ""
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
@@ -2444,6 +2833,14 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+#~ msgid "The play queue is for members of this club."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:252
+msgid "The play queue isn't available."
+msgstr ""
+
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:177
 msgid "The session started before a spot opened."
 msgstr ""
@@ -2452,6 +2849,10 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+#~ msgid "This club's play queue isn't available."
+#~ msgstr ""
 
 #: src/components/organisms/PkRSVPSection.re.mjs:570
 #~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
@@ -2559,16 +2960,24 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:455
+#: src/components/organisms/PkEventsList.re.mjs:441
 msgid "Thursday"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+msgid "Time set below"
 msgstr ""
 
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:83
 msgid "to {0}"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/PkEventsList.re.mjs:423
+#: src/components/shared/EventsListView.re.mjs:110
+#: src/components/organisms/PkEventsList.re.mjs:409
+#: src/components/organisms/PlayQueueCard.re.mjs:588
+#: src/components/organisms/PlayQueueCard.re.mjs:1081
+#: src/components/organisms/PlayQueueCard.re.mjs:1205
+#: src/components/organisms/PlayQueueCard.re.mjs:1703
 msgid "Today"
 msgstr ""
 
@@ -2576,8 +2985,12 @@ msgstr ""
 msgid "Tokyo"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/PkEventsList.re.mjs:430
+#: src/components/shared/EventsListView.re.mjs:114
+#: src/components/organisms/PkEventsList.re.mjs:416
+#: src/components/organisms/PlayQueueCard.re.mjs:589
+#: src/components/organisms/PlayQueueCard.re.mjs:1083
+#: src/components/organisms/PlayQueueCard.re.mjs:1205
+#: src/components/organisms/PlayQueueCard.re.mjs:1703
 msgid "Tomorrow"
 msgstr ""
 
@@ -2597,7 +3010,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:449
+#: src/components/organisms/PkEventsList.re.mjs:435
 msgid "Tuesday"
 msgstr ""
 
@@ -2609,12 +3022,29 @@ msgstr ""
 msgid "Turn on auto-join"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr ""
+
 #: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr ""
 
 #: src/components/molecules/EventMergeNotes.re.mjs:200
 msgid "Undo merge"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1655
+#: src/components/organisms/PlayQueueCard.re.mjs:1694
+msgid "Unrated"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:551
+#~ msgid "Unrated play and drilling with {clubName} members. An event is created as soon as two of you can play at the same time, and members who join after are added until it has four."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:571
+msgid "Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four."
 msgstr ""
 
 #: src/components/organisms/PkEventMessages.re.mjs:185
@@ -2757,25 +3187,29 @@ msgstr ""
 msgid "We need a few details before you can join this event"
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1777
+msgid "We'll notify you when your match is ready."
+msgstr ""
+
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:452
+#: src/components/organisms/PkEventsList.re.mjs:438
 msgid "Wednesday"
 msgstr ""
 
-#: src/components/shared/EventsListView.re.mjs:92
+#: src/components/shared/EventsListView.re.mjs:118
 msgid "Weekend"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:384
+#: src/components/molecules/PlayIntentRow.re.mjs:382
 msgid "When can you play {dayWord}?"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:224
-#~ msgid "When can you play?"
-#~ msgstr ""
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
+msgid "When can you play?"
+msgstr ""
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:134
 msgid "When Picklr emails you that a spot opened, pkuru accepts it for you right away. Have your mailbox forward Picklr's emails to pkuru (your club's forwarding address works) so that email reaches us. pkuru only takes spots that are free with your membership, so you're never charged."
@@ -2815,7 +3249,7 @@ msgstr "Women's doubles."
 msgid "Would be admitted"
 msgstr ""
 
-#: src/components/organisms/PkEventsList.re.mjs:466
+#: src/components/organisms/PkEventsList.re.mjs:452
 msgid "Yesterday"
 msgstr ""
 
@@ -2827,16 +3261,28 @@ msgstr ""
 #~ msgid "You + {0} {othersWord} looking to play"
 #~ msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:230
+msgid "You can't use this play queue."
+msgstr ""
+
 #: src/components/organisms/DuprConnectCard.re.mjs:188
 msgid "You declined to share your DUPR data, so nothing was linked. Sign in again and choose Authorize to link."
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:613
+#: src/components/molecules/PlayIntentRow.re.mjs:611
 msgid "You want to play {dayWord}"
 msgstr ""
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:342
 msgid "You:"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1890
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:216
+msgid "You're already in this queue."
 msgstr ""
 
 #: src/components/molecules/PlayIntentRow.re.mjs:322
@@ -2855,8 +3301,28 @@ msgstr ""
 msgid "You're no longer on this session's waitlist."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:234
+msgid "You're not in this queue."
+msgstr ""
+
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:229
 msgid "You're on the waitlist."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1306
+#~ msgid "You're only matched with members who can play at the same time, and that's when your event is."
+#~ msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid "You're only matched with players who can play at the same time, and that's when your event is. This is your availability for the day; you can change it while you wait."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2305
+msgid "You've been matched!"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1894
+msgid "You've waited long enough: your game is made as soon as any four players can play together."
 msgstr ""
 
 #: src/components/organisms/PkEventsList.re.mjs:257
@@ -2915,12 +3381,32 @@ msgstr ""
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 
+#: src/components/organisms/PlayQueueCard.re.mjs:558
+msgid "Your game is made once {needed} players who can play together are waiting. In {left}, it's made as soon as any four can."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1315
+msgid "Your party"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:218
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr ""
+
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:255
 msgid "Your PlayByPoint account needs attention before auto-join can be turned on."
 msgstr ""
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:83
 msgid "Your PlayByPoint account needs to be linked again first."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+msgid "Your practice game"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2322
+msgid "Your practice game is set."
 msgstr ""
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774

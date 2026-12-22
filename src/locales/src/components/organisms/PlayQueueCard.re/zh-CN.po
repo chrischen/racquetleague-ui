@@ -1,0 +1,612 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 20:08+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+msgid "{0} court"
+msgstr "{0} 场地"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+msgid "{0} courts"
+msgstr "{0} 场地"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr "{count} 名球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:528
+msgid "{count} waiting"
+msgstr "{count} 人等待中"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"目前 {size} 人中已有 {joined} 人。加入排队的会员会被加入你的练习局，直到满"
+"员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} 人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:540
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} 已就绪"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+msgid "{slotCount, plural, one {{0}} other {{1}}}"
+msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
+msgstr "1 名球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:249
+msgid "A party can be three players at most."
+msgstr "队伍最多三人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1666
+msgid "A party of men and women plays mixed doubles."
+msgstr "男女同队将进行混双。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1350
+#: src/components/organisms/PlayQueueCard.re.mjs:1352
+msgid "Add a player"
+msgstr "添加球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid ""
+"Add a time to your availability to be matched with them. You keep your place."
+msgstr "在你的可打球时间中添加一个时段，即可与他们匹配。你的排队位置不变。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+msgid "Add time"
+msgstr "添加时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1365
+msgid ""
+"Add up to two players. You'll be put in the same game; they're told, and can "
+"leave."
+msgstr ""
+"最多可添加两名球员。你们会被安排在同一场比赛；他们会收到通知，也可以退出。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1171
+msgid "Afternoon"
+msgstr "下午"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1159
+msgid "All day"
+msgstr "全天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1882
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"只要再有一位能在同一时间打球的会员加入，就会立即创建活动。届时会通知你，你可"
+"以离开此页面。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr "已按你们四人都能打球的时间为这场比赛创建活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:228
+msgid "Choose a start and an end time for each day."
+msgstr "请为每一天选择开始和结束时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1285
+msgid "Choose a time"
+msgstr "选择时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1713
+msgid "Choose when you can play"
+msgstr "请选择你可以打球的时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr "选择你能打球的时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2192
+#: src/components/organisms/PlayQueueCard.re.mjs:2225
+msgid "Choose your queue"
+msgstr "选择排队类型"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:476
+msgid "Close"
+msgstr "关闭"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2203
+#: src/components/organisms/PlayQueueCard.re.mjs:2285
+msgid "Competitive"
+msgstr "竞技模式"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+msgid "Competitive match"
+msgstr "竞技赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+msgid "Competitive queue"
+msgstr "竞技排队"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1423
+msgid "Confirm details"
+msgstr "确认详情"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+#: src/components/organisms/PlayQueueCard.re.mjs:1481
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR 不允许你的账号参加积分赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:224
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR 尚未确认你的账号，请稍后再试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1177
+msgid "Evening"
+msgstr "晚上"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:247
+msgid "Everyone in your party must be able to use this queue."
+msgstr "你队伍中的所有人都必须能够使用此排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:240
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "参加 DUPR 比赛需要队伍中每个人都关联 DUPR 账号。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+msgid "Find players to practice with"
+msgstr "寻找一起练习的球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+#: src/components/organisms/PlayQueueCard.re.mjs:2236
+msgid "Find your next ranked match"
+msgstr "寻找你的下一场排位赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
+msgstr "用于你已预订的球场，或你有空的任何时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2218
+msgid "Get repetitions and play time without rating pressure."
+msgstr "没有评分压力，尽情练球与对打。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:266
+msgid "h"
+msgstr "小时"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2327
+msgid "It's no longer looking for players."
+msgstr "已不再寻找球员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+msgid "Join competitive"
+msgstr "加入竞技"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+msgid "Join practice"
+msgstr "加入练习"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1719
+msgid "Joining..."
+msgstr "正在加入…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1480
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr "优先与同样想打 DUPR 的球员匹配。四人都选择时，比赛结果会提交到 DUPR。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+msgid "Leave queue"
+msgstr "离开队列"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1487
+msgid "Link DUPR"
+msgstr "关联 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "请关联 DUPR 账号以排队参加 DUPR 比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+msgid "Looking for players"
+msgstr "正在寻找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:534
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "满 {needed} 人或等待 {wait} 后配对"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2162
+msgid "Matchmaking"
+msgstr "匹配"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:264
+msgid "min"
+msgstr "分钟"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1165
+msgid "Morning"
+msgstr "上午"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
+msgid "Needs a linked DUPR account in good standing."
+msgstr "需要已关联且状态正常的 DUPR 账号。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:367
+msgid "No players found"
+msgstr "未找到球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr "只有将你们这组加入队列的人才能更改开打时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1872
+msgid "Open the event"
+msgstr "打开活动"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1595
+msgid "or"
+msgstr "或"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr "其他人可打球的时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:563
+msgid "Party of {members}"
+msgstr "{members} 人队伍"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
+msgstr "在别人有空时打球"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+msgid "Player availability heatmap"
+msgstr "球员可用时间热力图"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2217
+#: src/components/organisms/PlayQueueCard.re.mjs:2286
+msgid "Practice"
+msgstr "练习"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+msgid "Practice queue"
+msgstr "练习排队"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+msgid "Practice session"
+msgstr "练习局"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1476
+msgid "Prefer DUPR"
+msgstr "优先 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1694
+msgid "Rated"
+msgstr "计分赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+msgid ""
+"Rated doubles with players near your level. An event is created for the four "
+"of you at a time you can all play."
+msgstr ""
+"与水平相近的球员进行计分双打。系统会为你们四人创建一个大家都能参加的时间的活"
+"动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2204
+msgid "Rated matches balanced around your rating."
+msgstr "根据你的评分进行平衡的计分比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1656
+msgid "Rating"
+msgstr "评分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1656
+msgid "Rating · prefers DUPR"
+msgstr "评分 · 偏好 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2219
+msgid "Rating off"
+msgstr "不计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2205
+msgid "Rating on"
+msgstr "计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1681
+msgid "Ready to queue"
+msgstr "准备排队"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:249
+#: src/components/organisms/PlayQueueCard.re.mjs:1331
+#: src/components/organisms/PlayQueueCard.re.mjs:1940
+#: src/components/organisms/PlayQueueCard.re.mjs:1942
+msgid "Remove"
+msgstr "移除"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:452
+#: src/components/organisms/PlayQueueCard.re.mjs:455
+msgid "Search players..."
+msgstr "搜索球员..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1919
+msgid "Searching for a match"
+msgstr "正在寻找比赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr "搜索中…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr "查看你的通知"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2246
+msgid "Set it in your profile"
+msgstr "在个人资料中设置"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:226
+#: src/components/organisms/PlayQueueCard.re.mjs:2242
+msgid "Set your gender in your profile to use the play queue."
+msgstr "请在个人资料中设置性别以使用对战队列。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr "自定时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:232
+msgid "Sign in to use the play queue."
+msgstr "请登录以使用对战队列。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1687
+msgid "Solo"
+msgstr "单人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:242
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "你的队伍中有人尚未在个人资料中设置性别。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:238
+msgid "Someone in your party is already in this queue."
+msgstr "你的队伍中已有人在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "Something went wrong. Try again."
+msgstr "出了点问题，请重试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+msgid "Stop looking for players"
+msgstr "停止寻找球员"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+msgid "Tap to add your time"
+msgstr "点击添加您的时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+msgid "That time has already passed. Choose a later one."
+msgstr "该时段已过，请选择较晚的时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:252
+msgid "The play queue isn't available."
+msgstr "该打球排队不可用。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+msgid "Time set below"
+msgstr "时间在下方设置"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:588
+#: src/components/organisms/PlayQueueCard.re.mjs:1081
+#: src/components/organisms/PlayQueueCard.re.mjs:1205
+#: src/components/organisms/PlayQueueCard.re.mjs:1703
+msgid "Today"
+msgstr "今天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:589
+#: src/components/organisms/PlayQueueCard.re.mjs:1083
+#: src/components/organisms/PlayQueueCard.re.mjs:1205
+#: src/components/organisms/PlayQueueCard.re.mjs:1703
+msgid "Tomorrow"
+msgstr "明天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr "输入姓名以查找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1655
+#: src/components/organisms/PlayQueueCard.re.mjs:1694
+msgid "Unrated"
+msgstr "不计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:571
+msgid ""
+"Unrated play and drilling. An event is created as soon as two of you can "
+"play at the same time, and players who join after are added until it has "
+"four."
+msgstr ""
+"不计分的打球和练球。只要有两人能在同一时间打球，就会创建活动，之后加入的球员"
+"会陆续加入，直到满四人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1777
+msgid "We'll notify you when your match is ready."
+msgstr "比赛匹配完成时会通知你。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
+msgid "When can you play?"
+msgstr "你什么时候有空打球？"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:230
+msgid "You can't use this play queue."
+msgstr "你无法使用此打球排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1890
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "比赛成立时会通知你，你可以离开此页面。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:216
+msgid "You're already in this queue."
+msgstr "你已经在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:234
+msgid "You're not in this queue."
+msgstr "你不在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid ""
+"You're only matched with players who can play at the same time, and that's "
+"when your event is. This is your availability for the day; you can change it "
+"while you wait."
+msgstr ""
+"你只会与同一时间能打球的球员匹配，活动也会安排在那个时间。这是你当天的可打球"
+"时间；等待期间可随时更改。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2305
+msgid "You've been matched!"
+msgstr "匹配成功！"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1894
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr "你已经等得够久了：只要有四位球员可以一起打，就会立即为你匹配。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:558
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"当有 {needed} 位可以一起打的球员在等待时就会为你匹配。再过 {left}，只要有四人"
+"可以一起打就会立即匹配。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1315
+msgid "Your party"
+msgstr "你的队伍"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:218
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "你的队伍无法参加所选的其中一种比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+msgid "Your practice game"
+msgstr "你的练习局"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2322
+msgid "Your practice game is set."
+msgstr "你的练习局已确定。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+#~ msgid ""
+#~ "Add up to two club members. You'll be put in the same game; they're told, "
+#~ "and can leave."
+#~ msgstr ""
+#~ "最多可添加两位俱乐部成员，你们会被安排在同一场比赛；他们会收到通知，也可以"
+#~ "退出。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1984
+#~ msgid ""
+#~ "An event was created for your game. If it has no time yet, agree on one "
+#~ "with the other players there."
+#~ msgstr "已为你的比赛创建活动。如果还没有时间，请在活动页与其他球员商定。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1350
+#: src/components/organisms/PlayQueueCard.re.mjs:1469
+#: src/components/organisms/PlayQueueCard.re.mjs:1569
+#~ msgid "Anytime"
+#~ msgstr "任意时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+#~ msgid "Club matchmaking"
+#~ msgstr "俱乐部匹配"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1424
+#~ msgid "Club rating"
+#~ msgstr "俱乐部评分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+#~ msgid "Club rating · prefers DUPR"
+#~ msgstr "俱乐部评分 · 优先 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:260
+#~ msgid "Everyone in your party must be a member of this club."
+#~ msgstr "队伍中的每个人都必须是本俱乐部成员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1620
+#: src/components/organisms/PlayQueueCard.re.mjs:1622
+#: src/components/organisms/PlayQueueCard.re.mjs:1623
+#~ msgid "Its event is dated tomorrow until you agree on a time."
+#~ msgstr "活动日期暂定为明天，直到你们商定时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1184
+#~ msgid "Loading members..."
+#~ msgstr "正在加载成员..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1354
+#~ msgid "Match me with the next suitable group; we'll agree on a time after."
+#~ msgstr "与下一组合适的球员匹配，时间之后再商定。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:433
+#~ msgid "No members found"
+#~ msgstr "未找到成员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:543
+#~ msgid ""
+#~ "Rated doubles with {clubName} members near your level. An event is "
+#~ "created for the four of you at a time you can all play."
+#~ msgstr ""
+#~ "与水平相近的 {clubName} 会员进行计分双打。系统会在四人都能打的时间为你们创"
+#~ "建活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+#~ msgid "Rated matches balanced around your club rating."
+#~ msgstr "根据你的俱乐部评分平衡匹配的计分赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:397
+#: src/components/organisms/PlayQueueCard.re.mjs:400
+#~ msgid "Search club members..."
+#~ msgstr "搜索俱乐部成员..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1842
+#~ msgid "See the club's events"
+#~ msgstr "查看俱乐部活动"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1316
+#~ msgid "Select one or both"
+#~ msgstr "可选一天或两天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1312
+#~ msgid "Specific days"
+#~ msgstr "指定日期"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+#~ msgid "The play queue is for members of this club."
+#~ msgstr "对战队列仅限本俱乐部成员使用。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+#~ msgid "This club's play queue isn't available."
+#~ msgstr "本俱乐部的对战队列目前无法使用。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:551
+#~ msgid ""
+#~ "Unrated play and drilling with {clubName} members. An event is created as "
+#~ "soon as two of you can play at the same time, and members who join after "
+#~ "are added until it has four."
+#~ msgstr ""
+#~ "与 {clubName} 会员进行不计分的对打与练习。只要有两人能在同一时间打球就会立"
+#~ "即创建活动，之后加入的会员会被加入，直到满四人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1306
+#~ msgid ""
+#~ "You're only matched with members who can play at the same time, and "
+#~ "that's when your event is."
+#~ msgstr "你只会与同一时间可以打球的会员匹配，该时间就是活动时间。"

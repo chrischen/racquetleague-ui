@@ -1,8 +1,7 @@
-import { SLUG } from "./_club-notify-world.mjs";
 import { cast } from "./_invites-world.mjs";
-import { playQueueWorld } from "./_play-queue-world.mjs";
+import { playQueueWorld, VENUE_ID } from "./_play-queue-world.mjs";
 
-// A club's play queue where joining alone forms an event at once. See
+// A venue's play queue where joining alone forms an event at once. See
 // _play-queue-world.mjs for how it answers, and play-queue for a queue where
 // you wait.
 //
@@ -31,9 +30,9 @@ const world = playQueueWorld({
 
 export default {
   description:
-    "Shibaura Pickleball Club's page with its play queue one player short of a match: five wait for any time, held until there are six to choose from. Join for Anytime and you're matched at once onto a new event dated tomorrow, date to be confirmed; say a time and the event is at that time.",
-  start: `/clubs/${SLUG}`,
-  pages: [{ label: "The club's page, with its play queue", path: `/clubs/${SLUG}` }],
+    "Shibaura Sports Court's page with its play queue one player short of a match: five wait for any time, held until there are six to choose from. Join for Anytime and you're matched at once onto a new event dated tomorrow, date to be confirmed; say a time and the event is at that time.",
+  start: `/locations/${VENUE_ID}`,
+  pages: [{ label: "The venue's page, with its play queues", path: `/locations/${VENUE_ID}` }],
   reset: world.reset,
   mocks: world.mocks,
 };

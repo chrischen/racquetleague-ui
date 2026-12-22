@@ -67,6 +67,10 @@ module Fragment = %relay(`
         startHour
         endHour
       }
+      queueLocation {
+        id
+        name
+      }
     }
     locationsAvailability(
       activityId: $activityId
@@ -241,6 +245,10 @@ let make = (
     intervals: d.intervals->Array.map((iv): PlayIntentRow.userDayInterval => {
       startHour: iv.startHour,
       endHour: iv.endHour,
+    }),
+    queueVenue: ?d.queueLocation->Option.map((l): AvailabilityUserRow.userDayVenue => {
+      id: l.id,
+      name: l.name,
     }),
   })
 

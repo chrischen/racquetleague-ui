@@ -238,6 +238,16 @@ v9 = {
 },
 v10 = [
   (v7/*: any*/),
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "name",
+    "storageKey": null
+  }
+],
+v11 = [
+  (v7/*: any*/),
   (v8/*: any*/),
   {
     "alias": null,
@@ -253,16 +263,7 @@ v10 = [
     "kind": "LinkedField",
     "name": "location",
     "plural": false,
-    "selections": [
-      (v7/*: any*/),
-      {
-        "alias": null,
-        "args": null,
-        "kind": "ScalarField",
-        "name": "name",
-        "storageKey": null
-      }
-    ],
+    "selections": (v10/*: any*/),
     "storageKey": null
   },
   (v9/*: any*/),
@@ -511,7 +512,17 @@ return {
             ],
             "storageKey": null
           },
-          (v9/*: any*/)
+          (v9/*: any*/),
+          {
+            "alias": null,
+            "args": null,
+            "concreteType": "Location",
+            "kind": "LinkedField",
+            "name": "queueLocation",
+            "plural": false,
+            "selections": (v10/*: any*/),
+            "storageKey": null
+          }
         ],
         "storageKey": null
       },
@@ -532,7 +543,7 @@ return {
             "kind": "LinkedField",
             "name": "locationsAvailability",
             "plural": true,
-            "selections": (v10/*: any*/),
+            "selections": (v11/*: any*/),
             "storageKey": null
           }
         ]
@@ -554,7 +565,7 @@ return {
             "kind": "LinkedField",
             "name": "locationAvailability",
             "plural": true,
-            "selections": (v10/*: any*/),
+            "selections": (v11/*: any*/),
             "storageKey": null
           }
         ]
@@ -562,12 +573,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "45c585455c080a817b51bdd89bddbf06",
+    "cacheID": "a6f227b9969129a228051cf0cb43d5ff",
     "id": null,
     "metadata": {},
     "name": "PkEventsAvailabilityDayRefetchQuery",
     "operationKind": "query",
-    "text": "query PkEventsAvailabilityDayRefetchQuery(\n  $activityId: ID = \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"\n  $byLocation: Boolean = false\n  $clubSlug: String\n  $fromDate: String!\n  $location: LocationInput\n  $locationId: ID = \"\"\n  $toDate: String!\n) {\n  ...PkEventsAvailabilityDay_query_12mbdw\n}\n\nfragment PkEventsAvailabilityDay_query_12mbdw on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate) {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: $fromDate, toDate: $toDate, location: $location, scope: {activityId: $activityId, clubSlug: $clubSlug}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  locationsAvailability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate, location: $location) @skip(if: $byLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n  locationAvailability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate, locationId: $locationId) @include(if: $byLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n"
+    "text": "query PkEventsAvailabilityDayRefetchQuery(\n  $activityId: ID = \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"\n  $byLocation: Boolean = false\n  $clubSlug: String\n  $fromDate: String!\n  $location: LocationInput\n  $locationId: ID = \"\"\n  $toDate: String!\n) {\n  ...PkEventsAvailabilityDay_query_12mbdw\n}\n\nfragment PkEventsAvailabilityDay_query_12mbdw on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate) {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: $fromDate, toDate: $toDate, location: $location, scope: {activityId: $activityId, clubSlug: $clubSlug}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    queueLocation {\n      id\n      name\n    }\n  }\n  locationsAvailability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate, location: $location) @skip(if: $byLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n  locationAvailability(activityId: $activityId, fromDate: $fromDate, toDate: $toDate, locationId: $locationId) @include(if: $byLocation) {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n"
   }
 };
 })() `)

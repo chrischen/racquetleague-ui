@@ -17,6 +17,10 @@ module Query = %relay(`
       details
       address
       links
+      ...PlayQueueCard_location
+    }
+    viewer {
+      ...PlayQueueCard_viewer
     }
     ...PkEventsListFragment @arguments(
       after: $after
@@ -44,7 +48,7 @@ external useLoaderData: unit => WaitForMessages.data<loaderData> = "useLoaderDat
 @react.component
 let make = () => {
   let data = useLoaderData()
-  let {fragmentRefs, location, events} = Query.usePreloaded(~queryRef=data.data)
+  let {fragmentRefs, location, events, viewer} = Query.usePreloaded(~queryRef=data.data)
   let (selectedLocationId, setSelectedLocationId) = React.useState((): option<string> => None)
   let onHoverLocation = (locationId: option<string>) => setSelectedLocationId(_ => locationId)
 
@@ -83,6 +87,12 @@ let make = () => {
               connection={events.fragmentRefs}
               onLocationClick={location => setSelectedLocationId(_ => Some(location.id))}
               selected=?selectedLocationId
+            />
+          </div>
+          // The venue's play queues; nothing for a venue that has none.
+          <div className="flex-shrink-0 px-4 py-4 empty:hidden">
+            <PlayQueueCard
+              location=Some(loc.fragmentRefs) viewer={viewer->Option.map(v => v.fragmentRefs)}
             />
           </div>
           <PkEventsList events=fragmentRefs onHoverLocation showInlineCourts=true />

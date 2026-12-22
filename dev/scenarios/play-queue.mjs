@@ -1,8 +1,7 @@
-import { SLUG } from "./_club-notify-world.mjs";
 import { cast } from "./_invites-world.mjs";
-import { playQueueWorld } from "./_play-queue-world.mjs";
+import { playQueueWorld, VENUE_ID } from "./_play-queue-world.mjs";
 
-// A club's play queues (the card at the top of the club's page). See
+// A venue's play queues (the card on the venue's page). See
 // _play-queue-world.mjs for how they answer, and play-queue-match for a queue
 // that matches you the moment you join.
 //
@@ -66,9 +65,9 @@ const world = playQueueWorld({
 
 export default {
   description:
-    "Shibaura Pickleball Club's page with its play queues, where you say when you can play. Competitive: Aki and Jun wait for tomorrow evening, Emma for tomorrow morning, Yui for any time. Join for Anytime or tomorrow evening and you're matched onto an event at 19:00 tomorrow; join for tomorrow morning and you wait. Practice: Haruto waits for tomorrow evening, so joining for then (or Anytime) gives the two of you an event at once, and two more members are added to it over the next 45 seconds.",
-  start: `/clubs/${SLUG}`,
-  pages: [{ label: "The club's page, with its play queue", path: `/clubs/${SLUG}` }],
+    "Shibaura Sports Court's page with its play queues, open to anyone signed in. Joining asks for no time by default (Anytime): you're matched with whoever is there, at their time if they have one. Competitive: Aki, Jun and Yui wait for tomorrow evening, Emma for tomorrow morning. Join for Anytime and you're matched onto an event at 19:00 tomorrow. Pick tomorrow morning instead and you wait with Emma; 'Play anytime instead' then matches you with the evening three, your place kept. Practice: Haruto waits for tomorrow evening, so joining gives the two of you an event at once, and two more players are added to it over the next 45 seconds. The day rows under the card count everyone in the queues and offer to join.",
+  start: `/locations/${VENUE_ID}`,
+  pages: [{ label: "The venue's page, with its play queues", path: `/locations/${VENUE_ID}` }],
   reset: world.reset,
   mocks: world.mocks,
 };

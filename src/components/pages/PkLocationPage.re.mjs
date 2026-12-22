@@ -2,8 +2,10 @@
 
 import * as React from "react";
 import * as PinsMap from "../organisms/PinsMap.re.mjs";
+import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as PkEventsList from "../organisms/PkEventsList.re.mjs";
+import * as PlayQueueCard from "../organisms/PlayQueueCard.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -37,6 +39,7 @@ function PkLocationPage(props) {
   var data = ReactRouterDom.useLoaderData();
   var match = usePreloaded(data.data);
   var fragmentRefs = match.fragmentRefs;
+  var viewer = match.viewer;
   var $$location = match.location;
   var events = match.events;
   var match$1 = React.useState(function () {
@@ -93,6 +96,15 @@ function PkLocationPage(props) {
                                                               selected: selectedLocationId
                                                             }),
                                                         className: "h-48 border-b border-gray-200 dark:border-[#2a2b30] flex-shrink-0"
+                                                      }),
+                                                  JsxRuntime.jsx("div", {
+                                                        children: JsxRuntime.jsx(PlayQueueCard.make, {
+                                                              location: Caml_option.some(loc.fragmentRefs),
+                                                              viewer: Core__Option.map(viewer, (function (v) {
+                                                                      return v.fragmentRefs;
+                                                                    }))
+                                                            }),
+                                                        className: "flex-shrink-0 px-4 py-4 empty:hidden"
                                                       }),
                                                   JsxRuntime.jsx(PkEventsList.make, {
                                                         events: fragmentRefs,

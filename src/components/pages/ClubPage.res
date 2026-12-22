@@ -57,7 +57,6 @@ module Query = %relay(`
       eventsInboxAddress
       eventsForwardingAddress
       viewerMembership { status isAdmin isOwner }
-      ...ClubPlayQueue_club
       stats {
         totalMembers
         activeParticipants
@@ -86,7 +85,6 @@ module Query = %relay(`
     }
     viewer {
       user { id }
-      ...ClubPlayQueue_viewer
     }
   }
   `)
@@ -902,9 +900,6 @@ let make = () => {
             </div>
           </header>
           <main className="mx-auto max-w-6xl space-y-6 px-4 py-5 pb-24 md:px-6 md:pb-10">
-            <ClubPlayQueue
-              club=club.fragmentRefs viewer={query.viewer->Option.map(v => v.fragmentRefs)}
-            />
             {switch club.stats {
             | Some(stats) => <StatsGrid stats />
             | None => React.null

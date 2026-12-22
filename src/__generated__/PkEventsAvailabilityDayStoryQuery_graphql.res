@@ -137,7 +137,17 @@ v6 = {
     }
   ],
   "storageKey": null
-};
+},
+v7 = [
+  (v2/*: any*/),
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "name",
+    "storageKey": null
+  }
+];
 return {
   "fragment": {
     "argumentDefinitions": [],
@@ -326,7 +336,17 @@ return {
             ],
             "storageKey": null
           },
-          (v6/*: any*/)
+          (v6/*: any*/),
+          {
+            "alias": null,
+            "args": null,
+            "concreteType": "Location",
+            "kind": "LinkedField",
+            "name": "queueLocation",
+            "plural": false,
+            "selections": (v7/*: any*/),
+            "storageKey": null
+          }
         ],
         "storageKey": "availabilityUsersForDateRange(fromDate:\"2026-10-14\",scope:{\"activityId\":\"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\",\"clubSlug\":null},toDate:\"2026-10-28\")"
       },
@@ -354,16 +374,7 @@ return {
             "kind": "LinkedField",
             "name": "location",
             "plural": false,
-            "selections": [
-              (v2/*: any*/),
-              {
-                "alias": null,
-                "args": null,
-                "kind": "ScalarField",
-                "name": "name",
-                "storageKey": null
-              }
-            ],
+            "selections": (v7/*: any*/),
             "storageKey": null
           },
           (v6/*: any*/),
@@ -419,12 +430,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "841ed8f02a59145335e671619f74e0de",
+    "cacheID": "eb97818108085b64d0454fc4f6f3042f",
     "id": null,
     "metadata": {},
     "name": "PkEventsAvailabilityDayStoryQuery",
     "operationKind": "query",
-    "text": "query PkEventsAvailabilityDayStoryQuery {\n  ...PkEventsAvailabilityDay_query_1roeXN\n}\n\nfragment PkEventsAvailabilityDay_query_1roeXN on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: \"2026-10-14\", toDate: \"2026-10-28\", scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n"
+    "text": "query PkEventsAvailabilityDayStoryQuery {\n  ...PkEventsAvailabilityDay_query_1roeXN\n}\n\nfragment PkEventsAvailabilityDay_query_1roeXN on Query {\n  viewer {\n    user {\n      id\n    }\n    availability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n      id\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n      ...PlayIntentRow_availabilityDay\n    }\n    events(first: 100, _filters: {viewer: true}) {\n      edges {\n        node {\n          id\n          title\n          startDate\n          endDate\n          timezone\n        }\n      }\n    }\n  }\n  availabilityUsersForDateRange(fromDate: \"2026-10-14\", toDate: \"2026-10-28\", scope: {activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\"}) {\n    id\n    localDate\n    user {\n      id\n      lineUsername\n      picture\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    queueLocation {\n      id\n      name\n    }\n  }\n  locationsAvailability(activityId: \"Activity_414afb54-03e9-11ef-bcea-2b738de6ea61\", fromDate: \"2026-10-14\", toDate: \"2026-10-28\") {\n    id\n    localDate\n    link\n    location {\n      id\n      name\n    }\n    intervals {\n      startHour\n      endHour\n    }\n    hourly {\n      hour\n      indoorCount\n      outdoorCount\n      priceMin\n      priceMax\n    }\n  }\n}\n\nfragment PlayIntentRow_availabilityDay on AvailabilityDay {\n  id\n  localDate\n  intervals {\n    startHour\n    endHour\n  }\n}\n"
   }
 };
 })() `)

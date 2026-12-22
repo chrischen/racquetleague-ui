@@ -226,8 +226,8 @@ let make = (
     )
 
   let presets: array<TimeWindowPicker.preset> = [
-    {id: "anytime", label: ts`Anytime`, start: 9.0, end: 22.0},
-    {id: "morning", label: ts`Morning`, start: 9.0, end: 12.0},
+    {id: "anytime", label: ts`Anytime`, start: 7.0, end: 23.0},
+    {id: "morning", label: ts`Morning`, start: 7.0, end: 12.0},
     {id: "afternoon", label: ts`Afternoon`, start: 13.0, end: 16.0},
     {id: "evening", label: ts`Evening`, start: 19.0, end: 22.0},
   ]
@@ -280,7 +280,11 @@ let make = (
             navigate("/oauth-login?return=" ++ pathname, None)
           }}
         ariaLabel={ts`Open the ${dayWord} timeline to edit your availability`}
-        className="group/timeline flex w-full flex-wrap items-center gap-x-2 gap-y-1 px-4 pb-3 text-left text-[10px] text-gray-500 md:px-6 dark:text-gray-400">
+        // Under a day header the row is a full-width tinted strip, like the
+        // day's rows below it.
+        className={renderHeader->Option.isSome
+          ? "group/timeline flex w-full flex-wrap items-center gap-x-2 gap-y-1 border-b border-gray-200 bg-gray-50/50 px-4 py-2.5 text-left text-[11px] text-gray-500 transition-colors hover:bg-gray-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#94c93a] md:px-6 dark:border-[#34353a] dark:bg-[#202125] dark:text-gray-400 dark:hover:bg-[#26272b]"
+          : "group/timeline flex w-full flex-wrap items-center gap-x-2 gap-y-1 px-4 pb-3 text-left text-[10px] text-gray-500 md:px-6 dark:text-gray-400"}>
         {isActive
           ? <span
               className="inline-flex items-center gap-1 font-mono font-semibold text-[#4d6f12] dark:text-[#bdf25d]">
@@ -337,15 +341,68 @@ let make = (
       React.null
     }
 
+  // Players who want to play this day by waiting in a venue's play queue:
+  // joining that queue is how to play with them, and it makes the event. One
+  // line per venue, most players first.
+  let queuePrompt = {
+    let venues =
+      userDays
+      ->Array.filterMap(ud => ud.queueVenue)
+      ->Array.reduce([], (seen: array<(AvailabilityUserRow.userDayVenue, int)>, venue) =>
+        seen->Array.some(((v, _)) => v.id == venue.id)
+          ? seen->Array.map(((v, n)) => v.id == venue.id ? (v, n + 1) : (v, n))
+          : Array.concat(seen, [(venue, 1)])
+      )
+      ->Array.toSorted(((_, a), (_, b)) => Int.compare(b, a))
+      ->Array.slice(~start=0, ~end=3)
+    let className =
+      (renderHeader->Option.isSome
+        ? "border-b border-gray-200 bg-violet-50/60 px-4 py-2 md:px-6 dark:border-[#34353a] dark:bg-violet-900/10"
+        : "px-4 pb-2 md:px-6") ++ " flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-gray-600 dark:text-gray-300"
+    venues
+    ->Array.map(((venue, count)) => {
+      let name = venue.name->Option.getOr(ts`Court`)
+      let join =
+        <span
+          className="inline-flex items-center gap-0.5 font-semibold text-violet-700 group-hover/queue:underline dark:text-violet-300">
+          {(ts`Join the queue`)->React.string}
+          <Lucide.ChevronRight size=11 />
+        </span>
+      let body = <>
+        <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+        <span>
+          {Lingui.UtilString.plural(
+            count,
+            {
+              one: ts`${count->Int.toString} player is in the play queue at ${name}`,
+              other: ts`${count->Int.toString} players are in the play queue at ${name}`,
+            },
+          )->React.string}
+        </span>
+        {join}
+      </>
+      // On the venue's own page the queue is the card above.
+      pathname->String.endsWith("/locations/" ++ venue.id)
+        ? <a key=venue.id href="#play-queue" className={"group/queue " ++ className}> {body} </a>
+        : <LangProvider.Router.Link
+            key=venue.id to={"/locations/" ++ venue.id ++ "#play-queue"} className={"group/queue " ++ className}>
+            {body}
+          </LangProvider.Router.Link>
+    })
+    ->React.array
+  }
+
   let editorBlock =
     <FramerMotion.DivCss
       initial={{opacity: 0.0, height: "0"}}
       animate={{opacity: 1.0, height: "auto"}}
       exit={{opacity: 0.0, height: "0"}}
-      className={`overflow-hidden mx-4 md:mx-6 ${renderHeader->Option.isSome
-          ? "mb-2"
-          : "my-2"} rounded-lg border border-gray-200 bg-white dark:border-[#3a3b40] dark:bg-[#1e1f23]`}>
-      <div className="px-3 py-2.5">
+      // Under a day header the editor opens full width in the strip's place;
+      // on its own it is an inset card.
+      className={renderHeader->Option.isSome
+        ? "overflow-hidden border-b border-gray-200 bg-gray-50/50 dark:border-[#34353a] dark:bg-[#202125]"
+        : "overflow-hidden mx-4 md:mx-6 my-2 rounded-lg border border-gray-200 bg-white dark:border-[#3a3b40] dark:bg-[#1e1f23]"}>
+      <div className={renderHeader->Option.isSome ? "px-4 py-4 md:px-6" : "px-3 py-2.5"}>
         <div className="flex items-center justify-between mb-2">
           <span
             className="text-[11px] font-mono tracking-wider uppercase text-gray-600 dark:text-gray-300">
@@ -568,15 +625,16 @@ let make = (
     <div className="flex flex-col">
       {if editing { headerFn(React.null) } else { headerFn(compactTrigger) }}
       {if editing { React.null } else { demandRow }}
+      {if editing { React.null } else { queuePrompt }}
       {if editing { editorBlock } else { React.null }}
     </div>
   | None =>
     if editing {
       editorBlock
     } else if isActive {
-      activeBlock
+      <> {activeBlock} {queuePrompt} </>
     } else {
-      demandRow
+      <> {demandRow} {queuePrompt} </>
     }
   }
 }

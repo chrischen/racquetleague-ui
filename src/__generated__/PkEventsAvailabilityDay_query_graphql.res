@@ -8,6 +8,10 @@ module Types = {
     endHour: int,
     startHour: int,
   }
+  and fragment_availabilityUsersForDateRange_queueLocation = {
+    @live id: string,
+    name: option<string>,
+  }
   and fragment_availabilityUsersForDateRange_user = {
     @live id: string,
     lineUsername: option<string>,
@@ -17,6 +21,7 @@ module Types = {
     @live id: string,
     intervals: array<fragment_availabilityUsersForDateRange_intervals>,
     localDate: string,
+    queueLocation: option<fragment_availabilityUsersForDateRange_queueLocation>,
     user: option<fragment_availabilityUsersForDateRange_user>,
   }
   and fragment_locationAvailability_hourly = {
@@ -201,6 +206,16 @@ v6 = {
 },
 v7 = [
   (v0/*: any*/),
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "name",
+    "storageKey": null
+  }
+],
+v8 = [
+  (v0/*: any*/),
   (v4/*: any*/),
   {
     "alias": null,
@@ -216,16 +231,7 @@ v7 = [
     "kind": "LinkedField",
     "name": "location",
     "plural": false,
-    "selections": [
-      (v0/*: any*/),
-      {
-        "alias": null,
-        "args": null,
-        "kind": "ScalarField",
-        "name": "name",
-        "storageKey": null
-      }
-    ],
+    "selections": (v7/*: any*/),
     "storageKey": null
   },
   (v5/*: any*/),
@@ -497,7 +503,17 @@ return {
           ],
           "storageKey": null
         },
-        (v5/*: any*/)
+        (v5/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "concreteType": "Location",
+          "kind": "LinkedField",
+          "name": "queueLocation",
+          "plural": false,
+          "selections": (v7/*: any*/),
+          "storageKey": null
+        }
       ],
       "storageKey": null
     },
@@ -518,7 +534,7 @@ return {
           "kind": "LinkedField",
           "name": "locationsAvailability",
           "plural": true,
-          "selections": (v7/*: any*/),
+          "selections": (v8/*: any*/),
           "storageKey": null
         }
       ]
@@ -544,7 +560,7 @@ return {
           "kind": "LinkedField",
           "name": "locationAvailability",
           "plural": true,
-          "selections": (v7/*: any*/),
+          "selections": (v8/*: any*/),
           "storageKey": null
         }
       ]

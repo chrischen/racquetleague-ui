@@ -88,6 +88,16 @@ v6 = {
 },
 v7 = [
   (v0/*: any*/),
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "name",
+    "storageKey": null
+  }
+],
+v8 = [
+  (v0/*: any*/),
   (v4/*: any*/),
   {
     "alias": null,
@@ -103,16 +113,7 @@ v7 = [
     "kind": "LinkedField",
     "name": "location",
     "plural": false,
-    "selections": [
-      (v0/*: any*/),
-      {
-        "alias": null,
-        "args": null,
-        "kind": "ScalarField",
-        "name": "name",
-        "storageKey": null
-      }
-    ],
+    "selections": (v7/*: any*/),
     "storageKey": null
   },
   (v5/*: any*/),
@@ -384,7 +385,17 @@ return {
           ],
           "storageKey": null
         },
-        (v5/*: any*/)
+        (v5/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "concreteType": "Location",
+          "kind": "LinkedField",
+          "name": "queueLocation",
+          "plural": false,
+          "selections": (v7/*: any*/),
+          "storageKey": null
+        }
       ],
       "storageKey": null
     },
@@ -405,7 +416,7 @@ return {
           "kind": "LinkedField",
           "name": "locationsAvailability",
           "plural": true,
-          "selections": (v7/*: any*/),
+          "selections": (v8/*: any*/),
           "storageKey": null
         }
       ]
@@ -431,7 +442,7 @@ return {
           "kind": "LinkedField",
           "name": "locationAvailability",
           "plural": true,
-          "selections": (v7/*: any*/),
+          "selections": (v8/*: any*/),
           "storageKey": null
         }
       ]

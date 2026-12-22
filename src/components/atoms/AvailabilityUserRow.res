@@ -1,10 +1,15 @@
 type userDayInterval = {startHour: int, endHour: int}
 type userDayUser = {id: string, lineUsername: option<string>, picture: option<string>}
+// The venue whose play queue someone is waiting in.
+type userDayVenue = {id: string, name: option<string>}
 type userDay = {
   id: string,
   localDate: string,
   user: option<userDayUser>,
   intervals: array<userDayInterval>,
+  // Set when they want to play by being in a venue's play queue: joining it
+  // is how to play with them.
+  queueVenue?: userDayVenue,
 }
 
 @react.component

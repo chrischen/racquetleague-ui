@@ -157,7 +157,13 @@ function PkEventsAvailabilityDay(props) {
                               startHour: iv.startHour,
                               endHour: iv.endHour
                             };
-                    })
+                    }),
+                queueVenue: Core__Option.map(d.queueLocation, (function (l) {
+                        return {
+                                id: l.id,
+                                name: l.name
+                              };
+                      }))
               };
       });
   var userDays = allUserDays.filter(function (d) {
