@@ -624,3 +624,19 @@ msgstr "練習ゲームのメンバーが決まりました。"
 #~ msgstr ""
 #~ "同じ時間にプレーできるメンバーとだけマッチし、その時間がイベントの日時にな"
 #~ "ります。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr ""

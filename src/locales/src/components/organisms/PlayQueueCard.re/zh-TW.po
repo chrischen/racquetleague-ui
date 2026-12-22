@@ -609,3 +609,19 @@ msgstr "你的練習局已確定。"
 #~ "You're only matched with members who can play at the same time, and "
 #~ "that's when your event is."
 #~ msgstr "你只會與同一時間可以打球的會員配對，該時間就是活動時間。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr ""

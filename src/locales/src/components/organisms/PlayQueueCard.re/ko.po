@@ -619,3 +619,19 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ "that's when your event is."
 #~ msgstr ""
 #~ "같은 시간에 가능한 회원과만 매칭되며, 그 시간이 이벤트 시간이 됩니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr ""

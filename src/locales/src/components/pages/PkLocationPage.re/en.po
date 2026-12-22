@@ -3428,3 +3428,35 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:461
 msgid "Your saved card ({refusedLabel}) can't be used here: this organizer can't take {refusedBrand} cards. Save a different card to hold your spot; the organizer charges {unpaidFee} after the event."
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr "or pick a time"
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr "Play anytime instead"
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "Join the queue"
+msgstr "Join the queue"
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{0} player is in the play queue at {name}"
+msgstr "{0} player is in the play queue at {name}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{0} players are in the play queue at {name}"
+msgstr "{0} players are in the play queue at {name}"

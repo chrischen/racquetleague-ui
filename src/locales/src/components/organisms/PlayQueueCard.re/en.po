@@ -559,3 +559,19 @@ msgstr ""
 #: src/components/organisms/PlayQueueCard.re.mjs:2322
 msgid "Your practice game is set."
 msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr "or pick a time"
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr "Play anytime instead"

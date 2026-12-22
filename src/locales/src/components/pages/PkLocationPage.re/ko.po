@@ -3771,3 +3771,35 @@ msgstr ""
 #: src/components/organisms/EventStickyFooter.re.mjs:550
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "참가 신청이 관리자 승인을 기다리고 있습니다"
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "or pick a time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs
+msgid "Play anytime instead"
+msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "Join the queue"
+msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{0} player is in the play queue at {name}"
+msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs
+msgid "{0} players are in the play queue at {name}"
+msgstr ""
