@@ -6,7 +6,7 @@ import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
 
 var Types = {};
 
-var fragmentConverter = {"__root":{"viewerTicket_windows_startDate":{"c":"Util.Datetime"},"viewerTicket_windows_endDate":{"c":"Util.Datetime"},"viewerTicket_queuedAt":{"c":"Util.Datetime"},"viewerTicket_event_startDate":{"c":"Util.Datetime"},"viewerTicket_event_endDate":{"c":"Util.Datetime"}}};
+var fragmentConverter = {"__root":{"viewerTicket_queuedAt":{"c":"Util.Datetime"},"viewerTicket_event_startDate":{"c":"Util.Datetime"},"viewerTicket_event_endDate":{"c":"Util.Datetime"}}};
 
 var fragmentConverterMap = {
   "Util.Datetime": Util.Datetime.parse
@@ -83,20 +83,6 @@ v1 = [
 v2 = {
   "alias": null,
   "args": null,
-  "kind": "ScalarField",
-  "name": "startDate",
-  "storageKey": null
-},
-v3 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "endDate",
-  "storageKey": null
-},
-v4 = {
-  "alias": null,
-  "args": null,
   "concreteType": "PlayQueueAvailabilityDay",
   "kind": "LinkedField",
   "name": "availability",
@@ -104,7 +90,7 @@ v4 = {
   "selections": (v1/*: any*/),
   "storageKey": null
 },
-v5 = {
+v3 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -212,27 +198,7 @@ return {
           "name": "dupr",
           "storageKey": null
         },
-        {
-          "alias": null,
-          "args": null,
-          "kind": "ScalarField",
-          "name": "anytime",
-          "storageKey": null
-        },
-        {
-          "alias": null,
-          "args": null,
-          "concreteType": "PlayQueueWindow",
-          "kind": "LinkedField",
-          "name": "windows",
-          "plural": true,
-          "selections": [
-            (v2/*: any*/),
-            (v3/*: any*/)
-          ],
-          "storageKey": null
-        },
-        (v4/*: any*/),
+        (v2/*: any*/),
         {
           "alias": null,
           "args": null,
@@ -242,7 +208,7 @@ return {
           "plural": true,
           "selections": [
             (v0/*: any*/),
-            (v5/*: any*/),
+            (v3/*: any*/),
             {
               "alias": null,
               "args": null,
@@ -262,8 +228,20 @@ return {
           "plural": false,
           "selections": [
             (v0/*: any*/),
-            (v2/*: any*/),
-            (v3/*: any*/),
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "startDate",
+              "storageKey": null
+            },
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "endDate",
+              "storageKey": null
+            },
             {
               "alias": null,
               "args": null,
@@ -318,7 +296,7 @@ return {
                           "plural": false,
                           "selections": [
                             (v0/*: any*/),
-                            (v5/*: any*/)
+                            (v3/*: any*/)
                           ],
                           "storageKey": null
                         }
@@ -358,7 +336,7 @@ return {
           ],
           "storageKey": null
         },
-        (v4/*: any*/)
+        (v2/*: any*/)
       ],
       "storageKey": null
     }

@@ -326,7 +326,7 @@ function ProfileModal(props) {
         subtitle = t`We need a few details before you can join this event`;
         break;
     case "Availability" :
-        subtitle = t`Complete your profile before sharing availability with players and hosts.`;
+        subtitle = t`Complete your profile before saving times to find courts with players and hosts.`;
         break;
     case "Profile" :
         subtitle = t`Keep your player profile accurate and useful to the community.`;

@@ -245,22 +245,39 @@ function PkuruLayout$SidebarContent(props) {
                                       var active$1 = leaf(base + "/clubs", "/clubs");
                                       var tmp$1;
                                       if (isLoggedIn && sport.hasAvailability) {
-                                        var active$2 = leaf(base + "/availability", "/availability");
+                                        var active$2 = path === base + "/matchmaking";
                                         tmp$1 = JsxRuntime.jsx(PkuruSidebarClubs.SidebarItem.make, {
-                                              icon: Caml_option.some(JsxRuntime.jsx(LucideReact.CalendarRange, {
-                                                        size: 16,
-                                                        className: active$2 ? "text-black" : "text-gray-500 dark:text-gray-400"
+                                              icon: Caml_option.some(JsxRuntime.jsx(LucideReact.Swords, {
+                                                        className: "h-4 w-4 " + (
+                                                          active$2 ? "text-black" : "text-gray-500 dark:text-gray-400"
+                                                        )
                                                       })),
-                                              label: t`Availability`,
-                                              active: leaf(base + "/availability", "/availability"),
-                                              href: base + "/availability",
+                                              label: t`Matchmaking`,
+                                              active: path === base + "/matchmaking",
+                                              href: base + "/matchmaking",
                                               onClick: onNavigate
                                             });
                                       } else {
                                         tmp$1 = null;
                                       }
-                                      var active$3 = path.startsWith("/league/" + sport.slug);
-                                      var active$4 = path === base + "/map";
+                                      var tmp$2;
+                                      if (isLoggedIn && sport.hasAvailability) {
+                                        var active$3 = leaf(base + "/availability", "/availability");
+                                        tmp$2 = JsxRuntime.jsx(PkuruSidebarClubs.SidebarItem.make, {
+                                              icon: Caml_option.some(JsxRuntime.jsx(LucideReact.CalendarRange, {
+                                                        size: 16,
+                                                        className: active$3 ? "text-black" : "text-gray-500 dark:text-gray-400"
+                                                      })),
+                                              label: t`Courts`,
+                                              active: leaf(base + "/availability", "/availability"),
+                                              href: base + "/availability",
+                                              onClick: onNavigate
+                                            });
+                                      } else {
+                                        tmp$2 = null;
+                                      }
+                                      var active$4 = path.startsWith("/league/" + sport.slug);
+                                      var active$5 = path === base + "/map";
                                       tmp = JsxRuntime.jsx(FramerMotion.motion.div, {
                                             className: "overflow-hidden",
                                             animate: {
@@ -303,10 +320,11 @@ function PkuruLayout$SidebarContent(props) {
                                                                       onClick: onNavigate
                                                                     }),
                                                                 tmp$1,
+                                                                tmp$2,
                                                                 JsxRuntime.jsx(PkuruSidebarClubs.SidebarItem.make, {
                                                                       icon: Caml_option.some(JsxRuntime.jsx(LucideReact.Trophy, {
                                                                                 size: 16,
-                                                                                className: active$3 ? "text-black" : "text-gray-500 dark:text-gray-400"
+                                                                                className: active$4 ? "text-black" : "text-gray-500 dark:text-gray-400"
                                                                               })),
                                                                       label: t`Leaderboard`,
                                                                       active: path.startsWith("/league/" + sport.slug),
@@ -316,7 +334,7 @@ function PkuruLayout$SidebarContent(props) {
                                                                 JsxRuntime.jsx(PkuruSidebarClubs.SidebarItem.make, {
                                                                       icon: Caml_option.some(JsxRuntime.jsx(LucideReact.Map, {
                                                                                 size: 16,
-                                                                                className: active$4 ? "text-black" : "text-gray-500 dark:text-gray-400"
+                                                                                className: active$5 ? "text-black" : "text-gray-500 dark:text-gray-400"
                                                                               })),
                                                                       label: t`Map view`,
                                                                       active: path === base + "/map",

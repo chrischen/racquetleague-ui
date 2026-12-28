@@ -353,7 +353,7 @@ module VerticalDayColumn = {
           ? <div
               className="absolute inset-0 z-0 flex flex-col pointer-events-none"
               role="img"
-              ariaLabel={Lingui.UtilString.t`Player availability heatmap`}>
+              ariaLabel={Lingui.UtilString.t`Player demand heatmap`}>
               {densityCounts
               ->Array.mapWithIndex((count, i) => {
                 let intensity = if densityMax > 0 {
@@ -465,6 +465,12 @@ module VerticalDayColumn = {
 }
 
 // ─── VerticalAvailabilityGrid ─────────────────────────────────────────────────
+
+/* How much time is picked, as the summary's badge has it. */
+let hoursSelectedText = (hours: float): string => {
+  let count = hours->Float.toString
+  ts`${count}h selected`
+}
 
 @react.component
 let make = (
@@ -617,31 +623,69 @@ let make = (
     {_ =>
       <div className="flex-1 overflow-y-auto bg-white dark:bg-[#222326]">
         <div className="max-w-5xl mx-auto px-4 md:px-6 py-6 pb-24 md:pb-10">
-          <div className="mb-5">
+          <div className="mb-6 border-b border-gray-200 pb-5 dark:border-[#34353a]">
             <div
-              className="font-mono text-[10px] tracking-wider text-gray-400 dark:text-gray-500 uppercase mb-1">
-              {t`Schedule`}
+              className="mb-1 font-mono text-[10px] uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+              {t`Courts`}
             </div>
-            <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 leading-tight">
-              {t`When can you play?`}
+            <h1 className="text-2xl font-semibold leading-tight text-gray-900 dark:text-gray-100">
+              {t`Find open courts`}
             </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              {t`Set your availability for the next 2 weeks. Your events and available windows share a footprint; thicker cyan lines mean more courts.`}
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+              {t`Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window.`}
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <section ariaLabelledby="court-times-heading">
+          <div className="mb-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <div className="flex items-center gap-2">
+                <span
+                  className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 font-mono text-[10px] font-bold text-white dark:bg-gray-100 dark:text-gray-950">
+                  {"1"->React.string}
+                </span>
+                <h2
+                  id="court-times-heading"
+                  className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                  {t`Choose when you want to play`}
+                </h2>
+              </div>
+              <p className="mt-1 pl-7 text-xs text-gray-500 dark:text-gray-400">
+                {t`Use a shortcut or draw a custom window. Cyan bands show how many courts are open.`}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type_="button"
+                onClick={_ => applyPreset("weekday-evenings")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]">
+                <Lucide.Moon size=11 \"aria-hidden"="true" />
+                {t`Weekday eves`}
+              </button>
+              <button
+                type_="button"
+                onClick={_ => applyPreset("weekend-mornings")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]">
+                <Lucide.Sun size=11 \"aria-hidden"="true" />
+                {t`Weekend morns`}
+              </button>
+              <button
+                type_="button"
+                onClick={_ => applyPreset("clear")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#2a2b30] hover:text-red-600 dark:hover:text-red-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]">
+                <Lucide.Trash2 className="w-[11px] h-[11px]" />
+                {t`Clear`}
+              </button>
+            </div>
+          </div>
+          <div
+            className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50/60 p-3 dark:border-[#34353a] dark:bg-[#1e1f23]">
             <div
-              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[9px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[9px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
               <span className="inline-flex items-center gap-1.5">
                 <span
-                  ariaHidden=true
-                  className="h-2.5 w-3.5 rounded-sm border border-violet-400 bg-violet-200/70 dark:bg-violet-900/60"
+                  ariaHidden=true className="h-2.5 w-3.5 rounded-sm border border-[#a3d949] bg-[#bdf25d]"
                 />
-                {t`Players`}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span ariaHidden=true className="user-event-block h-2.5 w-3.5 rounded-sm border" />
-                {t`Events`}
+                {t`Your time`}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 // Sample silhouette growing thin → thick, matching the overlay's
@@ -655,36 +699,20 @@ let make = (
                     d="M1 14c6 0 8.5-.2 11-1 3.4-1.1 4.2-8.6 9.5-10.2 2.7-.8 6.4-.8 13.5-.8v13H1z"
                   />
                 </svg>
-                {t`Courts · thickness = count`}
+                {t`Open courts · thickness = count`}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span ariaHidden=true className="user-event-block h-2.5 w-3.5 rounded-sm border" />
+                {t`Your events`}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span
-                  ariaHidden=true className="h-2.5 w-3.5 rounded-sm border border-[#a3d949] bg-[#bdf25d]"
+                  ariaHidden=true
+                  className="h-2.5 w-3.5 rounded-sm border border-violet-400 bg-violet-200/70 dark:bg-violet-900/60"
                 />
-                {t`Your time`}
+                {t`Player demand`}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <button
-                onClick={_ => applyPreset("weekday-evenings")}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors">
-                <Lucide.Moon size=11 />
-                {t`Weekday eves`}
-              </button>
-              <button
-                onClick={_ => applyPreset("weekend-mornings")}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors">
-                <Lucide.Sun size=11 />
-                {t`Weekend morns`}
-              </button>
-              <button
-                onClick={_ => applyPreset("clear")}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#2a2b30] hover:text-red-600 dark:hover:text-red-400 transition-colors">
-                <Lucide.Trash2 className="w-[11px] h-[11px]" />
-                {t`Clear`}
-              </button>
-            </div>
-          </div>
           <div
             className="border border-gray-200 dark:border-[#2a2b30] rounded-lg bg-white dark:bg-[#1e1f23] overflow-x-auto overflow-y-hidden">
             <div className="min-w-[700px] flex items-stretch">
@@ -754,27 +782,37 @@ let make = (
           <p className="text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-2 px-1">
             {t`Tap empty time to add \xb7 drag to move \xb7 grab edges to resize`}
           </p>
+          </div>
+          </section>
           <section
-            className="mt-6 border border-gray-200 dark:border-[#2a2b30] rounded-lg p-4 bg-white dark:bg-[#1e1f23]">
-            <div className="flex items-start justify-between gap-3 mb-3">
+            ariaLabelledby="courts-summary-heading"
+            className="mt-8 border-t border-gray-200 pt-6 dark:border-[#34353a]">
+            <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <h2
-                  className="font-mono text-xs tracking-wider text-gray-400 dark:text-gray-500 uppercase">
-                  {t`Your availability`}
-                </h2>
-                <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                  {t`Courts are listed individually with their largest continuous openings.`}
+                <div className="flex items-center gap-2">
+                  <span
+                    className="flex h-5 w-5 items-center justify-center rounded-full bg-cyan-600 font-mono text-[10px] font-bold text-white dark:bg-cyan-400 dark:text-gray-950">
+                    {"2"->React.string}
+                  </span>
+                  <h2
+                    id="courts-summary-heading"
+                    className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                    {t`Courts for your times`}
+                  </h2>
+                </div>
+                <p className="mt-1 pl-7 text-xs text-gray-500 dark:text-gray-400">
+                  {t`Results are grouped by day and include courts open for your complete window.`}
                 </p>
               </div>
               <span
-                className="font-mono text-[11px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                {React.string(totalHours->Float.toString ++ "h / 2 weeks")}
+                className="whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 font-mono text-[10px] text-gray-500 dark:bg-[#2a2b30] dark:text-gray-400">
+                {hoursSelectedText(totalHours)->React.string}
               </span>
             </div>
             {windows->Array.every(ws => ws->Array.length === 0)
               ? <div
-                  className="text-center py-6 text-xs text-gray-400 dark:text-gray-500 font-mono">
-                  {t`Add time windows above`}
+                  className="rounded-lg border border-dashed border-gray-300 py-8 text-center font-mono text-xs text-gray-400 dark:border-[#3a3b40] dark:text-gray-500">
+                  {t`Pick times above to see open courts`}
                 </div>
               : <div className="space-y-3">
                   {days
@@ -825,7 +863,8 @@ let make = (
                         {qualifyingCourts->Array.length > 0
                           ? <div className="mt-2 sm:ml-24">
                               <CourtAvailabilityGroups
-                                title={ts`Courts and openings covering your full window`}
+                                title={ts`Available courts`}
+                                defaultExpanded=true
                                 courtAvailability=qualifyingCourts
                                 createEvent={CourtOpeningCard.localDate: d.isoDate}
                               />
@@ -849,7 +888,7 @@ let make = (
                   {t`Share with your club`}
                 </div>
                 <div className="text-[11px] text-gray-500 dark:text-gray-400">
-                  {t`Let hosts schedule events when most of you are free`}
+                  {t`Let hosts book courts when most of you are free`}
                 </div>
               </div>
             </div>

@@ -3,7 +3,7 @@ import { cast, me, tokyoAt } from "./_invites-world.mjs";
 import { emptyConnection } from "./_shared.mjs";
 
 // The play queues of Shibaura Sports Court, shared by the play-queue
-// scenarios: the card on the venue's page. A queue belongs to a venue, not a
+// scenarios: the card on the Matchmaking page. A queue belongs to a venue, not a
 // club, and anyone signed in can use it. You are Mika Sato; each scenario
 // says who is waiting when you arrive and how long the queue holds a match.
 //
@@ -13,12 +13,12 @@ import { emptyConnection } from "./_shared.mjs";
 //     narrowed that to Mixed (two of each) and/or its own gender only; a
 //     narrowed ticket is put in no other kind of four. (The card no longer
 //     offers narrowing; a waiting ticket here can still have it.)
-//   - A ticket says when it can play: a stretch today and/or tomorrow, on
-//     the venue's clock (Tokyo), or none, which is any time. Tickets are only
-//     put together when their stretches share at least half an hour, and the
-//     event is then: it starts when the last of them can and lasts two hours
-//     or until the first must stop. A four none of whom said a time gets
-//     tomorrow 19:00, tagged `tbd` ("Date to be confirmed").
+//   - A ticket says when it can play: times of day (morning 9 to 12,
+//     afternoon 13 to 17, evening 18 to 22) on any of the week ahead, on the
+//     venue's clock (Tokyo). Tickets are only put together when their
+//     stretches share at least half an hour, and the event is then: it
+//     starts when the last of them can and lasts two hours or until the
+//     first must stop.
 //   - A ticket is matched once `minPlayers` it could play with are waiting
 //     (its own players included), once it has waited `maxWaitMinutes`, or
 //     when its game would start within three hours.
@@ -39,9 +39,7 @@ import { emptyConnection } from "./_shared.mjs";
 //     and stays in the queue on that event.
 //   - Whoever joins after is added to an event that has room for them and
 //     that they can play at (the longest-waiting first, as many seats as can
-//     be filled), until it has four players; then its tickets are done. An
-//     event whose time is still to be settled takes only those who play any
-//     time.
+//     be filled), until it has four players; then its tickets are done.
 //   - `arrivals` are members who join the practice queue by themselves some
 //     seconds after you do, so that you can watch your game fill (the card
 //     asks again every 15 seconds while you wait).
@@ -50,14 +48,15 @@ import { emptyConnection } from "./_shared.mjs";
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
-// A stretch as a scenario writes it, {day: 0 | 1, start, end} in Tokyo hours,
-// and as the card sends it, {day: "today" | "tomorrow", startHour, endHour}.
+// A stretch as a scenario writes it: {day, start, end}, the day counted from
+// today and the hours Tokyo's.
 const windowOf = (w) => {
   const day = w.day === "tomorrow" ? 1 : w.day === "today" ? 0 : w.day;
   return { startDate: tokyoAt(day, w.startHour ?? w.start), endDate: tokyoAt(day, w.endHour ?? w.end) };
 };
-// The venue's dates (Tokyo): today's and tomorrow's, YYYY-MM-DD.
+// The venue's dates (Tokyo), YYYY-MM-DD, and the week of them a queue covers.
 const tokyoDate = (day) => new Date(Date.now() + (9 + 24 * day) * HOUR).toISOString().slice(0, 10);
+const queueDates = () => [0, 1, 2, 3, 4, 5, 6].map(tokyoDate);
 const tokyoHour = (iso) => new Date(Date.parse(iso) + 9 * HOUR).getUTCHours();
 // A ticket's stretches as the days of availability they are read from:
 // [{localDate, intervals: [{startHour, endHour}]}], only what is still ahead.
@@ -75,12 +74,12 @@ const availabilityOf = (windows) => {
 // Days of availability as the card sends them, as stretches.
 const windowsOfDays = (days) =>
   days.flatMap((d) => {
-    const day = [tokyoDate(0), tokyoDate(1)].indexOf(d.localDate);
+    const day = queueDates().indexOf(d.localDate);
     return day < 0 ? [] : d.intervals.map((i) => windowOf({ day, start: i.startHour, end: i.endHour }));
   });
 // Everyone in the queue has said a time; a scenario that gives none means
 // tomorrow evening.
-const DEFAULT_WINDOWS = [{ day: 1, start: 19, end: 22 }];
+const DEFAULT_WINDOWS = [{ day: 1, start: 18, end: 22 }];
 // What is left of a ticket's stretches, as [start, end] times; null for a
 // ticket that plays any time.
 const stretches = (t) =>
@@ -119,6 +118,10 @@ const timesOf = (slot) => {
 export const VENUE_ID = "Location_shibaura";
 const VENUE = { id: VENUE_ID, name: "Shibaura Sports Court" };
 const QUEUE_ID = "PlayQueue_location:shibaura";
+// The region's own queue: whoever joins it plays at any venue. Here that is
+// the one venue there is, so your ticket there is in the same pool.
+const REGION_QUEUE_ID = "PlayQueue_region:tokyo";
+const OTHER_VENUE = { id: "Location_ariake", name: "Ariake Tennis Park", playQueue: null, practiceQueue: null };
 const people = Object.fromEntries([me, ...Object.values(cast)].map((p) => [p.id, p]));
 // Who can be added to a party: found by name, two letters or more, as the
 // server finds them.
@@ -164,20 +167,17 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
   let arrived;
   // Your own availability on the queue's days, as last sent.
   let myWindows;
-  // `anytime`: no time in particular. It has no stretches, and plays when
-  // whoever it is matched with does.
-  const ticket = ({ players, categories = ["open"], dupr = false, minutes = 0, windows, stretches, anytime = false }) => ({
+  const ticket = ({ players, categories = ["open"], dupr = false, minutes = 0, windows, stretches }) => ({
     id: `PlayQueueTicket_${++seq}`,
     players,
     categories,
     dupr,
-    anytime,
-    windows: anytime ? [] : stretches ?? (windows?.length ? windows : DEFAULT_WINDOWS).map(windowOf),
+    windows: stretches ?? (windows?.length ? windows : DEFAULT_WINDOWS).map(windowOf),
     queuedAt: new Date(Date.now() - minutes * MINUTE).toISOString(),
   });
   // A ticket as the card reads it.
   const seen = (t) => ({ ...t, availability: availabilityOf(t.windows) });
-  const calendar = () => ({ dates: [tokyoDate(0), tokyoDate(1)], viewerAvailability: availabilityOf(myWindows) });
+  const calendar = () => ({ dates: queueDates(), viewerAvailability: availabilityOf(myWindows) });
   function reset() {
     seq = 0;
     myWindows = [];
@@ -236,25 +236,28 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
     return null;
   }
 
-  const queueView = () => ({
-    id: QUEUE_ID,
+  // Which competitive queue your ticket is in: the venue's or the region's.
+  let myQueueId = QUEUE_ID;
+  const queueView = (id = QUEUE_ID) => ({
+    id,
     practice: false,
     activitySlug: "pickleball",
     minPlayers,
     maxWaitMinutes,
-    location: VENUE,
+    location: id === QUEUE_ID ? VENUE : null,
     ...calendar(),
     tickets: tickets.map((t) => ({ ...seen(t), event: null, players: t.players.map((p) => ({ id: p.id })) })),
     members: membersNamed,
     viewerTicket: (() => {
-      const mine = tickets.find((t) => t.players.some((p) => p.id === me.id));
+      const mine = myQueueId === id && tickets.find((t) => t.players.some((p) => p.id === me.id));
       return mine ? { ...seen(mine), event: null, players: mine.players.map((p) => ({ id: p.id })) } : null;
     })(),
     viewerChoice: (() => {
-      const mine = tickets.find((t) => t.players.some((p) => p.id === me.id));
+      const mine = myQueueId === id && tickets.find((t) => t.players.some((p) => p.id === me.id));
       return mine ? mine.players.length + seats(poolFor(mine)) : null;
     })(),
   });
+  const competitiveId = (queueId) => (String(queueId).startsWith(REGION_QUEUE_ID) ? REGION_QUEUE_ID : QUEUE_ID);
 
   const base = clubNotifyMocks({ role: "member" });
 
@@ -449,18 +452,12 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
         event: (source, args) =>
           made[args.id] || games[args.id] ? { id: args.id } : base.Query.event(source, args),
         // Who wants to play, by day (the venue page's day rows): whoever is
-        // in the queue. With a time, on its days; with none, every day asked.
-        availabilityUsersForDateRange: (_source, args) => {
-          const dates = [];
-          for (let t = Date.parse(args.fromDate); t <= Date.parse(args.toDate) && dates.length < 14; t += 24 * HOUR)
-            dates.push(new Date(t).toISOString().slice(0, 10));
+        // in the queue, on the days they said.
+        availabilityUsersForDateRange: () => {
           return [...tickets, ...ptickets]
             .flatMap((t) => t.players.filter((p) => p.id !== me.id).map((p) => ({ t, p })))
             .flatMap(({ t, p }) =>
-              (t.anytime
-                ? dates.map((localDate) => ({ localDate, intervals: [{ startHour: 7, endHour: 23 }] }))
-                : availabilityOf(t.windows)
-              ).map((d) => ({
+              availabilityOf(t.windows).map((d) => ({
                 id: `AvailabilityDay_queue-${p.id}-${d.localDate}`,
                 localDate: d.localDate,
                 intervals: d.intervals,
@@ -469,13 +466,31 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
               })),
             );
         },
-        // The venue's page, where the card is.
-        location: (_source, args) => (args.id === VENUE_ID ? { id: VENUE_ID } : null),
+        // The venue, as its own page and the Matchmaking page read it.
+        location: (_source, args) =>
+          args.id === VENUE_ID ? { id: VENUE_ID } : args.id === OTHER_VENUE.id ? { ...OTHER_VENUE } : null,
+        // The Matchmaking page: the region's venues, the busiest first. A
+        // second venue with nobody waiting is listed as one set up by hand
+        // would be; it has no queue here.
+        playQueueRegion: () => {
+          const here = new Set([...tickets, ...ptickets].flatMap((t) => t.players.map((p) => p.id)));
+          return {
+            id: "PlayQueueRegion_tokyo",
+            region: "tokyo",
+            waiting: here.size,
+            playQueue: () => queueView(REGION_QUEUE_ID),
+            practiceQueue: null,
+            venues: [
+              { waiting: here.size, location: { id: VENUE_ID } },
+              { waiting: 0, location: { ...OTHER_VENUE } },
+            ],
+          };
+        },
         // A queue by its id: how the card reads one again and finds who can
         // be added to a party, wherever the queue was reached from.
         playQueue: (_source, args) =>
-          args.id === QUEUE_ID
-            ? queueView()
+          args.id === QUEUE_ID || args.id === REGION_QUEUE_ID
+            ? queueView(args.id)
             : args.id === `${QUEUE_ID}:practice`
               ? practiceView()
               : null,
@@ -502,37 +517,33 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
             errors: [{ message }],
             ticket: null,
             event: null,
-            playQueue: practising ? practiceView() : queueView(),
+            playQueue: practising ? practiceView() : queueView(competitiveId(input.queueId)),
           });
           const partners = (input.partnerIds ?? []).map((id) => people[id]);
           if (partners.some((p) => !p)) return refused("PARTNER_NOT_A_MEMBER");
           if (partners.length > 2) return refused("PARTY_TOO_LARGE");
           const players = [me, ...partners];
-          // No time in particular unless times are sent. With times, when you
-          // play is your availability: what is sent replaces those days, and
-          // some of it must still be ahead.
+          // When you play is your availability: what is sent replaces those
+          // days, and some of it must still be ahead.
           const asked = input.days ?? [];
-          const anytime = input.anytime ?? asked.length === 0;
           if (
             asked.some(
               (d) =>
-                ![tokyoDate(0), tokyoDate(1)].includes(d.localDate) ||
+                !queueDates().includes(d.localDate) ||
                 d.intervals.some((i) => !(i.startHour >= 0 && i.startHour < i.endHour && i.endHour <= 24)),
             )
           )
             return refused("INVALID_WINDOW");
-          if (!anytime && asked.length > 0) myWindows = setDays(myWindows, asked);
-          const stretches = anytime
-            ? []
-            : myWindows.filter(
-                (w) => Date.parse(w.endDate) - Math.max(Date.parse(w.startDate), Date.now()) >= 30 * MINUTE,
-              );
-          if (!anytime && stretches.length === 0) return refused("TIME_REQUIRED");
+          if (asked.length > 0) myWindows = setDays(myWindows, asked);
+          const stretches = myWindows.filter(
+            (w) => Date.parse(w.endDate) - Math.max(Date.parse(w.startDate), Date.now()) >= 30 * MINUTE,
+          );
+          if (stretches.length === 0) return refused("TIME_REQUIRED");
           if (practising) {
             const there = new Set(ptickets.flatMap((t) => t.players.map((p) => p.id)));
             if (there.has(me.id)) return refused("ALREADY_QUEUED");
             if (partners.some((p) => there.has(p.id))) return refused("PARTNER_ALREADY_QUEUED");
-            const mine = { ...ticket({ players, stretches, anytime, categories: ["open"] }), eventId: null };
+            const mine = { ...ticket({ players, stretches, categories: ["open"] }), eventId: null };
             ptickets.push(mine);
             joinedAt = Date.now();
             runPractice();
@@ -553,37 +564,32 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
           const both = women(players) > 0 && women(players) < players.length;
           const categories = both ? ["mixed"] : input.categories.includes("open") ? ["open"] : input.categories;
           if (!categories.every((c) => admits(c, players))) return refused("CATEGORY_MISMATCH");
-          const mine = ticket({ players, categories, dupr: input.dupr, stretches, anytime });
+          const mine = ticket({ players, categories, dupr: input.dupr, stretches });
           tickets.push(mine);
+          myQueueId = competitiveId(input.queueId);
           const eventId = runMatcher();
           const waitingStill = tickets.includes(mine);
           return {
             errors: null,
             ticket: waitingStill ? { ...mine, players: players.map((p) => ({ id: p.id })) } : null,
             event: eventId ? { id: eventId } : null,
-            playQueue: queueView(),
+            playQueue: queueView(myQueueId),
           };
         },
         // While you wait: your availability on the days sent, and the queue
         // matched again with your place kept.
         setPlayQueueAvailability: (_source, { input }) => {
           const practising = isPractice(input.queueId);
-          const view = () => (practising ? practiceView() : queueView());
+          const view = () => (practising ? practiceView() : queueView(competitiveId(input.queueId)));
           const refused = (message) => ({ errors: [{ message }], ticket: null, event: null, playQueue: view() });
           const mine = (practising ? ptickets : tickets).find((t) => t.players.some((p) => p.id === me.id));
           if (!mine) return refused("NOT_QUEUED");
           if (mine.players[0].id !== me.id) return refused("NOT_TICKET_OWNER");
-          if (input.anytime) {
-            mine.anytime = true;
-            mine.windows = [];
-          } else {
-            const next = setDays(myWindows, input.days ?? []);
-            if (!next.some((w) => Date.parse(w.endDate) - Math.max(Date.parse(w.startDate), Date.now()) >= 30 * MINUTE))
-              return refused("TIME_REQUIRED");
-            myWindows = next;
-            mine.anytime = false;
-            mine.windows = next;
-          }
+          const next = setDays(myWindows, input.days ?? []);
+          if (!next.some((w) => Date.parse(w.endDate) - Math.max(Date.parse(w.startDate), Date.now()) >= 30 * MINUTE))
+            return refused("TIME_REQUIRED");
+          myWindows = next;
+          mine.windows = next;
           let eventId = null;
           if (practising) {
             runPractice();
@@ -612,13 +618,14 @@ export function playQueueWorld({ waiting, minPlayers, maxWaitMinutes, practice =
             return { errors: null, playQueue: practiceView() };
           }
           const mine = tickets.find((t) => t.players.some((p) => p.id === me.id));
-          if (!mine) return { errors: [{ message: "NOT_QUEUED" }], playQueue: queueView() };
+          if (!mine || myQueueId !== competitiveId(queueId))
+            return { errors: [{ message: "NOT_QUEUED" }], playQueue: queueView(competitiveId(queueId)) };
           tickets =
             mine.players[0].id === me.id
               ? tickets.filter((t) => t !== mine)
               : tickets.map((t) => (t === mine ? { ...t, players: t.players.filter((p) => p.id !== me.id) } : t));
           runMatcher();
-          return { errors: null, playQueue: queueView() };
+          return { errors: null, playQueue: queueView(competitiveId(queueId)) };
         },
       },
     },

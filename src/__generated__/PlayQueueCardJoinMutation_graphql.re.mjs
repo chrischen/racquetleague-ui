@@ -143,20 +143,6 @@ v6 = [
 v7 = {
   "alias": null,
   "args": null,
-  "kind": "ScalarField",
-  "name": "startDate",
-  "storageKey": null
-},
-v8 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "endDate",
-  "storageKey": null
-},
-v9 = {
-  "alias": null,
-  "args": null,
   "concreteType": "PlayQueueAvailabilityDay",
   "kind": "LinkedField",
   "name": "availability",
@@ -164,7 +150,7 @@ v9 = {
   "selections": (v6/*: any*/),
   "storageKey": null
 },
-v10 = {
+v8 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -330,27 +316,7 @@ return {
                     "name": "dupr",
                     "storageKey": null
                   },
-                  {
-                    "alias": null,
-                    "args": null,
-                    "kind": "ScalarField",
-                    "name": "anytime",
-                    "storageKey": null
-                  },
-                  {
-                    "alias": null,
-                    "args": null,
-                    "concreteType": "PlayQueueWindow",
-                    "kind": "LinkedField",
-                    "name": "windows",
-                    "plural": true,
-                    "selections": [
-                      (v7/*: any*/),
-                      (v8/*: any*/)
-                    ],
-                    "storageKey": null
-                  },
-                  (v9/*: any*/),
+                  (v7/*: any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -360,7 +326,7 @@ return {
                     "plural": true,
                     "selections": [
                       (v3/*: any*/),
-                      (v10/*: any*/),
+                      (v8/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -380,8 +346,20 @@ return {
                     "plural": false,
                     "selections": [
                       (v3/*: any*/),
-                      (v7/*: any*/),
-                      (v8/*: any*/),
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "startDate",
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "endDate",
+                        "storageKey": null
+                      },
                       {
                         "alias": null,
                         "args": null,
@@ -436,7 +414,7 @@ return {
                                     "plural": false,
                                     "selections": [
                                       (v3/*: any*/),
-                                      (v10/*: any*/)
+                                      (v8/*: any*/)
                                     ],
                                     "storageKey": null
                                   }
@@ -474,7 +452,7 @@ return {
                     "selections": (v4/*: any*/),
                     "storageKey": null
                   },
-                  (v9/*: any*/)
+                  (v7/*: any*/)
                 ],
                 "storageKey": null
               }
@@ -487,12 +465,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "cbf18c12bf85ac665a8d57edd2504a67",
+    "cacheID": "af608eb865b525c30e7ad4ed19812fbd",
     "id": null,
     "metadata": {},
     "name": "PlayQueueCardJoinMutation",
     "operationKind": "mutation",
-    "text": "mutation PlayQueueCardJoinMutation(\n  $input: JoinPlayQueueInput!\n) {\n  joinPlayQueue(input: $input) {\n    errors {\n      message\n    }\n    event {\n      id\n    }\n    playQueue {\n      ...PlayQueueCard_queue\n      id\n    }\n  }\n}\n\nfragment PlayQueueCard_queue on PlayQueue {\n  id\n  practice\n  minPlayers\n  maxWaitMinutes\n  location {\n    id\n    name\n  }\n  viewerChoice\n  dates\n  viewerAvailability {\n    localDate\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  viewerTicket {\n    id\n    queuedAt\n    categories\n    dupr\n    anytime\n    windows {\n      startDate\n      endDate\n    }\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n    players {\n      id\n      lineUsername\n      picture\n    }\n    event {\n      id\n      startDate\n      endDate\n      tags\n      rsvps(first: 10) {\n        edges {\n          node {\n            id\n            listType\n            user {\n              id\n              lineUsername\n            }\n          }\n        }\n      }\n    }\n  }\n  tickets {\n    id\n    players {\n      id\n    }\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n"
+    "text": "mutation PlayQueueCardJoinMutation(\n  $input: JoinPlayQueueInput!\n) {\n  joinPlayQueue(input: $input) {\n    errors {\n      message\n    }\n    event {\n      id\n    }\n    playQueue {\n      ...PlayQueueCard_queue\n      id\n    }\n  }\n}\n\nfragment PlayQueueCard_queue on PlayQueue {\n  id\n  practice\n  minPlayers\n  maxWaitMinutes\n  location {\n    id\n    name\n  }\n  viewerChoice\n  dates\n  viewerAvailability {\n    localDate\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  viewerTicket {\n    id\n    queuedAt\n    categories\n    dupr\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n    players {\n      id\n      lineUsername\n      picture\n    }\n    event {\n      id\n      startDate\n      endDate\n      tags\n      rsvps(first: 10) {\n        edges {\n          node {\n            id\n            listType\n            user {\n              id\n              lineUsername\n            }\n          }\n        }\n      }\n    }\n  }\n  tickets {\n    id\n    players {\n      id\n    }\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n"
   }
 };
 })());

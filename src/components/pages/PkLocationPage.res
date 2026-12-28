@@ -17,10 +17,8 @@ module Query = %relay(`
       details
       address
       links
-      ...PlayQueueCard_location
-    }
-    viewer {
-      ...PlayQueueCard_viewer
+      playQueue { id }
+      practiceQueue { id }
     }
     ...PkEventsListFragment @arguments(
       after: $after
@@ -48,7 +46,7 @@ external useLoaderData: unit => WaitForMessages.data<loaderData> = "useLoaderDat
 @react.component
 let make = () => {
   let data = useLoaderData()
-  let {fragmentRefs, location, events, viewer} = Query.usePreloaded(~queryRef=data.data)
+  let {fragmentRefs, location, events} = Query.usePreloaded(~queryRef=data.data)
   let (selectedLocationId, setSelectedLocationId) = React.useState((): option<string> => None)
   let onHoverLocation = (locationId: option<string>) => setSelectedLocationId(_ => locationId)
 
@@ -89,12 +87,39 @@ let make = () => {
               selected=?selectedLocationId
             />
           </div>
-          // The venue's play queues; nothing for a venue that has none.
-          <div className="flex-shrink-0 px-4 py-4 empty:hidden">
-            <PlayQueueCard
-              location=Some(loc.fragmentRefs) viewer={viewer->Option.map(v => v.fragmentRefs)}
-            />
-          </div>
+          // The way to the venue's play queues, on the Matchmaking page;
+          // nothing for a venue that has none.
+          {loc.playQueue->Option.isSome || loc.practiceQueue->Option.isSome
+            ? <div id="play-queue" className="flex-shrink-0 px-4 py-4">
+                <LangProvider.Router.Link
+                  to={MatchmakingLink.venuePath(loc.id)}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-gray-800 bg-[#11151b] px-4 py-4 text-white transition-colors hover:border-lime-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 md:px-5">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-lime-300 bg-lime-300/10 text-lime-300">
+                      <Lucide.Swords className="h-5 w-5" \"aria-hidden"="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span
+                        className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-lime-300">
+                        {t`Matchmaking`}
+                      </span>
+                      <span className="block text-base font-extrabold">
+                        {t`Find a game at this venue`}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-gray-400">
+                        {t`Pick a time and get matched with players near your level.`}
+                      </span>
+                    </span>
+                  </span>
+                  <span
+                    className="inline-flex flex-shrink-0 items-center gap-1 rounded-md bg-lime-300 px-3 py-2 text-xs font-extrabold text-gray-950 transition-opacity group-hover:opacity-90">
+                    {t`Open`}
+                    <Lucide.ChevronRight size=14 \"aria-hidden"="true" />
+                  </span>
+                </LangProvider.Router.Link>
+              </div>
+            : React.null}
           <PkEventsList events=fragmentRefs onHoverLocation showInlineCourts=true />
         </div>
       )

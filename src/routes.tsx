@@ -86,6 +86,12 @@ const mainRoutes: RouteObject[] =
       handle: "src/components/routes/AvailabilityRoute.gen.tsx",
     },
     {
+      // The play queues of a region's venues (pickleball's, for now).
+      path: "e/:activitySlug/matchmaking",
+      lazy: () => import("./components/routes/MatchmakingRoute.gen"),
+      handle: "src/components/routes/MatchmakingRoute.gen.tsx",
+    },
+    {
       path: "e/:activitySlug",
       lazy: () => import("./components/pages/Events.gen"),
       handle: "src/components/pages/Events.gen.tsx",

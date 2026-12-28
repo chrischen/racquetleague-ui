@@ -271,7 +271,7 @@ let make = (
 
   let subtitle = switch context {
   | Join => ts`We need a few details before you can join this event`
-  | Availability => ts`Complete your profile before sharing availability with players and hosts.`
+  | Availability => ts`Complete your profile before saving times to find courts with players and hosts.`
   | Profile => ts`Keep your player profile accurate and useful to the community.`
   }
 

@@ -13,6 +13,7 @@ import * as LucideReact from "lucide-react";
 import * as TimeRangeChip from "../atoms/TimeRangeChip.re.mjs";
 import * as FramerMotion from "framer-motion";
 import * as Belt_SetString from "rescript/lib/es6/belt_SetString.js";
+import * as MatchmakingLink from "../shared/MatchmakingLink.re.mjs";
 import * as Caml_splice_call from "rescript/lib/es6/caml_splice_call.js";
 import * as TimeWindowPicker from "./TimeWindowPicker.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
@@ -452,19 +453,11 @@ function PlayIntentRow(props) {
                 join
               ]
             });
-        if (pathname.endsWith("/locations/" + venue.id)) {
-          return JsxRuntime.jsx("a", {
-                      children: body,
-                      className: "group/queue " + className,
-                      href: "#play-queue"
-                    }, venue.id);
-        } else {
-          return JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                      to: "/locations/" + venue.id + "#play-queue",
-                      children: body,
-                      className: "group/queue " + className
-                    }, venue.id);
-        }
+        return JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                    to: MatchmakingLink.venuePath(venue.id),
+                    children: body,
+                    className: "group/queue " + className
+                  }, venue.id);
       });
   var editorBlock = JsxRuntime.jsx(FramerMotion.motion.div, {
         className: Core__Option.isSome(renderHeader) ? "overflow-hidden border-b border-gray-200 bg-gray-50/50 dark:border-[#34353a] dark:bg-[#202125]" : "overflow-hidden mx-4 md:mx-6 my-2 rounded-lg border border-gray-200 bg-white dark:border-[#3a3b40] dark:bg-[#1e1f23]",

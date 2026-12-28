@@ -365,7 +365,7 @@ function VerticalAvailabilityGrid$VerticalDayColumn(props) {
                                                   }
                                                 }, i.toString());
                                     }),
-                                "aria-label": t`Player availability heatmap`,
+                                "aria-label": t`Player demand heatmap`,
                                 className: "absolute inset-0 z-0 flex flex-col pointer-events-none",
                                 role: "img"
                               }) : null,
@@ -474,6 +474,11 @@ function VerticalAvailabilityGrid$VerticalDayColumn(props) {
 var VerticalDayColumn = {
   make: VerticalAvailabilityGrid$VerticalDayColumn
 };
+
+function hoursSelectedText(hours) {
+  var count = hours.toString();
+  return t`${count}h selected`;
+}
 
 function VerticalAvailabilityGrid(props) {
   var courtAvailability = props.courtAvailability;
@@ -613,205 +618,19 @@ function VerticalAvailabilityGrid(props) {
                                       JsxRuntime.jsxs("div", {
                                             children: [
                                               JsxRuntime.jsx("div", {
-                                                    children: t`Schedule`,
-                                                    className: "font-mono text-[10px] tracking-wider text-gray-400 dark:text-gray-500 uppercase mb-1"
+                                                    children: t`Courts`,
+                                                    className: "mb-1 font-mono text-[10px] uppercase tracking-wider text-cyan-700 dark:text-cyan-400"
                                                   }),
                                               JsxRuntime.jsx("h1", {
-                                                    children: t`When can you play?`,
-                                                    className: "text-2xl font-semibold text-gray-900 dark:text-gray-100 leading-tight"
+                                                    children: t`Find open courts`,
+                                                    className: "text-2xl font-semibold leading-tight text-gray-900 dark:text-gray-100"
                                                   }),
                                               JsxRuntime.jsx("p", {
-                                                    children: t`Set your availability for the next 2 weeks. Your events and available windows share a footprint; thicker cyan lines mean more courts.`,
-                                                    className: "text-sm text-gray-500 dark:text-gray-400 mt-1"
+                                                    children: t`Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window.`,
+                                                    className: "mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-gray-400"
                                                   })
                                             ],
-                                            className: "mb-5"
-                                          }),
-                                      JsxRuntime.jsxs("div", {
-                                            children: [
-                                              JsxRuntime.jsxs("div", {
-                                                    children: [
-                                                      JsxRuntime.jsxs("span", {
-                                                            children: [
-                                                              JsxRuntime.jsx("span", {
-                                                                    "aria-hidden": true,
-                                                                    className: "h-2.5 w-3.5 rounded-sm border border-violet-400 bg-violet-200/70 dark:bg-violet-900/60"
-                                                                  }),
-                                                              t`Players`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1.5"
-                                                          }),
-                                                      JsxRuntime.jsxs("span", {
-                                                            children: [
-                                                              JsxRuntime.jsx("span", {
-                                                                    "aria-hidden": true,
-                                                                    className: "user-event-block h-2.5 w-3.5 rounded-sm border"
-                                                                  }),
-                                                              t`Events`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1.5"
-                                                          }),
-                                                      JsxRuntime.jsxs("span", {
-                                                            children: [
-                                                              JsxRuntime.jsx("svg", {
-                                                                    children: JsxRuntime.jsx("path", {
-                                                                          d: "M1 14c6 0 8.5-.2 11-1 3.4-1.1 4.2-8.6 9.5-10.2 2.7-.8 6.4-.8 13.5-.8v13H1z",
-                                                                          fill: "currentColor"
-                                                                        }),
-                                                                    "aria-hidden": true,
-                                                                    className: "h-4 w-9 text-cyan-500/45 dark:text-cyan-400/40",
-                                                                    viewBox: "0 0 36 16"
-                                                                  }),
-                                                              t`Courts · thickness = count`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1.5"
-                                                          }),
-                                                      JsxRuntime.jsxs("span", {
-                                                            children: [
-                                                              JsxRuntime.jsx("span", {
-                                                                    "aria-hidden": true,
-                                                                    className: "h-2.5 w-3.5 rounded-sm border border-[#a3d949] bg-[#bdf25d]"
-                                                                  }),
-                                                              t`Your time`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1.5"
-                                                          })
-                                                    ],
-                                                    className: "flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[9px] uppercase tracking-wider text-gray-500 dark:text-gray-400"
-                                                  }),
-                                              JsxRuntime.jsxs("div", {
-                                                    children: [
-                                                      JsxRuntime.jsxs("button", {
-                                                            children: [
-                                                              JsxRuntime.jsx(LucideReact.Moon, {
-                                                                    size: 11
-                                                                  }),
-                                                              t`Weekday eves`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors",
-                                                            onClick: (function (param) {
-                                                                applyPreset("weekday-evenings");
-                                                              })
-                                                          }),
-                                                      JsxRuntime.jsxs("button", {
-                                                            children: [
-                                                              JsxRuntime.jsx(LucideReact.Sun, {
-                                                                    size: 11
-                                                                  }),
-                                                              t`Weekend morns`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors",
-                                                            onClick: (function (param) {
-                                                                applyPreset("weekend-mornings");
-                                                              })
-                                                          }),
-                                                      JsxRuntime.jsxs("button", {
-                                                            children: [
-                                                              JsxRuntime.jsx(LucideReact.Trash2, {
-                                                                    className: "w-[11px] h-[11px]"
-                                                                  }),
-                                                              t`Clear`
-                                                            ],
-                                                            className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#2a2b30] hover:text-red-600 dark:hover:text-red-400 transition-colors",
-                                                            onClick: (function (param) {
-                                                                applyPreset("clear");
-                                                              })
-                                                          })
-                                                    ],
-                                                    className: "flex items-center gap-1.5 flex-wrap"
-                                                  })
-                                            ],
-                                            className: "flex flex-wrap items-center justify-between gap-3 mb-4"
-                                          }),
-                                      JsxRuntime.jsx("div", {
-                                            children: JsxRuntime.jsxs("div", {
-                                                  children: [
-                                                    JsxRuntime.jsxs("div", {
-                                                          children: [
-                                                            JsxRuntime.jsx("div", {
-                                                                  className: "h-14 border-b border-gray-200 dark:border-[#2a2b30]"
-                                                                }),
-                                                            JsxRuntime.jsx("div", {
-                                                                  children: axisHours.map(function (h, i) {
-                                                                        var topPct = (h - TimeWindowPicker.hourMin | 0) / TimeWindowPicker.hourRange * 100.0;
-                                                                        return JsxRuntime.jsx("div", {
-                                                                                    children: JsxRuntime.jsx("span", {
-                                                                                          children: TimeWindow.hourLabelIntl(intl, h),
-                                                                                          className: "font-mono text-[10px] text-gray-400 dark:text-gray-500"
-                                                                                        }),
-                                                                                    className: "absolute left-0 right-2 flex items-center justify-end",
-                                                                                    style: {
-                                                                                      top: topPct.toString() + "%",
-                                                                                      transform: i === 0 ? "translateY(0)" : (
-                                                                                          i === (axisHours.length - 1 | 0) ? "translateY(-100%)" : "translateY(-50%)"
-                                                                                        )
-                                                                                    }
-                                                                                  }, h.toString());
-                                                                      }),
-                                                                  className: "relative h-[600px]"
-                                                                })
-                                                          ],
-                                                          className: "w-12 md:w-14 flex-shrink-0 border-r border-gray-200 dark:border-[#2a2b30] bg-gray-50 dark:bg-[#1c1d21] sticky left-0 z-30 flex flex-col"
-                                                        }),
-                                                    JsxRuntime.jsx("div", {
-                                                          children: days.map(function (d, i) {
-                                                                return JsxRuntime.jsx(VerticalAvailabilityGrid$VerticalDayColumn, {
-                                                                            dayArrayIdx: i,
-                                                                            dayLabel: d.label,
-                                                                            dateLabel: d.dateLabel,
-                                                                            isWeekend: d.isWeekend,
-                                                                            isToday: d.isToday,
-                                                                            windows: windows[i],
-                                                                            existingEvents: Core__Option.getOr(Core__Option.flatMap(existingEvents, (function (dict) {
-                                                                                        return Js_dict.get(dict, d.isoDate);
-                                                                                      })), []),
-                                                                            demand: Core__Option.getOr(Core__Option.flatMap(demand, (function (dict) {
-                                                                                        return Js_dict.get(dict, d.isoDate);
-                                                                                      })), []),
-                                                                            courtAvailability: Core__Option.getOr(Core__Option.flatMap(courtAvailability, (function (dict) {
-                                                                                        return Js_dict.get(dict, d.isoDate);
-                                                                                      })), []),
-                                                                            onUpdate: (function (ws) {
-                                                                                setWindows(function (prev) {
-                                                                                      return prev.map(function (w, i$1) {
-                                                                                                  if (i$1 === i) {
-                                                                                                    return ws;
-                                                                                                  } else {
-                                                                                                    return w;
-                                                                                                  }
-                                                                                                });
-                                                                                    });
-                                                                              }),
-                                                                            onMoveDay: (function (windowId, targetDayArrayIdx, nw) {
-                                                                                setWindows(function (prev) {
-                                                                                      return prev.map(function (ws, i$1) {
-                                                                                                  if (i$1 === i) {
-                                                                                                    return ws.filter(function (w) {
-                                                                                                                return w.id !== windowId;
-                                                                                                              });
-                                                                                                  } else if (i$1 === targetDayArrayIdx) {
-                                                                                                    return Belt_Array.concat(ws, [nw]);
-                                                                                                  } else {
-                                                                                                    return ws;
-                                                                                                  }
-                                                                                                });
-                                                                                    });
-                                                                              }),
-                                                                            getTargetDayArrayIdx: getTargetDayArrayIdx,
-                                                                            getColTranslateX: getColTranslateX,
-                                                                            colRef: colTrackRefs[i]
-                                                                          }, d.dayIdx.toString());
-                                                              }),
-                                                          className: "flex-1 flex items-stretch"
-                                                        })
-                                                  ],
-                                                  className: "min-w-[700px] flex items-stretch"
-                                                }),
-                                            className: "border border-gray-200 dark:border-[#2a2b30] rounded-lg bg-white dark:bg-[#1e1f23] overflow-x-auto overflow-y-hidden"
-                                          }),
-                                      JsxRuntime.jsx("p", {
-                                            children: t`Tap empty time to add \xb7 drag to move \xb7 grab edges to resize`,
-                                            className: "text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-2 px-1"
+                                            className: "mb-6 border-b border-gray-200 pb-5 dark:border-[#34353a]"
                                           }),
                                       JsxRuntime.jsxs("section", {
                                             children: [
@@ -819,28 +638,261 @@ function VerticalAvailabilityGrid(props) {
                                                     children: [
                                                       JsxRuntime.jsxs("div", {
                                                             children: [
-                                                              JsxRuntime.jsx("h2", {
-                                                                    children: t`Your availability`,
-                                                                    className: "font-mono text-xs tracking-wider text-gray-400 dark:text-gray-500 uppercase"
+                                                              JsxRuntime.jsxs("div", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("span", {
+                                                                            children: "1",
+                                                                            className: "flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 font-mono text-[10px] font-bold text-white dark:bg-gray-100 dark:text-gray-950"
+                                                                          }),
+                                                                      JsxRuntime.jsx("h2", {
+                                                                            children: t`Choose when you want to play`,
+                                                                            className: "text-base font-semibold text-gray-900 dark:text-gray-100",
+                                                                            id: "court-times-heading"
+                                                                          })
+                                                                    ],
+                                                                    className: "flex items-center gap-2"
                                                                   }),
                                                               JsxRuntime.jsx("p", {
-                                                                    children: t`Courts are listed individually with their largest continuous openings.`,
-                                                                    className: "mt-1 text-[11px] text-gray-500 dark:text-gray-400"
+                                                                    children: t`Use a shortcut or draw a custom window. Cyan bands show how many courts are open.`,
+                                                                    className: "mt-1 pl-7 text-xs text-gray-500 dark:text-gray-400"
+                                                                  })
+                                                            ]
+                                                          }),
+                                                      JsxRuntime.jsxs("div", {
+                                                            children: [
+                                                              JsxRuntime.jsxs("button", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx(LucideReact.Moon, {
+                                                                            size: 11,
+                                                                            "aria-hidden": "true"
+                                                                          }),
+                                                                      t`Weekday eves`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]",
+                                                                    type: "button",
+                                                                    onClick: (function (param) {
+                                                                        applyPreset("weekday-evenings");
+                                                                      })
+                                                                  }),
+                                                              JsxRuntime.jsxs("button", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx(LucideReact.Sun, {
+                                                                            size: 11,
+                                                                            "aria-hidden": "true"
+                                                                          }),
+                                                                      t`Weekend morns`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]",
+                                                                    type: "button",
+                                                                    onClick: (function (param) {
+                                                                        applyPreset("weekend-mornings");
+                                                                      })
+                                                                  }),
+                                                              JsxRuntime.jsxs("button", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx(LucideReact.Trash2, {
+                                                                            className: "w-[11px] h-[11px]"
+                                                                          }),
+                                                                      t`Clear`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-gray-200 dark:border-[#3a3b40] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#2a2b30] hover:text-red-600 dark:hover:text-red-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#94c93a]",
+                                                                    type: "button",
+                                                                    onClick: (function (param) {
+                                                                        applyPreset("clear");
+                                                                      })
+                                                                  })
+                                                            ],
+                                                            className: "flex flex-wrap items-center gap-1.5"
+                                                          })
+                                                    ],
+                                                    className: "mb-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
+                                                  }),
+                                              JsxRuntime.jsxs("div", {
+                                                    children: [
+                                                      JsxRuntime.jsxs("div", {
+                                                            children: [
+                                                              JsxRuntime.jsxs("span", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("span", {
+                                                                            "aria-hidden": true,
+                                                                            className: "h-2.5 w-3.5 rounded-sm border border-[#a3d949] bg-[#bdf25d]"
+                                                                          }),
+                                                                      t`Your time`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1.5"
+                                                                  }),
+                                                              JsxRuntime.jsxs("span", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("svg", {
+                                                                            children: JsxRuntime.jsx("path", {
+                                                                                  d: "M1 14c6 0 8.5-.2 11-1 3.4-1.1 4.2-8.6 9.5-10.2 2.7-.8 6.4-.8 13.5-.8v13H1z",
+                                                                                  fill: "currentColor"
+                                                                                }),
+                                                                            "aria-hidden": true,
+                                                                            className: "h-4 w-9 text-cyan-500/45 dark:text-cyan-400/40",
+                                                                            viewBox: "0 0 36 16"
+                                                                          }),
+                                                                      t`Open courts · thickness = count`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1.5"
+                                                                  }),
+                                                              JsxRuntime.jsxs("span", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("span", {
+                                                                            "aria-hidden": true,
+                                                                            className: "user-event-block h-2.5 w-3.5 rounded-sm border"
+                                                                          }),
+                                                                      t`Your events`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1.5"
+                                                                  }),
+                                                              JsxRuntime.jsxs("span", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("span", {
+                                                                            "aria-hidden": true,
+                                                                            className: "h-2.5 w-3.5 rounded-sm border border-violet-400 bg-violet-200/70 dark:bg-violet-900/60"
+                                                                          }),
+                                                                      t`Player demand`
+                                                                    ],
+                                                                    className: "inline-flex items-center gap-1.5"
+                                                                  })
+                                                            ],
+                                                            className: "mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[9px] uppercase tracking-wider text-gray-500 dark:text-gray-400"
+                                                          }),
+                                                      JsxRuntime.jsx("div", {
+                                                            children: JsxRuntime.jsxs("div", {
+                                                                  children: [
+                                                                    JsxRuntime.jsxs("div", {
+                                                                          children: [
+                                                                            JsxRuntime.jsx("div", {
+                                                                                  className: "h-14 border-b border-gray-200 dark:border-[#2a2b30]"
+                                                                                }),
+                                                                            JsxRuntime.jsx("div", {
+                                                                                  children: axisHours.map(function (h, i) {
+                                                                                        var topPct = (h - TimeWindowPicker.hourMin | 0) / TimeWindowPicker.hourRange * 100.0;
+                                                                                        return JsxRuntime.jsx("div", {
+                                                                                                    children: JsxRuntime.jsx("span", {
+                                                                                                          children: TimeWindow.hourLabelIntl(intl, h),
+                                                                                                          className: "font-mono text-[10px] text-gray-400 dark:text-gray-500"
+                                                                                                        }),
+                                                                                                    className: "absolute left-0 right-2 flex items-center justify-end",
+                                                                                                    style: {
+                                                                                                      top: topPct.toString() + "%",
+                                                                                                      transform: i === 0 ? "translateY(0)" : (
+                                                                                                          i === (axisHours.length - 1 | 0) ? "translateY(-100%)" : "translateY(-50%)"
+                                                                                                        )
+                                                                                                    }
+                                                                                                  }, h.toString());
+                                                                                      }),
+                                                                                  className: "relative h-[600px]"
+                                                                                })
+                                                                          ],
+                                                                          className: "w-12 md:w-14 flex-shrink-0 border-r border-gray-200 dark:border-[#2a2b30] bg-gray-50 dark:bg-[#1c1d21] sticky left-0 z-30 flex flex-col"
+                                                                        }),
+                                                                    JsxRuntime.jsx("div", {
+                                                                          children: days.map(function (d, i) {
+                                                                                return JsxRuntime.jsx(VerticalAvailabilityGrid$VerticalDayColumn, {
+                                                                                            dayArrayIdx: i,
+                                                                                            dayLabel: d.label,
+                                                                                            dateLabel: d.dateLabel,
+                                                                                            isWeekend: d.isWeekend,
+                                                                                            isToday: d.isToday,
+                                                                                            windows: windows[i],
+                                                                                            existingEvents: Core__Option.getOr(Core__Option.flatMap(existingEvents, (function (dict) {
+                                                                                                        return Js_dict.get(dict, d.isoDate);
+                                                                                                      })), []),
+                                                                                            demand: Core__Option.getOr(Core__Option.flatMap(demand, (function (dict) {
+                                                                                                        return Js_dict.get(dict, d.isoDate);
+                                                                                                      })), []),
+                                                                                            courtAvailability: Core__Option.getOr(Core__Option.flatMap(courtAvailability, (function (dict) {
+                                                                                                        return Js_dict.get(dict, d.isoDate);
+                                                                                                      })), []),
+                                                                                            onUpdate: (function (ws) {
+                                                                                                setWindows(function (prev) {
+                                                                                                      return prev.map(function (w, i$1) {
+                                                                                                                  if (i$1 === i) {
+                                                                                                                    return ws;
+                                                                                                                  } else {
+                                                                                                                    return w;
+                                                                                                                  }
+                                                                                                                });
+                                                                                                    });
+                                                                                              }),
+                                                                                            onMoveDay: (function (windowId, targetDayArrayIdx, nw) {
+                                                                                                setWindows(function (prev) {
+                                                                                                      return prev.map(function (ws, i$1) {
+                                                                                                                  if (i$1 === i) {
+                                                                                                                    return ws.filter(function (w) {
+                                                                                                                                return w.id !== windowId;
+                                                                                                                              });
+                                                                                                                  } else if (i$1 === targetDayArrayIdx) {
+                                                                                                                    return Belt_Array.concat(ws, [nw]);
+                                                                                                                  } else {
+                                                                                                                    return ws;
+                                                                                                                  }
+                                                                                                                });
+                                                                                                    });
+                                                                                              }),
+                                                                                            getTargetDayArrayIdx: getTargetDayArrayIdx,
+                                                                                            getColTranslateX: getColTranslateX,
+                                                                                            colRef: colTrackRefs[i]
+                                                                                          }, d.dayIdx.toString());
+                                                                              }),
+                                                                          className: "flex-1 flex items-stretch"
+                                                                        })
+                                                                  ],
+                                                                  className: "min-w-[700px] flex items-stretch"
+                                                                }),
+                                                            className: "border border-gray-200 dark:border-[#2a2b30] rounded-lg bg-white dark:bg-[#1e1f23] overflow-x-auto overflow-y-hidden"
+                                                          }),
+                                                      JsxRuntime.jsx("p", {
+                                                            children: t`Tap empty time to add \xb7 drag to move \xb7 grab edges to resize`,
+                                                            className: "text-[11px] font-mono text-gray-400 dark:text-gray-500 mt-2 px-1"
+                                                          })
+                                                    ],
+                                                    className: "overflow-hidden rounded-lg border border-gray-200 bg-gray-50/60 p-3 dark:border-[#34353a] dark:bg-[#1e1f23]"
+                                                  })
+                                            ],
+                                            "aria-labelledby": "court-times-heading"
+                                          }),
+                                      JsxRuntime.jsxs("section", {
+                                            children: [
+                                              JsxRuntime.jsxs("div", {
+                                                    children: [
+                                                      JsxRuntime.jsxs("div", {
+                                                            children: [
+                                                              JsxRuntime.jsxs("div", {
+                                                                    children: [
+                                                                      JsxRuntime.jsx("span", {
+                                                                            children: "2",
+                                                                            className: "flex h-5 w-5 items-center justify-center rounded-full bg-cyan-600 font-mono text-[10px] font-bold text-white dark:bg-cyan-400 dark:text-gray-950"
+                                                                          }),
+                                                                      JsxRuntime.jsx("h2", {
+                                                                            children: t`Courts for your times`,
+                                                                            className: "text-lg font-semibold text-gray-900 dark:text-gray-100",
+                                                                            id: "courts-summary-heading"
+                                                                          })
+                                                                    ],
+                                                                    className: "flex items-center gap-2"
+                                                                  }),
+                                                              JsxRuntime.jsx("p", {
+                                                                    children: t`Results are grouped by day and include courts open for your complete window.`,
+                                                                    className: "mt-1 pl-7 text-xs text-gray-500 dark:text-gray-400"
                                                                   })
                                                             ]
                                                           }),
                                                       JsxRuntime.jsx("span", {
-                                                            children: totalHours.toString() + "h / 2 weeks",
-                                                            className: "font-mono text-[11px] text-gray-500 dark:text-gray-400 whitespace-nowrap"
+                                                            children: hoursSelectedText(totalHours),
+                                                            className: "whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 font-mono text-[10px] text-gray-500 dark:bg-[#2a2b30] dark:text-gray-400"
                                                           })
                                                     ],
-                                                    className: "flex items-start justify-between gap-3 mb-3"
+                                                    className: "mb-4 flex items-start justify-between gap-3"
                                                   }),
                                               windows.every(function (ws) {
                                                     return ws.length === 0;
                                                   }) ? JsxRuntime.jsx("div", {
-                                                      children: t`Add time windows above`,
-                                                      className: "text-center py-6 text-xs text-gray-400 dark:text-gray-500 font-mono"
+                                                      children: t`Pick times above to see open courts`,
+                                                      className: "rounded-lg border border-dashed border-gray-300 py-8 text-center font-mono text-xs text-gray-400 dark:border-[#3a3b40] dark:text-gray-500"
                                                     }) : JsxRuntime.jsx("div", {
                                                       children: days.map(function (d, i) {
                                                             var ws = windows[i].toSorted(function (a, b) {
@@ -882,7 +934,8 @@ function VerticalAvailabilityGrid(props) {
                                                                           qualifyingCourts.length > 0 ? JsxRuntime.jsx("div", {
                                                                                   children: JsxRuntime.jsx(CourtAvailabilityGroups.make, {
                                                                                         courtAvailability: qualifyingCourts,
-                                                                                        title: t`Courts and openings covering your full window`,
+                                                                                        title: t`Available courts`,
+                                                                                        defaultExpanded: true,
                                                                                         createEvent: {
                                                                                           localDate: d.isoDate
                                                                                         }
@@ -896,7 +949,8 @@ function VerticalAvailabilityGrid(props) {
                                                       className: "space-y-3"
                                                     })
                                             ],
-                                            className: "mt-6 border border-gray-200 dark:border-[#2a2b30] rounded-lg p-4 bg-white dark:bg-[#1e1f23]"
+                                            "aria-labelledby": "courts-summary-heading",
+                                            className: "mt-8 border-t border-gray-200 pt-6 dark:border-[#34353a]"
                                           }),
                                       JsxRuntime.jsxs("div", {
                                             children: [
@@ -915,7 +969,7 @@ function VerticalAvailabilityGrid(props) {
                                                                     className: "text-sm font-medium text-gray-900 dark:text-gray-100"
                                                                   }),
                                                               JsxRuntime.jsx("div", {
-                                                                    children: t`Let hosts schedule events when most of you are free`,
+                                                                    children: t`Let hosts book courts when most of you are free`,
                                                                     className: "text-[11px] text-gray-500 dark:text-gray-400"
                                                                   })
                                                             ],
@@ -963,6 +1017,7 @@ export {
   defaultDurationGrid ,
   VerticalWindowChip ,
   VerticalDayColumn ,
+  hoursSelectedText ,
   make ,
 }
 /*  Not a pure module */

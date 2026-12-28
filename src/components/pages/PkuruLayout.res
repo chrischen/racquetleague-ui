@@ -203,6 +203,19 @@ module SidebarContent = {
                             href={base ++ "/clubs"}
                             onClick=onNavigate
                           />
+                          // The play queues are pickleball's, as availability is.
+                          {isLoggedIn && sport.hasAvailability
+                            ? <SidebarItem
+                                icon={<Lucide.Swords
+                                  className={"h-4 w-4 " ++
+                                  iconClass(path == base ++ "/matchmaking")}
+                                />}
+                                label={ts`Matchmaking`}
+                                active={path == base ++ "/matchmaking"}
+                                href={base ++ "/matchmaking"}
+                                onClick=onNavigate
+                              />
+                            : React.null}
                           {isLoggedIn && sport.hasAvailability
                             ? <SidebarItem
                                 icon={<Lucide.CalendarRange
@@ -211,7 +224,7 @@ module SidebarContent = {
                                     leaf(base ++ "/availability", "/availability"),
                                   )}
                                 />}
-                                label={ts`Availability`}
+                                label={ts`Courts`}
                                 active={leaf(base ++ "/availability", "/availability")}
                                 href={base ++ "/availability"}
                                 onClick=onNavigate

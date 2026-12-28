@@ -406,13 +406,11 @@ let make = (
         </span>
         {join}
       </>
-      // On the venue's own page the queue is the card above.
-      pathname->String.endsWith("/locations/" ++ venue.id)
-        ? <a key=venue.id href="#play-queue" className={"group/queue " ++ className}> {body} </a>
-        : <LangProvider.Router.Link
-            key=venue.id to={"/locations/" ++ venue.id ++ "#play-queue"} className={"group/queue " ++ className}>
-            {body}
-          </LangProvider.Router.Link>
+      // The venue's queues are on the Matchmaking page.
+      <LangProvider.Router.Link
+        key=venue.id to={MatchmakingLink.venuePath(venue.id)} className={"group/queue " ++ className}>
+        {body}
+      </LangProvider.Router.Link>
     })
     ->React.array
   }

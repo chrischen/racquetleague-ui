@@ -4,10 +4,16 @@ open LangProvider.Router
 /* The play queues, as a card. Joining is three steps down the card: choose
    Competitive or Practice, say when you can play and with whom, join.
 
-   A queue belongs to a venue, not to a club: anyone signed in can queue
-   where they play, whichever clubs they are in. The card takes the venue it
-   was opened from and shows that venue's queues; a venue with none shows
-   nothing. Only the top of `make` knows where the queues come from.
+   A queue belongs to a place, not to a club: anyone signed in can queue
+   where they play, whichever clubs they are in. The card takes a venue and
+   shows that venue's queues (a venue with none shows nothing), or a region
+   and shows the region's own: whoever joins those plays at any of its
+   venues, with players who queued at one or on an event that is open there.
+
+   Either way the queue looks for a game with room for the whole party: an
+   event anyone can join that fits (the party goes on it as anyone joining
+   would: on its pending list when it is to be paid for), or others in the
+   queue, for whom an event is made. Only the top of `make` knows where the queues come from.
    Everything below it works on a queue by its id (reading it again, finding
    who can be added to a party), so a queue reached another way (a region's,
    say) would only change the top.
@@ -23,15 +29,14 @@ open LangProvider.Router
    waiting, the card showing the event and who is on it, while the queue adds
    players until there are four.
 
-   When: by default no time in particular ("Anytime"). The queue then
-   matches players first: with others who have a time, the event is at
-   theirs; among players with none, it is made with a date still to settle
-   between them. A player can instead hold their game to times, today or
-   tomorrow, which is their availability (the same hours the availability
-   pages keep): by taking up a time someone already in the queue has (one
-   tap), or by setting their own with the picker (a court they booked, say).
-   Players with times are only put together where their hours share some.
-   While they wait they can change between the two, keeping their place.
+   When: the venue's week ahead, a day at a time, and on each day three
+   times of day (morning, afternoon, evening). Those are the only choices,
+   so players who tick one have ticked the same hours. A player ticks every
+   time they could play and gets one game, with others who ticked the same
+   one. Each time shows how many of the queue's players have it, and is
+   coloured by how busy it is. What they tick is kept as their availability
+   (the same hours the availability pages keep), and while they wait they
+   can tick and untick, keeping their place.
 
    While the viewer waits the card asks the server again every few seconds: a
    match is made by whoever joins next, or by the queue's time limit, not by
@@ -39,6 +44,15 @@ open LangProvider.Router
 
 module LocationFragment = %relay(`
   fragment PlayQueueCard_location on Location {
+    id
+    playQueue { ...PlayQueueCard_queue }
+    practiceQueue { ...PlayQueueCard_queue }
+  }
+`)
+
+/* A region's own queues: for playing at any of its venues. */
+module RegionFragment = %relay(`
+  fragment PlayQueueCard_region on PlayQueueRegion {
     id
     playQueue { ...PlayQueueCard_queue }
     practiceQueue { ...PlayQueueCard_queue }
@@ -60,8 +74,6 @@ module QueueFragment = %relay(`
       queuedAt
       categories
       dupr
-      anytime
-      windows { startDate endDate }
       availability { localDate intervals { startHour endHour } }
       players { id lineUsername picture }
       event {
@@ -414,11 +426,11 @@ let partyOfText = (n: int): string => {
 }
 let competitiveBlurb = (): string => {
   let ts = Lingui.UtilString.t
-  ts`Rated doubles with players near your level. An event is created for the four of you at a time you can all play.`
+  ts`Rated doubles with players near your level. You're put on an open event that fits, or one is created for four of you, at a time you picked.`
 }
 let practiceBlurb = (): string => {
   let ts = Lingui.UtilString.t
-  ts`Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four.`
+  ts`Unrated play and drilling. You're put on an open event that fits, or one is created as soon as two of you can play at the same time and filled to four.`
 }
 
 let two = (n: int): string => n->Int.toString->String.padStart(2, "0")
@@ -439,39 +451,68 @@ let whenText = (~now: float, startDate: Date.t, endDate: Date.t): string => {
   day ++ " · " ++ clock(startDate) ++ "–" ++ clock(endDate)
 }
 
-/* The queue's two days, on the venue's calendar (`PlayQueue.dates`). */
-type day = Today | Tomorrow
-let dayKey = (day: day) => day == Today ? "today" : "tomorrow"
-
-/* A time someone in the queue can play: a date, whole hours, and how many
-   players have said exactly it. */
-type slot = {
-  date: string,
-  startHour: int,
-  endHour: int,
-  players: int,
+/* The times of day a player queues for, on the venue's clock: the only
+   choices there are, so that those who tick one have ticked the same. */
+type part = {id: string, startHour: int, endHour: int}
+let parts: array<part> = [
+  {id: "morning", startHour: 9, endHour: 12},
+  {id: "afternoon", startHour: 13, endHour: 17},
+  {id: "evening", startHour: 18, endHour: 22},
+]
+let partLabel = (p: part): string => {
+  let ts = Lingui.UtilString.t
+  switch p.id {
+  | "morning" => ts`Morning`
+  | "afternoon" => ts`Afternoon`
+  | _ => ts`Evening`
+  }
 }
-let slotKey = (s: slot) => s.date ++ "-" ++ s.startHour->Int.toString ++ "-" ++ s.endHour->Int.toString
-let slotHours = (s: slot): string =>
-  TimeWindow.hourLabel(s.startHour->Float.fromInt) ++ "–" ++ TimeWindow.hourLabel(s.endHour->Float.fromInt)
-let sameHours = (w: TimeWindow.playIntent, s: slot) =>
-  w.start == s.startHour->Float.fromInt && w.end == s.endHour->Float.fromInt
-let slotPlayersText = (n: int): string => {
+let partHours = (p: part): string =>
+  TimeWindow.hourLabel(p.startHour->Float.fromInt) ++ "–" ++ TimeWindow.hourLabel(p.endHour->Float.fromInt)
+/* A time of day on a date (YYYY-MM-DD), as one string. */
+let pickKey = (date: string, p: part): string => date ++ "|" ++ p.id
+/* Hours (start, end) put someone in a time of day when they cover a game's
+   length of it: the hour a game leaves over of a morning does not. */
+let gameHours = 2
+let within = (p: part, hours: array<(int, int)>): bool =>
+  hours->Array.some(((startHour, endHour)) =>
+    Math.Int.min(p.endHour, endHour) - Math.Int.max(p.startHour, startHour) >= gameHours
+  )
+let playersText = (n: int): string => {
   let ts = Lingui.UtilString.t
   let count = n->Int.toString
   n == 1 ? ts`1 player` : ts`${count} players`
 }
-/* The most stretches a day takes. */
-let maxWindows = 3
 
 /* The hour it is now, on the viewer's clock. */
 let hourNow = (): float => {
   let d = Date.make()
   Float.fromInt(d->Date.getHours) +. Float.fromInt(d->Date.getMinutes) /. 60.
 }
-/* Whether enough of a stretch of today is still ahead to play in: the
+/* Whether enough of a time of day is still ahead today to play in: the
    server's rule (half an hour), so the card can say so before it is asked. */
-let liveToday = (w: TimeWindow.playIntent): bool => w.end -. Math.max(w.start, hourNow()) >= 0.5
+let stillAhead = (p: part): bool =>
+  Float.fromInt(p.endHour) -. Math.max(Float.fromInt(p.startHour), hourNow()) >= 0.5
+
+/* How busy a time is, as a colour over its card: nothing for nobody, then
+   from a cool green through amber to a hot red as it nears `busiest`, and
+   stronger with it. */
+let heatStyle = (~players: int, ~busiest: int): option<ReactDOM.Style.t> =>
+  if players <= 0 {
+    None
+  } else {
+    let heat = Math.min(1., players->Int.toFloat /. Math.Int.max(busiest, 1)->Int.toFloat)
+    let hue = (205. -. 190. *. heat)->Float.toFixed(~digits=0)
+    let deep = (175. -. 190. *. heat)->Float.toFixed(~digits=0)
+    let strong = (0.22 +. 0.5 *. heat)->Float.toFixed(~digits=2)
+    let faint = (0.08 +. 0.2 *. heat)->Float.toFixed(~digits=2)
+    Some(
+      ReactDOM.Style.make(
+        ~backgroundImage=`linear-gradient(135deg, hsla(${hue}, 85%, 50%, ${strong}), hsla(${deep}, 90%, 40%, ${faint}))`,
+        (),
+      ),
+    )
+  }
 
 module Step = {
   @react.component
@@ -553,12 +594,15 @@ module QueueChoice = {
 @react.component
 let make = (
   /* The venue the card was opened from: its queues are the ones shown. */
-  ~location: option<RescriptRelay.fragmentRefs<[> #PlayQueueCard_location]>>,
+  ~location: RescriptRelay.fragmentRefs<[> #PlayQueueCard_location]>=?,
+  /* Or the region: its own queues, for playing at any of its venues. */
+  ~region: RescriptRelay.fragmentRefs<[> #PlayQueueCard_region]>=?,
   ~viewer: option<RescriptRelay.fragmentRefs<[> #PlayQueueCard_viewer]>>,
 ) => {
   open Lingui.Util
   let ts = Lingui.UtilString.t
   let location = LocationFragment.useOpt(location)
+  let region = RegionFragment.useOpt(region)
   let viewer = ViewerFragment.useOpt(viewer)
   let environment = RescriptRelay.useEnvironmentFromContext()
   let navigate = LangProvider.Router.useNavigate()
@@ -570,41 +614,38 @@ let make = (
   // Where the queues come from: the venue's. This is the only place that
   // knows; a queue reached another way would be read here.
   let competitive = QueueFragment.useOpt(
-    location->Option.flatMap(l => l.playQueue)->Option.map(q => q.fragmentRefs),
+    switch region {
+    | Some(r) => r.playQueue->Option.map(q => q.fragmentRefs)
+    | None => location->Option.flatMap(l => l.playQueue)->Option.map(q => q.fragmentRefs)
+    },
   )
   let practice = QueueFragment.useOpt(
-    location->Option.flatMap(l => l.practiceQueue)->Option.map(q => q.fragmentRefs),
+    switch region {
+    | Some(r) => r.practiceQueue->Option.map(q => q.fragmentRefs)
+    | None => location->Option.flatMap(l => l.practiceQueue)->Option.map(q => q.fragmentRefs)
+    },
   )
+  let anywhere = region->Option.isSome
   // Both of an owner's queues play at one venue, so they share their days and
   // the viewer's availability on them.
   let anyQueue = competitive->Option.orElse(practice)
   let dates = anyQueue->Option.map(q => q.dates)->Option.getOr([])
-  let dateOf = (day: day): option<string> => dates->Array.get(day == Today ? 0 : 1)
-  let dayOf = (date: string): option<day> =>
-    dateOf(Today) == Some(date) ? Some(Today) : dateOf(Tomorrow) == Some(date) ? Some(Tomorrow) : None
+  let today = dates->Array.get(0)
 
   let (dupr, setDupr) = React.useState(() => false)
-  // When: no time in particular unless they pick one.
-  let (anytime, setAnytime) = React.useState(() => true)
-  // The times, for when they do: the player's availability on the queue's
-  // two days. It starts as what they already have; a day that is not ticked
-  // is sent as empty.
-  let stored = (day: day): array<TimeWindow.playIntent> =>
+  // When: the times of day they tick, each as `pickKey`. It starts as what
+  // their availability already says for the queue's days.
+  let (picked, setPicked) = React.useState((): array<string> =>
     anyQueue
     ->Option.map(q => q.viewerAvailability)
     ->Option.getOr([])
-    ->Array.filter(d => Some(d.localDate) == dateOf(day))
-    ->Array.flatMap(d => d.intervals)
-    ->Array.map((i): TimeWindow.playIntent => {
-      id: TimeWindowPicker.wid(),
-      start: i.startHour->Float.fromInt,
-      end: i.endHour->Float.fromInt,
+    ->Array.flatMap(d => {
+      let hours = d.intervals->Array.map(i => (i.startHour, i.endHour))
+      parts->Array.filter(p => within(p, hours))->Array.map(p => pickKey(d.localDate, p))
     })
-  let (days, setDays) = React.useState((): array<day> =>
-    [Today, Tomorrow]->Array.filter(day => stored(day)->Array.length > 0)
   )
-  let (todayWindow, setTodayWindow) = React.useState(() => stored(Today))
-  let (tomorrowWindow, setTomorrowWindow) = React.useState(() => stored(Tomorrow))
+  // The day whose times are shown: the first, until they choose another.
+  let (shownDate, setShownDate) = React.useState((): option<string> => None)
   let (partners, setPartners) = React.useState((): array<partner> => [])
   let (adding, setAdding) = React.useState(() => false)
   let (error, setError) = React.useState((): option<string> => None)
@@ -699,117 +740,61 @@ let make = (
     ->Option.map(q => q.tickets->Array.reduce(0, (n, ticket) => n + ticket.players->Array.length))
     ->Option.getOr(0)
 
-  let windowsOf = (day: day): array<TimeWindow.playIntent> =>
-    day == Today ? todayWindow : tomorrowWindow
-  let setWindows = (day: day, next: array<TimeWindow.playIntent>) =>
-    day == Today ? setTodayWindow(_ => next) : setTomorrowWindow(_ => next)
-  let ticked = (day: day) => days->Array.includes(day)
-  // Picking any time is choosing times over "Anytime".
-  let tick = (day: day) => {
-    setAnytime(_ => false)
-    setDays(current => current->Array.includes(day) ? current : Array.concat(current, [day]))
-  }
-  // A stretch of today that starts no earlier than the next hour.
-  let fromNow = (): TimeWindow.playIntent => {
-    let start = Math.min(23., Math.max(7., Math.ceil(hourNow())))
-    {id: TimeWindowPicker.wid(), start, end: Math.min(24., start +. 3.)}
-  }
-  let toggleDay = (day: day) => {
+  // A time of day that can still be played in: any on a later day, today's
+  // while enough of it is left.
+  let ahead = (date: string, p: part): bool => Some(date) != today || stillAhead(p)
+  let isPicked = (date: string, p: part): bool =>
+    picked->Array.includes(pickKey(date, p)) && ahead(date, p)
+  let togglePick = (date: string, p: part) => {
     setError(_ => None)
-    if ticked(day) {
-      setDays(current => current->Array.filter(d => d != day))
-    } else {
-      // A day is ticked with a stretch to adjust: today's from now on.
-      let live = windowsOf(day)->Array.filter(w => day == Tomorrow || liveToday(w))
-      if live->Array.length == 0 {
-        setWindows(day, [day == Today ? fromNow() : TimeWindowPicker.defaultIntent()])
-      }
-      tick(day)
-    }
-  }
-  // Whether the member has taken up a time someone in the queue has.
-  let taken = (slot: slot): bool =>
-    switch dayOf(slot.date) {
-    | Some(day) => !anytime && ticked(day) && windowsOf(day)->Array.some(w => sameHours(w, slot))
-    | None => false
-    }
-  let toggleSlot = (slot: slot) =>
-    switch dayOf(slot.date) {
-    | None => ()
-    | Some(day) =>
-      setError(_ => None)
-      if taken(slot) {
-        let rest = windowsOf(day)->Array.filter(w => !sameHours(w, slot))
-        setWindows(day, rest)
-        if rest->Array.length == 0 {
-          setDays(current => current->Array.filter(d => d != day))
-        }
-      } else {
-        let mine: TimeWindow.playIntent = {
-          id: TimeWindowPicker.wid(),
-          start: slot.startHour->Float.fromInt,
-          end: slot.endHour->Float.fromInt,
-        }
-        // Theirs replaces what was only a day never ticked; it joins the rest.
-        setWindows(day, ticked(day) ? Array.concat(windowsOf(day), [mine]) : [mine])
-        tick(day)
-      }
-    }
-  let chosenDays = [Today, Tomorrow]->Array.filter(d => ticked(d) && windowsOf(d)->Array.length > 0)
-  let todayPassed = ticked(Today) && !(windowsOf(Today)->Array.some(liveToday))
-  let timeReady =
-    anytime || chosenDays->Array.some(day => day == Tomorrow || windowsOf(day)->Array.some(liveToday))
-  // The form as the days of availability a join sends: both of the queue's
-  // days, one that is not ticked as empty, so that what is stored is what is
-  // shown.
-  let daysInput = (): array<RelaySchemaAssets_graphql.input_AvailabilityDayInput> =>
-    [Today, Tomorrow]->Array.filterMap(day =>
-      dateOf(day)->Option.map((localDate): RelaySchemaAssets_graphql.input_AvailabilityDayInput => {
-        localDate,
-        intervals: ticked(day)
-          ? windowsOf(day)->Array.map((w): RelaySchemaAssets_graphql.input_IntervalInput => {
-              startHour: w.start->Float.toInt,
-              endHour: w.end->Float.toInt,
-            })
-          : [],
-      })
+    let key = pickKey(date, p)
+    setPicked(current =>
+      current->Array.includes(key) ? current->Array.filter(k => k != key) : Array.concat(current, [key])
     )
-  // The times those waiting in a queue have, soonest first; the same hours
-  // said by several are one. Not the viewer's own.
-  let slotsOf = (queue: QueueFragment.Types.fragment, ~me: string): array<slot> => {
-    let found: array<slot> = []
-    queue.tickets
-    ->Array.filter(ticket => !(ticket.players->Array.some(p => p.id == me)))
-    ->Array.forEach(ticket =>
-      ticket.availability->Array.forEach(d =>
-        d.intervals->Array.forEach(i => {
-          let players = ticket.players->Array.length
-          switch found->Array.findIndex(
-            s => s.date == d.localDate && s.startHour == i.startHour && s.endHour == i.endHour,
-          ) {
-          | -1 =>
-            found->Array.push({date: d.localDate, startHour: i.startHour, endHour: i.endHour, players})
-          | at =>
-            let seen = found->Array.getUnsafe(at)
-            found[at] = {...seen, players: seen.players + players}
-          }
-        })
+  }
+  let timeReady = dates->Array.some(date => parts->Array.some(p => isPicked(date, p)))
+  // Times of day as the days of availability the server takes: every one of
+  // the queue's days, one with nothing ticked as empty, so that what is
+  // stored is what is shown.
+  let daysInput = (on: (string, part) => bool): array<
+    RelaySchemaAssets_graphql.input_AvailabilityDayInput,
+  > =>
+    dates->Array.map((localDate): RelaySchemaAssets_graphql.input_AvailabilityDayInput => {
+      localDate,
+      intervals: parts
+      ->Array.filter(p => on(localDate, p))
+      ->Array.map((p): RelaySchemaAssets_graphql.input_IntervalInput => {
+        startHour: p.startHour,
+        endHour: p.endHour,
+      }),
+    })
+  // How many of a queue's players can play at a time of day.
+  let playersAt = (queue: QueueFragment.Types.fragment, date: string, p: part): int =>
+    queue.tickets->Array.reduce(0, (n, ticket) =>
+      ticket.availability->Array.some(d =>
+        d.localDate == date && within(p, d.intervals->Array.map(i => (i.startHour, i.endHour)))
       )
+        ? n + ticket.players->Array.length
+        : n
     )
-    found->Array.toSorted((a, b) =>
-      a.date != b.date
-        ? String.compare(a.date, b.date)
-        : a.startHour != b.startHour
-        ? Int.compare(a.startHour, b.startHour)
-        : Int.compare(a.endHour, b.endHour)
+  // A date on the venue's calendar, read as a day on the viewer's own.
+  let dayOf = (date: string): Date.t => Date.fromString(date ++ "T00:00:00")
+  let dateLabel = (date: string): string =>
+    Some(date) == today
+      ? ts`Today`
+      : Some(date) == dates->Array.get(1)
+      ? ts`Tomorrow`
+      : dayOf(date)->Date.toLocaleDateStringWithLocaleAndOptions(
+          "default",
+          {weekday: #short, month: #short, day: #numeric},
+        )
+  // The times that are on, soonest first, each with what to call it.
+  let timesOf = (on: (string, part) => bool): array<(string, string)> =>
+    dates->Array.flatMap(date =>
+      parts
+      ->Array.filter(p => on(date, p))
+      ->Array.map(p => (pickKey(date, p), dateLabel(date) ++ " · " ++ partLabel(p) ++ " " ++ partHours(p)))
     )
-  }
-  let dayLabel = (date: string): string =>
-    switch dayOf(date) {
-    | Some(Today) => ts`Today`
-    | Some(Tomorrow) => ts`Tomorrow`
-    | None => date
-    }
 
   // Anyone signed in may use a venue's queues; the server decides.
   switch (competitive->Option.orElse(practice), viewer->Option.flatMap(v => v.user)) {
@@ -841,8 +826,7 @@ let make = (
             categories: [Open],
             dupr: !queue.practice && dupr && duprReady,
             partnerIds: partners->Array.map(p => p.id),
-            anytime,
-            days: ?(anytime ? None : Some(daysInput())),
+            days: daysInput(isPicked),
           },
         },
         ~onCompleted=({joinPlayQueue}, _) =>
@@ -860,27 +844,12 @@ let make = (
       )->RescriptRelay.Disposable.ignore
     }
 
-    // While waiting: the viewer's hours on one day, set to what `change`
-    // makes of those they have. Their place in the queue is kept.
-    let setDay = (
-      queue: QueueFragment.Types.fragment,
-      mine: QueueFragment.Types.fragment_viewerTicket,
-      ~date: string,
-      change: array<RelaySchemaAssets_graphql.input_IntervalInput> => array<
-        RelaySchemaAssets_graphql.input_IntervalInput,
-      >,
-    ) => {
+    // While waiting: the viewer's times, set to those that are `on`. Their
+    // place in the queue is kept.
+    let setTimes = (queue: QueueFragment.Types.fragment, on: (string, part) => bool) => {
       setError(_ => None)
-      let own =
-        mine.availability
-        ->Array.filter(d => d.localDate == date)
-        ->Array.flatMap(d => d.intervals)
-        ->Array.map((i): RelaySchemaAssets_graphql.input_IntervalInput => {
-          startHour: i.startHour,
-          endHour: i.endHour,
-        })
       commitTimes(
-        ~variables={input: {queueId: queue.id, days: [{localDate: date, intervals: change(own)}]}},
+        ~variables={input: {queueId: queue.id, days: daysInput(on)}},
         ~onCompleted=({setPlayQueueAvailability: r}, _) =>
           switch (r.errors->Option.flatMap(e => e->Array.get(0)), r.event) {
           | (Some(e), _) => setError(_ => Some(errorCopy(e.message)))
@@ -890,30 +859,6 @@ let make = (
         ~onError=_ => setError(_ => Some(errorCopy(""))),
       )->RescriptRelay.Disposable.ignore
     }
-    // No time in particular after all: the ticket stops going by their hours.
-    let playAnytime = (queue: QueueFragment.Types.fragment) => {
-      setError(_ => None)
-      commitTimes(
-        ~variables={input: {queueId: queue.id, anytime: true}},
-        ~onCompleted=({setPlayQueueAvailability: r}, _) =>
-          switch (r.errors->Option.flatMap(e => e->Array.get(0)), r.event) {
-          | (Some(e), _) => setError(_ => Some(errorCopy(e.message)))
-          | (None, Some(event)) if !queue.practice => navigate("/events/" ++ event.id, None)
-          | (None, _) => setNow(_ => Date.now())
-          },
-        ~onError=_ => setError(_ => Some(errorCopy(""))),
-      )->RescriptRelay.Disposable.ignore
-    }
-    // Also play at a time someone else has: added to the viewer's own.
-    let alsoPlay = (queue, mine, slot: slot) =>
-      setDay(queue, mine, ~date=slot.date, own =>
-        Array.concat(own, [{startHour: slot.startHour, endHour: slot.endHour}])
-      )
-    // No longer play at one of their own times.
-    let dropTime = (queue, mine, slot: slot) =>
-      setDay(queue, mine, ~date=slot.date, own =>
-        own->Array.filter(i => !(i.startHour == slot.startHour && i.endHour == slot.endHour))
-      )
 
     let leave = (queue: QueueFragment.Types.fragment) => {
       setError(_ => None)
@@ -929,99 +874,128 @@ let make = (
       )->RescriptRelay.Disposable.ignore
     }
 
-    let presets: array<TimeWindowPicker.preset> = [
-      {id: "anytime", label: ts`All day`, start: 7.0, end: 23.0},
-      {id: "morning", label: ts`Morning`, start: 7.0, end: 12.0},
-      {id: "afternoon", label: ts`Afternoon`, start: 13.0, end: 16.0},
-      {id: "evening", label: ts`Evening`, start: 19.0, end: 22.0},
-    ]
-
-    let dayRow = (day: day, accent: accent) => {
-      let selected = ticked(day)
-      let intents = windowsOf(day)
-      // The venue's date, read as a day on the viewer's own calendar.
-      let date = switch dateOf(day) {
-      | Some(localDate) => Date.fromString(localDate ++ "T00:00:00")
-      | None => Date.fromTime(Date.now() +. (day == Today ? 0. : 86400000.))
+    // When: a day of the queue's week, then that day's three times of day,
+    // each a card to tick. `cols` is how the cards sit side by side.
+    let slotPicker = (
+      ~queue: QueueFragment.Types.fragment,
+      ~accent: accent,
+      ~on: (string, part) => bool,
+      ~toggle: (string, part) => unit,
+      ~busy: bool,
+      ~cols: string,
+    ) => {
+      let shown = switch shownDate {
+      | Some(date) if dates->Array.includes(date) => date
+      | _ => today->Option.getOr("")
       }
-      <div
-        key={dayKey(day)}
-        className={"overflow-hidden rounded-lg border transition-colors " ++ (
-          selected ? accent.border ++ " " ++ accent.tint : "border-gray-700 bg-[#0d1116]"
-        )}>
-        <button
-          type_="button"
-          ariaPressed={selected ? #"true" : #"false"}
-          onClick={_ => toggleDay(day)}
-          className="flex w-full min-w-0 items-center gap-3 px-3 py-3 text-left text-gray-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white">
-          <span
-            className={"flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " ++ (
-              selected ? accent.border ++ " " ++ accent.bg ++ " text-gray-950" : "border-gray-600 bg-gray-900"
-            )}
-            ariaHidden=true>
-            {selected ? <Lucide.Check size=12 /> : React.null}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-bold">
-              {day == Today ? t`Today` : t`Tomorrow`}
-            </span>
-            <span className="mt-0.5 block font-mono text-[10px] text-gray-500">
-              {date
-              ->Date.toLocaleDateStringWithLocaleAndOptions("default", {month: #short, day: #numeric})
-              ->React.string}
-            </span>
-          </span>
-          <span className="font-mono text-[9px] uppercase text-gray-500">
-            {selected ? t`Time set below` : t`Add time`}
-          </span>
-        </button>
-        {selected
-          ? <div className="dark border-t border-gray-800 bg-[#0d1116] px-3 pb-3 pt-2.5">
-              <div className="mb-2.5 flex flex-wrap gap-1.5">
-                {presets
-                ->Array.map(p => {
-                  let active = TimeWindowPicker.matchPreset(intents) == Some(p.id)
-                  <button
-                    key=p.id
-                    type_="button"
-                    onClick={_ =>
-                      setWindows(day, [{id: TimeWindowPicker.wid(), start: p.start, end: p.end}])}
-                    className={"inline-flex items-baseline gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " ++ (
-                      active
-                        ? accent.bg ++ " " ++ accent.border ++ " text-gray-950"
-                        : "border-gray-700 bg-[#11151b] text-gray-300 hover:border-gray-500 hover:text-white"
-                    )}>
-                    <span> {p.label->React.string} </span>
-                    <span className="font-mono text-[10px] opacity-70">
-                      {(TimeWindow.hourLabel(p.start) ++ "–" ++ TimeWindow.hourLabel(p.end))
-                        ->React.string}
-                    </span>
-                  </button>
-                })
-                ->React.array}
-              </div>
-              <TimeWindowPicker
-                intents
-                onChange={next => setWindows(day, next->Array.slice(~start=0, ~end=maxWindows))}
-                maxIntents=maxWindows
-                emptyLabel={ts`Choose a time`}
-              />
-              {intents->Array.length > 0
-                ? <p className="mt-2 font-mono text-[10px] font-semibold text-gray-300">
-                    {intents
-                    ->Array.toSorted((a, b) => Float.compare(a.start, b.start))
-                    ->Array.map(w => TimeWindow.hourLabel(w.start) ++ "–" ++ TimeWindow.hourLabel(w.end))
-                    ->Array.join(" · ")
-                    ->React.string}
-                  </p>
+      // What a card's colour is measured against: the week's busiest time,
+      // and no fewer than the four a game takes.
+      let busiest = dates->Array.reduce(4, (most, date) =>
+        parts->Array.reduce(most, (most, p) => Math.Int.max(most, playersAt(queue, date, p)))
+      )
+      <div className="mt-3">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1.5" role="tablist">
+          {dates
+          ->Array.map(date => {
+            let selected = date == shown
+            let day = dayOf(date)
+            let mine = parts->Array.some(p => on(date, p))
+            let players = parts->Array.reduce(0, (most, p) => Math.Int.max(most, playersAt(queue, date, p)))
+            <button
+              key=date
+              type_="button"
+              role="tab"
+              ariaSelected=selected
+              onClick={_ => setShownDate(_ => Some(date))}
+              className={"relative flex min-w-0 flex-col items-center rounded-lg border px-0.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " ++ (
+                selected
+                  ? accent.border ++ " " ++ accent.tint ++ " text-white"
+                  : "border-gray-700 bg-[#0d1116] text-gray-400 hover:border-gray-500 hover:text-white"
+              )}>
+              <span className="w-full truncate text-center font-mono text-[9px] font-bold uppercase">
+                {(
+                  Some(date) == today
+                    ? ts`Today`
+                    : day->Date.toLocaleDateStringWithLocaleAndOptions("default", {weekday: #short})
+                )->React.string}
+              </span>
+              <span className="mt-0.5 text-base font-extrabold leading-none">
+                {day->Date.getDate->Int.toString->React.string}
+              </span>
+              <span className="mt-1.5 flex h-3 items-center gap-0.5 font-mono text-[9px] text-gray-400">
+                {players > 0
+                  ? <>
+                      <Lucide.Users size=9 \"aria-hidden"="true" />
+                      {players->Int.toString->React.string}
+                    </>
+                  : React.null}
+              </span>
+              {mine
+                ? <span
+                    className={"absolute right-1 top-1 h-1.5 w-1.5 rounded-full " ++ accent.bg}
+                    ariaHidden=true
+                  />
                 : React.null}
-              {day == Today && todayPassed
-                ? <p className="mt-1.5 text-xs font-medium text-amber-300">
-                    {t`That time has already passed. Choose a later one.`}
-                  </p>
-                : React.null}
-            </div>
-          : React.null}
+            </button>
+          })
+          ->React.array}
+        </div>
+        <div className={"mt-3 grid gap-3 " ++ cols}>
+          {parts
+          ->Array.map(p => {
+            let open_ = ahead(shown, p)
+            let selected = open_ && on(shown, p)
+            let players = playersAt(queue, shown, p)
+            <button
+              key=p.id
+              type_="button"
+              ariaPressed={selected ? #"true" : #"false"}
+              disabled={busy || !open_}
+              onClick={_ => toggle(shown, p)}
+              style=?{open_ ? heatStyle(~players, ~busiest) : None}
+              className={"relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-xl border-2 bg-[#0d1116] p-4 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed " ++ (
+                !open_
+                  ? "border-gray-800 opacity-40"
+                  : selected
+                  ? accent.border ++ " text-white shadow-lg shadow-black/40"
+                  : "border-gray-700 text-gray-100 hover:border-gray-400"
+              )}>
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-lg font-extrabold leading-tight">
+                    {partLabel(p)->React.string}
+                  </span>
+                  <span className="mt-1 block font-mono text-xs text-gray-300">
+                    {partHours(p)->React.string}
+                  </span>
+                </span>
+                <span
+                  className={"flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border-2 " ++ (
+                    selected
+                      ? accent.border ++ " " ++ accent.bg ++ " text-gray-950"
+                      : "border-gray-500 bg-gray-950/40"
+                  )}
+                  ariaHidden=true>
+                  {selected ? <Lucide.Check size=16 /> : React.null}
+                </span>
+              </span>
+              <span className="mt-4 flex items-center gap-2">
+                {!open_
+                  ? <span className="text-xs font-semibold text-gray-400"> {t`Passed`} </span>
+                  : players == 0
+                  ? <span className="text-xs font-semibold text-gray-400"> {t`No one yet`} </span>
+                  : <>
+                      <Lucide.Users size=18 \"aria-hidden"="true" />
+                      <span className="text-2xl font-extrabold leading-none">
+                        {playersText(players)->React.string}
+                      </span>
+                    </>}
+              </span>
+            </button>
+          })
+          ->React.array}
+        </div>
+        <p className="mt-2 text-[11px] text-gray-500"> {t`Warmer colors mean more players.`} </p>
       </div>
     }
 
@@ -1161,93 +1135,22 @@ let make = (
 
             <fieldset className="mt-5 border-t border-gray-800 pt-5">
               <legend className="text-xs font-bold text-gray-300"> {t`When can you play?`} </legend>
-              <button
-                type_="button"
-                ariaPressed={anytime ? #"true" : #"false"}
-                onClick={_ => {
-                  setError(_ => None)
-                  setAnytime(_ => true)
-                }}
-                className={"mt-3 flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " ++ (
-                  anytime
-                    ? accent.border ++ " " ++ accent.tint ++ " text-white"
-                    : "border-gray-700 bg-[#0d1116] text-gray-300 hover:border-gray-500 hover:text-white"
-                )}>
-                <span
-                  className={"mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " ++ (
-                    anytime ? accent.border ++ " " ++ accent.bg ++ " text-gray-950" : "border-gray-600 bg-gray-900"
-                  )}
-                  ariaHidden=true>
-                  {anytime ? <Lucide.Check size=12 /> : React.null}
-                </span>
-                <span>
-                  <span className="block text-sm font-bold"> {t`Anytime`} </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-gray-500">
-                    {t`Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards.`}
-                  </span>
-                </span>
-              </button>
-              <div className="my-3 flex items-center gap-3" ariaHidden=true>
-                <span className="h-px flex-1 bg-gray-800" />
-                <span className="font-mono text-[9px] font-bold uppercase text-gray-600"> {t`or pick a time`} </span>
-                <span className="h-px flex-1 bg-gray-800" />
-              </div>
-              <p className="text-xs leading-relaxed text-gray-500">
-                {t`With a time, you're only matched with players who can play then. It's saved as your availability for the day.`}
+              <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                {t`Pick every time you could play. You get one game, with players who picked the same time.`}
               </p>
-              {switch slotsOf(queue, ~me=user.id) {
-              | [] => React.null
-              | slots =>
-                <div className="mt-3">
-                  <p className="text-xs font-semibold text-gray-300"> {t`Play when others can`} </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {slots
-                    ->Array.map(slot => {
-                      let on = taken(slot)
-                      <button
-                        key={slotKey(slot)}
-                        type_="button"
-                        ariaPressed={on ? #"true" : #"false"}
-                        onClick={_ => toggleSlot(slot)}
-                        className={"inline-flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " ++ (
-                          on
-                            ? accent.border ++ " " ++ accent.tint ++ " text-white"
-                            : "border-gray-700 bg-[#0d1116] text-gray-300 hover:border-gray-500 hover:text-white"
-                        )}>
-                        <span
-                          className={"flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " ++ (
-                            on ? accent.border ++ " " ++ accent.bg ++ " text-gray-950" : "border-gray-600 bg-gray-900"
-                          )}
-                          ariaHidden=true>
-                          {on ? <Lucide.Check size=12 /> : React.null}
-                        </span>
-                        <span>
-                          <span className="block text-sm font-bold">
-                            {(dayLabel(slot.date) ++ " · " ++ slotHours(slot))->React.string}
-                          </span>
-                          <span className="mt-0.5 block font-mono text-[10px] text-gray-500">
-                            {slotPlayersText(slot.players)->React.string}
-                          </span>
-                        </span>
-                      </button>
-                    })
-                    ->React.array}
-                  </div>
-                  <div className="my-3 flex items-center gap-3" ariaHidden=true>
-                    <span className="h-px flex-1 bg-gray-800" />
-                    <span className="font-mono text-[9px] font-bold uppercase text-gray-600"> {t`or`} </span>
-                    <span className="h-px flex-1 bg-gray-800" />
-                  </div>
-                </div>
-              }}
-              <p className="mt-3 text-xs font-semibold text-gray-300"> {t`Set your own time`} </p>
-              <p className="mt-0.5 text-xs text-gray-500">
-                {t`For a court you've booked, or whenever you're free.`}
-              </p>
-              <div className="mt-2 space-y-2">
-                {dayRow(Today, accent)}
-                {dayRow(Tomorrow, accent)}
-              </div>
+              {anywhere
+                ? <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                    {t`Your game can be at any venue in Tokyo: wherever the players or the open event you're matched with are.`}
+                  </p>
+                : React.null}
+              {slotPicker(
+                ~queue,
+                ~accent,
+                ~on=isPicked,
+                ~toggle=togglePick,
+                ~busy=false,
+                ~cols="sm:grid-cols-3",
+              )}
             </fieldset>
 
             <div
@@ -1295,25 +1198,13 @@ let make = (
             <span ariaHidden=true> {"·"->React.string} </span>
             <span> {queue.practice ? t`Unrated` : t`Rated`} </span>
           </div>
-          {if anytime {
-            <p className="mt-2 font-mono text-xs font-bold text-gray-200"> {t`Anytime`} </p>
-          } else if chosenDays->Array.length > 0 {
-            <div className="mt-2 space-y-1 font-mono text-xs font-bold text-gray-200">
-              {chosenDays
-              ->Array.map(day =>
-                <p key={dayKey(day)}>
-                  {((day == Today ? ts`Today` : ts`Tomorrow`) ++
-                  " · " ++
-                  windowsOf(day)
-                  ->Array.toSorted((a, b) => Float.compare(a.start, b.start))
-                  ->Array.map(w => TimeWindow.hourLabel(w.start) ++ "–" ++ TimeWindow.hourLabel(w.end))
-                  ->Array.join(", "))->React.string}
-                </p>
-              )
-              ->React.array}
-            </div>
-          } else {
+          {switch timesOf(isPicked) {
+          | [] =>
             <p className="mt-2 text-xs font-medium text-amber-300"> {t`Choose when you can play`} </p>
+          | times =>
+            <div className="mt-2 space-y-1 font-mono text-xs font-bold text-gray-200">
+              {times->Array.map(((key, text)) => <p key> {text->React.string} </p>)->React.array}
+            </div>
           }}
           <button
             type_="button"
@@ -1339,31 +1230,23 @@ let make = (
       let accent = accentOf(queue.practice)
       let seconds =
         ((now -. mine.queuedAt->Util.Datetime.toDate->Date.getTime) /. 1000.)->Float.toInt
-      let own: array<slot> =
-        mine.availability->Array.flatMap(d =>
-          d.intervals->Array.map((i): slot => {
-            date: d.localDate,
-            startHour: i.startHour,
-            endHour: i.endHour,
-            players: 0,
-          })
-        )
       // Only whoever queued a ticket says when it plays, and one that has its
       // event is no longer looking for a time.
       let editable =
         mine.players->Array.get(0)->Option.map(p => p.id) == Some(user.id) && mine.event->Option.isNone
-      // Times others in the queue have that the viewer does not: theirs to
-      // take up.
-      let covered = (slot: slot) =>
-        mine.availability->Array.some(d =>
-          d.localDate == slot.date &&
-            d.intervals->Array.some(i => i.startHour <= slot.startHour && i.endHour >= slot.endHour)
+      // The times of day the ticket plays at: its availability, read as them.
+      let mineOn = (date: string, p: part): bool =>
+        ahead(date, p) &&
+        within(
+          p,
+          mine.availability
+          ->Array.filter(d => d.localDate == date)
+          ->Array.flatMap(d => d.intervals->Array.map(i => (i.startHour, i.endHour))),
         )
-      // Someone with no time in particular is already matched with theirs.
-      let others =
-        editable && !mine.anytime
-          ? slotsOf(queue, ~me=user.id)->Array.filter(slot => !covered(slot))
-          : []
+      let change = (date: string, p: part) => {
+        let had = mineOn(date, p)
+        setTimes(queue, (d, q) => d == date && q.id == p.id ? !had : mineOn(d, q))
+      }
       // Practice: who is on the event, if there is one yet; until then, the
       // party. Competitive: how many the game would be chosen from.
       let onEvent =
@@ -1409,42 +1292,13 @@ let make = (
               {queue.practice ? t`Practice session` : t`Competitive match`}
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              {mine.anytime ? <span className=chip> {t`Anytime`} </span> : React.null}
-              {own
-              ->Array.map(slot => {
-                let label = dayLabel(slot.date) ++ " · " ++ slotHours(slot)
-                // The last one stays: a ticket with no time is not in the
-                // queue, and leaving is how to say that.
-                editable && own->Array.length > 1
-                  ? <span key={slotKey(slot)} className={chip ++ " gap-1 pr-0.5"}>
-                      {label->React.string}
-                      <button
-                        type_="button"
-                        disabled=settingTimes
-                        ariaLabel={ts`Remove` ++ ": " ++ label}
-                        title={ts`Remove`}
-                        onClick={_ => dropTime(queue, mine, slot)}
-                        className="flex h-4 w-4 items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-700 hover:text-red-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60">
-                        <Lucide.X size=11 \"aria-hidden"="true" />
-                      </button>
-                    </span>
-                  : <span key={slotKey(slot)} className=chip> {label->React.string} </span>
-              })
+              {timesOf(mineOn)
+              ->Array.map(((key, text)) => <span key className=chip> {text->React.string} </span>)
               ->React.array}
               {mine.dupr
                 ? <span className={chip ++ " border-amber-500/50 text-amber-300"}>
                     {"DUPR"->React.string}
                   </span>
-                : React.null}
-              {editable && !mine.anytime
-                ? <button
-                    type_="button"
-                    disabled=settingTimes
-                    onClick={_ => playAnytime(queue)}
-                    className={"text-[11px] font-semibold underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 " ++
-                    accent.text}>
-                    {t`Play anytime instead`}
-                  </button>
                 : React.null}
             </div>
             {switch (queue.practice, mine.event) {
@@ -1491,35 +1345,20 @@ let make = (
                   : React.null}
               </>
             }}
-            {others->Array.length > 0
+            {editable
               ? <div className="mt-3 border-t border-gray-800 pt-3">
-                  <p className="text-xs font-semibold text-gray-300"> {t`Others can play at`} </p>
+                  <p className="text-xs font-semibold text-gray-300"> {t`Your times`} </p>
                   <p className="mt-0.5 text-[11px] text-gray-500">
-                    {t`Add a time to your availability to be matched with them. You keep your place.`}
+                    {t`Tap a time to add or remove it. You keep your place.`}
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {others
-                    ->Array.map(slot =>
-                      <button
-                        key={slotKey(slot)}
-                        type_="button"
-                        disabled=settingTimes
-                        onClick={_ => alsoPlay(queue, mine, slot)}
-                        className={"inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-[#0d1116] px-2.5 py-1.5 text-left text-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 " ++
-                        accent.hover}>
-                        <Lucide.Plus size=13 \"aria-hidden"="true" />
-                        <span>
-                          <span className="block text-xs font-bold">
-                            {(dayLabel(slot.date) ++ " · " ++ slotHours(slot))->React.string}
-                          </span>
-                          <span className="block font-mono text-[10px] text-gray-500">
-                            {slotPlayersText(slot.players)->React.string}
-                          </span>
-                        </span>
-                      </button>
-                    )
-                    ->React.array}
-                  </div>
+                  {slotPicker(
+                    ~queue,
+                    ~accent,
+                    ~on=mineOn,
+                    ~toggle=change,
+                    ~busy=settingTimes,
+                    ~cols="sm:grid-cols-3 md:grid-cols-1 xl:grid-cols-3",
+                  )}
                 </div>
               : React.null}
           </div>
@@ -1613,8 +1452,9 @@ let make = (
       {" "->React.string}
       <Link to="/notifications" className=link> {t`See your notifications`} </Link>
     </>
-    let venue =
-      competitive->Option.orElse(practice)->Option.flatMap(q => q.location)->Option.flatMap(l => l.name)
+    let venue = anywhere
+      ? Some(ts`Tokyo`)
+      : competitive->Option.orElse(practice)->Option.flatMap(q => q.location)->Option.flatMap(l => l.name)
 
     <section
       id="play-queue"
@@ -1652,7 +1492,7 @@ let make = (
         ? <div role="status" className="border-b border-gray-800 bg-lime-300/10 px-4 py-3 md:px-5">
             <p className="text-sm font-bold text-lime-300"> {t`You've been matched!`} </p>
             <p className="mt-1 text-xs text-gray-300">
-              {t`An event was created for your game, at a time all four of you can play.`}
+              {t`You're on an event at a time you picked.`}
               {seeEvents}
             </p>
           </div>

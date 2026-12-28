@@ -6,15 +6,14 @@ import { playQueueWorld, VENUE_ID } from "./_play-queue-world.mjs";
 // you wait.
 //
 // The queue uses the production settings: a match is held until six who can
-// play together are waiting, or a ticket has waited four hours. Five wait,
-// nobody for long and all for any time: Lena, Haruto, Yui and Daniel for any
-// game, and Sora for mixed only. You are the sixth:
-//   - Competitive > Anytime > Join: Lena, waiting longest, hosts and takes
-//     the three nearest her level, Daniel, Haruto and you. Two of each, so
-//     the event is "Play Queue · Mixed"; nobody said a time, so it is dated
-//     tomorrow, "Date to be confirmed". Yui and Sora keep waiting.
-//   - Say a time instead (Tomorrow > Morning, say): the same four, and the
-//     event is at that time, tomorrow 9:00 to 11:00.
+// play together are waiting, or a ticket has waited four hours. Five wait
+// for tomorrow evening, nobody for long: Lena, Haruto, Yui and Daniel for
+// any game, and Sora for mixed only. You are the sixth:
+//   - Competitive > Tomorrow > Evening (5 players, the hottest card) > Join:
+//     Lena, waiting longest, hosts and takes the three nearest her level,
+//     Daniel, Haruto and you. Two of each, so the event is "Play Queue ·
+//     Mixed", tomorrow 18:00 to 20:00. Yui and Sora keep waiting.
+//   - Any other time: nobody else has it, and you wait.
 
 const world = playQueueWorld({
   minPlayers: 6,
@@ -30,9 +29,13 @@ const world = playQueueWorld({
 
 export default {
   description:
-    "Shibaura Sports Court's page with its play queue one player short of a match: five wait for any time, held until there are six to choose from. Join for Anytime and you're matched at once onto a new event dated tomorrow, date to be confirmed; say a time and the event is at that time.",
-  start: `/locations/${VENUE_ID}`,
-  pages: [{ label: "The venue's page, with its play queues", path: `/locations/${VENUE_ID}` }],
+    "The Matchmaking page on Shibaura Sports Court's play queue, one player short of a match: five wait for tomorrow evening, held until there are six to choose from. Tick Tomorrow > Evening and join, and you're matched at once onto a new event at 18:00 tomorrow.",
+  start: `/e/pickleball/matchmaking?venue=${VENUE_ID}`,
+  pages: [
+    { label: "Matchmaking, on the venue's queues", path: `/e/pickleball/matchmaking?venue=${VENUE_ID}` },
+    { label: "Matchmaking, on the Tokyo queue (any venue)", path: "/e/pickleball/matchmaking?venue=tokyo" },
+    { label: "The venue's page, with its link to matchmaking", path: `/locations/${VENUE_ID}` },
+  ],
   reset: world.reset,
   mocks: world.mocks,
 };

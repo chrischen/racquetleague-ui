@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import * as PinsMap from "../organisms/PinsMap.re.mjs";
-import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
+import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as PkEventsList from "../organisms/PkEventsList.re.mjs";
-import * as PlayQueueCard from "../organisms/PlayQueueCard.re.mjs";
+import * as LucideReact from "lucide-react";
+import * as MatchmakingLink from "../shared/MatchmakingLink.re.mjs";
 import * as WaitForMessages from "../shared/i18n/WaitForMessages.re.mjs";
 import * as ReactRouterDom from "react-router-dom";
 import * as JsxRuntime from "react/jsx-runtime";
@@ -39,7 +40,6 @@ function PkLocationPage(props) {
   var data = ReactRouterDom.useLoaderData();
   var match = usePreloaded(data.data);
   var fragmentRefs = match.fragmentRefs;
-  var viewer = match.viewer;
   var $$location = match.location;
   var events = match.events;
   var match$1 = React.useState(function () {
@@ -97,15 +97,55 @@ function PkLocationPage(props) {
                                                             }),
                                                         className: "h-48 border-b border-gray-200 dark:border-[#2a2b30] flex-shrink-0"
                                                       }),
-                                                  JsxRuntime.jsx("div", {
-                                                        children: JsxRuntime.jsx(PlayQueueCard.make, {
-                                                              location: Caml_option.some(loc.fragmentRefs),
-                                                              viewer: Core__Option.map(viewer, (function (v) {
-                                                                      return v.fragmentRefs;
-                                                                    }))
-                                                            }),
-                                                        className: "flex-shrink-0 px-4 py-4 empty:hidden"
-                                                      }),
+                                                  Core__Option.isSome(loc.playQueue) || Core__Option.isSome(loc.practiceQueue) ? JsxRuntime.jsx("div", {
+                                                          children: JsxRuntime.jsxs(LangProvider.Router.Link.make, {
+                                                                to: MatchmakingLink.venuePath(loc.id),
+                                                                children: [
+                                                                  JsxRuntime.jsxs("span", {
+                                                                        children: [
+                                                                          JsxRuntime.jsx("span", {
+                                                                                children: JsxRuntime.jsx(LucideReact.Swords, {
+                                                                                      className: "h-5 w-5",
+                                                                                      "aria-hidden": "true"
+                                                                                    }),
+                                                                                className: "flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-lime-300 bg-lime-300/10 text-lime-300"
+                                                                              }),
+                                                                          JsxRuntime.jsxs("span", {
+                                                                                children: [
+                                                                                  JsxRuntime.jsx("span", {
+                                                                                        children: t`Matchmaking`,
+                                                                                        className: "block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-lime-300"
+                                                                                      }),
+                                                                                  JsxRuntime.jsx("span", {
+                                                                                        children: t`Find a game at this venue`,
+                                                                                        className: "block text-base font-extrabold"
+                                                                                      }),
+                                                                                  JsxRuntime.jsx("span", {
+                                                                                        children: t`Pick a time and get matched with players near your level.`,
+                                                                                        className: "mt-0.5 block text-xs text-gray-400"
+                                                                                      })
+                                                                                ],
+                                                                                className: "min-w-0"
+                                                                              })
+                                                                        ],
+                                                                        className: "flex min-w-0 items-center gap-3"
+                                                                      }),
+                                                                  JsxRuntime.jsxs("span", {
+                                                                        children: [
+                                                                          t`Open`,
+                                                                          JsxRuntime.jsx(LucideReact.ChevronRight, {
+                                                                                size: 14,
+                                                                                "aria-hidden": "true"
+                                                                              })
+                                                                        ],
+                                                                        className: "inline-flex flex-shrink-0 items-center gap-1 rounded-md bg-lime-300 px-3 py-2 text-xs font-extrabold text-gray-950 transition-opacity group-hover:opacity-90"
+                                                                      })
+                                                                ],
+                                                                className: "group flex items-center justify-between gap-4 rounded-xl border border-gray-800 bg-[#11151b] px-4 py-4 text-white transition-colors hover:border-lime-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 md:px-5"
+                                                              }),
+                                                          className: "flex-shrink-0 px-4 py-4",
+                                                          id: "play-queue"
+                                                        }) : null,
                                                   JsxRuntime.jsx(PkEventsList.make, {
                                                         events: fragmentRefs,
                                                         onHoverLocation: onHoverLocation,

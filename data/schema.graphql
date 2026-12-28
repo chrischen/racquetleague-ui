@@ -2286,6 +2286,37 @@ enum PlayQueueCategory {
 }
 
 """
+The play queues of a region: its own (`playQueue`, `practiceQueue`), for
+playing at any of its venues, and its venues' seen together.
+"""
+type PlayQueueRegion {
+  id: ID!
+
+  """
+  The region's own play queue. Whoever joins it plays at any of the region's
+  venues: they are matched with players who queued at a venue (the game is
+  then at that venue) and put on events anyone can join anywhere in the
+  region. Players of this queue alone make no game: there is no venue to
+  hold it at.
+  """
+  playQueue: PlayQueue
+
+  """The region's own practice queue: as `playQueue`, for unrated play."""
+  practiceQueue: PlayQueue
+  region: Region!
+
+  """
+  Its venues that have someone waiting or were set up by hand, those with
+  the most players waiting first. Any other active, listed venue also has
+  queues, reached from the venue itself.
+  """
+  venues: [PlayQueueVenue!]!
+
+  """How many players are waiting at any of its venues, each counted once."""
+  waiting: Int!
+}
+
+"""
 One wait in a play queue: a player, or a party of up to three who will be
  put in the same event.
 """
@@ -2331,6 +2362,17 @@ type PlayQueueTicket {
      event is.
   """
   windows: [PlayQueueWindow!]!
+}
+
+"""
+A venue with play queues (`Location.playQueue`, `Location.practiceQueue`),
+as a region lists it.
+"""
+type PlayQueueVenue {
+  location: Location!
+
+  """How many players are waiting in the venue's queues, each counted once."""
+  waiting: Int!
 }
 
 """A stretch of time a ticket can play in."""
@@ -2441,6 +2483,12 @@ type Query {
    a queue's, or a queue that is not set up or is switched off.
   """
   playQueue(id: ID!): PlayQueue
+
+  """
+  The play queues of a region. Every venue is Tokyo's for now, which is
+  also what an absent `region` means.
+  """
+  playQueueRegion(region: Region): PlayQueueRegion!
   predictMatchOutcome(input: PredictMatchInput!): PredictMatchOutcome
 
   """

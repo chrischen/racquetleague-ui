@@ -4,23 +4,20 @@ import * as Caml from "rescript/lib/es6/caml.js";
 import * as Util from "../shared/Util.re.mjs";
 import * as React from "react";
 import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
-import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as TimeWindow from "../molecules/TimeWindow.re.mjs";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
-import * as Core__Float from "@rescript/core/src/Core__Float.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
-import * as Core__String from "@rescript/core/src/Core__String.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
 import * as LucideReact from "lucide-react";
 import * as RescriptRelay from "rescript-relay/src/RescriptRelay.re.mjs";
-import * as TimeWindowPicker from "../molecules/TimeWindowPicker.re.mjs";
 import * as JsxRuntime from "react/jsx-runtime";
 import * as RescriptRelay_Query from "rescript-relay/src/RescriptRelay_Query.re.mjs";
 import * as RescriptRelay_Fragment from "rescript-relay/src/RescriptRelay_Fragment.re.mjs";
 import * as RescriptRelay_Mutation from "rescript-relay/src/RescriptRelay_Mutation.re.mjs";
 import * as PlayQueueCard_queue_graphql from "../../__generated__/PlayQueueCard_queue_graphql.re.mjs";
+import * as PlayQueueCard_region_graphql from "../../__generated__/PlayQueueCard_region_graphql.re.mjs";
 import * as PlayQueueCard_viewer_graphql from "../../__generated__/PlayQueueCard_viewer_graphql.re.mjs";
 import * as PlayQueueCard_location_graphql from "../../__generated__/PlayQueueCard_location_graphql.re.mjs";
 import * as PlayQueueCardJoinMutation_graphql from "../../__generated__/PlayQueueCardJoinMutation_graphql.re.mjs";
@@ -50,14 +47,32 @@ var LocationFragment = {
   useOpt: useOpt
 };
 
-var convertFragment$1 = PlayQueueCard_queue_graphql.Internal.convertFragment;
+var convertFragment$1 = PlayQueueCard_region_graphql.Internal.convertFragment;
 
 function use$1(fRef) {
-  return RescriptRelay_Fragment.useFragment(PlayQueueCard_queue_graphql.node, convertFragment$1, fRef);
+  return RescriptRelay_Fragment.useFragment(PlayQueueCard_region_graphql.node, convertFragment$1, fRef);
 }
 
 function useOpt$1(fRef) {
-  return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, PlayQueueCard_queue_graphql.node, convertFragment$1);
+  return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, PlayQueueCard_region_graphql.node, convertFragment$1);
+}
+
+var RegionFragment = {
+  Types: undefined,
+  Operation: undefined,
+  convertFragment: convertFragment$1,
+  use: use$1,
+  useOpt: useOpt$1
+};
+
+var convertFragment$2 = PlayQueueCard_queue_graphql.Internal.convertFragment;
+
+function use$2(fRef) {
+  return RescriptRelay_Fragment.useFragment(PlayQueueCard_queue_graphql.node, convertFragment$2, fRef);
+}
+
+function useOpt$2(fRef) {
+  return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, PlayQueueCard_queue_graphql.node, convertFragment$2);
 }
 
 var QueueFragment_playQueueCategory_decode = PlayQueueCard_queue_graphql.Utils.playQueueCategory_decode;
@@ -69,19 +84,19 @@ var QueueFragment = {
   playQueueCategory_fromString: QueueFragment_playQueueCategory_fromString,
   Types: undefined,
   Operation: undefined,
-  convertFragment: convertFragment$1,
-  use: use$1,
-  useOpt: useOpt$1
+  convertFragment: convertFragment$2,
+  use: use$2,
+  useOpt: useOpt$2
 };
 
-var convertFragment$2 = PlayQueueCard_viewer_graphql.Internal.convertFragment;
+var convertFragment$3 = PlayQueueCard_viewer_graphql.Internal.convertFragment;
 
-function use$2(fRef) {
-  return RescriptRelay_Fragment.useFragment(PlayQueueCard_viewer_graphql.node, convertFragment$2, fRef);
+function use$3(fRef) {
+  return RescriptRelay_Fragment.useFragment(PlayQueueCard_viewer_graphql.node, convertFragment$3, fRef);
 }
 
-function useOpt$2(fRef) {
-  return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, PlayQueueCard_viewer_graphql.node, convertFragment$2);
+function useOpt$3(fRef) {
+  return RescriptRelay_Fragment.useFragmentOpt(fRef !== undefined ? Caml_option.some(Caml_option.valFromOption(fRef)) : undefined, PlayQueueCard_viewer_graphql.node, convertFragment$3);
 }
 
 var ViewerFragment_duprAccess_decode = PlayQueueCard_viewer_graphql.Utils.duprAccess_decode;
@@ -99,9 +114,9 @@ var ViewerFragment = {
   gender_fromString: ViewerFragment_gender_fromString,
   Types: undefined,
   Operation: undefined,
-  convertFragment: convertFragment$2,
-  use: use$2,
-  useOpt: useOpt$2
+  convertFragment: convertFragment$3,
+  use: use$3,
+  useOpt: useOpt$3
 };
 
 var convertVariables = PlayQueueCardRefreshQuery_graphql.Internal.convertVariables;
@@ -110,7 +125,7 @@ var convertResponse = PlayQueueCardRefreshQuery_graphql.Internal.convertResponse
 
 var convertWrapRawResponse = PlayQueueCardRefreshQuery_graphql.Internal.convertWrapRawResponse;
 
-var use$3 = RescriptRelay_Query.useQuery(convertVariables, PlayQueueCardRefreshQuery_graphql.node, convertResponse);
+var use$4 = RescriptRelay_Query.useQuery(convertVariables, PlayQueueCardRefreshQuery_graphql.node, convertResponse);
 
 var useLoader = RescriptRelay_Query.useLoader(convertVariables, PlayQueueCardRefreshQuery_graphql.node, (function (prim) {
         return prim;
@@ -132,7 +147,7 @@ var RefreshQuery = {
   convertVariables: convertVariables,
   convertResponse: convertResponse,
   convertWrapRawResponse: convertWrapRawResponse,
-  use: use$3,
+  use: use$4,
   useLoader: useLoader,
   usePreloaded: usePreloaded,
   $$fetch: $$fetch,
@@ -148,7 +163,7 @@ var convertWrapRawResponse$1 = PlayQueueCardJoinMutation_graphql.Internal.conver
 
 var commitMutation = RescriptRelay_Mutation.commitMutation(convertVariables$1, PlayQueueCardJoinMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
 
-var use$4 = RescriptRelay_Mutation.useMutation(convertVariables$1, PlayQueueCardJoinMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
+var use$5 = RescriptRelay_Mutation.useMutation(convertVariables$1, PlayQueueCardJoinMutation_graphql.node, convertResponse$1, convertWrapRawResponse$1);
 
 var JoinMutation_playQueueCategory_decode = PlayQueueCardJoinMutation_graphql.Utils.playQueueCategory_decode;
 
@@ -163,7 +178,7 @@ var JoinMutation = {
   convertResponse: convertResponse$1,
   convertWrapRawResponse: convertWrapRawResponse$1,
   commitMutation: commitMutation,
-  use: use$4
+  use: use$5
 };
 
 var convertVariables$2 = PlayQueueCardSetTimesMutation_graphql.Internal.convertVariables;
@@ -174,7 +189,7 @@ var convertWrapRawResponse$2 = PlayQueueCardSetTimesMutation_graphql.Internal.co
 
 var commitMutation$1 = RescriptRelay_Mutation.commitMutation(convertVariables$2, PlayQueueCardSetTimesMutation_graphql.node, convertResponse$2, convertWrapRawResponse$2);
 
-var use$5 = RescriptRelay_Mutation.useMutation(convertVariables$2, PlayQueueCardSetTimesMutation_graphql.node, convertResponse$2, convertWrapRawResponse$2);
+var use$6 = RescriptRelay_Mutation.useMutation(convertVariables$2, PlayQueueCardSetTimesMutation_graphql.node, convertResponse$2, convertWrapRawResponse$2);
 
 var SetTimesMutation = {
   Operation: undefined,
@@ -183,7 +198,7 @@ var SetTimesMutation = {
   convertResponse: convertResponse$2,
   convertWrapRawResponse: convertWrapRawResponse$2,
   commitMutation: commitMutation$1,
-  use: use$5
+  use: use$6
 };
 
 var convertVariables$3 = PlayQueueCardLeaveMutation_graphql.Internal.convertVariables;
@@ -194,7 +209,7 @@ var convertWrapRawResponse$3 = PlayQueueCardLeaveMutation_graphql.Internal.conve
 
 var commitMutation$2 = RescriptRelay_Mutation.commitMutation(convertVariables$3, PlayQueueCardLeaveMutation_graphql.node, convertResponse$3, convertWrapRawResponse$3);
 
-var use$6 = RescriptRelay_Mutation.useMutation(convertVariables$3, PlayQueueCardLeaveMutation_graphql.node, convertResponse$3, convertWrapRawResponse$3);
+var use$7 = RescriptRelay_Mutation.useMutation(convertVariables$3, PlayQueueCardLeaveMutation_graphql.node, convertResponse$3, convertWrapRawResponse$3);
 
 var LeaveMutation = {
   Operation: undefined,
@@ -203,7 +218,7 @@ var LeaveMutation = {
   convertResponse: convertResponse$3,
   convertWrapRawResponse: convertWrapRawResponse$3,
   commitMutation: commitMutation$2,
-  use: use$6
+  use: use$7
 };
 
 var link = "font-semibold text-lime-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300";
@@ -295,7 +310,7 @@ var convertResponse$4 = PlayQueueCardMembersQuery_graphql.Internal.convertRespon
 
 var convertWrapRawResponse$4 = PlayQueueCardMembersQuery_graphql.Internal.convertWrapRawResponse;
 
-var use$7 = RescriptRelay_Query.useQuery(convertVariables$4, PlayQueueCardMembersQuery_graphql.node, convertResponse$4);
+var use$8 = RescriptRelay_Query.useQuery(convertVariables$4, PlayQueueCardMembersQuery_graphql.node, convertResponse$4);
 
 var useLoader$1 = RescriptRelay_Query.useLoader(convertVariables$4, PlayQueueCardMembersQuery_graphql.node, (function (prim) {
         return prim;
@@ -323,7 +338,7 @@ var MembersQuery = {
   convertVariables: convertVariables$4,
   convertResponse: convertResponse$4,
   convertWrapRawResponse: convertWrapRawResponse$4,
-  use: use$7,
+  use: use$8,
   useLoader: useLoader$1,
   usePreloaded: usePreloaded$1,
   $$fetch: $$fetch$1,
@@ -334,7 +349,7 @@ var MembersQuery = {
 function PlayQueueCard$MemberResults(props) {
   var onSelected = props.onSelected;
   var excludeIds = props.excludeIds;
-  var data = use$7({
+  var data = use$8({
         id: props.queueId,
         search: props.search
       }, undefined, undefined, undefined);
@@ -564,11 +579,11 @@ function partyOfText(n) {
 }
 
 function competitiveBlurb() {
-  return t`Rated doubles with players near your level. An event is created for the four of you at a time you can all play.`;
+  return t`Rated doubles with players near your level. You're put on an open event that fits, or one is created for four of you, at a time you picked.`;
 }
 
 function practiceBlurb() {
-  return t`Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four.`;
+  return t`Unrated play and drilling. You're put on an open event that fits, or one is created as soon as two of you can play at the same time and filled to four.`;
 }
 
 function two(n) {
@@ -591,31 +606,51 @@ function whenText(now, startDate, endDate) {
   return day + " · " + clock(startDate) + "–" + clock(endDate);
 }
 
-function dayKey(day) {
-  if (day === "Today") {
-    return "today";
-  } else {
-    return "tomorrow";
+var parts = [
+  {
+    id: "morning",
+    startHour: 9,
+    endHour: 12
+  },
+  {
+    id: "afternoon",
+    startHour: 13,
+    endHour: 17
+  },
+  {
+    id: "evening",
+    startHour: 18,
+    endHour: 22
+  }
+];
+
+function partLabel(p) {
+  var match = p.id;
+  switch (match) {
+    case "afternoon" :
+        return t`Afternoon`;
+    case "morning" :
+        return t`Morning`;
+    default:
+      return t`Evening`;
   }
 }
 
-function slotKey(s) {
-  return s.date + "-" + s.startHour.toString() + "-" + s.endHour.toString();
+function partHours(p) {
+  return TimeWindow.hourLabel(p.startHour) + "–" + TimeWindow.hourLabel(p.endHour);
 }
 
-function slotHours(s) {
-  return TimeWindow.hourLabel(s.startHour) + "–" + TimeWindow.hourLabel(s.endHour);
+function pickKey(date, p) {
+  return date + "|" + p.id;
 }
 
-function sameHours(w, s) {
-  if (w.start === s.startHour) {
-    return w.end === s.endHour;
-  } else {
-    return false;
-  }
+function within(p, hours) {
+  return hours.some(function (param) {
+              return (Math.min(p.endHour, param[1]) - Math.max(p.startHour, param[0]) | 0) >= 2;
+            });
 }
 
-function slotPlayersText(n) {
+function playersText(n) {
   var count = n.toString();
   if (n === 1) {
     return t`1 player`;
@@ -629,8 +664,22 @@ function hourNow() {
   return d.getHours() + d.getMinutes() / 60;
 }
 
-function liveToday(w) {
-  return w.end - Math.max(w.start, hourNow()) >= 0.5;
+function stillAhead(p) {
+  return p.endHour - Math.max(p.startHour, hourNow()) >= 0.5;
+}
+
+function heatStyle(players, busiest) {
+  if (players <= 0) {
+    return ;
+  }
+  var heat = Math.min(1, players / Math.max(busiest, 1));
+  var hue = (205 - 190 * heat).toFixed(0);
+  var deep = (175 - 190 * heat).toFixed(0);
+  var strong = (0.22 + 0.5 * heat).toFixed(2);
+  var faint = (0.08 + 0.2 * heat).toFixed(2);
+  return {
+          backgroundImage: "linear-gradient(135deg, hsla(" + hue + ", 85%, 50%, " + strong + "), hsla(" + deep + ", 90%, 40%, " + faint + "))"
+        };
 }
 
 function PlayQueueCard$Step(props) {
@@ -733,118 +782,97 @@ var QueueChoice = {
 
 function PlayQueueCard(props) {
   var $$location = useOpt(props.location);
-  var viewer = useOpt$2(props.viewer);
+  var region = useOpt$1(props.region);
+  var viewer = useOpt$3(props.viewer);
   var environment = RescriptRelay.useEnvironmentFromContext();
   var navigate = LangProvider.Router.useNavigate();
-  var match = use$4();
+  var match = use$5();
   var joining = match[1];
   var commitJoin = match[0];
-  var match$1 = use$6();
+  var match$1 = use$7();
   var leaving = match$1[1];
   var commitLeave = match$1[0];
-  var match$2 = use$5();
+  var match$2 = use$6();
   var settingTimes = match$2[1];
   var commitTimes = match$2[0];
-  var competitive = useOpt$1(Core__Option.map(Core__Option.flatMap($$location, (function (l) {
-                  return l.playQueue;
-                })), (function (q) {
-              return q.fragmentRefs;
-            })));
-  var practice = useOpt$1(Core__Option.map(Core__Option.flatMap($$location, (function (l) {
-                  return l.practiceQueue;
-                })), (function (q) {
-              return q.fragmentRefs;
-            })));
+  var competitive = useOpt$2(region !== undefined ? Core__Option.map(region.playQueue, (function (q) {
+                return q.fragmentRefs;
+              })) : Core__Option.map(Core__Option.flatMap($$location, (function (l) {
+                    return l.playQueue;
+                  })), (function (q) {
+                return q.fragmentRefs;
+              })));
+  var practice = useOpt$2(region !== undefined ? Core__Option.map(region.practiceQueue, (function (q) {
+                return q.fragmentRefs;
+              })) : Core__Option.map(Core__Option.flatMap($$location, (function (l) {
+                    return l.practiceQueue;
+                  })), (function (q) {
+                return q.fragmentRefs;
+              })));
+  var anywhere = Core__Option.isSome(region);
   var anyQueue = Core__Option.orElse(competitive, practice);
   var dates = Core__Option.getOr(Core__Option.map(anyQueue, (function (q) {
               return q.dates;
             })), []);
-  var dateOf = function (day) {
-    return dates[day === "Today" ? 0 : 1];
-  };
-  var dayOf = function (date) {
-    if (Caml_obj.equal(dateOf("Today"), date)) {
-      return "Today";
-    } else if (Caml_obj.equal(dateOf("Tomorrow"), date)) {
-      return "Tomorrow";
-    } else {
-      return ;
-    }
-  };
+  var today = dates[0];
   var match$3 = React.useState(function () {
         return false;
       });
   var setDupr = match$3[1];
   var dupr = match$3[0];
   var match$4 = React.useState(function () {
-        return true;
-      });
-  var setAnytime = match$4[1];
-  var anytime = match$4[0];
-  var stored = function (day) {
-    return Core__Option.getOr(Core__Option.map(anyQueue, (function (q) {
+        return Core__Option.getOr(Core__Option.map(anyQueue, (function (q) {
                             return q.viewerAvailability;
-                          })), []).filter(function (d) {
-                    return Caml_obj.equal(d.localDate, dateOf(day));
-                  }).flatMap(function (d) {
-                  return d.intervals;
-                }).map(function (i) {
-                return {
-                        id: TimeWindowPicker.wid(),
-                        start: i.startHour,
-                        end: i.endHour
-                      };
-              });
-  };
-  var match$5 = React.useState(function () {
-        return [
-                  "Today",
-                  "Tomorrow"
-                ].filter(function (day) {
-                    return stored(day).length > 0;
+                          })), []).flatMap(function (d) {
+                    var hours = d.intervals.map(function (i) {
+                          return [
+                                  i.startHour,
+                                  i.endHour
+                                ];
+                        });
+                    return parts.filter(function (p) {
+                                  return within(p, hours);
+                                }).map(function (p) {
+                                return pickKey(d.localDate, p);
+                              });
                   });
       });
-  var setDays = match$5[1];
-  var days = match$5[0];
+  var setPicked = match$4[1];
+  var picked = match$4[0];
+  var match$5 = React.useState(function () {
+        
+      });
+  var setShownDate = match$5[1];
+  var shownDate = match$5[0];
   var match$6 = React.useState(function () {
-        return stored("Today");
-      });
-  var setTodayWindow = match$6[1];
-  var todayWindow = match$6[0];
-  var match$7 = React.useState(function () {
-        return stored("Tomorrow");
-      });
-  var setTomorrowWindow = match$7[1];
-  var tomorrowWindow = match$7[0];
-  var match$8 = React.useState(function () {
         return [];
       });
-  var setPartners = match$8[1];
-  var partners = match$8[0];
+  var setPartners = match$6[1];
+  var partners = match$6[0];
+  var match$7 = React.useState(function () {
+        return false;
+      });
+  var setAdding = match$7[1];
+  var adding = match$7[0];
+  var match$8 = React.useState(function () {
+        
+      });
+  var setError = match$8[1];
+  var error = match$8[0];
   var match$9 = React.useState(function () {
         return false;
       });
-  var setAdding = match$9[1];
-  var adding = match$9[0];
+  var setMatched = match$9[1];
   var match$10 = React.useState(function () {
-        
-      });
-  var setError = match$10[1];
-  var error = match$10[0];
-  var match$11 = React.useState(function () {
         return false;
       });
-  var setMatched = match$11[1];
-  var match$12 = React.useState(function () {
-        return false;
-      });
-  var setFilled = match$12[1];
+  var setFilled = match$10[1];
   var leftByChoice = React.useRef(false);
-  var match$13 = React.useState(function () {
+  var match$11 = React.useState(function () {
         return Date.now();
       });
-  var setNow = match$13[1];
-  var now = match$13[0];
+  var setNow = match$11[1];
+  var now = match$11[0];
   var queueIds = Core__Array.filterMap([
         competitive,
         practice
@@ -860,7 +888,7 @@ function PlayQueueCard(props) {
   var waitingPractice = Core__Option.isSome(Core__Option.flatMap(practice, (function (q) {
               return q.viewerTicket;
             })));
-  var match$14 = React.useState(function () {
+  var match$12 = React.useState(function () {
         if (waitingPractice && !waitingCompetitive) {
           return true;
         } else if (waitingCompetitive) {
@@ -877,8 +905,8 @@ function PlayQueueCard(props) {
           return ;
         }
       });
-  var setChosen = match$14[1];
-  var chosen = match$14[0];
+  var setChosen = match$12[1];
+  var chosen = match$12[0];
   var queue = chosen !== undefined ? (
       chosen ? practice : competitive
     ) : undefined;
@@ -952,159 +980,107 @@ function PlayQueueCard(props) {
                                   }));
                     })), 0);
   };
-  var windowsOf = function (day) {
-    if (day === "Today") {
-      return todayWindow;
+  var ahead = function (date, p) {
+    if (Caml_obj.notequal(date, today)) {
+      return true;
     } else {
-      return tomorrowWindow;
+      return stillAhead(p);
     }
   };
-  var setWindows = function (day, next) {
-    if (day === "Today") {
-      return setTodayWindow(function (param) {
-                  return next;
-                });
-    } else {
-      return setTomorrowWindow(function (param) {
-                  return next;
-                });
-    }
-  };
-  var tick = function (day) {
-    setAnytime(function (param) {
-          return false;
-        });
-    setDays(function (current) {
-          if (current.includes(day)) {
-            return current;
-          } else {
-            return current.concat([day]);
-          }
-        });
-  };
-  var fromNow = function () {
-    var start = Math.min(23, Math.max(7, Math.ceil(hourNow())));
-    return {
-            id: TimeWindowPicker.wid(),
-            start: start,
-            end: Math.min(24, start + 3)
-          };
-  };
-  var taken = function (slot) {
-    var day = dayOf(slot.date);
-    if (day !== undefined && !anytime && days.includes(day)) {
-      return windowsOf(day).some(function (w) {
-                  return sameHours(w, slot);
-                });
+  var isPicked = function (date, p) {
+    if (picked.includes(pickKey(date, p))) {
+      return ahead(date, p);
     } else {
       return false;
     }
   };
-  var chosenDays = [
-      "Today",
-      "Tomorrow"
-    ].filter(function (d) {
-        if (days.includes(d)) {
-          return windowsOf(d).length > 0;
-        } else {
-          return false;
-        }
+  var togglePick = function (date, p) {
+    setError(function (param) {
+          
+        });
+    var key = pickKey(date, p);
+    setPicked(function (current) {
+          if (current.includes(key)) {
+            return current.filter(function (k) {
+                        return k !== key;
+                      });
+          } else {
+            return current.concat([key]);
+          }
+        });
+  };
+  var timeReady = dates.some(function (date) {
+        return parts.some(function (p) {
+                    return isPicked(date, p);
+                  });
       });
-  var todayPassed = days.includes("Today") && !todayWindow.some(liveToday);
-  var timeReady = anytime || chosenDays.some(function (day) {
-        if (day === "Tomorrow") {
-          return true;
-        } else {
-          return windowsOf(day).some(liveToday);
-        }
-      });
-  var daysInput = function () {
-    return Core__Array.filterMap([
-                "Today",
-                "Tomorrow"
-              ], (function (day) {
-                  return Core__Option.map(dateOf(day), (function (localDate) {
-                                return {
-                                        intervals: days.includes(day) ? windowsOf(day).map(function (w) {
-                                                return {
-                                                        endHour: w.end | 0,
-                                                        startHour: w.start | 0
-                                                      };
-                                              }) : [],
-                                        localDate: localDate
-                                      };
-                              }));
+  var daysInput = function (on) {
+    return dates.map(function (localDate) {
+                return {
+                        intervals: parts.filter(function (p) {
+                                return on(localDate, p);
+                              }).map(function (p) {
+                              return {
+                                      endHour: p.endHour,
+                                      startHour: p.startHour
+                                    };
+                            }),
+                        localDate: localDate
+                      };
+              });
+  };
+  var playersAt = function (queue, date, p) {
+    return Core__Array.reduce(queue.tickets, 0, (function (n, ticket) {
+                  if (ticket.availability.some(function (d) {
+                          return d.localDate === date ? within(p, d.intervals.map(function (i) {
+                                            return [
+                                                    i.startHour,
+                                                    i.endHour
+                                                  ];
+                                          })) : false;
+                        })) {
+                    return n + ticket.players.length | 0;
+                  } else {
+                    return n;
+                  }
                 }));
   };
-  var slotsOf = function (queue, me) {
-    var found = [];
-    queue.tickets.filter(function (ticket) {
-            return !ticket.players.some(function (p) {
-                        return p.id === me;
-                      });
-          }).forEach(function (ticket) {
-          ticket.availability.forEach(function (d) {
-                d.intervals.forEach(function (i) {
-                      var players = ticket.players.length;
-                      var at = found.findIndex(function (s) {
-                            if (s.date === d.localDate && s.startHour === i.startHour) {
-                              return s.endHour === i.endHour;
-                            } else {
-                              return false;
-                            }
-                          });
-                      if (at !== -1) {
-                        var seen = found[at];
-                        found[at] = {
-                          date: seen.date,
-                          startHour: seen.startHour,
-                          endHour: seen.endHour,
-                          players: seen.players + players | 0
-                        };
-                        return ;
-                      }
-                      found.push({
-                            date: d.localDate,
-                            startHour: i.startHour,
-                            endHour: i.endHour,
-                            players: players
-                          });
-                    });
-              });
-        });
-    return found.toSorted(function (a, b) {
-                if (a.date !== b.date) {
-                  return Core__String.compare(a.date, b.date);
-                } else if (a.startHour !== b.startHour) {
-                  return Core__Int.compare(a.startHour, b.startHour);
-                } else {
-                  return Core__Int.compare(a.endHour, b.endHour);
-                }
-              });
-  };
-  var dayLabel = function (date) {
-    var match = dayOf(date);
-    if (match !== undefined) {
-      if (match === "Today") {
-        return t`Today`;
-      } else {
-        return t`Tomorrow`;
-      }
+  var dateLabel = function (date) {
+    if (Caml_obj.equal(date, today)) {
+      return t`Today`;
+    } else if (Caml_obj.equal(date, dates[1])) {
+      return t`Tomorrow`;
     } else {
-      return date;
+      return new Date(date + "T00:00:00").toLocaleDateString("default", {
+                  weekday: "short",
+                  month: "short",
+                  day: "numeric"
+                });
     }
   };
-  var match$15 = Core__Option.orElse(competitive, practice);
-  var match$16 = Core__Option.flatMap(viewer, (function (v) {
+  var timesOf = function (on) {
+    return dates.flatMap(function (date) {
+                return parts.filter(function (p) {
+                              return on(date, p);
+                            }).map(function (p) {
+                            return [
+                                    pickKey(date, p),
+                                    dateLabel(date) + " · " + partLabel(p) + " " + partHours(p)
+                                  ];
+                          });
+              });
+  };
+  var match$13 = Core__Option.orElse(competitive, practice);
+  var match$14 = Core__Option.flatMap(viewer, (function (v) {
           return v.user;
         }));
-  if (match$15 === undefined) {
+  if (match$13 === undefined) {
     return null;
   }
-  if (match$16 === undefined) {
+  if (match$14 === undefined) {
     return null;
   }
-  var duprAccess = Core__Option.map(match$16.dupr, (function (d) {
+  var duprAccess = Core__Option.map(match$14.dupr, (function (d) {
           return d.access;
         }));
   var duprReady = duprAccess !== undefined && !((duprAccess === "restricted" || duprAccess === "plus" || duprAccess === "basic" || duprAccess === "unverified") && duprAccess === "restricted") ? true : false;
@@ -1116,203 +1092,151 @@ function PlayQueueCard(props) {
           return practice;
         });
   };
-  var setDay = function (queue, mine, date, change) {
-    setError(function (param) {
-          
-        });
-    var own = mine.availability.filter(function (d) {
-              return d.localDate === date;
-            }).flatMap(function (d) {
-            return d.intervals;
-          }).map(function (i) {
-          return {
-                  endHour: i.endHour,
-                  startHour: i.startHour
-                };
-        });
-    commitTimes({
-          input: {
-            days: [{
-                intervals: change(own),
-                localDate: date
-              }],
-            queueId: queue.id
-          }
-        }, undefined, undefined, undefined, (function (param, param$1) {
-            var r = param.setPlayQueueAvailability;
-            var match = Core__Option.flatMap(r.errors, (function (e) {
-                    return e[0];
-                  }));
-            var match$1 = r.event;
-            if (match !== undefined) {
-              return setError(function (param) {
-                          return errorCopy(match.message);
-                        });
-            }
-            if (match$1 !== undefined && !queue.practice) {
-              return navigate("/events/" + match$1.id, undefined);
-            }
-            setNow(function (param) {
-                  return Date.now();
-                });
-          }), (function (param) {
-            setError(function (param) {
-                  return errorCopy("");
-                });
-          }), undefined);
-  };
-  var presets = [
-    {
-      id: "anytime",
-      label: t`All day`,
-      start: 7.0,
-      end: 23.0
-    },
-    {
-      id: "morning",
-      label: t`Morning`,
-      start: 7.0,
-      end: 12.0
-    },
-    {
-      id: "afternoon",
-      label: t`Afternoon`,
-      start: 13.0,
-      end: 16.0
-    },
-    {
-      id: "evening",
-      label: t`Evening`,
-      start: 19.0,
-      end: 22.0
-    }
-  ];
-  var dayRow = function (day, accent) {
-    var selected = days.includes(day);
-    var intents = windowsOf(day);
-    var localDate = dateOf(day);
-    var date = localDate !== undefined ? new Date(localDate + "T00:00:00") : new Date(Date.now() + (
-            day === "Today" ? 0 : 86400000
-          ));
+  var slotPicker = function (queue, accent, on, toggle, busy, cols) {
+    var shown = shownDate !== undefined && dates.includes(shownDate) ? shownDate : Core__Option.getOr(today, "");
+    var busiest = Core__Array.reduce(dates, 4, (function (most, date) {
+            return Core__Array.reduce(parts, most, (function (most, p) {
+                          return Math.max(most, playersAt(queue, date, p));
+                        }));
+          }));
     return JsxRuntime.jsxs("div", {
                 children: [
-                  JsxRuntime.jsxs("button", {
-                        children: [
-                          JsxRuntime.jsx("span", {
-                                children: selected ? JsxRuntime.jsx(LucideReact.Check, {
-                                        size: 12
-                                      }) : null,
-                                "aria-hidden": true,
-                                className: "flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " + (
-                                  selected ? accent.border + " " + accent.bg + " text-gray-950" : "border-gray-600 bg-gray-900"
-                                )
-                              }),
-                          JsxRuntime.jsxs("span", {
-                                children: [
-                                  JsxRuntime.jsx("span", {
-                                        children: day === "Today" ? t`Today` : t`Tomorrow`,
-                                        className: "block truncate text-sm font-bold"
-                                      }),
-                                  JsxRuntime.jsx("span", {
-                                        children: date.toLocaleDateString("default", {
-                                              month: "short",
-                                              day: "numeric"
-                                            }),
-                                        className: "mt-0.5 block font-mono text-[10px] text-gray-500"
-                                      })
-                                ],
-                                className: "min-w-0 flex-1"
-                              }),
-                          JsxRuntime.jsx("span", {
-                                children: selected ? t`Time set below` : t`Add time`,
-                                className: "font-mono text-[9px] uppercase text-gray-500"
-                              })
-                        ],
-                        "aria-pressed": selected ? "true" : "false",
-                        className: "flex w-full min-w-0 items-center gap-3 px-3 py-3 text-left text-gray-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white",
-                        type: "button",
-                        onClick: (function (param) {
-                            setError(function (param) {
-                                  
-                                });
-                            if (days.includes(day)) {
-                              return setDays(function (current) {
-                                          return current.filter(function (d) {
-                                                      return d !== day;
-                                                    });
-                                        });
-                            }
-                            var live = windowsOf(day).filter(function (w) {
-                                  if (day === "Tomorrow") {
-                                    return true;
-                                  } else {
-                                    return liveToday(w);
-                                  }
-                                });
-                            if (live.length === 0) {
-                              setWindows(day, [day === "Today" ? fromNow() : TimeWindowPicker.defaultIntent()]);
-                            }
-                            tick(day);
-                          })
+                  JsxRuntime.jsx("div", {
+                        children: dates.map(function (date) {
+                              var selected = date === shown;
+                              var day = new Date(date + "T00:00:00");
+                              var mine = parts.some(function (p) {
+                                    return on(date, p);
+                                  });
+                              var players = Core__Array.reduce(parts, 0, (function (most, p) {
+                                      return Math.max(most, playersAt(queue, date, p));
+                                    }));
+                              return JsxRuntime.jsxs("button", {
+                                          children: [
+                                            JsxRuntime.jsx("span", {
+                                                  children: Caml_obj.equal(date, today) ? t`Today` : day.toLocaleDateString("default", {
+                                                          weekday: "short"
+                                                        }),
+                                                  className: "w-full truncate text-center font-mono text-[9px] font-bold uppercase"
+                                                }),
+                                            JsxRuntime.jsx("span", {
+                                                  children: day.getDate().toString(),
+                                                  className: "mt-0.5 text-base font-extrabold leading-none"
+                                                }),
+                                            JsxRuntime.jsx("span", {
+                                                  children: players > 0 ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                          children: [
+                                                            JsxRuntime.jsx(LucideReact.Users, {
+                                                                  size: 9,
+                                                                  "aria-hidden": "true"
+                                                                }),
+                                                            players.toString()
+                                                          ]
+                                                        }) : null,
+                                                  className: "mt-1.5 flex h-3 items-center gap-0.5 font-mono text-[9px] text-gray-400"
+                                                }),
+                                            mine ? JsxRuntime.jsx("span", {
+                                                    "aria-hidden": true,
+                                                    className: "absolute right-1 top-1 h-1.5 w-1.5 rounded-full " + accent.bg
+                                                  }) : null
+                                          ],
+                                          "aria-selected": selected,
+                                          className: "relative flex min-w-0 flex-col items-center rounded-lg border px-0.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " + (
+                                            selected ? accent.border + " " + accent.tint + " text-white" : "border-gray-700 bg-[#0d1116] text-gray-400 hover:border-gray-500 hover:text-white"
+                                          ),
+                                          role: "tab",
+                                          type: "button",
+                                          onClick: (function (param) {
+                                              setShownDate(function (param) {
+                                                    return date;
+                                                  });
+                                            })
+                                        }, date);
+                            }),
+                        className: "grid grid-cols-7 gap-1 sm:gap-1.5",
+                        role: "tablist"
                       }),
-                  selected ? JsxRuntime.jsxs("div", {
-                          children: [
-                            JsxRuntime.jsx("div", {
-                                  children: presets.map(function (p) {
-                                        var active = Caml_obj.equal(TimeWindowPicker.matchPreset(intents), p.id);
-                                        return JsxRuntime.jsxs("button", {
-                                                    children: [
-                                                      JsxRuntime.jsx("span", {
-                                                            children: p.label
-                                                          }),
-                                                      JsxRuntime.jsx("span", {
-                                                            children: TimeWindow.hourLabel(p.start) + "–" + TimeWindow.hourLabel(p.end),
-                                                            className: "font-mono text-[10px] opacity-70"
-                                                          })
-                                                    ],
-                                                    className: "inline-flex items-baseline gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " + (
-                                                      active ? accent.bg + " " + accent.border + " text-gray-950" : "border-gray-700 bg-[#11151b] text-gray-300 hover:border-gray-500 hover:text-white"
-                                                    ),
-                                                    type: "button",
-                                                    onClick: (function (param) {
-                                                        setWindows(day, [{
-                                                                id: TimeWindowPicker.wid(),
-                                                                start: p.start,
-                                                                end: p.end
-                                                              }]);
-                                                      })
-                                                  }, p.id);
-                                      }),
-                                  className: "mb-2.5 flex flex-wrap gap-1.5"
-                                }),
-                            JsxRuntime.jsx(TimeWindowPicker.make, {
-                                  intents: intents,
-                                  onChange: (function (next) {
-                                      setWindows(day, next.slice(0, 3));
-                                    }),
-                                  emptyLabel: t`Choose a time`,
-                                  maxIntents: 3
-                                }),
-                            intents.length > 0 ? JsxRuntime.jsx("p", {
-                                    children: intents.toSorted(function (a, b) {
-                                              return Core__Float.compare(a.start, b.start);
-                                            }).map(function (w) {
-                                            return TimeWindow.hourLabel(w.start) + "–" + TimeWindow.hourLabel(w.end);
-                                          }).join(" · "),
-                                    className: "mt-2 font-mono text-[10px] font-semibold text-gray-300"
-                                  }) : null,
-                            day === "Today" && todayPassed ? JsxRuntime.jsx("p", {
-                                    children: t`That time has already passed. Choose a later one.`,
-                                    className: "mt-1.5 text-xs font-medium text-amber-300"
-                                  }) : null
-                          ],
-                          className: "dark border-t border-gray-800 bg-[#0d1116] px-3 pb-3 pt-2.5"
-                        }) : null
+                  JsxRuntime.jsx("div", {
+                        children: parts.map(function (p) {
+                              var open_ = ahead(shown, p);
+                              var selected = open_ && on(shown, p);
+                              var players = playersAt(queue, shown, p);
+                              return JsxRuntime.jsxs("button", {
+                                          children: [
+                                            JsxRuntime.jsxs("span", {
+                                                  children: [
+                                                    JsxRuntime.jsxs("span", {
+                                                          children: [
+                                                            JsxRuntime.jsx("span", {
+                                                                  children: partLabel(p),
+                                                                  className: "block text-lg font-extrabold leading-tight"
+                                                                }),
+                                                            JsxRuntime.jsx("span", {
+                                                                  children: partHours(p),
+                                                                  className: "mt-1 block font-mono text-xs text-gray-300"
+                                                                })
+                                                          ],
+                                                          className: "min-w-0"
+                                                        }),
+                                                    JsxRuntime.jsx("span", {
+                                                          children: selected ? JsxRuntime.jsx(LucideReact.Check, {
+                                                                  size: 16
+                                                                }) : null,
+                                                          "aria-hidden": true,
+                                                          className: "flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border-2 " + (
+                                                            selected ? accent.border + " " + accent.bg + " text-gray-950" : "border-gray-500 bg-gray-950/40"
+                                                          )
+                                                        })
+                                                  ],
+                                                  className: "flex items-start justify-between gap-3"
+                                                }),
+                                            JsxRuntime.jsx("span", {
+                                                  children: open_ ? (
+                                                      players === 0 ? JsxRuntime.jsx("span", {
+                                                              children: t`No one yet`,
+                                                              className: "text-xs font-semibold text-gray-400"
+                                                            }) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                              children: [
+                                                                JsxRuntime.jsx(LucideReact.Users, {
+                                                                      size: 18,
+                                                                      "aria-hidden": "true"
+                                                                    }),
+                                                                JsxRuntime.jsx("span", {
+                                                                      children: playersText(players),
+                                                                      className: "text-2xl font-extrabold leading-none"
+                                                                    })
+                                                              ]
+                                                            })
+                                                    ) : JsxRuntime.jsx("span", {
+                                                          children: t`Passed`,
+                                                          className: "text-xs font-semibold text-gray-400"
+                                                        }),
+                                                  className: "mt-4 flex items-center gap-2"
+                                                })
+                                          ],
+                                          "aria-pressed": selected ? "true" : "false",
+                                          className: "relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-xl border-2 bg-[#0d1116] p-4 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed " + (
+                                            open_ ? (
+                                                selected ? accent.border + " text-white shadow-lg shadow-black/40" : "border-gray-700 text-gray-100 hover:border-gray-400"
+                                              ) : "border-gray-800 opacity-40"
+                                          ),
+                                          style: open_ ? heatStyle(players, busiest) : undefined,
+                                          disabled: busy || !open_,
+                                          type: "button",
+                                          onClick: (function (param) {
+                                              toggle(shown, p);
+                                            })
+                                        }, p.id);
+                            }),
+                        className: "mt-3 grid gap-3 " + cols
+                      }),
+                  JsxRuntime.jsx("p", {
+                        children: t`Warmer colors mean more players.`,
+                        className: "mt-2 text-[11px] text-gray-500"
+                      })
                 ],
-                className: "overflow-hidden rounded-lg border transition-colors " + (
-                  selected ? accent.border + " " + accent.tint : "border-gray-700 bg-[#0d1116]"
-                )
-              }, dayKey(day));
+                className: "mt-3"
+              });
   };
   var partyBlock = function (queueId, accent) {
     return JsxRuntime.jsxs("div", {
@@ -1379,7 +1303,7 @@ function PlayQueueCard(props) {
                   adding && partners.length < 2 ? JsxRuntime.jsx("div", {
                           children: JsxRuntime.jsx(PlayQueueCard$MemberPicker, {
                                 queueId: queueId,
-                                excludeIds: [match$16.id].concat(partners.map(function (p) {
+                                excludeIds: [match$14.id].concat(partners.map(function (p) {
                                           return p.id;
                                         })),
                                 onSelected: (function (member) {
@@ -1418,7 +1342,7 @@ function PlayQueueCard(props) {
                   });
       }
     };
-    var slots = slotsOf(queue, match$16.id);
+    var times = timesOf(isPicked);
     return JsxRuntime.jsxs("div", {
                 children: [
                   JsxRuntime.jsx(PlayQueueCard$Connector, {
@@ -1514,174 +1438,15 @@ function PlayQueueCard(props) {
                                                 children: t`When can you play?`,
                                                 className: "text-xs font-bold text-gray-300"
                                               }),
-                                          JsxRuntime.jsxs("button", {
-                                                children: [
-                                                  JsxRuntime.jsx("span", {
-                                                        children: anytime ? JsxRuntime.jsx(LucideReact.Check, {
-                                                                size: 12
-                                                              }) : null,
-                                                        "aria-hidden": true,
-                                                        className: "mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " + (
-                                                          anytime ? accent.border + " " + accent.bg + " text-gray-950" : "border-gray-600 bg-gray-900"
-                                                        )
-                                                      }),
-                                                  JsxRuntime.jsxs("span", {
-                                                        children: [
-                                                          JsxRuntime.jsx("span", {
-                                                                children: t`Anytime`,
-                                                                className: "block text-sm font-bold"
-                                                              }),
-                                                          JsxRuntime.jsx("span", {
-                                                                children: t`Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards.`,
-                                                                className: "mt-0.5 block text-xs leading-relaxed text-gray-500"
-                                                              })
-                                                        ]
-                                                      })
-                                                ],
-                                                "aria-pressed": anytime ? "true" : "false",
-                                                className: "mt-3 flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " + (
-                                                  anytime ? accent.border + " " + accent.tint + " text-white" : "border-gray-700 bg-[#0d1116] text-gray-300 hover:border-gray-500 hover:text-white"
-                                                ),
-                                                type: "button",
-                                                onClick: (function (param) {
-                                                    setError(function (param) {
-                                                          
-                                                        });
-                                                    setAnytime(function (param) {
-                                                          return true;
-                                                        });
-                                                  })
-                                              }),
-                                          JsxRuntime.jsxs("div", {
-                                                children: [
-                                                  JsxRuntime.jsx("span", {
-                                                        className: "h-px flex-1 bg-gray-800"
-                                                      }),
-                                                  JsxRuntime.jsx("span", {
-                                                        children: t`or pick a time`,
-                                                        className: "font-mono text-[9px] font-bold uppercase text-gray-600"
-                                                      }),
-                                                  JsxRuntime.jsx("span", {
-                                                        className: "h-px flex-1 bg-gray-800"
-                                                      })
-                                                ],
-                                                "aria-hidden": true,
-                                                className: "my-3 flex items-center gap-3"
-                                              }),
                                           JsxRuntime.jsx("p", {
-                                                children: t`With a time, you're only matched with players who can play then. It's saved as your availability for the day.`,
-                                                className: "text-xs leading-relaxed text-gray-500"
+                                                children: t`Pick every time you could play. You get one game, with players who picked the same time.`,
+                                                className: "mt-2 text-xs leading-relaxed text-gray-500"
                                               }),
-                                          slots.length !== 0 ? JsxRuntime.jsxs("div", {
-                                                  children: [
-                                                    JsxRuntime.jsx("p", {
-                                                          children: t`Play when others can`,
-                                                          className: "text-xs font-semibold text-gray-300"
-                                                        }),
-                                                    JsxRuntime.jsx("div", {
-                                                          children: slots.map(function (slot) {
-                                                                var on = taken(slot);
-                                                                return JsxRuntime.jsxs("button", {
-                                                                            children: [
-                                                                              JsxRuntime.jsx("span", {
-                                                                                    children: on ? JsxRuntime.jsx(LucideReact.Check, {
-                                                                                            size: 12
-                                                                                          }) : null,
-                                                                                    "aria-hidden": true,
-                                                                                    className: "flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border " + (
-                                                                                      on ? accent.border + " " + accent.bg + " text-gray-950" : "border-gray-600 bg-gray-900"
-                                                                                    )
-                                                                                  }),
-                                                                              JsxRuntime.jsxs("span", {
-                                                                                    children: [
-                                                                                      JsxRuntime.jsx("span", {
-                                                                                            children: dayLabel(slot.date) + " · " + slotHours(slot),
-                                                                                            className: "block text-sm font-bold"
-                                                                                          }),
-                                                                                      JsxRuntime.jsx("span", {
-                                                                                            children: slotPlayersText(slot.players),
-                                                                                            className: "mt-0.5 block font-mono text-[10px] text-gray-500"
-                                                                                          })
-                                                                                    ]
-                                                                                  })
-                                                                            ],
-                                                                            "aria-pressed": on ? "true" : "false",
-                                                                            className: "inline-flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white " + (
-                                                                              on ? accent.border + " " + accent.tint + " text-white" : "border-gray-700 bg-[#0d1116] text-gray-300 hover:border-gray-500 hover:text-white"
-                                                                            ),
-                                                                            type: "button",
-                                                                            onClick: (function (param) {
-                                                                                var day = dayOf(slot.date);
-                                                                                if (day === undefined) {
-                                                                                  return ;
-                                                                                }
-                                                                                setError(function (param) {
-                                                                                      
-                                                                                    });
-                                                                                if (taken(slot)) {
-                                                                                  var rest = windowsOf(day).filter(function (w) {
-                                                                                        return !sameHours(w, slot);
-                                                                                      });
-                                                                                  setWindows(day, rest);
-                                                                                  if (rest.length === 0) {
-                                                                                    return setDays(function (current) {
-                                                                                                return current.filter(function (d) {
-                                                                                                            return d !== day;
-                                                                                                          });
-                                                                                              });
-                                                                                  } else {
-                                                                                    return ;
-                                                                                  }
-                                                                                }
-                                                                                var mine_id = TimeWindowPicker.wid();
-                                                                                var mine_start = slot.startHour;
-                                                                                var mine_end = slot.endHour;
-                                                                                var mine = {
-                                                                                  id: mine_id,
-                                                                                  start: mine_start,
-                                                                                  end: mine_end
-                                                                                };
-                                                                                setWindows(day, days.includes(day) ? windowsOf(day).concat([mine]) : [mine]);
-                                                                                tick(day);
-                                                                              })
-                                                                          }, slotKey(slot));
-                                                              }),
-                                                          className: "mt-2 flex flex-wrap gap-2"
-                                                        }),
-                                                    JsxRuntime.jsxs("div", {
-                                                          children: [
-                                                            JsxRuntime.jsx("span", {
-                                                                  className: "h-px flex-1 bg-gray-800"
-                                                                }),
-                                                            JsxRuntime.jsx("span", {
-                                                                  children: t`or`,
-                                                                  className: "font-mono text-[9px] font-bold uppercase text-gray-600"
-                                                                }),
-                                                            JsxRuntime.jsx("span", {
-                                                                  className: "h-px flex-1 bg-gray-800"
-                                                                })
-                                                          ],
-                                                          "aria-hidden": true,
-                                                          className: "my-3 flex items-center gap-3"
-                                                        })
-                                                  ],
-                                                  className: "mt-3"
+                                          anywhere ? JsxRuntime.jsx("p", {
+                                                  children: t`Your game can be at any venue in Tokyo: wherever the players or the open event you're matched with are.`,
+                                                  className: "mt-1 text-xs leading-relaxed text-gray-500"
                                                 }) : null,
-                                          JsxRuntime.jsx("p", {
-                                                children: t`Set your own time`,
-                                                className: "mt-3 text-xs font-semibold text-gray-300"
-                                              }),
-                                          JsxRuntime.jsx("p", {
-                                                children: t`For a court you've booked, or whenever you're free.`,
-                                                className: "mt-0.5 text-xs text-gray-500"
-                                              }),
-                                          JsxRuntime.jsxs("div", {
-                                                children: [
-                                                  dayRow("Today", accent),
-                                                  dayRow("Tomorrow", accent)
-                                                ],
-                                                className: "mt-2 space-y-2"
-                                              })
+                                          slotPicker(queue, accent, isPicked, togglePick, false, "sm:grid-cols-3")
                                         ],
                                         className: "mt-5 border-t border-gray-800 pt-5"
                                       }),
@@ -1758,28 +1523,17 @@ function PlayQueueCard(props) {
                                 ],
                                 className: "mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-gray-400"
                               }),
-                          anytime ? JsxRuntime.jsx("p", {
-                                  children: t`Anytime`,
-                                  className: "mt-2 font-mono text-xs font-bold text-gray-200"
-                                }) : (
-                              chosenDays.length > 0 ? JsxRuntime.jsx("div", {
-                                      children: chosenDays.map(function (day) {
-                                            return JsxRuntime.jsx("p", {
-                                                        children: (
-                                                          day === "Today" ? t`Today` : t`Tomorrow`
-                                                        ) + " · " + windowsOf(day).toSorted(function (a, b) {
-                                                                  return Core__Float.compare(a.start, b.start);
-                                                                }).map(function (w) {
-                                                                return TimeWindow.hourLabel(w.start) + "–" + TimeWindow.hourLabel(w.end);
-                                                              }).join(", ")
-                                                      }, dayKey(day));
-                                          }),
-                                      className: "mt-2 space-y-1 font-mono text-xs font-bold text-gray-200"
-                                    }) : JsxRuntime.jsx("p", {
-                                      children: t`Choose when you can play`,
-                                      className: "mt-2 text-xs font-medium text-amber-300"
-                                    })
-                            ),
+                          times.length !== 0 ? JsxRuntime.jsx("div", {
+                                  children: times.map(function (param) {
+                                        return JsxRuntime.jsx("p", {
+                                                    children: param[1]
+                                                  }, param[0]);
+                                      }),
+                                  className: "mt-2 space-y-1 font-mono text-xs font-bold text-gray-200"
+                                }) : JsxRuntime.jsx("p", {
+                                  children: t`Choose when you can play`,
+                                  className: "mt-2 text-xs font-medium text-amber-300"
+                                }),
                           JsxRuntime.jsxs("button", {
                                 children: [
                                   icon("h-4 w-4"),
@@ -1802,9 +1556,8 @@ function PlayQueueCard(props) {
                                         });
                                     commitJoin({
                                           input: {
-                                            anytime: anytime,
                                             categories: ["open"],
-                                            days: anytime ? undefined : daysInput(),
+                                            days: daysInput(isPicked),
                                             dupr: !queue.practice && dupr && duprReady,
                                             partnerIds: partners.map(function (p) {
                                                   return p.id;
@@ -1854,37 +1607,65 @@ function PlayQueueCard(props) {
   var searching = function (queue, mine) {
     var accent = queue.practice ? cyan : lime;
     var seconds = (now - Util.Datetime.toDate(mine.queuedAt).getTime()) / 1000 | 0;
-    var own = mine.availability.flatMap(function (d) {
-          return d.intervals.map(function (i) {
-                      return {
-                              date: d.localDate,
-                              startHour: i.startHour,
-                              endHour: i.endHour,
-                              players: 0
-                            };
-                    });
-        });
     var editable = Caml_obj.equal(Core__Option.map(mine.players[0], (function (p) {
                 return p.id;
-              })), match$16.id) && Core__Option.isNone(mine.event);
-    var covered = function (slot) {
-      return mine.availability.some(function (d) {
-                  if (d.localDate === slot.date) {
-                    return d.intervals.some(function (i) {
-                                if (i.startHour <= slot.startHour) {
-                                  return i.endHour >= slot.endHour;
-                                } else {
-                                  return false;
-                                }
-                              });
-                  } else {
-                    return false;
-                  }
-                });
+              })), match$14.id) && Core__Option.isNone(mine.event);
+    var mineOn = function (date, p) {
+      if (ahead(date, p)) {
+        return within(p, mine.availability.filter(function (d) {
+                          return d.localDate === date;
+                        }).flatMap(function (d) {
+                        return d.intervals.map(function (i) {
+                                    return [
+                                            i.startHour,
+                                            i.endHour
+                                          ];
+                                  });
+                      }));
+      } else {
+        return false;
+      }
     };
-    var others = editable && !mine.anytime ? slotsOf(queue, match$16.id).filter(function (slot) {
-            return !covered(slot);
-          }) : [];
+    var change = function (date, p) {
+      var had = mineOn(date, p);
+      var on = function (d, q) {
+        if (d === date && q.id === p.id) {
+          return !had;
+        } else {
+          return mineOn(d, q);
+        }
+      };
+      setError(function (param) {
+            
+          });
+      commitTimes({
+            input: {
+              days: daysInput(on),
+              queueId: queue.id
+            }
+          }, undefined, undefined, undefined, (function (param, param$1) {
+              var r = param.setPlayQueueAvailability;
+              var match = Core__Option.flatMap(r.errors, (function (e) {
+                      return e[0];
+                    }));
+              var match$1 = r.event;
+              if (match !== undefined) {
+                return setError(function (param) {
+                            return errorCopy(match.message);
+                          });
+              }
+              if (match$1 !== undefined && !queue.practice) {
+                return navigate("/events/" + match$1.id, undefined);
+              }
+              setNow(function (param) {
+                    return Date.now();
+                  });
+            }), (function (param) {
+              setError(function (param) {
+                    return errorCopy("");
+                  });
+            }), undefined);
+    };
     var onEvent = Core__Option.map(mine.event, (function ($$event) {
             return Core__Array.filterMap(Core__Array.filterMap(Core__Option.getOr(Core__Option.flatMap($$event.rsvps, (function (r) {
                                           return r.edges;
@@ -1917,14 +1698,14 @@ function PlayQueueCard(props) {
     var waitedMinutes = seconds / 60 | 0;
     var slotClass = "flex h-7 w-7 items-center justify-center rounded border font-mono text-[9px] font-bold ";
     var mineClass = accent.border + " " + accent.bg + " text-gray-950";
-    var match$17 = queue.practice;
-    var match$18 = mine.event;
+    var match$15 = queue.practice;
+    var match$16 = mine.event;
     var tmp;
-    if (match$17) {
-      if (match$18 !== undefined) {
-        var tbd = Core__Option.getOr(match$18.tags, []).includes("tbd");
-        var match$19 = match$18.startDate;
-        var match$20 = match$18.endDate;
+    if (match$15) {
+      if (match$16 !== undefined) {
+        var tbd = Core__Option.getOr(match$16.tags, []).includes("tbd");
+        var match$17 = match$16.startDate;
+        var match$18 = match$16.endDate;
         tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
               children: [
                 JsxRuntime.jsx("p", {
@@ -1933,10 +1714,10 @@ function PlayQueueCard(props) {
                     }),
                 JsxRuntime.jsxs("p", {
                       children: [
-                        tbd || !(match$19 !== undefined && match$20 !== undefined) ? null : whenText(now, Util.Datetime.toDate(Caml_option.valFromOption(match$19)), Util.Datetime.toDate(Caml_option.valFromOption(match$20))),
+                        tbd || !(match$17 !== undefined && match$18 !== undefined) ? null : whenText(now, Util.Datetime.toDate(Caml_option.valFromOption(match$17)), Util.Datetime.toDate(Caml_option.valFromOption(match$18))),
                         " ",
                         JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                              to: "/events/" + match$18.id,
+                              to: "/events/" + match$16.id,
                               children: t`Open the event`,
                               className: link
                             })
@@ -1994,136 +1775,31 @@ function PlayQueueCard(props) {
                                       }),
                                   JsxRuntime.jsxs("div", {
                                         children: [
-                                          mine.anytime ? JsxRuntime.jsx("span", {
-                                                  children: t`Anytime`,
-                                                  className: chip
-                                                }) : null,
-                                          own.map(function (slot) {
-                                                var label = dayLabel(slot.date) + " · " + slotHours(slot);
-                                                if (editable && own.length > 1) {
-                                                  return JsxRuntime.jsxs("span", {
-                                                              children: [
-                                                                label,
-                                                                JsxRuntime.jsx("button", {
-                                                                      children: JsxRuntime.jsx(LucideReact.X, {
-                                                                            size: 11,
-                                                                            "aria-hidden": "true"
-                                                                          }),
-                                                                      "aria-label": t`Remove` + ": " + label,
-                                                                      className: "flex h-4 w-4 items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-700 hover:text-red-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60",
-                                                                      title: t`Remove`,
-                                                                      disabled: settingTimes,
-                                                                      type: "button",
-                                                                      onClick: (function (param) {
-                                                                          setDay(queue, mine, slot.date, (function (own) {
-                                                                                  return own.filter(function (i) {
-                                                                                              return !(i.startHour === slot.startHour && i.endHour === slot.endHour);
-                                                                                            });
-                                                                                }));
-                                                                        })
-                                                                    })
-                                                              ],
-                                                              className: chip + " gap-1 pr-0.5"
-                                                            }, slotKey(slot));
-                                                } else {
-                                                  return JsxRuntime.jsx("span", {
-                                                              children: label,
-                                                              className: chip
-                                                            }, slotKey(slot));
-                                                }
+                                          timesOf(mineOn).map(function (param) {
+                                                return JsxRuntime.jsx("span", {
+                                                            children: param[1],
+                                                            className: chip
+                                                          }, param[0]);
                                               }),
                                           mine.dupr ? JsxRuntime.jsx("span", {
                                                   children: "DUPR",
                                                   className: chip + " border-amber-500/50 text-amber-300"
-                                                }) : null,
-                                          editable && !mine.anytime ? JsxRuntime.jsx("button", {
-                                                  children: t`Play anytime instead`,
-                                                  className: "text-[11px] font-semibold underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 " + accent.text,
-                                                  disabled: settingTimes,
-                                                  type: "button",
-                                                  onClick: (function (param) {
-                                                      setError(function (param) {
-                                                            
-                                                          });
-                                                      commitTimes({
-                                                            input: {
-                                                              anytime: true,
-                                                              queueId: queue.id
-                                                            }
-                                                          }, undefined, undefined, undefined, (function (param, param$1) {
-                                                              var r = param.setPlayQueueAvailability;
-                                                              var match = Core__Option.flatMap(r.errors, (function (e) {
-                                                                      return e[0];
-                                                                    }));
-                                                              var match$1 = r.event;
-                                                              if (match !== undefined) {
-                                                                return setError(function (param) {
-                                                                            return errorCopy(match.message);
-                                                                          });
-                                                              }
-                                                              if (match$1 !== undefined && !queue.practice) {
-                                                                return navigate("/events/" + match$1.id, undefined);
-                                                              }
-                                                              setNow(function (param) {
-                                                                    return Date.now();
-                                                                  });
-                                                            }), (function (param) {
-                                                              setError(function (param) {
-                                                                    return errorCopy("");
-                                                                  });
-                                                            }), undefined);
-                                                    })
                                                 }) : null
                                         ],
                                         className: "mt-2 flex flex-wrap items-center gap-1.5"
                                       }),
                                   tmp,
-                                  others.length > 0 ? JsxRuntime.jsxs("div", {
+                                  editable ? JsxRuntime.jsxs("div", {
                                           children: [
                                             JsxRuntime.jsx("p", {
-                                                  children: t`Others can play at`,
+                                                  children: t`Your times`,
                                                   className: "text-xs font-semibold text-gray-300"
                                                 }),
                                             JsxRuntime.jsx("p", {
-                                                  children: t`Add a time to your availability to be matched with them. You keep your place.`,
+                                                  children: t`Tap a time to add or remove it. You keep your place.`,
                                                   className: "mt-0.5 text-[11px] text-gray-500"
                                                 }),
-                                            JsxRuntime.jsx("div", {
-                                                  children: others.map(function (slot) {
-                                                        return JsxRuntime.jsxs("button", {
-                                                                    children: [
-                                                                      JsxRuntime.jsx(LucideReact.Plus, {
-                                                                            size: 13,
-                                                                            "aria-hidden": "true"
-                                                                          }),
-                                                                      JsxRuntime.jsxs("span", {
-                                                                            children: [
-                                                                              JsxRuntime.jsx("span", {
-                                                                                    children: dayLabel(slot.date) + " · " + slotHours(slot),
-                                                                                    className: "block text-xs font-bold"
-                                                                                  }),
-                                                                              JsxRuntime.jsx("span", {
-                                                                                    children: slotPlayersText(slot.players),
-                                                                                    className: "block font-mono text-[10px] text-gray-500"
-                                                                                  })
-                                                                            ]
-                                                                          })
-                                                                    ],
-                                                                    className: "inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-[#0d1116] px-2.5 py-1.5 text-left text-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 " + accent.hover,
-                                                                    disabled: settingTimes,
-                                                                    type: "button",
-                                                                    onClick: (function (param) {
-                                                                        setDay(queue, mine, slot.date, (function (own) {
-                                                                                return own.concat([{
-                                                                                              endHour: slot.endHour,
-                                                                                              startHour: slot.startHour
-                                                                                            }]);
-                                                                              }));
-                                                                      })
-                                                                  }, slotKey(slot));
-                                                      }),
-                                                  className: "mt-2 flex flex-wrap gap-2"
-                                                })
+                                            slotPicker(queue, accent, mineOn, change, settingTimes, "sm:grid-cols-3 md:grid-cols-1 xl:grid-cols-3")
                                           ],
                                           className: "mt-3 border-t border-gray-800 pt-3"
                                         }) : null
@@ -2139,15 +1815,15 @@ function PlayQueueCard(props) {
                                 children: [
                                   JsxRuntime.jsx("div", {
                                         children: Belt_Array.range(0, slots - 1 | 0).map(function (index) {
-                                              var match$21 = queue.practice;
-                                              var match$22 = names[index];
-                                              if (match$21) {
-                                                if (match$22 !== undefined) {
-                                                  var name = match$22[1];
+                                              var match$19 = queue.practice;
+                                              var match$20 = names[index];
+                                              if (match$19) {
+                                                if (match$20 !== undefined) {
+                                                  var name = match$20[1];
                                                   return JsxRuntime.jsx("span", {
                                                               children: initials(name),
                                                               className: slotClass + (
-                                                                match$22[0] === match$16.id ? mineClass : "border-gray-500 bg-gray-700 text-gray-100"
+                                                                match$20[0] === match$14.id ? mineClass : "border-gray-500 bg-gray-700 text-gray-100"
                                                               ),
                                                               title: name
                                                             }, index.toString());
@@ -2280,11 +1956,11 @@ function PlayQueueCard(props) {
               })
         ]
       });
-  var venue = Core__Option.flatMap(Core__Option.flatMap(Core__Option.orElse(competitive, practice), (function (q) {
-              return q.location;
-            })), (function (l) {
-          return l.name;
-        }));
+  var venue = anywhere ? t`Tokyo` : Core__Option.flatMap(Core__Option.flatMap(Core__Option.orElse(competitive, practice), (function (q) {
+                return q.location;
+              })), (function (l) {
+            return l.name;
+          }));
   var tmp;
   var exit = 0;
   if (queue !== undefined && ticket !== undefined) {
@@ -2409,7 +2085,7 @@ function PlayQueueCard(props) {
                       ],
                       className: "flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-gray-800 px-4 py-2.5 md:px-5"
                     }),
-                match$11[0] && !waitingCompetitive ? JsxRuntime.jsxs("div", {
+                match$9[0] && !waitingCompetitive ? JsxRuntime.jsxs("div", {
                         children: [
                           JsxRuntime.jsx("p", {
                                 children: t`You've been matched!`,
@@ -2417,7 +2093,7 @@ function PlayQueueCard(props) {
                               }),
                           JsxRuntime.jsxs("p", {
                                 children: [
-                                  t`An event was created for your game, at a time all four of you can play.`,
+                                  t`You're on an event at a time you picked.`,
                                   seeEvents
                                 ],
                                 className: "mt-1 text-xs text-gray-300"
@@ -2426,7 +2102,7 @@ function PlayQueueCard(props) {
                         className: "border-b border-gray-800 bg-lime-300/10 px-4 py-3 md:px-5",
                         role: "status"
                       }) : null,
-                match$12[0] && !waitingPractice ? JsxRuntime.jsxs("div", {
+                match$10[0] && !waitingPractice ? JsxRuntime.jsxs("div", {
                         children: [
                           JsxRuntime.jsx("p", {
                                 children: t`Your practice game is set.`,
@@ -2462,12 +2138,13 @@ var maxPartners = 2;
 
 var minSearch = 2;
 
-var maxWindows = 3;
+var gameHours = 2;
 
 var make = PlayQueueCard;
 
 export {
   LocationFragment ,
+  RegionFragment ,
   QueueFragment ,
   ViewerFragment ,
   RefreshQuery ,
@@ -2501,14 +2178,16 @@ export {
   clock ,
   dayStart ,
   whenText ,
-  dayKey ,
-  slotKey ,
-  slotHours ,
-  sameHours ,
-  slotPlayersText ,
-  maxWindows ,
+  parts ,
+  partLabel ,
+  partHours ,
+  pickKey ,
+  gameHours ,
+  within ,
+  playersText ,
   hourNow ,
-  liveToday ,
+  stillAhead ,
+  heatStyle ,
   Step ,
   Connector ,
   QueueChoice ,
