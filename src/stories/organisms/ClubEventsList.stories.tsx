@@ -62,7 +62,9 @@ export const MemberView: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Club Ladder Night")).toBeVisible();
-    await expect(canvas.getByRole("button", { name: /Add to today/ })).toBeVisible();
+    // Today has saved times (change them); tomorrow offers to add some.
+    await expect(canvas.getAllByRole("button", { name: "Change times" })[0]).toBeVisible();
+    await expect(canvas.getByRole("button", { name: /Add to tomorrow/ })).toBeVisible();
   },
 };
 
@@ -86,7 +88,9 @@ export const LocationClub: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Add to Saturday/ }));
+    // Saturday's saved window, changed from the header's pencil.
+    const saturday = (await canvas.findByRole("heading", { name: "Saturday" })).closest("header")!;
+    await userEvent.click(within(saturday as HTMLElement).getByRole("button", { name: "Change times" }));
     const legend = await canvas.findByText("Skill level");
     await waitFor(() => expect(legend).toBeVisible());
   },

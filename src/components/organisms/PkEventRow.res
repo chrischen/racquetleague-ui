@@ -24,6 +24,7 @@ module ItemFragment = %relay(`
     listed
     deleted
     tags
+    price
     cancelDeadline
     viewerRsvpStatus
     # The measured level: the top court's average DUPR, what the level
@@ -233,27 +234,29 @@ module DuprBadge = {
     | #md => 14
     }
     let valueStr = value->Js.Float.toFixedWithPrecision(~digits=1)
+    // The number alone, as in the design; what it measures is its tooltip.
+    let label = ts`Top court DUPR` ++ " " ++ valueStr
     if value >= 4.5 {
       <span
+        title=label
         className={"font-mono " ++
         textClass ++ " text-orange-500 dark:text-orange-400 whitespace-nowrap inline-flex items-center gap-0.5"}>
         <Lucide.ChevronsUp size=iconSize strokeWidth={2.5} />
-        {"~DUPR "->React.string}
         {valueStr->React.string}
       </span>
     } else if value >= 4.0 {
       <span
+        title=label
         className={"font-mono " ++
         textClass ++ " text-amber-500 dark:text-amber-400 whitespace-nowrap inline-flex items-center gap-0.5"}>
         <Lucide.ChevronUp size=iconSize strokeWidth={2.5} />
-        {"~DUPR "->React.string}
         {valueStr->React.string}
       </span>
     } else {
       <span
+        title=label
         className={"font-mono " ++
         textClass ++ " text-gray-400 dark:text-gray-500 whitespace-nowrap"}>
-        {"~DUPR "->React.string}
         {valueStr->React.string}
       </span>
     }
@@ -286,6 +289,7 @@ let make = (
     listed,
     deleted,
     tags,
+    price,
     cancelDeadline,
     viewerRsvpStatus,
     topCourtDupr,
@@ -355,6 +359,23 @@ let make = (
   // clock's day period ("AM", "오전") is set small on the digits' line, since
   // at full size "10:00 AM" wraps in the narrow time column.
   let intl = ReactIntl.useIntl()
+  // The venue line's price: "Free", or the yen amount in the viewer's locale.
+  let priceLabel =
+    price->Option.map(p =>
+      p == 0
+        ? ts`Free`
+        : intl->ReactIntl.Intl.formatNumberWithOptions(
+            p->Int.toFloat,
+            ReactIntl.numberFormatOptions(~style=#currency, ~currency="JPY", ()),
+          )
+    )
+  let priceSegment =
+    priceLabel
+    ->Option.map(p => <>
+      <span className="font-mono"> {p->React.string} </span>
+      <span> {"·"->React.string} </span>
+    </>)
+    ->Option.getOr(React.null)
   let startTimeParts =
     startDate->Option.map(startDate =>
       intl->ReactIntl.Intl.formatTimeWithOptionsToParts(
@@ -566,12 +587,16 @@ let make = (
     }
 
   // isolate keeps the row's layers (the swipe content and the hover Join
-  // panel are z-20) inside the row, so menus and popovers open over it.
+  // panel are z-20) inside the row, so menus and popovers open over it. The
+  // row is also a size container: its right column follows the row's own
+  // width, not the screen's, since a list can be narrow on a wide screen (the
+  // map page gives it half).
   <div
     className={Util.cx([
+      "[container-type:inline-size]",
       isLastInGroup
         ? "relative isolate overflow-hidden"
-        : "relative isolate overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]",
+        : "relative isolate overflow-hidden border-b border-gray-200 dark:border-[#34353a]",
       dimmed ? "opacity-30" : "",
     ])}
     onMouseEnter={_ => {
@@ -589,10 +614,10 @@ let make = (
     {isCanceled
       ? <div className="bg-white dark:bg-[#222326]">
           <div
-            className="px-4 md:px-6 py-2.5 flex items-center gap-3 md:gap-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1e1f23] transition-colors"
+            className="px-4 md:px-6 flex items-center gap-3 md:gap-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#26272b] transition-colors"
             onClick={_ => setShowCanceledDetails(prev => !prev)}>
             <span
-              className="font-mono text-xs text-gray-400 dark:text-gray-500 flex-shrink-0 w-12 md:w-16 whitespace-nowrap">
+              className="-ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 self-stretch items-center whitespace-nowrap border-r border-gray-200 bg-gray-50/80 px-3 md:px-6 py-3 font-mono text-xs text-gray-400 dark:border-[#34353a] dark:bg-[#1e1f23] dark:text-gray-500">
               {startTime(~dayPeriodClass="text-[9px]")}
             </span>
             <h4
@@ -619,9 +644,11 @@ let make = (
                   exit={FramerMotion.opacity: 0., y: -4.}
                   className="overflow-hidden">
                   <div
-                    className="px-4 md:px-6 pb-4 pt-1 flex items-start gap-3 md:gap-6 cursor-pointer opacity-70"
+                    className="px-4 md:px-6 py-3 flex items-start gap-3 md:gap-4 cursor-pointer opacity-70 border-t border-gray-100 dark:border-[#2a2b30]"
                     onClick={_ => openEvent()}>
-                    <div className="w-12 md:w-16 flex-shrink-0 flex flex-col items-start pt-0.5">
+                    // Sized so the details start under the title: the time
+                    // cell's width plus the row's gap, less this row's padding.
+                    <div className="w-16 md:w-[4.5rem] flex-shrink-0 flex flex-col items-start pt-0.5">
                       <span className="font-mono text-xs text-gray-400 dark:text-gray-500">
                         {durationStr->Option.getOr("")->React.string}
                       </span>
@@ -636,6 +663,7 @@ let make = (
                           <span> {"·"->React.string} </span>
                         </>)
                         ->Option.getOr(React.null)}
+                        priceSegment
                         <span className="truncate">
                           {location
                           ->Option.flatMap(l => l.name->Option.map(name => name->React.string))
@@ -690,24 +718,27 @@ let make = (
               : () => ()}
             onTapped={() => openEvent()}
             className="bg-white dark:bg-[#222326]">
-            <div className="px-4 md:px-6 py-3 flex items-start gap-3 md:gap-6 cursor-pointer">
-              <div className="w-12 md:w-16 flex-shrink-0 flex flex-col items-start pt-0.5">
+            <div
+              className="px-4 md:px-6 py-4 flex items-start gap-3 md:gap-6 cursor-pointer transition-colors duration-150 ease-out hover:bg-gray-50/70 dark:hover:bg-[#26272b]">
+              <div
+                className="-my-4 -ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 self-stretch flex-col items-start border-r border-gray-200 bg-gray-50/80 px-3 md:px-6 py-4 pt-[18px] dark:border-[#34353a] dark:bg-[#1e1f23]">
                 <span
                   className={"font-mono font-bold whitespace-nowrap dark:text-gray-100 " ++ (
                     hasDayPeriod ? "text-[13px] md:text-base" : "text-base"
                   )}>
                   {startTime(~dayPeriodClass="text-[9px] md:text-[10px]")}
                 </span>
-                <span className="font-mono text-[10px] text-gray-400 mt-1">
+                <span
+                  className="mt-1 whitespace-nowrap font-mono text-[10px] text-gray-500 dark:text-gray-400">
                   {durationStr->Option.getOr("")->React.string}
                 </span>
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <h4 className="font-medium truncate text-gray-900 dark:text-gray-100">
                   {title->Option.getOr(ts`[missing title]`)->React.string}
                 </h4>
                 <div
-                  className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-gray-600 dark:text-gray-400 mt-1">
+                  className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
                   {club
                   ->Option.flatMap(c => c.name)
                   ->Option.map(name => <>
@@ -717,6 +748,7 @@ let make = (
                     <span> {"·"->React.string} </span>
                   </>)
                   ->Option.getOr(React.null)}
+                  priceSegment
                   <span className="truncate">
                     {location
                     ->Option.flatMap(l => l.name->Option.map(name => name->React.string))
@@ -740,15 +772,19 @@ let make = (
                   </ResponsiveTooltip.Provider>
                 }
               </div>
-              <div className="w-20 md:w-44 flex-shrink-0 flex flex-col items-end gap-1.5 pt-1">
+              // The capacity bar and the status badge need a row of 36rem or
+              // more; a narrower row (a phone, or the map page's half-width
+              // list) shows the color-coded count and the rating instead.
+              <div
+                className="w-20 [@container(min-width:36rem)]:w-44 flex-shrink-0 flex flex-col items-end gap-1.5 pt-1">
                 {badgeStatus
                 ->Option.map(s =>
-                  <div className="hidden md:block">
+                  <div className="hidden [@container(min-width:36rem)]:block">
                     <StatusBadge status=s />
                   </div>
                 )
                 ->Option.getOr(React.null)}
-                <div className="md:hidden flex flex-col items-end gap-1">
+                <div className="[@container(min-width:36rem)]:hidden flex flex-col items-end gap-1">
                   {badgeStatus
                   ->Option.map(s => {
                     let isJoined = s == Confirmed
@@ -785,7 +821,7 @@ let make = (
                   ->Option.map(v => <DuprBadge value=v size=#sm />)
                   ->Option.getOr(React.null)}
                 </div>
-                <div className="hidden md:flex items-center gap-3">
+                <div className="hidden [@container(min-width:36rem)]:flex items-center gap-3">
                   {avgDupr
                   ->Option.map(v => <DuprBadge value=v size=#md />)
                   ->Option.getOr(React.null)}

@@ -515,6 +515,13 @@ return {
                         "alias": null,
                         "args": null,
                         "kind": "ScalarField",
+                        "name": "price",
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
                         "name": "cancelDeadline",
                         "storageKey": null
                       },
@@ -601,12 +608,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "5b47dca21218dc2611e2bce211ed4a08",
+    "cacheID": "13582d038c9708a62fee4de669fe9f43",
     "id": null,
     "metadata": {},
     "name": "ClubEventsPageQuery",
     "operationKind": "query",
-    "text": "query ClubEventsPageQuery(\n  $slug: String!\n  $afterDate: Datetime\n) {\n  club(slug: $slug) {\n    id\n    name\n    description\n    shareLink\n    viewerMembership {\n      isAdmin\n      id\n    }\n    ...ClubEventsListFragment_3I6gVe\n  }\n}\n\nfragment ClubEventsListFragment_3I6gVe on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(first: 20, afterDate: $afterDate, filters: {}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n"
+    "text": "query ClubEventsPageQuery(\n  $slug: String!\n  $afterDate: Datetime\n) {\n  club(slug: $slug) {\n    id\n    name\n    description\n    shareLink\n    viewerMembership {\n      isAdmin\n      id\n    }\n    ...ClubEventsListFragment_3I6gVe\n  }\n}\n\nfragment ClubEventsListFragment_3I6gVe on Club {\n  id\n  slug\n  defaultActivity {\n    id\n  }\n  viewerMembership {\n    isAdmin\n    isOwner\n    status\n    id\n  }\n  events(first: 20, afterDate: $afterDate, filters: {}) {\n    edges {\n      node {\n        id\n        title\n        startDate\n        endDate\n        timezone\n        maxRsvps\n        activity {\n          id\n        }\n        listed\n        shadow\n        deleted\n        club {\n          id\n        }\n        location {\n          id\n        }\n        rsvps(first: 100) {\n          edges {\n            node {\n              id\n              listType\n            }\n          }\n        }\n        ...PkEventRow_event\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n\nfragment PkEventRow_event on Event {\n  id\n  title\n  location {\n    id\n    name\n  }\n  club {\n    name\n    id\n  }\n  maxRsvps\n  rsvps(first: 100) {\n    edges {\n      node {\n        id\n        user {\n          id\n        }\n        listType\n        joinTime\n        rating {\n          mu\n          id\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  startDate\n  endDate\n  timezone\n  shadow\n  listed\n  deleted\n  tags\n  price\n  cancelDeadline\n  viewerRsvpStatus\n  topCourtDupr\n}\n"
   }
 };
 })());

@@ -40,6 +40,7 @@ module Types = {
     listed: option<bool>,
     location: option<fragment_location>,
     maxRsvps: option<int>,
+    price: option<int>,
     rsvps: option<fragment_rsvps>,
     shadow: option<bool>,
     startDate: option<Util.Datetime.t>,
@@ -366,6 +367,13 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "tags",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "price",
       "storageKey": null
     },
     {

@@ -167,8 +167,10 @@ export const PastDay: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Yesterday")).toBeVisible();
     await expect(canvas.getByText("Tuesday Night Social")).toBeVisible();
-    await expect(canvas.queryByText("Play Tuesday")).toBeNull();
-    await expect(canvas.getByText("Play today")).toBeVisible();
+    // A past day's header has no availability control; today's has one.
+    const yesterday = canvas.getByRole("heading", { name: "Yesterday" }).closest("header")!;
+    await expect(within(yesterday as HTMLElement).queryByRole("button")).toBeNull();
+    await expect(canvas.getByRole("button", { name: "Change times" })).toBeVisible();
   },
 };
 

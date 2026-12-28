@@ -71,15 +71,19 @@ let make = (
     <button
       type_="button"
       onClick={_ => setExpanded(v => !v)}
-      className={`flex w-full items-center gap-3 border-l-2 border-l-cyan-400 bg-cyan-50/45 px-4 py-3 text-left transition-colors hover:bg-cyan-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500 md:gap-6 md:px-6 dark:border-l-cyan-500 dark:bg-cyan-950/10 dark:hover:bg-cyan-950/20 ${expanded
+      className={`flex w-full items-stretch gap-3 border-l-2 border-l-cyan-400 bg-cyan-50/45 px-4 py-3 text-left transition-colors hover:bg-cyan-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500 md:gap-6 md:px-6 dark:border-l-cyan-500 dark:bg-cyan-950/10 dark:hover:bg-cyan-950/20 ${expanded
           ? "border-b border-cyan-100 dark:border-[#2a2b30]"
           : boundaryClass}`}
       ariaExpanded=expanded>
-      <span className="flex w-12 flex-shrink-0 flex-col items-start md:w-16">
-        <span className="font-mono text-sm font-bold text-cyan-800 dark:text-cyan-300">
+      // The time in a tinted column of its own, like the event rows'.
+      <span
+        className="-my-3 -ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 flex-col items-start justify-center border-r border-cyan-200 bg-cyan-100/60 px-3 md:px-6 py-3 dark:border-cyan-900/60 dark:bg-cyan-950/30">
+        <span
+          className="whitespace-nowrap font-mono text-sm font-bold text-cyan-800 dark:text-cyan-300">
           {fmt(group.start)->React.string}
         </span>
-        <span className="mt-0.5 font-mono text-[9px] text-cyan-600 dark:text-cyan-500">
+        <span
+          className="mt-0.5 whitespace-nowrap font-mono text-[9px] text-cyan-600 dark:text-cyan-500">
           {ts`to ${fmt(group.end)}`->React.string}
         </span>
       </span>

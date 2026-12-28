@@ -24,6 +24,50 @@ function ts(prim0, prim1) {
             ]);
 }
 
+function EventsListView$DayHeader(props) {
+  var __courtSlots = props.courtSlots;
+  var courtSlots = __courtSlots !== undefined ? __courtSlots : 0;
+  var tmp;
+  if (courtSlots > 0) {
+    var slotCount = courtSlots.toString();
+    tmp = JsxRuntime.jsx("span", {
+          children: " · " + plural(courtSlots, {
+                one: t`${slotCount} court slot`,
+                other: t`${slotCount} court slots`
+              }),
+          className: "text-cyan-700 dark:text-cyan-400"
+        });
+  } else {
+    tmp = null;
+  }
+  return JsxRuntime.jsxs("header", {
+              children: [
+                JsxRuntime.jsxs("div", {
+                      children: [
+                        JsxRuntime.jsx("h3", {
+                              children: props.label,
+                              className: "text-base font-bold text-gray-950 dark:text-white"
+                            }),
+                        JsxRuntime.jsxs("span", {
+                              children: [
+                                props.meta,
+                                tmp
+                              ],
+                              className: "truncate font-mono text-xs text-gray-500 dark:text-gray-400"
+                            })
+                      ],
+                      className: "flex min-w-0 items-baseline gap-3"
+                    }),
+                props.trigger
+              ],
+              className: "flex items-center justify-between gap-3 border-b border-gray-200 px-4 pb-3 md:px-6 dark:border-[#34353a]"
+            });
+}
+
+var DayHeader = {
+  make: EventsListView$DayHeader
+};
+
 function EventsListView(props) {
   var locationFilter = props.locationFilter;
   var onRefresh = props.onRefresh;
@@ -178,19 +222,15 @@ function EventsListView(props) {
                                                           }));
                                                   })
                                               }, "prev") : null,
-                                        buckets.map(function (param, idx) {
-                                              var key = param[0];
-                                              return JsxRuntime.jsxs(React.Fragment, {
-                                                          children: [
-                                                            JsxRuntime.jsx("div", {
-                                                                  children: param[1],
-                                                                  id: "bucket-" + key
-                                                                }),
-                                                            idx < (buckets.length - 1 | 0) ? JsxRuntime.jsx("div", {
-                                                                    className: "border-b border-gray-200 dark:border-[#3a3b40]"
-                                                                  }) : null
-                                                          ]
-                                                        }, key);
+                                        JsxRuntime.jsx("div", {
+                                              children: buckets.map(function (param) {
+                                                    var key = param[0];
+                                                    return JsxRuntime.jsx("section", {
+                                                                children: param[1],
+                                                                className: "border-b border-gray-100 py-6 first:pt-5 last:border-none last:pb-6 dark:border-[#2a2b30]",
+                                                                id: "bucket-" + key
+                                                              }, key);
+                                                  })
                                             }),
                                         hasNext ? JsxRuntime.jsx("button", {
                                                 children: t`more →`,
@@ -215,6 +255,7 @@ var make = EventsListView;
 
 export {
   ts ,
+  DayHeader ,
   make ,
 }
 /*  Not a pure module */

@@ -145,24 +145,18 @@ module Day = {
     // The trigger is the day's "Add to <day>" button: it opens the availability
     // editor, whose "Host event" carries the drafted window to onHostEvent.
     let renderHeader = (trigger: React.element) =>
-      <div className="px-4 md:px-6 py-3 flex items-center justify-between">
-        <div className="flex items-baseline gap-3">
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            {label->React.string}
-          </h3>
-          <span className="font-mono text-xs text-gray-400 dark:text-gray-500">
-            {(dateDetails ++
-            " · " ++
-            Int.toString(events->Array.filter(e => e.deleted->Option.isNone)->Array.length) ++
-            " " ++
-            Lingui.UtilString.plural(
-              events->Array.filter(e => e.deleted->Option.isNone)->Array.length,
-              {one: ts`event`, other: ts`events`},
-            ))->React.string}
-          </span>
-        </div>
-        {trigger}
-      </div>
+      <EventsListView.DayHeader
+        label
+        meta={dateDetails ++
+        " · " ++
+        Int.toString(events->Array.filter(e => e.deleted->Option.isNone)->Array.length) ++
+        " " ++
+        Lingui.UtilString.plural(
+          events->Array.filter(e => e.deleted->Option.isNone)->Array.length,
+          {one: ts`event`, other: ts`events`},
+        )}
+        trigger
+      />
     <>
       <PkEventsAvailabilityDay
         data=availabilityData

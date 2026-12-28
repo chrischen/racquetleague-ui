@@ -171,31 +171,17 @@ function ClubEventsList$Day(props) {
               legend: Caml_option.some(t`Skill level`)
             })) : undefined;
   var renderHeader = function (trigger) {
-    return JsxRuntime.jsxs("div", {
-                children: [
-                  JsxRuntime.jsxs("div", {
-                        children: [
-                          JsxRuntime.jsx("h3", {
-                                children: label,
-                                className: "font-semibold text-gray-900 dark:text-gray-100"
-                              }),
-                          JsxRuntime.jsx("span", {
-                                children: dateDetails + " · " + events.filter(function (e) {
-                                        return Core__Option.isNone(e.deleted);
-                                      }).length.toString() + " " + plural(events.filter(function (e) {
-                                          return Core__Option.isNone(e.deleted);
-                                        }).length, {
-                                      one: t`event`,
-                                      other: t`events`
-                                    }),
-                                className: "font-mono text-xs text-gray-400 dark:text-gray-500"
-                              })
-                        ],
-                        className: "flex items-baseline gap-3"
-                      }),
-                  trigger
-                ],
-                className: "px-4 md:px-6 py-3 flex items-center justify-between"
+    return JsxRuntime.jsx(EventsListView.DayHeader.make, {
+                label: label,
+                meta: dateDetails + " · " + events.filter(function (e) {
+                        return Core__Option.isNone(e.deleted);
+                      }).length.toString() + " " + plural(events.filter(function (e) {
+                          return Core__Option.isNone(e.deleted);
+                        }).length, {
+                      one: t`event`,
+                      other: t`events`
+                    }),
+                trigger: trigger
               });
   };
   return JsxRuntime.jsxs(JsxRuntime.Fragment, {

@@ -276,7 +276,7 @@ function CourtPseudoEventRow(props) {
                                       children: [
                                         JsxRuntime.jsx("span", {
                                               children: TimeWindow.hourLabelIntl(intl, band.start),
-                                              className: "font-mono text-base font-bold text-cyan-800 dark:text-cyan-300"
+                                              className: "whitespace-nowrap font-mono text-base font-bold text-cyan-800 dark:text-cyan-300"
                                             }),
                                         JsxRuntime.jsx("span", {
                                               children: CourtLabels.duration(duration, (function (ms) {
@@ -286,10 +286,10 @@ function CourtPseudoEventRow(props) {
                                                     }), (function (hs, ms) {
                                                       return t`${hs}h ${ms}m`;
                                                     })),
-                                              className: "mt-1 font-mono text-[10px] text-cyan-600 dark:text-cyan-500"
+                                              className: "mt-1 whitespace-nowrap font-mono text-[10px] text-cyan-600 dark:text-cyan-500"
                                             })
                                       ],
-                                      className: "flex w-12 flex-shrink-0 flex-col items-start pt-0.5 md:w-16"
+                                      className: "-my-4 -ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 self-stretch flex-col items-start justify-center border-r border-cyan-200 bg-cyan-100/60 px-3 md:px-6 py-4 dark:border-cyan-900/60 dark:bg-cyan-950/30"
                                     }),
                                 JsxRuntime.jsxs("span", {
                                       children: [
@@ -356,7 +356,7 @@ function CourtPseudoEventRow(props) {
                                     })
                               ],
                               "aria-expanded": expanded,
-                              className: "flex min-w-0 flex-1 items-start gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 md:gap-6",
+                              className: "flex min-w-0 flex-1 self-stretch items-start gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 md:gap-6",
                               type: "button",
                               onClick: (function (param) {
                                   setExpanded(function (v) {

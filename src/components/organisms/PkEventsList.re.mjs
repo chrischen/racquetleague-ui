@@ -8,11 +8,13 @@ import * as Caml_obj from "rescript/lib/es6/caml_obj.js";
 import * as Core__Int from "@rescript/core/src/Core__Int.re.mjs";
 import * as Belt_Array from "rescript/lib/es6/belt_Array.js";
 import * as PkEventRow from "./PkEventRow.re.mjs";
+import * as TimeWindow from "../molecules/TimeWindow.re.mjs";
 import * as ReactIntl from "react-intl";
 import * as Caml_option from "rescript/lib/es6/caml_option.js";
 import * as Core__Array from "@rescript/core/src/Core__Array.re.mjs";
 import * as Core__Option from "@rescript/core/src/Core__Option.re.mjs";
 import * as LangProvider from "../shared/LangProvider.re.mjs";
+import * as LucideReact from "lucide-react";
 import * as DrawerContext from "../shared/DrawerContext.re.mjs";
 import * as PkEventDrawer from "./PkEventDrawer.re.mjs";
 import * as EventsListView from "../shared/EventsListView.re.mjs";
@@ -118,7 +120,6 @@ function hasOpenSpots(edge) {
 
 function PkEventsList$Day(props) {
   var __isPast = props.isPast;
-  var triggerLabel = props.triggerLabel;
   var __requireProfile = props.requireProfile;
   var __showInlineCourts = props.showInlineCourts;
   var onAvailabilityRefetchNeeded = props.onAvailabilityRefetchNeeded;
@@ -218,6 +219,7 @@ function PkEventsList$Day(props) {
                   })
               };
       });
+  var courtSlots = showInlineCourts && !isPast ? TimeWindow.groupCourtAvailabilityIntoPseudoEventBands(PkEventsAvailabilityDay.courtAvailabilityForDate(PkEventsAvailabilityDay.courtRowsFromData(availabilityData), isoDate, t`Court`)).length : 0;
   var renderEventsOnly = function () {
     return eventItems.map(function (e, idx) {
                 return e.render(idx === (eventItems.length - 1 | 0) && !hasHiddenPreview);
@@ -226,31 +228,18 @@ function PkEventsList$Day(props) {
   return JsxRuntime.jsx(WaitForMessages.make, {
               children: (function () {
                   var renderHeader = function (trigger) {
-                    return JsxRuntime.jsxs("div", {
-                                children: [
-                                  JsxRuntime.jsxs("div", {
-                                        children: [
-                                          JsxRuntime.jsx("h3", {
-                                                children: label,
-                                                className: "font-semibold text-gray-900 dark:text-gray-100"
-                                              }),
-                                          JsxRuntime.jsx("span", {
-                                                children: dateDetails + " · " + events.filter(function (e) {
-                                                        return Core__Option.isNone(e.deleted);
-                                                      }).length.toString() + " " + plural(events.filter(function (e) {
-                                                          return Core__Option.isNone(e.deleted);
-                                                        }).length, {
-                                                      one: t`event`,
-                                                      other: t`events`
-                                                    }),
-                                                className: "font-mono text-xs text-gray-400 dark:text-gray-500"
-                                              })
-                                        ],
-                                        className: "flex items-baseline gap-3"
-                                      }),
-                                  trigger
-                                ],
-                                className: "px-4 md:px-6 py-3 flex items-center justify-between"
+                    return JsxRuntime.jsx(EventsListView.DayHeader.make, {
+                                label: label,
+                                meta: dateDetails + " · " + events.filter(function (e) {
+                                        return Core__Option.isNone(e.deleted);
+                                      }).length.toString() + " " + plural(events.filter(function (e) {
+                                          return Core__Option.isNone(e.deleted);
+                                        }).length, {
+                                      one: t`event`,
+                                      other: t`events`
+                                    }),
+                                courtSlots: courtSlots,
+                                trigger: trigger
                               });
                   };
                   return JsxRuntime.jsxs(JsxRuntime.Fragment, {
@@ -279,8 +268,7 @@ function PkEventsList$Day(props) {
                                                     ]), undefined);
                                           }),
                                         renderHeader: renderHeader,
-                                        requireProfile: requireProfile,
-                                        triggerLabel: triggerLabel
+                                        requireProfile: requireProfile
                                       }),
                                 showInlineCourts ? JsxRuntime.jsx(PkEventsDayFeed.make, {
                                         data: availabilityData,
@@ -310,25 +298,32 @@ function PkEventsList$Day(props) {
                                                                         waitlistCount: waitlistCount,
                                                                         query: query
                                                                       }, edge.id + "-hidden-preview"),
-                                                                  className: "pointer-events-none"
+                                                                  "aria-hidden": true,
+                                                                  className: "pointer-events-none select-none"
                                                                 }),
                                                             JsxRuntime.jsx("div", {
                                                                   className: "absolute inset-0 bg-gradient-to-b from-transparent via-white/75 to-white dark:via-[#222326]/80 dark:to-[#222326]"
                                                                 }),
-                                                            JsxRuntime.jsx("div", {
-                                                                  children: JsxRuntime.jsx("button", {
-                                                                        children: t`Show ${totalHiddenCount.toString()} more`,
-                                                                        className: "px-3 py-1 rounded-full text-xs font-mono border border-gray-300 dark:border-[#3a3b40] bg-white/90 dark:bg-[#222326]/90 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white transition-colors",
-                                                                        onClick: (function (param) {
-                                                                            setShowShadow(function (param) {
-                                                                                  return true;
-                                                                                });
-                                                                          })
+                                                            JsxRuntime.jsx("button", {
+                                                                  children: JsxRuntime.jsxs("span", {
+                                                                        children: [
+                                                                          JsxRuntime.jsx(LucideReact.ChevronDown, {
+                                                                                size: 13
+                                                                              }),
+                                                                          t`Show ${totalHiddenCount.toString()} more`
+                                                                        ],
+                                                                        className: "inline-flex items-center gap-1.5"
                                                                       }),
-                                                                  className: "absolute inset-0 flex items-end justify-center pb-2"
+                                                                  className: "absolute inset-0 z-30 flex items-end justify-center pb-2 text-xs font-mono font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white transition-colors",
+                                                                  type: "button",
+                                                                  onClick: (function (param) {
+                                                                      setShowShadow(function (param) {
+                                                                            return true;
+                                                                          });
+                                                                    })
                                                                 })
                                                           ],
-                                                          className: "relative h-[68px] overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]"
+                                                          className: "relative h-[60px] overflow-hidden border-b border-gray-200 dark:border-[#3a3b40]"
                                                         });
                                             })), null) : null
                               ]
@@ -419,20 +414,17 @@ function PkEventsList(props) {
           return [
                   t`Today`,
                   formatDate(bucketSetup.dateFromOffset(0)),
-                  bucketSetup.dateFromOffset(0),
-                  undefined
+                  bucketSetup.dateFromOffset(0)
                 ];
       case "tomorrow" :
           return [
                   t`Tomorrow`,
                   formatDate(bucketSetup.dateFromOffset(1)),
-                  bucketSetup.dateFromOffset(1),
-                  t`Play tomorrow`
+                  bucketSetup.dateFromOffset(1)
                 ];
       default:
         var match = EventsListUtils.getBucketDateDetails(bucketSetup, key);
         var date = match[2];
-        var isNextWeek = match[0];
         var n = Core__Option.getOr(Core__Int.fromString(key, undefined), 0);
         var dayName;
         switch (match[1]) {
@@ -461,14 +453,12 @@ function PkEventsList(props) {
             dayName = "";
         }
         var label = n === -1 ? t`Yesterday` : (
-            isNextWeek ? t`Next ${dayName}` : dayName
+            match[0] ? t`Next ${dayName}` : dayName
           );
-        var triggerLabel = isNextWeek ? t`Play next ${dayName}` : t`Play ${dayName}`;
         return [
                 label,
                 formatDate(date),
-                date,
-                triggerLabel
+                date
               ];
     }
   };
@@ -509,7 +499,6 @@ function PkEventsList(props) {
                                       shouldHideEvent: shouldHideEvent,
                                       showInlineCourts: showInlineCourts,
                                       requireProfile: availabilityGate.require,
-                                      triggerLabel: match[3],
                                       isPast: Core__Option.mapOr(Core__Int.fromString(key, undefined), false, (function (n) {
                                               return n < 0;
                                             }))

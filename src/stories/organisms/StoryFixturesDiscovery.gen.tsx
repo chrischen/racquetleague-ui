@@ -52,7 +52,8 @@ export type eventMock = {
   readonly tags: string[]; 
   readonly cancelDeadline: (null | number); 
   readonly viewerRsvpStatus: (null | string); 
-  readonly topCourtDupr: (null | number)
+  readonly topCourtDupr: (null | number); 
+  readonly price: (null | number)
 };
 
 export type eventEdgeMock = { readonly node: eventMock };

@@ -179,6 +179,8 @@ type eventMock = {
   // The measured level (Event.topCourtDupr): the top six going players'
   // average, DUPR scale; null with no rated player going.
   topCourtDupr: Js.Null.t<float>,
+  // Yen; 0 is free, null not set (the row leaves it out).
+  price: Js.Null.t<int>,
 }
 
 // Who is on an event, in join order: a roster player by index, or the viewer.
@@ -206,6 +208,7 @@ let event = (
   ~listed=true,
   ~deleted=?,
   ~cancelHours=?,
+  ~price=?,
 ) => {
   let short = id->String.replace("evt-", "")
   let rsvp = joiner =>
@@ -289,6 +292,7 @@ let event = (
     cancelDeadline: cancelHours->Option.map(h => h * 3600000)->Js.Null.fromOption,
     viewerRsvpStatus: viewerRsvpStatus->Js.Null.fromOption,
     topCourtDupr: topCourtDupr->Js.Null.fromOption,
+    price: price->Js.Null.fromOption,
   }
 }
 
@@ -297,6 +301,7 @@ let event = (
 // 10 Tom, 11 Mei, 12 翔太, 13 Olivia.
 
 let morningOpen = event(
+  ~price=0,
   ~id="evt-morning-open",
   ~title="Morning Open Play",
   ~date=wed14,
@@ -326,6 +331,7 @@ let ginzaBooking = event(
 // Full; the viewer joined ninth, so waitlisted, and the 24-hour cancel
 // deadline has passed.
 let wednesdayDoubles = event(
+  ~price=1500,
   ~id="evt-wed-doubles",
   ~title="Wednesday Night Doubles",
   ~date=wed14,
@@ -341,6 +347,7 @@ let wednesdayDoubles = event(
 
 // Two spots left; the viewer is in.
 let thursdayDoubles = event(
+  ~price=1200,
   ~id="evt-thu-doubles",
   ~title="Thursday Doubles",
   ~date=thu15,
@@ -355,6 +362,7 @@ let thursdayDoubles = event(
 )
 
 let earlyDrills = event(
+  ~price=2000,
   ~id="evt-early-drills",
   ~title="朝活ドリル · Early Bird Drills",
   ~date=thu15,
@@ -367,6 +375,7 @@ let earlyDrills = event(
 )
 
 let advancedInvitational = event(
+  ~price=2500,
   ~id="evt-advanced",
   ~title="Advanced Invitational",
   ~date=fri16,
@@ -380,6 +389,7 @@ let advancedInvitational = event(
 )
 
 let lunchRally = event(
+  ~price=800,
   ~id="evt-lunch-rally",
   ~title="Friday Lunch Rally",
   ~date=fri16,
@@ -395,6 +405,7 @@ let lunchRally = event(
 
 // Full, two on the waitlist.
 let fridayRated = event(
+  ~price=1500,
   ~id="evt-fri-rated",
   ~title="Friday Rated Session",
   ~date=fri16,
@@ -411,6 +422,7 @@ let fridayRated = event(
 
 // Private (unlisted); the viewer is in.
 let weekendRoundRobin = event(
+  ~price=0,
   ~id="evt-weekend-rr",
   ~title="Weekend Round Robin — all levels welcome, paddles available to borrow",
   ~date=sat17,
@@ -426,6 +438,7 @@ let weekendRoundRobin = event(
 
 // No cap: a player count instead of a bar.
 let beginnersClinic = event(
+  ~price=3000,
   ~id="evt-beginners",
   ~title="Beginners Clinic",
   ~date=sat17,
@@ -438,6 +451,7 @@ let beginnersClinic = event(
 
 // The viewer asked to join; the organizer hasn't answered.
 let sundaySocial = event(
+  ~price=0,
   ~id="evt-sunday-social",
   ~title="Sunday Social",
   ~date=sun18,
@@ -451,6 +465,7 @@ let sundaySocial = event(
 )
 
 let ladiesNight = event(
+  ~price=1000,
   ~id="evt-ladies-night",
   ~title="Ladies' Night Doubles",
   ~date=tue20,
@@ -463,6 +478,7 @@ let ladiesNight = event(
 )
 
 let clubLadder = event(
+  ~price=1200,
   ~id="evt-club-ladder",
   ~title="Club Ladder Night",
   ~date=thu22,

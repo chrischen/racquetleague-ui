@@ -14,8 +14,9 @@ import {
 import { make as PkEventsAvailabilityDayStory, query } from "./PkEventsAvailabilityDayStory.gen";
 
 // The availability row under each day's header in the events lists. The
-// header's trigger ("Play today"; "Add to <day>" on a club's schedule) and the
-// summary line below it open the editor: presets, a time picker over the
+// header's trigger ("Pick time"; "Add to <day>" on a club's schedule; once the
+// viewer has saved times, a pencil to change them and a cross to remove them)
+// and the summary line below it open the editor: presets, a time picker over the
 // players' demand heatmap with the viewer's events and open courts, the
 // courts that cover the drafted window, who else is free, then Host event /
 // Mark available. The summary shows the viewer's saved windows (or "Set your
@@ -81,7 +82,7 @@ export const Editing: Story = {
   args: { localDate: "2026-10-15", label: "Tomorrow", eventCount: 2 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Play today/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: /Pick time/ }));
     const title = await canvas.findByText("When can you play tomorrow?");
     await waitFor(() => expect(title).toBeVisible());
     await expect(await canvas.findByRole("img", { name: "Player availability heatmap" })).toBeInTheDocument();
@@ -94,7 +95,7 @@ export const QuietDay: Story = {
   args: { localDate: "2026-10-27", label: "Next Tuesday", eventCount: 0 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("button", { name: /Play today/ })).toBeVisible();
+    await expect(await canvas.findByRole("button", { name: /Pick time/ })).toBeVisible();
     await expect(canvas.queryByText("Set your time")).toBeNull();
   },
 };
@@ -108,14 +109,14 @@ export const SignedOut: Story = {
   },
 };
 
-/** A club's schedule, editor open: the trigger adds to the named day, the
- * players are the club's members, and "Host event" opens the create form for
- * the window. */
+/** A club's schedule, editor open: Saturday's saved window is changed from the
+ * header's pencil (a day without one shows "Add to <day>"), the players are
+ * the club's members, and "Host event" opens the create form for the window. */
 export const ClubSchedule: Story = {
   args: { localDate: "2026-10-17", label: "Saturday", eventCount: 2, host: "club" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Add to Saturday/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Change times" }));
     // The saved 9 AM–1 PM is drafted: one window, so it can be hosted.
     const host = await canvas.findByRole("button", { name: /Host event/ });
     await waitFor(() => expect(host).toBeEnabled());
@@ -127,7 +128,7 @@ export const LocationClubLevels: Story = {
   args: { localDate: "2026-10-17", label: "Saturday", eventCount: 1, host: "locationClub" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Add to Saturday/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Change times" }));
     const legend = await canvas.findByText("Skill level");
     await waitFor(() => expect(legend).toBeVisible());
   },

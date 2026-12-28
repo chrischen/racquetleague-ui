@@ -119,9 +119,6 @@ module Day = {
     // PkEventsAvailabilityDay_query arguments).
     ~showInlineCourts: bool=false,
     ~requireProfile: (unit => unit) => unit=action => action(),
-    // The availability row's collapsed trigger copy; None keeps its default
-    // ("Play today"), so days other than today must name themselves.
-    ~triggerLabel: option<string>=?,
     // A day that has passed ("Yesterday") shows its events under a plain
     // heading: no availability row to fill in.
     ~isPast: bool=false,
@@ -213,6 +210,20 @@ module Day = {
       r
     })
 
+    // Open court slots this day, counted as the feed draws them
+    // (PkEventsDayFeed), for the header.
+    let courtSlots = if showInlineCourts && !isPast {
+      PkEventsAvailabilityDay.courtAvailabilityForDate(
+        PkEventsAvailabilityDay.courtRowsFromData(availabilityData),
+        ~localDate=isoDate,
+        ~genericCourtName=ts`Court`,
+      )
+      ->TimeWindow.groupCourtAvailabilityIntoPseudoEventBands
+      ->Array.length
+    } else {
+      0
+    }
+
     let renderEventsOnly = () =>
       eventItems
       ->Array.mapWithIndex((e, idx) =>
@@ -223,24 +234,19 @@ module Day = {
     <WaitForMessages>
       {() => {
         let renderHeader = (trigger: React.element) =>
-          <div className="px-4 md:px-6 py-3 flex items-center justify-between">
-            <div className="flex items-baseline gap-3">
-              <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-                {label->React.string}
-              </h3>
-              <span className="font-mono text-xs text-gray-400 dark:text-gray-500">
-                {(dateDetails ++
-                " · " ++
-                Int.toString(events->Array.filter(e => e.deleted->Option.isNone)->Array.length) ++
-                " " ++
-                Lingui.UtilString.plural(
-                  events->Array.filter(e => e.deleted->Option.isNone)->Array.length,
-                  {one: ts`event`, other: ts`events`},
-                ))->React.string}
-              </span>
-            </div>
-            {trigger}
-          </div>
+          <EventsListView.DayHeader
+            label
+            courtSlots
+            meta={dateDetails ++
+            " · " ++
+            Int.toString(events->Array.filter(e => e.deleted->Option.isNone)->Array.length) ++
+            " " ++
+            Lingui.UtilString.plural(
+              events->Array.filter(e => e.deleted->Option.isNone)->Array.length,
+              {one: ts`event`, other: ts`events`},
+            )}
+            trigger
+          />
         <>
           {isPast
             ? renderHeader(React.null)
@@ -262,7 +268,6 @@ module Day = {
               )}
             renderHeader
             requireProfile
-            ?triggerLabel
           />}
           {if !showInlineCourts {
             // Inline court availabilities are experimental (testing only) and
@@ -286,8 +291,8 @@ module Day = {
               ->Option.map(edge => {
                 let waitlistCount = getWaitlistCount(edge)
                 <div
-                  className="relative h-[68px] overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]">
-                  <div className="pointer-events-none">
+                  className="relative h-[60px] overflow-hidden border-b border-gray-200 dark:border-[#3a3b40]">
+                  <div className="pointer-events-none select-none" ariaHidden=true>
                     <PkEventRow
                       key={edge.id ++ "-hidden-preview"}
                       event=edge.fragmentRefs
@@ -303,13 +308,16 @@ module Day = {
                   <div
                     className="absolute inset-0 bg-gradient-to-b from-transparent via-white/75 to-white dark:via-[#222326]/80 dark:to-[#222326]"
                   />
-                  <div className="absolute inset-0 flex items-end justify-center pb-2">
-                    <button
-                      className="px-3 py-1 rounded-full text-xs font-mono border border-gray-300 dark:border-[#3a3b40] bg-white/90 dark:bg-[#222326]/90 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white transition-colors"
-                      onClick={_ => setShowShadow(_ => true)}>
+                  // The whole faded row opens the rest of the day.
+                  <button
+                    type_="button"
+                    className="absolute inset-0 z-30 flex items-end justify-center pb-2 text-xs font-mono font-semibold text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white transition-colors"
+                    onClick={_ => setShowShadow(_ => true)}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Lucide.ChevronDown size=13 />
                       {t`Show ${totalHiddenCount->Int.toString} more`}
-                    </button>
-                  </div>
+                    </span>
+                  </button>
                 </div>
               })
               ->Option.getOr(React.null)
@@ -437,21 +445,19 @@ let make = (
       ReactIntl.dateTimeFormatOptions(~month=#short, ~day=#numeric, ()),
     )
 
-  // (heading, date details, date, availability trigger copy). The trigger
-  // copy is None for today, which keeps the row's default ("Play today").
-  let getBucketMeta = (key: string): (string, string, Js.Date.t, option<string>) =>
+  // (heading, date details, date). Every day's availability trigger reads
+  // the row's default, "Pick time".
+  let getBucketMeta = (key: string): (string, string, Js.Date.t) =>
     switch key {
     | "today" => (
         ts`Today`,
         formatDate(bucketSetup.dateFromOffset(0.)),
         bucketSetup.dateFromOffset(0.),
-        None,
       )
     | "tomorrow" => (
         ts`Tomorrow`,
         formatDate(bucketSetup.dateFromOffset(1.)),
         bucketSetup.dateFromOffset(1.),
-        Some(ts`Play tomorrow`),
       )
     | _ =>
       let (isNextWeek, dayIndex, date) = EventsListUtils.getBucketDateDetails(
@@ -476,8 +482,7 @@ let make = (
       } else {
         dayName
       }
-      let triggerLabel = isNextWeek ? ts`Play next ${dayName}` : ts`Play ${dayName}`
-      (label, formatDate(date), date, Some(triggerLabel))
+      (label, formatDate(date), date)
     }
 
   let bucketEventsDict = EventsListUtils.bucketEvents(
@@ -509,7 +514,7 @@ let make = (
       if filteredEvents->Array.length == 0 {
         None
       } else {
-        let (label, dateDetails, date, triggerLabel) = getBucketMeta(key)
+        let (label, dateDetails, date) = getBucketMeta(key)
         Some((
           key,
           <Day
@@ -527,7 +532,6 @@ let make = (
             ?shouldHideEvent
             showInlineCourts
             requireProfile={availabilityGate.require}
-            ?triggerLabel
             isPast={key->Int.fromString->Option.mapOr(false, n => n < 0)}
           />,
         ))

@@ -332,6 +332,7 @@ function PkEventRow$DuprBadge(props) {
   var textClass = size === "sm" ? "text-[11px]" : "text-xs font-medium";
   var iconSize = size === "sm" ? 13 : 14;
   var valueStr = value.toFixed(1);
+  var label = t`Top court DUPR` + " " + valueStr;
   if (value >= 4.5) {
     return JsxRuntime.jsxs("span", {
                 children: [
@@ -339,10 +340,10 @@ function PkEventRow$DuprBadge(props) {
                         size: iconSize,
                         strokeWidth: 2.5
                       }),
-                  "~DUPR ",
                   valueStr
                 ],
-                className: "font-mono " + textClass + " text-orange-500 dark:text-orange-400 whitespace-nowrap inline-flex items-center gap-0.5"
+                className: "font-mono " + textClass + " text-orange-500 dark:text-orange-400 whitespace-nowrap inline-flex items-center gap-0.5",
+                title: label
               });
   } else if (value >= 4.0) {
     return JsxRuntime.jsxs("span", {
@@ -351,18 +352,16 @@ function PkEventRow$DuprBadge(props) {
                         size: iconSize,
                         strokeWidth: 2.5
                       }),
-                  "~DUPR ",
                   valueStr
                 ],
-                className: "font-mono " + textClass + " text-amber-500 dark:text-amber-400 whitespace-nowrap inline-flex items-center gap-0.5"
+                className: "font-mono " + textClass + " text-amber-500 dark:text-amber-400 whitespace-nowrap inline-flex items-center gap-0.5",
+                title: label
               });
   } else {
-    return JsxRuntime.jsxs("span", {
-                children: [
-                  "~DUPR ",
-                  valueStr
-                ],
-                className: "font-mono " + textClass + " text-gray-400 dark:text-gray-500 whitespace-nowrap"
+    return JsxRuntime.jsx("span", {
+                children: valueStr,
+                className: "font-mono " + textClass + " text-gray-400 dark:text-gray-500 whitespace-nowrap",
+                title: label
               });
   }
 }
@@ -455,6 +454,29 @@ function PkEventRow(props) {
           }
         }));
   var intl = ReactIntl.useIntl();
+  var priceLabel = Core__Option.map(match.price, (function (p) {
+          if (p === 0) {
+            return t`Free`;
+          } else {
+            return intl.formatNumber(p, {
+                        style: "currency",
+                        currency: "JPY"
+                      });
+          }
+        }));
+  var priceSegment = Core__Option.getOr(Core__Option.map(priceLabel, (function (p) {
+              return JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                          children: [
+                            JsxRuntime.jsx("span", {
+                                  children: p,
+                                  className: "font-mono"
+                                }),
+                            JsxRuntime.jsx("span", {
+                                  children: "·"
+                                })
+                          ]
+                        });
+            })), null);
   var startTimeParts = Core__Option.map(startDate, (function (startDate) {
           var tmp = {};
           if (timezone !== undefined) {
@@ -659,7 +681,7 @@ function PkEventRow(props) {
                                     children: Core__Option.getOr(durationStr, ""),
                                     className: "font-mono text-xs text-gray-400 dark:text-gray-500"
                                   }),
-                              className: "w-12 md:w-16 flex-shrink-0 flex flex-col items-start pt-0.5"
+                              className: "w-16 md:w-[4.5rem] flex-shrink-0 flex flex-col items-start pt-0.5"
                             }),
                         JsxRuntime.jsxs("div", {
                               children: [
@@ -679,6 +701,7 @@ function PkEventRow(props) {
                                                                 ]
                                                               });
                                                   })), null),
+                                        priceSegment,
                                         JsxRuntime.jsx("span", {
                                               children: Core__Option.getOr(Core__Option.flatMap($$location, (function (l) {
                                                           return Core__Option.map(l.name, (function (name) {
@@ -715,7 +738,7 @@ function PkEventRow(props) {
                               className: "flex-1 min-w-0"
                             })
                       ],
-                      className: "px-4 md:px-6 pb-4 pt-1 flex items-start gap-3 md:gap-6 cursor-pointer opacity-70",
+                      className: "px-4 md:px-6 py-3 flex items-start gap-3 md:gap-4 cursor-pointer opacity-70 border-t border-gray-100 dark:border-[#2a2b30]",
                       onClick: (function (param) {
                           openEvent();
                         })
@@ -730,7 +753,7 @@ function PkEventRow(props) {
                   children: [
                     JsxRuntime.jsx("span", {
                           children: startTime("text-[9px]"),
-                          className: "font-mono text-xs text-gray-400 dark:text-gray-500 flex-shrink-0 w-12 md:w-16 whitespace-nowrap"
+                          className: "-ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 self-stretch items-center whitespace-nowrap border-r border-gray-200 bg-gray-50/80 px-3 md:px-6 py-3 font-mono text-xs text-gray-400 dark:border-[#34353a] dark:bg-[#1e1f23] dark:text-gray-500"
                         }),
                     JsxRuntime.jsx("h4", {
                           children: Core__Option.getOr(title, t`[missing title]`),
@@ -747,7 +770,7 @@ function PkEventRow(props) {
                           )
                         })
                   ],
-                  className: "px-4 md:px-6 py-2.5 flex items-center gap-3 md:gap-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1e1f23] transition-colors",
+                  className: "px-4 md:px-6 flex items-center gap-3 md:gap-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#26272b] transition-colors",
                   onClick: (function (param) {
                       setShowCanceledDetails(function (prev) {
                             return !prev;
@@ -812,10 +835,10 @@ function PkEventRow(props) {
                                       }),
                                   JsxRuntime.jsx("span", {
                                         children: Core__Option.getOr(durationStr, ""),
-                                        className: "font-mono text-[10px] text-gray-400 mt-1"
+                                        className: "mt-1 whitespace-nowrap font-mono text-[10px] text-gray-500 dark:text-gray-400"
                                       })
                                 ],
-                                className: "w-12 md:w-16 flex-shrink-0 flex flex-col items-start pt-0.5"
+                                className: "-my-4 -ml-4 md:-ml-6 flex w-20 md:w-24 flex-shrink-0 self-stretch flex-col items-start border-r border-gray-200 bg-gray-50/80 px-3 md:px-6 py-4 pt-[18px] dark:border-[#34353a] dark:bg-[#1e1f23]"
                               }),
                           JsxRuntime.jsxs("div", {
                                 children: [
@@ -840,6 +863,7 @@ function PkEventRow(props) {
                                                                   ]
                                                                 });
                                                     })), null),
+                                          priceSegment,
                                           JsxRuntime.jsx("span", {
                                                 children: Core__Option.getOr(Core__Option.flatMap($$location, (function (l) {
                                                             return Core__Option.map(l.name, (function (name) {
@@ -849,7 +873,7 @@ function PkEventRow(props) {
                                                 className: "truncate"
                                               })
                                         ],
-                                        className: "flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-gray-600 dark:text-gray-400 mt-1"
+                                        className: "flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-gray-600 dark:text-gray-400"
                                       }),
                                   JsxRuntime.jsx(ResponsiveTooltip.Provider.make, {
                                         children: JsxRuntime.jsxs("div", {
@@ -873,7 +897,7 @@ function PkEventRow(props) {
                                             })
                                       })
                                 ],
-                                className: "flex-1 min-w-0"
+                                className: "flex min-w-0 flex-1 flex-col gap-1.5"
                               }),
                           JsxRuntime.jsxs("div", {
                                 children: [
@@ -882,7 +906,7 @@ function PkEventRow(props) {
                                                           children: JsxRuntime.jsx(PkEventRow$StatusBadge, {
                                                                 status: s
                                                               }),
-                                                          className: "hidden md:block"
+                                                          className: "hidden [@container(min-width:36rem)]:block"
                                                         });
                                             })), null),
                                   JsxRuntime.jsxs("div", {
@@ -941,7 +965,7 @@ function PkEventRow(props) {
                                                                 });
                                                     })), null)
                                         ],
-                                        className: "md:hidden flex flex-col items-end gap-1"
+                                        className: "[@container(min-width:36rem)]:hidden flex flex-col items-end gap-1"
                                       }),
                                   JsxRuntime.jsxs("div", {
                                         children: [
@@ -958,13 +982,13 @@ function PkEventRow(props) {
                                                 shadow: isShadow
                                               })
                                         ],
-                                        className: "hidden md:flex items-center gap-3"
+                                        className: "hidden [@container(min-width:36rem)]:flex items-center gap-3"
                                       })
                                 ],
-                                className: "w-20 md:w-44 flex-shrink-0 flex flex-col items-end gap-1.5 pt-1"
+                                className: "w-20 [@container(min-width:36rem)]:w-44 flex-shrink-0 flex flex-col items-end gap-1.5 pt-1"
                               })
                         ],
-                        className: "px-4 md:px-6 py-3 flex items-start gap-3 md:gap-6 cursor-pointer"
+                        className: "px-4 md:px-6 py-4 flex items-start gap-3 md:gap-6 cursor-pointer transition-colors duration-150 ease-out hover:bg-gray-50/70 dark:hover:bg-[#26272b]"
                       })
                 }),
             isTouchDevice || isShadow ? null : JsxRuntime.jsx(FramerMotion.motion.div, {
@@ -1021,7 +1045,7 @@ function PkEventRow(props) {
                       }) : null,
                 profileGate.modal
               ],
-              className: Core.cx(isLastInGroup ? "relative isolate overflow-hidden" : "relative isolate overflow-hidden border-b border-gray-100 dark:border-[#2a2b30]", dimmed ? "opacity-30" : ""),
+              className: Core.cx("[container-type:inline-size]", isLastInGroup ? "relative isolate overflow-hidden" : "relative isolate overflow-hidden border-b border-gray-200 dark:border-[#34353a]", dimmed ? "opacity-30" : ""),
               onMouseEnter: (function (param) {
                   if (!isTouchDevice) {
                     setHovered(function (param) {

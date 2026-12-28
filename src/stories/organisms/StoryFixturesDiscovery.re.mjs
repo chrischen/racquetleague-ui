@@ -174,7 +174,7 @@ function shortId(id) {
   return id.replace("user-", "");
 }
 
-function $$event(id, title, date, start, hours, venue, club, max, joiners, boostOpt, tagsOpt, shadowOpt, listedOpt, deleted, cancelHours) {
+function $$event(id, title, date, start, hours, venue, club, max, joiners, boostOpt, tagsOpt, shadowOpt, listedOpt, deleted, cancelHours, price) {
   var boost = boostOpt !== undefined ? boostOpt : 0;
   var tags = tagsOpt !== undefined ? tagsOpt : [];
   var shadow = shadowOpt !== undefined ? shadowOpt : false;
@@ -258,7 +258,8 @@ function $$event(id, title, date, start, hours, venue, club, max, joiners, boost
                       return Math.imul(h, 3600000);
                     }))),
           viewerRsvpStatus: Js_null.fromOption(viewerRsvpStatus),
-          topCourtDupr: Js_null.fromOption(topCourtDupr)
+          topCourtDupr: Js_null.fromOption(topCourtDupr),
+          price: Js_null.fromOption(price)
         };
 }
 
@@ -275,7 +276,7 @@ var morningOpen = $$event("evt-morning-open", "Morning Open Play", wed14, 10, 2,
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, ["all level"], undefined, undefined, undefined, undefined);
+        }), undefined, ["all level"], undefined, undefined, undefined, undefined, 0);
 
 var ginzaBooking = $$event("evt-ginza-booking", "Court booking · PickleOne Ginza, Court 2", wed14, 18, 2, ginza, undefined, 4, [
         0,
@@ -287,7 +288,7 @@ var ginzaBooking = $$event("evt-ginza-booking", "Court booking · PickleOne Ginz
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, undefined, true, false, undefined, undefined);
+        }), undefined, undefined, true, false, undefined, undefined, undefined);
 
 var wednesdayDoubles = $$event("evt-wed-doubles", "Wednesday Night Doubles", wed14, 19, 2, shibuya, shibuyaClub, 8, Belt_Array.concatMany([
           [
@@ -315,7 +316,7 @@ var wednesdayDoubles = $$event("evt-wed-doubles", "Wednesday Night Doubles", wed
         ]), undefined, [
       "3.5+",
       "comp"
-    ], undefined, undefined, undefined, 24);
+    ], undefined, undefined, undefined, 24, 1500);
 
 var thursdayDoubles = $$event("evt-thu-doubles", "Thursday Doubles", thu15, 19, 2, minato, tokyoClub, 12, Belt_Array.concatMany([
           [
@@ -342,7 +343,7 @@ var thursdayDoubles = $$event("evt-thu-doubles", "Thursday Doubles", thu15, 19, 
                         _0: i
                       };
               })
-        ]), undefined, ["3.0+"], undefined, undefined, undefined, 24);
+        ]), undefined, ["3.0+"], undefined, undefined, undefined, 24, 1200);
 
 var earlyDrills = $$event("evt-early-drills", "朝活ドリル · Early Bird Drills", thu15, 7, 1.5, ota, undefined, 8, [
         9,
@@ -353,7 +354,7 @@ var earlyDrills = $$event("evt-early-drills", "朝活ドリル · Early Bird Dri
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, ["drill"], undefined, undefined, undefined, undefined);
+        }), undefined, ["drill"], undefined, undefined, undefined, undefined, 2000);
 
 var advancedInvitational = $$event("evt-advanced", "Advanced Invitational", fri16, 7, 2, minato, undefined, 8, [
         0,
@@ -371,7 +372,7 @@ var advancedInvitational = $$event("evt-advanced", "Advanced Invitational", fri1
       "4.5+",
       "comp",
       "dupr"
-    ], undefined, undefined, undefined, undefined);
+    ], undefined, undefined, undefined, undefined, 2500);
 
 var lunchRally = $$event("evt-lunch-rally", "Friday Lunch Rally", fri16, 12, 2, toyosu, tokyoClub, 8, [
         5,
@@ -384,7 +385,7 @@ var lunchRally = $$event("evt-lunch-rally", "Friday Lunch Rally", fri16, 12, 2, 
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, ["rec"], undefined, undefined, "2026-10-12T03:00:00.000Z", undefined);
+        }), undefined, ["rec"], undefined, undefined, "2026-10-12T03:00:00.000Z", undefined, 800);
 
 var fridayRated = $$event("evt-fri-rated", "Friday Rated Session", fri16, 19.5, 2.5, minato, tokyoClub, 12, [
         0,
@@ -409,7 +410,7 @@ var fridayRated = $$event("evt-fri-rated", "Friday Rated Session", fri16, 19.5, 
         }), 6, [
       "4.0+",
       "comp"
-    ], undefined, undefined, undefined, 48);
+    ], undefined, undefined, undefined, 48, 1500);
 
 var weekendRoundRobin = $$event("evt-weekend-rr", "Weekend Round Robin — all levels welcome, paddles available to borrow", sat17, 9, 3, setagaya, tokyoClub, 24, Belt_Array.concatMany([
           [
@@ -440,7 +441,7 @@ var weekendRoundRobin = $$event("evt-weekend-rr", "Weekend Round Robin — all l
                         _0: i
                       };
               })
-        ]), undefined, ["all level"], undefined, false, undefined, undefined);
+        ]), undefined, ["all level"], undefined, false, undefined, undefined, 0);
 
 var beginnersClinic = $$event("evt-beginners", "Beginners Clinic", sat17, 13, 3, ota, undefined, undefined, [
         10,
@@ -454,7 +455,7 @@ var beginnersClinic = $$event("evt-beginners", "Beginners Clinic", sat17, 13, 3,
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, ["rec"], undefined, undefined, undefined, undefined);
+        }), undefined, ["rec"], undefined, undefined, undefined, undefined, 3000);
 
 var sundaySocial = $$event("evt-sunday-social", "Sunday Social", sun18, 10, 2, toyosu, shibuyaClub, 16, Belt_Array.concatMany([
           [
@@ -471,7 +472,7 @@ var sundaySocial = $$event("evt-sunday-social", "Sunday Social", sun18, 10, 2, t
                       };
               }),
           ["ViewerPending"]
-        ]), undefined, ["rec"], undefined, undefined, undefined, undefined);
+        ]), undefined, ["rec"], undefined, undefined, undefined, undefined, 0);
 
 var ladiesNight = $$event("evt-ladies-night", "Ladies' Night Doubles", tue20, 19, 2, shibuya, undefined, 8, [
         0,
@@ -483,7 +484,7 @@ var ladiesNight = $$event("evt-ladies-night", "Ladies' Night Doubles", tue20, 19
                   TAG: "P",
                   _0: i
                 };
-        }), undefined, ["3.0+"], undefined, undefined, undefined, undefined);
+        }), undefined, ["3.0+"], undefined, undefined, undefined, undefined, 1000);
 
 var clubLadder = $$event("evt-club-ladder", "Club Ladder Night", thu22, 19, 2.5, minato, tokyoClub, 16, [
         1,
@@ -500,7 +501,7 @@ var clubLadder = $$event("evt-club-ladder", "Club Ladder Night", thu22, 19, 2.5,
         }), undefined, [
       "3.5+",
       "comp"
-    ], undefined, undefined, undefined, undefined);
+    ], undefined, undefined, undefined, undefined, 1200);
 
 var discoverEvents = [
   morningOpen,
@@ -534,7 +535,7 @@ var clubEvents = [
 ];
 
 function openPlay(id, date, start, joiners, tags) {
-  return $$event(id, "Open Play", date, start, 2, picklrCourt, picklrClub, 6, joiners, undefined, tags, undefined, false, undefined, 24);
+  return $$event(id, "Open Play", date, start, 2, picklrCourt, picklrClub, 6, joiners, undefined, tags, undefined, false, undefined, 24, undefined);
 }
 
 var picklrEvents = [

@@ -2,6 +2,39 @@
 
 let ts = Lingui.UtilString.t
 
+// A day's header in the events lists: the day, its date and event count (and
+// on lists that show open courts, how many court slots), and the availability
+// row's trigger, ruled off from the day's rows below. Shared by the Discover
+// and club lists.
+module DayHeader = {
+  @react.component
+  let make = (~label: string, ~meta: string, ~courtSlots: int=0, ~trigger: React.element) =>
+    <header
+      className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 pb-3 md:px-6 dark:border-[#34353a]">
+      <div className="flex min-w-0 items-baseline gap-3">
+        <h3 className="text-base font-bold text-gray-950 dark:text-white">
+          {label->React.string}
+        </h3>
+        <span className="truncate font-mono text-xs text-gray-500 dark:text-gray-400">
+          {meta->React.string}
+          {if courtSlots > 0 {
+            let slotCount = courtSlots->Int.toString
+            <span className="text-cyan-700 dark:text-cyan-400">
+              {(" · " ++
+              Lingui.UtilString.plural(
+                courtSlots,
+                {one: ts`${slotCount} court slot`, other: ts`${slotCount} court slots`},
+              ))->React.string}
+            </span>
+          } else {
+            React.null
+          }}
+        </span>
+      </div>
+      trigger
+    </header>
+}
+
 @react.component
 let make = (
   ~totalEvents: int,
@@ -132,16 +165,21 @@ let make = (
                 {t`← previous`}
               </button>
             : React.null}
-          {buckets
-          ->Array.mapWithIndex(((key, dayContent), idx) =>
-            <React.Fragment key>
-              <div id={"bucket-" ++ key}> {dayContent} </div>
-              {idx < Array.length(buckets) - 1
-                ? <div className="border-b border-gray-200 dark:border-[#3a3b40]" />
-                : React.null}
-            </React.Fragment>
-          )
-          ->React.array}
+          // Days run edge to edge, set apart by vertical space and a hairline
+          // rather than framed as cards. Their own wrapper, so first/last
+          // mean the first and last day.
+          <div>
+            {buckets
+            ->Array.map(((key, dayContent)) =>
+              <section
+                key
+                id={"bucket-" ++ key}
+                className="border-b border-gray-100 py-6 first:pt-5 last:border-none last:pb-6 dark:border-[#2a2b30]">
+                dayContent
+              </section>
+            )
+            ->React.array}
+          </div>
           {hasNext
             ? <button
                 key="next"
