@@ -488,10 +488,11 @@ msgstr "プレイヤープロフィールを完成させる"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
 msgstr ""
-"プレイヤーやホストと空き時間を共有する前に、プロフィールを完成させてくださ"
-"い。"
+"プレイヤーやホストのいるコートを探すには、時間を保存する前にプロフィールを完"
+"成させてください。"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
 msgid "Computed rating"
@@ -2288,6 +2289,13 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "プロフィールを完成させる"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr ""
+#~ "プレイヤーやホストと空き時間を共有する前に、プロフィールを完成させてくださ"
+#~ "い。"
 
 #: src/components/pages/PkEventPage.re.mjs:410
 #~ msgid "Dallas Flash"

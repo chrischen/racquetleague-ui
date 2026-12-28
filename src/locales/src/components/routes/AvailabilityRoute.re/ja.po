@@ -46,6 +46,10 @@ msgstr "{0}施設"
 msgid "{0} locations"
 msgstr "{0}施設"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "{count}時間を選択中"
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
 msgid "{hs}h"
 msgstr "{hs}時間"
@@ -80,10 +84,6 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr "上に時間枠を追加してください"
-
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
 msgstr "詳細設定"
@@ -95,6 +95,10 @@ msgstr "全レベル"
 #: src/components/molecules/EventFiltersToolbar.re.mjs:67
 msgid "Any level"
 msgstr "レベル不問"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "空きコート"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -112,8 +116,20 @@ msgstr "自己紹介は必須です"
 msgid "Change"
 msgstr "変更"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "プレイしたい時間を選択"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr ""
+"今後2週間でプレイしたい時間を選びましょう。指定した時間帯すべてで空いている"
+"コートを表示します。"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:103
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr "クリア"
 
@@ -131,10 +147,11 @@ msgstr "プレイヤープロフィールを完成させる"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
 msgstr ""
-"プレイヤーやホストと空き時間を共有する前に、プロフィールを完成させてくださ"
-"い。"
+"プレイヤーやホストのいるコートを探すには、時間を保存する前にプロフィールを完"
+"成させてください。"
 
 #: src/components/organisms/ProfileModal.re.mjs:263
 #: src/components/organisms/ProfileModal.re.mjs:272
@@ -147,17 +164,13 @@ msgstr "プロフィールを保存できませんでした。もう一度お試
 msgid "Court"
 msgstr "コート"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr "コート · 太さ＝回数"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr "コート"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr "全時間帯をカバーするコートと空き状況"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr "コートごとに、最大連続空き時間とともに表示されます。"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "あなたの時間に合うコート"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
@@ -207,13 +220,13 @@ msgstr "イベントフィルター"
 msgid "Event level"
 msgstr "イベントレベル"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr "イベント"
-
 #: src/components/organisms/ProfileModal.re.mjs:524
 msgid "Female"
 msgstr "女性"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "空きコートを探す"
 
 #: src/components/organisms/ProfileModal.re.mjs:380
 msgid ""
@@ -240,9 +253,9 @@ msgstr "中級者+"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "プレイヤープロフィールをコミュニティに役立つ正確な情報に保ちましょう。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr "みんなの空き時間にホストがイベントをスケジュールできます"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "多くの人が空いている時間にホストがコートを予約できます"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
 msgid "Level"
@@ -286,21 +299,29 @@ msgstr "後で"
 msgid "NR"
 msgstr "NR"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "空きコート · 太さ＝件数"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "空きスポット"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "上で時間を選ぶと空きコートが表示されます"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "ピックル"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr "プレイヤーの空き時間ヒートマップ"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "プレイヤーの需要"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr " プレイヤー"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "プレイヤー需要ヒートマップ"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -315,7 +336,14 @@ msgstr "暫定"
 msgid "Reserve"
 msgstr "予約する"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr ""
+"結果は日ごとにまとめられ、指定した時間帯すべてで空いているコートが含まれま"
+"す。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr "保存"
 
@@ -323,25 +351,13 @@ msgstr "保存"
 msgid "Save profile"
 msgstr "プロフィールを保存"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr "保存中…"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr "スケジュール"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "自己評価"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid ""
-"Set your availability for the next 2 weeks. Your events and available "
-"windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
-"今後2週間の空き状況を設定してください。イベントと空き時間帯は同じ枠を共有し、"
-"シアンの線が太いほど多くのコートが利用可能です。"
 
 #: src/components/organisms/ProfileModal.re.mjs:553
 msgid ""
@@ -351,7 +367,7 @@ msgstr ""
 "主催者や他のプレイヤーがあなたを招待すべき理由がわかるよう、自己紹介を書いて"
 "ください。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr "クラブと共有"
 
@@ -359,7 +375,7 @@ msgstr "クラブと共有"
 msgid "singles"
 msgstr "シングルス"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr "空きコマをタップして追加・ドラッグで移動・端をつかんでリサイズ"
 
@@ -370,6 +386,14 @@ msgstr "メールアドレスの形式ではないようです。"
 #: src/components/molecules/LocationFilterControl.re.mjs:120
 msgid "Tokyo"
 msgstr "東京"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr ""
+"ショートカットを使うか、時間帯を自由に指定できます。シアンの帯は空いている"
+"コート数を示します。"
 
 #: src/components/molecules/LocationFilter.re.mjs:127
 msgid "Use near me"
@@ -383,23 +407,19 @@ msgstr "オプションを使用"
 msgid "We need a few details before you can join this event"
 msgstr "イベント参加に必要な情報を入力してください"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr "平日の夜"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr "週末の朝"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr "いつプレーできますか？"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "参加予定のイベント"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr "あなたの空き時間"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr "あなたの時間"
 
@@ -455,6 +475,17 @@ msgstr "あなたの時間"
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
+#~ msgid "Add time windows above"
+#~ msgstr "上に時間枠を追加してください"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr ""
+#~ "プレイヤーやホストと空き時間を共有する前に、プロフィールを完成させてくださ"
+#~ "い。"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "連続空き状況"
@@ -463,17 +494,30 @@ msgstr "あなたの時間"
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr "コートの空き状況は、あなたの時間と重なる場合のみ表示されます。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr "コート"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
+#~ msgid "Courts · thickness = count"
+#~ msgstr "コート · 太さ＝回数"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr "コート・厚さ＝数"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr "全時間帯をカバーするコートと空き状況"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
+#~ msgid ""
+#~ "Courts are listed individually with their largest continuous openings."
+#~ msgstr "コートごとに、最大連続空き時間とともに表示されます。"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr "あなたの時間帯で利用可能なコート"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
+#~ msgid "Events"
+#~ msgstr "イベント"
 
 #: src/components/molecules/LocationFilter.re.mjs:110
 #~ msgid "Filter by location"
@@ -482,6 +526,10 @@ msgstr "あなたの時間"
 #: src/components/organisms/ProfileModal.re.mjs:363
 #~ msgid "For event updates and notifications"
 #~ msgstr "イベントの更新と通知用"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr "みんなの空き時間にホストがイベントをスケジュールできます"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -504,9 +552,21 @@ msgstr "あなたの時間"
 #~ msgid "Pick a location or use your current location."
 #~ msgstr "場所を選択するか、現在地を使用してください。"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+#~ msgid "Player availability heatmap"
+#~ msgstr "プレイヤーの空き時間ヒートマップ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
+#~ msgid "Players"
+#~ msgstr " プレイヤー"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
 #~ msgid "Savingâ¦"
 #~ msgstr "保存中…"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
+#~ msgid "Schedule"
+#~ msgstr "スケジュール"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid ""
@@ -523,6 +583,14 @@ msgstr "あなたの時間"
 #~ msgstr ""
 #~ "今後2週間の空き時間を設定してください。イベントと空き時間帯は同じ枠を共有"
 #~ "し、シアン色の枠線はコートを示します。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
+#~ msgid ""
+#~ "Set your availability for the next 2 weeks. Your events and available "
+#~ "windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
+#~ "今後2週間の空き状況を設定してください。イベントと空き時間帯は同じ枠を共有"
+#~ "し、シアンの線が太いほど多くのコートが利用可能です。"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:692
 #~ msgid ""
@@ -552,6 +620,14 @@ msgstr "あなたの時間"
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr "{segCourtsPhrase} を表示して予約する"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
+#~ msgid "When can you play?"
+#~ msgstr "いつプレーできますか？"
+
 #: src/components/molecules/LocationFilter.re.mjs:28
 #~ msgid "Within {0} km · {1}, {2}"
 #~ msgstr "{0} km以内・{1}、{2}"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
+#~ msgid "Your availability"
+#~ msgstr "あなたの空き時間"

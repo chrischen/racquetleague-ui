@@ -190,6 +190,14 @@ msgstr "リンクを共有"
 #~ msgid "Complete your player profile"
 #~ msgstr "プレイヤープロフィールを完成させる"
 
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "プレイヤーやホストのいるコートを探すには、時間を保存する前にプロフィールを"
+#~ "完成させてください。"
+
 #: src/components/organisms/ProfileModal.re.mjs:306
 #~ msgid ""
 #~ "Complete your profile before sharing availability with players and hosts."

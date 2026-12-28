@@ -12566,6 +12566,394 @@ msgstr "Pickle Tails 包含以下第三方模型和软件，依据其各自的�
 msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
 msgstr "应用中使用的开源软件包及其版本和许可证，均列于 NOTICES.txt 中。"
 
+#: src/components/organisms/Kiosk.re.mjs:4554
+msgid "{0} hot (from {1})"
+msgstr "{0} 个精彩（精彩度 {1} 起）"
+
+#: src/components/organisms/Kiosk.re.mjs:6746
+msgid "Hot clips only (from {0})"
+msgstr "仅精彩片段（精彩度 {0} 起）"
+
+#: src/components/organisms/Kiosk.re.mjs:9240
+msgid "Keep rallies from heat {0}"
+msgstr "保留精彩度 {0} 及以上的回合"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+msgid "Add up to two players. You'll be put in the same game; they're told, and can leave."
+msgstr "最多可添加两名球员。你们会被安排在同一场比赛；他们会收到通知，也可以退出。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:262
+msgid "Everyone in your party must be able to use this queue."
+msgstr "你队伍中的所有人都必须能够使用此排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+msgid "Matchmaking"
+msgstr "匹配"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:545
+msgid "Rated doubles with players near your level. An event is created for the four of you at a time you can all play."
+msgstr "与水平相近的球员进行计分双打。系统会为你们四人创建一个大家都能参加的时间的活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+msgid "Rated matches balanced around your rating."
+msgstr "根据你的评分进行平衡的计分比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+msgid "Rating · prefers DUPR"
+msgstr "评分 · 偏好 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "The play queue isn't available."
+msgstr "该打球排队不可用。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:553
+msgid "Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four."
+msgstr "不计分的打球和练球。只要有两人能在同一时间打球，就会创建活动，之后加入的球员会陆续加入，直到满四人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+msgid "You can't use this play queue."
+msgstr "你无法使用此打球排队。"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "4 支 RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "约 ￥180,000 的奖品"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "RPM Diesel 球拍"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
+msgid "The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth about ￥180,000 in total. The winning pair in men's doubles and the winning pair in women's doubles each receive 2 paddles. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft."
+msgstr "男子前 8 名和女子前 8 名晋级——每个组别将选秀组成 4 支双打队伍参加决赛。奖池：4 支 RPM Diesel 球拍，总价值约 ￥180,000。男子双打冠军组合和女子双打冠军组合各获得 2 支球拍。只有本人身在日本、可亲自领取奖品的球员才有获奖资格。Pkuru.com 上任何*计分*活动均可提交计分比赛，从而帮助你跻身前 8 名选秀。我们保留自行独立判断并在不另行通知的情况下取消涉嫌作弊的球员、比赛或俱乐部资格的权利。参与不收取任何费用，Pkuru.com 也不向参与季后赛选秀的主办方收取任何费用。"
+
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "选秀于2027年1月31日（周日）开始"
+
+msgid "Jan 31, 2027"
+msgstr "2027年1月31日"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1299
+msgid "Court diagram"
+msgstr "球场示意图"
+
+#: src/components/organisms/Kiosk.re.mjs:3638
+msgid "Device ID {device}"
+msgstr "设备 ID {device}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Every point is placed"
+msgstr "所有点已标好"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1221
+msgid "FAR"
+msgstr "远端"
+
+#: src/components/organisms/Kiosk.re.mjs:7687
+msgid "In labeler"
+msgstr "已在标注工具中"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1186
+msgid "Move the court diagram to the other side"
+msgstr "将球场示意图移到另一侧"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1225
+msgid "NEAR"
+msgstr "近端"
+
+#: src/components/organisms/Kiosk.re.mjs:7918
+msgid "Not sent to the labeler: {sendProblem}"
+msgstr "未发送到标注工具：{sendProblem}"
+
+#: src/components/organisms/Kiosk.re.mjs:7815
+msgid "Send to labeler"
+msgstr "发送到标注工具"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:950
+msgid "Tap a point on the court diagram, then tap where it is in the picture — roughly is fine. After 4 points the court appears, to fine-tune."
+msgstr "先点击球场示意图上的一个点，再点击它在图片中的位置——大致准确即可。标好 4 个点后会显示球场，便于微调。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Tap in the picture:"
+msgstr "在图片中点击："
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:956
+msgid "Tap one more point (no 3 on one line) and the court appears, to fine-tune."
+msgstr "再标一个点（任意 3 点不共线），球场即会显示，便于微调。"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "TAP POINTS · {0} OF 4"
+msgstr "标点 · {0}/4"
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device can send saved clips to the labeler: Saved clips, Select, Send to labeler."
+msgstr "此设备可将已保存的片段发送到标注工具：已保存片段、选择、发送到标注工具。"
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device is not set up to send clips to the labeler."
+msgstr "此设备未设置为向标注工具发送片段。"
+
+#: src/components/organisms/Kiosk.re.mjs:3628
+msgid "TRAINING CLIPS"
+msgstr "训练片段"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr "{count} 名球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
+msgstr "1 名球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid "Add a time to your availability to be matched with them. You keep your place."
+msgstr "在你的可打球时间中添加一个时段，即可与他们匹配。你的排队位置不变。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr "已按你们四人都能打球的时间为这场比赛创建活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr "选择你能打球的时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
+msgstr "用于你已预订的球场，或你有空的任何时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr "只有将你们这组加入队列的人才能更改开打时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr "其他人可打球的时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
+msgstr "在别人有空时打球"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr "搜索中…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr "查看你的通知"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr "自定时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr "输入姓名以查找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid "You're only matched with players who can play at the same time, and that's when your event is. This is your availability for the day; you can change it while you wait."
+msgstr "你只会与同一时间能打球的球员匹配，活动也会安排在那个时间。这是你当天的可打球时间；等待期间可随时更改。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid "{joined} of {size5} players so far. Members who join the queue are added to your game until it's full."
+msgstr "目前已有 {joined}/{size5} 名球员。加入排队的成员会被安排进你的比赛，直到人数满员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size5} players"
+msgstr "{joined}/{size5} 名球员"
+
+msgid "Pick time"
+msgstr "选择时间"
+
+msgid "{slotCount} court slot"
+msgstr "{slotCount} 个场地时段"
+
+msgid "{slotCount} court slots"
+msgstr "{slotCount} 个场地时段"
+
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr "{courtSlots, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+msgid "Complete your profile before saving times to find courts with players and hosts."
+msgstr "请先完善个人资料，再保存时间以查找有球员和主办方的球场。"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "加入排队"
+
+#: src/components/organisms/Kiosk.re.mjs:3410
+msgid "Clips carry the sound of the court, voices included. Off, the camera films in silence"
+msgstr "片段会录下球场的声音，包括人声。关闭后，摄像机将静音拍摄"
+
+#: src/components/organisms/Kiosk.re.mjs:3409
+msgid "Record sound"
+msgstr "录制声音"
+
+#: src/components/organisms/Kiosk.re.mjs:4206
+msgid "SOUND"
+msgstr "声音"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "暂无人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "已跳过"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid "Pick every time you could play. You get one game, with players who picked the same time."
+msgstr "选择你所有可以打球的时间。你将获得一场比赛，与选择了相同时间的球员一起。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:582
+msgid "Rated doubles with players near your level. You're put on an open event that fits, or one is created for four of you, at a time you picked."
+msgstr "与水平相近的球员进行计分双打。系统会把你安排进合适的公开活动，或在你选择的时间为四人新建一场。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "点按时间即可添加或移除。你的位置会保留。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:586
+msgid "Unrated play and drilling. You're put on an open event that fits, or one is created as soon as two of you can play at the same time and filled to four."
+msgstr "不计分的打球和练习。系统会把你安排进合适的公开活动，或在有两人时间相同时立即新建一场，并补满四人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "颜色越暖，球员越多。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "你已加入你所选时间的活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid "Your game can be at any venue in Tokyo: wherever the players or the open event you're matched with are."
+msgstr "你的比赛可能在东京的任意场馆：取决于与你匹配的球员或公开活动所在的位置。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "你的时间"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "已选 {count} 小时"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "可用球场"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "选择你想打球的时间"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid "Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window."
+msgstr "选择未来两周内你想打球的时间。我们会显示在你整个时间段内都开放的球场。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "符合你时间的球场"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "查找开放球场"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "让主办方在多数人有空时预订球场"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "开放球场 · 粗细 = 数量"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "在上方选择时间以查看开放球场"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "球员需求"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "球员需求热力图"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid "Results are grouped by day and include courts open for your complete window."
+msgstr "结果按日期分组，仅包含在你整个时间段内开放的球场。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid "Use a shortcut or draw a custom window. Cyan bands show how many courts are open."
+msgstr "使用快捷选项或自定义时间段。青色条带显示有多少球场开放。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "你的活动"
+
+#: src/components/pages/MatchmakingPage.re.mjs:83
+msgid "{count} players waiting"
+msgstr "{count} 名球员等待中"
+
+#: src/components/pages/MatchmakingPage.re.mjs:81
+msgid "1 player waiting"
+msgstr "1 名球员等待中"
+
+#: src/components/pages/MatchmakingPage.re.mjs:214
+msgid "Find a venue"
+msgstr "查找场馆"
+
+#: src/components/pages/MatchmakingPage.re.mjs:233
+msgid "No one waiting"
+msgstr "暂无人等待"
+
+#: src/components/pages/MatchmakingPage.re.mjs:210
+msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
+msgstr "目前还没有人排队。打开某个场馆的页面即可开始排队。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:140
+msgid "Pick a venue and a time, and get matched into a competitive or practice game."
+msgstr "选择场馆和时间，匹配进入竞技或练习比赛。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:176
+msgid "Play at any venue: matched with players and open events across the region."
+msgstr "在任意场馆开打：与本地区的球员和公开活动匹配。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:167
+msgid "Region"
+msgstr "地区"
+
+#: src/components/pages/MatchmakingPage.re.mjs:269
+#: src/components/pages/MatchmakingPage.re.mjs:284
+msgid "Sign in to join a queue."
+msgstr "登录后即可加入排队。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:260
+#: src/components/pages/MatchmakingPage.re.mjs:288
+msgid "This venue has no play queue yet."
+msgstr "该场馆尚未开放排队。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:205
+msgid "Venues"
+msgstr "场馆"
+
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "声音"
+
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
+msgstr "应用会在录制画面的同时录制球场的声音，因此片段和录像既能看到也能听到；设备附近的说话声也可能被录入。声音的处理方式与视频相同：除非你保存或分享片段，或设备管理者开启了自助展示模式（此时上传的片段会带有声音），否则声音只会保留在设备本地。你可以在“设置 → 声音”中将其关闭，或拒绝应用使用麦克风。用于改进识别而发送的图像为静态图片，不含声音。"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"

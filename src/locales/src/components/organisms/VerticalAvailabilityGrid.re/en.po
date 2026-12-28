@@ -78,6 +78,10 @@ msgstr ""
 #~ msgid "{0} time options"
 #~ msgstr ""
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "{count}h selected"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:151
 #~ msgid "{groupCourtsPhrase} at {groupLocationsPhrase}"
 #~ msgstr ""
@@ -133,10 +137,22 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr ""
+#~ msgid "Add time windows above"
+#~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "Available courts"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "Choose when you want to play"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid "Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window."
+msgstr "Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr ""
 
@@ -148,41 +164,53 @@ msgstr ""
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr ""
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr ""
+#~ msgid "Courts · thickness = count"
+#~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr ""
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr ""
+#~ msgid "Courts are listed individually with their largest continuous openings."
+#~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr ""
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "Courts for your times"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
 msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr ""
+#~ msgid "Events"
+#~ msgstr ""
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "Find open courts"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "Let hosts book courts when most of you are free"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr ""
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr ""
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -197,23 +225,43 @@ msgstr ""
 #~ msgid "open"
 #~ msgstr ""
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "Open courts · thickness = count"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "Pick times above to see open courts"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr ""
+#~ msgid "Player availability heatmap"
+#~ msgstr ""
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "Player demand"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "Player demand heatmap"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr ""
+#~ msgid "Players"
+#~ msgstr ""
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:155
 msgid "Reserve"
 msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid "Results are grouped by day and include courts open for your complete window."
+msgstr "Results are grouped by day and include courts open for your complete window."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr ""
 
@@ -222,8 +270,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr ""
+#~ msgid "Schedule"
+#~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid "Set your availability for the next 2 weeks. Tap a day to add a time window, drag to move, grab the edges to resize."
@@ -234,10 +282,10 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid "Set your availability for the next 2 weeks. Your events and available windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
+#~ msgid "Set your availability for the next 2 weeks. Your events and available windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr ""
 
@@ -249,9 +297,13 @@ msgstr ""
 #~ msgid "Tap an empty area to add time · select a cyan court opening up to 4h to match it · drag to move · grab the edges to resize"
 #~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr ""
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid "Use a shortcut or draw a custom window. Cyan bands show how many courts are open."
+msgstr "Use a shortcut or draw a custom window. Cyan bands show how many courts are open."
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:146
 msgid "Use option"
@@ -269,22 +321,26 @@ msgstr ""
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr ""
+#~ msgid "When can you play?"
+#~ msgstr ""
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr ""
+#~ msgid "Your availability"
+#~ msgstr ""
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "Your events"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr ""

@@ -13,8 +13,8 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PkEventRow.re.mjs:736
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:759
+#: src/components/organisms/PkEventRow.re.mjs:846
 msgid "[missing title]"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:740
+#: src/components/organisms/PkEventRow.re.mjs:763
 msgid "Canceled"
 msgstr ""
 
@@ -69,8 +69,12 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:329
-msgid "Complete your profile before sharing availability with players and hosts."
-msgstr ""
+msgid "Complete your profile before saving times to find courts with players and hosts."
+msgstr "Complete your profile before saving times to find courts with players and hosts."
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid "Complete your profile before sharing availability with players and hosts."
+#~ msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
@@ -87,7 +91,7 @@ msgstr ""
 msgid "Date to be confirmed"
 msgstr "Date to be confirmed"
 
-#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/PkEventRow.re.mjs:635
 msgid "Decline"
 msgstr ""
 
@@ -148,6 +152,10 @@ msgstr ""
 msgid "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "For event updates and notifications. We'll email you a link to confirm it."
 
+#: src/components/organisms/PkEventRow.re.mjs:459
+msgid "Free"
+msgstr ""
+
 #: src/components/organisms/ProfileModal.re.mjs:514
 msgid "Gender"
 msgstr ""
@@ -172,7 +180,7 @@ msgstr ""
 msgid "Invited"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Join"
 msgstr ""
 
@@ -184,11 +192,11 @@ msgstr ""
 msgid "Keep your player profile accurate and useful to the community."
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:614
+#: src/components/organisms/PkEventRow.re.mjs:636
 msgid "Leave"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/PkEventRow.re.mjs:1032
 msgid "Leave event"
 msgstr ""
 
@@ -345,7 +353,7 @@ msgstr ""
 msgid "The invitation couldn't be declined. Try again."
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/PkEventRow.re.mjs:1033
 msgid "There are players on the waitlist. If you leave, your spot will be given to the next person. Are you sure?"
 msgstr ""
 
@@ -365,11 +373,15 @@ msgstr ""
 #~ msgid "This is how others will see you"
 #~ msgstr ""
 
+#: src/components/organisms/PkEventRow.re.mjs:335
+msgid "Top court DUPR"
+msgstr ""
+
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
 msgstr ""
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Waitlist"
 msgstr ""
 

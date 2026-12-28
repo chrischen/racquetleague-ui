@@ -1,0 +1,3859 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-24 02:59+0900\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Chris Chen <chris.chen21@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:658
+msgid "{count} players"
+msgstr "{count} 名球员"
+
+#: src/components/pages/MatchmakingPage.re.mjs:83
+msgid "{count} players waiting"
+msgstr "{count} 名球员等待中"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:543
+msgid "{count} waiting"
+msgstr "{count} 人等待中"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+msgid ""
+"{joined} of {size} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+"目前 {size} 人中已有 {joined} 人。加入排队的会员会被加入你的练习局，直到满"
+"员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:561
+msgid "{joined}/{size} players"
+msgstr "{joined}/{size} 人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:555
+msgid "{readyText}/{slotsText} ready"
+msgstr "{readyText}/{slotsText} 已就绪"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:656
+msgid "1 player"
+msgstr "1 名球员"
+
+#: src/components/pages/MatchmakingPage.re.mjs:81
+msgid "1 player waiting"
+msgstr "1 名球员等待中"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:264
+msgid "A party can be three players at most."
+msgstr "队伍最多三人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1493
+msgid "A party of men and women plays mixed doubles."
+msgstr "男女同队将进行混双。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1282
+#: src/components/organisms/PlayQueueCard.re.mjs:1284
+msgid "Add a player"
+msgstr "添加球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+msgid ""
+"Add up to two players. You'll be put in the same game; they're told, and can "
+"leave."
+msgstr ""
+"最多可添加两名球员。你们会被安排在同一场比赛；他们会收到通知，也可以退出。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:631
+msgid "Afternoon"
+msgstr "下午"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1731
+msgid ""
+"An event is created as soon as another member who can play at the same time "
+"joins. You'll be notified; you can leave this page."
+msgstr ""
+"只要再有一位能在同一时间打球的会员加入，就会立即创建活动。届时会通知你，你可"
+"以离开此页面。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "Choose a start and an end time for each day."
+msgstr "请为每一天选择开始和结束时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1534
+msgid "Choose when you can play"
+msgstr "请选择你可以打球的时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:269
+msgid "Choose when you can play."
+msgstr "选择你能打球的时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+#: src/components/organisms/PlayQueueCard.re.mjs:2011
+msgid "Choose your queue"
+msgstr "选择排队类型"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:491
+msgid "Close"
+msgstr "关闭"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1989
+#: src/components/organisms/PlayQueueCard.re.mjs:2071
+msgid "Competitive"
+msgstr "竞技模式"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1772
+msgid "Competitive match"
+msgstr "竞技赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1373
+msgid "Competitive queue"
+msgstr "竞技排队"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1355
+msgid "Confirm details"
+msgstr "确认详情"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+#: src/components/organisms/PlayQueueCard.re.mjs:1413
+msgid "DUPR doesn't allow your account to play rated matches."
+msgstr "DUPR 不允许你的账号参加积分赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "DUPR hasn't confirmed your account yet. Try again later."
+msgstr "DUPR 尚未确认你的账号，请稍后再试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:635
+msgid "Evening"
+msgstr "晚上"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:262
+msgid "Everyone in your party must be able to use this queue."
+msgstr "你队伍中的所有人都必须能够使用此排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:255
+msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+msgstr "参加 DUPR 比赛需要队伍中每个人都关联 DUPR 账号。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:214
+msgid "Find a venue"
+msgstr "查找场馆"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1377
+msgid "Find players to practice with"
+msgstr "寻找一起练习的球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1377
+#: src/components/organisms/PlayQueueCard.re.mjs:2022
+msgid "Find your next ranked match"
+msgstr "寻找你的下一场排位赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid ""
+"Get matched first. If the others have a time, your game is then; if not, the "
+"four of you settle one afterwards."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2004
+msgid "Get repetitions and play time without rating pressure."
+msgstr "没有评分压力，尽情练球与对打。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:281
+msgid "h"
+msgstr "小时"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2113
+msgid "It's no longer looking for players."
+msgstr "已不再寻找球员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1541
+msgid "Join competitive"
+msgstr "加入竞技"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1541
+msgid "Join practice"
+msgstr "加入练习"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1540
+msgid "Joining..."
+msgstr "正在加入…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1412
+msgid ""
+"Leans your match towards players who also play for DUPR. When all four do, "
+"the results go to DUPR."
+msgstr "优先与同样想打 DUPR 的球员匹配。四人都选择时，比赛结果会提交到 DUPR。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1885
+msgid "Leave queue"
+msgstr "离开队列"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1419
+msgid "Link DUPR"
+msgstr "关联 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:235
+msgid "Link your DUPR account to queue for DUPR matches."
+msgstr "请关联 DUPR 账号以排队参加 DUPR 比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1767
+msgid "Looking for players"
+msgstr "正在寻找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:549
+msgid "Matches at {needed} players, or after {wait}"
+msgstr "满 {needed} 人或等待 {wait} 后配对"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1948
+#: src/components/pages/MatchmakingPage.re.mjs:136
+msgid "Matchmaking"
+msgstr "匹配"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:279
+msgid "min"
+msgstr "分钟"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:633
+msgid "Morning"
+msgstr "上午"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1415
+msgid "Needs a linked DUPR account in good standing."
+msgstr "需要已关联且状态正常的 DUPR 账号。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:233
+msgid "No one waiting"
+msgstr "暂无人等待"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "暂无人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:382
+msgid "No players found"
+msgstr "未找到球员"
+
+#: src/components/pages/MatchmakingPage.re.mjs:210
+msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
+msgstr "目前还没有人排队。打开某个场馆的页面即可开始排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:251
+msgid "Only whoever queued your party can change when it plays."
+msgstr "只有将你们这组加入队列的人才能更改开打时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1721
+msgid "Open the event"
+msgstr "打开活动"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:578
+msgid "Party of {members}"
+msgstr "{members} 人队伍"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "已跳过"
+
+#: src/components/pages/MatchmakingPage.re.mjs:140
+msgid ""
+"Pick a venue and a time, and get matched into a competitive or practice game."
+msgstr "选择场馆和时间，匹配进入竞技或练习比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid ""
+"Pick every time you could play. You get one game, with players who picked "
+"the same time."
+msgstr ""
+"选择你所有可以打球的时间。你将获得一场比赛，与选择了相同时间的球员一起。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid "Play anytime instead"
+msgstr ""
+
+#: src/components/pages/MatchmakingPage.re.mjs:176
+msgid ""
+"Play at any venue: matched with players and open events across the region."
+msgstr "在任意场馆开打：与本地区的球员和公开活动匹配。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2003
+#: src/components/organisms/PlayQueueCard.re.mjs:2072
+msgid "Practice"
+msgstr "练习"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1373
+msgid "Practice queue"
+msgstr "练习排队"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1772
+msgid "Practice session"
+msgstr "练习局"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1408
+msgid "Prefer DUPR"
+msgstr "优先 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1521
+msgid "Rated"
+msgstr "计分赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:582
+msgid ""
+"Rated doubles with players near your level. You're put on an open event that "
+"fits, or one is created for four of you, at a time you picked."
+msgstr ""
+"与水平相近的球员进行计分双打。系统会把你安排进合适的公开活动，或在你选择的时"
+"间为四人新建一场。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1990
+msgid "Rated matches balanced around your rating."
+msgstr "根据你的评分进行平衡的计分比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
+msgid "Rating"
+msgstr "评分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
+msgid "Rating · prefers DUPR"
+msgstr "评分 · 偏好 DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2005
+msgid "Rating off"
+msgstr "不计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1991
+msgid "Rating on"
+msgstr "计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1508
+msgid "Ready to queue"
+msgstr "准备排队"
+
+#: src/components/pages/MatchmakingPage.re.mjs:167
+msgid "Region"
+msgstr "地区"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1263
+msgid "Remove"
+msgstr "移除"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:467
+#: src/components/organisms/PlayQueueCard.re.mjs:470
+msgid "Search players..."
+msgstr "搜索球员..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1768
+msgid "Searching for a match"
+msgstr "正在寻找比赛"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:509
+msgid "Searching..."
+msgstr "搜索中…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1954
+msgid "See your notifications"
+msgstr "查看你的通知"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2032
+msgid "Set it in your profile"
+msgstr "在个人资料中设置"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:241
+#: src/components/organisms/PlayQueueCard.re.mjs:2028
+msgid "Set your gender in your profile to use the play queue."
+msgstr "请在个人资料中设置性别以使用对战队列。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:269
+#: src/components/pages/MatchmakingPage.re.mjs:284
+msgid "Sign in to join a queue."
+msgstr "登录后即可加入排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:247
+msgid "Sign in to use the play queue."
+msgstr "请登录以使用对战队列。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1514
+msgid "Solo"
+msgstr "单人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:257
+msgid "Someone in your party hasn't set their gender in their profile yet."
+msgstr "你的队伍中有人尚未在个人资料中设置性别。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:253
+msgid "Someone in your party is already in this queue."
+msgstr "你的队伍中已有人在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:271
+msgid "Something went wrong. Try again."
+msgstr "出了点问题，请重试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1885
+msgid "Stop looking for players"
+msgstr "停止寻找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "点按时间即可添加或移除。你的位置会保留。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:267
+msgid "The play queue isn't available."
+msgstr "该打球排队不可用。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:260
+#: src/components/pages/MatchmakingPage.re.mjs:288
+msgid "This venue has no play queue yet."
+msgstr "该场馆尚未开放排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:603
+#: src/components/organisms/PlayQueueCard.re.mjs:1050
+#: src/components/organisms/PlayQueueCard.re.mjs:1117
+msgid "Today"
+msgstr "今天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1959
+#: src/components/pages/MatchmakingPage.re.mjs:171
+#: src/components/pages/MatchmakingPage.re.mjs:291
+msgid "Tokyo"
+msgstr "东京"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:604
+#: src/components/organisms/PlayQueueCard.re.mjs:1052
+msgid "Tomorrow"
+msgstr "明天"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:502
+msgid "Type a name to find a player"
+msgstr "输入姓名以查找球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1482
+#: src/components/organisms/PlayQueueCard.re.mjs:1521
+msgid "Unrated"
+msgstr "不计分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:586
+msgid ""
+"Unrated play and drilling. You're put on an open event that fits, or one is "
+"created as soon as two of you can play at the same time and filled to four."
+msgstr ""
+"不计分的打球和练习。系统会把你安排进合适的公开活动，或在有两人时间相同时立即"
+"新建一场，并补满四人。"
+
+#: src/components/pages/MatchmakingPage.re.mjs:205
+msgid "Venues"
+msgstr "场馆"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "颜色越暖，球员越多。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1598
+msgid "We'll notify you when your match is ready."
+msgstr "比赛匹配完成时会通知你。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1438
+msgid "When can you play?"
+msgstr "你什么时候有空打球？"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:245
+msgid "You can't use this play queue."
+msgstr "你无法使用此打球排队。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1739
+msgid "You'll be notified when your game is made. You can leave this page."
+msgstr "比赛成立时会通知你，你可以离开此页面。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:231
+msgid "You're already in this queue."
+msgstr "你已经在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:249
+msgid "You're not in this queue."
+msgstr "你不在这个队列中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "你已加入你所选时间的活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2091
+msgid "You've been matched!"
+msgstr "匹配成功！"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1743
+msgid ""
+"You've waited long enough: your game is made as soon as any four players can "
+"play together."
+msgstr "你已经等得够久了：只要有四位球员可以一起打，就会立即为你匹配。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid ""
+"Your game can be at any venue in Tokyo: wherever the players or the open "
+"event you're matched with are."
+msgstr ""
+"你的比赛可能在东京的任意场馆：取决于与你匹配的球员或公开活动所在的位置。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:573
+msgid ""
+"Your game is made once {needed} players who can play together are waiting. "
+"In {left}, it's made as soon as any four can."
+msgstr ""
+"当有 {needed} 位可以一起打的球员在等待时就会为你匹配。再过 {left}，只要有四人"
+"可以一起打就会立即匹配。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1247
+msgid "Your party"
+msgstr "你的队伍"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:233
+msgid "Your party can't play one of the kinds of game you chose."
+msgstr "你的队伍无法参加所选的其中一种比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1767
+msgid "Your practice game"
+msgstr "你的练习局"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2108
+msgid "Your practice game is set."
+msgstr "你的练习局已确定。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "你的时间"
+
+#: src/components/pages/PkEventPage.re.mjs:665
+#~ msgid "...more"
+#~ msgstr "...更多"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:808
+#~ msgid "· {0} pending"
+#~ msgstr "· {0} 待处理"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:806
+#~ msgid "· +{0} waitlist"
+#~ msgstr "· +{0} 候补"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:633
+#~ msgid "· peak {0}–{1}"
+#~ msgstr "· 高峰 {0}–{1}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:618
+#~ msgid "· plan your time"
+#~ msgstr "· 规划你的时间"
+
+#: src/components/organisms/PkEventRow.re.mjs:736
+#: src/components/organisms/PkEventRow.re.mjs:823
+#~ msgid "[missing title]"
+#~ msgstr "[标题缺失]"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:57
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:97
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:211
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:219
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:516
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:61
+#: src/components/molecules/PlayIntentRow.re.mjs:320
+#: src/components/molecules/PlayIntentRow.re.mjs:491
+#: src/components/organisms/PkEventsList.re.mjs:236
+#~ msgid "{0, plural, one {{1}} other {{2}}}"
+#~ msgstr "{1}"
+
+#: src/components/pkuru/PkEventsList.re.mjs:192
+#~ msgid "{0} {hiddenDesc} hidden — show"
+#~ msgstr "{0} {hiddenDesc} 条已隐藏 — 显示"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:80
+#~ msgid "{0} characters left"
+#~ msgstr "还可输入 {0} 个字符"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:819
+#~ msgid "{0} charged"
+#~ msgstr "已扣款 {0}"
+
+#: src/components/molecules/EventBookings.re.mjs:94
+#~ msgid "{0} confirmed"
+#~ msgstr "{0} 个已确认"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:102
+#~ msgid "{0} continuous opening"
+#~ msgstr "{0} 个连续空档"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:103
+#~ msgid "{0} continuous openings"
+#~ msgstr "{0} 个连续空档"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:58
+#~ msgid "{0} continuous span"
+#~ msgstr "{0} 个连续时段"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:59
+#~ msgid "{0} continuous spans"
+#~ msgstr "{0} 个连续时段"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:58
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:212
+#: src/components/molecules/PlayIntentRow.re.mjs:345
+#~ msgid "{0} court"
+#~ msgstr "{0} 场地"
+
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:62
+#~ msgid "{0} court available"
+#~ msgstr "{0} 个场地可用"
+
+#: src/components/molecules/EventBookings.re.mjs:49
+#~ msgid "{0} court reservations"
+#~ msgstr "{0} 个场地预订"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:59
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:213
+#: src/components/molecules/PlayIntentRow.re.mjs:346
+#~ msgid "{0} courts"
+#~ msgstr "{0} 场地"
+
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:63
+#~ msgid "{0} courts available"
+#~ msgstr "{0} 个场地可用"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:321
+#~ msgid "{0} event"
+#~ msgstr "{0} 个活动"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:322
+#~ msgid "{0} events"
+#~ msgstr "{0} 个活动"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:62
+#~ msgid "{0} exact option"
+#~ msgstr "{0} 个精确选项"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:63
+#~ msgid "{0} exact options"
+#~ msgstr "{0} 个精确选项"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:803
+#~ msgid "{0} joined"
+#~ msgstr "{0} 已参加"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:106
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:216
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:66
+#~ msgid "{0} location"
+#~ msgstr "{0} 场馆"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:107
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:217
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:67
+#~ msgid "{0} locations"
+#~ msgstr "{0} 场馆"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:79
+#~ msgid "{0} more characters needed"
+#~ msgstr "还需 {0} 个字符"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:517
+#~ msgid "{0} other player available in this slot"
+#~ msgstr "此时段还有 {0} 位球员可用"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:518
+#~ msgid "{0} other players available in this slot"
+#~ msgstr "此时段还有 {0} 位球员可用"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:606
+#~ msgid "{0} other wants to play {dayWord}"
+#~ msgstr "{0} 位其他人想{dayWord}打球"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:607
+#~ msgid "{0} others want to play {dayWord}"
+#~ msgstr "{0} 位其他人想{dayWord}打球"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:493
+#~ msgid "{0} people"
+#~ msgstr "{0} 人"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:309
+#~ msgid "{0} people looking to play"
+#~ msgstr "{0} 人想要参与游戏"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#~ msgid "{0} people want to play"
+#~ msgstr "{0} 人想打球"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:492
+#~ msgid "{0} person"
+#~ msgstr "{0} 人"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+#~ msgid "{0} person looking to play"
+#~ msgstr "{0} 人想要参与游戏"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:630
+#~ msgid "{0} person wants to play"
+#~ msgstr "{0} 人想打球"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:220
+#: src/components/molecules/PlayIntentRow.re.mjs:333
+#~ msgid "{0} player"
+#~ msgstr "{0} 位球员"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:
+#~ msgid "{0} player is in the play queue at {name}"
+#~ msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:221
+#: src/components/molecules/PlayIntentRow.re.mjs:334
+#~ msgid "{0} players"
+#~ msgstr "{0} 位球员"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:
+#~ msgid "{0} players are in the play queue at {name}"
+#~ msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:820
+#~ msgid "{0} refused"
+#~ msgstr "被拒付 {0}"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:84
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:137
+#~ msgid "{0} segment"
+#~ msgstr "{0} 时间段"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:85
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:138
+#~ msgid "{0} segments"
+#~ msgstr "{0} 时间段"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:53
+#~ msgid "{0} time option"
+#~ msgstr "{0} 个时间选项"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:54
+#~ msgid "{0} time options"
+#~ msgstr "{0} 个时间选项"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:82
+#~ msgid "{0}–{1} courts"
+#~ msgstr "{0}–{1} 场地"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:344
+#~ msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/pages/PkEventPage.re.mjs:380
+#~ msgid "{cancelTimeLeft} left to cancel"
+#~ msgstr "还剩 {cancelTimeLeft} 可取消"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:
+#~ msgid "{count, plural, one {{0}} other {{1}}}"
+#~ msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:332
+#: src/components/molecules/PlayIntentRow.re.mjs:629
+#~ msgid "{demandCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{demandCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/PkEventRow.re.mjs:165
+#: src/components/organisms/PkEventRow.re.mjs:236
+#~ msgid "{filled, plural, one {{0}} other {{1}}}"
+#~ msgstr "{filled, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:200
+#~ msgid "{first} + {0} more"
+#~ msgstr "{first} + 另 {0} 位"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:151
+#~ msgid "{groupCourtsPhrase} at {groupLocationsPhrase}"
+#~ msgstr "{groupLocationsPhrase} 的 {groupCourtsPhrase}"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:135
+#~ msgid "{groupLocations, plural, one {{0}} other {{1}}}"
+#~ msgstr "{groupLocations, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:52
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:285
+#~ msgid "{hs}h"
+#~ msgstr "{hs}小时"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:54
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:287
+#~ msgid "{hs}h {ms}m"
+#~ msgstr "{hs}小时 {ms}分钟"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+#~ msgid ""
+#~ "{joined} of {size5} players so far. Members who join the queue are added "
+#~ "to your game until it's full."
+#~ msgstr ""
+#~ "目前已有 {joined}/{size5} 名球员。加入排队的成员会被安排进你的比赛，直到人"
+#~ "数满员。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+#~ msgid "{joined}/{size5} players"
+#~ msgstr "{joined}/{size5} 名球员"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:105
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:215
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:65
+#~ msgid "{locationCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{locationCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/PkEventMessages.re.mjs:338
+#~ msgid "{messageCountStr} messages · {totalCountStr} updates"
+#~ msgstr "{messageCountStr} 条消息 · {totalCountStr} 条动态"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:79
+#~ msgid "{minCourts, plural, one {{0}} other {{1}}}"
+#~ msgstr "{minCourts, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:50
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:283
+#~ msgid "{ms}m"
+#~ msgstr "{ms}分钟"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:44
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:92
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:207
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:53
+#~ msgid "{n} indoor"
+#~ msgstr "{n}个室内场地"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:46
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:94
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:209
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:55
+#~ msgid "{n} outdoor"
+#~ msgstr "{n}个室外场地"
+
+#: src/components/organisms/RsvpOptions.re.mjs:383
+#~ msgid ""
+#~ "{name} paid {paid}. Refund it and remove them from the event, or keep the "
+#~ "payment and cancel their RSVP without a refund."
+#~ msgstr ""
+#~ "{name} 已支付 {paid}。可以退款并将其从活动中移除，或保留付款并取消其报名"
+#~ "（不退款）。"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:101
+#~ msgid "{openingCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:669
+#~ msgid "{position} in queue"
+#~ msgstr "队列第 {position} 位"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:174
+#~ msgid "{segLocations, plural, one {{0}} other {{1}}}"
+#~ msgstr "{segLocations, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:61
+#~ msgid "{segmentCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{segmentCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+#~ msgid "{slotCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:53
+#~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
+#~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
+
+#: src/components/shared/EventsListView.re.mjs:164
+#~ msgid "{totalEvents, plural, one {{0}} other {{1}}}"
+#~ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
+
+#: src/components/pkuru/PkEventsList.re.mjs:104
+#~ msgid "{totalHiddenCount, plural, one {event} other {events}}"
+#~ msgstr "{totalHiddenCount, plural, one {个活动} other {个活动}}"
+
+#: src/components/shared/EventsListView.re.mjs:199
+#~ msgid "← previous"
+#~ msgstr "← 上一页"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1088
+#~ msgid "♂/♀ SKILL"
+#~ msgstr "♂/♀ 技术"
+
+#: src/components/molecules/EventBookings.re.mjs:54
+#~ msgid "1 court reservation"
+#~ msgstr "1 个场地预订"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:508
+#~ msgid "A card is required to hold your spot"
+#~ msgstr "需绑定银行卡以保留名额"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:980
+#~ msgid ""
+#~ "A declined card is retried only if its player has saved a new one; a "
+#~ "payment waiting on its player's bank is skipped."
+#~ msgstr ""
+#~ "被拒付的银行卡仅在其持卡球员保存了新卡后才会重试；等待球员银行处理的付款将"
+#~ "被跳过。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
+#~ msgid ""
+#~ "A good availability match for {eventTitle}. Invite them now to reserve a "
+#~ "place in the event conversation."
+#~ msgstr ""
+#~ "{eventTitle} 的可用时间非常匹配。立即邀请他们以预留活动对话中的位置。"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:78
+#~ msgid "A message is required"
+#~ msgstr "请填写留言"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid ""
+#~ "A small hold will be placed on your card and fully refunded after the "
+#~ "event."
+#~ msgstr "您的银行卡将被临时预授权扣款，活动结束后全额退还。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:164
+#~ msgid "A spot opened. Accepting it for you…"
+#~ msgstr "有名额空出，正在为您接受…"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:401
+#~ msgid "About"
+#~ msgstr "关于"
+
+#: src/components/organisms/PkEventMessages.re.mjs:333
+#~ msgid "Activity"
+#~ msgstr "活动"
+
+#: src/components/organisms/PkEventMessages.re.mjs:467
+#~ msgid "Add a message..."
+#~ msgstr "添加消息..."
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:129
+#~ msgid "Add a personal note — they'll see this in their invite."
+#~ msgstr "添加一条个人留言——对方会在邀请中看到。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+#~ msgid ""
+#~ "Add a time to your availability to be matched with them. You keep your "
+#~ "place."
+#~ msgstr "在你的可打球时间中添加一个时段，即可与他们匹配。你的排队位置不变。"
+
+#: src/components/pages/PkEventPage.re.mjs:774
+#~ msgid "Add details participants should know before arriving"
+#~ msgstr "添加参与者到场前需要了解的详情"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:887
+#~ msgid "Add player"
+#~ msgstr "添加球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Add time"
+#~ msgstr "添加时间"
+
+#: src/components/organisms/PkEventsList.re.mjs:243
+#~ msgid "Add to {0}"
+#~ msgstr "添加到{0}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+#~ msgid ""
+#~ "Add up to two club members. You'll be put in the same game; they're told, "
+#~ "and can leave."
+#~ msgstr ""
+#~ "最多可添加两位俱乐部成员，你们会被安排在同一场比赛；他们会收到通知，也可以"
+#~ "退出。"
+
+#: src/components/molecules/LevelPicker.re.mjs:42
+#: src/components/molecules/SkillDistributionChart.re.mjs:41
+#~ msgid "Advanced"
+#~ msgstr "高级"
+
+#: src/components/atoms/EventTag.re.mjs:38
+#~ msgid "Advanced players"
+#~ msgstr "高级球员"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1159
+#~ msgid "All day"
+#~ msgstr "全天"
+
+#: src/components/atoms/LevelTagPills.re.mjs:57
+#: src/components/pages/PkEventPage.re.mjs:354
+#: src/components/molecules/EventFiltersToolbar.re.mjs:71
+#~ msgid "All levels"
+#~ msgstr "所有级别"
+
+#: src/components/molecules/EventUnmerge.re.mjs:39
+#~ msgid ""
+#~ "An event just like one of the originals has been made since. Cancel it "
+#~ "first, then undo the merge."
+#~ msgstr "之后已创建了一个与原活动相同的活动。请先取消它，再撤销合并。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+#~ msgid ""
+#~ "An event was created for your game, at a time all four of you can play."
+#~ msgstr "已按你们四人都能打球的时间为这场比赛创建活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1984
+#~ msgid ""
+#~ "An event was created for your game. If it has no time yet, agree on one "
+#~ "with the other players there."
+#~ msgstr "已为你的比赛创建活动。如果还没有时间，请在活动页与其他球员商定。"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:67
+#~ msgid "Any level"
+#~ msgstr "任意水平"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:242
+#~ msgid "Anything members should know: what to bring, who it's for…"
+#~ msgstr "想让成员知道的事：要带什么、适合哪些人…"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:249
+#~ msgid "Anytime"
+#~ msgstr "任意时间"
+
+#: src/components/molecules/AddToCalendar.re.mjs:22
+#~ msgid "Apple iCal"
+#~ msgstr "Apple iCal"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:150
+#~ msgid "APPROVE"
+#~ msgstr "批准"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:664
+#~ msgid "Approve {0}"
+#~ msgstr "批准 {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:269
+#~ msgid "Approve for {eventTitle}"
+#~ msgstr "为 {eventTitle} 批准"
+
+#: src/components/organisms/RsvpOptions.re.mjs:242
+#~ msgid "Approve RSVP"
+#~ msgstr "批准报名"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:611
+#~ msgid "Approved players have moved into the confirmed list."
+#~ msgstr "已批准的选手已移至确认列表。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:461
+#~ msgid "Are you sure you want to remove this person from the event?"
+#~ msgstr "您确定要将这个人从活动中移除吗？"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:436
+#~ msgid "At {venue} now"
+#~ msgstr "现在在 {venue}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:162
+#: src/components/organisms/StripePaymentEmbed.tsx:92
+#~ msgid "Authorize deposit"
+#~ msgstr "授权押金"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:192
+#~ msgid "Auto-join is on: waiting for a spot to open."
+#~ msgstr "自动加入已开启：正在等待名额空出。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:148
+#~ msgid "Auto-join stopped: Picklr no longer lists this session."
+#~ msgstr "自动加入已停止：Picklr 已不再列出此场次。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:140
+#~ msgid ""
+#~ "Auto-join stopped: PlayByPoint didn't accept your password. Link your "
+#~ "account again in settings."
+#~ msgstr ""
+#~ "自动加入已停止：PlayByPoint 未接受您的密码。请在设置中重新关联账号。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:142
+#~ msgid ""
+#~ "Auto-join stopped: this session isn't free with your membership, and auto-"
+#~ "join only takes free spots."
+#~ msgstr ""
+#~ "自动加入已停止：此场次在您的会员方案下并非免费，自动加入只接受免费名额。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:144
+#~ msgid ""
+#~ "Auto-join stopped: you're no longer on this session's waitlist on Picklr."
+#~ msgstr "自动加入已停止：您已不在 Picklr 此场次的候补名单中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:150
+#~ msgid "Auto-join stopped."
+#~ msgstr "自动加入已停止。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:221
+#~ msgid "Availability not shared for this day"
+#~ msgstr "当天未共享空闲时间"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:319
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:380
+#~ msgid "Available"
+#~ msgstr "可用"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:229
+#~ msgid "Available at other hours that day"
+#~ msgstr "当天其他时段有空"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:213
+#~ msgid "Available for the full event"
+#~ msgstr "全程可参加"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:639
+#~ msgid "Back to event"
+#~ msgstr "返回活动"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:590
+#~ msgid "balanced"
+#~ msgstr "平衡"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:384
+#~ msgid "Based on recorded play"
+#~ msgstr "基于记录的比赛"
+
+#: src/components/molecules/LevelPicker.re.mjs:27
+#: src/components/molecules/SkillDistributionChart.re.mjs:29
+#~ msgid "Beginner"
+#~ msgstr "初级"
+
+#: src/components/organisms/ProfileModal.re.mjs:550
+#~ msgid "Biography"
+#~ msgstr "个人简介"
+
+#: src/components/organisms/ProfileModal.re.mjs:120
+#~ msgid "Biography is required"
+#~ msgstr "简介为必填项"
+
+#: src/components/molecules/EventBookings.re.mjs:229
+#~ msgid ""
+#~ "Booked a court for this event? Forward its reservation email to this "
+#~ "address from your own email, and the court is added here with you as its "
+#~ "booker."
+#~ msgstr ""
+#~ "已为这个活动预订场地了吗？从自己的邮箱将预订确认邮件转发到此地址，场地就会"
+#~ "以你为预订人添加到这里。"
+
+#: src/components/molecules/EventBookings.re.mjs:131
+#~ msgid "booked by"
+#~ msgstr "预订人"
+
+#: src/components/pages/PkEventPage.re.mjs:273
+#~ msgid "Booked on {0}"
+#~ msgstr "通过 {0} 预订"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Booking"
+#~ msgstr "预订"
+
+#: src/components/molecules/EventBookings.re.mjs:
+#~ msgid "Bookings"
+#~ msgstr "预订"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:210
+#~ msgid "Can notify again:"
+#~ msgstr "可再次通知："
+
+#: src/components/molecules/ConfirmDialog.re.mjs:33
+#: src/components/organisms/DeclineInviteDialog.re.mjs:128
+#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/InviteMessageComposer.re.mjs:162
+#: src/components/molecules/EditableInline.re.mjs:53
+#: src/components/molecules/EditableSection.re.mjs:88
+#: src/components/organisms/ClubNotifyButton.re.mjs:269
+#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/StripePaymentEmbed.re.mjs:125
+#: src/components/molecules/PlayIntentRow.re.mjs:390
+#~ msgid "Cancel"
+#~ msgstr "取消"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:434
+#~ msgid "Cancel editing availability"
+#~ msgstr "取消编辑可用时间"
+
+#: src/components/pages/PkEventPage.re.mjs:1219
+#~ msgid "cancel event"
+#~ msgstr "取消活动"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:115
+#~ msgid "Cancel invite"
+#~ msgstr "取消邀请"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:465
+#~ msgid "Cancel RSVP"
+#~ msgstr "取消报名"
+
+#: src/components/organisms/PkEventRow.re.mjs:740
+#~ msgid "Canceled"
+#~ msgstr "已取消"
+
+#: src/components/pages/PkEventPage.re.mjs:399
+#~ msgid "CANCELED"
+#~ msgstr "已取消"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:633
+#: src/components/organisms/EventStickyFooter.re.mjs:771
+#~ msgid "Cancellation deadline"
+#~ msgstr "取消截止时间"
+
+#: src/components/pages/PkEventPage.re.mjs:379
+#~ msgid "Cancellation deadline passed"
+#~ msgstr "取消截止时间已过"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:779
+#~ msgid "Cancellation deadline passed."
+#~ msgstr "取消截止日期已过。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:646
+#~ msgid ""
+#~ "Cancellation deadline passed. Contact the organizer on this page to "
+#~ "cancel."
+#~ msgstr "取消截止日期已过。请在此页面联系组织者取消。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:644
+#~ msgid ""
+#~ "Cancellation deadline passed. You joined just now, so you can still leave "
+#~ "for {minutes} min."
+#~ msgstr "取消截止时间已过。你刚刚加入，因此仍可在 {minutes} 分钟内退出。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:465
+#~ msgid "Cancelling..."
+#~ msgstr "取消中..."
+
+#: src/components/pages/PkEventPage.re.mjs:1183
+#~ msgid "Cannot access variable \\\"title\\\""
+#~ msgstr "无法访问变量 \\\"title\\\""
+
+#: src/components/organisms/RsvpOptions.re.mjs:274
+#~ msgid "Capture payment"
+#~ msgstr "收取付款"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:97
+#~ msgid "Card on file"
+#~ msgstr "已绑定银行卡"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:93
+#~ msgid "Card on file (platform account)"
+#~ msgstr "已绑定银行卡（平台账户）"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:413
+#~ msgid ""
+#~ "Card on file: {cardLabel}. Nothing is charged now — the organizer charges "
+#~ "the fee after the event."
+#~ msgstr ""
+#~ "已保存的银行卡：{cardLabel}。现在不会扣款——活动结束后由组织者收取费用。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:457
+#~ msgid ""
+#~ "Card on file: {cardLabel}. Nothing is charged now: the organizer charges "
+#~ "{unpaidFee} after the event."
+#~ msgstr ""
+#~ "已绑定卡：{cardLabel}。现在不会扣款：主办方将在活动结束后收取 "
+#~ "{unpaidFee}。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:454
+#~ msgid "Card required to confirm your spot"
+#~ msgstr "需绑定银行卡以确认您的名额"
+
+#: src/components/molecules/LocationFilter.re.mjs:56
+#~ msgid "Change"
+#~ msgstr "更改"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:657
+#~ msgid "Change times"
+#~ msgstr "更改时间"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:834
+#~ msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
+#~ msgstr "对 {cardCount} 张已保存的银行卡扣款，共计 {chargeAmountLabel}？"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:831
+#~ msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
+#~ msgstr "对 1 张已保存的银行卡扣款，共计 {chargeAmountLabel}？"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:899
+#: src/components/organisms/PkRSVPSection.re.mjs:975
+#~ msgid "Charge all payments"
+#~ msgstr "扣取全部款项"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:80
+#~ msgid "Charge failed"
+#~ msgstr "扣款失败"
+
+#: src/components/organisms/RsvpOptions.re.mjs:295
+#~ msgid "Charge payment"
+#~ msgstr "收取款项"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:813
+#~ msgid "Charging…"
+#~ msgstr "扣款中…"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:287
+#~ msgid "Choose a segment up to four hours to plan this time."
+#~ msgstr "选择最长四小时的时间段来规划此时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1285
+#~ msgid "Choose a time"
+#~ msgstr "选择时间"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:796
+#: src/components/organisms/EventStickyFooter.re.mjs:941
+#~ msgid "Claim spot"
+#~ msgstr "报名参加"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:792
+#~ msgid "Claim spot · {0}"
+#~ msgstr "占位 · {0}"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:103
+#~ msgid "Clear"
+#~ msgstr "清除"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
+#~ msgid "Clear preview"
+#~ msgstr "清除预览"
+
+#: src/components/molecules/EditableSection.re.mjs:51
+#~ msgid "Click to edit"
+#~ msgstr "点击编辑"
+
+#: src/components/organisms/ProfileModal.re.mjs:483
+#~ msgid "Close profile form"
+#~ msgstr "关闭个人资料表单"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:582
+#~ msgid "Close request review"
+#~ msgstr "关闭请求审核"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:582
+#~ msgid "Close swipe invitations"
+#~ msgstr "关闭滑动邀请"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:201
+#~ msgid "Club last notified:"
+#~ msgstr "上次通知俱乐部："
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+#~ msgid "Club matchmaking"
+#~ msgstr "俱乐部匹配"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:229
+#~ msgid ""
+#~ "Club members who aren't on this event yet will get a notification about "
+#~ "it, by push or email. You can do this once every three days."
+#~ msgstr ""
+#~ "尚未加入此活动的俱乐部成员将通过推送或电子邮件收到通知。每三天可通知一次。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1424
+#~ msgid "Club rating"
+#~ msgstr "俱乐部评分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+#~ msgid "Club rating · prefers DUPR"
+#~ msgstr "俱乐部评分 · 优先 DUPR"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:120
+#~ msgid "Combined with {count} other events"
+#~ msgstr "已与另外 {count} 个活动合并"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:120
+#~ msgid "Combined with another event"
+#~ msgstr "已与另一个活动合并"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:39
+#~ msgid "Come play with us!"
+#~ msgstr "一起来打球吧！"
+
+#: src/components/molecules/LevelPicker.re.mjs:22
+#~ msgid "Complete Beginner"
+#~ msgstr "完全初学者"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:196
+#~ msgid "Complete payment"
+#~ msgstr "完成付款"
+
+#: src/components/organisms/ProfileModal.re.mjs:467
+#~ msgid "Complete your player profile"
+#~ msgstr "完善您的球员档案"
+
+#: src/components/organisms/ProfileModal.re.mjs:335
+#~ msgid "Complete your profile"
+#~ msgstr "完善个人资料"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr "请先完善个人资料，再保存时间以查找有球员和主办方的球场。"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个人资料。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
+#~ msgid "Computed rating"
+#~ msgstr "计算评级"
+
+#: src/components/molecules/ConfirmDialog.re.mjs:41
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
+#~ msgid "Confirm"
+#~ msgstr "确认"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:488
+#: src/components/organisms/EventLocationAvailability.re.mjs:530
+#~ msgid "Confirm move"
+#~ msgstr "确认移动"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#~ msgid "Confirm payment"
+#~ msgstr "确认付款"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:347
+#~ msgid "Confirm your payment"
+#~ msgstr "确认你的付款"
+
+#: src/components/molecules/EventBookings.re.mjs:94
+#~ msgid "Confirmed"
+#~ msgstr "已确认"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1175
+#~ msgid "Confirmed · {0}"
+#~ msgstr "已确认 · {0}"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
+#~ msgid "Continuous availability"
+#~ msgstr "连续可用性"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:128
+#~ msgid "Continuous court availability"
+#~ msgstr "连续场地可用性"
+
+#: src/components/molecules/EventBookings.re.mjs:255
+#: src/components/pages/PkEventPage.re.mjs:478
+#~ msgid "Copied!"
+#~ msgstr "已复制！"
+
+#: src/components/pages/PkEventPage.re.mjs:1203
+#~ msgid "copy event"
+#~ msgstr "复制赛事"
+
+#: src/components/molecules/EventBookings.re.mjs:247
+#~ msgid "Copy the forwarding address"
+#~ msgstr "复制转发地址"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:73
+#~ msgid "Could not save your card"
+#~ msgstr "无法保存您的银行卡"
+
+#: src/components/organisms/ProfileModal.re.mjs:263
+#: src/components/organisms/ProfileModal.re.mjs:272
+#: src/components/organisms/ProfileModal.re.mjs:313
+#: src/components/organisms/ProfileModal.re.mjs:319
+#~ msgid "Could not save your profile. Please try again."
+#~ msgstr "无法保存您的个人资料，请重试。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:180
+#: src/components/organisms/DuprConnectCard.re.mjs:264
+#: src/components/organisms/DuprConnectCard.re.mjs:301
+#~ msgid "Couldn't reach DUPR. Please try again in a moment."
+#~ msgstr "无法连接 DUPR，请稍后重试。"
+
+#: src/components/molecules/EventBookings.re.mjs:102
+#: src/components/organisms/PkRSVPSection.re.mjs:1484
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/organisms/PkEventsDayFeed.re.mjs:27
+#~ msgid "Court"
+#~ msgstr "场地"
+
+#: src/components/organisms/MatchCard.re.mjs:421
+#~ msgid "Court {0}"
+#~ msgstr "场地 {0}"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:52
+#~ msgid "Court {0} - Editing"
+#~ msgstr "场地 {0} - 编辑中"
+
+#: src/components/molecules/EventBookings.re.mjs:90
+#~ msgid "Court reservation"
+#~ msgstr "场地预订"
+
+#: src/components/molecules/EventBookings.re.mjs:90
+#~ msgid "Court reservations"
+#~ msgstr "场地预订"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:365
+#: src/components/pages/PkEventPage.re.mjs:896
+#~ msgid "Courts"
+#~ msgstr "场地"
+
+#: src/components/pages/PkEventPage.re.mjs:588
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:201
+#~ msgid "Courts available"
+#~ msgstr "可用场地"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:540
+#~ msgid "Courts available during your time"
+#~ msgstr "您时间段内可用的场地"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:470
+#~ msgid "Courts covering your complete time"
+#~ msgstr "覆盖您完整时间段的场地"
+
+#: src/components/organisms/RoundRobinDrawsPreview.re.mjs:196
+#~ msgid "Courts:"
+#~ msgstr "场地数："
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:141
+#~ msgid "Create event"
+#~ msgstr "创建赛事"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:557
+#~ msgid "Create one at mydupr.com or in the DUPR app"
+#~ msgstr "可在 mydupr.com 或 DUPR 应用中创建"
+
+#: src/components/molecules/LocationFilterControl.re.mjs:108
+#~ msgid "Current location is not supported by this browser."
+#~ msgstr "当前浏览器不支持定位功能。"
+
+#: src/components/pages/PkEventPage.re.mjs:410
+#~ msgid "Dallas Flash"
+#~ msgstr "达拉斯闪电"
+
+#: src/components/pages/PkEventPage.re.mjs:424
+#~ msgid "Dallas Flash Swag"
+#~ msgstr "达拉斯闪电周边"
+
+#: src/components/atoms/EventTag.re.mjs:125
+#~ msgid "Date to be confirmed"
+#~ msgstr "日期待定"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:333
+#~ msgid "Declared rating"
+#~ msgstr "自评等级"
+
+#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/EventStickyFooter.re.mjs:834
+#~ msgid "Decline"
+#~ msgstr "拒绝"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:113
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+#~ msgid "Decline invitation"
+#~ msgstr "拒绝邀请"
+
+#: src/components/organisms/PkEventRsvp.re.mjs:174
+#~ msgid "declined"
+#~ msgstr "已拒绝"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1535
+#~ msgid "Declined · {0}"
+#~ msgstr "已拒绝 · {0}"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:134
+#~ msgid "Declining..."
+#~ msgstr "正在拒绝…"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:63
+#: src/components/organisms/MatchCard.re.mjs:462
+#~ msgid "Delete match"
+#~ msgstr "删除比赛"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:67
+#: src/components/organisms/MatchCard.re.mjs:466
+#~ msgid "Delete this match?"
+#~ msgstr "删除这场比赛？"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:180
+#~ msgid "Deposit required to confirm your spot"
+#~ msgstr "需支付定金以确认您的名额"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:526
+#~ msgid "Disconnect DUPR"
+#~ msgstr "解除 DUPR 关联"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:577
+#~ msgid "Disconnect DUPR?"
+#~ msgstr "解除 DUPR 关联？"
+
+#: src/components/organisms/ProfileModal.re.mjs:500
+#~ msgid "Display name"
+#~ msgstr "显示名称"
+
+#: src/components/organisms/ProfileModal.re.mjs:112
+#~ msgid "Display name is required"
+#~ msgstr "请输入显示名称"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:554
+#~ msgid "Don't have a DUPR account?"
+#~ msgstr "还没有 DUPR 账号？"
+
+#: src/components/molecules/LocationFilter.re.mjs:56
+#~ msgid "Done"
+#~ msgstr "完成"
+
+#: src/components/pages/PkEventPage.re.mjs:1237
+#~ msgid "Done editing"
+#~ msgstr "编辑完成"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:55
+#~ msgid "doubles"
+#~ msgstr "双打"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:425
+#~ msgid "Drag or resize within"
+#~ msgstr "在范围内拖动或调整大小"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1062
+#: src/components/organisms/PkRSVPSection.re.mjs:1079
+#: src/components/organisms/DuprConnectCard.re.mjs:505
+#~ msgid "DUPR"
+#~ msgstr "DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:190
+#~ msgid "DUPR couldn't complete the sign-in."
+#~ msgstr "DUPR 无法完成登录。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/PkRSVPSection.re.mjs:308
+#~ msgid ""
+#~ "DUPR couldn't confirm this player just now, so they can't join a DUPR "
+#~ "event yet."
+#~ msgstr "DUPR 目前无法确认这位球员，因此暂时无法参加 DUPR 活动。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:81
+#~ msgid ""
+#~ "DUPR didn't confirm your account just now. Try again in a moment, or "
+#~ "reconnect DUPR in your settings."
+#~ msgstr "DUPR 目前无法确认你的账号。请稍后再试，或在设置中重新关联 DUPR。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:101
+#~ msgid "DUPR has restricted your account"
+#~ msgstr "DUPR 已限制你的账号"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:104
+#~ msgid ""
+#~ "DUPR has restricted your account from rated play, so you can't join DUPR "
+#~ "events. Contact DUPR support for help."
+#~ msgstr ""
+#~ "DUPR 已限制你的账号参加计分比赛，因此你无法参加 DUPR 活动。如需帮助，请联"
+#~ "系 DUPR 客服。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:369
+#~ msgid ""
+#~ "DUPR hasn't confirmed this account in the last day. It's checked again "
+#~ "when you join a DUPR event."
+#~ msgstr "DUPR 在过去一天内未确认此账号。参加 DUPR 活动时会再次确认。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:392
+#~ msgid "DUPR ID"
+#~ msgstr "DUPR ID"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:201
+#~ msgid "DUPR level key"
+#~ msgstr "DUPR 等级说明"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:176
+#: src/components/organisms/DuprConnectCard.re.mjs:569
+#~ msgid "DUPR linking isn't available right now."
+#~ msgstr "DUPR 关联暂时不可用。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:465
+#~ msgid "DUPR login"
+#~ msgstr "DUPR 登录"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:186
+#~ msgid ""
+#~ "DUPR needs you to finish setting up your account before it can be linked. "
+#~ "Follow the steps in the DUPR panel, then sign in again."
+#~ msgstr ""
+#~ "在关联之前，DUPR 需要您先完成账户设置。请按照 DUPR 面板中的步骤操作，然后"
+#~ "重新登录。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:363
+#~ msgid ""
+#~ "DUPR restricts this account from rated play, so it can't join DUPR events."
+#~ msgstr "DUPR 已限制此账号参加计分比赛，因此无法参加 DUPR 活动。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+#~ msgid ""
+#~ "DUPR restricts this player from rated play, so they can't join a DUPR "
+#~ "event."
+#~ msgstr "DUPR 已限制这位球员参加计分比赛，因此无法参加 DUPR 活动。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:87
+#~ msgid "DUPR settings"
+#~ msgstr "DUPR 设置"
+
+#: src/components/molecules/EditableInline.re.mjs:28
+#: src/components/molecules/EditableSection.re.mjs:41
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:380
+#~ msgid "Edit"
+#~ msgstr "编辑"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:912
+#~ msgid "Edit capacity"
+#~ msgstr "编辑容量"
+
+#: src/components/pages/PkEventPage.re.mjs:1196
+#~ msgid "edit event"
+#~ msgstr "编辑活动"
+
+#: src/components/pages/PkEventPage.re.mjs:425
+#~ msgid "Edit event title"
+#~ msgstr "编辑活动标题"
+
+#: src/components/pages/PkEventPage.re.mjs:1237
+#~ msgid "Edit in place"
+#~ msgstr "就地编辑"
+
+#: src/components/pages/PkEventPage.re.mjs:530
+#~ msgid "Edit level"
+#~ msgstr "编辑水平"
+
+#: src/components/organisms/MatchCard.re.mjs:475
+#~ msgid "Edit match"
+#~ msgstr "编辑比赛"
+
+#: src/components/pages/PkEventPage.re.mjs:778
+#~ msgid "Edit notes from the host"
+#~ msgstr "编辑主办方备注"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:376
+#~ msgid "Edit time"
+#~ msgstr "编辑时间"
+
+#: src/components/pages/PkEventPage.re.mjs:1109
+#~ msgid "Editable fields are highlighted below. Click one to edit it."
+#~ msgstr "可编辑字段已在下方高亮显示。点击即可编辑。"
+
+#: src/components/pages/PkEventPage.re.mjs:1253
+#~ msgid "Editable fields are highlighted. Click one to edit it."
+#~ msgstr "可编辑字段已高亮显示。点击即可编辑。"
+
+#: src/components/molecules/EditableSection.re.mjs:73
+#~ msgid "Editing"
+#~ msgstr "编辑中"
+
+#: src/components/organisms/ProfileModal.re.mjs:387
+#~ msgid "Email address"
+#~ msgstr "电子邮件地址"
+
+#: src/components/organisms/ProfileModal.re.mjs:304
+#~ msgid ""
+#~ "Email address is unavailable. Please use a different email or login with "
+#~ "the email you are trying to use here."
+#~ msgstr ""
+#~ "此电子邮件地址不可用。请使用其他电子邮件地址，或使用您在此处尝试使用的电子"
+#~ "邮件地址登录。"
+
+#: src/components/organisms/ProfileModal.re.mjs:303
+#~ msgid "Email cannot be changed"
+#~ msgstr "电子邮件不能更改"
+
+#: src/components/organisms/ProfileModal.re.mjs:115
+#~ msgid "Email is required"
+#~ msgstr "请输入电子邮件"
+
+#: src/components/organisms/ScoreModal.re.mjs:114
+#~ msgid "Enter Match Score"
+#~ msgstr "输入比赛比分"
+
+#: src/components/organisms/ScoreModal.re.mjs:259
+#~ msgid "Equal scores — this will be recorded as a draw"
+#~ msgstr "比分相同 — 将记录为平局"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#~ msgid "Evaluating pending requests…"
+#~ msgstr "正在评估待处理请求…"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:586
+#: src/components/organisms/PkRSVPSection.re.mjs:680
+#~ msgid "even"
+#~ msgstr "均衡"
+
+#: src/components/shared/EventsListView.re.mjs:165
+#: src/components/organisms/PkEventsList.re.mjs:239
+#~ msgid "event"
+#~ msgstr "活动"
+
+#: src/components/organisms/PkEventMessages.re.mjs:333
+#: src/components/organisms/PkEventMessages.re.mjs:470
+#~ msgid "Event chat"
+#~ msgstr "活动聊天"
+
+#: src/components/molecules/LocationFilter.re.mjs:174
+#~ msgid "Event filters"
+#~ msgstr "活动筛选"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:61
+#~ msgid "Event level"
+#~ msgstr "活动水平"
+
+#: src/components/pages/PkEventPage.re.mjs:1666
+#~ msgid "Event not found"
+#~ msgstr "找不到活动"
+
+#: src/components/atoms/EventTag.re.mjs:68
+#~ msgid "Event tag: {tag}"
+#~ msgstr "活动标签：{tag}"
+
+#: src/components/pages/PkEventPage.re.mjs:433
+#~ msgid "Event title"
+#~ msgstr "活动标题"
+
+#: src/components/organisms/PkEventMessages.re.mjs:218
+#~ msgid "Event updated"
+#~ msgstr "活动已更新"
+
+#: src/components/shared/EventsListView.re.mjs:166
+#: src/components/organisms/PkEventsList.re.mjs:240
+#~ msgid "events"
+#~ msgstr "活动"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:196
+#~ msgid "Every member is already on this event, so nobody was notified."
+#~ msgstr "所有成员都已在此活动中，因此没有通知任何人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:260
+#~ msgid "Everyone in your party must be a member of this club."
+#~ msgstr "队伍中的每个人都必须是本俱乐部成员。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
+#~ msgid "Everyone reviewed"
+#~ msgstr "已全部查看"
+
+#: src/components/organisms/PkEventRow.re.mjs:147
+#: src/components/organisms/EventStickyFooter.re.mjs:265
+#~ msgid "External event"
+#~ msgstr "外部活动"
+
+#: src/components/organisms/ProfileModal.re.mjs:524
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:137
+#~ msgid "Female"
+#~ msgstr "女性"
+
+#: src/components/molecules/LocationFilter.re.mjs:110
+#~ msgid "Filter by location"
+#~ msgstr "按地点筛选"
+
+#: src/components/shared/EventsListView.re.mjs:140
+#~ msgid "Filtered by date"
+#~ msgstr "按日期筛选"
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#, fuzzy
+#~ msgid "Find a game at this venue"
+#~ msgstr "查找场馆"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+#~ msgid "For a court you've booked, or whenever you're free."
+#~ msgstr "用于你已预订的球场，或你有空的任何时间。"
+
+#: src/components/organisms/ProfileModal.re.mjs:363
+#~ msgid "For event updates and notifications"
+#~ msgstr "用于活动更新和通知"
+
+#: src/components/organisms/ProfileModal.re.mjs:380
+#~ msgid ""
+#~ "For event updates and notifications. We'll email you a link to confirm it."
+#~ msgstr "用于活动更新和通知。我们会发送确认链接给您。"
+
+#: src/components/pages/PkEventPage.re.mjs:499
+#~ msgid "Free"
+#~ msgstr "免费"
+
+#: src/components/organisms/PkEventsList.re.mjs:444
+#~ msgid "Friday"
+#~ msgstr "星期五"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:470
+#~ msgid "Full slot"
+#~ msgstr "时段已满"
+
+#: src/components/organisms/ProfileModal.re.mjs:514
+#~ msgid "Gender"
+#~ msgstr "性别"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:138
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:139
+#~ msgid "Gender not provided"
+#~ msgstr "未提供性别"
+
+#: src/components/molecules/AddToCalendar.re.mjs:27
+#~ msgid "Google Calendar"
+#~ msgstr "谷歌日历"
+
+#: src/components/pages/PkEventPage.re.mjs:590
+#~ msgid "Hide location details"
+#~ msgstr "隐藏地点详情"
+
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:133
+#~ msgid "Hide slots"
+#~ msgstr "隐藏时段"
+
+#: src/components/atoms/EventTag.re.mjs:40
+#~ msgid "Highly skilled players"
+#~ msgstr "高技能球员"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:432
+#: src/components/pages/PkEventPage.re.mjs:691
+#~ msgid "Host"
+#~ msgstr "主持人"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:556
+#~ msgid "Host an event at this time"
+#~ msgstr "在此时间举办活动"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:553
+#~ msgid "Host event"
+#~ msgstr "举办活动"
+
+#: src/components/pages/PkEventPage.re.mjs:377
+#~ msgid "Hosted by"
+#~ msgstr "主办方"
+
+#: src/components/organisms/ProfileModal.re.mjs:503
+#~ msgid "How other players will see you"
+#~ msgstr "其他球员看到您的方式"
+
+#: src/components/pages/PkEventPage.re.mjs:366
+#: src/components/pages/PkEventPage.re.mjs:368
+#~ msgid "hr"
+#~ msgstr "小时"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:472
+#~ msgid ""
+#~ "If you have paid another way, the organizer can approve your request "
+#~ "manually."
+#~ msgstr "如果你已通过其他方式付款，主办方可手动批准你的申请。"
+
+#: src/components/molecules/LevelPicker.re.mjs:32
+#: src/components/molecules/SkillDistributionChart.re.mjs:35
+#~ msgid "Intermediate"
+#~ msgstr "中级"
+
+#: src/components/molecules/LevelPicker.re.mjs:37
+#~ msgid "Intermediate+"
+#~ msgstr "中级+"
+
+#: src/components/organisms/EventInvites.re.mjs:556
+#~ msgid "invite"
+#~ msgstr "邀请"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:150
+#~ msgid "INVITE"
+#~ msgstr "邀请"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:99
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:664
+#~ msgid "Invite {0}"
+#~ msgstr "邀请 {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:584
+#~ msgid "Invite players"
+#~ msgstr "邀请球员"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:332
+#~ msgid "Invite to {0}"
+#~ msgstr "邀请至 {0}"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:269
+#~ msgid "Invite to {eventTitle}"
+#~ msgstr "邀请至 {eventTitle}"
+
+#: src/components/organisms/PkEventRow.re.mjs:317
+#~ msgid "Invited"
+#~ msgstr "已邀请"
+
+#: src/components/organisms/EventInvites.re.mjs:645
+#~ msgid "Invited and potential players"
+#~ msgstr "已邀请及潜在球员"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:611
+#~ msgid "Invited players have moved into the event's invited list."
+#~ msgstr "受邀玩家已移至活动的邀请列表。"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.tsx:181
+#~ msgid "Invited players have moved into the event’s invited list."
+#~ msgstr "受邀球员已移至活动的邀请列表。"
+
+#: src/components/organisms/EventInvites.re.mjs:495
+#~ msgid "Invites · {0}"
+#~ msgstr "邀请 · {0}"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+#~ msgid ""
+#~ "It is saved now, not charged: the organizer charges {amountLabel} after "
+#~ "the event."
+#~ msgstr "现在仅保存，不会扣款：主办方将在活动结束后收取 {amountLabel}。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:202
+#~ msgid ""
+#~ "It is saved now, not charged: the organizer charges the fee after the "
+#~ "event."
+#~ msgstr "现在仅保存，不会扣款：主办方将在活动结束后收取费用。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1620
+#: src/components/organisms/PlayQueueCard.re.mjs:1622
+#: src/components/organisms/PlayQueueCard.re.mjs:1623
+#~ msgid "Its event is dated tomorrow until you agree on a time."
+#~ msgstr "活动日期暂定为明天，直到你们商定时间。"
+
+#: src/components/organisms/PkEventRow.re.mjs:615
+#~ msgid "Join"
+#~ msgstr "加入"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:195
+#~ msgid "Join on {externalSource}"
+#~ msgstr "在 {externalSource} 上加入"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:270
+#~ msgid "Join on {externalSource2}"
+#~ msgstr "在 {externalSource2} 上加入"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:
+#~ msgid "Join the queue"
+#~ msgstr "加入排队"
+
+#: src/components/organisms/PkEventMessages.re.mjs:338
+#~ msgid "Join this event to take part in the chat"
+#~ msgstr "加入此活动即可参与聊天"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:941
+#~ msgid "Join waitlist"
+#~ msgstr "加入候补名单"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:789
+#~ msgid "Join waitlist (#{0})"
+#~ msgstr "加入候补名单 (#{0})"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:484
+#~ msgid "Join with saved card"
+#~ msgstr "使用已保存的卡加入"
+
+#: src/components/organisms/PkEventRow.re.mjs:273
+#~ msgid "Joined"
+#~ msgstr "已加入"
+
+#: src/components/organisms/PkEventMessages.re.mjs:209
+#~ msgid "joined from waitlist"
+#~ msgstr "从等待列表加入"
+
+#: src/components/organisms/PkEventMessages.re.mjs:199
+#~ msgid "joined the event"
+#~ msgstr "加入了活动"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:152
+#~ msgid "KEEP"
+#~ msgstr "保留"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:652
+#~ msgid "Keep {0} pending"
+#~ msgstr "将 {0} 保留为待定"
+
+#: src/components/organisms/RsvpOptions.re.mjs:398
+#~ msgid "Keep payment"
+#~ msgstr "保留付款"
+
+#: src/components/organisms/ProfileModal.re.mjs:332
+#~ msgid "Keep your player profile accurate and useful to the community."
+#~ msgstr "保持您的球员档案准确，为社区提供有用信息。"
+
+#: src/components/organisms/MatchCard.re.mjs:442
+#~ msgid "Last Round"
+#~ msgstr "上一轮"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:346
+#~ msgid "Last synced"
+#~ msgstr "上次同步"
+
+#: src/components/organisms/PkEventRow.re.mjs:614
+#~ msgid "Leave"
+#~ msgstr "退出"
+
+#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#: src/components/organisms/EventStickyFooter.re.mjs:892
+#~ msgid "Leave event"
+#~ msgstr "退出活动"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:743
+#~ msgid "Leave waitlist"
+#~ msgstr "退出候补名单"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:742
+#~ msgid "Leaving..."
+#~ msgstr "离开中..."
+
+#: src/components/organisms/PkEventMessages.re.mjs:264
+#~ msgid "left the event"
+#~ msgstr "退出了活动"
+
+#: src/components/pages/PkEventPage.re.mjs:665
+#~ msgid "less"
+#~ msgstr "收起"
+
+#: src/components/organisms/ProfileModal.re.mjs:565
+#: src/components/pages/PkEventPage.re.mjs:542
+#~ msgid "Level"
+#~ msgstr "级别"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:766
+#: src/components/organisms/PkRSVPSection.re.mjs:787
+#~ msgid "LEVEL RESTRICTION"
+#~ msgstr "级别限制"
+
+#: src/components/pages/PkEventPage.re.mjs:547
+#~ msgid "Level: {levelNames}"
+#~ msgstr "水平：{levelNames}"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:270
+#~ msgid "Link PlayByPoint"
+#~ msgstr "关联 PlayByPoint"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:406
+#~ msgid ""
+#~ "Link your DUPR account to use your verified DUPR rating here. While it's "
+#~ "linked, it replaces your self-rating."
+#~ msgstr ""
+#~ "关联你的 DUPR 账号，即可在此使用已验证的 DUPR 评级。关联期间将替代你的自评"
+#~ "分。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:267
+#~ msgid ""
+#~ "Link your Picklr account to have pkuru accept a spot for you when one "
+#~ "opens."
+#~ msgstr "关联您的 Picklr 账号，名额空出时 pkuru 就能为您接受。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:307
+#~ msgid "Linked"
+#~ msgstr "已关联"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:312
+#~ msgid "Linking"
+#~ msgstr "关联中"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:435
+#~ msgid "Linking your account…"
+#~ msgstr "正在关联账号…"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:460
+#~ msgid "Loading DUPR…"
+#~ msgstr "正在加载 DUPR…"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1184
+#~ msgid "Loading members..."
+#~ msgstr "正在加载成员..."
+
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:366
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:486
+#: src/components/organisms/EventStickyFooter.re.mjs:529
+#~ msgid "Loading..."
+#~ msgstr "加载中..."
+
+#: src/components/molecules/LocationFilter.re.mjs:127
+#~ msgid "Locating…"
+#~ msgstr "定位中…"
+
+#: src/components/pages/PkEventPage.re.mjs:620
+#: src/components/molecules/LocationFilter.re.mjs:80
+#~ msgid "Location"
+#~ msgstr "地点"
+
+#: src/components/molecules/LocationFilterControl.re.mjs:104
+#~ msgid "Location access was denied. Allow access or choose a venue."
+#~ msgstr "位置访问被拒绝，请允许访问或选择场馆。"
+
+#: src/components/pages/PkLocationPage.re.mjs:118
+#~ msgid "Location not found"
+#~ msgstr "找不到地点"
+
+#: src/components/molecules/LocationFilter.re.mjs:46
+#~ msgid "Location:"
+#~ msgstr "地点："
+
+#: src/components/organisms/DuprConnectCard.re.mjs:450
+#: src/components/organisms/DuprConnectCard.re.mjs:540
+#~ msgid "Log in with DUPR"
+#~ msgstr "使用 DUPR 登录"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:491
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
+#~ msgid "Long opening"
+#~ msgstr "长时段空档"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
+#~ msgid "Losing Team (Team {0})"
+#~ msgstr "输球队（队伍 {0}）"
+
+#: src/components/atoms/EventTag.re.mjs:34
+#~ msgid "Lower intermediate and above"
+#~ msgstr "中级初级及以上"
+
+#: src/components/organisms/ProfileModal.re.mjs:520
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:137
+#~ msgid "Male"
+#~ msgstr "男性"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:376
+#: src/components/molecules/PlayIntentRow.re.mjs:576
+#~ msgid "Mark available"
+#~ msgstr "标记为空闲"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1354
+#~ msgid "Match me with the next suitable group; we'll agree on a time after."
+#~ msgstr "与下一组合适的球员匹配，时间之后再商定。"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
+#~ msgid "Match my time"
+#~ msgstr "匹配我的时间"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:287
+#~ msgid ""
+#~ "Match your availability to the selected segment, then invite players."
+#~ msgstr "将您的可用时间与所选时间段匹配，然后邀请球员。"
+
+#: src/components/atoms/EventTag.re.mjs:50
+#~ msgid "Matches will be submitted to DUPR."
+#~ msgstr "比赛结果将提交至 DUPR。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:920
+#~ msgid "Max players"
+#~ msgstr "最大人数"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1071
+#~ msgid "MEDIAN"
+#~ msgstr "中位数"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:193
+#~ msgid "Members notified:"
+#~ msgstr "已通知成员："
+
+#: src/components/atoms/EventTag.re.mjs:101
+#~ msgid "Men's"
+#~ msgstr "男子"
+
+#: src/components/atoms/EventTag.re.mjs:54
+#~ msgid "Men's doubles."
+#~ msgstr "男子双打。"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:119
+#~ msgid "Merged from {count} events"
+#~ msgstr "由 {count} 个活动合并而成"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:97
+#~ msgid "Merged into another event"
+#~ msgstr "已合并到另一个活动"
+
+#: src/components/organisms/RsvpOptions.re.mjs:443
+#~ msgid "Message"
+#~ msgstr "消息"
+
+#: src/components/organisms/PkEventMessages.re.mjs:372
+#~ msgid "Message everyone in this event"
+#~ msgstr "向此活动的所有人发消息"
+
+#: src/components/organisms/PkEventMessages.re.mjs:374
+#~ msgid "Message everyone in this event…"
+#~ msgstr "向此活动的所有人发消息…"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:36
+#~ msgid "Minimum event level"
+#~ msgstr "最低活动级别"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:593
+#~ msgid "mixed"
+#~ msgstr "混合"
+
+#: src/components/atoms/EventTag.re.mjs:107
+#~ msgid "Mixed"
+#~ msgstr "混双"
+
+#: src/components/atoms/EventTag.re.mjs:56
+#~ msgid "Mixed doubles: two men and two women."
+#~ msgstr "混合双打：两男两女。"
+
+#: src/components/organisms/PkEventsList.re.mjs:432
+#~ msgid "Monday"
+#~ msgstr "星期一"
+
+#: src/components/shared/EventsListView.re.mjs:218
+#~ msgid "more →"
+#~ msgstr "更多 →"
+
+#: src/components/organisms/RsvpOptions.re.mjs:252
+#: src/components/organisms/RsvpOptions.re.mjs:471
+#~ msgid "Move to Pending List"
+#~ msgstr "移至待审核列表"
+
+#: src/components/molecules/LocationFilter.re.mjs:90
+#~ msgid "Near me"
+#~ msgstr "附近"
+
+#: src/components/molecules/LocationFilter.re.mjs:29
+#~ msgid "Near me · {radius} km"
+#~ msgstr "附近 · {radius} 公里"
+
+#: src/components/organisms/PkEventsList.re.mjs:453
+#~ msgid "Next {dayName}"
+#~ msgstr "下周{dayName}"
+
+#: src/components/organisms/PkEventMessages.re.mjs:349
+#~ msgid "No activity yet"
+#~ msgstr "尚无活动"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:452
+#~ msgid "No court at {venue} covers the full event window."
+#~ msgstr "{venue} 没有场地能覆盖完整的活动时间段。"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:478
+#~ msgid "No court is currently available for an entire selected window."
+#~ msgstr "当前没有场地在整个所选时间段内可用。"
+
+#: src/components/pages/PkEventPage.re.mjs:588
+#~ msgid "No courts available"
+#~ msgstr "暂无可用球场"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:930
+#~ msgid "No limit"
+#~ msgstr "无限制"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:433
+#~ msgid "No members found"
+#~ msgstr "未找到成员"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:261
+#~ msgid "No message left with the request"
+#~ msgstr "请求未附留言"
+
+#: src/components/organisms/PkEventMessages.re.mjs:349
+#: src/components/organisms/PkEventMessages.re.mjs:474
+#~ msgid "No messages yet"
+#~ msgstr "暂无消息"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:546
+#~ msgid "No other nearby venue has a court free for the event's hours."
+#~ msgstr "附近没有其他场地在活动时间段内有空闲场地。"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:503
+#~ msgid "No other same-day time at {venue} supports the full event duration."
+#~ msgstr "{venue} 当天没有其他时间段支持完整的活动时长。"
+
+#: src/components/atoms/EventTag.re.mjs:44
+#~ msgid "No restriction on skill level. Open to all players."
+#~ msgstr "没有技能等级限制。对所有球员开放。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:837
+#~ msgid "No saved cards are waiting to be charged."
+#~ msgstr "没有等待扣款的已保存银行卡。"
+
+#: src/components/organisms/ScoreModal.re.mjs:268
+#~ msgid "No Score"
+#~ msgstr "无比分"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:319
+#~ msgid "Not available"
+#~ msgstr "不可用"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:315
+#: src/components/organisms/DuprConnectCard.re.mjs:319
+#~ msgid "Not linked"
+#~ msgstr "未关联"
+
+#: src/components/organisms/ProfileModal.re.mjs:601
+#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/StripePaymentEmbed.re.mjs:371
+#~ msgid "Not now"
+#~ msgstr "暂不"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:198
+#~ msgid "Not provided"
+#~ msgstr "未提供"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:389
+#~ msgid "Not yet rated"
+#~ msgstr "尚未评级"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:236
+#~ msgid "Note (optional)"
+#~ msgstr "备注（选填）"
+
+#: src/components/pages/PkEventPage.re.mjs:777
+#: src/components/pages/PkEventPage.re.mjs:786
+#~ msgid "Notes from the host"
+#~ msgstr "主持人的备注"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:176
+#~ msgid "Notify club"
+#~ msgstr "通知俱乐部"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:226
+#~ msgid "Notify the club"
+#~ msgstr "通知俱乐部成员"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:26
+#~ msgid "NR"
+#~ msgstr "无评级"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
+#~ msgid ""
+#~ "Official Dallash Flash T-Shirts and Ball Caps — awarded to the top 4 men "
+#~ "and top 4 women players"
+#~ msgstr "官方 Dallash Flash T恤和棒球帽 — 颁发给排名前4的男子和前4的女子球员"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:731
+#~ msgid "On waitlist"
+#~ msgstr "候补中"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:125
+#~ msgid ""
+#~ "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then "
+#~ "try again."
+#~ msgstr "仅限 DUPR+ 会员参加此活动。请在 DUPR App 中开通 DUPR+ 后再试一次。"
+
+#: src/components/atoms/EventTag.re.mjs:52
+#~ msgid "Only DUPR+ members can join. Matches will be submitted to DUPR."
+#~ msgstr "仅限 DUPR+ 会员参加。比赛结果将提交至 DUPR。"
+
+#: src/components/molecules/EventUnmerge.re.mjs:35
+#~ msgid "Only its host and the club's full members can undo this merge."
+#~ msgstr "只有主办者和俱乐部正式会员可以撤销此合并。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:106
+#~ msgid ""
+#~ "Only the event's host and the club's owners and full members can notify "
+#~ "the club."
+#~ msgstr "只有活动主办者，以及俱乐部所有者和正式会员可以通知俱乐部。"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
+#~ msgid "open"
+#~ msgstr "开放"
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#~ msgid "Open"
+#~ msgstr "打开"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:203
+#~ msgid "Open {externalSource}"
+#~ msgstr "打开 {externalSource}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:278
+#~ msgid "Open {externalSource2}"
+#~ msgstr "打开 {externalSource2}"
+
+#: src/components/organisms/EventInvites.re.mjs:560
+#~ msgid "Open invite actions for {0}"
+#~ msgstr "打开 {0} 的邀请操作"
+
+#: src/components/molecules/EventBookings.re.mjs:145
+#~ msgid "Open on {0}"
+#~ msgstr "在 {0} 上打开"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:132
+#~ msgid "Open span"
+#~ msgstr "开放时段"
+
+#: src/components/molecules/EventFiltersToolbar.re.mjs:49
+#~ msgid "Open spots"
+#~ msgstr "空余名额"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:352
+#~ msgid "Open the {dayWord} timeline to edit your availability"
+#~ msgstr "打开{dayWord}时间轴以编辑您的可用时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1595
+#~ msgid "or"
+#~ msgstr "或"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "选择时间"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:301
+#~ msgid "other"
+#~ msgstr "其他人"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:509
+#~ msgid "Other locations at this time"
+#~ msgstr "同时段的其他地点"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:460
+#~ msgid "Other times at {venue}"
+#~ msgstr "{venue} 的其他时间"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:302
+#~ msgid "others"
+#~ msgstr "其他人"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+#~ msgid "Others can play at"
+#~ msgstr "其他人可打球的时间"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:881
+#~ msgid "Participants"
+#~ msgstr "参与者"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:194
+#~ msgid "Pay {0}"
+#~ msgstr "支付 {0}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:496
+#~ msgid "Pay {payAmount}"
+#~ msgstr "支付 {payAmount}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:294
+#~ msgid "Pay {priceStr}"
+#~ msgstr "支付 {priceStr}"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:96
+#~ msgid "Pay now"
+#~ msgstr "立即付款"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:97
+#~ msgid "Payment authorized"
+#~ msgstr "付款已授权"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:73
+#~ msgid "Payment captured"
+#~ msgstr "付款已完成"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:74
+#~ msgid "Payment charged"
+#~ msgstr "款项已扣取"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:73
+#~ msgid "Payment failed"
+#~ msgstr "付款失败"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:508
+#~ msgid "Payment required to confirm your spot"
+#~ msgstr "需完成付款以确认您的名额"
+
+#: src/components/organisms/PkEventRow.re.mjs:312
+#~ msgid "Pending"
+#~ msgstr "待审核"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1312
+#~ msgid "Pending · {0}"
+#~ msgstr "待处理 · {0}"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:600
+#~ msgid "Pending approval"
+#~ msgstr "待审批"
+
+#: src/components/molecules/LocationFilter.re.mjs:36
+#~ msgid "Pick a location or use your current location."
+#~ msgstr "选择地点或使用当前位置。"
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#, fuzzy
+#~ msgid "Pick a time and get matched with players near your level."
+#~ msgstr "选择场馆和时间，匹配进入竞技或练习比赛。"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:556
+#~ msgid "Pick one time window to host an event"
+#~ msgstr "选择一个时间段来举办活动"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:626
+#~ msgid "Pick time →"
+#~ msgstr "选择时间 →"
+
+#: src/components/molecules/RatingSourceChip.re.mjs:25
+#~ msgid "pkuru"
+#~ msgstr "pkuru"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:182
+#~ msgid "pkuru accepted a spot for you on Picklr."
+#~ msgstr "pkuru 已在 Picklr 为您接受名额。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#~ msgid "Placing on the waitlist…"
+#~ msgstr "正在加入候补名单…"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:297
+#~ msgid "Plan this time"
+#~ msgstr "规划此时间"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play {dayName}"
+#~ msgstr "{dayName}打球"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play next {dayName}"
+#~ msgstr "下{dayName}打球"
+
+#: src/components/atoms/EventTag.re.mjs:113
+#~ msgid "Play queue"
+#~ msgstr "对战队列"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr "今天打球"
+
+#: src/components/organisms/PkEventsList.re.mjs:419
+#~ msgid "Play tomorrow"
+#~ msgstr "明天打球"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+#~ msgid "Play when others can"
+#~ msgstr "在别人有空时打球"
+
+#: src/components/organisms/PkEventRow.re.mjs:166
+#: src/components/organisms/PkEventRow.re.mjs:237
+#~ msgid "player"
+#~ msgstr "玩家"
+
+#: src/components/organisms/MiniEventRsvp.re.mjs:57
+#~ msgid "Player"
+#~ msgstr "球员"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+#~ msgid "Player availability heatmap"
+#~ msgstr "球员可用时间热力图"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:166
+#~ msgid ""
+#~ "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
+#~ msgstr "球员水平分布：DUPR 2.0 至 8.0。本场最高 DUPR 为 {0}。"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:153
+#~ msgid ""
+#~ "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is "
+#~ "{topSkill}."
+#~ msgstr "球员等级分布为 DUPR 2.0 至 8.0。最高球场 DUPR 为 {topSkill}。"
+
+#: src/components/organisms/PkEventRow.re.mjs:167
+#: src/components/organisms/PkEventRow.re.mjs:238
+#~ msgid "players"
+#~ msgstr "球员"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:510
+#~ msgid "Players"
+#~ msgstr "寻找球员"
+
+#: src/components/pages/PkEventPage.re.mjs:749
+#~ msgid "Playoff Draft"
+#~ msgstr "季后赛选秀"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Please save your card again"
+#~ msgstr "请重新保存您的银行卡"
+
+#: src/components/organisms/ProfileModal.re.mjs:397
+#~ msgid "Prefer not to say"
+#~ msgstr "不愿透露"
+
+#: src/components/pages/PkEventPage.re.mjs:724
+#~ msgid "Presented by"
+#~ msgstr "由...呈现"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#~ msgid "Preview Smart RSVP"
+#~ msgstr "预览智能报名"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#~ msgid "Previewing…"
+#~ msgstr "预览中…"
+
+#: src/components/atoms/EventTag.re.mjs:137
+#: src/components/atoms/EventTag.re.mjs:139
+#~ msgid "Private"
+#~ msgstr "非公开"
+
+#: src/components/molecules/LevelPicker.re.mjs:47
+#: src/components/molecules/SkillDistributionChart.re.mjs:53
+#~ msgid "Pro"
+#~ msgstr "专业"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:95
+#~ msgid "Processing…"
+#~ msgstr "处理中…"
+
+#: src/components/atoms/EventTag.re.mjs:42
+#~ msgid "Professional players"
+#~ msgstr "职业球员"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:37
+#: src/components/molecules/RatingSourceChip.re.mjs:50
+#~ msgid "provisional"
+#~ msgstr "临时"
+
+#: src/components/shared/PullToRefresh.re.mjs:244
+#~ msgid "Pull to refresh"
+#~ msgstr "下拉刷新"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:543
+#~ msgid ""
+#~ "Rated doubles with {clubName} members near your level. An event is "
+#~ "created for the four of you at a time you can all play."
+#~ msgstr ""
+#~ "与水平相近的 {clubName} 会员进行计分双打。系统会在四人都能打的时间为你们创"
+#~ "建活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+#~ msgid ""
+#~ "Rated doubles with players near your level. An event is created for the "
+#~ "four of you at a time you can all play."
+#~ msgstr ""
+#~ "与水平相近的球员进行计分双打。系统会为你们四人创建一个大家都能参加的时间的"
+#~ "活动。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+#~ msgid "Rated matches balanced around your club rating."
+#~ msgstr "根据你的俱乐部评分平衡匹配的计分赛。"
+
+#: src/components/organisms/MatchCard.re.mjs:429
+#~ msgid "Rebalance match"
+#~ msgstr "重新平衡比赛"
+
+#: src/components/atoms/EventTag.re.mjs:119
+#~ msgid "Recreational"
+#~ msgstr "休闲"
+
+#: src/components/atoms/EventTag.re.mjs:60
+#~ msgid ""
+#~ "Recreational play that will not be submitted to competitive ratings nor "
+#~ "DUPR."
+#~ msgstr "休闲比赛，不会提交至竞技评分系统和 DUPR。"
+
+#: src/components/shared/EventsListView.re.mjs:179
+#~ msgid "Refresh"
+#~ msgstr "刷新"
+
+#: src/components/pages/PkEventPage.re.mjs:1449
+#~ msgid "Refresh event details"
+#~ msgstr "刷新赛事详情"
+
+#: src/components/shared/PullToRefresh.re.mjs:243
+#: src/components/pages/PkEventPage.re.mjs:1449
+#: src/components/shared/EventsListView.re.mjs:179
+#~ msgid "Refreshing…"
+#~ msgstr "刷新中…"
+
+#: src/components/organisms/RsvpOptions.re.mjs:380
+#~ msgid "Refund {name}?"
+#~ msgstr "为 {name} 退款？"
+
+#: src/components/organisms/RsvpOptions.re.mjs:405
+#~ msgid "Refund and remove"
+#~ msgstr "退款并移除"
+
+#: src/components/organisms/RsvpOptions.re.mjs:316
+#~ msgid "Refund payment"
+#~ msgstr "退款"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Release spot"
+#~ msgstr "释放位置"
+
+#: src/components/shared/PullToRefresh.re.mjs:244
+#~ msgid "Release to refresh"
+#~ msgstr "释放即可刷新"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:182
+#~ msgid "Releasing..."
+#~ msgstr "释放中..."
+
+#: src/components/molecules/PlayIntentRow.re.mjs:532
+#: src/components/molecules/PlayIntentRow.re.mjs:667
+#~ msgid "Remove all"
+#~ msgstr "全部移除"
+
+#: src/components/organisms/RsvpOptions.re.mjs:343
+#~ msgid "Remove from event"
+#~ msgstr "从活动中移除"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:460
+#~ msgid "Remove from slot"
+#~ msgstr "从时段中移除"
+
+#: src/components/organisms/RsvpOptions.re.mjs:460
+#~ msgid "Remove this RSVP"
+#~ msgstr "移除此 RSVP"
+
+#: src/components/organisms/MatchCard.re.mjs:442
+#~ msgid "Repeat"
+#~ msgstr "重复"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:770
+#~ msgid "Required: DUPR {minDuprStr}+"
+#~ msgstr "需要: DUPR {minDuprStr}以上"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:791
+#~ msgid "Requires DUPR {minDuprStr}+ to join"
+#~ msgstr "参加需要 DUPR {minDuprStr}以上"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:155
+#~ msgid "Reserve"
+#~ msgstr "预订"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:60
+#~ msgid ""
+#~ "Results from this event are sent to DUPR, so only players with a linked "
+#~ "DUPR account can join. Link yours below, then you're in."
+#~ msgstr ""
+#~ "本赛事成绩将发送至 DUPR，因此只有已关联 DUPR 账号的球员才能参加。在下方关"
+#~ "联你的账号即可加入。"
+
+#: src/components/atoms/EventTag.re.mjs:46
+#~ msgid "Results will be submitted to competitive ratings."
+#~ msgstr "比赛结果将提交至竞技评分系统。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:282
+#~ msgid "Retry charge"
+#~ msgstr "重试扣款"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
+#~ msgid "Review {0} pending requests with swipe cards"
+#~ msgstr "通过滑动卡片审核 {0} 条待定请求"
+
+#: src/components/organisms/EventInvites.re.mjs:512
+#~ msgid "Review {0} potential players with swipe cards"
+#~ msgstr "通过滑动卡片查看 {0} 位潜在球员"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:584
+#~ msgid "Review requests"
+#~ msgstr "审核请求"
+
+#: src/components/organisms/RoundRobinDrawsPreview.re.mjs:270
+#~ msgid "Round {0}"
+#~ msgstr "第 {0} 回合"
+
+#: src/components/organisms/RoundRobinDrawsPreview.re.mjs:189
+#~ msgid "Round Robin Draws"
+#~ msgstr "循环赛抽签"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:31
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:36
+#~ msgid "RPM"
+#~ msgstr "RPM"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1095
+#~ msgid "Run Smart RSVP (best-fit, test)"
+#~ msgstr "运行智能报名（最佳匹配，测试）"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#~ msgid "Run Smart RSVP now"
+#~ msgstr "立即运行智能报名"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:78
+#~ msgid "Same as your last invite. Write this one for them."
+#~ msgstr "和你上次的邀请一样。为对方单独写一条吧。"
+
+#: src/components/organisms/PkEventsList.re.mjs:447
+#~ msgid "Saturday"
+#~ msgstr "星期六"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:76
+#~ msgid "Save"
+#~ msgstr "保存"
+
+#: src/components/organisms/ProfileModal.re.mjs:429
+#~ msgid "Save & Join Event"
+#~ msgstr "保存并参加活动"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+#~ msgid "Save a card to claim your spot"
+#~ msgstr "保存银行卡以锁定名额"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:430
+#: src/components/organisms/EventStickyFooter.re.mjs:488
+#: src/components/organisms/StripePaymentEmbed.re.mjs:195
+#~ msgid "Save a different card"
+#~ msgstr "保存其他银行卡"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:489
+#~ msgid "Save availability"
+#~ msgstr "保存可用时间"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:913
+#~ msgid "Save capacity"
+#~ msgstr "保存容量"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:490
+#: src/components/organisms/StripePaymentEmbed.re.mjs:96
+#~ msgid "Save card"
+#~ msgstr "保存银行卡"
+
+#: src/components/pages/PkEventPage.re.mjs:531
+#~ msgid "Save level"
+#~ msgstr "保存水平"
+
+#: src/components/pages/PkEventPage.re.mjs:779
+#~ msgid "Save notes"
+#~ msgstr "保存备注"
+
+#: src/components/organisms/ProfileModal.re.mjs:615
+#~ msgid "Save profile"
+#~ msgstr "保存个人资料"
+
+#: src/components/organisms/ScoreModal.re.mjs:276
+#~ msgid "Save Score"
+#~ msgstr "保存比分"
+
+#: src/components/pages/PkEventPage.re.mjs:426
+#~ msgid "Save title"
+#~ msgstr "保存标题"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:191
+#~ msgid "Save your card"
+#~ msgstr "保存您的银行卡"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:184
+#: src/components/organisms/MatchCardEdit.re.mjs:221
+#~ msgid "Score"
+#~ msgstr "比分"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:397
+#: src/components/organisms/PlayQueueCard.re.mjs:400
+#~ msgid "Search club members..."
+#~ msgstr "搜索俱乐部成员..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1842
+#~ msgid "See the club's events"
+#~ msgstr "查看俱乐部活动"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1316
+#~ msgid "Select one or both"
+#~ msgstr "可选一天或两天"
+
+#: src/components/molecules/RatingSourceChip.re.mjs:37
+#~ msgid "Self-rated"
+#~ msgstr "自评"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:297
+#~ msgid "Self-rating"
+#~ msgstr "自我评级"
+
+#: src/components/molecules/SkillDistributionChart.re.mjs:47
+#~ msgid "Semi-Pro"
+#~ msgstr "半职业"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+#~ msgid "Send"
+#~ msgstr "发送"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/EventInvites.re.mjs:609
+#~ msgid "Send invite"
+#~ msgstr "发送邀请"
+
+#: src/components/organisms/PkEventMessages.re.mjs:394
+#~ msgid "Send message"
+#~ msgstr "发送消息"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:174
+#: src/components/organisms/ClubNotifyButton.re.mjs:279
+#~ msgid "Sending…"
+#~ msgstr "发送中…"
+
+#: src/components/organisms/PkEventRsvp.re.mjs:170
+#~ msgid "sent"
+#~ msgstr "已发送"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+#~ msgid "Set your own time"
+#~ msgstr "自定时间"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:312
+#~ msgid "Set your time"
+#~ msgstr "设置您的时间"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:258
+#~ msgid "Settings"
+#~ msgstr "设置"
+
+#: src/components/pages/PkEventPage.re.mjs:478
+#~ msgid "Share"
+#~ msgstr "分享"
+
+#: src/components/organisms/ProfileModal.re.mjs:553
+#~ msgid ""
+#~ "Share a little about yourself so organizers or other players can see why "
+#~ "they should invite you."
+#~ msgstr "分享一些关于您自己的信息，让组织者或其他球员了解为何应该邀请您。"
+
+#: src/components/organisms/PkEventsList.re.mjs:309
+#~ msgid "Show {0} more"
+#~ msgstr "显示更多 {0} 条"
+
+#: src/components/organisms/PkEventMessages.re.mjs:455
+#~ msgid "Show all {0} items"
+#~ msgstr "显示全部 {0} 条"
+
+#: src/components/organisms/PkEventMessages.re.mjs:360
+#~ msgid "Show less"
+#~ msgstr "收起"
+
+#: src/components/pages/PkEventPage.re.mjs:590
+#~ msgid "Show location details"
+#~ msgstr "显示地点详情"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:53
+#~ msgid "Sign in to answer this invitation."
+#~ msgstr "登录后回复此邀请。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:453
+#~ msgid ""
+#~ "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
+#~ "never your DUPR password."
+#~ msgstr ""
+#~ "登录 DUPR 以关联账号。我们仅保存你的 DUPR ID 和评级，绝不保存 DUPR 密码。"
+
+#: src/components/molecules/DuprRatingBadge.re.mjs:69
+#~ msgid "singles"
+#~ msgstr "单打"
+
+#: src/components/atoms/EventTag.re.mjs:48
+#~ msgid "Skills practice and drills focused on technique improvement"
+#~ msgstr "技能练习和专注于技术提高的训练"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:152
+#~ msgid "SKIP"
+#~ msgstr "跳过"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:652
+#~ msgid "Skip {0}"
+#~ msgstr "跳过 {0}"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:741
+#~ msgid "SMART RSVP"
+#~ msgstr "智能报名"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1375
+#~ msgid ""
+#~ "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
+#~ msgstr "智能报名将从 {1} 个待处理请求中通过 {0} 个：已在下方标记。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#~ msgid "Smart Waitlist"
+#~ msgstr "智能候补名单"
+
+#: src/components/molecules/EventUnmerge.re.mjs:41
+#: src/components/organisms/ClubNotifyButton.re.mjs:114
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:87
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:113
+#~ msgid "Something went wrong. Please try again."
+#~ msgstr "出现错误，请重试。"
+
+#: src/components/shared/EventsListView.re.mjs:167
+#~ msgid "SORTED BY START TIME"
+#~ msgstr "按开始时间排序"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1312
+#~ msgid "Specific days"
+#~ msgstr "指定日期"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:175
+#~ msgid "Sponsor logo"
+#~ msgstr "赞助商标志"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:173
+#~ msgid "Spot held — pay to confirm"
+#~ msgstr "位置已保留 — 付款确认"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#~ msgid "SPREAD"
+#~ msgstr "分布"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:311
+#~ msgid ""
+#~ "Stripe could not be loaded. Check your connection or turn off any content "
+#~ "blocker, then try again."
+#~ msgstr "无法加载 Stripe。请检查网络连接或关闭内容拦截插件后重试。"
+
+#: src/components/organisms/PkEventsList.re.mjs:429
+#~ msgid "Sunday"
+#~ msgstr "星期日"
+
+#: src/components/organisms/EventInvites.re.mjs:510
+#~ msgid "Swipe invites"
+#~ msgstr "滑动邀请"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:666
+#~ msgid "Swipe left to keep pending · right to approve"
+#~ msgstr "左滑保留待定 · 右滑批准"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:666
+#~ msgid "Swipe left to skip · right to invite"
+#~ msgstr "左滑跳过 · 右滑邀请"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1326
+#~ msgid "Swipe review"
+#~ msgstr "滑动审核"
+
+#: src/components/molecules/AddToCalendar.re.mjs:99
+#~ msgid "sync calendar"
+#~ msgstr "同步日历"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:411
+#~ msgid "Tap anywhere to add a time window"
+#~ msgstr "点击任意位置添加时间段"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:455
+#~ msgid "Tap to add time in this slot"
+#~ msgstr "点击在此时段添加时间"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+#~ msgid "Tap to add your time"
+#~ msgstr "点击添加您的时间"
+
+#: src/components/organisms/ScoreModal.re.mjs:78
+#~ msgid "Team {0}"
+#~ msgstr "第 {0} 队"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:96
+#~ msgid "TEAM 1"
+#~ msgstr "队伍 1"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:125
+#~ msgid "TEAM 2"
+#~ msgstr "队伍 2"
+
+#: src/components/organisms/ProfileModal.re.mjs:308
+#~ msgid "That doesn't look like an email address."
+#~ msgstr "这看起来不像邮箱地址。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:174
+#~ msgid "That DUPR account is already linked to another player."
+#~ msgstr "该 DUPR 账号已关联到其他球员。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:178
+#~ msgid "That DUPR sign-in has expired. Please try again."
+#~ msgstr "该 DUPR 登录已过期，请重试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+#~ msgid "That time has already passed. Choose a later one."
+#~ msgstr "该时段已过，请选择较晚的时间。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:112
+#~ msgid ""
+#~ "The card form could not be loaded. Check your connection or turn off any "
+#~ "content blocker, then try again."
+#~ msgstr "无法加载银行卡表单。请检查网络连接或关闭内容拦截程序后重试。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:117
+#~ msgid "The card form could not be loaded. Close this and try again."
+#~ msgstr "无法加载银行卡表单。请关闭后重试。"
+
+#: src/components/pages/PkEventPage.re.mjs:923
+#~ msgid "The change couldn't be saved. Try again."
+#~ msgstr "更改未能保存，请重试。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:102
+#~ msgid "The club was notified about this event recently. Try again later."
+#~ msgstr "最近已就此活动通知过俱乐部，请稍后再试。"
+
+#: src/components/atoms/EventTag.re.mjs:62
+#~ msgid "The date is a placeholder until the players agree on a time."
+#~ msgstr "在球员商定时间之前，日期仅为暂定。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:116
+#~ msgid ""
+#~ "The event's organizers will see that you declined. You can still join "
+#~ "later if there's room."
+#~ msgstr "活动组织者将看到你已拒绝。如果仍有名额，你之后还可以加入。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:55
+#~ msgid "The invitation couldn't be declined. Try again."
+#~ msgstr "无法拒绝此邀请，请重试。"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:68
+#: src/components/organisms/MatchCard.re.mjs:467
+#~ msgid ""
+#~ "The match will be removed from this round. You can restore the originally "
+#~ "scheduled matches using the round reset icon."
+#~ msgstr "该比赛将从此轮次中删除。您可以使用轮次重置图标恢复原定比赛。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid "The new card replaces the one on file for this event."
+#~ msgstr "新卡将替换本活动已绑定的卡。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:104
+#~ msgid "The note is too long."
+#~ msgstr "备注太长。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:112
+#~ msgid "The notification couldn't be sent. Please try again."
+#~ msgstr "无法发送通知，请重试。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:418
+#~ msgid ""
+#~ "The organizer could not charge {declinedAmount} to your saved card. Save "
+#~ "a different card so they can collect the fee; your spot is held meanwhile."
+#~ msgstr ""
+#~ "组织者无法从你保存的银行卡扣款 {declinedAmount}。请保存其他银行卡以便收取"
+#~ "费用；在此期间会为你保留名额。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:418
+#~ msgid ""
+#~ "The organizer could not charge your saved card. Save a different card so "
+#~ "they can collect the fee; your spot is held meanwhile."
+#~ msgstr ""
+#~ "组织者无法从你保存的银行卡扣款。请保存其他银行卡以便收取费用；在此期间会为"
+#~ "你保留名额。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:193
+#~ msgid ""
+#~ "The organizer now takes card payments directly. Your card was saved "
+#~ "before that, so please save it again — your spot is kept."
+#~ msgstr ""
+#~ "组织者现在可直接收取卡付款。您的银行卡是在此之前保存的，请重新保存一次——您"
+#~ "的名额仍然保留。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:345
+#~ msgid ""
+#~ "The organizer tried to charge {priceStr} to your saved card, but your "
+#~ "bank asked to verify it was you (3-D Secure). Your spot is held meanwhile."
+#~ msgstr ""
+#~ "组织者尝试从你保存的银行卡扣款 {priceStr}，但你的银行要求验证身份（3-D "
+#~ "Secure）。在此期间会为你保留名额。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:345
+#~ msgid ""
+#~ "The organizer tried to charge your saved card, but your bank asked to "
+#~ "verify it was you (3-D Secure). Your spot is held meanwhile."
+#~ msgstr ""
+#~ "组织者尝试从你保存的银行卡扣款，但你的银行要求验证身份（3-D Secure）。在此"
+#~ "期间会为你保留名额。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:325
+#~ msgid "The payment could not be confirmed"
+#~ msgstr "付款无法确认"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+#~ msgid "The play queue is for members of this club."
+#~ msgstr "对战队列仅限本俱乐部成员使用。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:177
+#~ msgid "The session started before a spot opened."
+#~ msgstr "在名额空出前场次已开始。"
+
+#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/EventStickyFooter.re.mjs:893
+#~ msgid ""
+#~ "There are players on the waitlist. If you leave, your spot will be given "
+#~ "to the next person. Are you sure?"
+#~ msgstr "候补名单中有球员。如果您退出，您的位置将会给下一位。确定吗？"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+#~ msgid "This club's play queue isn't available."
+#~ msgstr "本俱乐部的对战队列目前无法使用。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:570
+#~ msgid ""
+#~ "This event admits players automatically. Your request will be reviewed "
+#~ "and you will be notified once a spot is confirmed."
+#~ msgstr "本活动将自动录取球员。您的申请将接受审核，确认名额后会通知您。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:745
+#~ msgid ""
+#~ "This event admits players by level rather than by the time of RSVP. Your "
+#~ "request will be reviewed and you will be notified once a spot is "
+#~ "confirmed."
+#~ msgstr ""
+#~ "本活动按水平录取球员，而非按报名时间。你的申请将被审核，名额确认后会通知"
+#~ "你。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:108
+#~ msgid "This event can't be joined anymore, so the club wasn't notified."
+#~ msgstr "此活动已无法加入，因此未通知俱乐部。"
+
+#: src/components/organisms/ClubNotifyButton.re.mjs:110
+#~ msgid "This event doesn't belong to a club."
+#~ msgstr "此活动不属于任何俱乐部。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid ""
+#~ "This event has a {amountLabel} fee, so a card is required to hold your "
+#~ "spot."
+#~ msgstr "本活动收费 {amountLabel}，需绑定银行卡以保留名额。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:463
+#~ msgid ""
+#~ "This event has a {unpaidFee} fee. Saving a card does not charge it: the "
+#~ "organizer charges the fee after the event."
+#~ msgstr ""
+#~ "本活动收费 {unpaidFee}。保存银行卡不会立即扣款：主办方将在活动结束后收取费"
+#~ "用。"
+
+#: src/components/atoms/EventTag.re.mjs:64
+#~ msgid ""
+#~ "This event is private. Please do not share this event without permission "
+#~ "from the organizer."
+#~ msgstr "这个活动是私人活动。请勿在没有组织者许可的情况下分享这个活动。"
+
+#: src/components/molecules/EventUnmerge.re.mjs:37
+#~ msgid "This event was merged before merges could be undone."
+#~ msgstr "此活动是在合并可以撤销之前合并的。"
+
+#: src/components/atoms/EventTag.re.mjs:58
+#~ msgid "This game was made by the club's play queue."
+#~ msgstr "这场比赛由俱乐部的对战队列匹配而成。"
+
+#: src/components/organisms/DeclineInviteDialog.re.mjs:51
+#~ msgid "This invitation is no longer open."
+#~ msgstr "此邀请已失效。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:189
+#~ msgid ""
+#~ "This is a deposit hold only — payment is due to the organizer at the "
+#~ "event. The hold will be released after the event."
+#~ msgstr ""
+#~ "此为仅限定金预授权——款项须在活动现场支付给组织者。预授权将在活动结束后解"
+#~ "除。"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:98
+#~ msgid ""
+#~ "This is a deposit hold only. You still need to pay the organizer in full "
+#~ "at the event. The hold will be released after the event."
+#~ msgstr ""
+#~ "此为仅限定金预授权。您仍需在活动现场向组织者全额付款。预授权将在活动结束后"
+#~ "解除。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:57
+#~ msgid "This is a DUPR event"
+#~ msgstr "这是 DUPR 赛事"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:122
+#~ msgid "This is a DUPR+ event"
+#~ msgstr "这是 DUPR+ 活动"
+
+#: src/components/organisms/ProfileModal.re.mjs:278
+#~ msgid "This is how others will see you"
+#~ msgstr "这是其他人会看到的名字"
+
+#: src/components/molecules/EventUnmerge.re.mjs:33
+#~ msgid ""
+#~ "This merged event has been used since — people joined or left, someone "
+#~ "was charged, results were entered or its courts changed — so it can't be "
+#~ "split back. Edit or cancel it instead."
+#~ msgstr ""
+#~ "此合并活动之后已被使用（有人加入或离开、有人被扣款、录入了结果或场地有"
+#~ "变），无法拆回。请改为编辑或取消它。"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:513
+#~ msgid ""
+#~ "This moves the event to another venue and reschedules everyone who "
+#~ "already RSVP'd. Tap again to confirm."
+#~ msgstr ""
+#~ "此操作将把活动移至其他场馆，并为所有已报名的人重新安排时间。再次点击以确"
+#~ "认。"
+
+#: src/components/pages/PkEventPage.re.mjs:1323
+#~ msgid "This organizer can't take {blockedBrandNames} cards."
+#~ msgstr "该主办方不接受 {blockedBrandNames} 卡。"
+
+#: src/components/pages/PkEventPage.re.mjs:1089
+#~ msgid ""
+#~ "This organizer can't take {refusedName} cards. Save a different card to "
+#~ "hold your spot."
+#~ msgstr "该主办方不接受 {refusedName} 卡。请保存另一张卡以保留名额。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:367
+#~ msgid "This player"
+#~ msgstr "该球员"
+
+#: src/components/organisms/RsvpOptions.re.mjs:191
+#: src/components/organisms/PkRSVPSection.re.mjs:302
+#~ msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
+#~ msgstr "这位球员尚未关联 DUPR，因此无法参加 DUPR 活动。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:193
+#: src/components/organisms/PkRSVPSection.re.mjs:304
+#~ msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
+#~ msgstr "这位球员不是 DUPR+ 会员，因此无法参加 DUPR+ 活动。"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:471
+#~ msgid "This reschedules everyone who already RSVP'd. Tap again to confirm."
+#~ msgstr "此操作将为所有已报名的人重新安排时间。再次点击以确认。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:81
+#~ msgid "This session has already started."
+#~ msgstr "此场次已开始。"
+
+#: src/components/organisms/RsvpOptions.re.mjs:472
+#~ msgid ""
+#~ "This user will be removed from the Going/Waitlist. Their position will be "
+#~ "lost if you move them back in. Are you sure you want to restrict their "
+#~ "RSVP?"
+#~ msgstr ""
+#~ "此用户将从已参加/候补名单中移除。如果您将其重新加入，原有位置将丢失。确定"
+#~ "要限制其报名吗？"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:38
+#~ msgid "Thought you'd be a good fit for this one."
+#~ msgstr "觉得你很适合这场。"
+
+#: src/components/organisms/PkEventsList.re.mjs:441
+#~ msgid "Thursday"
+#~ msgstr "星期四"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Time set below"
+#~ msgstr "时间在下方设置"
+
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:83
+#~ msgid "to {0}"
+#~ msgstr "至 {0}"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#~ msgid "TOP 6 AVG"
+#~ msgstr "前6均值"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#~ msgid "Top court DUPR"
+#~ msgstr "最高球场 DUPR"
+
+#: src/components/pages/TopPlayerAwardsBanner.re.mjs:189
+#~ msgid "Top Player Awards"
+#~ msgstr "最佳球员奖"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:44
+#~ msgid "Try again"
+#~ msgstr "再试一次"
+
+#: src/components/organisms/PkEventsList.re.mjs:435
+#~ msgid "Tuesday"
+#~ msgstr "星期二"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:196
+#~ msgid "Turn off"
+#~ msgstr "关闭"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:233
+#~ msgid "Turn on auto-join"
+#~ msgstr "开启自动加入"
+
+#: src/components/pages/PkEventPage.re.mjs:1208
+#~ msgid "uncancel event"
+#~ msgstr "取消取消活动"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:200
+#~ msgid "Undo merge"
+#~ msgstr "撤销合并"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:551
+#~ msgid ""
+#~ "Unrated play and drilling with {clubName} members. An event is created as "
+#~ "soon as two of you can play at the same time, and members who join after "
+#~ "are added until it has four."
+#~ msgstr ""
+#~ "与 {clubName} 会员进行不计分的对打与练习。只要有两人能在同一时间打球就会立"
+#~ "即创建活动，之后加入的会员会被加入，直到满四人。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:571
+#~ msgid ""
+#~ "Unrated play and drilling. An event is created as soon as two of you can "
+#~ "play at the same time, and players who join after are added until it has "
+#~ "four."
+#~ msgstr ""
+#~ "不计分的打球和练球。只要有两人能在同一时间打球，就会创建活动，之后加入的球"
+#~ "员会陆续加入，直到满四人。"
+
+#: src/components/organisms/PkEventMessages.re.mjs:185
+#~ msgid "updated the event's details"
+#~ msgstr "更新了活动详情"
+
+#: src/components/atoms/EventTag.re.mjs:36
+#~ msgid "Upper intermediate and above"
+#~ msgstr "中高级及以上"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:354
+#: src/components/organisms/EventStickyFooter.re.mjs:529
+#~ msgid "Use a different card"
+#~ msgstr "使用其他银行卡"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:532
+#~ msgid "Use location"
+#~ msgstr "使用该地点"
+
+#: src/components/molecules/LocationFilter.re.mjs:127
+#~ msgid "Use near me"
+#~ msgstr "使用附近位置"
+
+#: src/components/molecules/CourtOpeningCard.re.mjs:146
+#~ msgid "Use option"
+#~ msgstr "使用该选项"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:160
+#~ msgid "Use this time"
+#~ msgstr "使用此时间"
+
+#: src/components/organisms/EventLocationAvailability.re.mjs:490
+#~ msgid "Use time"
+#~ msgstr "使用该时间"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:181
+#~ msgid "View {groupCourtsPhrase} & reserve"
+#~ msgstr "查看 {groupCourtsPhrase} 并预订"
+
+#: src/components/molecules/CourtAvailabilityGroups.re.mjs:217
+#~ msgid "View {segCourtsPhrase} & reserve"
+#~ msgstr "查看 {segCourtsPhrase} 并预订"
+
+#: src/components/organisms/PkEventMessages.re.mjs:360
+#~ msgid "View all {totalCountStr} updates"
+#~ msgstr "查看全部 {totalCountStr} 条动态"
+
+#: src/components/pages/PkEventPage.re.mjs:696
+#~ msgid "View all events at this location"
+#~ msgstr "查看该场地的所有活动"
+
+#: src/components/molecules/EventMergeNotes.re.mjs:180
+#~ msgid "View event"
+#~ msgstr "查看活动"
+
+#: src/components/organisms/RoundRobinDrawsPreview.re.mjs:307
+#~ msgid "View Full Draws"
+#~ msgstr "查看完整抽签"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#~ msgid "View less"
+#~ msgstr "收起"
+
+#: src/components/organisms/RsvpOptions.re.mjs:437
+#~ msgid "View message thread"
+#~ msgstr "查看消息对话"
+
+#: src/components/organisms/PkEventRsvp.re.mjs:240
+#~ msgid "View message thread with {name}"
+#~ msgstr "查看与 {name} 的消息对话"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#~ msgid "View more"
+#~ msgstr "查看更多"
+
+#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/EventInvites.re.mjs:592
+#~ msgid "View Profile"
+#~ msgstr "查看资料"
+
+#: src/components/organisms/CourtPseudoEventGroup.re.mjs:133
+#~ msgid "View slots"
+#~ msgstr "查看时段"
+
+#: src/components/pages/PkEventPage.re.mjs:480
+#~ msgid "View venue"
+#~ msgstr "查看场馆"
+
+#: src/components/organisms/MatchCardEdit.re.mjs:113
+#: src/components/organisms/MatchCard.re.mjs:604
+#: src/components/organisms/MatchCard.re.mjs:611
+#~ msgid "VS"
+#~ msgstr "VS"
+
+#: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:254
+#~ msgid "Waiting for approval to join"
+#~ msgstr "等待加入审批"
+
+#: src/components/atoms/PaymentIndicator.re.mjs:89
+#~ msgid "Waiting for the player to authenticate the payment"
+#~ msgstr "等待该球员完成付款验证"
+
+#: src/components/organisms/RsvpOptions.re.mjs:313
+#~ msgid "Waiting for the player to authenticate the payment (3-D Secure)"
+#~ msgstr "等待该球员完成付款验证（3-D Secure）"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:380
+#~ msgid "Waiting for your bank…"
+#~ msgstr "正在等待你的银行…"
+
+#: src/components/organisms/PkEventRow.re.mjs:615
+#~ msgid "Waitlist"
+#~ msgstr "等待列表"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1244
+#~ msgid "Waitlist · {0}"
+#~ msgstr "候补名单 · {0}"
+
+#: src/components/organisms/PkEventRow.re.mjs:305
+#~ msgid "Waitlisted"
+#~ msgstr "已在候补名单"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:622
+#~ msgid "Want to play {dayWord}? Mark yourself available or host an event."
+#~ msgstr "想{dayWord}打球？标记你的空闲时间或举办活动。"
+
+#: src/components/organisms/PkEventMessages.re.mjs:194
+#~ msgid "was added to the event by admin"
+#~ msgstr "已被管理员添加至活动"
+
+#: src/components/organisms/PkEventMessages.re.mjs:204
+#~ msgid "was invited to the event"
+#~ msgstr "已被邀请参加活动"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:78
+#~ msgid "We couldn't confirm your DUPR account"
+#~ msgstr "无法确认你的 DUPR 账号"
+
+#: src/components/organisms/ProfileModal.re.mjs:326
+#~ msgid "We need a few details before you can join this event"
+#~ msgstr "在您参加此活动之前，我们需要一些信息"
+
+#: src/components/organisms/InviteMessageComposer.re.mjs:37
+#~ msgid "We're short a player — can you make it?"
+#~ msgstr "我们还差一人——你能来吗？"
+
+#: src/components/organisms/PkEventsList.re.mjs:438
+#~ msgid "Wednesday"
+#~ msgstr "星期三"
+
+#: src/components/shared/EventsListView.re.mjs:118
+#~ msgid "Weekend"
+#~ msgstr "周末"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:382
+#~ msgid "When can you play {dayWord}?"
+#~ msgstr "你{dayWord}什么时候可以打球？"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:134
+#~ msgid ""
+#~ "When Picklr emails you that a spot opened, pkuru accepts it for you right "
+#~ "away. Have your mailbox forward Picklr's emails to pkuru (your club's "
+#~ "forwarding address works) so that email reaches us. pkuru only takes "
+#~ "spots that are free with your membership, so you're never charged."
+#~ msgstr ""
+#~ "当 Picklr 发邮件通知您有名额空出时，pkuru 会立即为您接受。请设置邮箱将 "
+#~ "Picklr 的邮件自动转发到 pkuru（使用您俱乐部的转发地址即可），让这封邮件送"
+#~ "达我们。pkuru 只会接受您的会员方案可免费参加的名额，因此不会产生费用。"
+
+#: src/components/organisms/ScoreModal.re.mjs:79
+#~ msgid "Winning Team (Team {0})"
+#~ msgstr "获胜队（队伍 {0}）"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid ""
+#~ "With a time, you're only matched with players who can play then. It's "
+#~ "saved as your availability for the day."
+#~ msgstr ""
+#~ "你只会与同一时间能打球的球员匹配，活动也会安排在那个时间。这是你当天的可打"
+#~ "球时间；等待期间可随时更改。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
+#~ msgid "Withdraw request"
+#~ msgstr "撤回申请"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:560
+#~ msgid "Withdraw RSVP"
+#~ msgstr "撤回报名"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:519
+#: src/components/organisms/EventStickyFooter.re.mjs:614
+#~ msgid "Withdrawing..."
+#~ msgstr "撤回中..."
+
+#: src/components/molecules/LocationFilter.re.mjs:28
+#~ msgid "Within {0} km · {1}, {2}"
+#~ msgstr "{0} 公里以内 · {1}，{2}"
+
+#: src/components/atoms/EventTag.re.mjs:146
+#~ msgid "Women's"
+#~ msgstr "女子"
+
+#: src/components/atoms/EventTag.re.mjs:66
+#~ msgid "Women's doubles."
+#~ msgstr "女子双打。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:1420
+#~ msgid "Would be admitted"
+#~ msgstr "将被通过"
+
+#: src/components/organisms/PkEventsList.re.mjs:452
+#~ msgid "Yesterday"
+#~ msgstr "昨天"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:501
+#~ msgid "You"
+#~ msgstr "我"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:305
+#~ msgid "You + {0} {othersWord} looking to play"
+#~ msgstr "你和另外 {0} {othersWord}想要参与游戏"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:188
+#~ msgid ""
+#~ "You declined to share your DUPR data, so nothing was linked. Sign in "
+#~ "again and choose Authorize to link."
+#~ msgstr "您拒绝共享 DUPR 数据，因此未进行任何关联。请重新登录并选择"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:611
+#~ msgid "You want to play {dayWord}"
+#~ msgstr "你想{dayWord}打球"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:342
+#~ msgid "You:"
+#~ msgstr "您："
+
+#: src/components/molecules/PlayIntentRow.re.mjs:322
+#~ msgid "You're available"
+#~ msgstr "你有空"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:305
+#~ msgid "You're available to play"
+#~ msgstr "你有空参与游戏"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:731
+#~ msgid "You're in"
+#~ msgstr "已报名"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:85
+#~ msgid "You're no longer on this session's waitlist."
+#~ msgstr "您已不在此场次的候补名单中。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:229
+#~ msgid "You're on the waitlist."
+#~ msgstr "您在候补名单中。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1306
+#~ msgid ""
+#~ "You're only matched with members who can play at the same time, and "
+#~ "that's when your event is."
+#~ msgstr "你只会与同一时间可以打球的会员匹配，该时间就是活动时间。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+#~ msgid ""
+#~ "You're only matched with players who can play at the same time, and "
+#~ "that's when your event is. This is your availability for the day; you can "
+#~ "change it while you wait."
+#~ msgstr ""
+#~ "你只会与同一时间能打球的球员匹配，活动也会安排在那个时间。这是你当天的可打"
+#~ "球时间；等待期间可随时更改。"
+
+#: src/components/organisms/PkEventsList.re.mjs:257
+#, fuzzy
+#~ msgid "Your availability for {0}"
+#~ msgstr "你的空闲时间"
+
+#: src/components/organisms/CourtPseudoEventRow.re.mjs:421
+#~ msgid "Your availability in this slot"
+#~ msgstr "您在此时段的可用时间"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+#~ msgid ""
+#~ "Your bank asks once more before {amountLabel} is charged to your saved "
+#~ "card. Press Confirm and follow your bank's steps; nothing else about your "
+#~ "card changes."
+#~ msgstr ""
+#~ "在从你保存的银行卡扣款 {amountLabel} 前，银行需要再次确认。请点击“确认”并"
+#~ "按银行提示操作；你的银行卡其他信息不会变动。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:320
+#~ msgid ""
+#~ "Your bank asks once more before the fee is charged to your saved card. "
+#~ "Press Confirm and follow your bank's steps; nothing else about your card "
+#~ "changes."
+#~ msgstr ""
+#~ "在从你保存的银行卡扣取费用前，银行需要再次确认。请点击“确认”并按银行提示操"
+#~ "作；你的银行卡其他信息不会变动。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:342
+#~ msgid ""
+#~ "Your bank wants to check it is really you before {amountLabel} is charged "
+#~ "to your saved card. Press Confirm and follow your bank's steps; your card "
+#~ "is then charged and stays on file, verified, for your next events."
+#~ msgstr ""
+#~ "在从你保存的银行卡扣款 {amountLabel} 前，银行需要核实是否为本人操作。请点"
+#~ "击“确认”并按银行提示操作；之后将完成扣款，银行卡会以已验证状态保留，供下次"
+#~ "活动使用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:318
+#~ msgid ""
+#~ "Your bank wants to check it is really you before the fee is charged to "
+#~ "your saved card. Press Confirm and follow your bank's steps; your card is "
+#~ "then charged and stays on file, verified, for your next events."
+#~ msgstr ""
+#~ "在从你保存的银行卡扣取费用前，银行需要核实是否为本人操作。请点击“确认”并按"
+#~ "银行提示操作；之后将完成扣款，银行卡会以已验证状态保留，供下次活动使用。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:415
+#~ msgid ""
+#~ "Your card is saved now, not charged — the organizer charges the fee after "
+#~ "the event."
+#~ msgstr "您的银行卡现在仅被保存，不会扣款——组织者将在活动结束后收取费用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel} later."
+#~ msgstr "您的银行卡现已保存，暂未扣款。主办方稍后将收取 {amountLabel}。"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:140
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge "
+#~ "{amountLabel}after the event."
+#~ msgstr ""
+#~ "您的银行卡现在仅被保存，不会扣款。组织者将在活动结束后收取 {amountLabel}。"
+
+#: src/components/organisms/StripePaymentEmbed.tsx:142
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee after the event."
+#~ msgstr ""
+#~ "您的银行卡现在仅被保存，不会扣款。组织者将在活动结束后收取参与费用。"
+
+#: src/components/organisms/StripePaymentEmbed.re.mjs:200
+#~ msgid ""
+#~ "Your card is saved now, not charged. The organizer will charge the "
+#~ "participation fee later."
+#~ msgstr "您的银行卡现已保存，暂未扣款。主办方稍后将收取参与费用。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:336
+#~ msgid "Your card issuer needs you to confirm this payment"
+#~ msgstr "你的发卡行需要你确认这笔付款"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:409
+#~ msgid "Your card was declined"
+#~ msgstr "你的银行卡被拒绝"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:578
+#~ msgid ""
+#~ "Your DUPR rating will stop being used here and your self-rating picker "
+#~ "comes back."
+#~ msgstr "此处将不再使用你的 DUPR 评级，自评分选择器将恢复显示。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:255
+#~ msgid ""
+#~ "Your PlayByPoint account needs attention before auto-join can be turned "
+#~ "on."
+#~ msgstr "开启自动加入前，需要先处理您的 PlayByPoint 账号。"
+
+#: src/components/organisms/EventAutoJoinToggle.re.mjs:83
+#~ msgid "Your PlayByPoint account needs to be linked again first."
+#~ msgstr "请先重新关联您的 PlayByPoint 账号。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:774
+#~ msgid ""
+#~ "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) is below the minimum. You will be placed in the pending "
+#~ "list."
+#~ msgstr ""
+#~ "您的评分 {viewerOrdinal2Str} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}）低于最低标准。您将被放入待定名单。"
+
+#: src/components/organisms/PkRSVPSection.re.mjs:315
+#~ msgid ""
+#~ "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}) is below the minimum. You will be placed in the pending "
+#~ "list."
+#~ msgstr ""
+#~ "您的评分 {viewerOrdinalStr} ~ {viewerMuStr}（DUPR {viewerDuprLo} ~ "
+#~ "{viewerDuprHi}）低于最低要求。您将被添加到待处理列表。"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:604
+#~ msgid "Your request is waiting for the organizer's approval"
+#~ msgstr "你的申请正在等待主办方批准"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:550
+#~ msgid "Your RSVP is awaiting admin approval"
+#~ msgstr "您的报名正在等待管理员审批"
+
+#: src/components/organisms/EventStickyFooter.re.mjs:461
+#~ msgid ""
+#~ "Your saved card ({refusedLabel}) can't be used here: this organizer can't "
+#~ "take {refusedBrand} cards. Save a different card to hold your spot; the "
+#~ "organizer charges {unpaidFee} after the event."
+#~ msgstr ""
+#~ "您已保存的卡（{refusedLabel}）无法在此使用：该主办方不接受 {refusedBrand} "
+#~ "卡。请保存另一张卡以保留名额；主办方将在活动结束后收取 {unpaidFee}。"

@@ -46,6 +46,10 @@ msgstr "{0} สถานที่"
 msgid "{0} locations"
 msgstr "{0} สถานที่"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "เลือกแล้ว {count} ชม."
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
 msgid "{hs}h"
 msgstr "{hs}ช."
@@ -80,99 +84,109 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr "เพิ่มช่วงเวลาด้านบน"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "คอร์ตที่ว่าง"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "เลือกเวลาที่คุณอยากเล่น"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr ""
+"เลือกเวลาที่คุณอยากเล่นในช่วงสองสัปดาห์ข้างหน้า เราจะแสดงคอร์ตที่ว่างตลอดช่วงเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr "ล้าง"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr "คอร์ต · ความหนา = จำนวน"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr "สนาม"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr "คอร์ตและช่วงเวลาว่างที่ครอบคลุมช่วงเวลาทั้งหมดของคุณ"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr "คอร์ตแต่ละแห่งแสดงพร้อมช่วงเวลาว่างต่อเนื่องที่ยาวที่สุด"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "คอร์ตสำหรับเวลาของคุณ"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
 msgstr "สร้างอีเวนต์"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr "กิจกรรม"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "ค้นหาคอร์ตว่าง"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr "ให้เจ้าภาพจัดตารางอีเวนต์เมื่อส่วนใหญ่ว่าง"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "ให้โฮสต์จองคอร์ตตอนที่พวกคุณส่วนใหญ่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "คอร์ตว่าง · ความหนา = จำนวน"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "เลือกเวลาด้านบนเพื่อดูคอร์ตที่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "ความต้องการของผู้เล่น"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr "แผนที่ความพร้อมของผู้เล่น"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr "หาผู้เล่น"
+msgid "Player demand heatmap"
+msgstr "แผนภาพความต้องการของผู้เล่น"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:155
 msgid "Reserve"
 msgstr "จอง"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr "ผลลัพธ์จัดกลุ่มตามวัน และรวมเฉพาะคอร์ตที่ว่างตลอดช่วงเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr "ตารางเวลา"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid ""
-"Set your availability for the next 2 weeks. Your events and available "
-"windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
-"ตั้งค่าความพร้อมของคุณสำหรับ 2 สัปดาห์ข้างหน้า กิจกรรมและช่วงเวลาว่างของคุณแสดงร่วมกัน "
-"เส้นสีฟ้าที่หนากว่าหมายถึงจำนวนคอร์ทที่มากกว่า"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr "แชร์กับชมรมของคุณ"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr "แตะช่องว่างเพื่อเพิ่ม · ลากเพื่อย้าย · จับขอบเพื่อปรับขนาด"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr "ใช้ทางลัดหรือกำหนดช่วงเวลาเอง แถบสีฟ้าแสดงจำนวนคอร์ตที่ว่าง"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:146
 msgid "Use option"
 msgstr "ใช้ตัวเลือกนี้"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr "เย็นวันธรรมดา"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr "เช้าวันหยุด"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr "คุณเล่นได้เมื่อไหร่?"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "อีเวนต์ของคุณ"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr "เวลาว่างของคุณ"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr "เวลาของคุณ"
 
@@ -228,6 +242,10 @@ msgstr "เวลาของคุณ"
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
+#~ msgid "Add time windows above"
+#~ msgstr "เพิ่มช่วงเวลาด้านบน"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "ความพร้อมแบบต่อเนื่อง"
@@ -236,17 +254,34 @@ msgstr "เวลาของคุณ"
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr "ช่วงเวลาว่างของสนามจะแสดงเฉพาะเมื่อตรงกับช่วงเวลาของคุณเท่านั้น"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr "สนาม"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
+#~ msgid "Courts · thickness = count"
+#~ msgstr "คอร์ต · ความหนา = จำนวน"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr "คอร์ท · ความหนา = จำนวน"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr "คอร์ตและช่วงเวลาว่างที่ครอบคลุมช่วงเวลาทั้งหมดของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
+#~ msgid ""
+#~ "Courts are listed individually with their largest continuous openings."
+#~ msgstr "คอร์ตแต่ละแห่งแสดงพร้อมช่วงเวลาว่างต่อเนื่องที่ยาวที่สุด"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr "สนามที่ว่างในช่วงเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
+#~ msgid "Events"
+#~ msgstr "กิจกรรม"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr "ให้เจ้าภาพจัดตารางอีเวนต์เมื่อส่วนใหญ่ว่าง"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -261,9 +296,21 @@ msgstr "เวลาของคุณ"
 #~ msgid "open"
 #~ msgstr "เปิด"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+#~ msgid "Player availability heatmap"
+#~ msgstr "แผนที่ความพร้อมของผู้เล่น"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
+#~ msgid "Players"
+#~ msgstr "หาผู้เล่น"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
 #~ msgid "Savingâ¦"
 #~ msgstr "กำลังบันทึก…"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
+#~ msgid "Schedule"
+#~ msgstr "ตารางเวลา"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid ""
@@ -280,6 +327,14 @@ msgstr "เวลาของคุณ"
 #~ msgstr ""
 #~ "ตั้งค่าความพร้อมของคุณสำหรับ 2 สัปดาห์ข้างหน้า กิจกรรมและช่วงเวลาว่างของคุณแสดงร่วมกัน "
 #~ "โดยกรอบเซลล์สีฟ้าแสดงคอร์ต"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
+#~ msgid ""
+#~ "Set your availability for the next 2 weeks. Your events and available "
+#~ "windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
+#~ "ตั้งค่าความพร้อมของคุณสำหรับ 2 สัปดาห์ข้างหน้า กิจกรรมและช่วงเวลาว่างของคุณแสดงร่วมกัน "
+#~ "เส้นสีฟ้าที่หนากว่าหมายถึงจำนวนคอร์ทที่มากกว่า"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:692
 #~ msgid ""
@@ -306,3 +361,11 @@ msgstr "เวลาของคุณ"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:217
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr "ดู {segCourtsPhrase} และจอง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
+#~ msgid "When can you play?"
+#~ msgstr "คุณเล่นได้เมื่อไหร่?"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
+#~ msgid "Your availability"
+#~ msgstr "เวลาว่างของคุณ"

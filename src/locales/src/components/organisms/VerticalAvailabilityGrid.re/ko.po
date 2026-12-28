@@ -46,6 +46,10 @@ msgstr "{0}장소"
 msgid "{0} locations"
 msgstr "{0}장소"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "{count}시간 선택됨"
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
 msgid "{hs}h"
 msgstr "{hs}시간"
@@ -80,99 +84,113 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr "위에서 시간 창 추가"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "이용 가능한 코트"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "플레이할 시간을 선택하세요"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr ""
+"앞으로 2주 중 플레이할 시간을 선택하세요. 선택한 시간 내내 열려 있는 코트를 "
+"보여드립니다."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr "지우기"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr "코트 · 굵기 = 횟수"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr "코트"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr "전체 시간대를 포함하는 코트 및 빈 시간"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr "코트별로 가장 긴 연속 빈 시간이 표시됩니다."
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "내 시간에 맞는 코트"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
 msgstr "이벤트 만들기"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr "이벤트"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "빈 코트 찾기"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr "대부분 가능한 시간에 호스트가 이벤트를 예약하도록 합니다"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "대부분이 가능한 시간에 호스트가 코트를 예약하게 하세요"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "빈 코트 · 두께 = 개수"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "위에서 시간을 선택하면 빈 코트가 표시됩니다"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "플레이어 수요"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr "플레이어 가용성 히트맵"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr "플레이어"
+msgid "Player demand heatmap"
+msgstr "플레이어 수요 히트맵"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:155
 msgid "Reserve"
 msgstr "예약"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr ""
+"결과는 날짜별로 묶이며, 선택한 시간 전체에 열려 있는 코트만 포함됩니다."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr "저장"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr "저장 중…"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr "일정"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid ""
-"Set your availability for the next 2 weeks. Your events and available "
-"windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
-"향후 2주간 가능한 시간을 설정하세요. 일정과 가능한 시간대가 함께 표시되며, 굵"
-"은 청록색 선일수록 더 많은 코트를 의미합니다."
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr "클럽과 공유"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr "빈 시간 탭하여 추가 · 드래그하여 이동 · 가장자리를 잡아 크기 조절"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr ""
+"단축 옵션을 사용하거나 원하는 시간대를 직접 그려보세요. 청록색 띠는 열려 있"
+"는 코트 수를 나타냅니다."
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:146
 msgid "Use option"
 msgstr "옵션 사용"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr "평일 저녁"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr "주말 오전"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr "언제 플레이할 수 있나요?"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "내 이벤트"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr "내 가능 시간"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr "내 시간"
 
@@ -228,6 +246,10 @@ msgstr "내 시간"
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
+#~ msgid "Add time windows above"
+#~ msgstr "위에서 시간 창 추가"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "연속 이용 가능"
@@ -236,17 +258,34 @@ msgstr "내 시간"
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr "코트 공개 시간은 내 시간과 겹치는 경우에만 표시됩니다."
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr "코트"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
+#~ msgid "Courts · thickness = count"
+#~ msgstr "코트 · 굵기 = 횟수"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr "코트 · 두께 = 수량"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr "전체 시간대를 포함하는 코트 및 빈 시간"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
+#~ msgid ""
+#~ "Courts are listed individually with their largest continuous openings."
+#~ msgstr "코트별로 가장 긴 연속 빈 시간이 표시됩니다."
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr "내 시간에 이용 가능한 코트"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
+#~ msgid "Events"
+#~ msgstr "이벤트"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr "대부분 가능한 시간에 호스트가 이벤트를 예약하도록 합니다"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -261,9 +300,21 @@ msgstr "내 시간"
 #~ msgid "open"
 #~ msgstr "열림"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+#~ msgid "Player availability heatmap"
+#~ msgstr "플레이어 가용성 히트맵"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
+#~ msgid "Players"
+#~ msgstr "플레이어"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
 #~ msgid "Savingâ¦"
 #~ msgstr "저장 중…"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
+#~ msgid "Schedule"
+#~ msgstr "일정"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid ""
@@ -280,6 +331,14 @@ msgstr "내 시간"
 #~ msgstr ""
 #~ "향후 2주간 가능한 시간을 설정하세요. 일정과 가능한 시간대가 함께 표시되"
 #~ "며, 청록색 테두리는 코트를 나타냅니다."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
+#~ msgid ""
+#~ "Set your availability for the next 2 weeks. Your events and available "
+#~ "windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
+#~ "향후 2주간 가능한 시간을 설정하세요. 일정과 가능한 시간대가 함께 표시되"
+#~ "며, 굵은 청록색 선일수록 더 많은 코트를 의미합니다."
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:692
 #~ msgid ""
@@ -308,3 +367,11 @@ msgstr "내 시간"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:217
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr "{segCourtsPhrase} 보기 및 예약"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
+#~ msgid "When can you play?"
+#~ msgstr "언제 플레이할 수 있나요?"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
+#~ msgid "Your availability"
+#~ msgstr "내 가능 시간"

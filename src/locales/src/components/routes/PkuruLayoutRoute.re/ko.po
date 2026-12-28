@@ -288,10 +288,6 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "참가자는 RSVP 시 카드를 저장합니다. 자동으로 청구되지 않습니다."
 
-#: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr "가능 시간"
-
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "승인 대기 중"
@@ -382,7 +378,7 @@ msgid "club-name"
 msgstr "클럽명"
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr "클럽"
 
@@ -416,6 +412,10 @@ msgstr "해당 위치를 저장할 수 없습니다"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "\\\"{address}\\\"을(를) 찾을 수 없습니다. 장소를 선택하세요:"
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "코트"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -499,8 +499,8 @@ msgstr "설명:"
 msgid "Discard"
 msgstr "삭제"
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr "탐색"
 
@@ -769,7 +769,7 @@ msgstr "현재 위치 유지"
 msgid "Korea Time"
 msgstr "한국 시간"
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr "리더보드"
 
@@ -795,8 +795,8 @@ msgstr "대화 기록 불러오는 중..."
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr "로딩 중..."
 
@@ -827,13 +827,17 @@ msgstr "장소:"
 msgid "login with Line"
 msgstr "Line으로 로그인"
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr "지도"
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr "지도 보기"
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "매치메이킹"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -856,11 +860,11 @@ msgid "My events"
 msgstr "내 이벤트"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr "내 이벤트"
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr "새로 만들기"
 
@@ -868,7 +872,7 @@ msgstr "새로 만들기"
 msgid "New Comment"
 msgstr "새 댓글"
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr "새 이벤트"
 
@@ -919,7 +923,7 @@ msgstr "알림"
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr "알림"
 
@@ -972,7 +976,7 @@ msgid "Private event"
 msgstr "비공개 이벤트"
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr "프로필"
 
@@ -1252,6 +1256,10 @@ msgstr ""
 #~ "다. RSVP 목록에서 원하는 때에 참가자 한 명 또는 전원에게 청구할 수 있고, "
 #~ "금액은 Stripe 계정으로 입금됩니다."
 
+#: src/components/pages/PkuruLayout.re.mjs:254
+#~ msgid "Availability"
+#~ msgstr "가능 시간"
+
 #: src/components/molecules/LevelPicker.re.mjs:27
 #~ msgid "Beginner"
 #~ msgstr "초급"
@@ -1279,6 +1287,14 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr "플레이어 프로필을 완성하세요"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "시간을 저장해 플레이어와 호스트가 있는 코트를 찾으려면 먼저 프로필을 완성"
+#~ "하세요."
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid ""

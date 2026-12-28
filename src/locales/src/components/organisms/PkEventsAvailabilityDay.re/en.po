@@ -13,15 +13,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:497
-#: src/components/molecules/PlayIntentRow.re.mjs:635
+#: src/components/molecules/PlayIntentRow.re.mjs:594
+#: src/components/molecules/PlayIntentRow.re.mjs:732
 msgid "· peak {0}–{1}"
 msgstr ""
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:57
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:97
-#: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:493
+#: src/components/molecules/PlayIntentRow.re.mjs:353
+#: src/components/molecules/PlayIntentRow.re.mjs:590
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr ""
 
@@ -44,7 +44,7 @@ msgstr ""
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
 #: src/components/molecules/CourtOpeningCard.re.mjs:58
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
-#: src/components/molecules/PlayIntentRow.re.mjs:345
+#: src/components/molecules/PlayIntentRow.re.mjs:378
 msgid "{0} court"
 msgstr ""
 
@@ -55,7 +55,7 @@ msgstr ""
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
 #: src/components/molecules/CourtOpeningCard.re.mjs:59
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
-#: src/components/molecules/PlayIntentRow.re.mjs:346
+#: src/components/molecules/PlayIntentRow.re.mjs:379
 msgid "{0} courts"
 msgstr ""
 
@@ -63,11 +63,11 @@ msgstr ""
 #~ msgid "{0} courts available"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:321
+#: src/components/molecules/PlayIntentRow.re.mjs:354
 msgid "{0} event"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:322
+#: src/components/molecules/PlayIntentRow.re.mjs:355
 msgid "{0} events"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgstr ""
 msgid "{0} locations"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:592
 msgid "{0} people"
 msgstr ""
 
@@ -95,11 +95,11 @@ msgstr ""
 #~ msgid "{0} people looking to play"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:730
 msgid "{0} people want to play"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:494
+#: src/components/molecules/PlayIntentRow.re.mjs:591
 msgid "{0} person"
 msgstr ""
 
@@ -107,17 +107,25 @@ msgstr ""
 #~ msgid "{0} person looking to play"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:632
+#: src/components/molecules/PlayIntentRow.re.mjs:729
 msgid "{0} person wants to play"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:333
+#: src/components/molecules/PlayIntentRow.re.mjs:366
 msgid "{0} player"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:334
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{0} player is in the play queue at {name}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:367
 msgid "{0} players"
 msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{0} players are in the play queue at {name}"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:137
 #~ msgid "{0} segment"
@@ -135,12 +143,16 @@ msgstr ""
 #~ msgid "{0} time options"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:344
+#: src/components/molecules/PlayIntentRow.re.mjs:377
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:448
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:365
+#: src/components/molecules/PlayIntentRow.re.mjs:728
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr ""
 
@@ -198,19 +210,21 @@ msgstr ""
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:261
+#: src/components/molecules/PlayIntentRow.re.mjs:263
 msgid "Afternoon"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:249
+#: src/components/molecules/PlayIntentRow.re.mjs:251
 msgid "Anytime"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:392
+#: src/components/molecules/PlayIntentRow.re.mjs:489
 msgid "Cancel"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:659
+#: src/components/molecules/PlayIntentRow.re.mjs:280
+#: src/components/molecules/PlayIntentRow.re.mjs:282
+#: src/components/molecules/PlayIntentRow.re.mjs:756
 msgid "Change times"
 msgstr ""
 
@@ -218,7 +232,8 @@ msgstr ""
 #~ msgid "Continuous availability"
 #~ msgstr ""
 
-#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/molecules/PlayIntentRow.re.mjs:432
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 msgid "Court"
 msgstr ""
 
@@ -230,7 +245,7 @@ msgstr ""
 #~ msgid "Courts available during your time"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:472
+#: src/components/molecules/PlayIntentRow.re.mjs:569
 msgid "Courts covering your complete time"
 msgstr ""
 
@@ -238,24 +253,28 @@ msgstr ""
 msgid "Create event"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:267
+#: src/components/molecules/PlayIntentRow.re.mjs:269
 msgid "Evening"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Host an event at this time"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:555
+#: src/components/molecules/PlayIntentRow.re.mjs:652
 msgid "Host event"
 msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "Join the queue"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:491
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #~ msgid "Long opening"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:578
+#: src/components/molecules/PlayIntentRow.re.mjs:675
 msgid "Mark available"
 msgstr ""
 
@@ -263,11 +282,11 @@ msgstr ""
 #~ msgid "Match my time"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:255
+#: src/components/molecules/PlayIntentRow.re.mjs:257
 msgid "Morning"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:480
+#: src/components/molecules/PlayIntentRow.re.mjs:577
 msgid "No court is currently available for an entire selected window."
 msgstr ""
 
@@ -275,7 +294,7 @@ msgstr ""
 #~ msgid "open"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:352
+#: src/components/molecules/PlayIntentRow.re.mjs:385
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr ""
 
@@ -287,13 +306,17 @@ msgstr ""
 #~ msgid "others"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Pick one time window to host an event"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:278
-msgid "Play today"
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
 msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr ""
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:431
 msgid "Player availability heatmap"
@@ -307,8 +330,10 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:534
-#: src/components/molecules/PlayIntentRow.re.mjs:669
+#: src/components/molecules/PlayIntentRow.re.mjs:292
+#: src/components/molecules/PlayIntentRow.re.mjs:294
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:766
 msgid "Remove all"
 msgstr ""
 
@@ -316,7 +341,7 @@ msgstr ""
 msgid "Reserve"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:312
+#: src/components/molecules/PlayIntentRow.re.mjs:345
 msgid "Set your time"
 msgstr ""
 
@@ -344,7 +369,7 @@ msgstr ""
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:384
+#: src/components/molecules/PlayIntentRow.re.mjs:481
 msgid "When can you play {dayWord}?"
 msgstr ""
 
@@ -356,7 +381,7 @@ msgstr ""
 #~ msgid "You + {0} {othersWord} looking to play"
 #~ msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:613
+#: src/components/molecules/PlayIntentRow.re.mjs:710
 msgid "You want to play {dayWord}"
 msgstr ""
 

@@ -25,13 +25,13 @@ msgstr "· {0} รอดำเนินการ"
 msgid "· +{0} waitlist"
 msgstr "· +{0} รายชื่อคอย"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:594
+#: src/components/molecules/PlayIntentRow.re.mjs:732
 msgid "· peak {0}–{1}"
 msgstr "· ช่วงพีค {0}–{1}"
 
-#: src/components/organisms/PkEventRow.re.mjs:736
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:759
+#: src/components/organisms/PkEventRow.re.mjs:846
 msgid "[missing title]"
 msgstr "[ไม่มีหัวข้อ]"
 
@@ -41,9 +41,9 @@ msgstr "[ไม่มีหัวข้อ]"
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:219
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:516
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:61
-#: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:491
-#: src/components/organisms/PkEventsList.re.mjs:236
+#: src/components/molecules/PlayIntentRow.re.mjs:353
+#: src/components/molecules/PlayIntentRow.re.mjs:590
+#: src/components/organisms/PkEventsList.re.mjs:235
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{1}"
 
@@ -71,7 +71,7 @@ msgstr "{0} ช่วงเวลาต่อเนื่อง"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:212
-#: src/components/molecules/PlayIntentRow.re.mjs:345
+#: src/components/molecules/PlayIntentRow.re.mjs:378
 msgid "{0} court"
 msgstr "สนาม {0}"
 
@@ -87,7 +87,7 @@ msgstr "การจองคอร์ท {0} รายการ"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:213
-#: src/components/molecules/PlayIntentRow.re.mjs:346
+#: src/components/molecules/PlayIntentRow.re.mjs:379
 msgid "{0} courts"
 msgstr "{0} สนาม"
 
@@ -95,11 +95,11 @@ msgstr "{0} สนาม"
 msgid "{0} courts available"
 msgstr "{0} คอร์ดว่าง"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:321
+#: src/components/molecules/PlayIntentRow.re.mjs:354
 msgid "{0} event"
 msgstr "{0} กิจกรรม"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:322
+#: src/components/molecules/PlayIntentRow.re.mjs:355
 msgid "{0} events"
 msgstr "{0} กิจกรรม"
 
@@ -131,50 +131,58 @@ msgstr "มีผู้เล่นอื่น {0} คนว่างในช�
 msgid "{0} other players available in this slot"
 msgstr "มีผู้เล่นอื่น {0} คนว่างในช่วงเวลานี้"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:493
+#: src/components/molecules/PlayIntentRow.re.mjs:592
 msgid "{0} people"
 msgstr "{0} คน"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:730
 msgid "{0} people want to play"
 msgstr "{0} คนอยากเล่น"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:492
+#: src/components/molecules/PlayIntentRow.re.mjs:591
 msgid "{0} person"
 msgstr "{0} คน"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:630
+#: src/components/molecules/PlayIntentRow.re.mjs:729
 msgid "{0} person wants to play"
 msgstr "{0} คนอยากเล่น"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:220
-#: src/components/molecules/PlayIntentRow.re.mjs:333
+#: src/components/molecules/PlayIntentRow.re.mjs:366
 msgid "{0} player"
 msgstr "{0} คน"
 
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "มีผู้เล่น {0} คนอยู่ในคิวเล่นที่ {name}"
+
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:221
-#: src/components/molecules/PlayIntentRow.re.mjs:334
+#: src/components/molecules/PlayIntentRow.re.mjs:367
 msgid "{0} players"
 msgstr "{0} คน"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "มีผู้เล่น {0} คนอยู่ในคิวเล่นที่ {name}"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "ถูกปฏิเสธ {0} รายการ"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:344
+#: src/components/molecules/PlayIntentRow.re.mjs:377
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:623
-msgid "{count} players"
-msgstr "ผู้เล่น {count} คน"
+#: src/components/molecules/PlayIntentRow.re.mjs:448
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:528
-msgid "{count} waiting"
-msgstr "รออยู่ {count} คน"
+#: src/components/shared/EventsListView.re.mjs:34
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr "{courtSlots, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:629
+#: src/components/molecules/PlayIntentRow.re.mjs:365
+#: src/components/molecules/PlayIntentRow.re.mjs:728
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr "{demandCount, plural, one {{0}} other {{1}}}"
 
@@ -196,17 +204,6 @@ msgstr "{hs}ช."
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:287
 msgid "{hs}h {ms}m"
 msgstr "{hs}ช. {ms}น."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:552
-msgid ""
-"{joined} of {size5} players so far. Members who join the queue are added to "
-"your game until it's full."
-msgstr ""
-"ขณะนี้มีผู้เล่น {joined} จาก {size5} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:546
-msgid "{joined}/{size5} players"
-msgstr "ผู้เล่น {joined}/{size5} คน"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:105
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:215
@@ -253,19 +250,23 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{position} in queue"
 msgstr "อันดับ {position} ในคิว"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:540
-msgid "{readyText}/{slotsText} ready"
-msgstr "พร้อมแล้ว {readyText}/{slotsText}"
-
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/shared/EventsListView.re.mjs:164
+#: src/components/shared/EventsListView.re.mjs:35
+msgid "{slotCount} court slot"
+msgstr "ช่วงเวลาคอร์ต {slotCount} ช่วง"
+
+#: src/components/shared/EventsListView.re.mjs:36
+msgid "{slotCount} court slots"
+msgstr "ช่วงเวลาคอร์ต {slotCount} ช่วง"
+
+#: src/components/shared/EventsListView.re.mjs:182
 msgid "{totalEvents, plural, one {{0}} other {{1}}}"
 msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 
-#: src/components/shared/EventsListView.re.mjs:199
+#: src/components/shared/EventsListView.re.mjs:217
 msgid "← previous"
 msgstr "← ก่อนหน้า"
 
@@ -276,10 +277,6 @@ msgstr "♂/♀ ทักษะ"
 #: src/components/molecules/EventBookings.re.mjs:54
 msgid "1 court reservation"
 msgstr "การจองคอร์ท 1 รายการ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:621
-msgid "1 player"
-msgstr "ผู้เล่น 1 คน"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:508
 msgid "A card is required to hold your spot"
@@ -297,14 +294,6 @@ msgstr ""
 msgid "A message is required"
 msgstr "ต้องระบุข้อความ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:249
-msgid "A party can be three players at most."
-msgstr "ปาร์ตี้มีผู้เล่นได้สูงสุดสามคน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1666
-msgid "A party of men and women plays mixed doubles."
-msgstr "ปาร์ตี้ที่มีทั้งชายและหญิงจะเล่นคู่ผสม"
-
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:164
 msgid "A spot opened. Accepting it for you…"
 msgstr "มีที่ว่างแล้ว กำลังรับที่ให้คุณ…"
@@ -321,16 +310,6 @@ msgstr "กิจกรรม"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "เพิ่มข้อความส่วนตัว — พวกเขาจะเห็นในคำเชิญ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1350
-#: src/components/organisms/PlayQueueCard.re.mjs:1352
-msgid "Add a player"
-msgstr "เพิ่มผู้เล่น"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1978
-msgid ""
-"Add a time to your availability to be matched with them. You keep your place."
-msgstr "เพิ่มเวลาที่คุณว่างเพื่อจับคู่กับพวกเขา คุณยังคงรักษาตำแหน่งไว้"
-
 #: src/components/pages/PkEventPage.re.mjs:774
 msgid "Add details participants should know before arriving"
 msgstr "เพิ่มรายละเอียดที่ผู้เข้าร่วมควรรู้ก่อนมาถึง"
@@ -338,17 +317,6 @@ msgstr "เพิ่มรายละเอียดที่ผู้เข้
 #: src/components/organisms/PkRSVPSection.re.mjs:887
 msgid "Add player"
 msgstr "เพิ่มผู้เล่น"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1219
-msgid "Add time"
-msgstr "เพิ่มเวลา"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1365
-msgid ""
-"Add up to two players. You'll be put in the same game; they're told, and can "
-"leave."
-msgstr ""
-"เพิ่มผู้เล่นได้สูงสุด 2 คน พวกเขาจะถูกจัดให้อยู่ในเกมเดียวกับคุณ โดยจะได้รับแจ้งและสามารถออกได้"
 
 #: src/components/molecules/LevelPicker.re.mjs:42
 #: src/components/molecules/SkillDistributionChart.re.mjs:41
@@ -359,14 +327,9 @@ msgstr "ขั้นสูง"
 msgid "Advanced players"
 msgstr "ผู้เล่นระดับสูง"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:261
-#: src/components/organisms/PlayQueueCard.re.mjs:1171
+#: src/components/molecules/PlayIntentRow.re.mjs:263
 msgid "Afternoon"
 msgstr "บ่าย"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1159
-msgid "All day"
-msgstr "ทั้งวัน"
 
 #: src/components/atoms/LevelTagPills.re.mjs:57
 #: src/components/pages/PkEventPage.re.mjs:354
@@ -374,24 +337,12 @@ msgstr "ทั้งวัน"
 msgid "All levels"
 msgstr "ทุกระดับ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1882
-msgid ""
-"An event is created as soon as another member who can play at the same time "
-"joins. You'll be notified; you can leave this page."
-msgstr ""
-"ระบบจะสร้างอีเวนต์ทันทีที่มีสมาชิกอีกคนที่เล่นได้ในเวลาเดียวกันเข้าร่วม คุณจะได้รับการแจ้งเตือน "
-"และออกจากหน้านี้ได้"
-
 #: src/components/molecules/EventUnmerge.re.mjs:39
 msgid ""
 "An event just like one of the originals has been made since. Cancel it "
 "first, then undo the merge."
 msgstr ""
 "มีการสร้างกิจกรรมที่เหมือนกับกิจกรรมเดิมขึ้นมาแล้ว ให้ยกเลิกกิจกรรมนั้นก่อน แล้วจึงเลิกทำการรวม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2310
-msgid "An event was created for your game, at a time all four of you can play."
-msgstr "สร้างกิจกรรมสำหรับเกมของคุณแล้ว ในเวลาที่ทั้งสี่คนเล่นได้"
 
 #: src/components/molecules/EventFiltersToolbar.re.mjs:67
 msgid "Any level"
@@ -401,7 +352,7 @@ msgstr "ทุกระดับ"
 msgid "Anything members should know: what to bring, who it's for…"
 msgstr "สิ่งที่สมาชิกควรรู้: ของที่ต้องนำมา กิจกรรมนี้เหมาะกับใคร…"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:249
+#: src/components/molecules/PlayIntentRow.re.mjs:251
 msgid "Anytime"
 msgstr "เวลาใดก็ได้"
 
@@ -537,7 +488,7 @@ msgstr "แจ้งเตือนได้อีกครั้ง:"
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
-#: src/components/molecules/PlayIntentRow.re.mjs:390
+#: src/components/molecules/PlayIntentRow.re.mjs:489
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -553,7 +504,7 @@ msgstr "ยกเลิกกิจกรรม"
 msgid "Cancel invite"
 msgstr "ยกเลิกคำเชิญ"
 
-#: src/components/organisms/PkEventRow.re.mjs:740
+#: src/components/organisms/PkEventRow.re.mjs:763
 msgid "Canceled"
 msgstr "ยกเลิกแล้ว"
 
@@ -605,7 +556,9 @@ msgstr ""
 msgid "Change"
 msgstr "เปลี่ยน"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:657
+#: src/components/molecules/PlayIntentRow.re.mjs:280
+#: src/components/molecules/PlayIntentRow.re.mjs:282
+#: src/components/molecules/PlayIntentRow.re.mjs:756
 msgid "Change times"
 msgstr "เปลี่ยนเวลา"
 
@@ -634,27 +587,6 @@ msgstr "เรียกเก็บเงิน"
 msgid "Charging…"
 msgstr "กำลังเรียกเก็บเงิน…"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:228
-msgid "Choose a start and an end time for each day."
-msgstr "โปรดเลือกเวลาเริ่มและเวลาสิ้นสุดของแต่ละวัน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1285
-msgid "Choose a time"
-msgstr "เลือกเวลา"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1713
-msgid "Choose when you can play"
-msgstr "เลือกเวลาที่คุณเล่นได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:254
-msgid "Choose when you can play."
-msgstr "เลือกเวลาที่คุณเล่นได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2192
-#: src/components/organisms/PlayQueueCard.re.mjs:2225
-msgid "Choose your queue"
-msgstr "เลือกคิวของคุณ"
-
 #: src/components/organisms/EventStickyFooter.re.mjs:796
 #: src/components/organisms/EventStickyFooter.re.mjs:941
 msgid "Claim spot"
@@ -677,7 +609,6 @@ msgid "Click to edit"
 msgstr "คลิกเพื่อแก้ไข"
 
 #: src/components/organisms/DuprJoinGate.re.mjs:109
-#: src/components/organisms/PlayQueueCard.re.mjs:476
 msgid "Close"
 msgstr "ปิด"
 
@@ -715,19 +646,6 @@ msgstr "รวมกับอีกกิจกรรมหนึ่ง"
 msgid "Come play with us!"
 msgstr "มาเล่นกับเราสิ!"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2203
-#: src/components/organisms/PlayQueueCard.re.mjs:2285
-msgid "Competitive"
-msgstr "แข่งขัน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1923
-msgid "Competitive match"
-msgstr "แมตช์แข่งขัน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1441
-msgid "Competitive queue"
-msgstr "คิวแข่งขัน"
-
 #: src/components/molecules/LevelPicker.re.mjs:22
 msgid "Complete Beginner"
 msgstr "ผู้เริ่มต้นสมบูรณ์"
@@ -742,8 +660,9 @@ msgstr "กรอกข้อมูลโปรไฟล์นักกีฬา
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "กรอกข้อมูลโปรไฟล์ให้ครบก่อนแชร์ตารางว่างกับผู้เล่นและเจ้าภาพ"
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr "กรอกโปรไฟล์ให้ครบก่อนบันทึกเวลา เพื่อค้นหาคอร์ตที่มีผู้เล่นและโฮสต์"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
 msgid "Computed rating"
@@ -753,10 +672,6 @@ msgstr "เรตติ้งที่คำนวณแล้ว"
 #: src/components/organisms/StripePaymentEmbed.re.mjs:380
 msgid "Confirm"
 msgstr "ยืนยัน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1423
-msgid "Confirm details"
-msgstr "ยืนยันรายละเอียด"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:488
 #: src/components/organisms/EventLocationAvailability.re.mjs:530
@@ -811,8 +726,10 @@ msgstr "เชื่อมต่อ DUPR ไม่ได้ กรุณาล�
 
 #: src/components/molecules/EventBookings.re.mjs:102
 #: src/components/organisms/PkRSVPSection.re.mjs:1484
-#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/molecules/PlayIntentRow.re.mjs:432
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
+#: src/components/organisms/PkEventsList.re.mjs:222
 msgid "Court"
 msgstr "คอร์ท"
 
@@ -842,7 +759,7 @@ msgstr "สนาม"
 msgid "Courts available"
 msgstr "คอร์ตที่ว่าง"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:470
+#: src/components/molecules/PlayIntentRow.re.mjs:569
 msgid "Courts covering your complete time"
 msgstr "คอร์ตที่ครอบคลุมเวลาทั้งหมดของคุณ"
 
@@ -866,7 +783,7 @@ msgstr "เบราว์เซอร์นี้ไม่รองรับต
 msgid "Date to be confirmed"
 msgstr "รอยืนยันวันที่"
 
-#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/PkEventRow.re.mjs:635
 #: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "ปฏิเสธ"
@@ -958,11 +875,6 @@ msgid ""
 msgstr ""
 "DUPR ยังไม่ยืนยันบัญชีของคุณในขณะนี้ ลองอีกครั้งในอีกสักครู่ หรือเชื่อมต่อ DUPR ใหม่ในการตั้งค่า"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:222
-#: src/components/organisms/PlayQueueCard.re.mjs:1481
-msgid "DUPR doesn't allow your account to play rated matches."
-msgstr "DUPR ไม่อนุญาตให้บัญชีของคุณเล่นแมตช์จัดอันดับ"
-
 #: src/components/organisms/DuprJoinGate.re.mjs:101
 msgid "DUPR has restricted your account"
 msgstr "DUPR ได้จำกัดบัญชีของคุณ"
@@ -981,10 +893,6 @@ msgid ""
 "you join a DUPR event."
 msgstr ""
 "DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:224
-msgid "DUPR hasn't confirmed your account yet. Try again later."
-msgstr "DUPR ยังไม่ได้ยืนยันบัญชีของคุณ ลองใหม่ภายหลัง"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:392
 msgid "DUPR ID"
@@ -1103,13 +1011,12 @@ msgstr "กำลังประเมินคำขอที่รอดำเ
 msgid "even"
 msgstr "เท่าเทียม"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:267
-#: src/components/organisms/PlayQueueCard.re.mjs:1177
+#: src/components/molecules/PlayIntentRow.re.mjs:269
 msgid "Evening"
 msgstr "เย็น"
 
-#: src/components/shared/EventsListView.re.mjs:165
-#: src/components/organisms/PkEventsList.re.mjs:239
+#: src/components/shared/EventsListView.re.mjs:183
+#: src/components/organisms/PkEventsList.re.mjs:238
 msgid "event"
 msgstr "กิจกรรม"
 
@@ -1142,22 +1049,14 @@ msgstr "ชื่อกิจกรรม"
 msgid "Event updated"
 msgstr "อัปเดตกิจกรรมแล้ว"
 
-#: src/components/shared/EventsListView.re.mjs:166
-#: src/components/organisms/PkEventsList.re.mjs:240
+#: src/components/shared/EventsListView.re.mjs:184
+#: src/components/organisms/PkEventsList.re.mjs:239
 msgid "events"
 msgstr "กิจกรรม"
 
 #: src/components/organisms/ClubNotifyButton.re.mjs:196
 msgid "Every member is already on this event, so nobody was notified."
 msgstr "สมาชิกทุกคนอยู่ในกิจกรรมนี้แล้ว จึงไม่มีการแจ้งเตือนใคร"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:247
-msgid "Everyone in your party must be able to use this queue."
-msgstr "ทุกคนในกลุ่มของคุณต้องสามารถใช้คิวนี้ได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:240
-msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
-msgstr "ทุกคนในปาร์ตี้ต้องเชื่อมบัญชี DUPR สำหรับแมตช์ DUPR"
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:631
 msgid "Everyone reviewed"
@@ -1173,33 +1072,26 @@ msgstr "กิจกรรมภายนอก"
 msgid "Female"
 msgstr "หญิง"
 
-#: src/components/shared/EventsListView.re.mjs:140
+#: src/components/shared/EventsListView.re.mjs:158
 msgid "Filtered by date"
 msgstr "กรองตามวันที่"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1445
-msgid "Find players to practice with"
-msgstr "หาผู้เล่นมาซ้อมด้วยกัน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1445
-#: src/components/organisms/PlayQueueCard.re.mjs:2236
-msgid "Find your next ranked match"
-msgstr "หาแมตช์จัดอันดับถัดไปของคุณ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1613
-msgid "For a court you've booked, or whenever you're free."
-msgstr "สำหรับสนามที่คุณจองไว้ หรือเวลาไหนก็ได้ที่คุณว่าง"
+#: src/components/pages/PkLocationPage.re.mjs:120
+#, fuzzy
+msgid "Find a game at this venue"
+msgstr "ค้นหาสนาม"
 
 #: src/components/organisms/ProfileModal.re.mjs:380
 msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "สำหรับการอัปเดตกิจกรรมและการแจ้งเตือน เราจะส่งลิงก์ยืนยันไปทางอีเมล"
 
+#: src/components/organisms/PkEventRow.re.mjs:459
 #: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "ฟรี"
 
-#: src/components/organisms/PkEventsList.re.mjs:444
+#: src/components/organisms/PkEventsList.re.mjs:447
 msgid "Friday"
 msgstr "วันศุกร์"
 
@@ -1216,17 +1108,15 @@ msgstr "เพศ"
 msgid "Gender not provided"
 msgstr "ไม่ได้ระบุเพศ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2218
-msgid "Get repetitions and play time without rating pressure."
-msgstr "ได้ฝึกซ้ำและมีเวลาเล่นโดยไม่ต้องกังวลเรื่องเรตติ้ง"
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid ""
+"Get matched first. If the others have a time, your game is then; if not, the "
+"four of you settle one afterwards."
+msgstr ""
 
 #: src/components/molecules/AddToCalendar.re.mjs:27
 msgid "Google Calendar"
 msgstr "Google Calendar"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:266
-msgid "h"
-msgstr "ชม."
 
 #: src/components/pages/PkEventPage.re.mjs:590
 msgid "Hide location details"
@@ -1240,11 +1130,11 @@ msgstr "ซ่อนช่วงเวลา"
 msgid "Highly skilled players"
 msgstr "ผู้เล่นที่มีทักษะสูงมาก"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:556
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Host an event at this time"
 msgstr "จัดกิจกรรมในช่วงเวลานี้"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:553
+#: src/components/molecules/PlayIntentRow.re.mjs:652
 msgid "Host event"
 msgstr "จัดกิจกรรม"
 
@@ -1319,25 +1209,17 @@ msgid ""
 "It is saved now, not charged: the organizer charges the fee after the event."
 msgstr "ระบบบันทึกไว้เท่านั้น ยังไม่เรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าธรรมเนียมหลังจบกิจกรรม"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2327
-msgid "It's no longer looking for players."
-msgstr "ไม่ได้หาผู้เล่นเพิ่มแล้ว"
-
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Join"
 msgstr "เข้าร่วม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1720
-msgid "Join competitive"
-msgstr "เข้าร่วมแข่งขัน"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "เข้าร่วมผ่าน {externalSource2}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1720
-msgid "Join practice"
-msgstr "เข้าร่วมซ้อม"
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "เข้าคิว"
 
 #: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "Join this event to take part in the chat"
@@ -1368,7 +1250,6 @@ msgid "joined the event"
 msgstr "เข้าร่วมกิจกรรม"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:482
-#: src/components/organisms/PlayQueueCard.re.mjs:1719
 msgid "Joining..."
 msgstr "กำลังเข้าร่วม..."
 
@@ -1396,27 +1277,15 @@ msgstr "รอบที่แล้ว"
 msgid "Last synced"
 msgstr "ซิงค์ล่าสุด"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1480
-msgid ""
-"Leans your match towards players who also play for DUPR. When all four do, "
-"the results go to DUPR."
-msgstr ""
-"ช่วยให้คุณถูกจับคู่กับผู้เล่นที่ต้องการเล่นแบบ DUPR เช่นกัน เมื่อทั้งสี่คนต้องการ "
-"ผลการแข่งขันจะถูกส่งไปยัง DUPR"
-
-#: src/components/organisms/PkEventRow.re.mjs:614
+#: src/components/organisms/PkEventRow.re.mjs:636
 msgid "Leave"
 msgstr "ออก"
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/PkEventRow.re.mjs:1032
 #: src/components/organisms/EventStickyFooter.re.mjs:743
 #: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
 msgstr "ออกจากกิจกรรม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2099
-msgid "Leave queue"
-msgstr "ออกจากคิว"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:743
 msgid "Leave waitlist"
@@ -1448,17 +1317,9 @@ msgstr "ข้อจำกัดระดับ"
 msgid "Level: {levelNames}"
 msgstr "ระดับ: {levelNames}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1487
-msgid "Link DUPR"
-msgstr "เชื่อม DUPR"
-
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:270
 msgid "Link PlayByPoint"
 msgstr "เชื่อมต่อ PlayByPoint"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:220
-msgid "Link your DUPR account to queue for DUPR matches."
-msgstr "เชื่อมบัญชี DUPR เพื่อเข้าคิวแมตช์ DUPR"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:406
 msgid ""
@@ -1510,7 +1371,7 @@ msgstr "สถานที่"
 msgid "Location access was denied. Allow access or choose a venue."
 msgstr "การเข้าถึงตำแหน่งที่ตั้งถูกปฏิเสธ กรุณาอนุญาตการเข้าถึงหรือเลือกสถานที่"
 
-#: src/components/pages/PkLocationPage.re.mjs:118
+#: src/components/pages/PkLocationPage.re.mjs:158
 msgid "Location not found"
 msgstr "ไม่พบสถานที่"
 
@@ -1522,10 +1383,6 @@ msgstr "สถานที่:"
 #: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Log in with DUPR"
 msgstr "เข้าสู่ระบบด้วย DUPR"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1918
-msgid "Looking for players"
-msgstr "กำลังหาผู้เล่น"
 
 #: src/components/organisms/ScoreModal.re.mjs:79
 msgid "Losing Team (Team {0})"
@@ -1541,19 +1398,15 @@ msgid "Male"
 msgstr "ชาย"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:376
-#: src/components/molecules/PlayIntentRow.re.mjs:576
+#: src/components/molecules/PlayIntentRow.re.mjs:675
 msgid "Mark available"
 msgstr "ระบุว่าว่าง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:534
-msgid "Matches at {needed} players, or after {wait}"
-msgstr "จับคู่เมื่อมี {needed} คน หรือหลังจาก {wait}"
 
 #: src/components/atoms/EventTag.re.mjs:50
 msgid "Matches will be submitted to DUPR."
 msgstr "การแข่งขันจะถูกส่งไปยัง DUPR"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2162
+#: src/components/pages/PkLocationPage.re.mjs:116
 msgid "Matchmaking"
 msgstr "การจับคู่"
 
@@ -1597,10 +1450,6 @@ msgstr "ส่งข้อความถึงทุกคนในอีเว
 msgid "Message everyone in this event…"
 msgstr "ส่งข้อความถึงทุกคนในอีเวนต์นี้…"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:264
-msgid "min"
-msgstr "นาที"
-
 #: src/components/organisms/PkRSVPSection.re.mjs:593
 msgid "mixed"
 msgstr "หลากหลาย"
@@ -1613,16 +1462,15 @@ msgstr "คู่ผสม"
 msgid "Mixed doubles: two men and two women."
 msgstr "คู่ผสม: ชายสองคนและหญิงสองคน"
 
-#: src/components/organisms/PkEventsList.re.mjs:432
+#: src/components/organisms/PkEventsList.re.mjs:435
 msgid "Monday"
 msgstr "วันจันทร์"
 
-#: src/components/shared/EventsListView.re.mjs:218
+#: src/components/shared/EventsListView.re.mjs:236
 msgid "more →"
 msgstr "เพิ่มเติม →"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:255
-#: src/components/organisms/PlayQueueCard.re.mjs:1165
+#: src/components/molecules/PlayIntentRow.re.mjs:257
 msgid "Morning"
 msgstr "เช้า"
 
@@ -1639,11 +1487,7 @@ msgstr "ใกล้ฉัน"
 msgid "Near me · {radius} km"
 msgstr "ใกล้ฉัน · {radius} กม."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
-msgid "Needs a linked DUPR account in good standing."
-msgstr "ต้องมีบัญชี DUPR ที่เชื่อมไว้และอยู่ในสถานะปกติ"
-
-#: src/components/organisms/PkEventsList.re.mjs:453
+#: src/components/organisms/PkEventsList.re.mjs:456
 msgid "Next {dayName}"
 msgstr "สัปดาห์หน้า{dayName}"
 
@@ -1655,7 +1499,7 @@ msgstr "ยังไม่มีกิจกรรม"
 msgid "No court at {venue} covers the full event window."
 msgstr "ไม่มีคอร์ทที่ {venue} ที่ครอบคลุมช่วงเวลาทั้งหมดของกิจกรรม"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:478
+#: src/components/molecules/PlayIntentRow.re.mjs:577
 msgid "No court is currently available for an entire selected window."
 msgstr "ขณะนี้ไม่มีคอร์ตว่างตลอดช่วงเวลาที่เลือก"
 
@@ -1685,7 +1529,6 @@ msgid "No other same-day time at {venue} supports the full event duration."
 msgstr "ไม่มีช่วงเวลาอื่นในวันเดียวกันที่ {venue} ที่รองรับระยะเวลาของกิจกรรมได้"
 
 #: src/components/organisms/AutocompleteUser.re.mjs:215
-#: src/components/organisms/PlayQueueCard.re.mjs:367
 msgid "No players found"
 msgstr "ไม่พบผู้เล่น"
 
@@ -1770,9 +1613,9 @@ msgid ""
 "club."
 msgstr "เฉพาะผู้จัดกิจกรรม และเจ้าของคลับหรือสมาชิกเต็มตัวเท่านั้นที่แจ้งเตือนคลับได้"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:236
-msgid "Only whoever queued your party can change when it plays."
-msgstr "เฉพาะผู้ที่เข้าคิวให้กลุ่มของคุณเท่านั้นที่เปลี่ยนเวลาเล่นได้"
+#: src/components/pages/PkLocationPage.re.mjs:135
+msgid "Open"
+msgstr "เปิด"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:278
 msgid "Open {externalSource2}"
@@ -1790,17 +1633,9 @@ msgstr "เปิดใน {0}"
 msgid "Open spots"
 msgstr "ที่นั่งว่าง"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:352
+#: src/components/molecules/PlayIntentRow.re.mjs:385
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr "เปิดไทม์ไลน์ {dayWord} เพื่อแก้ไขความพร้อมของคุณ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1872
-msgid "Open the event"
-msgstr "เปิดอีเวนต์"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1595
-msgid "or"
-msgstr "หรือ"
 
 #: src/components/organisms/EventLocationAvailability.re.mjs:509
 msgid "Other locations at this time"
@@ -1810,17 +1645,9 @@ msgstr "สถานที่อื่นในเวลานี้"
 msgid "Other times at {venue}"
 msgstr "เวลาอื่นที่ {venue}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1974
-msgid "Others can play at"
-msgstr "คนอื่นเล่นได้เวลา"
-
 #: src/components/organisms/PkRSVPSection.re.mjs:881
 msgid "Participants"
 msgstr "ผู้เข้าร่วม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:563
-msgid "Party of {members}"
-msgstr "ปาร์ตี้ {members} คน"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:496
 msgid "Pay {payAmount}"
@@ -1858,9 +1685,18 @@ msgstr "รอดำเนินการ · {0}"
 msgid "Pending approval"
 msgstr "รอการอนุมัติ"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:556
+#: src/components/pages/PkLocationPage.re.mjs:124
+#, fuzzy
+msgid "Pick a time and get matched with players near your level."
+msgstr "เลือกสนามและเวลา แล้วจับคู่เข้าเกมแข่งขันหรือเกมซ้อม"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Pick one time window to host an event"
 msgstr "เลือกช่วงเวลาเพื่อจัดกิจกรรม"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
+msgstr "เลือกเวลา"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
@@ -1874,29 +1710,13 @@ msgstr "pkuru รับที่ใน Picklr ให้คุณแล้ว"
 msgid "Placing on the waitlist…"
 msgstr "กำลังเพิ่มในรายชื่อรอ…"
 
-#: src/components/organisms/PkEventsList.re.mjs:455
-msgid "Play {dayName}"
-msgstr "เล่น{dayName}"
-
-#: src/components/organisms/PkEventsList.re.mjs:455
-msgid "Play next {dayName}"
-msgstr "เล่น{dayName}หน้า"
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid "Play anytime instead"
+msgstr ""
 
 #: src/components/atoms/EventTag.re.mjs:113
 msgid "Play queue"
 msgstr "คิวการเล่น"
-
-#: src/components/molecules/PlayIntentRow.re.mjs:278
-msgid "Play today"
-msgstr "เล่นวันนี้"
-
-#: src/components/organisms/PkEventsList.re.mjs:419
-msgid "Play tomorrow"
-msgstr "เล่นพรุ่งนี้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1516
-msgid "Play when others can"
-msgstr "เล่นตามเวลาที่คนอื่นว่าง"
 
 #: src/components/organisms/PkEventRow.re.mjs:166
 #: src/components/organisms/PkEventRow.re.mjs:237
@@ -1919,23 +1739,6 @@ msgstr "ผู้เล่น"
 #: src/components/pages/PkEventPage.re.mjs:749
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2217
-#: src/components/organisms/PlayQueueCard.re.mjs:2286
-msgid "Practice"
-msgstr "ซ้อม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1441
-msgid "Practice queue"
-msgstr "คิวซ้อม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1923
-msgid "Practice session"
-msgstr "เซสชันซ้อม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1476
-msgid "Prefer DUPR"
-msgstr "ต้องการ DUPR"
 
 #: src/components/pages/PkEventPage.re.mjs:724
 msgid "Presented by"
@@ -1978,41 +1781,12 @@ msgstr "ดึงเพื่อรีเฟรช"
 
 #: src/components/atoms/EventTag.re.mjs:86
 #: src/components/atoms/EventTag.re.mjs:88
-#: src/components/organisms/PlayQueueCard.re.mjs:1694
 msgid "Rated"
 msgstr "มีการจัดอันดับ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:567
-msgid ""
-"Rated doubles with players near your level. An event is created for the four "
-"of you at a time you can all play."
-msgstr ""
-"คู่แบบมีเรตติ้งกับผู้เล่นระดับใกล้เคียงคุณ ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2204
-msgid "Rated matches balanced around your rating."
-msgstr "แมตช์แบบมีเรตติ้งที่สมดุลตามเรตติ้งของคุณ"
-
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:364
-#: src/components/organisms/PlayQueueCard.re.mjs:1656
 msgid "Rating"
 msgstr "เรตติ้ง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1656
-msgid "Rating · prefers DUPR"
-msgstr "เรตติ้ง · ใช้ DUPR เป็นหลัก"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2219
-msgid "Rating off"
-msgstr "ไม่นับเรตติ้ง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2205
-msgid "Rating on"
-msgstr "นับเรตติ้ง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1681
-msgid "Ready to queue"
-msgstr "พร้อมเข้าคิว"
 
 #: src/components/organisms/MatchCard.re.mjs:429
 msgid "Rebalance match"
@@ -2027,7 +1801,7 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "การเล่นเพื่อความบันเทิงที่จะไม่ถูกส่งไปยังเรตติ้งการแข่งขันหรือ DUPR"
 
-#: src/components/shared/EventsListView.re.mjs:179
+#: src/components/shared/EventsListView.re.mjs:197
 msgid "Refresh"
 msgstr "รีเฟรช"
 
@@ -2037,7 +1811,7 @@ msgstr "รีเฟรชรายละเอียดกิจกรรม"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
 #: src/components/pages/PkEventPage.re.mjs:1449
-#: src/components/shared/EventsListView.re.mjs:179
+#: src/components/shared/EventsListView.re.mjs:197
 msgid "Refreshing…"
 msgstr "กำลังรีเฟรช…"
 
@@ -2058,14 +1832,13 @@ msgid "Release to refresh"
 msgstr "ปล่อยเพื่อรีเฟรช"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:249
-#: src/components/organisms/PlayQueueCard.re.mjs:1331
-#: src/components/organisms/PlayQueueCard.re.mjs:1940
-#: src/components/organisms/PlayQueueCard.re.mjs:1942
 msgid "Remove"
 msgstr "ลบ"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:532
-#: src/components/molecules/PlayIntentRow.re.mjs:667
+#: src/components/molecules/PlayIntentRow.re.mjs:292
+#: src/components/molecules/PlayIntentRow.re.mjs:294
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:766
 msgid "Remove all"
 msgstr "ลบทั้งหมด"
 
@@ -2146,7 +1919,7 @@ msgstr "เรียกใช้ Smart RSVP ตอนนี้"
 msgid "Same as your last invite. Write this one for them."
 msgstr "เหมือนคำเชิญครั้งล่าสุดของคุณ ลองเขียนใหม่ให้พวกเขาสิ"
 
-#: src/components/organisms/PkEventsList.re.mjs:447
+#: src/components/organisms/PkEventsList.re.mjs:450
 msgid "Saturday"
 msgstr "วันเสาร์"
 
@@ -2197,23 +1970,6 @@ msgstr "บันทึกคะแนน"
 msgid "Save title"
 msgstr "บันทึกชื่อ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:452
-#: src/components/organisms/PlayQueueCard.re.mjs:455
-msgid "Search players..."
-msgstr "ค้นหาผู้เล่น..."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1919
-msgid "Searching for a match"
-msgstr "กำลังหาแมตช์"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:494
-msgid "Searching..."
-msgstr "กำลังค้นหา..."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2168
-msgid "See your notifications"
-msgstr "ดูการแจ้งเตือนของคุณ"
-
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "ประเมินตนเอง"
@@ -2244,20 +2000,7 @@ msgstr "กำลังส่ง…"
 msgid "sent"
 msgstr "ส่งแล้ว"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2246
-msgid "Set it in your profile"
-msgstr "ตั้งค่าในโปรไฟล์"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:226
-#: src/components/organisms/PlayQueueCard.re.mjs:2242
-msgid "Set your gender in your profile to use the play queue."
-msgstr "ตั้งค่าเพศในโปรไฟล์เพื่อใช้คิวการเล่น"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1609
-msgid "Set your own time"
-msgstr "กำหนดเวลาของคุณเอง"
-
-#: src/components/molecules/PlayIntentRow.re.mjs:312
+#: src/components/molecules/PlayIntentRow.re.mjs:345
 msgid "Set your time"
 msgstr "ตั้งเวลาของคุณ"
 
@@ -2275,7 +2018,7 @@ msgid ""
 "they should invite you."
 msgstr "แนะนำตัวเองเล็กน้อยเพื่อให้ผู้จัดหรือผู้เล่นคนอื่นรู้ว่าทำไมควรเชิญคุณ"
 
-#: src/components/organisms/PkEventsList.re.mjs:309
+#: src/components/organisms/PkEventsList.re.mjs:313
 msgid "Show {0} more"
 msgstr "แสดงเพิ่มอีก {0} รายการ"
 
@@ -2298,10 +2041,6 @@ msgid ""
 msgstr ""
 "ลงชื่อเข้าใช้ DUPR เพื่อเชื่อมต่อบัญชีของคุณ เราจัดเก็บเฉพาะ DUPR ID และเรตติ้งของคุณ — "
 "ไม่เก็บรหัสผ่าน DUPR"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:232
-msgid "Sign in to use the play queue."
-msgstr "เข้าสู่ระบบเพื่อใช้คิวการเล่น"
 
 #: src/components/molecules/DuprRatingBadge.re.mjs:69
 msgid "singles"
@@ -2332,18 +2071,6 @@ msgstr "Smart RSVP จะรับ {0} จาก {1} คำขอที่รอ
 msgid "Smart Waitlist"
 msgstr "รายชื่อรอแบบสมาร์ท"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1687
-msgid "Solo"
-msgstr "เดี่ยว"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:242
-msgid "Someone in your party hasn't set their gender in their profile yet."
-msgstr "มีคนในปาร์ตี้ยังไม่ได้ตั้งค่าเพศในโปรไฟล์"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:238
-msgid "Someone in your party is already in this queue."
-msgstr "มีคนในปาร์ตี้ของคุณอยู่ในคิวนี้แล้ว"
-
 #: src/components/molecules/EventUnmerge.re.mjs:41
 #: src/components/organisms/ClubNotifyButton.re.mjs:114
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:87
@@ -2351,11 +2078,7 @@ msgstr "มีคนในปาร์ตี้ของคุณอยู่ใ
 msgid "Something went wrong. Please try again."
 msgstr "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:256
-msgid "Something went wrong. Try again."
-msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
-
-#: src/components/shared/EventsListView.re.mjs:167
+#: src/components/shared/EventsListView.re.mjs:185
 msgid "SORTED BY START TIME"
 msgstr "เรียงตามเวลาเริ่มต้น"
 
@@ -2363,17 +2086,13 @@ msgstr "เรียงตามเวลาเริ่มต้น"
 msgid "SPREAD"
 msgstr "การกระจาย"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2099
-msgid "Stop looking for players"
-msgstr "หยุดหาผู้เล่น"
-
 #: src/components/organisms/StripePaymentEmbed.re.mjs:311
 msgid ""
 "Stripe could not be loaded. Check your connection or turn off any content "
 "blocker, then try again."
 msgstr "ไม่สามารถโหลด Stripe ได้ ตรวจสอบการเชื่อมต่อหรือปิดตัวบล็อกเนื้อหา แล้วลองใหม่อีกครั้ง"
 
-#: src/components/organisms/PkEventsList.re.mjs:429
+#: src/components/organisms/PkEventsList.re.mjs:432
 msgid "Sunday"
 msgstr "วันอาทิตย์"
 
@@ -2428,10 +2147,6 @@ msgstr "บัญชี DUPR นี้เชื่อมต่อกับผู
 #: src/components/organisms/DuprConnectCard.re.mjs:178
 msgid "That DUPR sign-in has expired. Please try again."
 msgstr "การลงชื่อเข้าใช้ DUPR หมดอายุแล้ว กรุณาลองใหม่อีกครั้ง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1297
-msgid "That time has already passed. Choose a later one."
-msgstr "เวลานั้นผ่านไปแล้ว โปรดเลือกเวลาที่ช้ากว่านี้"
 
 #: src/components/organisms/StripePaymentEmbed.re.mjs:112
 msgid ""
@@ -2522,15 +2237,11 @@ msgstr ""
 msgid "The payment could not be confirmed"
 msgstr "ไม่สามารถยืนยันการชำระเงินได้"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:252
-msgid "The play queue isn't available."
-msgstr "คิวการเล่นไม่พร้อมใช้งาน"
-
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:177
 msgid "The session started before a spot opened."
 msgstr "เซสชันเริ่มก่อนที่จะมีที่ว่าง"
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/PkEventRow.re.mjs:1033
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
@@ -2653,24 +2364,16 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "คิดว่าคุณน่าจะเหมาะกับเกมนี้"
 
-#: src/components/organisms/PkEventsList.re.mjs:441
+#: src/components/organisms/PkEventsList.re.mjs:444
 msgid "Thursday"
 msgstr "วันพฤหัสบดี"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1219
-msgid "Time set below"
-msgstr "ตั้งเวลาด้านล่าง"
 
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:83
 msgid "to {0}"
 msgstr "ถึง {0}"
 
-#: src/components/shared/EventsListView.re.mjs:110
-#: src/components/organisms/PkEventsList.re.mjs:409
-#: src/components/organisms/PlayQueueCard.re.mjs:588
-#: src/components/organisms/PlayQueueCard.re.mjs:1081
-#: src/components/organisms/PlayQueueCard.re.mjs:1205
-#: src/components/organisms/PlayQueueCard.re.mjs:1703
+#: src/components/shared/EventsListView.re.mjs:128
+#: src/components/organisms/PkEventsList.re.mjs:415
 msgid "Today"
 msgstr "วันนี้"
 
@@ -2678,12 +2381,8 @@ msgstr "วันนี้"
 msgid "Tokyo"
 msgstr "โตเกียว"
 
-#: src/components/shared/EventsListView.re.mjs:114
-#: src/components/organisms/PkEventsList.re.mjs:416
-#: src/components/organisms/PlayQueueCard.re.mjs:589
-#: src/components/organisms/PlayQueueCard.re.mjs:1083
-#: src/components/organisms/PlayQueueCard.re.mjs:1205
-#: src/components/organisms/PlayQueueCard.re.mjs:1703
+#: src/components/shared/EventsListView.re.mjs:132
+#: src/components/organisms/PkEventsList.re.mjs:421
 msgid "Tomorrow"
 msgstr "พรุ่งนี้"
 
@@ -2691,6 +2390,7 @@ msgstr "พรุ่งนี้"
 msgid "TOP 6 AVG"
 msgstr "ค่าเฉลี่ย 6 อันดับ"
 
+#: src/components/organisms/PkEventRow.re.mjs:335
 #: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "DUPR คอร์ทสูงสุด"
@@ -2699,7 +2399,7 @@ msgstr "DUPR คอร์ทสูงสุด"
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: src/components/organisms/PkEventsList.re.mjs:435
+#: src/components/organisms/PkEventsList.re.mjs:438
 msgid "Tuesday"
 msgstr "วันอังคาร"
 
@@ -2711,10 +2411,6 @@ msgstr "ปิด"
 msgid "Turn on auto-join"
 msgstr "เปิดเข้าร่วมอัตโนมัติ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:487
-msgid "Type a name to find a player"
-msgstr "พิมพ์ชื่อเพื่อค้นหาผู้เล่น"
-
 #: src/components/pages/PkEventPage.re.mjs:1208
 msgid "uncancel event"
 msgstr "เลิกยกเลิกกิจกรรม"
@@ -2722,20 +2418,6 @@ msgstr "เลิกยกเลิกกิจกรรม"
 #: src/components/molecules/EventMergeNotes.re.mjs:200
 msgid "Undo merge"
 msgstr "เลิกทำการรวม"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1655
-#: src/components/organisms/PlayQueueCard.re.mjs:1694
-msgid "Unrated"
-msgstr "ไม่นับเรตติ้ง"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:571
-msgid ""
-"Unrated play and drilling. An event is created as soon as two of you can "
-"play at the same time, and players who join after are added until it has "
-"four."
-msgstr ""
-"การเล่นและฝึกซ้อมแบบไม่มีเรตติ้ง ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นพร้อมกันได้ "
-"และผู้เล่นที่เข้าร่วมทีหลังจะถูกเพิ่มเข้าไปจนครบสี่คน"
 
 #: src/components/organisms/PkEventMessages.re.mjs:185
 msgid "updated the event's details"
@@ -2829,7 +2511,7 @@ msgstr "กำลังรอให้ผู้เล่นยืนยันต
 msgid "Waiting for your bank…"
 msgstr "กำลังรอธนาคาร…"
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Waitlist"
 msgstr "รายชื่อคอย"
 
@@ -2857,29 +2539,21 @@ msgstr "ไม่สามารถยืนยันบัญชี DUPR ขอ
 msgid "We need a few details before you can join this event"
 msgstr "เราต้องการข้อมูลบางอย่างก่อนที่คุณจะเข้าร่วมกิจกรรมนี้"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1777
-msgid "We'll notify you when your match is ready."
-msgstr "เราจะแจ้งให้คุณทราบเมื่อแมตช์ของคุณพร้อม"
-
 #: src/components/organisms/InviteMessageComposer.re.mjs:37
 msgid "We're short a player — can you make it?"
 msgstr "เราขาดผู้เล่นอยู่คนหนึ่ง — มาร่วมได้ไหม?"
 
-#: src/components/organisms/PkEventsList.re.mjs:438
+#: src/components/organisms/PkEventsList.re.mjs:441
 msgid "Wednesday"
 msgstr "วันพุธ"
 
-#: src/components/shared/EventsListView.re.mjs:118
+#: src/components/shared/EventsListView.re.mjs:136
 msgid "Weekend"
 msgstr "สุดสัปดาห์"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:382
+#: src/components/molecules/PlayIntentRow.re.mjs:481
 msgid "When can you play {dayWord}?"
 msgstr "คุณเล่นได้เมื่อไหร่{dayWord}?"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1506
-msgid "When can you play?"
-msgstr "คุณเล่นได้เมื่อไหร่?"
 
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:134
 msgid ""
@@ -2918,13 +2592,9 @@ msgstr "หญิงคู่"
 msgid "Would be admitted"
 msgstr "จะได้รับการตอบรับ"
 
-#: src/components/organisms/PkEventsList.re.mjs:452
+#: src/components/organisms/PkEventsList.re.mjs:455
 msgid "Yesterday"
 msgstr "เมื่อวาน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:230
-msgid "You can't use this play queue."
-msgstr "คุณไม่สามารถใช้คิวการเล่นนี้ได้"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:188
 msgid ""
@@ -2934,21 +2604,13 @@ msgstr ""
 "คุณปฏิเสธการแชร์ข้อมูล DUPR ของคุณ จึงไม่มีการเชื่อมโยงใดๆ ลงชื่อเข้าใช้อีกครั้งและเลือก "
 "\"อนุญาต\" เพื่อเชื่อมโยง"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:611
+#: src/components/molecules/PlayIntentRow.re.mjs:710
 msgid "You want to play {dayWord}"
 msgstr "คุณอยากเล่น{dayWord}"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:342
 msgid "You:"
 msgstr "คุณ:"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1890
-msgid "You'll be notified when your game is made. You can leave this page."
-msgstr "คุณจะได้รับแจ้งเมื่อจัดเกมได้แล้ว คุณออกจากหน้านี้ได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:216
-msgid "You're already in this queue."
-msgstr "คุณอยู่ในคิวนี้แล้ว"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:731
 msgid "You're in"
@@ -2958,32 +2620,9 @@ msgstr "คุณเข้าร่วมแล้ว"
 msgid "You're no longer on this session's waitlist."
 msgstr "คุณไม่ได้อยู่ในรายชื่อรอของเซสชันนี้แล้ว"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:234
-msgid "You're not in this queue."
-msgstr "คุณไม่ได้อยู่ในคิวนี้"
-
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:229
 msgid "You're on the waitlist."
 msgstr "คุณอยู่ในรายชื่อรอ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1510
-msgid ""
-"You're only matched with players who can play at the same time, and that's "
-"when your event is. This is your availability for the day; you can change it "
-"while you wait."
-msgstr ""
-"คุณจะถูกจับคู่กับผู้เล่นที่เล่นได้ในเวลาเดียวกันเท่านั้น และนั่นคือเวลาของกิจกรรมคุณ "
-"นี่คือเวลาว่างของคุณสำหรับวันนี้ คุณเปลี่ยนได้ระหว่างรอ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2305
-msgid "You've been matched!"
-msgstr "จับคู่ได้แล้ว!"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1894
-msgid ""
-"You've waited long enough: your game is made as soon as any four players can "
-"play together."
-msgstr "คุณรอนานพอแล้ว เกมของคุณจะถูกจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:421
 msgid "Your availability in this slot"
@@ -3022,22 +2661,6 @@ msgid ""
 "back."
 msgstr "ระบบจะหยุดใช้เรตติ้ง DUPR ของคุณที่นี่ และตัวเลือกประเมินเรตติ้งด้วยตนเองจะกลับมา"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:558
-msgid ""
-"Your game is made once {needed} players who can play together are waiting. "
-"In {left}, it's made as soon as any four can."
-msgstr ""
-"เกมของคุณจะถูกจัดเมื่อมีผู้เล่นที่เล่นด้วยกันได้รอครบ {needed} คน อีก {left} "
-"จะจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1315
-msgid "Your party"
-msgstr "ปาร์ตี้ของคุณ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:218
-msgid "Your party can't play one of the kinds of game you chose."
-msgstr "ปาร์ตี้ของคุณไม่สามารถเล่นประเภทเกมที่เลือกได้ทั้งหมด"
-
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:255
 msgid ""
 "Your PlayByPoint account needs attention before auto-join can be turned on."
@@ -3046,14 +2669,6 @@ msgstr "บัญชี PlayByPoint ของคุณต้องได้ร�
 #: src/components/organisms/EventAutoJoinToggle.re.mjs:83
 msgid "Your PlayByPoint account needs to be linked again first."
 msgstr "คุณต้องเชื่อมต่อบัญชี PlayByPoint อีกครั้งก่อน"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1918
-msgid "Your practice game"
-msgstr "เกมซ้อมของคุณ"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:2322
-msgid "Your practice game is set."
-msgstr "เกมซ้อมของคุณพร้อมแล้ว"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:774
 msgid ""
@@ -3139,6 +2754,14 @@ msgstr ""
 #~ msgid "{0}–{1} courts"
 #~ msgstr "{0}–{1} คอร์ต"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+#~ msgid "{count} players"
+#~ msgstr "ผู้เล่น {count} คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:528
+#~ msgid "{count} waiting"
+#~ msgstr "รออยู่ {count} คน"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:151
 #~ msgid "{groupCourtsPhrase} at {groupLocationsPhrase}"
 #~ msgstr "{groupCourtsPhrase} ที่ {groupLocationsPhrase}"
@@ -3154,13 +2777,28 @@ msgstr ""
 #~ msgstr ""
 #~ "ตอนนี้มีผู้เล่น {joined} จาก {size} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+#~ msgid ""
+#~ "{joined} of {size5} players so far. Members who join the queue are added "
+#~ "to your game until it's full."
+#~ msgstr ""
+#~ "ขณะนี้มีผู้เล่น {joined} จาก {size5} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:521
 #~ msgid "{joined}/{size} players"
 #~ msgstr "ผู้เล่น {joined}/{size}"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+#~ msgid "{joined}/{size5} players"
+#~ msgstr "ผู้เล่น {joined}/{size5} คน"
+
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:79
 #~ msgid "{minCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{minCourts, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:540
+#~ msgid "{readyText}/{slotsText} ready"
+#~ msgstr "พร้อมแล้ว {readyText}/{slotsText}"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:174
 #~ msgid "{segLocations, plural, one {{0}} other {{1}}}"
@@ -3178,11 +2816,23 @@ msgstr ""
 #~ msgid "{totalHiddenCount, plural, one {event} other {events}}"
 #~ msgstr "{totalHiddenCount, plural, one {จกรรม} other {จกรรม}}"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+#~ msgid "1 player"
+#~ msgstr "ผู้เล่น 1 คน"
+
 #: src/components/organisms/PlayerInviteSwipeDeck.tsx:323
 #~ msgid ""
 #~ "A good availability match for {eventTitle}. Invite them now to reserve a "
 #~ "place in the event conversation."
 #~ msgstr "ความพร้อมตรงกับ {eventTitle} เชิญพวกเขาเลยเพื่อจองที่ในการสนทนากิจกรรม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:249
+#~ msgid "A party can be three players at most."
+#~ msgstr "ปาร์ตี้มีผู้เล่นได้สูงสุดสามคน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1666
+#~ msgid "A party of men and women plays mixed doubles."
+#~ msgstr "ปาร์ตี้ที่มีทั้งชายและหญิงจะเล่นคู่ผสม"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:195
 #~ msgid ""
@@ -3194,6 +2844,21 @@ msgstr ""
 #~ msgid "Add a message..."
 #~ msgstr "เพิ่มข้อความ..."
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1350
+#: src/components/organisms/PlayQueueCard.re.mjs:1352
+#~ msgid "Add a player"
+#~ msgstr "เพิ่มผู้เล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+#~ msgid ""
+#~ "Add a time to your availability to be matched with them. You keep your "
+#~ "place."
+#~ msgstr "เพิ่มเวลาที่คุณว่างเพื่อจับคู่กับพวกเขา คุณยังคงรักษาตำแหน่งไว้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Add time"
+#~ msgstr "เพิ่มเวลา"
+
 #: src/components/organisms/PkEventsList.re.mjs:243
 #~ msgid "Add to {0}"
 #~ msgstr "เพิ่มไปยัง{0}"
@@ -3204,6 +2869,31 @@ msgstr ""
 #~ "and can leave."
 #~ msgstr ""
 #~ "เพิ่มสมาชิกคลับได้สูงสุดสองคน คุณจะได้อยู่ในเกมเดียวกัน พวกเขาจะได้รับแจ้งและสามารถออกได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1365
+#~ msgid ""
+#~ "Add up to two players. You'll be put in the same game; they're told, and "
+#~ "can leave."
+#~ msgstr ""
+#~ "เพิ่มผู้เล่นได้สูงสุด 2 คน พวกเขาจะถูกจัดให้อยู่ในเกมเดียวกับคุณ "
+#~ "โดยจะได้รับแจ้งและสามารถออกได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1159
+#~ msgid "All day"
+#~ msgstr "ทั้งวัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1882
+#~ msgid ""
+#~ "An event is created as soon as another member who can play at the same "
+#~ "time joins. You'll be notified; you can leave this page."
+#~ msgstr ""
+#~ "ระบบจะสร้างอีเวนต์ทันทีที่มีสมาชิกอีกคนที่เล่นได้ในเวลาเดียวกันเข้าร่วม คุณจะได้รับการแจ้งเตือน "
+#~ "และออกจากหน้านี้ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+#~ msgid ""
+#~ "An event was created for your game, at a time all four of you can play."
+#~ msgstr "สร้างกิจกรรมสำหรับเกมของคุณแล้ว ในเวลาที่ทั้งสี่คนเล่นได้"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1984
 #~ msgid ""
@@ -3256,6 +2946,27 @@ msgstr ""
 #~ msgid "Choose a segment up to four hours to plan this time."
 #~ msgstr "เลือกช่วงเวลาไม่เกินสี่ชั่วโมงเพื่อวางแผนเวลานี้"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:228
+#~ msgid "Choose a start and an end time for each day."
+#~ msgstr "โปรดเลือกเวลาเริ่มและเวลาสิ้นสุดของแต่ละวัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1285
+#~ msgid "Choose a time"
+#~ msgstr "เลือกเวลา"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1713
+#~ msgid "Choose when you can play"
+#~ msgstr "เลือกเวลาที่คุณเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+#~ msgid "Choose when you can play."
+#~ msgstr "เลือกเวลาที่คุณเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2192
+#: src/components/organisms/PlayQueueCard.re.mjs:2225
+#~ msgid "Choose your queue"
+#~ msgstr "เลือกคิวของคุณ"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1836
 #~ msgid "Club matchmaking"
 #~ msgstr "จับคู่ในคลับ"
@@ -3268,9 +2979,31 @@ msgstr ""
 #~ msgid "Club rating · prefers DUPR"
 #~ msgstr "เรตติ้งคลับ · ต้องการ DUPR"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2203
+#: src/components/organisms/PlayQueueCard.re.mjs:2285
+#~ msgid "Competitive"
+#~ msgstr "แข่งขัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+#~ msgid "Competitive match"
+#~ msgstr "แมตช์แข่งขัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+#~ msgid "Competitive queue"
+#~ msgstr "คิวแข่งขัน"
+
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "เติมข้อมูลโปรไฟล์ของคุณ"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "กรอกข้อมูลโปรไฟล์ให้ครบก่อนแชร์ตารางว่างกับผู้เล่นและเจ้าภาพ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1423
+#~ msgid "Confirm details"
+#~ msgstr "ยืนยันรายละเอียด"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
@@ -3300,6 +3033,15 @@ msgstr ""
 #~ msgid "Deposit required to confirm your spot"
 #~ msgstr "ต้องวางเงินมัดจำเพื่อยืนยันที่นั่งของคุณ"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+#: src/components/organisms/PlayQueueCard.re.mjs:1481
+#~ msgid "DUPR doesn't allow your account to play rated matches."
+#~ msgstr "DUPR ไม่อนุญาตให้บัญชีของคุณเล่นแมตช์จัดอันดับ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:224
+#~ msgid "DUPR hasn't confirmed your account yet. Try again later."
+#~ msgstr "DUPR ยังไม่ได้ยืนยันบัญชีของคุณ ลองใหม่ภายหลัง"
+
 #: src/components/pages/PkEventPage.re.mjs:1109
 #~ msgid "Editable fields are highlighted below. Click one to edit it."
 #~ msgstr "ช่องที่แก้ไขได้จะไฮไลต์ไว้ด้านล่าง คลิกเพื่อแก้ไข"
@@ -3312,13 +3054,42 @@ msgstr ""
 #~ msgid "Everyone in your party must be a member of this club."
 #~ msgstr "ทุกคนในปาร์ตี้ต้องเป็นสมาชิกของคลับนี้"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:247
+#~ msgid "Everyone in your party must be able to use this queue."
+#~ msgstr "ทุกคนในกลุ่มของคุณต้องสามารถใช้คิวนี้ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:240
+#~ msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
+#~ msgstr "ทุกคนในปาร์ตี้ต้องเชื่อมบัญชี DUPR สำหรับแมตช์ DUPR"
+
 #: src/components/molecules/LocationFilter.re.mjs:110
 #~ msgid "Filter by location"
 #~ msgstr "กรองตามสถานที่"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+#~ msgid "Find players to practice with"
+#~ msgstr "หาผู้เล่นมาซ้อมด้วยกัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1445
+#: src/components/organisms/PlayQueueCard.re.mjs:2236
+#~ msgid "Find your next ranked match"
+#~ msgstr "หาแมตช์จัดอันดับถัดไปของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+#~ msgid "For a court you've booked, or whenever you're free."
+#~ msgstr "สำหรับสนามที่คุณจองไว้ หรือเวลาไหนก็ได้ที่คุณว่าง"
+
 #: src/components/organisms/ProfileModal.re.mjs:363
 #~ msgid "For event updates and notifications"
 #~ msgstr "สำหรับการอัปเดตและการแจ้งเตือนกิจกรรม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2218
+#~ msgid "Get repetitions and play time without rating pressure."
+#~ msgstr "ได้ฝึกซ้ำและมีเวลาเล่นโดยไม่ต้องกังวลเรื่องเรตติ้ง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:266
+#~ msgid "h"
+#~ msgstr "ชม."
 
 #: src/components/organisms/EventStickyFooter.re.mjs:432
 #: src/components/pages/PkEventPage.re.mjs:691
@@ -3333,15 +3104,47 @@ msgstr ""
 #~ msgid "Invited players have moved into the event’s invited list."
 #~ msgstr "ผู้เล่นที่ได้รับเชิญถูกย้ายไปยังรายการผู้รับเชิญของกิจกรรมแล้ว"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2327
+#~ msgid "It's no longer looking for players."
+#~ msgstr "ไม่ได้หาผู้เล่นเพิ่มแล้ว"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1620
 #: src/components/organisms/PlayQueueCard.re.mjs:1622
 #: src/components/organisms/PlayQueueCard.re.mjs:1623
 #~ msgid "Its event is dated tomorrow until you agree on a time."
 #~ msgstr "อีเวนต์ลงวันที่เป็นพรุ่งนี้ไว้ก่อนจนกว่าจะตกลงเวลากันได้"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+#~ msgid "Join competitive"
+#~ msgstr "เข้าร่วมแข่งขัน"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:195
 #~ msgid "Join on {externalSource}"
 #~ msgstr "เข้าร่วมผ่าน {externalSource}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1720
+#~ msgid "Join practice"
+#~ msgstr "เข้าร่วมซ้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1480
+#~ msgid ""
+#~ "Leans your match towards players who also play for DUPR. When all four "
+#~ "do, the results go to DUPR."
+#~ msgstr ""
+#~ "ช่วยให้คุณถูกจับคู่กับผู้เล่นที่ต้องการเล่นแบบ DUPR เช่นกัน เมื่อทั้งสี่คนต้องการ "
+#~ "ผลการแข่งขันจะถูกส่งไปยัง DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+#~ msgid "Leave queue"
+#~ msgstr "ออกจากคิว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1487
+#~ msgid "Link DUPR"
+#~ msgstr "เชื่อม DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:220
+#~ msgid "Link your DUPR account to queue for DUPR matches."
+#~ msgstr "เชื่อมบัญชี DUPR เพื่อเข้าคิวแมตช์ DUPR"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1184
 #~ msgid "Loading members..."
@@ -3351,6 +3154,10 @@ msgstr ""
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #~ msgid "Long opening"
 #~ msgstr "ช่วงเวลาว่างยาว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+#~ msgid "Looking for players"
+#~ msgstr "กำลังหาผู้เล่น"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1354
 #~ msgid "Match me with the next suitable group; we'll agree on a time after."
@@ -3365,13 +3172,29 @@ msgstr ""
 #~ "Match your availability to the selected segment, then invite players."
 #~ msgstr "จับคู่ความพร้อมของคุณกับช่วงที่เลือก แล้วเชิญผู้เล่น"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:534
+#~ msgid "Matches at {needed} players, or after {wait}"
+#~ msgstr "จับคู่เมื่อมี {needed} คน หรือหลังจาก {wait}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:264
+#~ msgid "min"
+#~ msgstr "นาที"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:36
 #~ msgid "Minimum event level"
 #~ msgstr "ระดับกิจกรรมขั้นต่ำ"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#~ msgid "Needs a linked DUPR account in good standing."
+#~ msgstr "ต้องมีบัญชี DUPR ที่เชื่อมไว้และอยู่ในสถานะปกติ"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:433
 #~ msgid "No members found"
 #~ msgstr "ไม่พบสมาชิก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "No one yet"
+#~ msgstr "ยังไม่มีใคร"
 
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:194
 #~ msgid ""
@@ -3379,6 +3202,10 @@ msgstr ""
 #~ "and top 4 women players"
 #~ msgstr ""
 #~ "เสื้อยืดและหมวก Dallash Flash อย่างเป็นทางการ — มอบให้แก่นักกีฬาชายและหญิง 4 อันดับแรก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+#~ msgid "Only whoever queued your party can change when it plays."
+#~ msgstr "เฉพาะผู้ที่เข้าคิวให้กลุ่มของคุณเท่านั้นที่เปลี่ยนเวลาเล่นได้"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:67
 #~ msgid "open"
@@ -3392,6 +3219,19 @@ msgstr ""
 #~ msgid "Open span"
 #~ msgstr "ช่วงเปิด"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1872
+#~ msgid "Open the event"
+#~ msgstr "เปิดอีเวนต์"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1595
+#~ msgid "or"
+#~ msgstr "หรือ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "เลือกเวลา"
+
 #: src/components/molecules/PlayIntentRow.re.mjs:301
 #~ msgid "other"
 #~ msgstr "คนอื่น"
@@ -3399,6 +3239,18 @@ msgstr ""
 #: src/components/molecules/PlayIntentRow.re.mjs:302
 #~ msgid "others"
 #~ msgstr "คนอื่นๆ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+#~ msgid "Others can play at"
+#~ msgstr "คนอื่นเล่นได้เวลา"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:563
+#~ msgid "Party of {members}"
+#~ msgstr "ปาร์ตี้ {members} คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "Passed"
+#~ msgstr "ผ่านไปแล้ว"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:194
 #~ msgid "Pay {0}"
@@ -3416,6 +3268,12 @@ msgstr ""
 #~ msgid "Pick a location or use your current location."
 #~ msgstr "เลือกสถานที่หรือใช้ตำแหน่งที่ตั้งปัจจุบันของคุณ"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "Pick every time you could play. You get one game, with players who picked "
+#~ "the same time."
+#~ msgstr "เลือกทุกช่วงเวลาที่คุณเล่นได้ คุณจะได้เล่นหนึ่งเกมกับผู้เล่นที่เลือกเวลาเดียวกัน"
+
 #: src/components/molecules/PlayIntentRow.re.mjs:626
 #~ msgid "Pick time →"
 #~ msgstr "เลือกเวลา →"
@@ -3423,6 +3281,26 @@ msgstr ""
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:297
 #~ msgid "Plan this time"
 #~ msgstr "วางแผนเวลานี้"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play {dayName}"
+#~ msgstr "เล่น{dayName}"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play next {dayName}"
+#~ msgstr "เล่น{dayName}หน้า"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr "เล่นวันนี้"
+
+#: src/components/organisms/PkEventsList.re.mjs:419
+#~ msgid "Play tomorrow"
+#~ msgstr "เล่นพรุ่งนี้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+#~ msgid "Play when others can"
+#~ msgstr "เล่นตามเวลาที่คนอื่นว่าง"
 
 #: src/components/organisms/MiniEventRsvp.re.mjs:57
 #~ msgid "Player"
@@ -3442,6 +3320,23 @@ msgstr ""
 #~ msgid "Please save your card again"
 #~ msgstr "กรุณาบันทึกบัตรของคุณอีกครั้ง"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2217
+#: src/components/organisms/PlayQueueCard.re.mjs:2286
+#~ msgid "Practice"
+#~ msgstr "ซ้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
+#~ msgid "Practice queue"
+#~ msgstr "คิวซ้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1923
+#~ msgid "Practice session"
+#~ msgstr "เซสชันซ้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1476
+#~ msgid "Prefer DUPR"
+#~ msgstr "ต้องการ DUPR"
+
 #: src/components/organisms/ProfileModal.re.mjs:397
 #~ msgid "Prefer not to say"
 #~ msgstr "ไม่ต้องการระบุ"
@@ -3454,9 +3349,44 @@ msgstr ""
 #~ "เล่นคู่แบบมีเรตติ้งกับสมาชิก {clubName} ที่ระดับใกล้เคียงกับคุณ "
 #~ "ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+#~ msgid ""
+#~ "Rated doubles with players near your level. An event is created for the "
+#~ "four of you at a time you can all play."
+#~ msgstr ""
+#~ "คู่แบบมีเรตติ้งกับผู้เล่นระดับใกล้เคียงคุณ ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "Rated doubles with players near your level. You're put on an open event "
+#~ "that fits, or one is created for four of you, at a time you picked."
+#~ msgstr ""
+#~ "คู่ผสมแบบมีเรตกับผู้เล่นระดับใกล้เคียงคุณ คุณจะถูกจัดเข้าอีเวนต์ที่เปิดอยู่และเหมาะสม "
+#~ "หรือสร้างใหม่สำหรับสี่คน ในเวลาที่คุณเลือก"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1878
 #~ msgid "Rated matches balanced around your club rating."
 #~ msgstr "แมตช์แบบมีเรตติ้งที่จัดสมดุลตามเรตติ้งคลับของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2204
+#~ msgid "Rated matches balanced around your rating."
+#~ msgstr "แมตช์แบบมีเรตติ้งที่สมดุลตามเรตติ้งของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1656
+#~ msgid "Rating · prefers DUPR"
+#~ msgstr "เรตติ้ง · ใช้ DUPR เป็นหลัก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2219
+#~ msgid "Rating off"
+#~ msgstr "ไม่นับเรตติ้ง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2205
+#~ msgid "Rating on"
+#~ msgstr "นับเรตติ้ง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1681
+#~ msgid "Ready to queue"
+#~ msgstr "พร้อมเข้าคิว"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:182
 #~ msgid "Release spot"
@@ -3488,9 +3418,26 @@ msgstr ""
 #~ msgid "Search club members..."
 #~ msgstr "ค้นหาสมาชิกคลับ..."
 
+#: src/components/organisms/PlayQueueCard.re.mjs:452
+#: src/components/organisms/PlayQueueCard.re.mjs:455
+#~ msgid "Search players..."
+#~ msgstr "ค้นหาผู้เล่น..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1919
+#~ msgid "Searching for a match"
+#~ msgstr "กำลังหาแมตช์"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+#~ msgid "Searching..."
+#~ msgstr "กำลังค้นหา..."
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1842
 #~ msgid "See the club's events"
 #~ msgstr "ดูอีเวนต์ของคลับ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+#~ msgid "See your notifications"
+#~ msgstr "ดูการแจ้งเตือนของคุณ"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1316
 #~ msgid "Select one or both"
@@ -3500,9 +3447,42 @@ msgstr ""
 #~ msgid "Self-rating"
 #~ msgstr "ให้คะแนนตัวเอง"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2246
+#~ msgid "Set it in your profile"
+#~ msgstr "ตั้งค่าในโปรไฟล์"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:226
+#: src/components/organisms/PlayQueueCard.re.mjs:2242
+#~ msgid "Set your gender in your profile to use the play queue."
+#~ msgstr "ตั้งค่าเพศในโปรไฟล์เพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+#~ msgid "Set your own time"
+#~ msgstr "กำหนดเวลาของคุณเอง"
+
 #: src/components/organisms/PkEventMessages.re.mjs:455
 #~ msgid "Show all {0} items"
 #~ msgstr "แสดงทั้งหมด {0} รายการ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:232
+#~ msgid "Sign in to use the play queue."
+#~ msgstr "เข้าสู่ระบบเพื่อใช้คิวการเล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1687
+#~ msgid "Solo"
+#~ msgstr "เดี่ยว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:242
+#~ msgid "Someone in your party hasn't set their gender in their profile yet."
+#~ msgstr "มีคนในปาร์ตี้ยังไม่ได้ตั้งค่าเพศในโปรไฟล์"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:238
+#~ msgid "Someone in your party is already in this queue."
+#~ msgstr "มีคนในปาร์ตี้ของคุณอยู่ในคิวนี้แล้ว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+#~ msgid "Something went wrong. Try again."
+#~ msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1312
 #~ msgid "Specific days"
@@ -3516,9 +3496,21 @@ msgstr ""
 #~ msgid "Spot held — pay to confirm"
 #~ msgstr "จองสปอตแล้ว — ชำระเงินเพื่อยืนยัน"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:2099
+#~ msgid "Stop looking for players"
+#~ msgstr "หยุดหาผู้เล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "Tap a time to add or remove it. You keep your place."
+#~ msgstr "แตะที่เวลาเพื่อเพิ่มหรือลบ คุณยังคงรักษาลำดับไว้"
+
 #: src/components/molecules/TimeWindowPicker.re.mjs:411
 #~ msgid "Tap anywhere to add a time window"
 #~ msgstr "แตะที่ใดก็ได้เพื่อเพิ่มช่วงเวลา"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+#~ msgid "That time has already passed. Choose a later one."
+#~ msgstr "เวลานั้นผ่านไปแล้ว โปรดเลือกเวลาที่ช้ากว่านี้"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:193
 #~ msgid ""
@@ -3531,6 +3523,10 @@ msgstr ""
 #: src/components/organisms/PlayQueueCard.re.mjs:220
 #~ msgid "The play queue is for members of this club."
 #~ msgstr "คิวการเล่นสำหรับสมาชิกของคลับนี้เท่านั้น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:252
+#~ msgid "The play queue isn't available."
+#~ msgstr "คิวการเล่นไม่พร้อมใช้งาน"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:254
 #~ msgid "This club's play queue isn't available."
@@ -3564,9 +3560,22 @@ msgstr ""
 #~ msgid "This is how others will see you"
 #~ msgstr "นี่คือสิ่งที่คนอื่นจะเห็นคุณ"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Time set below"
+#~ msgstr "ตั้งเวลาด้านล่าง"
+
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:189
 #~ msgid "Top Player Awards"
 #~ msgstr "รางวัลผู้เล่นยอดเยี่ยม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+#~ msgid "Type a name to find a player"
+#~ msgstr "พิมพ์ชื่อเพื่อค้นหาผู้เล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1655
+#: src/components/organisms/PlayQueueCard.re.mjs:1694
+#~ msgid "Unrated"
+#~ msgstr "ไม่นับเรตติ้ง"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:551
 #~ msgid ""
@@ -3577,6 +3586,24 @@ msgstr ""
 #~ "เล่นแบบไม่นับเรตติ้งและฝึกซ้อมกับสมาชิก {clubName} "
 #~ "ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นได้ในเวลาเดียวกัน "
 #~ "และสมาชิกที่เข้าร่วมภายหลังจะถูกเพิ่มจนครบสี่คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:571
+#~ msgid ""
+#~ "Unrated play and drilling. An event is created as soon as two of you can "
+#~ "play at the same time, and players who join after are added until it has "
+#~ "four."
+#~ msgstr ""
+#~ "การเล่นและฝึกซ้อมแบบไม่มีเรตติ้ง ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นพร้อมกันได้ "
+#~ "และผู้เล่นที่เข้าร่วมทีหลังจะถูกเพิ่มเข้าไปจนครบสี่คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "Unrated play and drilling. You're put on an open event that fits, or one "
+#~ "is created as soon as two of you can play at the same time and filled to "
+#~ "four."
+#~ msgstr ""
+#~ "เล่นแบบไม่มีเรตและฝึกซ้อม คุณจะถูกจัดเข้าอีเวนต์ที่เปิดอยู่และเหมาะสม "
+#~ "หรือสร้างใหม่ทันทีที่มีสองคนเล่นเวลาเดียวกันได้ แล้วเติมให้ครบสี่คน"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:160
 #~ msgid "Use this time"
@@ -3598,6 +3625,27 @@ msgstr ""
 #~ msgid "Want to play {dayWord}? Mark yourself available or host an event."
 #~ msgstr "อยากเล่น{dayWord}ไหม? ระบุว่าคุณว่าง หรือจัดกิจกรรมเอง"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "Warmer colors mean more players."
+#~ msgstr "สีที่อุ่นกว่าหมายถึงมีผู้เล่นมากกว่า"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1777
+#~ msgid "We'll notify you when your match is ready."
+#~ msgstr "เราจะแจ้งให้คุณทราบเมื่อแมตช์ของคุณพร้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
+#~ msgid "When can you play?"
+#~ msgstr "คุณเล่นได้เมื่อไหร่?"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid ""
+#~ "With a time, you're only matched with players who can play then. It's "
+#~ "saved as your availability for the day."
+#~ msgstr ""
+#~ "คุณจะถูกจับคู่กับผู้เล่นที่เล่นได้ในเวลาเดียวกันเท่านั้น และนั่นคือเวลาของกิจกรรมคุณ "
+#~ "นี่คือเวลาว่างของคุณสำหรับวันนี้ คุณเปลี่ยนได้ระหว่างรอ"
+
 #: src/components/organisms/EventStickyFooter.re.mjs:560
 #~ msgid "Withdraw RSVP"
 #~ msgstr "ยกเลิก RSVP"
@@ -3614,6 +3662,18 @@ msgstr ""
 #~ msgid "You + {0} {othersWord} looking to play"
 #~ msgstr "คุณ + {0} {othersWord} ที่ต้องการเล่น"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:230
+#~ msgid "You can't use this play queue."
+#~ msgstr "คุณไม่สามารถใช้คิวการเล่นนี้ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1890
+#~ msgid "You'll be notified when your game is made. You can leave this page."
+#~ msgstr "คุณจะได้รับแจ้งเมื่อจัดเกมได้แล้ว คุณออกจากหน้านี้ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:216
+#~ msgid "You're already in this queue."
+#~ msgstr "คุณอยู่ในคิวนี้แล้ว"
+
 #: src/components/molecules/PlayIntentRow.re.mjs:322
 #~ msgid "You're available"
 #~ msgstr "คุณว่างอยู่"
@@ -3622,11 +3682,38 @@ msgstr ""
 #~ msgid "You're available to play"
 #~ msgstr "คุณว่างสำหรับการเล่น"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:234
+#~ msgid "You're not in this queue."
+#~ msgstr "คุณไม่ได้อยู่ในคิวนี้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "You're on an event at a time you picked."
+#~ msgstr "คุณอยู่ในอีเวนต์ตามเวลาที่คุณเลือก"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1306
 #~ msgid ""
 #~ "You're only matched with members who can play at the same time, and "
 #~ "that's when your event is."
 #~ msgstr "คุณจะถูกจับคู่กับสมาชิกที่เล่นได้ในเวลาเดียวกันเท่านั้น และเวลานั้นจะเป็นเวลาของอีเวนต์"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+#~ msgid ""
+#~ "You're only matched with players who can play at the same time, and "
+#~ "that's when your event is. This is your availability for the day; you can "
+#~ "change it while you wait."
+#~ msgstr ""
+#~ "คุณจะถูกจับคู่กับผู้เล่นที่เล่นได้ในเวลาเดียวกันเท่านั้น และนั่นคือเวลาของกิจกรรมคุณ "
+#~ "นี่คือเวลาว่างของคุณสำหรับวันนี้ คุณเปลี่ยนได้ระหว่างรอ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2305
+#~ msgid "You've been matched!"
+#~ msgstr "จับคู่ได้แล้ว!"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1894
+#~ msgid ""
+#~ "You've waited long enough: your game is made as soon as any four players "
+#~ "can play together."
+#~ msgstr "คุณรอนานพอแล้ว เกมของคุณจะถูกจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
 
 #: src/components/organisms/PkEventsList.re.mjs:257
 #, fuzzy
@@ -3687,6 +3774,36 @@ msgstr ""
 #~ "participation fee later."
 #~ msgstr "บัตรของคุณถูกบันทึกไว้แล้ว ยังไม่มีการเรียกเก็บเงิน ผู้จัดจะเรียกเก็บค่าเข้าร่วมในภายหลัง"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "Your game can be at any venue in Tokyo: wherever the players or the open "
+#~ "event you're matched with are."
+#~ msgstr "เกมของคุณอาจอยู่ที่สนามใดก็ได้ในโตเกียว ขึ้นอยู่กับว่าผู้เล่นหรืออีเวนต์ที่จับคู่ให้อยู่ที่ไหน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:558
+#~ msgid ""
+#~ "Your game is made once {needed} players who can play together are "
+#~ "waiting. In {left}, it's made as soon as any four can."
+#~ msgstr ""
+#~ "เกมของคุณจะถูกจัดเมื่อมีผู้เล่นที่เล่นด้วยกันได้รอครบ {needed} คน อีก {left} "
+#~ "จะจัดทันทีที่มีสี่คนที่เล่นด้วยกันได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1315
+#~ msgid "Your party"
+#~ msgstr "ปาร์ตี้ของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:218
+#~ msgid "Your party can't play one of the kinds of game you chose."
+#~ msgstr "ปาร์ตี้ของคุณไม่สามารถเล่นประเภทเกมที่เลือกได้ทั้งหมด"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1918
+#~ msgid "Your practice game"
+#~ msgstr "เกมซ้อมของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2322
+#~ msgid "Your practice game is set."
+#~ msgstr "เกมซ้อมของคุณพร้อมแล้ว"
+
 #: src/components/organisms/PkRSVPSection.re.mjs:315
 #~ msgid ""
 #~ "Your rating {viewerOrdinalStr} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
@@ -3700,34 +3817,6 @@ msgstr ""
 #~ msgid "Your RSVP is awaiting admin approval"
 #~ msgstr "RSVP ของคุณกำลังรอการอนุมัติจากผู้ดูแล"
 
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "or pick a time"
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "Play anytime instead"
-msgstr ""
-
-#: src/components/molecules/PlayIntentRow.re.mjs
-msgid "Join the queue"
-msgstr ""
-
-#: src/components/molecules/PlayIntentRow.re.mjs
-msgid "{count, plural, one {{0}} other {{1}}}"
-msgstr ""
-
-#: src/components/molecules/PlayIntentRow.re.mjs
-msgid "{0} player is in the play queue at {name}"
-msgstr ""
-
-#: src/components/molecules/PlayIntentRow.re.mjs
-msgid "{0} players are in the play queue at {name}"
-msgstr ""
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "Your times"
+#~ msgstr "เวลาของคุณ"

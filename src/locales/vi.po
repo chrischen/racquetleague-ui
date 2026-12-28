@@ -12124,6 +12124,394 @@ msgstr "Pickle Tails bao gồm các mô hình và phần mềm của bên thứ 
 msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
 msgstr "Các gói mã nguồn mở trong ứng dụng, kèm phiên bản và giấy phép, được liệt kê trong NOTICES.txt."
 
+#: src/components/organisms/Kiosk.re.mjs:4554
+msgid "{0} hot (from {1})"
+msgstr "{0} hay (độ hay từ {1})"
+
+#: src/components/organisms/Kiosk.re.mjs:6746
+msgid "Hot clips only (from {0})"
+msgstr "Chỉ clip hay (độ hay từ {0})"
+
+#: src/components/organisms/Kiosk.re.mjs:9240
+msgid "Keep rallies from heat {0}"
+msgstr "Giữ pha bóng có độ hay từ {0}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+msgid "Add up to two players. You'll be put in the same game; they're told, and can leave."
+msgstr "Thêm tối đa hai người chơi. Bạn sẽ được xếp vào cùng một trận; họ sẽ được thông báo và có thể rời đi."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:262
+msgid "Everyone in your party must be able to use this queue."
+msgstr "Mọi người trong nhóm của bạn đều phải đủ điều kiện dùng hàng chờ này."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+msgid "Matchmaking"
+msgstr "Ghép trận"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:545
+msgid "Rated doubles with players near your level. An event is created for the four of you at a time you can all play."
+msgstr "Đánh đôi có tính điểm với người chơi gần trình độ của bạn. Một sự kiện sẽ được tạo cho bốn người vào thời gian mà tất cả đều chơi được."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+msgid "Rated matches balanced around your rating."
+msgstr "Các trận có tính điểm được cân bằng theo điểm của bạn."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+msgid "Rating · prefers DUPR"
+msgstr "Điểm · ưu tiên DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "The play queue isn't available."
+msgstr "Hàng chờ chơi hiện không khả dụng."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:553
+msgid "Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four."
+msgstr "Chơi và tập luyện không tính điểm. Một sự kiện được tạo ngay khi có hai người chơi được cùng lúc, và những người tham gia sau sẽ được thêm vào cho đến khi đủ bốn người."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+msgid "You can't use this play queue."
+msgstr "Bạn không thể dùng hàng chờ chơi này."
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "4 × RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "Giải thưởng khoảng ￥180.000"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "Vợt RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
+msgid "The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth about ￥180,000 in total. The winning pair in men's doubles and the winning pair in women's doubles each receive 2 paddles. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft."
+msgstr "Top 8 nam và top 8 nữ sẽ giành suất vào vòng trong — mỗi nhánh được bốc chọn thành 4 cặp đánh đôi cho vòng chung kết. Tổng giải thưởng: 4 cây vợt RPM Diesel, trị giá tổng cộng khoảng ￥180.000. Cặp vô địch đôi nam và cặp vô địch đôi nữ mỗi cặp nhận 2 cây vợt. Chỉ những người chơi có mặt trực tiếp tại Nhật Bản để nhận giải mới đủ điều kiện thắng giải. Bất kỳ sự kiện *Có tính điểm* nào trên Pkuru.com đều có thể gửi các trận tính điểm để giúp bạn đủ điều kiện vào vòng bốc chọn top 8. Chúng tôi có quyền loại người chơi, trận đấu hoặc câu lạc bộ bị nghi ngờ gian lận theo quyết định riêng của chúng tôi và không cần báo trước. Việc tham gia là miễn phí và Pkuru.com không thu bất kỳ khoản phí nào từ các nhà tổ chức tham gia Playoff Draft."
+
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "Draft bắt đầu vào Chủ Nhật, ngày 31 tháng 1 năm 2027"
+
+msgid "Jan 31, 2027"
+msgstr "31/01/2027"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1299
+msgid "Court diagram"
+msgstr "Sơ đồ sân"
+
+#: src/components/organisms/Kiosk.re.mjs:3638
+msgid "Device ID {device}"
+msgstr "ID thiết bị {device}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Every point is placed"
+msgstr "Mọi điểm đã được đặt"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1221
+msgid "FAR"
+msgstr "XA"
+
+#: src/components/organisms/Kiosk.re.mjs:7687
+msgid "In labeler"
+msgstr "Trong trình gán nhãn"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1186
+msgid "Move the court diagram to the other side"
+msgstr "Chuyển sơ đồ sân sang phía bên kia"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1225
+msgid "NEAR"
+msgstr "GẦN"
+
+#: src/components/organisms/Kiosk.re.mjs:7918
+msgid "Not sent to the labeler: {sendProblem}"
+msgstr "Chưa gửi tới trình gán nhãn: {sendProblem}"
+
+#: src/components/organisms/Kiosk.re.mjs:7815
+msgid "Send to labeler"
+msgstr "Gửi tới trình gán nhãn"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:950
+msgid "Tap a point on the court diagram, then tap where it is in the picture — roughly is fine. After 4 points the court appears, to fine-tune."
+msgstr "Chạm một điểm trên sơ đồ sân, rồi chạm vị trí tương ứng trong ảnh — tương đối là được. Sau 4 điểm, sân sẽ hiện ra để bạn tinh chỉnh."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Tap in the picture:"
+msgstr "Chạm trong ảnh:"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:956
+msgid "Tap one more point (no 3 on one line) and the court appears, to fine-tune."
+msgstr "Chạm thêm một điểm nữa (không để 3 điểm thẳng hàng) và sân sẽ hiện ra để tinh chỉnh."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "TAP POINTS · {0} OF 4"
+msgstr "CHẠM ĐIỂM · {0}/4"
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device can send saved clips to the labeler: Saved clips, Select, Send to labeler."
+msgstr "Thiết bị này có thể gửi các đoạn clip đã lưu tới trình gán nhãn: Clip đã lưu, Chọn, Gửi tới trình gán nhãn."
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device is not set up to send clips to the labeler."
+msgstr "Thiết bị này chưa được thiết lập để gửi clip tới trình gán nhãn."
+
+#: src/components/organisms/Kiosk.re.mjs:3628
+msgid "TRAINING CLIPS"
+msgstr "CLIP LUYỆN TẬP"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr "{count} người chơi"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
+msgstr "1 người chơi"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid "Add a time to your availability to be matched with them. You keep your place."
+msgstr "Thêm một khung giờ vào lịch rảnh của bạn để được ghép với họ. Bạn vẫn giữ chỗ của mình."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr "Một sự kiện đã được tạo cho trận của bạn, vào thời điểm cả bốn người đều chơi được."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr "Chọn thời điểm bạn có thể chơi."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
+msgstr "Cho sân bạn đã đặt, hoặc bất cứ khi nào bạn rảnh."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr "Chỉ người đã xếp hàng cho nhóm của bạn mới có thể thay đổi giờ chơi."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr "Người khác có thể chơi lúc"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
+msgstr "Chơi khi người khác rảnh"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr "Đang tìm..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr "Xem thông báo của bạn"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr "Tự đặt giờ của bạn"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr "Nhập tên để tìm người chơi"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid "You're only matched with players who can play at the same time, and that's when your event is. This is your availability for the day; you can change it while you wait."
+msgstr "Bạn chỉ được ghép với những người chơi được vào cùng thời điểm, và đó cũng là lúc diễn ra sự kiện của bạn. Đây là lịch rảnh của bạn trong ngày; bạn có thể thay đổi trong lúc chờ."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid "{joined} of {size5} players so far. Members who join the queue are added to your game until it's full."
+msgstr "Hiện có {joined}/{size5} người chơi. Thành viên tham gia hàng chờ sẽ được thêm vào trận đấu của bạn cho đến khi đủ người."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size5} players"
+msgstr "{joined}/{size5} người chơi"
+
+msgid "Pick time"
+msgstr "Chọn giờ"
+
+msgid "{slotCount} court slot"
+msgstr "{slotCount} khung giờ sân"
+
+msgid "{slotCount} court slots"
+msgstr "{slotCount} khung giờ sân"
+
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr "{courtSlots, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{0} người chơi đang trong hàng chờ tại {name}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{0} người chơi đang trong hàng chờ tại {name}"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+msgid "Complete your profile before saving times to find courts with players and hosts."
+msgstr "Hoàn tất hồ sơ trước khi lưu khung giờ để tìm sân có người chơi và chủ sân."
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "Vào hàng chờ"
+
+#: src/components/organisms/Kiosk.re.mjs:3410
+msgid "Clips carry the sound of the court, voices included. Off, the camera films in silence"
+msgstr "Clip sẽ ghi lại âm thanh trên sân, bao gồm cả giọng nói. Khi tắt, camera quay không tiếng"
+
+#: src/components/organisms/Kiosk.re.mjs:3409
+msgid "Record sound"
+msgstr "Ghi âm thanh"
+
+#: src/components/organisms/Kiosk.re.mjs:4206
+msgid "SOUND"
+msgstr "ÂM THANH"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "Chưa có ai"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "Đã qua"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid "Pick every time you could play. You get one game, with players who picked the same time."
+msgstr "Chọn mọi khung giờ bạn có thể chơi. Bạn sẽ có một trận với những người chọn cùng khung giờ."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:582
+msgid "Rated doubles with players near your level. You're put on an open event that fits, or one is created for four of you, at a time you picked."
+msgstr "Đánh đôi có xếp hạng với người chơi gần trình độ của bạn. Bạn được ghép vào một sự kiện mở phù hợp, hoặc tạo mới cho bốn người, vào khung giờ bạn đã chọn."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "Chạm vào một khung giờ để thêm hoặc bỏ. Bạn vẫn giữ chỗ của mình."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:586
+msgid "Unrated play and drilling. You're put on an open event that fits, or one is created as soon as two of you can play at the same time and filled to four."
+msgstr "Chơi tự do và tập drill, không xếp hạng. Bạn được ghép vào một sự kiện mở phù hợp, hoặc tạo mới ngay khi có hai người chơi cùng khung giờ và sẽ được lấp đầy bốn người."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "Màu càng ấm nghĩa là càng nhiều người chơi."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "Bạn đã có sự kiện vào khung giờ bạn chọn."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid "Your game can be at any venue in Tokyo: wherever the players or the open event you're matched with are."
+msgstr "Trận của bạn có thể diễn ra ở bất kỳ địa điểm nào tại Tokyo: nơi có người chơi hoặc sự kiện mở mà bạn được ghép."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "Khung giờ của bạn"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "Đã chọn {count} giờ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "Sân trống"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "Chọn thời gian bạn muốn chơi"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid "Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window."
+msgstr "Chọn thời gian bạn muốn chơi trong hai tuần tới. Chúng tôi sẽ hiển thị những sân trống suốt khung giờ của bạn."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "Sân cho khung giờ của bạn"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "Tìm sân trống"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "Để chủ sân đặt sân khi phần lớn các bạn rảnh"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "Sân trống · độ dày = số lượng"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "Chọn khung giờ ở trên để xem sân trống"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "Nhu cầu người chơi"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "Bản đồ nhiệt nhu cầu người chơi"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid "Results are grouped by day and include courts open for your complete window."
+msgstr "Kết quả được nhóm theo ngày và chỉ gồm những sân trống suốt khung giờ của bạn."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid "Use a shortcut or draw a custom window. Cyan bands show how many courts are open."
+msgstr "Dùng lối tắt hoặc tự vẽ khung giờ. Dải màu lục lam cho biết có bao nhiêu sân trống."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "Sự kiện của bạn"
+
+#: src/components/pages/MatchmakingPage.re.mjs:83
+msgid "{count} players waiting"
+msgstr "{count} người chơi đang chờ"
+
+#: src/components/pages/MatchmakingPage.re.mjs:81
+msgid "1 player waiting"
+msgstr "1 người chơi đang chờ"
+
+#: src/components/pages/MatchmakingPage.re.mjs:214
+msgid "Find a venue"
+msgstr "Tìm sân"
+
+#: src/components/pages/MatchmakingPage.re.mjs:233
+msgid "No one waiting"
+msgstr "Không có ai đang chờ"
+
+#: src/components/pages/MatchmakingPage.re.mjs:210
+msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
+msgstr "Chưa có ai trong hàng chờ. Mở trang của một sân để bắt đầu hàng chờ."
+
+#: src/components/pages/MatchmakingPage.re.mjs:140
+msgid "Pick a venue and a time, and get matched into a competitive or practice game."
+msgstr "Chọn sân và thời gian, rồi được ghép vào trận đấu thi đấu hoặc tập luyện."
+
+#: src/components/pages/MatchmakingPage.re.mjs:176
+msgid "Play at any venue: matched with players and open events across the region."
+msgstr "Chơi tại bất kỳ sân nào: được ghép với người chơi và các sự kiện mở trong khu vực."
+
+#: src/components/pages/MatchmakingPage.re.mjs:167
+msgid "Region"
+msgstr "Khu vực"
+
+#: src/components/pages/MatchmakingPage.re.mjs:269
+#: src/components/pages/MatchmakingPage.re.mjs:284
+msgid "Sign in to join a queue."
+msgstr "Đăng nhập để tham gia hàng chờ."
+
+#: src/components/pages/MatchmakingPage.re.mjs:260
+#: src/components/pages/MatchmakingPage.re.mjs:288
+msgid "This venue has no play queue yet."
+msgstr "Sân này chưa có hàng chờ chơi."
+
+#: src/components/pages/MatchmakingPage.re.mjs:205
+msgid "Venues"
+msgstr "Sân"
+
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
+msgstr "Ứng dụng ghi lại âm thanh của sân cùng với hình ảnh, nên các đoạn clip và bản ghi vừa nghe được vừa xem được; giọng nói gần thiết bị có thể lọt vào. Âm thanh được xử lý như video: nó chỉ lưu trên thiết bị trừ khi bạn lưu hoặc chia sẻ một clip, hoặc người vận hành thiết bị bật chế độ kiosk, khi đó các clip được tải lên sẽ kèm âm thanh. Bạn có thể tắt trong Cài đặt → Âm thanh, hoặc từ chối quyền micrô cho ứng dụng. Hình ảnh gửi đi để cải thiện khả năng nhận diện là ảnh tĩnh và không có âm thanh."
+
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy
 #~ msgid "Some events require your legal name as shown on an ID card.omeventsequoegashownour passporta"

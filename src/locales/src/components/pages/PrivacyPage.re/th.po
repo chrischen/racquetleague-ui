@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PrivacyPage.re.mjs:170
+#: src/components/pages/PrivacyPage.re.mjs:176
 msgid ""
 "Any change will be posted on this page with a new effective date. This "
 "policy is written in English; where a translation differs, the English text "
@@ -22,7 +22,7 @@ msgstr ""
 "การเปลี่ยนแปลงใด ๆ จะถูกประกาศบนหน้านี้พร้อมวันที่มีผลบังคับใช้ใหม่ นโยบายนี้เขียนเป็นภาษาอังกฤษ "
 "หากคำแปลแตกต่างกัน ให้ยึดตามข้อความภาษาอังกฤษ"
 
-#: src/components/pages/PrivacyPage.re.mjs:93
+#: src/components/pages/PrivacyPage.re.mjs:99
 msgid ""
 "Anyone who has the link can watch and download the clip until it expires. "
 "Clips are deleted automatically 7 days after they are uploaded. A device "
@@ -38,7 +38,7 @@ msgstr ""
 "แสดงว่าผู้ดูแลเลือกเปิดใช้งานฟีเจอร์นี้ โปรดแจ้งพวกเขาหากคุณไม่ต้องการให้แชร์แรลลี่ของคุณ "
 "นอกโหมดคีออสก์ จะไม่มีการอัปโหลดคลิปใด ๆ"
 
-#: src/components/pages/PrivacyPage.re.mjs:99
+#: src/components/pages/PrivacyPage.re.mjs:105
 msgid ""
 "Before the app talks to our service, it proves that it is a genuine copy of "
 "Pickle Tails with Apple's App Attest. Our service keeps the identifier and "
@@ -52,19 +52,19 @@ msgstr ""
 "ออกให้กับสำเนาแอปของคุณ พร้อมตัวนับ ตัวระบุนี้ไม่ได้เชื่อมโยงกับ Apple ID ชื่อ "
 "หรือข้อมูลอื่นใดเกี่ยวกับตัวคุณ เพียงแต่ช่วยให้บริการจดจำสำเนาแอปที่เคยพบมาก่อนได้เท่านั้น"
 
-#: src/components/pages/PrivacyPage.re.mjs:167
+#: src/components/pages/PrivacyPage.re.mjs:173
 msgid "Changes to this policy"
 msgstr "การเปลี่ยนแปลงนโยบายนี้"
 
-#: src/components/pages/PrivacyPage.re.mjs:142
+#: src/components/pages/PrivacyPage.re.mjs:148
 msgid "Children"
 msgstr "เด็ก"
 
-#: src/components/pages/PrivacyPage.re.mjs:159
+#: src/components/pages/PrivacyPage.re.mjs:165
 msgid "Clip links from kiosk mode expire after 7 days by themselves."
 msgstr "ลิงก์คลิปจากโหมดคีออสก์จะหมดอายุเองภายใน 7 วัน"
 
-#: src/components/pages/PrivacyPage.re.mjs:133
+#: src/components/pages/PrivacyPage.re.mjs:139
 msgid ""
 "Clips, court setups and settings are stored on the device and stay there "
 "until you delete them, in Saved clips or by deleting the app."
@@ -72,11 +72,11 @@ msgstr ""
 "คลิป การตั้งค่าสนาม และการตั้งค่าต่าง ๆ จะถูกจัดเก็บไว้บนอุปกรณ์และอยู่ที่นั่นจนกว่าคุณจะลบออกใน "
 "คลิปที่บันทึกไว้ หรือลบแอป"
 
-#: src/components/pages/PrivacyPage.re.mjs:173
+#: src/components/pages/PrivacyPage.re.mjs:179
 msgid "Contact"
 msgstr "ติดต่อ"
 
-#: src/components/pages/PrivacyPage.re.mjs:76
+#: src/components/pages/PrivacyPage.re.mjs:82
 msgid ""
 "Contact images. After a Check call (or an Auto-Rallies review), for each "
 "ball contact the app found: up to nine small crops (256 pixels square at "
@@ -88,7 +88,7 @@ msgstr ""
 "พิกเซลสี่เหลี่ยมจัตุรัส) รอบ ๆ ลูกบอลจากเฟรมในขณะนั้น "
 "และสำเนาเฟรมเต็มหนึ่งภาพที่ย่อเหลือความกว้าง 640 พิกเซล"
 
-#: src/components/pages/PrivacyPage.re.mjs:73
+#: src/components/pages/PrivacyPage.re.mjs:79
 msgid ""
 "Court photos. When you place or correct the court's points during setup, one "
 "photo of the court from the camera, with the positions of the points you "
@@ -97,7 +97,7 @@ msgstr ""
 "ภาพถ่ายสนาม เมื่อคุณวางหรือแก้ไขจุดของสนามระหว่างการตั้งค่า จะมีภาพถ่ายสนามจากกล้องหนึ่งภาพ "
 "พร้อมตำแหน่งของจุดที่คุณวางและพารามิเตอร์เลนส์ของกล้อง"
 
-#: src/components/pages/PrivacyPage.re.mjs:156
+#: src/components/pages/PrivacyPage.re.mjs:162
 msgid "Delete clips on the device in Saved clips."
 msgstr "ลบคลิปบนอุปกรณ์ได้ใน คลิปที่บันทึกไว้"
 
@@ -120,11 +120,11 @@ msgstr ""
 "สิ่งเดียวที่ออกจากอุปกรณ์มีอธิบายไว้ด้านล่าง "
 "ซึ่งแต่ละอย่างจะปิดอยู่จนกว่าคุณหรือผู้ดูแลอุปกรณ์จะเปิดใช้งาน"
 
-#: src/components/pages/PrivacyPage.re.mjs:65
+#: src/components/pages/PrivacyPage.re.mjs:71
 msgid "Helping improve the detection, if you choose"
 msgstr "ช่วยปรับปรุงการตรวจจับ หากคุณเลือก"
 
-#: src/components/pages/PrivacyPage.re.mjs:84
+#: src/components/pages/PrivacyPage.re.mjs:90
 msgid ""
 "If you say no, none of these images are sent and the app works the same. "
 "Turning the setting off later also deletes any images still waiting on the "
@@ -133,11 +133,11 @@ msgstr ""
 "หากคุณปฏิเสธ จะไม่มีการส่งภาพเหล่านี้เลย และแอปยังทำงานเหมือนเดิม "
 "การปิดการตั้งค่านี้ภายหลังจะลบภาพที่ยังรอส่งอยู่บนอุปกรณ์ด้วย"
 
-#: src/components/pages/PrivacyPage.re.mjs:87
+#: src/components/pages/PrivacyPage.re.mjs:93
 msgid "Kiosk mode and QR downloads"
 msgstr "โหมดคีออสก์และการดาวน์โหลดด้วย QR"
 
-#: src/components/pages/PrivacyPage.re.mjs:90
+#: src/components/pages/PrivacyPage.re.mjs:96
 msgid ""
 "Kiosk mode is for a device set up at a court for players to use. The "
 "device's operator turns it on in Settings and protects the controls with a "
@@ -153,31 +153,31 @@ msgstr ""
 "แต่ละคลิปจะได้ลิงก์ที่แสดงบนหน้าจอเป็นรหัส QR ซึ่งเปิดหน้าเว็บบน pkuru.com "
 "ที่สามารถรับชมและบันทึกคลิปได้"
 
-#: src/components/pages/PrivacyPage.re.mjs:107
+#: src/components/pages/PrivacyPage.re.mjs:113
 msgid "No accounts and no sign-in."
 msgstr "ไม่มีบัญชีและไม่ต้องลงชื่อเข้าใช้"
 
-#: src/components/pages/PrivacyPage.re.mjs:110
+#: src/components/pages/PrivacyPage.re.mjs:116
 msgid "No advertising and no advertising identifier."
 msgstr "ไม่มีโฆษณาและไม่มีตัวระบุสำหรับโฆษณา"
 
-#: src/components/pages/PrivacyPage.re.mjs:113
+#: src/components/pages/PrivacyPage.re.mjs:119
 msgid "No analytics or usage tracking in the app."
 msgstr "ไม่มีการวิเคราะห์หรือติดตามการใช้งานในแอป"
 
-#: src/components/pages/PrivacyPage.re.mjs:119
+#: src/components/pages/PrivacyPage.re.mjs:125
 msgid "No selling of data."
 msgstr "ไม่มีการขายข้อมูล"
 
-#: src/components/pages/PrivacyPage.re.mjs:116
+#: src/components/pages/PrivacyPage.re.mjs:122
 msgid "No tracking across other apps or websites."
 msgstr "ไม่มีการติดตามข้ามแอปหรือเว็บไซต์อื่น"
 
-#: src/components/pages/PrivacyPage.re.mjs:130
+#: src/components/pages/PrivacyPage.re.mjs:136
 msgid "On your device"
 msgstr "บนอุปกรณ์ของคุณ"
 
-#: src/components/pages/PrivacyPage.re.mjs:124
+#: src/components/pages/PrivacyPage.re.mjs:130
 msgid "Photos and saved videos"
 msgstr "ภาพถ่ายและวิดีโอที่บันทึกไว้"
 
@@ -195,7 +195,7 @@ msgstr ""
 "วิดีโอจะอยู่บนอุปกรณ์ของคุณเว้นแต่คุณจะเลือกเป็นอย่างอื่น และไม่มีบัญชี ไม่มีโฆษณา "
 "และไม่มีการวิเคราะห์ข้อมูล"
 
-#: src/components/pages/PrivacyPage.re.mjs:145
+#: src/components/pages/PrivacyPage.re.mjs:151
 msgid ""
 "Pickle Tails is not directed at children, and we do not knowingly collect "
 "personal information from children."
@@ -207,19 +207,23 @@ msgstr ""
 msgid "Pickle Tails privacy policy"
 msgstr "นโยบายความเป็นส่วนตัวของ Pickle Tails"
 
-#: src/components/pages/PrivacyPage.re.mjs:176
+#: src/components/pages/PrivacyPage.re.mjs:182
 msgid "pkuru.com is run by Like.fm, Inc."
 msgstr "pkuru.com ดำเนินการโดย Like.fm, Inc."
 
-#: src/components/pages/PrivacyPage.re.mjs:96
+#: src/components/pages/PrivacyPage.re.mjs:102
 msgid "Proving the app is genuine"
 msgstr "การยืนยันว่าแอปเป็นของแท้"
 
-#: src/components/pages/PrivacyPage.re.mjs:136
+#: src/components/pages/PrivacyPage.re.mjs:142
 msgid "Server logs"
 msgstr "บันทึกของเซิร์ฟเวอร์"
 
-#: src/components/pages/PrivacyPage.re.mjs:127
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "เสียง"
+
+#: src/components/pages/PrivacyPage.re.mjs:133
 msgid ""
 "The app adds to your photo library only when you tap Save on a clip; it "
 "never reads your library. Playing a saved video uses the system's picker, so "
@@ -229,11 +233,27 @@ msgstr ""
 "และจะไม่อ่านคลังรูปภาพของคุณเลย การเล่นวิดีโอที่บันทึกไว้จะใช้ตัวเลือกไฟล์ของระบบ "
 "ดังนั้นแอปจึงเห็นเฉพาะวิดีโอที่คุณเลือกเท่านั้น"
 
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid ""
+"The app records the sound of the court with the picture, so clips and "
+"recordings are heard as well as seen; voices near the device can be in them. "
+"Sound is treated as the video is: it stays on the device unless you save or "
+"share a clip, or the device's operator turned on kiosk mode, where the clips "
+"uploaded carry their sound. You can turn it off in Settings → Sound, or by "
+"refusing the app the microphone. The images sent to improve the detection "
+"are stills and carry no sound."
+msgstr ""
+"แอปจะบันทึกเสียงในสนามพร้อมกับภาพ ดังนั้นคลิปและการบันทึกจะทั้งได้ยินและมองเห็น "
+"เสียงพูดของคนที่อยู่ใกล้อุปกรณ์อาจติดไปด้วย เสียงถูกจัดการเช่นเดียวกับวิดีโอ คือจะอยู่ในอุปกรณ์เท่านั้น "
+"เว้นแต่คุณจะบันทึกหรือแชร์คลิป หรือผู้ดูแลอุปกรณ์เปิดโหมดคีออสก์ไว้ ซึ่งคลิปที่อัปโหลดจะมีเสียงติดไปด้วย "
+"คุณสามารถปิดได้ที่ การตั้งค่า → เสียง หรือโดยไม่อนุญาตให้แอปใช้ไมโครโฟน "
+"ภาพที่ส่งไปเพื่อปรับปรุงการตรวจจับเป็นภาพนิ่งและไม่มีเสียง"
+
 #: src/components/pages/PrivacyPage.re.mjs:59
 msgid "The video stays on the device"
 msgstr "วิดีโออยู่ในเครื่องเท่านั้น"
 
-#: src/components/pages/PrivacyPage.re.mjs:81
+#: src/components/pages/PrivacyPage.re.mjs:87
 msgid ""
 "These images can show the court and the people on it. We use them for one "
 "purpose: to train and check the models that find the ball, the court and the "
@@ -250,7 +270,7 @@ msgstr ""
 "เราเก็บภาพไว้เท่าที่จำเป็นสำหรับการฝึกและตรวจสอบโมเดล เราไม่ขาย ไม่แบ่งปันให้บริษัทอื่น "
 "และไม่ใช้เพื่อการโฆษณา"
 
-#: src/components/pages/PrivacyPage.re.mjs:162
+#: src/components/pages/PrivacyPage.re.mjs:168
 msgid ""
 "To have images or an uploaded clip deleted from our servers, or to use any "
 "other right you have over your data where you live (such as access, "
@@ -262,7 +282,7 @@ msgstr ""
 "หรือการคัดค้าน) โปรดส่งอีเมลถึง {contactEmail} สำหรับคลิป ให้ส่งลิงก์มาด้วย สำหรับภาพ "
 "โปรดระบุคร่าว ๆ ว่าถ่ายเมื่อใดและที่ไหน"
 
-#: src/components/pages/PrivacyPage.re.mjs:153
+#: src/components/pages/PrivacyPage.re.mjs:159
 msgid "Turn the detection images off at any time in Settings → Privacy."
 msgstr "คุณปิดการส่งภาพสำหรับการตรวจจับได้ทุกเมื่อที่ การตั้งค่า → ความเป็นส่วนตัว"
 
@@ -272,11 +292,11 @@ msgid ""
 "when."
 msgstr "แอป Pickle Tails ทำอะไรกับกล้อง มีอะไรออกจากเครื่องบ้าง และเมื่อใด"
 
-#: src/components/pages/PrivacyPage.re.mjs:102
+#: src/components/pages/PrivacyPage.re.mjs:108
 msgid "What we do not do"
 msgstr "สิ่งที่เราไม่ทำ"
 
-#: src/components/pages/PrivacyPage.re.mjs:139
+#: src/components/pages/PrivacyPage.re.mjs:145
 msgid ""
 "When the app or a clip page talks to our servers, the servers keep ordinary "
 "request logs (the time, the network address the request came from and what "
@@ -287,7 +307,7 @@ msgstr ""
 "ที่อยู่เครือข่ายที่ส่งคำขอมา และสิ่งที่ร้องขอ) ไว้ช่วงสั้น ๆ "
 "เพื่อให้บริการทำงานต่อเนื่องและเพื่อตรวจหาข้อผิดพลาด"
 
-#: src/components/pages/PrivacyPage.re.mjs:68
+#: src/components/pages/PrivacyPage.re.mjs:74
 msgid ""
 "When you first open the app, it asks whether you want to help improve its "
 "ball and court detection. You can change your answer at any time in Settings "
@@ -298,6 +318,6 @@ msgstr ""
 "คุณเปลี่ยนคำตอบได้ทุกเมื่อที่ การตั้งค่า → ความเป็นส่วนตัว หากคุณตอบตกลง "
 "แอปจะส่งภาพนิ่งสองประเภทไปยังบริการตรวจจับของเราที่ {trackerUrl}:"
 
-#: src/components/pages/PrivacyPage.re.mjs:148
+#: src/components/pages/PrivacyPage.re.mjs:154
 msgid "Your choices and rights"
 msgstr "ทางเลือกและสิทธิของคุณ"

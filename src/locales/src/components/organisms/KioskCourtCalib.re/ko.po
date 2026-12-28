@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:947
+#: src/components/organisms/KioskCourtCalib.re.mjs:973
 msgid ""
 "{0} points restored from last time (blue ?) — tap each, check it in the "
 "magnifier, then Keep it or drag it onto its mark."
@@ -21,7 +21,7 @@ msgstr ""
 "지난번 포인트 {0}개 복원됨(파란색 ?) — 각각 탭해 돋보기로 확인한 뒤 저장하거"
 "나 표시 위치로 드래그하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:949
+#: src/components/organisms/KioskCourtCalib.re.mjs:975
 msgid ""
 "{0} points suggested by the court detector (violet AI) — tap each, check it "
 "in the magnifier, then Keep it or drag it onto its mark."
@@ -29,7 +29,7 @@ msgstr ""
 "코트 감지기가 제안한 포인트 {0}개(보라색 AI) — 각각 탭해 돋보기로 확인한 뒤 "
 "저장하거나 표시 위치로 드래그하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:946
+#: src/components/organisms/KioskCourtCalib.re.mjs:972
 msgid ""
 "1 point restored from last time (blue ?) — tap it, check it in the "
 "magnifier, then Keep it or drag it onto its mark."
@@ -37,7 +37,7 @@ msgstr ""
 "지난번 포인트 1개 복원됨(파란색 ?) — 탭해 돋보기로 확인한 뒤 저장하거나 표시 "
 "위치로 드래그하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:948
+#: src/components/organisms/KioskCourtCalib.re.mjs:974
 msgid ""
 "1 point suggested by the court detector (violet AI) — tap it, check it in "
 "the magnifier, then Keep it or drag it onto its mark."
@@ -45,49 +45,47 @@ msgstr ""
 "코트 감지기가 제안한 포인트 1개(보라색 AI) — 탭해 돋보기로 확인한 뒤 저장하거"
 "나 표시 위치로 드래그하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1511
+#: src/components/organisms/KioskCourtCalib.re.mjs:1703
 msgid "ANALYSIS REGION"
 msgstr "분석 영역"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+#: src/components/organisms/KioskCourtCalib.re.mjs:1108
 msgid "Anchor {0} more"
 msgstr "{0}개 더 고정"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:933
-msgid "Anchor one more point (no 3 on one line) for the full perspective fit."
-msgstr ""
-"완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 않"
-"게)."
-
-#: src/components/organisms/KioskCourtCalib.re.mjs:1104
+#: src/components/organisms/KioskCourtCalib.re.mjs:1130
 msgid "Clear all"
 msgstr "모두 지우기"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1343
+#: src/components/organisms/KioskCourtCalib.re.mjs:1535
 msgid "Close magnifier"
 msgstr "돋보기 닫기"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1081
+#: src/components/organisms/KioskCourtCalib.re.mjs:1107
 msgid "Confirm court ({0} anchored)"
 msgstr "코트 확인({0}개 고정됨)"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1051
+#: src/components/organisms/KioskCourtCalib.re.mjs:1302
+msgid "Court diagram"
+msgstr "코트 다이어그램"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1077
 msgid "Court setup"
 msgstr "코트 설정"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:616
+#: src/components/organisms/KioskCourtCalib.re.mjs:632
 msgid "Court suggestion failed"
 msgstr "코트 제안 실패"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:579
+#: src/components/organisms/KioskCourtCalib.re.mjs:594
 msgid "Detecting the court…"
 msgstr "코트 감지 중…"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+#: src/components/organisms/KioskCourtCalib.re.mjs:1121
 msgid "Detecting…"
 msgstr "감지 중…"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:941
+#: src/components/organisms/KioskCourtCalib.re.mjs:967
 msgid ""
 "Drag any point to refine. Use the kitchen (NK/FK) points when the baselines "
 "are out of frame."
@@ -95,15 +93,15 @@ msgstr ""
 "포인트를 드래그해 조정하세요. 베이스라인이 화면 밖이면 키친(NK/FK) 포인트를 "
 "사용하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:927
-msgid ""
-"Drag points onto their painted marks — only the points you move will move. "
-"The court follows once 3 of them are not on one court line."
-msgstr ""
-"포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니다. "
-"3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
+#: src/components/organisms/KioskCourtCalib.re.mjs:1176
+msgid "Every point is placed"
+msgstr "모든 점이 배치되었습니다"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1031
+#: src/components/organisms/KioskCourtCalib.re.mjs:1224
+msgid "FAR"
+msgstr "먼 쪽"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1057
 msgid ""
 "Fit is unstable — a baseline projects beyond the horizon. Anchor any "
 "baseline corners you can see (FAR L/R or NEAR L/R)."
@@ -111,32 +109,32 @@ msgstr ""
 "맞춤이 불안정합니다 — 베이스라인이 지평선 너머로 투영됩니다. 보이는 베이스라"
 "인 모서리(FAR L/R 또는 NEAR L/R)를 고정하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:939
-#: src/components/organisms/KioskCourtCalib.re.mjs:940
+#: src/components/organisms/KioskCourtCalib.re.mjs:965
+#: src/components/organisms/KioskCourtCalib.re.mjs:966
 msgid "FULL FIT"
 msgstr "전체 맞춤"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:939
+#: src/components/organisms/KioskCourtCalib.re.mjs:965
 msgid "FULL FIT · LENS CORRECTED"
 msgstr "전체 맞춤 · 렌즈 보정됨"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1380
+#: src/components/organisms/KioskCourtCalib.re.mjs:1572
 msgid "Hidden"
 msgstr "가려짐"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1382
+#: src/components/organisms/KioskCourtCalib.re.mjs:1574
 msgid "Hidden: a player covers this mark"
 msgstr "가려짐: 선수가 이 표시를 가리고 있습니다"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1363
+#: src/components/organisms/KioskCourtCalib.re.mjs:1555
 msgid "Keep"
 msgstr "저장"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1365
+#: src/components/organisms/KioskCourtCalib.re.mjs:1557
 msgid "Keep: this corner is on its painted mark"
 msgstr "저장: 이 모서리가 페인트 표시 위에 있습니다"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:986
+#: src/components/organisms/KioskCourtCalib.re.mjs:1012
 msgid ""
 "Lens corrected (k1 {0}, fit {1}). Solid lines are the corrected court; "
 "dashed white is the uncorrected fit."
@@ -144,7 +142,7 @@ msgstr ""
 "렌즈 보정됨 (k1 {0}, 맞춤 {1}). 실선은 보정된 코트이고, 흰색 점선은 보정 전 "
 "맞춤입니다."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:973
+#: src/components/organisms/KioskCourtCalib.re.mjs:999
 msgid ""
 "Lens correction needs {0} anchors ({1} so far): anchor {2} more. The amber "
 "+LENS points, near the frame edges where the lens bends lines most, help "
@@ -154,15 +152,15 @@ msgstr ""
 "가 선을 가장 많이 휘게 하는 프레임 가장자리 근처의 주황색 +LENS 지점이 가장 "
 "도움이 됩니다."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1001
+#: src/components/organisms/KioskCourtCalib.re.mjs:1027
 msgid "Lens preview unavailable — {0}."
 msgstr "렌즈 미리보기 사용 불가 — {0}."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:995
+#: src/components/organisms/KioskCourtCalib.re.mjs:1021
 msgid "Lens preview: {0}"
 msgstr "렌즈 미리보기: {0}"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:989
+#: src/components/organisms/KioskCourtCalib.re.mjs:1015
 msgid ""
 "Lens: no correction applied — it didn't predict your anchors better than a "
 "straight-line camera (fit {0}). Wide lens? Anchor 7+ points so its centre "
@@ -171,71 +169,117 @@ msgstr ""
 "렌즈: 보정 미적용 — 직선 카메라보다 앵커를 더 잘 예측하지 못했습니다 (맞춤 "
 "{0}). 광각 렌즈인가요? 중심까지 맞출 수 있도록 7개 이상의 지점을 고정하세요."
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:978
-#: src/components/organisms/KioskCourtCalib.re.mjs:1009
+#: src/components/organisms/KioskCourtCalib.re.mjs:1004
+#: src/components/organisms/KioskCourtCalib.re.mjs:1035
 msgid "Lens: solving…"
 msgstr "렌즈: 계산 중…"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1082
+#: src/components/organisms/KioskCourtCalib.re.mjs:1189
+msgid "Move the court diagram to the other side"
+msgstr "코트 다이어그램을 반대쪽으로 옮기기"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1228
+msgid "NEAR"
+msgstr "가까운 쪽"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1108
 msgid "Need 4 not on one line"
 msgstr "일직선 위에 있지 않은 점 4개 필요"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:587
+#: src/components/organisms/KioskCourtCalib.re.mjs:602
 msgid "No camera frame to detect on"
 msgstr "감지할 카메라 프레임 없음"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:926
-msgid "NO FIT · {0} ANCHORED"
-msgstr "맞춤 실패 · {0}개 고정됨"
-
-#: src/components/organisms/KioskCourtCalib.re.mjs:1179
+#: src/components/organisms/KioskCourtCalib.re.mjs:1371
 msgid "Nudge down"
 msgstr "아래로 조금 이동"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1188
+#: src/components/organisms/KioskCourtCalib.re.mjs:1380
 msgid "Nudge left"
 msgstr "왼쪽으로 조금 이동"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1197
+#: src/components/organisms/KioskCourtCalib.re.mjs:1389
 msgid "Nudge right"
 msgstr "오른쪽으로 조금 이동"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1170
+#: src/components/organisms/KioskCourtCalib.re.mjs:1362
 msgid "Nudge up"
 msgstr "위로 조금 이동"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1326
+#: src/components/organisms/KioskCourtCalib.re.mjs:1518
 msgid "Quarter-pixel steps"
 msgstr "1/4픽셀 단위"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1400
+#: src/components/organisms/KioskCourtCalib.re.mjs:1592
 msgid "Reset"
 msgstr "초기화"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1402
+#: src/components/organisms/KioskCourtCalib.re.mjs:1594
 msgid "Reset: this corner is inferred from the others again"
 msgstr "초기화: 이 모서리를 다시 다른 점으로부터 추정합니다"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:932
+#: src/components/organisms/KioskCourtCalib.re.mjs:958
 msgid "ROUGH FIT"
 msgstr "대략 맞춤"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1117
+#: src/components/organisms/KioskCourtCalib.re.mjs:1149
 msgid "Skip"
 msgstr "건너뛰기"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1080
+#: src/components/organisms/KioskCourtCalib.re.mjs:1106
 msgid "Solving pose…"
 msgstr "자세 계산 중…"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1095
+#: src/components/organisms/KioskCourtCalib.re.mjs:1121
 msgid "Suggest"
 msgstr "추천"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1317
+#: src/components/organisms/KioskCourtCalib.re.mjs:953
+msgid ""
+"Tap a point on the court diagram, then tap where it is in the picture — "
+"roughly is fine. After 4 points the court appears, to fine-tune."
+msgstr ""
+"코트 다이어그램에서 점을 탭한 다음, 사진에서 해당 위치를 탭하세요 — 대략이면 "
+"충분합니다. 4개를 찍으면 코트가 나타나 미세 조정할 수 있습니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1176
+msgid "Tap in the picture:"
+msgstr "사진에서 탭하세요:"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:959
+msgid ""
+"Tap one more point (no 3 on one line) and the court appears, to fine-tune."
+msgstr ""
+"점을 하나 더 탭하면(한 직선 위에 3개는 안 됨) 코트가 나타나 미세 조정할 수 있"
+"습니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:952
+msgid "TAP POINTS · {0} OF 4"
+msgstr "점 탭하기 · 4개 중 {0}개"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1509
 msgid "Zoom in"
 msgstr "확대"
 
-#: src/components/organisms/KioskCourtCalib.re.mjs:1304
+#: src/components/organisms/KioskCourtCalib.re.mjs:1496
 msgid "Zoom out"
 msgstr "축소"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:933
+#~ msgid ""
+#~ "Anchor one more point (no 3 on one line) for the full perspective fit."
+#~ msgstr ""
+#~ "완전한 원근 보정을 위해 포인트 하나를 더 고정하세요(한 줄에 3개가 놓이지 "
+#~ "않게)."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:927
+#~ msgid ""
+#~ "Drag points onto their painted marks — only the points you move will "
+#~ "move. The court follows once 3 of them are not on one court line."
+#~ msgstr ""
+#~ "포인트를 코트에 칠해진 표시 위치로 드래그하세요. 움직인 포인트만 이동합니"
+#~ "다. 3개가 같은 코트 라인 위에 있지 않으면 코트가 따라 맞춰집니다."
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:926
+#~ msgid "NO FIT · {0} ANCHORED"
+#~ msgstr "맞춤 실패 · {0}개 고정됨"

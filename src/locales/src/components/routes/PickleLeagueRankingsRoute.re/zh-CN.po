@@ -17,11 +17,19 @@ msgstr ""
 msgid "...load higher rated players"
 msgstr "...加载更高评分的球员"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:432
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "4 支 RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "约 ￥180,000 的奖品"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:438
 msgid "All"
 msgstr "全部"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:471
+#: src/components/pages/LeagueRankingsPage.re.mjs:477
 msgid "All Clubs"
 msgstr "所有俱乐部"
 
@@ -29,12 +37,12 @@ msgstr "所有俱乐部"
 msgid "All players loaded"
 msgstr "所有球员已加载"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
-#: src/components/pages/LeagueRankingsPage.re.mjs:347
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
+#: src/components/pages/LeagueRankingsPage.re.mjs:353
 msgid "Competitive Doubles"
 msgstr "竞技双打"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
 msgid "Competitive Singles"
 msgstr "竞技单打"
 
@@ -51,24 +59,29 @@ msgstr "草稿"
 msgid "Draft cutoff · Top 8 qualify"
 msgstr "草稿截止 · 前8名晋级"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:169
-#: src/components/pages/LeagueRankingsPage.re.mjs:203
-msgid "Draft starts Tuesday, September 15, 2026"
-msgstr "选秀于2026年9月15日（周二）开始"
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "选秀于2027年1月31日（周日）开始"
 
 #: src/components/organisms/RatingList.re.mjs:724
 msgid "Est. DUPR"
 msgstr "预计 DUPR"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:485
+#: src/components/pages/LeagueRankingsPage.re.mjs:491
 msgid "Filter by club"
 msgstr "按俱乐部筛选"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:456
+#: src/components/pages/LeagueRankingsPage.re.mjs:462
 msgid "Filter by gender"
 msgstr "按性别筛选"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:376
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+msgid "Jan 31, 2027"
+msgstr "2027年1月31日"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:382
 msgid "Live Standings"
 msgstr "实时排名"
 
@@ -80,11 +93,11 @@ msgstr "加载更多球员..."
 msgid "Loading next standings"
 msgstr "加载下一排名"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:541
+#: src/components/pages/LeagueRankingsPage.re.mjs:547
 msgid "Loading rankings..."
 msgstr "加载排名..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:437
+#: src/components/pages/LeagueRankingsPage.re.mjs:443
 msgid "Men"
 msgstr "男子"
 
@@ -92,15 +105,11 @@ msgstr "男子"
 msgid "No players found"
 msgstr "未找到球员"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:257
-msgid "Over ￥200,000 in prizes"
-msgstr "奖品总价值超过￥200,000"
-
 #: src/components/organisms/RatingList.re.mjs:716
 msgid "Player"
 msgstr "球员"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:214
+#: src/components/pages/LeagueRankingsPage.re.mjs:217
 msgid ""
 "Players ranked higher than James Ignatowich can receive up to 28% off RPM "
 "paddles from the RPM official website. For women, top 20 women players can "
@@ -114,11 +123,11 @@ msgstr ""
 "剩余13%以现金返还形式发放。下单后请联系Chris Chen进行兑换。其他所有球员均可随"
 "时享受RPM球拍15%折扣：在rpmpb.com使用优惠码可享85折优惠："
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:185
+#: src/components/pages/LeagueRankingsPage.re.mjs:188
 msgid "Playoff Draft"
 msgstr "季后赛选秀"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:229
+#: src/components/pages/LeagueRankingsPage.re.mjs:232
 msgid "Presented by"
 msgstr "由...呈现"
 
@@ -126,48 +135,44 @@ msgstr "由...呈现"
 msgid "Rating"
 msgstr "评分"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:409
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "RPM Diesel 球拍"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:415
 msgid "Search players..."
 msgstr "搜索球员..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:166
-#: src/components/pages/LeagueRankingsPage.re.mjs:200
-msgid "Sep 15, 2026"
-msgstr "2026年9月15日"
-
-#: src/components/pages/LeagueRankingsPage.re.mjs:234
-#: src/components/pages/LeagueRankingsPage.re.mjs:239
+#: src/components/pages/LeagueRankingsPage.re.mjs:237
+#: src/components/pages/LeagueRankingsPage.re.mjs:242
 msgid "Sponsor logo"
 msgstr "赞助商标志"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:392
+#: src/components/pages/LeagueRankingsPage.re.mjs:398
 msgid "The official Pkuru.com competitive doubles rankings."
 msgstr "Pkuru.com 官方竞技双打排名。"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
 msgid ""
 "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
-"doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
-"widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM Friction "
-"Pro V2 16mm paddle. The winning pair for mens and womens doubles receive the "
-"prize, along with 1 bonus category to be decided for the 5th winner. Only "
-"players who are physically in Japan to receive the prizes are eligible to "
-"win. Any *Rated* event on Pkuru.com can submit rated matches that can "
-"qualify you for the top 8 draft. We reserve the right to disqualify players, "
-"matches, or clubs that are suspected of cheating at our own independent "
-"discretion and without notice. There is no cost to participation and "
-"Pkuru.com does not collect any fee from organizers participating in the "
-"Playoff Draft."
+"doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth "
+"about ￥180,000 in total. The winning pair in men's doubles and the winning "
+"pair in women's doubles each receive 2 paddles. Only players who are "
+"physically in Japan to receive the prizes are eligible to win. Any *Rated* "
+"event on Pkuru.com can submit rated matches that can qualify you for the top "
+"8 draft. We reserve the right to disqualify players, matches, or clubs that "
+"are suspected of cheating at our own independent discretion and without "
+"notice. There is no cost to participation and Pkuru.com does not collect any "
+"fee from organizers participating in the Playoff Draft."
 msgstr ""
-"男子前8名和女子前8名晋级——每个组别通过选秀分成4支双打队伍参加决赛。奖品池包"
-"括：2块Ella Oh Pink V2宽体球拍、2块RPM Friction Pro V2 14mm球拍及1块RPM "
-"Friction Pro V2 16mm球拍。男子和女子双打的获胜组合将获得奖品，另设1个待定的额"
-"外奖项颁给第5位获奖者。仅限实际在日本境内的选手方可领取奖品。在Pkuru.com上任"
-"何标注为*评级*的赛事均可提交评级比赛记录，助您晋级前8名选秀资格。我们保留自行"
-"独立判断、无需提前通知即取消涉嫌作弊的选手、比赛或俱乐部资格的权利。参与本次"
-"季后赛选秀无需任何费用，Pkuru.com不向参与的赛事组织者收取任何费用。"
+"男子前 8 名和女子前 8 名晋级——每个组别将选秀组成 4 支双打队伍参加决赛。奖池："
+"4 支 RPM Diesel 球拍，总价值约 ￥180,000。男子双打冠军组合和女子双打冠军组合"
+"各获得 2 支球拍。只有本人身在日本、可亲自领取奖品的球员才有获奖资格。"
+"Pkuru.com 上任何*计分*活动均可提交计分比赛，从而帮助你跻身前 8 名选秀。我们保"
+"留自行独立判断并在不另行通知的情况下取消涉嫌作弊的球员、比赛或俱乐部资格的权"
+"利。参与不收取任何费用，Pkuru.com 也不向参与季后赛选秀的主办方收取任何费用。"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:396
+#: src/components/pages/LeagueRankingsPage.re.mjs:402
 msgid ""
 "To participate, join any event with the trophy icon (competitive rated "
 "events) to receive a rating."
@@ -181,7 +186,7 @@ msgstr "请尝试扩大搜索范围或调整筛选条件。"
 msgid "View my profile"
 msgstr "查看我的主页"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:442
+#: src/components/pages/LeagueRankingsPage.re.mjs:448
 msgid "Women"
 msgstr "女子"
 
@@ -192,6 +197,11 @@ msgstr "我"
 #: src/components/organisms/RatingList.re.mjs:332
 msgid "Your standing"
 msgstr "我的排名"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+#~ msgid "Draft starts Tuesday, September 15, 2026"
+#~ msgstr "选秀于2026年9月15日（周二）开始"
 
 #: src/components/organisms/RatingList.re.mjs:202
 #~ msgid "Female"
@@ -204,6 +214,10 @@ msgstr "我的排名"
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:132
 #~ msgid "Official Dallash Flash T-Shirts and Ball Caps"
 #~ msgstr "Dallash Flash 官方T恤与棒球帽"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:257
+#~ msgid "Over ￥200,000 in prizes"
+#~ msgstr "奖品总价值超过￥200,000"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:120
 #~ msgid ""
@@ -220,9 +234,38 @@ msgstr "我的排名"
 #~ msgid "Recreational Doubles"
 #~ msgstr "休闲双打"
 
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+#~ msgid "Sep 15, 2026"
+#~ msgstr "2026年9月15日"
+
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:93
 #~ msgid "The top 4 men and top 4 women players each earn a prize."
 #~ msgstr "前4名男子及前4名女子球员各获得一份奖品。"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#~ msgid ""
+#~ "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
+#~ "doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
+#~ "widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM "
+#~ "Friction Pro V2 16mm paddle. The winning pair for mens and womens doubles "
+#~ "receive the prize, along with 1 bonus category to be decided for the 5th "
+#~ "winner. Only players who are physically in Japan to receive the prizes "
+#~ "are eligible to win. Any *Rated* event on Pkuru.com can submit rated "
+#~ "matches that can qualify you for the top 8 draft. We reserve the right to "
+#~ "disqualify players, matches, or clubs that are suspected of cheating at "
+#~ "our own independent discretion and without notice. There is no cost to "
+#~ "participation and Pkuru.com does not collect any fee from organizers "
+#~ "participating in the Playoff Draft."
+#~ msgstr ""
+#~ "男子前8名和女子前8名晋级——每个组别通过选秀分成4支双打队伍参加决赛。奖品池"
+#~ "包括：2块Ella Oh Pink V2宽体球拍、2块RPM Friction Pro V2 14mm球拍及1块RPM "
+#~ "Friction Pro V2 16mm球拍。男子和女子双打的获胜组合将获得奖品，另设1个待定"
+#~ "的额外奖项颁给第5位获奖者。仅限实际在日本境内的选手方可领取奖品。在"
+#~ "Pkuru.com上任何标注为*评级*的赛事均可提交评级比赛记录，助您晋级前8名选秀资"
+#~ "格。我们保留自行独立判断、无需提前通知即取消涉嫌作弊的选手、比赛或俱乐部资"
+#~ "格的权利。参与本次季后赛选秀无需任何费用，Pkuru.com不向参与的赛事组织者收"
+#~ "取任何费用。"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:125
 #~ msgid "To participate, please join the events here:"

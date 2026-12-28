@@ -101,6 +101,14 @@ msgstr "Chia sẻ liên kết"
 #~ msgid "Complete your player profile"
 #~ msgstr "Hoàn thiện hồ sơ cầu thủ của bạn"
 
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "Hoàn tất hồ sơ trước khi lưu khung giờ để tìm sân có người chơi và chủ "
+#~ "sân."
+
 #: src/components/organisms/ProfileModal.re.mjs:306
 #~ msgid ""
 #~ "Complete your profile before sharing availability with players and hosts."

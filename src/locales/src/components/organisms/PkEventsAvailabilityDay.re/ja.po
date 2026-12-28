@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:497
-#: src/components/molecules/PlayIntentRow.re.mjs:635
+#: src/components/molecules/PlayIntentRow.re.mjs:594
+#: src/components/molecules/PlayIntentRow.re.mjs:732
 msgid "· peak {0}–{1}"
 msgstr "· ピーク {0}–{1}"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:57
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:97
-#: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:493
+#: src/components/molecules/PlayIntentRow.re.mjs:353
+#: src/components/molecules/PlayIntentRow.re.mjs:590
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{0, plural, one {{1}} other {{2}}}"
 
@@ -36,22 +36,22 @@ msgstr "{0}件の連続空き枠"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
 #: src/components/molecules/CourtOpeningCard.re.mjs:58
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
-#: src/components/molecules/PlayIntentRow.re.mjs:345
+#: src/components/molecules/PlayIntentRow.re.mjs:378
 msgid "{0} court"
 msgstr "{0}コート"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
 #: src/components/molecules/CourtOpeningCard.re.mjs:59
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
-#: src/components/molecules/PlayIntentRow.re.mjs:346
+#: src/components/molecules/PlayIntentRow.re.mjs:379
 msgid "{0} courts"
 msgstr "{0}コート"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:321
+#: src/components/molecules/PlayIntentRow.re.mjs:354
 msgid "{0} event"
 msgstr "{0}件のイベント"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:322
+#: src/components/molecules/PlayIntentRow.re.mjs:355
 msgid "{0} events"
 msgstr "{0}件のイベント"
 
@@ -63,36 +63,48 @@ msgstr "{0}施設"
 msgid "{0} locations"
 msgstr "{0}施設"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:592
 msgid "{0} people"
 msgstr "{0}人"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:730
 msgid "{0} people want to play"
 msgstr "{0}人がプレーしたがっています"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:494
+#: src/components/molecules/PlayIntentRow.re.mjs:591
 msgid "{0} person"
 msgstr "{0}人"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:632
+#: src/components/molecules/PlayIntentRow.re.mjs:729
 msgid "{0} person wants to play"
 msgstr "{0}人がプレーしたがっています"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:333
+#: src/components/molecules/PlayIntentRow.re.mjs:366
 msgid "{0} player"
 msgstr "{0}人のプレイヤー"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:334
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{name} のプレイ待ち列に {0} 人が参加中"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:367
 msgid "{0} players"
 msgstr "{0}人のプレイヤー"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:344
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{name} のプレイ待ち列に {0} 人が参加中"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:377
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:448
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:365
+#: src/components/molecules/PlayIntentRow.re.mjs:728
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr "{demandCount, plural, one {{0}} other {{1}}}"
 
@@ -130,27 +142,30 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:261
+#: src/components/molecules/PlayIntentRow.re.mjs:263
 msgid "Afternoon"
 msgstr "午後"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:249
+#: src/components/molecules/PlayIntentRow.re.mjs:251
 msgid "Anytime"
 msgstr "いつでも"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:392
+#: src/components/molecules/PlayIntentRow.re.mjs:489
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:659
+#: src/components/molecules/PlayIntentRow.re.mjs:280
+#: src/components/molecules/PlayIntentRow.re.mjs:282
+#: src/components/molecules/PlayIntentRow.re.mjs:756
 msgid "Change times"
 msgstr "時間を変更"
 
-#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/molecules/PlayIntentRow.re.mjs:432
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 msgid "Court"
 msgstr "コート"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:472
+#: src/components/molecules/PlayIntentRow.re.mjs:569
 msgid "Courts covering your complete time"
 msgstr "選択した時間全体をカバーするコート"
 
@@ -158,41 +173,45 @@ msgstr "選択した時間全体をカバーするコート"
 msgid "Create event"
 msgstr "イベントを作成"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:267
+#: src/components/molecules/PlayIntentRow.re.mjs:269
 msgid "Evening"
 msgstr "夜"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Host an event at this time"
 msgstr "この時間帯にイベントを主催する"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:555
+#: src/components/molecules/PlayIntentRow.re.mjs:652
 msgid "Host event"
 msgstr "イベントを主催"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:578
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "待ち列に参加"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:675
 msgid "Mark available"
 msgstr "参加可能にする"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:255
+#: src/components/molecules/PlayIntentRow.re.mjs:257
 msgid "Morning"
 msgstr "午前"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:480
+#: src/components/molecules/PlayIntentRow.re.mjs:577
 msgid "No court is currently available for an entire selected window."
 msgstr "現在、選択した時間帯全体で利用可能なコートはありません。"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:352
+#: src/components/molecules/PlayIntentRow.re.mjs:385
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr "{dayWord}のタイムラインを開いて空き時間を編集"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Pick one time window to host an event"
 msgstr "イベントを主催する時間帯を選択"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:278
-msgid "Play today"
-msgstr "今日プレーする"
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
+msgstr "時間を選択"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:431
 msgid "Player availability heatmap"
@@ -202,8 +221,10 @@ msgstr "プレイヤーの空き時間ヒートマップ"
 msgid "Remove"
 msgstr "削除"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:534
-#: src/components/molecules/PlayIntentRow.re.mjs:669
+#: src/components/molecules/PlayIntentRow.re.mjs:292
+#: src/components/molecules/PlayIntentRow.re.mjs:294
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:766
 msgid "Remove all"
 msgstr "すべて削除"
 
@@ -211,7 +232,7 @@ msgstr "すべて削除"
 msgid "Reserve"
 msgstr "予約する"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:312
+#: src/components/molecules/PlayIntentRow.re.mjs:345
 msgid "Set your time"
 msgstr "時間を設定"
 
@@ -223,11 +244,11 @@ msgstr "タップして時間を追加"
 msgid "Use option"
 msgstr "オプションを使用"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:384
+#: src/components/molecules/PlayIntentRow.re.mjs:481
 msgid "When can you play {dayWord}?"
 msgstr "{dayWord}はいつプレーできますか？"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:613
+#: src/components/molecules/PlayIntentRow.re.mjs:710
 msgid "You want to play {dayWord}"
 msgstr "{dayWord}にプレーしたい"
 
@@ -331,6 +352,10 @@ msgstr "{dayWord}にプレーしたい"
 #: src/components/molecules/PlayIntentRow.re.mjs:302
 #~ msgid "others"
 #~ msgstr "他の人たち"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr "今日プレーする"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:510
 #~ msgid "Players"

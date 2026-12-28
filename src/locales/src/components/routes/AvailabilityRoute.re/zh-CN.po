@@ -46,6 +46,10 @@ msgstr "{0} 场馆"
 msgid "{0} locations"
 msgstr "{0} 场馆"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "已选 {count} 小时"
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
 msgid "{hs}h"
 msgstr "{hs}小时"
@@ -80,10 +84,6 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr "在上方添加时间段"
-
 #: src/components/molecules/LevelPicker.re.mjs:42
 msgid "Advanced"
 msgstr "高级"
@@ -95,6 +95,10 @@ msgstr "所有级别"
 #: src/components/molecules/EventFiltersToolbar.re.mjs:67
 msgid "Any level"
 msgstr "任意水平"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "可用球场"
 
 #: src/components/molecules/LevelPicker.re.mjs:27
 msgid "Beginner"
@@ -112,8 +116,18 @@ msgstr "简介为必填项"
 msgid "Change"
 msgstr "更改"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "选择你想打球的时间"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr "选择未来两周内你想打球的时间。我们会显示在你整个时间段内都开放的球场。"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:103
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr "清除"
 
@@ -131,8 +145,9 @@ msgstr "完善您的球员档案"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个人资料。"
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr "请先完善个人资料，再保存时间以查找有球员和主办方的球场。"
 
 #: src/components/organisms/ProfileModal.re.mjs:263
 #: src/components/organisms/ProfileModal.re.mjs:272
@@ -145,17 +160,13 @@ msgstr "无法保存您的个人资料，请重试。"
 msgid "Court"
 msgstr "场地"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr "球场 · 粗细 = 数量"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr "场地"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr "涵盖您完整时间段的场地与空档"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr "场地单独列出，并显示各自最长的连续空档。"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "符合你时间的球场"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
@@ -205,13 +216,13 @@ msgstr "活动筛选"
 msgid "Event level"
 msgstr "活动水平"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr "活动"
-
 #: src/components/organisms/ProfileModal.re.mjs:524
 msgid "Female"
 msgstr "女性"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "查找开放球场"
 
 #: src/components/organisms/ProfileModal.re.mjs:380
 msgid ""
@@ -238,9 +249,9 @@ msgstr "中级+"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "保持您的球员档案准确，为社区提供有用信息。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr "让发起人在大多数人空闲时安排活动"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "让主办方在多数人有空时预订球场"
 
 #: src/components/organisms/ProfileModal.re.mjs:565
 msgid "Level"
@@ -282,21 +293,29 @@ msgstr "暂不"
 msgid "NR"
 msgstr "无评级"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "开放球场 · 粗细 = 数量"
+
 #: src/components/molecules/EventFiltersToolbar.re.mjs:49
 msgid "Open spots"
 msgstr "空余名额"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "在上方选择时间以查看开放球场"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr "球员可用时间热力图"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "球员需求"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr "寻找球员"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "球员需求热力图"
 
 #: src/components/molecules/LevelPicker.re.mjs:47
 msgid "Pro"
@@ -311,7 +330,12 @@ msgstr "临时"
 msgid "Reserve"
 msgstr "预订"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr "结果按日期分组，仅包含在你整个时间段内开放的球场。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr "保存"
 
@@ -319,25 +343,13 @@ msgstr "保存"
 msgid "Save profile"
 msgstr "保存个人资料"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr "保存中…"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr "日程"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:37
 msgid "Self-rated"
 msgstr "自评"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid ""
-"Set your availability for the next 2 weeks. Your events and available "
-"windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
-"设置您未来两周的空闲时间。您的活动和可用时段共享同一区域；青色线越粗，表示可"
-"用场地越多。"
 
 #: src/components/organisms/ProfileModal.re.mjs:553
 msgid ""
@@ -345,7 +357,7 @@ msgid ""
 "they should invite you."
 msgstr "分享一些关于您自己的信息，让组织者或其他球员了解为何应该邀请您。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr "与你的俱乐部分享"
 
@@ -353,7 +365,7 @@ msgstr "与你的俱乐部分享"
 msgid "singles"
 msgstr "单打"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr "点击空白时间添加 · 拖动移动 · 拖拽边缘调整大小"
 
@@ -364,6 +376,12 @@ msgstr "这看起来不像邮箱地址。"
 #: src/components/molecules/LocationFilterControl.re.mjs:120
 msgid "Tokyo"
 msgstr "东京"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr "使用快捷选项或自定义时间段。青色条带显示有多少球场开放。"
 
 #: src/components/molecules/LocationFilter.re.mjs:127
 msgid "Use near me"
@@ -377,23 +395,19 @@ msgstr "使用该选项"
 msgid "We need a few details before you can join this event"
 msgstr "在您参加此活动之前，我们需要一些信息"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr "工作日傍晚"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr "周末上午"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr "你什么时候有空打球？"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "你的活动"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr "你的空闲时间"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr "我的时间"
 
@@ -449,6 +463,15 @@ msgstr "我的时间"
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
+#~ msgid "Add time windows above"
+#~ msgstr "在上方添加时间段"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个人资料。"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "连续可用性"
@@ -457,17 +480,30 @@ msgstr "我的时间"
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr "仅显示与您时间段重叠的场地空档。"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr "场地"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
+#~ msgid "Courts · thickness = count"
+#~ msgstr "球场 · 粗细 = 数量"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr "场地 · 厚度 = 数量"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr "涵盖您完整时间段的场地与空档"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
+#~ msgid ""
+#~ "Courts are listed individually with their largest continuous openings."
+#~ msgstr "场地单独列出，并显示各自最长的连续空档。"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr "您时间段内可用的场地"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
+#~ msgid "Events"
+#~ msgstr "活动"
 
 #: src/components/molecules/LocationFilter.re.mjs:110
 #~ msgid "Filter by location"
@@ -476,6 +512,10 @@ msgstr "我的时间"
 #: src/components/organisms/ProfileModal.re.mjs:363
 #~ msgid "For event updates and notifications"
 #~ msgstr "用于活动更新和通知"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr "让发起人在大多数人空闲时安排活动"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -498,9 +538,21 @@ msgstr "我的时间"
 #~ msgid "Pick a location or use your current location."
 #~ msgstr "选择地点或使用当前位置。"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+#~ msgid "Player availability heatmap"
+#~ msgstr "球员可用时间热力图"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
+#~ msgid "Players"
+#~ msgstr "寻找球员"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
 #~ msgid "Savingâ¦"
 #~ msgstr "保存中…"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
+#~ msgid "Schedule"
+#~ msgstr "日程"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid ""
@@ -517,6 +569,14 @@ msgstr "我的时间"
 #~ msgstr ""
 #~ "设置未来2周的可用时间。您的活动与可用时间段共享同一区域；青色边框标示场"
 #~ "地。"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
+#~ msgid ""
+#~ "Set your availability for the next 2 weeks. Your events and available "
+#~ "windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
+#~ "设置您未来两周的空闲时间。您的活动和可用时段共享同一区域；青色线越粗，表示"
+#~ "可用场地越多。"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:692
 #~ msgid ""
@@ -544,6 +604,14 @@ msgstr "我的时间"
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr "查看 {segCourtsPhrase} 并预订"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
+#~ msgid "When can you play?"
+#~ msgstr "你什么时候有空打球？"
+
 #: src/components/molecules/LocationFilter.re.mjs:28
 #~ msgid "Within {0} km · {1}, {2}"
 #~ msgstr "{0} 公里以内 · {1}，{2}"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
+#~ msgid "Your availability"
+#~ msgstr "你的空闲时间"

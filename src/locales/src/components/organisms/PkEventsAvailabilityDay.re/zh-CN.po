@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:497
-#: src/components/molecules/PlayIntentRow.re.mjs:635
+#: src/components/molecules/PlayIntentRow.re.mjs:594
+#: src/components/molecules/PlayIntentRow.re.mjs:732
 msgid "· peak {0}–{1}"
 msgstr "· 高峰 {0}–{1}"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:57
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:97
-#: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:493
+#: src/components/molecules/PlayIntentRow.re.mjs:353
+#: src/components/molecules/PlayIntentRow.re.mjs:590
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{1}"
 
@@ -36,22 +36,22 @@ msgstr "{0} 个连续空档"
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
 #: src/components/molecules/CourtOpeningCard.re.mjs:58
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
-#: src/components/molecules/PlayIntentRow.re.mjs:345
+#: src/components/molecules/PlayIntentRow.re.mjs:378
 msgid "{0} court"
 msgstr "{0} 场地"
 
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
 #: src/components/molecules/CourtOpeningCard.re.mjs:59
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
-#: src/components/molecules/PlayIntentRow.re.mjs:346
+#: src/components/molecules/PlayIntentRow.re.mjs:379
 msgid "{0} courts"
 msgstr "{0} 场地"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:321
+#: src/components/molecules/PlayIntentRow.re.mjs:354
 msgid "{0} event"
 msgstr "{0} 个活动"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:322
+#: src/components/molecules/PlayIntentRow.re.mjs:355
 msgid "{0} events"
 msgstr "{0} 个活动"
 
@@ -63,36 +63,48 @@ msgstr "{0} 场馆"
 msgid "{0} locations"
 msgstr "{0} 场馆"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:592
 msgid "{0} people"
 msgstr "{0} 人"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:730
 msgid "{0} people want to play"
 msgstr "{0} 人想打球"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:494
+#: src/components/molecules/PlayIntentRow.re.mjs:591
 msgid "{0} person"
 msgstr "{0} 人"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:632
+#: src/components/molecules/PlayIntentRow.re.mjs:729
 msgid "{0} person wants to play"
 msgstr "{0} 人想打球"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:333
+#: src/components/molecules/PlayIntentRow.re.mjs:366
 msgid "{0} player"
 msgstr "{0} 位球员"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:334
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:367
 msgid "{0} players"
 msgstr "{0} 位球员"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:344
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{name} 有 {0} 位球员在排队"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:377
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:448
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:365
+#: src/components/molecules/PlayIntentRow.re.mjs:728
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr "{demandCount, plural, one {{0}} other {{1}}}"
 
@@ -130,27 +142,30 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:261
+#: src/components/molecules/PlayIntentRow.re.mjs:263
 msgid "Afternoon"
 msgstr "下午"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:249
+#: src/components/molecules/PlayIntentRow.re.mjs:251
 msgid "Anytime"
 msgstr "任意时间"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:392
+#: src/components/molecules/PlayIntentRow.re.mjs:489
 msgid "Cancel"
 msgstr "取消"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:659
+#: src/components/molecules/PlayIntentRow.re.mjs:280
+#: src/components/molecules/PlayIntentRow.re.mjs:282
+#: src/components/molecules/PlayIntentRow.re.mjs:756
 msgid "Change times"
 msgstr "更改时间"
 
-#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/molecules/PlayIntentRow.re.mjs:432
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 msgid "Court"
 msgstr "场地"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:472
+#: src/components/molecules/PlayIntentRow.re.mjs:569
 msgid "Courts covering your complete time"
 msgstr "覆盖您完整时间段的场地"
 
@@ -158,41 +173,45 @@ msgstr "覆盖您完整时间段的场地"
 msgid "Create event"
 msgstr "创建赛事"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:267
+#: src/components/molecules/PlayIntentRow.re.mjs:269
 msgid "Evening"
 msgstr "晚上"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Host an event at this time"
 msgstr "在此时间举办活动"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:555
+#: src/components/molecules/PlayIntentRow.re.mjs:652
 msgid "Host event"
 msgstr "举办活动"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:578
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "加入排队"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:675
 msgid "Mark available"
 msgstr "标记为空闲"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:255
+#: src/components/molecules/PlayIntentRow.re.mjs:257
 msgid "Morning"
 msgstr "上午"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:480
+#: src/components/molecules/PlayIntentRow.re.mjs:577
 msgid "No court is currently available for an entire selected window."
 msgstr "当前没有场地在整个所选时间段内可用。"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:352
+#: src/components/molecules/PlayIntentRow.re.mjs:385
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr "打开{dayWord}时间轴以编辑您的可用时间"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Pick one time window to host an event"
 msgstr "选择一个时间段来举办活动"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:278
-msgid "Play today"
-msgstr "今天打球"
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
+msgstr "选择时间"
 
 #: src/components/molecules/TimeWindowPicker.re.mjs:431
 msgid "Player availability heatmap"
@@ -202,8 +221,10 @@ msgstr "球员可用时间热力图"
 msgid "Remove"
 msgstr "移除"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:534
-#: src/components/molecules/PlayIntentRow.re.mjs:669
+#: src/components/molecules/PlayIntentRow.re.mjs:292
+#: src/components/molecules/PlayIntentRow.re.mjs:294
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:766
 msgid "Remove all"
 msgstr "全部移除"
 
@@ -211,7 +232,7 @@ msgstr "全部移除"
 msgid "Reserve"
 msgstr "预订"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:312
+#: src/components/molecules/PlayIntentRow.re.mjs:345
 msgid "Set your time"
 msgstr "设置您的时间"
 
@@ -223,11 +244,11 @@ msgstr "点击添加您的时间"
 msgid "Use option"
 msgstr "使用该选项"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:384
+#: src/components/molecules/PlayIntentRow.re.mjs:481
 msgid "When can you play {dayWord}?"
 msgstr "你{dayWord}什么时候可以打球？"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:613
+#: src/components/molecules/PlayIntentRow.re.mjs:710
 msgid "You want to play {dayWord}"
 msgstr "你想{dayWord}打球"
 
@@ -331,6 +352,10 @@ msgstr "你想{dayWord}打球"
 #: src/components/molecules/PlayIntentRow.re.mjs:302
 #~ msgid "others"
 #~ msgstr "其他人"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr "今天打球"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:510
 #~ msgid "Players"

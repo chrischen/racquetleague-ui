@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PrivacyPage.re.mjs:170
+#: src/components/pages/PrivacyPage.re.mjs:176
 msgid ""
 "Any change will be posted on this page with a new effective date. This "
 "policy is written in English; where a translation differs, the English text "
@@ -22,7 +22,7 @@ msgstr ""
 "変更があった場合は、新しい発効日とともにこのページに掲載します。本ポリシーは"
 "英語で作成されています。翻訳との間に相違がある場合は、英語版が優先されます。"
 
-#: src/components/pages/PrivacyPage.re.mjs:93
+#: src/components/pages/PrivacyPage.re.mjs:99
 msgid ""
 "Anyone who has the link can watch and download the clip until it expires. "
 "Clips are deleted automatically 7 days after they are uploaded. A device "
@@ -40,7 +40,7 @@ msgstr ""
 "場合は運営者にお伝えください。キオスクモード以外では、クリップはアップロード"
 "されません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:99
+#: src/components/pages/PrivacyPage.re.mjs:105
 msgid ""
 "Before the app talks to our service, it proves that it is a genuine copy of "
 "Pickle Tails with Apple's App Attest. Our service keeps the identifier and "
@@ -55,19 +55,19 @@ msgstr ""
 "す。この識別子は、お客様の Apple ID や氏名などの情報とは一切結び付いておら"
 "ず、以前に確認したアプリであることを識別するためだけに使われます。"
 
-#: src/components/pages/PrivacyPage.re.mjs:167
+#: src/components/pages/PrivacyPage.re.mjs:173
 msgid "Changes to this policy"
 msgstr "本ポリシーの変更"
 
-#: src/components/pages/PrivacyPage.re.mjs:142
+#: src/components/pages/PrivacyPage.re.mjs:148
 msgid "Children"
 msgstr "お子様について"
 
-#: src/components/pages/PrivacyPage.re.mjs:159
+#: src/components/pages/PrivacyPage.re.mjs:165
 msgid "Clip links from kiosk mode expire after 7 days by themselves."
 msgstr "キオスクモードのクリップリンクは、7 日後に自動的に無効になります。"
 
-#: src/components/pages/PrivacyPage.re.mjs:133
+#: src/components/pages/PrivacyPage.re.mjs:139
 msgid ""
 "Clips, court setups and settings are stored on the device and stay there "
 "until you delete them, in Saved clips or by deleting the app."
@@ -75,11 +75,11 @@ msgstr ""
 "クリップ、コート設定、各種設定はデバイス内に保存され、「保存したクリップ」か"
 "ら削除するか、アプリを削除するまで残ります。"
 
-#: src/components/pages/PrivacyPage.re.mjs:173
+#: src/components/pages/PrivacyPage.re.mjs:179
 msgid "Contact"
 msgstr "お問い合わせ"
 
-#: src/components/pages/PrivacyPage.re.mjs:76
+#: src/components/pages/PrivacyPage.re.mjs:82
 msgid ""
 "Contact images. After a Check call (or an Auto-Rallies review), for each "
 "ball contact the app found: up to nine small crops (256 pixels square at "
@@ -91,7 +91,7 @@ msgstr ""
 "枚（各 256 ピクセル四方以下）と、フレーム全体を幅 640 ピクセルに縮小した画像"
 "を 1 枚。"
 
-#: src/components/pages/PrivacyPage.re.mjs:73
+#: src/components/pages/PrivacyPage.re.mjs:79
 msgid ""
 "Court photos. When you place or correct the court's points during setup, one "
 "photo of the court from the camera, with the positions of the points you "
@@ -101,7 +101,7 @@ msgstr ""
 "からのコート写真 1 枚と、配置したポイントの位置およびカメラのレンズパラメー"
 "タ。"
 
-#: src/components/pages/PrivacyPage.re.mjs:156
+#: src/components/pages/PrivacyPage.re.mjs:162
 msgid "Delete clips on the device in Saved clips."
 msgstr "デバイス上のクリップは「保存したクリップ」から削除できます。"
 
@@ -126,11 +126,11 @@ msgstr ""
 "ものは以下に記載したものだけで、いずれもお客様またはデバイスの運営者が有効に"
 "するまでオフになっています。"
 
-#: src/components/pages/PrivacyPage.re.mjs:65
+#: src/components/pages/PrivacyPage.re.mjs:71
 msgid "Helping improve the detection, if you choose"
 msgstr "検出精度の向上への協力（任意）"
 
-#: src/components/pages/PrivacyPage.re.mjs:84
+#: src/components/pages/PrivacyPage.re.mjs:90
 msgid ""
 "If you say no, none of these images are sent and the app works the same. "
 "Turning the setting off later also deletes any images still waiting on the "
@@ -139,11 +139,11 @@ msgstr ""
 "同意しない場合、これらの画像は一切送信されず、アプリの動作も変わりません。後"
 "から設定をオフにすると、送信待ちでデバイスに残っている画像も削除されます。"
 
-#: src/components/pages/PrivacyPage.re.mjs:87
+#: src/components/pages/PrivacyPage.re.mjs:93
 msgid "Kiosk mode and QR downloads"
 msgstr "キオスクモードと QR ダウンロード"
 
-#: src/components/pages/PrivacyPage.re.mjs:90
+#: src/components/pages/PrivacyPage.re.mjs:96
 msgid ""
 "Kiosk mode is for a device set up at a court for players to use. The "
 "device's operator turns it on in Settings and protects the controls with a "
@@ -159,31 +159,31 @@ msgstr ""
 "クリップにはリンクが付与され、画面に QR コードとして表示されます。このリンク"
 "から pkuru.com のページを開き、クリップの視聴と保存ができます。"
 
-#: src/components/pages/PrivacyPage.re.mjs:107
+#: src/components/pages/PrivacyPage.re.mjs:113
 msgid "No accounts and no sign-in."
 msgstr "アカウント登録もサインインも不要です。"
 
-#: src/components/pages/PrivacyPage.re.mjs:110
+#: src/components/pages/PrivacyPage.re.mjs:116
 msgid "No advertising and no advertising identifier."
 msgstr "広告も広告識別子もありません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:113
+#: src/components/pages/PrivacyPage.re.mjs:119
 msgid "No analytics or usage tracking in the app."
 msgstr "アプリ内に解析や利用状況トラッキングはありません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:119
+#: src/components/pages/PrivacyPage.re.mjs:125
 msgid "No selling of data."
 msgstr "データの販売は行いません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:116
+#: src/components/pages/PrivacyPage.re.mjs:122
 msgid "No tracking across other apps or websites."
 msgstr "他のアプリやウェブサイトをまたいだトラッキングは行いません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:130
+#: src/components/pages/PrivacyPage.re.mjs:136
 msgid "On your device"
 msgstr "デバイス上のデータ"
 
-#: src/components/pages/PrivacyPage.re.mjs:124
+#: src/components/pages/PrivacyPage.re.mjs:130
 msgid "Photos and saved videos"
 msgstr "写真と保存した動画"
 
@@ -201,7 +201,7 @@ msgstr ""
 "約すると、映像はお客様が選択しない限りデバイス内に留まり、アカウント、広告、"
 "解析は一切ありません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:145
+#: src/components/pages/PrivacyPage.re.mjs:151
 msgid ""
 "Pickle Tails is not directed at children, and we do not knowingly collect "
 "personal information from children."
@@ -214,19 +214,23 @@ msgstr ""
 msgid "Pickle Tails privacy policy"
 msgstr "Pickle Tails プライバシーポリシー"
 
-#: src/components/pages/PrivacyPage.re.mjs:176
+#: src/components/pages/PrivacyPage.re.mjs:182
 msgid "pkuru.com is run by Like.fm, Inc."
 msgstr "pkuru.com は Like.fm, Inc. が運営しています。"
 
-#: src/components/pages/PrivacyPage.re.mjs:96
+#: src/components/pages/PrivacyPage.re.mjs:102
 msgid "Proving the app is genuine"
 msgstr "アプリの正当性の確認"
 
-#: src/components/pages/PrivacyPage.re.mjs:136
+#: src/components/pages/PrivacyPage.re.mjs:142
 msgid "Server logs"
 msgstr "サーバーログ"
 
-#: src/components/pages/PrivacyPage.re.mjs:127
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "サウンド"
+
+#: src/components/pages/PrivacyPage.re.mjs:133
 msgid ""
 "The app adds to your photo library only when you tap Save on a clip; it "
 "never reads your library. Playing a saved video uses the system's picker, so "
@@ -236,11 +240,28 @@ msgstr ""
 "けです。ライブラリを読み取ることはありません。保存した動画の再生にはシステム"
 "のピッカーを使うため、アプリが見るのは選んだ動画だけです。"
 
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid ""
+"The app records the sound of the court with the picture, so clips and "
+"recordings are heard as well as seen; voices near the device can be in them. "
+"Sound is treated as the video is: it stays on the device unless you save or "
+"share a clip, or the device's operator turned on kiosk mode, where the clips "
+"uploaded carry their sound. You can turn it off in Settings → Sound, or by "
+"refusing the app the microphone. The images sent to improve the detection "
+"are stills and carry no sound."
+msgstr ""
+"アプリは映像とともにコートの音も録音するため、クリップや録画は映像だけでなく"
+"音声も再生されます。端末の近くの声が入ることもあります。音声は映像と同じ扱い"
+"で、クリップを保存または共有しない限り端末内に留まります。ただし端末の運用者"
+"がキオスクモードを有効にしている場合は、アップロードされるクリップに音声も含"
+"まれます。設定 → サウンドでオフにするか、アプリのマイク使用を拒否することもで"
+"きます。検出精度の向上のために送信される画像は静止画で、音声は含まれません。"
+
 #: src/components/pages/PrivacyPage.re.mjs:59
 msgid "The video stays on the device"
 msgstr "動画はデバイス内に留まります"
 
-#: src/components/pages/PrivacyPage.re.mjs:81
+#: src/components/pages/PrivacyPage.re.mjs:87
 msgid ""
 "These images can show the court and the people on it. We use them for one "
 "purpose: to train and check the models that find the ball, the court and the "
@@ -257,7 +278,7 @@ msgstr ""
 "定します。モデルの学習と検証に必要な期間、保管します。販売したり、他社と共有"
 "したり、広告に利用したりすることはありません。"
 
-#: src/components/pages/PrivacyPage.re.mjs:162
+#: src/components/pages/PrivacyPage.re.mjs:168
 msgid ""
 "To have images or an uploaded clip deleted from our servers, or to use any "
 "other right you have over your data where you live (such as access, "
@@ -269,7 +290,7 @@ msgstr ""
 "使する場合は、{contactEmail} までメールしてください。クリップの場合はそのリン"
 "クを、画像の場合はおおよその撮影日時と場所をお知らせください。"
 
-#: src/components/pages/PrivacyPage.re.mjs:153
+#: src/components/pages/PrivacyPage.re.mjs:159
 msgid "Turn the detection images off at any time in Settings → Privacy."
 msgstr "検出用画像の送信は、設定 → プライバシーからいつでもオフにできます。"
 
@@ -281,11 +302,11 @@ msgstr ""
 "Pickle Tails アプリがカメラで何をするか、何がデバイスの外に出るか、そしてそれ"
 "はいつか。"
 
-#: src/components/pages/PrivacyPage.re.mjs:102
+#: src/components/pages/PrivacyPage.re.mjs:108
 msgid "What we do not do"
 msgstr "当社が行わないこと"
 
-#: src/components/pages/PrivacyPage.re.mjs:139
+#: src/components/pages/PrivacyPage.re.mjs:145
 msgid ""
 "When the app or a clip page talks to our servers, the servers keep ordinary "
 "request logs (the time, the network address the request came from and what "
@@ -296,7 +317,7 @@ msgstr ""
 "ログ（時刻、リクエスト元のネットワークアドレス、要求内容）を短期間保存しま"
 "す。サービスの運用と障害の発見のためです。"
 
-#: src/components/pages/PrivacyPage.re.mjs:68
+#: src/components/pages/PrivacyPage.re.mjs:74
 msgid ""
 "When you first open the app, it asks whether you want to help improve its "
 "ball and court detection. You can change your answer at any time in Settings "
@@ -307,6 +328,6 @@ msgstr ""
 "ます。回答は設定 → プライバシーからいつでも変更できます。「はい」を選ぶと、ア"
 "プリは2種類の静止画像を {trackerUrl} のトラッカーサービスに送信します:"
 
-#: src/components/pages/PrivacyPage.re.mjs:148
+#: src/components/pages/PrivacyPage.re.mjs:154
 msgid "Your choices and rights"
 msgstr "お客様の選択と権利"

@@ -12570,6 +12570,394 @@ msgstr "Pickle Tails มีโมเดลและซอฟต์แวร์�
 msgid "The open-source packages in the app, with their versions and licences, are listed in NOTICES.txt."
 msgstr "แพ็กเกจโอเพนซอร์สในแอป พร้อมเวอร์ชันและสัญญาอนุญาต แสดงไว้ใน NOTICES.txt"
 
+#: src/components/organisms/Kiosk.re.mjs:4554
+msgid "{0} hot (from {1})"
+msgstr "เด็ด {0} (ความเด็ด {1} ขึ้นไป)"
+
+#: src/components/organisms/Kiosk.re.mjs:6746
+msgid "Hot clips only (from {0})"
+msgstr "เฉพาะคลิปเด็ด (ความเด็ด {0} ขึ้นไป)"
+
+#: src/components/organisms/Kiosk.re.mjs:9240
+msgid "Keep rallies from heat {0}"
+msgstr "เก็บแรลลี่ที่ความเด็ด {0} ขึ้นไป"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+msgid "Add up to two players. You'll be put in the same game; they're told, and can leave."
+msgstr "เพิ่มผู้เล่นได้สูงสุด 2 คน พวกเขาจะถูกจัดให้อยู่ในเกมเดียวกับคุณ โดยจะได้รับแจ้งและสามารถออกได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:262
+msgid "Everyone in your party must be able to use this queue."
+msgstr "ทุกคนในกลุ่มของคุณต้องสามารถใช้คิวนี้ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1836
+msgid "Matchmaking"
+msgstr "การจับคู่"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:545
+msgid "Rated doubles with players near your level. An event is created for the four of you at a time you can all play."
+msgstr "คู่แบบมีเรตติ้งกับผู้เล่นระดับใกล้เคียงคุณ ระบบจะสร้างอีเวนต์สำหรับทั้งสี่คนในเวลาที่ทุกคนเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+msgid "Rated matches balanced around your rating."
+msgstr "แมตช์แบบมีเรตติ้งที่สมดุลตามเรตติ้งของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+msgid "Rating · prefers DUPR"
+msgstr "เรตติ้ง · ใช้ DUPR เป็นหลัก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "The play queue isn't available."
+msgstr "คิวการเล่นไม่พร้อมใช้งาน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:553
+msgid "Unrated play and drilling. An event is created as soon as two of you can play at the same time, and players who join after are added until it has four."
+msgstr "การเล่นและฝึกซ้อมแบบไม่มีเรตติ้ง ระบบจะสร้างอีเวนต์ทันทีที่มีสองคนเล่นพร้อมกันได้ และผู้เล่นที่เข้าร่วมทีหลังจะถูกเพิ่มเข้าไปจนครบสี่คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+msgid "You can't use this play queue."
+msgstr "คุณไม่สามารถใช้คิวการเล่นนี้ได้"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "RPM Diesel 4 อัน"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "รางวัลมูลค่าประมาณ ￥180,000"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "ไม้ RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
+msgid "The top 8 men and top 8 women qualify — each bracket is drafted into 4 doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth about ￥180,000 in total. The winning pair in men's doubles and the winning pair in women's doubles each receive 2 paddles. Only players who are physically in Japan to receive the prizes are eligible to win. Any *Rated* event on Pkuru.com can submit rated matches that can qualify you for the top 8 draft. We reserve the right to disqualify players, matches, or clubs that are suspected of cheating at our own independent discretion and without notice. There is no cost to participation and Pkuru.com does not collect any fee from organizers participating in the Playoff Draft."
+msgstr "ชาย 8 อันดับแรกและหญิง 8 อันดับแรกจะได้ผ่านเข้ารอบ — แต่ละสายจะถูกดราฟต์เป็น 4 ทีมคู่เพื่อแข่งรอบชิงชนะเลิศ เงินรางวัล: ไม้ RPM Diesel 4 อัน มูลค่ารวมประมาณ ￥180,000 คู่ที่ชนะในประเภทชายคู่และคู่ที่ชนะในประเภทหญิงคู่จะได้รับทีมละ 2 อัน เฉพาะผู้เล่นที่อยู่ในประเทศญี่ปุ่นเพื่อรับรางวัลด้วยตนเองเท่านั้นที่มีสิทธิ์ชนะ อีเวนต์ *Rated* ใดก็ได้บน Pkuru.com สามารถส่งแมตช์แบบมีเรตติ้งที่ทำให้คุณมีสิทธิ์เข้าดราฟต์ 8 อันดับแรก เราขอสงวนสิทธิ์ในการตัดสิทธิ์ผู้เล่น แมตช์ หรือคลับที่ต้องสงสัยว่าโกง ตามดุลยพินิจของเราแต่เพียงผู้เดียวโดยไม่ต้องแจ้งให้ทราบล่วงหน้า การเข้าร่วมไม่มีค่าใช้จ่าย และ Pkuru.com ไม่เก็บค่าธรรมเนียมใด ๆ จากผู้จัดที่เข้าร่วม Playoff Draft"
+
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "Draft เริ่มวันอาทิตย์ที่ 31 มกราคม 2027"
+
+msgid "Jan 31, 2027"
+msgstr "31 ม.ค. 2027"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1299
+msgid "Court diagram"
+msgstr "แผนผังสนาม"
+
+#: src/components/organisms/Kiosk.re.mjs:3638
+msgid "Device ID {device}"
+msgstr "รหัสอุปกรณ์ {device}"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Every point is placed"
+msgstr "วางครบทุกจุดแล้ว"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1221
+msgid "FAR"
+msgstr "ไกล"
+
+#: src/components/organisms/Kiosk.re.mjs:7687
+msgid "In labeler"
+msgstr "อยู่ในผู้ติดป้ายกำกับ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1186
+msgid "Move the court diagram to the other side"
+msgstr "ย้ายแผนผังสนามไปอีกฝั่ง"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1225
+msgid "NEAR"
+msgstr "ใกล้"
+
+#: src/components/organisms/Kiosk.re.mjs:7918
+msgid "Not sent to the labeler: {sendProblem}"
+msgstr "ไม่ได้ส่งไปยังผู้ติดป้ายกำกับ: {sendProblem}"
+
+#: src/components/organisms/Kiosk.re.mjs:7815
+msgid "Send to labeler"
+msgstr "ส่งไปยังผู้ติดป้ายกำกับ"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:950
+msgid "Tap a point on the court diagram, then tap where it is in the picture — roughly is fine. After 4 points the court appears, to fine-tune."
+msgstr "แตะจุดบนแผนผังสนาม แล้วแตะตำแหน่งเดียวกันในภาพ — ใกล้เคียงก็พอ หลังจากครบ 4 จุด สนามจะปรากฏขึ้นให้ปรับละเอียด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Tap in the picture:"
+msgstr "แตะในภาพ:"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:956
+msgid "Tap one more point (no 3 on one line) and the court appears, to fine-tune."
+msgstr "แตะอีกหนึ่งจุด (ห้ามมี 3 จุดอยู่บนเส้นเดียวกัน) แล้วสนามจะปรากฏขึ้นให้ปรับละเอียด"
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "TAP POINTS · {0} OF 4"
+msgstr "แตะจุด · {0} จาก 4"
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device can send saved clips to the labeler: Saved clips, Select, Send to labeler."
+msgstr "อุปกรณ์นี้ส่งคลิปที่บันทึกไว้ไปยังผู้ติดป้ายกำกับได้: คลิปที่บันทึกไว้ เลือก ส่งไปยังผู้ติดป้ายกำกับ"
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device is not set up to send clips to the labeler."
+msgstr "อุปกรณ์นี้ไม่ได้ตั้งค่าให้ส่งคลิปไปยังผู้ติดป้ายกำกับ"
+
+#: src/components/organisms/Kiosk.re.mjs:3628
+msgid "TRAINING CLIPS"
+msgstr "คลิปฝึกซ้อม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr "ผู้เล่น {count} คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
+msgstr "ผู้เล่น 1 คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid "Add a time to your availability to be matched with them. You keep your place."
+msgstr "เพิ่มเวลาที่คุณว่างเพื่อจับคู่กับพวกเขา คุณยังคงรักษาตำแหน่งไว้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr "สร้างกิจกรรมสำหรับเกมของคุณแล้ว ในเวลาที่ทั้งสี่คนเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr "เลือกเวลาที่คุณเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
+msgstr "สำหรับสนามที่คุณจองไว้ หรือเวลาไหนก็ได้ที่คุณว่าง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr "เฉพาะผู้ที่เข้าคิวให้กลุ่มของคุณเท่านั้นที่เปลี่ยนเวลาเล่นได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr "คนอื่นเล่นได้เวลา"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
+msgstr "เล่นตามเวลาที่คนอื่นว่าง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr "กำลังค้นหา..."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr "ดูการแจ้งเตือนของคุณ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr "กำหนดเวลาของคุณเอง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr "พิมพ์ชื่อเพื่อค้นหาผู้เล่น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid "You're only matched with players who can play at the same time, and that's when your event is. This is your availability for the day; you can change it while you wait."
+msgstr "คุณจะถูกจับคู่กับผู้เล่นที่เล่นได้ในเวลาเดียวกันเท่านั้น และนั่นคือเวลาของกิจกรรมคุณ นี่คือเวลาว่างของคุณสำหรับวันนี้ คุณเปลี่ยนได้ระหว่างรอ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid "{joined} of {size5} players so far. Members who join the queue are added to your game until it's full."
+msgstr "ขณะนี้มีผู้เล่น {joined} จาก {size5} คน สมาชิกที่เข้าคิวจะถูกเพิ่มเข้าเกมของคุณจนกว่าจะเต็ม"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size5} players"
+msgstr "ผู้เล่น {joined}/{size5} คน"
+
+msgid "Pick time"
+msgstr "เลือกเวลา"
+
+msgid "{slotCount} court slot"
+msgstr "ช่วงเวลาคอร์ต {slotCount} ช่วง"
+
+msgid "{slotCount} court slots"
+msgstr "ช่วงเวลาคอร์ต {slotCount} ช่วง"
+
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr "{courtSlots, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "มีผู้เล่น {0} คนอยู่ในคิวเล่นที่ {name}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "มีผู้เล่น {0} คนอยู่ในคิวเล่นที่ {name}"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+msgid "Complete your profile before saving times to find courts with players and hosts."
+msgstr "กรอกโปรไฟล์ให้ครบก่อนบันทึกเวลา เพื่อค้นหาคอร์ตที่มีผู้เล่นและโฮสต์"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "เข้าคิว"
+
+#: src/components/organisms/Kiosk.re.mjs:3410
+msgid "Clips carry the sound of the court, voices included. Off, the camera films in silence"
+msgstr "คลิปจะบันทึกเสียงในคอร์ต รวมถึงเสียงพูด หากปิดไว้ กล้องจะถ่ายแบบไม่มีเสียง"
+
+#: src/components/organisms/Kiosk.re.mjs:3409
+msgid "Record sound"
+msgstr "บันทึกเสียง"
+
+#: src/components/organisms/Kiosk.re.mjs:4206
+msgid "SOUND"
+msgstr "เสียง"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "ยังไม่มีใคร"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "ผ่านไปแล้ว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid "Pick every time you could play. You get one game, with players who picked the same time."
+msgstr "เลือกทุกช่วงเวลาที่คุณเล่นได้ คุณจะได้เล่นหนึ่งเกมกับผู้เล่นที่เลือกเวลาเดียวกัน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:582
+msgid "Rated doubles with players near your level. You're put on an open event that fits, or one is created for four of you, at a time you picked."
+msgstr "คู่ผสมแบบมีเรตกับผู้เล่นระดับใกล้เคียงคุณ คุณจะถูกจัดเข้าอีเวนต์ที่เปิดอยู่และเหมาะสม หรือสร้างใหม่สำหรับสี่คน ในเวลาที่คุณเลือก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "แตะที่เวลาเพื่อเพิ่มหรือลบ คุณยังคงรักษาลำดับไว้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:586
+msgid "Unrated play and drilling. You're put on an open event that fits, or one is created as soon as two of you can play at the same time and filled to four."
+msgstr "เล่นแบบไม่มีเรตและฝึกซ้อม คุณจะถูกจัดเข้าอีเวนต์ที่เปิดอยู่และเหมาะสม หรือสร้างใหม่ทันทีที่มีสองคนเล่นเวลาเดียวกันได้ แล้วเติมให้ครบสี่คน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "สีที่อุ่นกว่าหมายถึงมีผู้เล่นมากกว่า"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "คุณอยู่ในอีเวนต์ตามเวลาที่คุณเลือก"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid "Your game can be at any venue in Tokyo: wherever the players or the open event you're matched with are."
+msgstr "เกมของคุณอาจอยู่ที่สนามใดก็ได้ในโตเกียว ขึ้นอยู่กับว่าผู้เล่นหรืออีเวนต์ที่จับคู่ให้อยู่ที่ไหน"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "เวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "เลือกแล้ว {count} ชม."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "คอร์ตที่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "เลือกเวลาที่คุณอยากเล่น"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid "Choose when you want to play over the next two weeks. We'll surface courts that stay open for your full time window."
+msgstr "เลือกเวลาที่คุณอยากเล่นในช่วงสองสัปดาห์ข้างหน้า เราจะแสดงคอร์ตที่ว่างตลอดช่วงเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "คอร์ตสำหรับเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "ค้นหาคอร์ตว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "ให้โฮสต์จองคอร์ตตอนที่พวกคุณส่วนใหญ่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "คอร์ตว่าง · ความหนา = จำนวน"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "เลือกเวลาด้านบนเพื่อดูคอร์ตที่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "ความต้องการของผู้เล่น"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "แผนภาพความต้องการของผู้เล่น"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid "Results are grouped by day and include courts open for your complete window."
+msgstr "ผลลัพธ์จัดกลุ่มตามวัน และรวมเฉพาะคอร์ตที่ว่างตลอดช่วงเวลาของคุณ"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid "Use a shortcut or draw a custom window. Cyan bands show how many courts are open."
+msgstr "ใช้ทางลัดหรือกำหนดช่วงเวลาเอง แถบสีฟ้าแสดงจำนวนคอร์ตที่ว่าง"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "อีเวนต์ของคุณ"
+
+#: src/components/pages/MatchmakingPage.re.mjs:83
+msgid "{count} players waiting"
+msgstr "ผู้เล่นรออยู่ {count} คน"
+
+#: src/components/pages/MatchmakingPage.re.mjs:81
+msgid "1 player waiting"
+msgstr "ผู้เล่นรออยู่ 1 คน"
+
+#: src/components/pages/MatchmakingPage.re.mjs:214
+msgid "Find a venue"
+msgstr "ค้นหาสนาม"
+
+#: src/components/pages/MatchmakingPage.re.mjs:233
+msgid "No one waiting"
+msgstr "ไม่มีใครรออยู่"
+
+#: src/components/pages/MatchmakingPage.re.mjs:210
+msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
+msgstr "ยังไม่มีใครอยู่ในคิว เปิดหน้าของสนามเพื่อเริ่มคิว"
+
+#: src/components/pages/MatchmakingPage.re.mjs:140
+msgid "Pick a venue and a time, and get matched into a competitive or practice game."
+msgstr "เลือกสนามและเวลา แล้วจับคู่เข้าเกมแข่งขันหรือเกมซ้อม"
+
+#: src/components/pages/MatchmakingPage.re.mjs:176
+msgid "Play at any venue: matched with players and open events across the region."
+msgstr "เล่นได้ทุกสนาม: จับคู่กับผู้เล่นและอีเวนต์ที่เปิดอยู่ทั่วทั้งภูมิภาค"
+
+#: src/components/pages/MatchmakingPage.re.mjs:167
+msgid "Region"
+msgstr "ภูมิภาค"
+
+#: src/components/pages/MatchmakingPage.re.mjs:269
+#: src/components/pages/MatchmakingPage.re.mjs:284
+msgid "Sign in to join a queue."
+msgstr "ลงชื่อเข้าใช้เพื่อเข้าคิว"
+
+#: src/components/pages/MatchmakingPage.re.mjs:260
+#: src/components/pages/MatchmakingPage.re.mjs:288
+msgid "This venue has no play queue yet."
+msgstr "สนามนี้ยังไม่มีคิวเล่น"
+
+#: src/components/pages/MatchmakingPage.re.mjs:205
+msgid "Venues"
+msgstr "สนาม"
+
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "เสียง"
+
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
+msgstr "แอปจะบันทึกเสียงในสนามพร้อมกับภาพ ดังนั้นคลิปและการบันทึกจะทั้งได้ยินและมองเห็น เสียงพูดของคนที่อยู่ใกล้อุปกรณ์อาจติดไปด้วย เสียงถูกจัดการเช่นเดียวกับวิดีโอ คือจะอยู่ในอุปกรณ์เท่านั้น เว้นแต่คุณจะบันทึกหรือแชร์คลิป หรือผู้ดูแลอุปกรณ์เปิดโหมดคีออสก์ไว้ ซึ่งคลิปที่อัปโหลดจะมีเสียงติดไปด้วย คุณสามารถปิดได้ที่ การตั้งค่า → เสียง หรือโดยไม่อนุญาตให้แอปใช้ไมโครโฟน ภาพที่ส่งไปเพื่อปรับปรุงการตรวจจับเป็นภาพนิ่งและไม่มีเสียง"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"

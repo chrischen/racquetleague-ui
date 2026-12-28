@@ -46,8 +46,12 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:329
-msgid "Complete your profile before sharing availability with players and hosts."
-msgstr ""
+msgid "Complete your profile before saving times to find courts with players and hosts."
+msgstr "Complete your profile before saving times to find courts with players and hosts."
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid "Complete your profile before sharing availability with players and hosts."
+#~ msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:263
 #: src/components/organisms/ProfileModal.re.mjs:272

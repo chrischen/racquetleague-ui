@@ -46,6 +46,10 @@ msgstr "{0} địa điểm"
 msgid "{0} locations"
 msgstr "{0} địa điểm"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "Đã chọn {count} giờ"
+
 #: src/components/molecules/CourtOpeningCard.re.mjs:52
 msgid "{hs}h"
 msgstr "{hs}g"
@@ -80,101 +84,115 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
-msgid "Add time windows above"
-msgstr "Thêm khung giờ ở trên"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "Sân trống"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:713
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "Chọn thời gian bạn muốn chơi"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr ""
+"Chọn thời gian bạn muốn chơi trong hai tuần tới. Chúng tôi sẽ hiển thị những "
+"sân trống suốt khung giờ của bạn."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:696
 msgid "Clear"
 msgstr "Xóa"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
-msgid "Courts · thickness = count"
-msgstr "Sân · độ dày = số lượng"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:621
+msgid "Courts"
+msgstr "Sân"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
-msgid "Courts and openings covering your full window"
-msgstr "Sân và khung giờ trống trong toàn bộ khoảng thời gian của bạn"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
-msgid "Courts are listed individually with their largest continuous openings."
-msgstr ""
-"Các sân được liệt kê riêng lẻ cùng với khung giờ trống liên tục dài nhất."
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "Sân cho khung giờ của bạn"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:141
 msgid "Create event"
 msgstr "Tạo sự kiện"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
-msgid "Events"
-msgstr "Các sự kiện"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "Tìm sân trống"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
-msgid "Let hosts schedule events when most of you are free"
-msgstr "Để chủ tổ chức lên lịch sự kiện khi phần lớn mọi người rảnh"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "Để chủ sân đặt sân khi phần lớn các bạn rảnh"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "Sân trống · độ dày = số lượng"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "Chọn khung giờ ở trên để xem sân trống"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "Nhu cầu người chơi"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
-msgid "Player availability heatmap"
-msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
-msgid "Players"
-msgstr "Người chơi"
+msgid "Player demand heatmap"
+msgstr "Bản đồ nhiệt nhu cầu người chơi"
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:155
 msgid "Reserve"
 msgstr "Đặt sân"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr ""
+"Kết quả được nhóm theo ngày và chỉ gồm những sân trống suốt khung giờ của "
+"bạn."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Save"
 msgstr "Lưu"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:987
 msgid "Saving…"
 msgstr "Đang lưu…"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
-msgid "Schedule"
-msgstr "Lịch"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
-msgid ""
-"Set your availability for the next 2 weeks. Your events and available "
-"windows share a footprint; thicker cyan lines mean more courts."
-msgstr ""
-"Đặt lịch rảnh của bạn cho 2 tuần tới. Sự kiện và khung giờ rảnh được hiển "
-"thị chung; đường cyan càng dày nghĩa là càng nhiều sân."
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:914
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:968
 msgid "Share with your club"
 msgstr "Chia sẻ với câu lạc bộ của bạn"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:813
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:849
 msgid "Tap empty time to add · drag to move · grab edges to resize"
 msgstr ""
 "Nhấn vào ô trống để thêm · kéo để di chuyển · kéo cạnh để thay đổi kích thước"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr ""
+"Dùng lối tắt hoặc tự vẽ khung giờ. Dải màu lục lam cho biết có bao nhiêu sân "
+"trống."
 
 #: src/components/molecules/CourtOpeningCard.re.mjs:146
 msgid "Use option"
 msgstr "Dùng tùy chọn này"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:689
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:669
 msgid "Weekday eves"
 msgstr "Tối các ngày trong tuần"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:701
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:683
 msgid "Weekend morns"
 msgstr "Sáng cuối tuần"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
-msgid "When can you play?"
-msgstr "Bạn có thể chơi lúc nào?"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "Sự kiện của bạn"
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
-msgid "Your availability"
-msgstr "Lịch rảnh của bạn"
-
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:675
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:720
 msgid "Your time"
 msgstr "Giờ của bạn"
 
@@ -230,6 +248,10 @@ msgstr "Giờ của bạn"
 #~ msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 #~ msgstr "{totalCourts, plural, one {{0}} other {{1}}}"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:842
+#~ msgid "Add time windows above"
+#~ msgstr "Thêm khung giờ ở trên"
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "Khả dụng liên tục"
@@ -238,17 +260,35 @@ msgstr "Giờ của bạn"
 #~ msgid "Court openings are shown only when they overlap your time."
 #~ msgstr "Các khung giờ trống chỉ hiển thị khi trùng với giờ của bạn."
 
-#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
-#~ msgid "Courts"
-#~ msgstr "Sân"
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
+#~ msgid "Courts · thickness = count"
+#~ msgstr "Sân · độ dày = số lượng"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:665
 #~ msgid "Courts Â· thickness = count"
 #~ msgstr "Sân · độ dày = số lượng"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:885
+#~ msgid "Courts and openings covering your full window"
+#~ msgstr "Sân và khung giờ trống trong toàn bộ khoảng thời gian của bạn"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:827
+#~ msgid ""
+#~ "Courts are listed individually with their largest continuous openings."
+#~ msgstr ""
+#~ "Các sân được liệt kê riêng lẻ cùng với khung giờ trống liên tục dài nhất."
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:837
 #~ msgid "Courts available during your time"
 #~ msgstr "Sân trống trong giờ của bạn"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:650
+#~ msgid "Events"
+#~ msgstr "Các sự kiện"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:918
+#~ msgid "Let hosts schedule events when most of you are free"
+#~ msgstr "Để chủ tổ chức lên lịch sự kiện khi phần lớn mọi người rảnh"
 
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:167
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:410
@@ -263,9 +303,21 @@ msgstr "Giờ của bạn"
 #~ msgid "open"
 #~ msgstr "mở"
 
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+#~ msgid "Player availability heatmap"
+#~ msgstr "Bản đồ nhiệt lịch rảnh của người chơi"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:640
+#~ msgid "Players"
+#~ msgstr "Người chơi"
+
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:933
 #~ msgid "Savingâ¦"
 #~ msgstr "Đang lưu…"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:616
+#~ msgid "Schedule"
+#~ msgstr "Lịch"
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:601
 #~ msgid ""
@@ -282,6 +334,14 @@ msgstr "Giờ của bạn"
 #~ msgstr ""
 #~ "Đặt lịch trống của bạn cho 2 tuần tới. Sự kiện và khung giờ trống dùng "
 #~ "chung diện tích hiển thị; viền ô màu lục lam biểu thị sân."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:624
+#~ msgid ""
+#~ "Set your availability for the next 2 weeks. Your events and available "
+#~ "windows share a footprint; thicker cyan lines mean more courts."
+#~ msgstr ""
+#~ "Đặt lịch rảnh của bạn cho 2 tuần tới. Sự kiện và khung giờ rảnh được hiển "
+#~ "thị chung; đường cyan càng dày nghĩa là càng nhiều sân."
 
 #: src/components/organisms/VerticalAvailabilityGrid.re.mjs:692
 #~ msgid ""
@@ -310,3 +370,11 @@ msgstr "Giờ của bạn"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:217
 #~ msgid "View {segCourtsPhrase} & reserve"
 #~ msgstr "Xem {segCourtsPhrase} & đặt sân"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:620
+#~ msgid "When can you play?"
+#~ msgstr "Bạn có thể chơi lúc nào?"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:823
+#~ msgid "Your availability"
+#~ msgstr "Lịch rảnh của bạn"

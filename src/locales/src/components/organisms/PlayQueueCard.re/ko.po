@@ -13,23 +13,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
-msgid "{0} court"
-msgstr "{0}코트"
-
-#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
-msgid "{0} courts"
-msgstr "{0}코트"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:623
+#: src/components/organisms/PlayQueueCard.re.mjs:658
 msgid "{count} players"
 msgstr "플레이어 {count}명"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:528
+#: src/components/organisms/PlayQueueCard.re.mjs:543
 msgid "{count} waiting"
 msgstr "{count}명 대기 중"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:552
+#: src/components/organisms/PlayQueueCard.re.mjs:567
 msgid ""
 "{joined} of {size} players so far. Members who join the queue are added to "
 "your game until it's full."
@@ -37,45 +29,32 @@ msgstr ""
 "현재 {size}명 중 {joined}명입니다. 대기열에 참여하는 회원이 정원이 찰 때까지 "
 "경기에 추가됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:546
+#: src/components/organisms/PlayQueueCard.re.mjs:561
 msgid "{joined}/{size} players"
 msgstr "{joined}/{size}명"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:540
+#: src/components/organisms/PlayQueueCard.re.mjs:555
 msgid "{readyText}/{slotsText} ready"
 msgstr "{readyText}/{slotsText}명 준비됨"
 
-#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
-msgid "{slotCount, plural, one {{0}} other {{1}}}"
-msgstr "{slotCount, plural, one {{0}} other {{1}}}"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:621
+#: src/components/organisms/PlayQueueCard.re.mjs:656
 msgid "1 player"
 msgstr "플레이어 1명"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:249
+#: src/components/organisms/PlayQueueCard.re.mjs:264
 msgid "A party can be three players at most."
 msgstr "파티는 최대 3명까지입니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1666
+#: src/components/organisms/PlayQueueCard.re.mjs:1493
 msgid "A party of men and women plays mixed doubles."
 msgstr "남녀가 함께한 파티는 혼합 복식으로 진행됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1350
-#: src/components/organisms/PlayQueueCard.re.mjs:1352
+#: src/components/organisms/PlayQueueCard.re.mjs:1282
+#: src/components/organisms/PlayQueueCard.re.mjs:1284
 msgid "Add a player"
 msgstr "선수 추가"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1978
-msgid ""
-"Add a time to your availability to be matched with them. You keep your place."
-msgstr "가능한 시간을 추가하면 그들과 매칭됩니다. 순서는 그대로 유지됩니다."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1219
-msgid "Add time"
-msgstr "시간 추가"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1365
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
 msgid ""
 "Add up to two players. You'll be put in the same game; they're told, and can "
 "leave."
@@ -83,15 +62,11 @@ msgstr ""
 "최대 2명까지 추가할 수 있습니다. 같은 경기에 배정되며, 해당 플레이어에게 알림"
 "이 가고 나갈 수 있습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1171
+#: src/components/organisms/PlayQueueCard.re.mjs:631
 msgid "Afternoon"
 msgstr "오후"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1159
-msgid "All day"
-msgstr "하루 종일"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1882
+#: src/components/organisms/PlayQueueCard.re.mjs:1731
 msgid ""
 "An event is created as soon as another member who can play at the same time "
 "joins. You'll be notified; you can leave this page."
@@ -99,111 +74,105 @@ msgstr ""
 "같은 시간에 가능한 다른 회원이 참여하면 바로 이벤트가 만들어집니다. 알림을 보"
 "내 드리니 이 페이지를 떠나도 됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2310
-msgid "An event was created for your game, at a time all four of you can play."
-msgstr "네 명 모두 가능한 시간에 맞춰 경기 일정이 생성되었습니다."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:228
+#: src/components/organisms/PlayQueueCard.re.mjs:243
 msgid "Choose a start and an end time for each day."
 msgstr "각 날짜의 시작 시간과 종료 시간을 선택하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1285
-msgid "Choose a time"
-msgstr "시간 선택"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1713
+#: src/components/organisms/PlayQueueCard.re.mjs:1534
 msgid "Choose when you can play"
 msgstr "가능한 시간을 선택하세요"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:254
+#: src/components/organisms/PlayQueueCard.re.mjs:269
 msgid "Choose when you can play."
 msgstr "플레이 가능한 시간을 선택하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2192
-#: src/components/organisms/PlayQueueCard.re.mjs:2225
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+#: src/components/organisms/PlayQueueCard.re.mjs:2011
 msgid "Choose your queue"
 msgstr "대기열 선택"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:476
+#: src/components/organisms/PlayQueueCard.re.mjs:491
 msgid "Close"
 msgstr "닫기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2203
-#: src/components/organisms/PlayQueueCard.re.mjs:2285
+#: src/components/organisms/PlayQueueCard.re.mjs:1989
+#: src/components/organisms/PlayQueueCard.re.mjs:2071
 msgid "Competitive"
 msgstr "경쟁"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1923
+#: src/components/organisms/PlayQueueCard.re.mjs:1772
 msgid "Competitive match"
 msgstr "경쟁전 경기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1441
+#: src/components/organisms/PlayQueueCard.re.mjs:1373
 msgid "Competitive queue"
 msgstr "경쟁전 대기열"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1423
+#: src/components/organisms/PlayQueueCard.re.mjs:1355
 msgid "Confirm details"
 msgstr "세부 정보 확인"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:222
-#: src/components/organisms/PlayQueueCard.re.mjs:1481
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+#: src/components/organisms/PlayQueueCard.re.mjs:1413
 msgid "DUPR doesn't allow your account to play rated matches."
 msgstr "DUPR에서 이 계정의 레이팅 경기 참여를 허용하지 않습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:224
+#: src/components/organisms/PlayQueueCard.re.mjs:239
 msgid "DUPR hasn't confirmed your account yet. Try again later."
 msgstr "DUPR에서 아직 계정을 확인하지 않았습니다. 나중에 다시 시도하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1177
+#: src/components/organisms/PlayQueueCard.re.mjs:635
 msgid "Evening"
 msgstr "저녁"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:247
+#: src/components/organisms/PlayQueueCard.re.mjs:262
 msgid "Everyone in your party must be able to use this queue."
 msgstr "일행 전원이 이 대기열을 사용할 수 있어야 합니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:240
+#: src/components/organisms/PlayQueueCard.re.mjs:255
 msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
 msgstr "DUPR 경기에는 파티원 모두의 DUPR 계정 연결이 필요합니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1445
+#: src/components/organisms/PlayQueueCard.re.mjs:1377
 msgid "Find players to practice with"
 msgstr "함께 연습할 상대를 찾아보세요"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1445
-#: src/components/organisms/PlayQueueCard.re.mjs:2236
+#: src/components/organisms/PlayQueueCard.re.mjs:1377
+#: src/components/organisms/PlayQueueCard.re.mjs:2022
 msgid "Find your next ranked match"
 msgstr "다음 랭크 경기를 찾아보세요"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1613
-msgid "For a court you've booked, or whenever you're free."
-msgstr "예약한 코트가 있거나, 언제든 시간이 될 때."
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid ""
+"Get matched first. If the others have a time, your game is then; if not, the "
+"four of you settle one afterwards."
+msgstr ""
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2218
+#: src/components/organisms/PlayQueueCard.re.mjs:2004
 msgid "Get repetitions and play time without rating pressure."
 msgstr "레이팅 부담 없이 반복 연습과 경기 시간을 가져 보세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:266
+#: src/components/organisms/PlayQueueCard.re.mjs:281
 msgid "h"
 msgstr "시간"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2327
+#: src/components/organisms/PlayQueueCard.re.mjs:2113
 msgid "It's no longer looking for players."
 msgstr "더 이상 참가자를 찾지 않습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1720
+#: src/components/organisms/PlayQueueCard.re.mjs:1541
 msgid "Join competitive"
 msgstr "경쟁전 참여"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1720
+#: src/components/organisms/PlayQueueCard.re.mjs:1541
 msgid "Join practice"
 msgstr "연습 참여"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1719
+#: src/components/organisms/PlayQueueCard.re.mjs:1540
 msgid "Joining..."
 msgstr "참가 중..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1480
+#: src/components/organisms/PlayQueueCard.re.mjs:1412
 msgid ""
 "Leans your match towards players who also play for DUPR. When all four do, "
 "the results go to DUPR."
@@ -211,274 +180,262 @@ msgstr ""
 "DUPR 경기를 원하는 다른 플레이어와 매칭될 가능성이 높아집니다. 네 명 모두 원"
 "하면 결과가 DUPR에 반영됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2099
+#: src/components/organisms/PlayQueueCard.re.mjs:1885
 msgid "Leave queue"
 msgstr "대기열 나가기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1487
+#: src/components/organisms/PlayQueueCard.re.mjs:1419
 msgid "Link DUPR"
 msgstr "DUPR 연결"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:220
+#: src/components/organisms/PlayQueueCard.re.mjs:235
 msgid "Link your DUPR account to queue for DUPR matches."
 msgstr "DUPR 경기를 대기하려면 DUPR 계정을 연결하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1918
+#: src/components/organisms/PlayQueueCard.re.mjs:1767
 msgid "Looking for players"
 msgstr "참가자를 찾는 중"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:534
+#: src/components/organisms/PlayQueueCard.re.mjs:549
 msgid "Matches at {needed} players, or after {wait}"
 msgstr "{needed}명이 모이거나 {wait} 후 매칭"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2162
+#: src/components/organisms/PlayQueueCard.re.mjs:1948
 msgid "Matchmaking"
 msgstr "매치메이킹"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:264
+#: src/components/organisms/PlayQueueCard.re.mjs:279
 msgid "min"
 msgstr "분"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1165
+#: src/components/organisms/PlayQueueCard.re.mjs:633
 msgid "Morning"
 msgstr "오전"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#: src/components/organisms/PlayQueueCard.re.mjs:1415
 msgid "Needs a linked DUPR account in good standing."
 msgstr "정상 상태의 연결된 DUPR 계정이 필요합니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:367
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "아직 아무도 없음"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:382
 msgid "No players found"
 msgstr "플레이어를 찾을 수 없습니다"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:236
+#: src/components/organisms/PlayQueueCard.re.mjs:251
 msgid "Only whoever queued your party can change when it plays."
 msgstr "파티를 대기열에 넣은 사람만 플레이 시간을 변경할 수 있습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1872
+#: src/components/organisms/PlayQueueCard.re.mjs:1721
 msgid "Open the event"
 msgstr "이벤트 열기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1595
-msgid "or"
-msgstr "또는"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:1974
-msgid "Others can play at"
-msgstr "다른 사람들이 가능한 시간"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:563
+#: src/components/organisms/PlayQueueCard.re.mjs:578
 msgid "Party of {members}"
 msgstr "{members}명 파티"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1516
-msgid "Play when others can"
-msgstr "다른 사람에 맞춰 플레이하기"
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "지남"
 
-#: src/components/molecules/TimeWindowPicker.re.mjs:431
-msgid "Player availability heatmap"
-msgstr "플레이어 가용성 히트맵"
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid ""
+"Pick every time you could play. You get one game, with players who picked "
+"the same time."
+msgstr ""
+"플레이 가능한 시간을 모두 선택하세요. 같은 시간을 선택한 플레이어와 한 게임"
+"을 하게 됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2217
-#: src/components/organisms/PlayQueueCard.re.mjs:2286
+#: src/components/organisms/PlayQueueCard.re.mjs:
+msgid "Play anytime instead"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2003
+#: src/components/organisms/PlayQueueCard.re.mjs:2072
 msgid "Practice"
 msgstr "연습"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1441
+#: src/components/organisms/PlayQueueCard.re.mjs:1373
 msgid "Practice queue"
 msgstr "연습 대기열"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1923
+#: src/components/organisms/PlayQueueCard.re.mjs:1772
 msgid "Practice session"
 msgstr "연습 세션"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1476
+#: src/components/organisms/PlayQueueCard.re.mjs:1408
 msgid "Prefer DUPR"
 msgstr "DUPR 선호"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1694
+#: src/components/organisms/PlayQueueCard.re.mjs:1521
 msgid "Rated"
 msgstr "레이팅"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:567
+#: src/components/organisms/PlayQueueCard.re.mjs:582
 msgid ""
-"Rated doubles with players near your level. An event is created for the four "
-"of you at a time you can all play."
+"Rated doubles with players near your level. You're put on an open event that "
+"fits, or one is created for four of you, at a time you picked."
 msgstr ""
-"비슷한 실력의 플레이어와 하는 레이팅 복식. 네 명 모두 가능한 시간에 이벤트가 "
-"생성됩니다."
+"실력이 비슷한 플레이어와 하는 레이팅 복식. 맞는 공개 이벤트에 배정되거나, 선"
+"택한 시간에 네 명이 모여 새 이벤트가 만들어집니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2204
+#: src/components/organisms/PlayQueueCard.re.mjs:1990
 msgid "Rated matches balanced around your rating."
 msgstr "내 레이팅에 맞춰 균형을 맞춘 레이팅 경기."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1656
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
 msgid "Rating"
 msgstr "레이팅"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1656
+#: src/components/organisms/PlayQueueCard.re.mjs:1483
 msgid "Rating · prefers DUPR"
 msgstr "레이팅 · DUPR 선호"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2219
+#: src/components/organisms/PlayQueueCard.re.mjs:2005
 msgid "Rating off"
 msgstr "레이팅 미반영"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2205
+#: src/components/organisms/PlayQueueCard.re.mjs:1991
 msgid "Rating on"
 msgstr "레이팅 반영"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1681
+#: src/components/organisms/PlayQueueCard.re.mjs:1508
 msgid "Ready to queue"
 msgstr "대기열 참여 준비 완료"
 
-#: src/components/molecules/TimeWindowPicker.re.mjs:249
-#: src/components/organisms/PlayQueueCard.re.mjs:1331
-#: src/components/organisms/PlayQueueCard.re.mjs:1940
-#: src/components/organisms/PlayQueueCard.re.mjs:1942
+#: src/components/organisms/PlayQueueCard.re.mjs:1263
 msgid "Remove"
 msgstr "제거"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:452
-#: src/components/organisms/PlayQueueCard.re.mjs:455
+#: src/components/organisms/PlayQueueCard.re.mjs:467
+#: src/components/organisms/PlayQueueCard.re.mjs:470
 msgid "Search players..."
 msgstr "플레이어 검색..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1919
+#: src/components/organisms/PlayQueueCard.re.mjs:1768
 msgid "Searching for a match"
 msgstr "경기를 찾는 중"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:494
+#: src/components/organisms/PlayQueueCard.re.mjs:509
 msgid "Searching..."
 msgstr "검색 중..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2168
+#: src/components/organisms/PlayQueueCard.re.mjs:1954
 msgid "See your notifications"
 msgstr "알림 보기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2246
+#: src/components/organisms/PlayQueueCard.re.mjs:2032
 msgid "Set it in your profile"
 msgstr "프로필에서 설정"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:226
-#: src/components/organisms/PlayQueueCard.re.mjs:2242
+#: src/components/organisms/PlayQueueCard.re.mjs:241
+#: src/components/organisms/PlayQueueCard.re.mjs:2028
 msgid "Set your gender in your profile to use the play queue."
 msgstr "플레이 대기열을 이용하려면 프로필에서 성별을 설정하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1609
-msgid "Set your own time"
-msgstr "직접 시간 설정하기"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:232
+#: src/components/organisms/PlayQueueCard.re.mjs:247
 msgid "Sign in to use the play queue."
 msgstr "플레이 대기열을 이용하려면 로그인하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1687
+#: src/components/organisms/PlayQueueCard.re.mjs:1514
 msgid "Solo"
 msgstr "솔로"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:242
+#: src/components/organisms/PlayQueueCard.re.mjs:257
 msgid "Someone in your party hasn't set their gender in their profile yet."
 msgstr "파티원 중 누군가가 아직 프로필에 성별을 설정하지 않았습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:238
+#: src/components/organisms/PlayQueueCard.re.mjs:253
 msgid "Someone in your party is already in this queue."
 msgstr "파티원 중 누군가가 이미 이 대기열에 있습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:256
+#: src/components/organisms/PlayQueueCard.re.mjs:271
 msgid "Something went wrong. Try again."
 msgstr "문제가 발생했습니다. 다시 시도하세요."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2099
+#: src/components/organisms/PlayQueueCard.re.mjs:1885
 msgid "Stop looking for players"
 msgstr "참가자 찾기 중단"
 
-#: src/components/molecules/TimeWindowPicker.re.mjs:508
-msgid "Tap to add your time"
-msgstr "탭하여 시간 추가"
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "시간을 눌러 추가하거나 제거하세요. 순서는 그대로 유지됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1297
-msgid "That time has already passed. Choose a later one."
-msgstr "이미 지난 시간입니다. 더 늦은 시간을 선택하세요."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:252
+#: src/components/organisms/PlayQueueCard.re.mjs:267
 msgid "The play queue isn't available."
 msgstr "플레이 대기열을 사용할 수 없습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1219
-msgid "Time set below"
-msgstr "아래에서 시간 설정"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:588
-#: src/components/organisms/PlayQueueCard.re.mjs:1081
-#: src/components/organisms/PlayQueueCard.re.mjs:1205
-#: src/components/organisms/PlayQueueCard.re.mjs:1703
+#: src/components/organisms/PlayQueueCard.re.mjs:603
+#: src/components/organisms/PlayQueueCard.re.mjs:1050
+#: src/components/organisms/PlayQueueCard.re.mjs:1117
 msgid "Today"
 msgstr "오늘"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:589
-#: src/components/organisms/PlayQueueCard.re.mjs:1083
-#: src/components/organisms/PlayQueueCard.re.mjs:1205
-#: src/components/organisms/PlayQueueCard.re.mjs:1703
+#: src/components/organisms/PlayQueueCard.re.mjs:1959
+msgid "Tokyo"
+msgstr "도쿄"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:604
+#: src/components/organisms/PlayQueueCard.re.mjs:1052
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:487
+#: src/components/organisms/PlayQueueCard.re.mjs:502
 msgid "Type a name to find a player"
 msgstr "이름을 입력해 플레이어를 찾으세요"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1655
-#: src/components/organisms/PlayQueueCard.re.mjs:1694
+#: src/components/organisms/PlayQueueCard.re.mjs:1482
+#: src/components/organisms/PlayQueueCard.re.mjs:1521
 msgid "Unrated"
 msgstr "레이팅 미반영"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:571
+#: src/components/organisms/PlayQueueCard.re.mjs:586
 msgid ""
-"Unrated play and drilling. An event is created as soon as two of you can "
-"play at the same time, and players who join after are added until it has "
-"four."
+"Unrated play and drilling. You're put on an open event that fits, or one is "
+"created as soon as two of you can play at the same time and filled to four."
 msgstr ""
-"레이팅 없는 플레이 및 드릴. 두 명이 같은 시간에 플레이할 수 있게 되면 바로 이"
-"벤트가 생성되고, 이후 참가하는 플레이어는 네 명이 될 때까지 추가됩니다."
+"레이팅 없는 플레이와 드릴. 맞는 공개 이벤트에 배정되거나, 같은 시간에 두 명"
+"만 모이면 바로 이벤트가 만들어지고 네 명까지 채워집니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1777
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "색이 진할수록 플레이어가 많습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1598
 msgid "We'll notify you when your match is ready."
 msgstr "경기가 준비되면 알려 드립니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1506
+#: src/components/organisms/PlayQueueCard.re.mjs:1438
 msgid "When can you play?"
 msgstr "언제 플레이할 수 있나요?"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:230
+#: src/components/organisms/PlayQueueCard.re.mjs:245
 msgid "You can't use this play queue."
 msgstr "이 플레이 대기열을 사용할 수 없습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1890
+#: src/components/organisms/PlayQueueCard.re.mjs:1739
 msgid "You'll be notified when your game is made. You can leave this page."
 msgstr "경기가 성사되면 알려드립니다. 이 페이지를 떠나도 됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:216
+#: src/components/organisms/PlayQueueCard.re.mjs:231
 msgid "You're already in this queue."
 msgstr "이미 이 대기열에 있습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:234
+#: src/components/organisms/PlayQueueCard.re.mjs:249
 msgid "You're not in this queue."
 msgstr "이 대기열에 있지 않습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1510
-msgid ""
-"You're only matched with players who can play at the same time, and that's "
-"when your event is. This is your availability for the day; you can change it "
-"while you wait."
-msgstr ""
-"같은 시간에 플레이할 수 있는 플레이어와만 매칭되며, 그 시간이 바로 경기 시간"
-"이 됩니다. 이것은 오늘의 가능 시간이며, 기다리는 동안 변경할 수 있습니다."
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "선택한 시간의 이벤트에 참여 중입니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2305
+#: src/components/organisms/PlayQueueCard.re.mjs:2091
 msgid "You've been matched!"
 msgstr "매칭되었습니다!"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1894
+#: src/components/organisms/PlayQueueCard.re.mjs:1743
 msgid ""
 "You've waited long enough: your game is made as soon as any four players can "
 "play together."
@@ -486,7 +443,15 @@ msgstr ""
 "충분히 기다리셨습니다. 함께 경기할 수 있는 네 명이 모이는 즉시 경기가 만들어"
 "집니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:558
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid ""
+"Your game can be at any venue in Tokyo: wherever the players or the open "
+"event you're matched with are."
+msgstr ""
+"게임은 도쿄 내 어느 장소에서든 열릴 수 있습니다. 매칭된 플레이어나 공개 이벤"
+"트가 있는 곳이면 어디든 가능합니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:573
 msgid ""
 "Your game is made once {needed} players who can play together are waiting. "
 "In {left}, it's made as soon as any four can."
@@ -494,21 +459,47 @@ msgstr ""
 "함께 경기할 수 있는 선수가 {needed}명 대기하면 경기가 만들어집니다. {left} 후"
 "에는 네 명이 모이는 즉시 만들어집니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1315
+#: src/components/organisms/PlayQueueCard.re.mjs:1247
 msgid "Your party"
 msgstr "내 파티"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:218
+#: src/components/organisms/PlayQueueCard.re.mjs:233
 msgid "Your party can't play one of the kinds of game you chose."
 msgstr "선택한 경기 종류 중 파티가 참여할 수 없는 것이 있습니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1918
+#: src/components/organisms/PlayQueueCard.re.mjs:1767
 msgid "Your practice game"
 msgstr "내 연습 경기"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2322
+#: src/components/organisms/PlayQueueCard.re.mjs:2108
 msgid "Your practice game is set."
 msgstr "연습 경기 인원이 확정되었습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "내 시간"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
+#~ msgid "{0} court"
+#~ msgstr "{0}코트"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
+#~ msgid "{0} courts"
+#~ msgstr "{0}코트"
+
+#: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:163
+#~ msgid "{slotCount, plural, one {{0}} other {{1}}}"
+#~ msgstr "{slotCount, plural, one {{0}} other {{1}}}"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+#~ msgid ""
+#~ "Add a time to your availability to be matched with them. You keep your "
+#~ "place."
+#~ msgstr "가능한 시간을 추가하면 그들과 매칭됩니다. 순서는 그대로 유지됩니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Add time"
+#~ msgstr "시간 추가"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1155
 #~ msgid ""
@@ -517,6 +508,15 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ msgstr ""
 #~ "클럽 회원을 최대 2명까지 추가할 수 있습니다. 같은 경기에 배정되며, 추가된 "
 #~ "회원에게 알림이 가고 나갈 수 있습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1159
+#~ msgid "All day"
+#~ msgstr "하루 종일"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+#~ msgid ""
+#~ "An event was created for your game, at a time all four of you can play."
+#~ msgstr "네 명 모두 가능한 시간에 맞춰 경기 일정이 생성되었습니다."
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1984
 #~ msgid ""
@@ -531,6 +531,10 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #: src/components/organisms/PlayQueueCard.re.mjs:1569
 #~ msgid "Anytime"
 #~ msgstr "언제든지"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1285
+#~ msgid "Choose a time"
+#~ msgstr "시간 선택"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1836
 #~ msgid "Club matchmaking"
@@ -547,6 +551,10 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #: src/components/organisms/PlayQueueCard.re.mjs:260
 #~ msgid "Everyone in your party must be a member of this club."
 #~ msgstr "파티원 모두가 이 클럽의 회원이어야 합니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+#~ msgid "For a court you've booked, or whenever you're free."
+#~ msgstr "예약한 코트가 있거나, 언제든 시간이 될 때."
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1620
 #: src/components/organisms/PlayQueueCard.re.mjs:1622
@@ -566,6 +574,27 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ msgid "No members found"
 #~ msgstr "멤버를 찾을 수 없습니다"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1595
+#~ msgid "or"
+#~ msgstr "또는"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "시간 선택"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+#~ msgid "Others can play at"
+#~ msgstr "다른 사람들이 가능한 시간"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+#~ msgid "Play when others can"
+#~ msgstr "다른 사람에 맞춰 플레이하기"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:431
+#~ msgid "Player availability heatmap"
+#~ msgstr "플레이어 가용성 히트맵"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:543
 #~ msgid ""
 #~ "Rated doubles with {clubName} members near your level. An event is "
@@ -573,6 +602,14 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ msgstr ""
 #~ "수준이 비슷한 {clubName} 회원들과 레이팅 복식 경기를 합니다. 네 명 모두 가"
 #~ "능한 시간에 네 명을 위한 이벤트가 만들어집니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:567
+#~ msgid ""
+#~ "Rated doubles with players near your level. An event is created for the "
+#~ "four of you at a time you can all play."
+#~ msgstr ""
+#~ "비슷한 실력의 플레이어와 하는 레이팅 복식. 네 명 모두 가능한 시간에 이벤트"
+#~ "가 생성됩니다."
 
 #: src/components/organisms/PlayQueueCard.re.mjs:1878
 #~ msgid "Rated matches balanced around your club rating."
@@ -591,9 +628,21 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ msgid "Select one or both"
 #~ msgstr "하나 또는 둘 다 선택"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+#~ msgid "Set your own time"
+#~ msgstr "직접 시간 설정하기"
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1312
 #~ msgid "Specific days"
 #~ msgstr "날짜 지정"
+
+#: src/components/molecules/TimeWindowPicker.re.mjs:508
+#~ msgid "Tap to add your time"
+#~ msgstr "탭하여 시간 추가"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1297
+#~ msgid "That time has already passed. Choose a later one."
+#~ msgstr "이미 지난 시간입니다. 더 늦은 시간을 선택하세요."
 
 #: src/components/organisms/PlayQueueCard.re.mjs:220
 #~ msgid "The play queue is for members of this club."
@@ -602,6 +651,10 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #: src/components/organisms/PlayQueueCard.re.mjs:254
 #~ msgid "This club's play queue isn't available."
 #~ msgstr "이 클럽의 플레이 대기열을 이용할 수 없습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1219
+#~ msgid "Time set below"
+#~ msgstr "아래에서 시간 설정"
 
 #: src/components/organisms/PlayQueueCard.re.mjs:551
 #~ msgid ""
@@ -613,6 +666,26 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ "은 시간에 가능한 두 명이 모이면 바로 이벤트가 만들어지고, 이후 참여하는 회"
 #~ "원은 네 명이 될 때까지 추가됩니다."
 
+#: src/components/organisms/PlayQueueCard.re.mjs:571
+#~ msgid ""
+#~ "Unrated play and drilling. An event is created as soon as two of you can "
+#~ "play at the same time, and players who join after are added until it has "
+#~ "four."
+#~ msgstr ""
+#~ "레이팅 없는 플레이 및 드릴. 두 명이 같은 시간에 플레이할 수 있게 되면 바"
+#~ "로 이벤트가 생성되고, 이후 참가하는 플레이어는 네 명이 될 때까지 추가됩니"
+#~ "다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid ""
+#~ "With a time, you're only matched with players who can play then. It's "
+#~ "saved as your availability for the day."
+#~ msgstr ""
+#~ "같은 시간에 플레이할 수 있는 플레이어와만 매칭되며, 그 시간이 바로 경기 시"
+#~ "간이 됩니다. 이것은 오늘의 가능 시간이며, 기다리는 동안 변경할 수 있습니"
+#~ "다."
+
 #: src/components/organisms/PlayQueueCard.re.mjs:1306
 #~ msgid ""
 #~ "You're only matched with members who can play at the same time, and "
@@ -620,18 +693,12 @@ msgstr "연습 경기 인원이 확정되었습니다."
 #~ msgstr ""
 #~ "같은 시간에 가능한 회원과만 매칭되며, 그 시간이 이벤트 시간이 됩니다."
 
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "Get matched first. If the others have a time, your game is then; if not, the four of you settle one afterwards."
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "or pick a time"
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
-msgstr ""
-
-#: src/components/organisms/PlayQueueCard.re.mjs
-msgid "Play anytime instead"
-msgstr ""
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+#~ msgid ""
+#~ "You're only matched with players who can play at the same time, and "
+#~ "that's when your event is. This is your availability for the day; you can "
+#~ "change it while you wait."
+#~ msgstr ""
+#~ "같은 시간에 플레이할 수 있는 플레이어와만 매칭되며, 그 시간이 바로 경기 시"
+#~ "간이 됩니다. 이것은 오늘의 가능 시간이며, 기다리는 동안 변경할 수 있습니"
+#~ "다."

@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/pages/PrivacyPage.re.mjs:170
+#: src/components/pages/PrivacyPage.re.mjs:176
 msgid ""
 "Any change will be posted on this page with a new effective date. This "
 "policy is written in English; where a translation differs, the English text "
@@ -23,7 +23,7 @@ msgstr ""
 "này được viết bằng tiếng Anh; nếu bản dịch có khác biệt, bản tiếng Anh sẽ "
 "được áp dụng."
 
-#: src/components/pages/PrivacyPage.re.mjs:93
+#: src/components/pages/PrivacyPage.re.mjs:99
 msgid ""
 "Anyone who has the link can watch and download the clip until it expires. "
 "Clips are deleted automatically 7 days after they are uploaded. A device "
@@ -41,7 +41,7 @@ msgstr ""
 "muốn chia sẻ pha bóng của mình. Ngoài chế độ kiosk, không có clip nào được "
 "tải lên."
 
-#: src/components/pages/PrivacyPage.re.mjs:99
+#: src/components/pages/PrivacyPage.re.mjs:105
 msgid ""
 "Before the app talks to our service, it proves that it is a genuine copy of "
 "Pickle Tails with Apple's App Attest. Our service keeps the identifier and "
@@ -57,19 +57,19 @@ msgstr ""
 "Apple ID, tên hay bất kỳ thông tin nào khác về bạn; nó chỉ giúp dịch vụ nhận "
 "ra một bản ứng dụng đã từng kết nối."
 
-#: src/components/pages/PrivacyPage.re.mjs:167
+#: src/components/pages/PrivacyPage.re.mjs:173
 msgid "Changes to this policy"
 msgstr "Thay đổi đối với chính sách này"
 
-#: src/components/pages/PrivacyPage.re.mjs:142
+#: src/components/pages/PrivacyPage.re.mjs:148
 msgid "Children"
 msgstr "Trẻ em"
 
-#: src/components/pages/PrivacyPage.re.mjs:159
+#: src/components/pages/PrivacyPage.re.mjs:165
 msgid "Clip links from kiosk mode expire after 7 days by themselves."
 msgstr "Liên kết clip từ chế độ kiosk sẽ tự hết hạn sau 7 ngày."
 
-#: src/components/pages/PrivacyPage.re.mjs:133
+#: src/components/pages/PrivacyPage.re.mjs:139
 msgid ""
 "Clips, court setups and settings are stored on the device and stay there "
 "until you delete them, in Saved clips or by deleting the app."
@@ -77,11 +77,11 @@ msgstr ""
 "Clip, thiết lập sân và cài đặt được lưu trên thiết bị và tồn tại cho đến khi "
 "bạn xóa chúng, trong mục Clip đã lưu hoặc bằng cách xóa ứng dụng."
 
-#: src/components/pages/PrivacyPage.re.mjs:173
+#: src/components/pages/PrivacyPage.re.mjs:179
 msgid "Contact"
 msgstr "Liên hệ"
 
-#: src/components/pages/PrivacyPage.re.mjs:76
+#: src/components/pages/PrivacyPage.re.mjs:82
 msgid ""
 "Contact images. After a Check call (or an Auto-Rallies review), for each "
 "ball contact the app found: up to nine small crops (256 pixels square at "
@@ -93,7 +93,7 @@ msgstr ""
 "pixel vuông) quanh quả bóng từ các khung hình tại thời điểm đó, và một bản "
 "sao toàn khung hình thu nhỏ còn 640 pixel chiều ngang."
 
-#: src/components/pages/PrivacyPage.re.mjs:73
+#: src/components/pages/PrivacyPage.re.mjs:79
 msgid ""
 "Court photos. When you place or correct the court's points during setup, one "
 "photo of the court from the camera, with the positions of the points you "
@@ -103,7 +103,7 @@ msgstr ""
 "ảnh sân từ camera, kèm vị trí các điểm bạn đã đặt và thông số ống kính của "
 "camera."
 
-#: src/components/pages/PrivacyPage.re.mjs:156
+#: src/components/pages/PrivacyPage.re.mjs:162
 msgid "Delete clips on the device in Saved clips."
 msgstr "Xóa clip trên thiết bị trong mục Clip đã lưu."
 
@@ -128,11 +128,11 @@ msgstr ""
 "thiết bị được mô tả dưới đây; mỗi mục đều tắt cho đến khi bạn hoặc người vận "
 "hành thiết bị bật lên."
 
-#: src/components/pages/PrivacyPage.re.mjs:65
+#: src/components/pages/PrivacyPage.re.mjs:71
 msgid "Helping improve the detection, if you choose"
 msgstr "Góp phần cải thiện khả năng nhận diện, nếu bạn muốn"
 
-#: src/components/pages/PrivacyPage.re.mjs:84
+#: src/components/pages/PrivacyPage.re.mjs:90
 msgid ""
 "If you say no, none of these images are sent and the app works the same. "
 "Turning the setting off later also deletes any images still waiting on the "
@@ -142,11 +142,11 @@ msgstr ""
 "như thường. Tắt cài đặt này về sau cũng sẽ xóa mọi hình ảnh còn đang chờ gửi "
 "trên thiết bị."
 
-#: src/components/pages/PrivacyPage.re.mjs:87
+#: src/components/pages/PrivacyPage.re.mjs:93
 msgid "Kiosk mode and QR downloads"
 msgstr "Chế độ kiosk và tải về bằng QR"
 
-#: src/components/pages/PrivacyPage.re.mjs:90
+#: src/components/pages/PrivacyPage.re.mjs:96
 msgid ""
 "Kiosk mode is for a device set up at a court for players to use. The "
 "device's operator turns it on in Settings and protects the controls with a "
@@ -162,31 +162,31 @@ msgstr ""
 "Tokyo). Mỗi clip có một liên kết, hiển thị trên màn hình dưới dạng mã QR, mở "
 "ra trang trên pkuru.com nơi có thể xem và lưu clip."
 
-#: src/components/pages/PrivacyPage.re.mjs:107
+#: src/components/pages/PrivacyPage.re.mjs:113
 msgid "No accounts and no sign-in."
 msgstr "Không có tài khoản và không cần đăng nhập."
 
-#: src/components/pages/PrivacyPage.re.mjs:110
+#: src/components/pages/PrivacyPage.re.mjs:116
 msgid "No advertising and no advertising identifier."
 msgstr "Không quảng cáo và không có mã định danh quảng cáo."
 
-#: src/components/pages/PrivacyPage.re.mjs:113
+#: src/components/pages/PrivacyPage.re.mjs:119
 msgid "No analytics or usage tracking in the app."
 msgstr "Không có phân tích hay theo dõi sử dụng trong ứng dụng."
 
-#: src/components/pages/PrivacyPage.re.mjs:119
+#: src/components/pages/PrivacyPage.re.mjs:125
 msgid "No selling of data."
 msgstr "Không bán dữ liệu."
 
-#: src/components/pages/PrivacyPage.re.mjs:116
+#: src/components/pages/PrivacyPage.re.mjs:122
 msgid "No tracking across other apps or websites."
 msgstr "Không theo dõi trên các ứng dụng hoặc trang web khác."
 
-#: src/components/pages/PrivacyPage.re.mjs:130
+#: src/components/pages/PrivacyPage.re.mjs:136
 msgid "On your device"
 msgstr "Trên thiết bị của bạn"
 
-#: src/components/pages/PrivacyPage.re.mjs:124
+#: src/components/pages/PrivacyPage.re.mjs:130
 msgid "Photos and saved videos"
 msgstr "Ảnh và video đã lưu"
 
@@ -204,7 +204,7 @@ msgstr ""
 "Tóm lại: video ở lại trên thiết bị của bạn trừ khi bạn chọn khác đi, và "
 "không có tài khoản, không quảng cáo, không phân tích."
 
-#: src/components/pages/PrivacyPage.re.mjs:145
+#: src/components/pages/PrivacyPage.re.mjs:151
 msgid ""
 "Pickle Tails is not directed at children, and we do not knowingly collect "
 "personal information from children."
@@ -217,19 +217,23 @@ msgstr ""
 msgid "Pickle Tails privacy policy"
 msgstr "Chính sách quyền riêng tư của Pickle Tails"
 
-#: src/components/pages/PrivacyPage.re.mjs:176
+#: src/components/pages/PrivacyPage.re.mjs:182
 msgid "pkuru.com is run by Like.fm, Inc."
 msgstr "pkuru.com được vận hành bởi Like.fm, Inc."
 
-#: src/components/pages/PrivacyPage.re.mjs:96
+#: src/components/pages/PrivacyPage.re.mjs:102
 msgid "Proving the app is genuine"
 msgstr "Xác minh ứng dụng là chính hãng"
 
-#: src/components/pages/PrivacyPage.re.mjs:136
+#: src/components/pages/PrivacyPage.re.mjs:142
 msgid "Server logs"
 msgstr "Nhật ký máy chủ"
 
-#: src/components/pages/PrivacyPage.re.mjs:127
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: src/components/pages/PrivacyPage.re.mjs:133
 msgid ""
 "The app adds to your photo library only when you tap Save on a clip; it "
 "never reads your library. Playing a saved video uses the system's picker, so "
@@ -239,11 +243,29 @@ msgstr ""
 "ứng dụng không bao giờ đọc thư viện của bạn. Khi phát một video đã lưu, ứng "
 "dụng dùng trình chọn của hệ thống, nên chỉ thấy video bạn chọn."
 
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid ""
+"The app records the sound of the court with the picture, so clips and "
+"recordings are heard as well as seen; voices near the device can be in them. "
+"Sound is treated as the video is: it stays on the device unless you save or "
+"share a clip, or the device's operator turned on kiosk mode, where the clips "
+"uploaded carry their sound. You can turn it off in Settings → Sound, or by "
+"refusing the app the microphone. The images sent to improve the detection "
+"are stills and carry no sound."
+msgstr ""
+"Ứng dụng ghi lại âm thanh của sân cùng với hình ảnh, nên các đoạn clip và "
+"bản ghi vừa nghe được vừa xem được; giọng nói gần thiết bị có thể lọt vào. "
+"Âm thanh được xử lý như video: nó chỉ lưu trên thiết bị trừ khi bạn lưu hoặc "
+"chia sẻ một clip, hoặc người vận hành thiết bị bật chế độ kiosk, khi đó các "
+"clip được tải lên sẽ kèm âm thanh. Bạn có thể tắt trong Cài đặt → Âm thanh, "
+"hoặc từ chối quyền micrô cho ứng dụng. Hình ảnh gửi đi để cải thiện khả năng "
+"nhận diện là ảnh tĩnh và không có âm thanh."
+
 #: src/components/pages/PrivacyPage.re.mjs:59
 msgid "The video stays on the device"
 msgstr "Video luôn nằm trên thiết bị"
 
-#: src/components/pages/PrivacyPage.re.mjs:81
+#: src/components/pages/PrivacyPage.re.mjs:87
 msgid ""
 "These images can show the court and the people on it. We use them for one "
 "purpose: to train and check the models that find the ball, the court and the "
@@ -262,7 +284,7 @@ msgstr ""
 "kiểm tra mô hình. Chúng tôi không bán, không chia sẻ với công ty khác và "
 "không dùng cho quảng cáo."
 
-#: src/components/pages/PrivacyPage.re.mjs:162
+#: src/components/pages/PrivacyPage.re.mjs:168
 msgid ""
 "To have images or an uploaded clip deleted from our servers, or to use any "
 "other right you have over your data where you live (such as access, "
@@ -275,7 +297,7 @@ msgstr ""
 "{contactEmail}. Với một clip, hãy gửi đường liên kết của nó; với hình ảnh, "
 "hãy cho chúng tôi biết khoảng thời gian và địa điểm chúng được chụp."
 
-#: src/components/pages/PrivacyPage.re.mjs:153
+#: src/components/pages/PrivacyPage.re.mjs:159
 msgid "Turn the detection images off at any time in Settings → Privacy."
 msgstr ""
 "Bạn có thể tắt hình ảnh nhận diện bất cứ lúc nào trong Cài đặt → Quyền riêng "
@@ -289,11 +311,11 @@ msgstr ""
 "Ứng dụng Pickle Tails làm gì với camera, dữ liệu nào rời khỏi thiết bị và "
 "khi nào."
 
-#: src/components/pages/PrivacyPage.re.mjs:102
+#: src/components/pages/PrivacyPage.re.mjs:108
 msgid "What we do not do"
 msgstr "Những điều chúng tôi không làm"
 
-#: src/components/pages/PrivacyPage.re.mjs:139
+#: src/components/pages/PrivacyPage.re.mjs:145
 msgid ""
 "When the app or a clip page talks to our servers, the servers keep ordinary "
 "request logs (the time, the network address the request came from and what "
@@ -305,7 +327,7 @@ msgstr ""
 "dung được yêu cầu) trong thời gian ngắn, nhằm duy trì dịch vụ và phát hiện "
 "lỗi."
 
-#: src/components/pages/PrivacyPage.re.mjs:68
+#: src/components/pages/PrivacyPage.re.mjs:74
 msgid ""
 "When you first open the app, it asks whether you want to help improve its "
 "ball and court detection. You can change your answer at any time in Settings "
@@ -317,6 +339,6 @@ msgstr ""
 "lúc nào trong Cài đặt → Quyền riêng tư. Nếu bạn đồng ý, ứng dụng sẽ gửi hai "
 "loại ảnh tĩnh đến dịch vụ nhận diện của chúng tôi tại {trackerUrl}:"
 
-#: src/components/pages/PrivacyPage.re.mjs:148
+#: src/components/pages/PrivacyPage.re.mjs:154
 msgid "Your choices and rights"
 msgstr "Lựa chọn và quyền của bạn"

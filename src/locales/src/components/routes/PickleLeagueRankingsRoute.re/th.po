@@ -17,11 +17,19 @@ msgstr ""
 msgid "...load higher rated players"
 msgstr "...โหลดผู้เล่นเรตติ้งสูงกว่า"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:432
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "RPM Diesel 4 อัน"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "รางวัลมูลค่าประมาณ ￥180,000"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:438
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:471
+#: src/components/pages/LeagueRankingsPage.re.mjs:477
 msgid "All Clubs"
 msgstr "ทุกสโมสร"
 
@@ -29,12 +37,12 @@ msgstr "ทุกสโมสร"
 msgid "All players loaded"
 msgstr "โหลดผู้เล่นทั้งหมดแล้ว"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
-#: src/components/pages/LeagueRankingsPage.re.mjs:347
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
+#: src/components/pages/LeagueRankingsPage.re.mjs:353
 msgid "Competitive Doubles"
 msgstr "คู่แข่งขัน"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
 msgid "Competitive Singles"
 msgstr "ซิงเกิลแข่งขัน"
 
@@ -51,24 +59,29 @@ msgstr "ดราฟต์"
 msgid "Draft cutoff · Top 8 qualify"
 msgstr "เส้นตัดดราฟต์ · 8 อันดับแรกผ่านเข้ารอบ"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:169
-#: src/components/pages/LeagueRankingsPage.re.mjs:203
-msgid "Draft starts Tuesday, September 15, 2026"
-msgstr "Draft เริ่มวันอังคารที่ 15 กันยายน 2026"
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "Draft เริ่มวันอาทิตย์ที่ 31 มกราคม 2027"
 
 #: src/components/organisms/RatingList.re.mjs:724
 msgid "Est. DUPR"
 msgstr "DUPR โดยประมาณ"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:485
+#: src/components/pages/LeagueRankingsPage.re.mjs:491
 msgid "Filter by club"
 msgstr "กรองตามสโมสร"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:456
+#: src/components/pages/LeagueRankingsPage.re.mjs:462
 msgid "Filter by gender"
 msgstr "กรองตามเพศ"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:376
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+msgid "Jan 31, 2027"
+msgstr "31 ม.ค. 2027"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:382
 msgid "Live Standings"
 msgstr "อันดับสด"
 
@@ -80,11 +93,11 @@ msgstr "โหลดผู้เล่นเพิ่มเติม..."
 msgid "Loading next standings"
 msgstr "กำลังโหลดอันดับถัดไป"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:541
+#: src/components/pages/LeagueRankingsPage.re.mjs:547
 msgid "Loading rankings..."
 msgstr "กำลังโหลดการจัดอันดับ..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:437
+#: src/components/pages/LeagueRankingsPage.re.mjs:443
 msgid "Men"
 msgstr "ชาย"
 
@@ -92,15 +105,11 @@ msgstr "ชาย"
 msgid "No players found"
 msgstr "ไม่พบผู้เล่น"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:257
-msgid "Over ￥200,000 in prizes"
-msgstr "รางวัลรวมกว่า ¥200,000"
-
 #: src/components/organisms/RatingList.re.mjs:716
 msgid "Player"
 msgstr "ผู้เล่น"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:214
+#: src/components/pages/LeagueRankingsPage.re.mjs:217
 msgid ""
 "Players ranked higher than James Ignatowich can receive up to 28% off RPM "
 "paddles from the RPM official website. For women, top 20 women players can "
@@ -115,11 +124,11 @@ msgstr ""
 "เพื่อขอรับสิทธิ์หลังจากที่คุณสั่งซื้อแล้ว ผู้เล่นทั่วไปสามารถรับส่วนลด 15% สำหรับไม้ปิงปอง RPM "
 "ได้ทุกเมื่อ: ลด 15% ที่ rpmpb.com ด้วยโค้ด:"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:185
+#: src/components/pages/LeagueRankingsPage.re.mjs:188
 msgid "Playoff Draft"
 msgstr "Playoff Draft"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:229
+#: src/components/pages/LeagueRankingsPage.re.mjs:232
 msgid "Presented by"
 msgstr "นำเสนอโดย"
 
@@ -127,50 +136,46 @@ msgstr "นำเสนอโดย"
 msgid "Rating"
 msgstr "เรตติ้ง"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:409
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "ไม้ RPM Diesel"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:415
 msgid "Search players..."
 msgstr "ค้นหาผู้เล่น..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:166
-#: src/components/pages/LeagueRankingsPage.re.mjs:200
-msgid "Sep 15, 2026"
-msgstr "15 ก.ย. 2026"
-
-#: src/components/pages/LeagueRankingsPage.re.mjs:234
-#: src/components/pages/LeagueRankingsPage.re.mjs:239
+#: src/components/pages/LeagueRankingsPage.re.mjs:237
+#: src/components/pages/LeagueRankingsPage.re.mjs:242
 msgid "Sponsor logo"
 msgstr "โลโก้สปอนเซอร์"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:392
+#: src/components/pages/LeagueRankingsPage.re.mjs:398
 msgid "The official Pkuru.com competitive doubles rankings."
 msgstr "อันดับดับเบิลส์แข่งขันอย่างเป็นทางการของ Pkuru.com"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
 msgid ""
 "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
-"doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
-"widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM Friction "
-"Pro V2 16mm paddle. The winning pair for mens and womens doubles receive the "
-"prize, along with 1 bonus category to be decided for the 5th winner. Only "
-"players who are physically in Japan to receive the prizes are eligible to "
-"win. Any *Rated* event on Pkuru.com can submit rated matches that can "
-"qualify you for the top 8 draft. We reserve the right to disqualify players, "
-"matches, or clubs that are suspected of cheating at our own independent "
-"discretion and without notice. There is no cost to participation and "
-"Pkuru.com does not collect any fee from organizers participating in the "
-"Playoff Draft."
+"doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth "
+"about ￥180,000 in total. The winning pair in men's doubles and the winning "
+"pair in women's doubles each receive 2 paddles. Only players who are "
+"physically in Japan to receive the prizes are eligible to win. Any *Rated* "
+"event on Pkuru.com can submit rated matches that can qualify you for the top "
+"8 draft. We reserve the right to disqualify players, matches, or clubs that "
+"are suspected of cheating at our own independent discretion and without "
+"notice. There is no cost to participation and Pkuru.com does not collect any "
+"fee from organizers participating in the Playoff Draft."
 msgstr ""
-"ผู้เล่นชายและหญิงอันดับต้น 8 คนจะได้รับสิทธิ์เข้าร่วม — แต่ละสายจะถูกจับสลากเป็น 4 "
-"ทีมดับเบิลส์เพื่อชิงชนะเลิศ รางวัลรวมประกอบด้วย ไม้ปิงปอง Ella Oh Pink V2 widebody 2 อัน, "
-"ไม้ RPM Friction Pro V2 14mm 2 อัน และไม้ RPM Friction Pro V2 16mm 1 อัน "
-"คู่ที่ชนะในประเภทชายและหญิงดับเบิลส์จะได้รับรางวัล พร้อมกับอีก 1 "
-"ประเภทโบนัสที่จะประกาศสำหรับผู้ชนะคนที่ 5 ผู้เล่นต้องอยู่ในญี่ปุ่นจึงจะมีสิทธิ์รับรางวัล อีเวนต์ที่มีสถานะ "
-"*Rated* บน Pkuru.com สามารถส่งผลการแข่งขัน Rated เพื่อลุ้นเข้าสู่ Top 8 Draft ได้ "
-"เราขอสงวนสิทธิ์ในการตัดสิทธิ์ผู้เล่น แมตช์ หรือสโมสรที่ต้องสงสัยว่าทุจริต "
-"โดยอยู่ในดุลยพินิจของเราแต่เพียงผู้เดียวและไม่จำเป็นต้องแจ้งล่วงหน้า การเข้าร่วมไม่มีค่าใช้จ่าย และ "
-"Pkuru.com ไม่เก็บค่าธรรมเนียมใดๆ จากผู้จัดงานที่เข้าร่วม Playoff Draft"
+"ชาย 8 อันดับแรกและหญิง 8 อันดับแรกจะได้ผ่านเข้ารอบ — แต่ละสายจะถูกดราฟต์เป็น 4 "
+"ทีมคู่เพื่อแข่งรอบชิงชนะเลิศ เงินรางวัล: ไม้ RPM Diesel 4 อัน มูลค่ารวมประมาณ ￥180,000 "
+"คู่ที่ชนะในประเภทชายคู่และคู่ที่ชนะในประเภทหญิงคู่จะได้รับทีมละ 2 อัน "
+"เฉพาะผู้เล่นที่อยู่ในประเทศญี่ปุ่นเพื่อรับรางวัลด้วยตนเองเท่านั้นที่มีสิทธิ์ชนะ อีเวนต์ *Rated* ใดก็ได้บน "
+"Pkuru.com สามารถส่งแมตช์แบบมีเรตติ้งที่ทำให้คุณมีสิทธิ์เข้าดราฟต์ 8 อันดับแรก "
+"เราขอสงวนสิทธิ์ในการตัดสิทธิ์ผู้เล่น แมตช์ หรือคลับที่ต้องสงสัยว่าโกง "
+"ตามดุลยพินิจของเราแต่เพียงผู้เดียวโดยไม่ต้องแจ้งให้ทราบล่วงหน้า การเข้าร่วมไม่มีค่าใช้จ่าย และ "
+"Pkuru.com ไม่เก็บค่าธรรมเนียมใด ๆ จากผู้จัดที่เข้าร่วม Playoff Draft"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:396
+#: src/components/pages/LeagueRankingsPage.re.mjs:402
 msgid ""
 "To participate, join any event with the trophy icon (competitive rated "
 "events) to receive a rating."
@@ -185,7 +190,7 @@ msgstr "ลองขยายการค้นหาหรือตัวกร
 msgid "View my profile"
 msgstr "ดูโปรไฟล์ของฉัน"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:442
+#: src/components/pages/LeagueRankingsPage.re.mjs:448
 msgid "Women"
 msgstr "หญิง"
 
@@ -196,6 +201,11 @@ msgstr "คุณ"
 #: src/components/organisms/RatingList.re.mjs:332
 msgid "Your standing"
 msgstr "อันดับของคุณ"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+#~ msgid "Draft starts Tuesday, September 15, 2026"
+#~ msgstr "Draft เริ่มวันอังคารที่ 15 กันยายน 2026"
 
 #: src/components/organisms/RatingList.re.mjs:202
 #~ msgid "Female"
@@ -208,6 +218,10 @@ msgstr "อันดับของคุณ"
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:132
 #~ msgid "Official Dallash Flash T-Shirts and Ball Caps"
 #~ msgstr "เสื้อยืดและหมวกแก๊ป Dallash Flash อย่างเป็นทางการ"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:257
+#~ msgid "Over ￥200,000 in prizes"
+#~ msgstr "รางวัลรวมกว่า ¥200,000"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:120
 #~ msgid ""
@@ -223,9 +237,39 @@ msgstr "อันดับของคุณ"
 #~ msgid "Recreational Doubles"
 #~ msgstr "คู่เพื่อความบันเทิง"
 
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+#~ msgid "Sep 15, 2026"
+#~ msgstr "15 ก.ย. 2026"
+
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:93
 #~ msgid "The top 4 men and top 4 women players each earn a prize."
 #~ msgstr "ผู้เล่นชายอันดับต้น 4 คนและผู้เล่นหญิงอันดับต้น 4 คน จะได้รับรางวัล"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#~ msgid ""
+#~ "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
+#~ "doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
+#~ "widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM "
+#~ "Friction Pro V2 16mm paddle. The winning pair for mens and womens doubles "
+#~ "receive the prize, along with 1 bonus category to be decided for the 5th "
+#~ "winner. Only players who are physically in Japan to receive the prizes "
+#~ "are eligible to win. Any *Rated* event on Pkuru.com can submit rated "
+#~ "matches that can qualify you for the top 8 draft. We reserve the right to "
+#~ "disqualify players, matches, or clubs that are suspected of cheating at "
+#~ "our own independent discretion and without notice. There is no cost to "
+#~ "participation and Pkuru.com does not collect any fee from organizers "
+#~ "participating in the Playoff Draft."
+#~ msgstr ""
+#~ "ผู้เล่นชายและหญิงอันดับต้น 8 คนจะได้รับสิทธิ์เข้าร่วม — แต่ละสายจะถูกจับสลากเป็น 4 "
+#~ "ทีมดับเบิลส์เพื่อชิงชนะเลิศ รางวัลรวมประกอบด้วย ไม้ปิงปอง Ella Oh Pink V2 widebody 2 "
+#~ "อัน, ไม้ RPM Friction Pro V2 14mm 2 อัน และไม้ RPM Friction Pro V2 16mm 1 อัน "
+#~ "คู่ที่ชนะในประเภทชายและหญิงดับเบิลส์จะได้รับรางวัล พร้อมกับอีก 1 "
+#~ "ประเภทโบนัสที่จะประกาศสำหรับผู้ชนะคนที่ 5 ผู้เล่นต้องอยู่ในญี่ปุ่นจึงจะมีสิทธิ์รับรางวัล "
+#~ "อีเวนต์ที่มีสถานะ *Rated* บน Pkuru.com สามารถส่งผลการแข่งขัน Rated เพื่อลุ้นเข้าสู่ Top "
+#~ "8 Draft ได้ เราขอสงวนสิทธิ์ในการตัดสิทธิ์ผู้เล่น แมตช์ หรือสโมสรที่ต้องสงสัยว่าทุจริต "
+#~ "โดยอยู่ในดุลยพินิจของเราแต่เพียงผู้เดียวและไม่จำเป็นต้องแจ้งล่วงหน้า การเข้าร่วมไม่มีค่าใช้จ่าย "
+#~ "และ Pkuru.com ไม่เก็บค่าธรรมเนียมใดๆ จากผู้จัดงานที่เข้าร่วม Playoff Draft"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:125
 #~ msgid "To participate, please join the events here:"

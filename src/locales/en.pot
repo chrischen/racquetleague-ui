@@ -995,9 +995,9 @@ msgstr ""
 msgid "Match Count"
 msgstr ""
 
-#: src/components/organisms/AddLeagueMatch.re.mjs:459
+#: src/components/pages/PkuruLayout.re.mjs:255
 msgid "Matchmaking"
-msgstr ""
+msgstr "Matchmaking"
 
 #: src/components/organisms/CompMatch.re.mjs:206
 msgid "Quality"
@@ -5237,9 +5237,9 @@ msgstr ""
 msgid "{totalCourts, plural, one {{0}} other {{1}}}"
 msgstr ""
 
-#: src/components/molecules/PlayIntentRow.re.mjs:513
+#: src/components/pages/PkuruLayout.re.mjs:271
 msgid "Courts"
-msgstr ""
+msgstr "Courts"
 
 #: src/components/molecules/PlayIntentRow.re.mjs:534
 msgid "Courts available during your time"
@@ -5690,9 +5690,9 @@ msgstr ""
 msgid "Pick a location or use your current location."
 msgstr ""
 
-#: src/components/molecules/ViewerLocationPrompt.re.mjs:134
+#: src/components/organisms/PlayQueueCard.re.mjs:1959
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 #: src/components/molecules/LocationFilter.re.mjs:22
 msgid "Within {0} km · {1}, {2}"
@@ -6714,10 +6714,6 @@ msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1372
 msgid "ON"
-msgstr ""
-
-#: src/components/organisms/Kiosk.re.mjs:433
-msgid "Open"
 msgstr ""
 
 #: src/components/organisms/Kiosk.re.mjs:1266
@@ -10328,9 +10324,9 @@ msgstr ""
 msgid "{0} without a venue"
 msgstr ""
 
-#: src/components/organisms/CreateLocationEventForm.re.mjs:981
+#: src/components/molecules/PlayIntentRow.re.mjs:448
 msgid "{count, plural, one {{0}} other {{1}}}"
-msgstr ""
+msgstr "{count, plural, one {{0}} other {{1}}}"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:695
 msgid "Choose a venue for every event"
@@ -14762,6 +14758,505 @@ msgid ""
 "listed in NOTICES.txt."
 msgstr ""
 
+#: src/components/organisms/Kiosk.re.mjs:4554
+msgid "{0} hot (from {1})"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:6746
+msgid "Hot clips only (from {0})"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:9240
+msgid "Keep rallies from heat {0}"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1155
+msgid ""
+"Add up to two players. You'll be put in the same game; they're told, and can "
+"leave."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:262
+msgid "Everyone in your party must be able to use this queue."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:545
+msgid ""
+"Rated doubles with players near your level. An event is created for the four "
+"of you at a time you can all play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1878
+msgid "Rated matches balanced around your rating."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1422
+msgid "Rating · prefers DUPR"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:256
+msgid "The play queue isn't available."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:553
+msgid ""
+"Unrated play and drilling. An event is created as soon as two of you can "
+"play at the same time, and players who join after are added until it has "
+"four."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:222
+msgid "You can't use this play queue."
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
+msgid ""
+"The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
+"doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth "
+"about ￥180,000 in total. The winning pair in men's doubles and the winning "
+"pair in women's doubles each receive 2 paddles. Only players who are "
+"physically in Japan to receive the prizes are eligible to win. Any *Rated* "
+"event on Pkuru.com can submit rated matches that can qualify you for the top "
+"8 draft. We reserve the right to disqualify players, matches, or clubs that "
+"are suspected of cheating at our own independent discretion and without "
+"notice. There is no cost to participation and Pkuru.com does not collect any "
+"fee from organizers participating in the Playoff Draft."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1299
+msgid "Court diagram"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3638
+msgid "Device ID {device}"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Every point is placed"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1221
+msgid "FAR"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7687
+msgid "In labeler"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1186
+msgid "Move the court diagram to the other side"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1225
+msgid "NEAR"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7918
+msgid "Not sent to the labeler: {sendProblem}"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:7815
+msgid "Send to labeler"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:950
+msgid ""
+"Tap a point on the court diagram, then tap where it is in the picture — "
+"roughly is fine. After 4 points the court appears, to fine-tune."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:1173
+msgid "Tap in the picture:"
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:956
+msgid ""
+"Tap one more point (no 3 on one line) and the court appears, to fine-tune."
+msgstr ""
+
+#: src/components/organisms/KioskCourtCalib.re.mjs:949
+msgid "TAP POINTS · {0} OF 4"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid ""
+"This device can send saved clips to the labeler: Saved clips, Select, Send "
+"to labeler."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3634
+msgid "This device is not set up to send clips to the labeler."
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3628
+msgid "TRAINING CLIPS"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:623
+msgid "{count} players"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:621
+msgid "1 player"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1978
+msgid ""
+"Add a time to your availability to be matched with them. You keep your place."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2310
+msgid "An event was created for your game, at a time all four of you can play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:254
+msgid "Choose when you can play."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1613
+msgid "For a court you've booked, or whenever you're free."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:236
+msgid "Only whoever queued your party can change when it plays."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1974
+msgid "Others can play at"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
+msgid "Play when others can"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:494
+msgid "Searching..."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2168
+msgid "See your notifications"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1609
+msgid "Set your own time"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:487
+msgid "Type a name to find a player"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1510
+msgid ""
+"You're only matched with players who can play at the same time, and that's "
+"when your event is. This is your availability for the day; you can change it "
+"while you wait."
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr ""
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+msgid "Jan 31, 2027"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:552
+msgid ""
+"{joined} of {size5} players so far. Members who join the queue are added to "
+"your game until it's full."
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:546
+msgid "{joined}/{size5} players"
+msgstr ""
+
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{0} player is in the play queue at {name}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{0} players are in the play queue at {name}"
+
+#: src/components/shared/EventsListView.re.mjs:34
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr ""
+
+#: src/components/shared/EventsListView.re.mjs:35
+msgid "{slotCount} court slot"
+msgstr ""
+
+#: src/components/shared/EventsListView.re.mjs:36
+msgid "{slotCount} court slots"
+msgstr ""
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+msgid ""
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr ""
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "Join the queue"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3410
+msgid ""
+"Clips carry the sound of the court, voices included. Off, the camera films "
+"in silence"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:3409
+msgid "Record sound"
+msgstr ""
+
+#: src/components/organisms/Kiosk.re.mjs:4206
+msgid "SOUND"
+msgstr ""
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1196
+msgid "No one yet"
+msgstr "No one yet"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1211
+msgid "Passed"
+msgstr "Passed"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1442
+msgid ""
+"Pick every time you could play. You get one game, with players who picked "
+"the same time."
+msgstr ""
+"Pick every time you could play. You get one game, with players who picked "
+"the same time."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:582
+msgid ""
+"Rated doubles with players near your level. You're put on an open event that "
+"fits, or one is created for four of you, at a time you picked."
+msgstr ""
+"Rated doubles with players near your level. You're put on an open event that "
+"fits, or one is created for four of you, at a time you picked."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1799
+msgid "Tap a time to add or remove it. You keep your place."
+msgstr "Tap a time to add or remove it. You keep your place."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:586
+msgid ""
+"Unrated play and drilling. You're put on an open event that fits, or one is "
+"created as soon as two of you can play at the same time and filled to four."
+msgstr ""
+"Unrated play and drilling. You're put on an open event that fits, or one is "
+"created as soon as two of you can play at the same time and filled to four."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1234
+msgid "Warmer colors mean more players."
+msgstr "Warmer colors mean more players."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:2096
+msgid "You're on an event at a time you picked."
+msgstr "You're on an event at a time you picked."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1446
+msgid ""
+"Your game can be at any venue in Tokyo: wherever the players or the open "
+"event you're matched with are."
+msgstr ""
+"Your game can be at any venue in Tokyo: wherever the players or the open "
+"event you're matched with are."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
+msgid "Your times"
+msgstr "Your times"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:480
+msgid "{count}h selected"
+msgstr "{count}h selected"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:937
+msgid "Available courts"
+msgstr "Available courts"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:648
+msgid "Choose when you want to play"
+msgstr "Choose when you want to play"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:629
+msgid ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+msgstr ""
+"Choose when you want to play over the next two weeks. We'll surface courts "
+"that stay open for your full time window."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:871
+msgid "Courts for your times"
+msgstr "Courts for your times"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:625
+msgid "Find open courts"
+msgstr "Find open courts"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:972
+msgid "Let hosts book courts when most of you are free"
+msgstr "Let hosts book courts when most of you are free"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:735
+msgid "Open courts · thickness = count"
+msgstr "Open courts · thickness = count"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:894
+msgid "Pick times above to see open courts"
+msgstr "Pick times above to see open courts"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:755
+msgid "Player demand"
+msgstr "Player demand"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:368
+msgid "Player demand heatmap"
+msgstr "Player demand heatmap"
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:879
+msgid ""
+"Results are grouped by day and include courts open for your complete window."
+msgstr ""
+"Results are grouped by day and include courts open for your complete window."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:656
+msgid ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+msgstr ""
+"Use a shortcut or draw a custom window. Cyan bands show how many courts are "
+"open."
+
+#: src/components/organisms/VerticalAvailabilityGrid.re.mjs:745
+msgid "Your events"
+msgstr "Your events"
+
+#: src/components/pages/MatchmakingPage.re.mjs:83
+msgid "{count} players waiting"
+msgstr "{count} players waiting"
+
+#: src/components/pages/MatchmakingPage.re.mjs:81
+msgid "1 player waiting"
+msgstr "1 player waiting"
+
+#: src/components/pages/MatchmakingPage.re.mjs:214
+msgid "Find a venue"
+msgstr "Find a venue"
+
+#: src/components/pages/MatchmakingPage.re.mjs:233
+msgid "No one waiting"
+msgstr "No one waiting"
+
+#: src/components/pages/MatchmakingPage.re.mjs:210
+msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
+msgstr "Nobody is in a queue yet. Open a venue's page to start its queue."
+
+#: src/components/pages/MatchmakingPage.re.mjs:140
+msgid ""
+"Pick a venue and a time, and get matched into a competitive or practice game."
+msgstr ""
+"Pick a venue and a time, and get matched into a competitive or practice game."
+
+#: src/components/pages/MatchmakingPage.re.mjs:176
+msgid ""
+"Play at any venue: matched with players and open events across the region."
+msgstr ""
+"Play at any venue: matched with players and open events across the region."
+
+#: src/components/pages/MatchmakingPage.re.mjs:167
+msgid "Region"
+msgstr "Region"
+
+#: src/components/pages/MatchmakingPage.re.mjs:269
+#: src/components/pages/MatchmakingPage.re.mjs:284
+msgid "Sign in to join a queue."
+msgstr "Sign in to join a queue."
+
+#: src/components/pages/MatchmakingPage.re.mjs:260
+#: src/components/pages/MatchmakingPage.re.mjs:288
+msgid "This venue has no play queue yet."
+msgstr "This venue has no play queue yet."
+
+#: src/components/pages/MatchmakingPage.re.mjs:205
+msgid "Venues"
+msgstr "Venues"
+
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr ""
+
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid ""
+"The app records the sound of the court with the picture, so clips and "
+"recordings are heard as well as seen; voices near the device can be in them. "
+"Sound is treated as the video is: it stays on the device unless you save or "
+"share a clip, or the device's operator turned on kiosk mode, where the clips "
+"uploaded carry their sound. You can turn it off in Settings → Sound, or by "
+"refusing the app the microphone. The images sent to improve the detection "
+"are stills and carry no sound."
+msgstr ""
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#~ msgid "Open"
+#~ msgstr "Open"
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:
 #~ msgid "We couldn't send the email. Try \"Resend\" in a moment."
 #~ msgstr "We couldn't send the email. Try \"Resend\" in a moment."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "Get matched first. If the others have a time, your game is then; if not, "
+#~ "the four of you settle one afterwards."
+#~ msgstr ""
+#~ "Get matched first. If the others have a time, your game is then; if not, "
+#~ "the four of you settle one afterwards."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "or pick a time"
+#~ msgstr "or pick a time"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid "Play anytime instead"
+#~ msgstr "Play anytime instead"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#~ msgid ""
+#~ "With a time, you're only matched with players who can play then. It's "
+#~ "saved as your availability for the day."
+#~ msgstr ""
+#~ "With a time, you're only matched with players who can play then. It's "
+#~ "saved as your availability for the day."
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#~ msgid "Find a game at this venue"
+#~ msgstr "Find a game at this venue"
+
+#: src/components/pages/PkLocationPage.re.mjs:
+#~ msgid "Pick a time and get matched with players near your level."
+#~ msgstr "Pick a time and get matched with players near your level."

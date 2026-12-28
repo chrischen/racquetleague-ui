@@ -284,10 +284,6 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "ผู้เข้าร่วมจะบันทึกบัตรเมื่อตอบรับ ไม่มีการเรียกเก็บเงินอัตโนมัติ"
 
-#: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr "ตารางเวลาว่าง"
-
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "รอการอนุมัติ"
@@ -378,7 +374,7 @@ msgid "club-name"
 msgstr "ชื่อคลับ"
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr "สโมสร"
 
@@ -412,6 +408,10 @@ msgstr "ไม่สามารถบันทึกตำแหน่งนั
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "ไม่พบ \\\"{address}\\\" กรุณาเลือกสถานที่:"
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "สนาม"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -495,8 +495,8 @@ msgstr "คำอธิบาย:"
 msgid "Discard"
 msgstr "ยกเลิก"
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr "ค้นพบ"
 
@@ -760,7 +760,7 @@ msgstr "ใช้สถานที่เดิม"
 msgid "Korea Time"
 msgstr "เวลาเกาหลี"
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr "กระดานผู้นำ"
 
@@ -786,8 +786,8 @@ msgstr "กำลังโหลดประวัติการสนทนา
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
@@ -818,13 +818,17 @@ msgstr "สถานที่:"
 msgid "login with Line"
 msgstr "เข้าสู่ระบบด้วย Line"
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr "แผนที่"
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr "มุมมองแผนที่"
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "การจับคู่"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -847,11 +851,11 @@ msgid "My events"
 msgstr "กิจกรรมของฉัน"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr "กิจกรรมของฉัน"
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr "ใหม่"
 
@@ -859,7 +863,7 @@ msgstr "ใหม่"
 msgid "New Comment"
 msgstr "ความคิดเห็นใหม่"
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr "กิจกรรมใหม่"
 
@@ -910,7 +914,7 @@ msgstr "การแจ้งเตือน"
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr "การแจ้งเตือน"
 
@@ -961,7 +965,7 @@ msgid "Private event"
 msgstr "กิจกรรมส่วนตัว"
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr "โปรไฟล์"
 
@@ -1240,6 +1244,10 @@ msgstr ""
 #~ "จากรายการตอบรับ คุณสามารถเรียกเก็บเงินจากผู้เข้าร่วมรายเดียวหรือทุกคนได้เมื่อต้องการ "
 #~ "และเงินจะเข้าบัญชี Stripe ของคุณ"
 
+#: src/components/pages/PkuruLayout.re.mjs:254
+#~ msgid "Availability"
+#~ msgstr "ตารางเวลาว่าง"
+
 #: src/components/molecules/LevelPicker.re.mjs:27
 #~ msgid "Beginner"
 #~ msgstr "ผู้เริ่มต้น"
@@ -1267,6 +1275,12 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr "กรอกข้อมูลโปรไฟล์นักกีฬาของคุณ"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr "กรอกโปรไฟล์ให้ครบก่อนบันทึกเวลา เพื่อค้นหาคอร์ตที่มีผู้เล่นและโฮสต์"
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid ""

@@ -97,8 +97,9 @@ msgstr "完善您的球员档案"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个人资料。"
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr "请先完善个人资料，再保存时间以查找有球员和主办方的球场。"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
@@ -636,6 +637,11 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "完善个人资料"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "在与球员和主办方分享空闲时间之前，请先完善您的个人资料。"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:180
 #~ msgid "Deposit required to confirm your spot"

@@ -190,6 +190,12 @@ msgstr "แชร์ลิงก์"
 #~ msgid "Complete your player profile"
 #~ msgstr "กรอกข้อมูลโปรไฟล์นักกีฬาของคุณ"
 
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr "กรอกโปรไฟล์ให้ครบก่อนบันทึกเวลา เพื่อค้นหาคอร์ตที่มีผู้เล่นและโฮสต์"
+
 #: src/components/organisms/ProfileModal.re.mjs:306
 #~ msgid ""
 #~ "Complete your profile before sharing availability with players and hosts."

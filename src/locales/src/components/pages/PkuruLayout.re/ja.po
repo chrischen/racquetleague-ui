@@ -288,10 +288,6 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "参加者はRSVP時にカードを保存します。自動で請求されることはありません。"
 
-#: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr "空き時間"
-
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "承認待ち"
@@ -382,7 +378,7 @@ msgid "club-name"
 msgstr "クラブ名"
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr "クラブ"
 
@@ -416,6 +412,10 @@ msgstr "その場所を保存できませんでした"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "「{address}」が見つかりませんでした。会場を選択してください:"
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "コート"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -499,8 +499,8 @@ msgstr "説明:"
 msgid "Discard"
 msgstr "破棄"
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr "探す"
 
@@ -767,7 +767,7 @@ msgstr "現在の場所を維持"
 msgid "Korea Time"
 msgstr "韓国時間"
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr "リーダーボード"
 
@@ -793,8 +793,8 @@ msgstr "会話履歴を読み込み中..."
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -825,13 +825,17 @@ msgstr "場所:"
 msgid "login with Line"
 msgstr "Lineでログイン"
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr "マップ"
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr "マップ表示"
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "マッチメイキング"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -854,11 +858,11 @@ msgid "My events"
 msgstr "マイイベント"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr "私のイベント"
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr "新規"
 
@@ -866,7 +870,7 @@ msgstr "新規"
 msgid "New Comment"
 msgstr "新しいコメント"
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr "新しいイベント"
 
@@ -917,7 +921,7 @@ msgstr "通知"
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr "通知"
 
@@ -970,7 +974,7 @@ msgid "Private event"
 msgstr "プライベートイベント"
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr "プロフィール"
 
@@ -1255,6 +1259,10 @@ msgstr ""
 #~ "RSVPリストから、任意のタイミングで個別または全員に請求でき、売上はあなたの"
 #~ "Stripeアカウントに入金されます。"
 
+#: src/components/pages/PkuruLayout.re.mjs:254
+#~ msgid "Availability"
+#~ msgstr "空き時間"
+
 #: src/components/molecules/LevelPicker.re.mjs:27
 #~ msgid "Beginner"
 #~ msgstr "初心者"
@@ -1282,6 +1290,14 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr "プレイヤープロフィールを完成させる"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "プレイヤーやホストのいるコートを探すには、時間を保存する前にプロフィールを"
+#~ "完成させてください。"
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid ""

@@ -101,6 +101,14 @@ msgstr "링크 공유"
 #~ msgid "Complete your player profile"
 #~ msgstr "플레이어 프로필을 완성하세요"
 
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "시간을 저장해 플레이어와 호스트가 있는 코트를 찾으려면 먼저 프로필을 완성"
+#~ "하세요."
+
 #: src/components/organisms/ProfileModal.re.mjs:306
 #~ msgid ""
 #~ "Complete your profile before sharing availability with players and hosts."

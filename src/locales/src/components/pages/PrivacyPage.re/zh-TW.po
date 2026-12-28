@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/pages/PrivacyPage.re.mjs:170
+#: src/components/pages/PrivacyPage.re.mjs:176
 msgid ""
 "Any change will be posted on this page with a new effective date. This "
 "policy is written in English; where a translation differs, the English text "
@@ -22,7 +22,7 @@ msgstr ""
 "任何變更都會連同新的生效日期公布於本頁。本政策以英文撰寫；若譯文有出入，概以"
 "英文版為準。"
 
-#: src/components/pages/PrivacyPage.re.mjs:93
+#: src/components/pages/PrivacyPage.re.mjs:99
 msgid ""
 "Anyone who has the link can watch and download the clip until it expires. "
 "Clips are deleted automatically 7 days after they are uploaded. A device "
@@ -38,7 +38,7 @@ msgstr ""
 "能：如果您不希望分享自己的對打片段，請告知對方。在非自助機模式下，不會上傳任"
 "何片段。"
 
-#: src/components/pages/PrivacyPage.re.mjs:99
+#: src/components/pages/PrivacyPage.re.mjs:105
 msgid ""
 "Before the app talks to our service, it proves that it is a genuine copy of "
 "Pickle Tails with Apple's App Attest. Our service keeps the identifier and "
@@ -52,19 +52,19 @@ msgstr ""
 "開金鑰，以及一組計數器。此識別碼不會與您的 Apple ID、姓名或任何關於您的資料連"
 "結；它只讓服務辨識出曾經見過的應用程式副本。"
 
-#: src/components/pages/PrivacyPage.re.mjs:167
+#: src/components/pages/PrivacyPage.re.mjs:173
 msgid "Changes to this policy"
 msgstr "本政策的變更"
 
-#: src/components/pages/PrivacyPage.re.mjs:142
+#: src/components/pages/PrivacyPage.re.mjs:148
 msgid "Children"
 msgstr "兒童"
 
-#: src/components/pages/PrivacyPage.re.mjs:159
+#: src/components/pages/PrivacyPage.re.mjs:165
 msgid "Clip links from kiosk mode expire after 7 days by themselves."
 msgstr "自助機模式產生的片段連結會在 7 天後自行失效。"
 
-#: src/components/pages/PrivacyPage.re.mjs:133
+#: src/components/pages/PrivacyPage.re.mjs:139
 msgid ""
 "Clips, court setups and settings are stored on the device and stay there "
 "until you delete them, in Saved clips or by deleting the app."
@@ -72,11 +72,11 @@ msgstr ""
 "片段、球場設定與各項設定都儲存在裝置上，直到您在「已儲存的片段」中刪除或移除"
 "應用程式為止。"
 
-#: src/components/pages/PrivacyPage.re.mjs:173
+#: src/components/pages/PrivacyPage.re.mjs:179
 msgid "Contact"
 msgstr "聯絡"
 
-#: src/components/pages/PrivacyPage.re.mjs:76
+#: src/components/pages/PrivacyPage.re.mjs:82
 msgid ""
 "Contact images. After a Check call (or an Auto-Rallies review), for each "
 "ball contact the app found: up to nine small crops (256 pixels square at "
@@ -87,7 +87,7 @@ msgstr ""
 "多九張該時刻畫面中球周圍的小裁切圖（最大 256 像素見方），以及一張縮小為 640 "
 "像素寬的完整畫面。"
 
-#: src/components/pages/PrivacyPage.re.mjs:73
+#: src/components/pages/PrivacyPage.re.mjs:79
 msgid ""
 "Court photos. When you place or correct the court's points during setup, one "
 "photo of the court from the camera, with the positions of the points you "
@@ -96,7 +96,7 @@ msgstr ""
 "球場照片。當您在設定期間標定或校正球場標記點時，會保存一張相機拍攝的球場照"
 "片，連同您標定的點位置與相機鏡頭參數。"
 
-#: src/components/pages/PrivacyPage.re.mjs:156
+#: src/components/pages/PrivacyPage.re.mjs:162
 msgid "Delete clips on the device in Saved clips."
 msgstr "在「已儲存的片段」中刪除裝置上的片段。"
 
@@ -118,11 +118,11 @@ msgstr ""
 "判斷球的落點。應用程式不會串流或上傳影片。唯一會離開裝置的資料如下所述；每一"
 "項在您或裝置營運者開啟前都處於關閉狀態。"
 
-#: src/components/pages/PrivacyPage.re.mjs:65
+#: src/components/pages/PrivacyPage.re.mjs:71
 msgid "Helping improve the detection, if you choose"
 msgstr "協助改善偵測（可自行選擇）"
 
-#: src/components/pages/PrivacyPage.re.mjs:84
+#: src/components/pages/PrivacyPage.re.mjs:90
 msgid ""
 "If you say no, none of these images are sent and the app works the same. "
 "Turning the setting off later also deletes any images still waiting on the "
@@ -131,11 +131,11 @@ msgstr ""
 "若您選擇不同意，這些影像都不會傳送，應用程式運作也不受影響。之後關閉此設定，"
 "也會刪除裝置上尚待傳送的任何影像。"
 
-#: src/components/pages/PrivacyPage.re.mjs:87
+#: src/components/pages/PrivacyPage.re.mjs:93
 msgid "Kiosk mode and QR downloads"
 msgstr "自助機模式與 QR 碼下載"
 
-#: src/components/pages/PrivacyPage.re.mjs:90
+#: src/components/pages/PrivacyPage.re.mjs:96
 msgid ""
 "Kiosk mode is for a device set up at a court for players to use. The "
 "device's operator turns it on in Settings and protects the controls with a "
@@ -150,31 +150,31 @@ msgstr ""
 "都會取得一個連結，以 QR 碼顯示在畫面上，開啟後會前往 pkuru.com 的頁面觀看與儲"
 "存該片段。"
 
-#: src/components/pages/PrivacyPage.re.mjs:107
+#: src/components/pages/PrivacyPage.re.mjs:113
 msgid "No accounts and no sign-in."
 msgstr "沒有帳號，也不需登入。"
 
-#: src/components/pages/PrivacyPage.re.mjs:110
+#: src/components/pages/PrivacyPage.re.mjs:116
 msgid "No advertising and no advertising identifier."
 msgstr "沒有廣告，也沒有廣告識別碼。"
 
-#: src/components/pages/PrivacyPage.re.mjs:113
+#: src/components/pages/PrivacyPage.re.mjs:119
 msgid "No analytics or usage tracking in the app."
 msgstr "應用程式內沒有分析或使用情形追蹤。"
 
-#: src/components/pages/PrivacyPage.re.mjs:119
+#: src/components/pages/PrivacyPage.re.mjs:125
 msgid "No selling of data."
 msgstr "不販售任何資料。"
 
-#: src/components/pages/PrivacyPage.re.mjs:116
+#: src/components/pages/PrivacyPage.re.mjs:122
 msgid "No tracking across other apps or websites."
 msgstr "不會跨其他應用程式或網站追蹤。"
 
-#: src/components/pages/PrivacyPage.re.mjs:130
+#: src/components/pages/PrivacyPage.re.mjs:136
 msgid "On your device"
 msgstr "在您的裝置上"
 
-#: src/components/pages/PrivacyPage.re.mjs:124
+#: src/components/pages/PrivacyPage.re.mjs:130
 msgid "Photos and saved videos"
 msgstr "照片與已儲存的影片"
 
@@ -191,7 +191,7 @@ msgstr ""
 "時發生。簡而言之：除非您另行選擇，影片都留在您的裝置上，而且沒有帳號、沒有廣"
 "告、沒有分析。"
 
-#: src/components/pages/PrivacyPage.re.mjs:145
+#: src/components/pages/PrivacyPage.re.mjs:151
 msgid ""
 "Pickle Tails is not directed at children, and we do not knowingly collect "
 "personal information from children."
@@ -203,19 +203,23 @@ msgstr ""
 msgid "Pickle Tails privacy policy"
 msgstr "Pickle Tails 隱私權政策"
 
-#: src/components/pages/PrivacyPage.re.mjs:176
+#: src/components/pages/PrivacyPage.re.mjs:182
 msgid "pkuru.com is run by Like.fm, Inc."
 msgstr "pkuru.com 由 Like.fm, Inc. 營運。"
 
-#: src/components/pages/PrivacyPage.re.mjs:96
+#: src/components/pages/PrivacyPage.re.mjs:102
 msgid "Proving the app is genuine"
 msgstr "驗證應用程式的真偽"
 
-#: src/components/pages/PrivacyPage.re.mjs:136
+#: src/components/pages/PrivacyPage.re.mjs:142
 msgid "Server logs"
 msgstr "伺服器記錄"
 
-#: src/components/pages/PrivacyPage.re.mjs:127
+#: src/components/pages/PrivacyPage.re.mjs:65
+msgid "Sound"
+msgstr "聲音"
+
+#: src/components/pages/PrivacyPage.re.mjs:133
 msgid ""
 "The app adds to your photo library only when you tap Save on a clip; it "
 "never reads your library. Playing a saved video uses the system's picker, so "
@@ -225,11 +229,27 @@ msgstr ""
 "的圖庫。播放已儲存的影片時會使用系統選取器，因此應用程式只會看到你選擇的那部"
 "影片。"
 
+#: src/components/pages/PrivacyPage.re.mjs:68
+msgid ""
+"The app records the sound of the court with the picture, so clips and "
+"recordings are heard as well as seen; voices near the device can be in them. "
+"Sound is treated as the video is: it stays on the device unless you save or "
+"share a clip, or the device's operator turned on kiosk mode, where the clips "
+"uploaded carry their sound. You can turn it off in Settings → Sound, or by "
+"refusing the app the microphone. The images sent to improve the detection "
+"are stills and carry no sound."
+msgstr ""
+"本應用程式會連同畫面錄下球場的聲音，因此片段與錄影不僅看得到也聽得到；裝置附"
+"近的談話聲也可能被錄入。聲音的處理方式與影片相同：除非你儲存或分享片段，或裝"
+"置管理者開啟了自助服務模式（此時上傳的片段會含聲音），否則聲音只會保留在裝置"
+"上。你可以在「設定 → 聲音」中關閉，或拒絕應用程式使用麥克風。為改善偵測而傳送"
+"的影像為靜態圖片，不含聲音。"
+
 #: src/components/pages/PrivacyPage.re.mjs:59
 msgid "The video stays on the device"
 msgstr "影片只留在裝置上"
 
-#: src/components/pages/PrivacyPage.re.mjs:81
+#: src/components/pages/PrivacyPage.re.mjs:87
 msgid ""
 "These images can show the court and the people on it. We use them for one "
 "purpose: to train and check the models that find the ball, the court and the "
@@ -245,7 +265,7 @@ msgstr ""
 "練與檢驗模型所需的期間內保留。我們不會販售、不會提供給其他公司，也不會用於廣"
 "告。"
 
-#: src/components/pages/PrivacyPage.re.mjs:162
+#: src/components/pages/PrivacyPage.re.mjs:168
 msgid ""
 "To have images or an uploaded clip deleted from our servers, or to use any "
 "other right you have over your data where you live (such as access, "
@@ -256,7 +276,7 @@ msgstr ""
 "（例如查閱、更正或反對），請寄信至 {contactEmail}。若為片段，請附上其連結；若"
 "為影像，請大致告知拍攝的時間與地點。"
 
-#: src/components/pages/PrivacyPage.re.mjs:153
+#: src/components/pages/PrivacyPage.re.mjs:159
 msgid "Turn the detection images off at any time in Settings → Privacy."
 msgstr "你隨時可在「設定 → 隱私權」中關閉偵測影像。"
 
@@ -267,11 +287,11 @@ msgid ""
 msgstr ""
 "Pickle Tails 應用程式如何使用相機、有哪些資料離開裝置，以及在什麼時候。"
 
-#: src/components/pages/PrivacyPage.re.mjs:102
+#: src/components/pages/PrivacyPage.re.mjs:108
 msgid "What we do not do"
 msgstr "我們不會做的事"
 
-#: src/components/pages/PrivacyPage.re.mjs:139
+#: src/components/pages/PrivacyPage.re.mjs:145
 msgid ""
 "When the app or a clip page talks to our servers, the servers keep ordinary "
 "request logs (the time, the network address the request came from and what "
@@ -281,7 +301,7 @@ msgstr ""
 "當應用程式或片段網頁與我們的伺服器通訊時，伺服器會短暫保留一般的請求記錄（時"
 "間、請求來源的網路位址及請求內容），以維持服務運作並排查故障。"
 
-#: src/components/pages/PrivacyPage.re.mjs:68
+#: src/components/pages/PrivacyPage.re.mjs:74
 msgid ""
 "When you first open the app, it asks whether you want to help improve its "
 "ball and court detection. You can change your answer at any time in Settings "
@@ -292,6 +312,6 @@ msgstr ""
 "定 → 隱私權」中更改答案。若你同意，應用程式會將兩類靜態影像傳送到我們位於 "
 "{trackerUrl} 的追蹤服務："
 
-#: src/components/pages/PrivacyPage.re.mjs:148
+#: src/components/pages/PrivacyPage.re.mjs:154
 msgid "Your choices and rights"
 msgstr "你的選擇與權利"

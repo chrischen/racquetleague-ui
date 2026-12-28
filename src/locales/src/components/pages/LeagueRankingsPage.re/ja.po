@@ -17,11 +17,19 @@ msgstr ""
 msgid "...load higher rated players"
 msgstr "... より高い評価のプレイヤーを読み込む"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:432
+#: src/components/pages/LeagueRankingsPage.re.mjs:258
+msgid "4 × RPM Diesel"
+msgstr "RPM Diesel × 4"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:262
+msgid "About ￥180,000 in prizes"
+msgstr "賞品総額 約18万円"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:438
 msgid "All"
 msgstr "すべて"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:471
+#: src/components/pages/LeagueRankingsPage.re.mjs:477
 msgid "All Clubs"
 msgstr "すべてのクラブ"
 
@@ -29,12 +37,12 @@ msgstr "すべてのクラブ"
 msgid "All players loaded"
 msgstr "全プレイヤーを読み込みました"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
-#: src/components/pages/LeagueRankingsPage.re.mjs:347
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
+#: src/components/pages/LeagueRankingsPage.re.mjs:353
 msgid "Competitive Doubles"
 msgstr "競技ダブルス"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:346
+#: src/components/pages/LeagueRankingsPage.re.mjs:352
 msgid "Competitive Singles"
 msgstr "競技シングルス"
 
@@ -51,24 +59,29 @@ msgstr "ドラフト"
 msgid "Draft cutoff · Top 8 qualify"
 msgstr "ドラフト締切 · 上位8名が出場資格"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:169
-#: src/components/pages/LeagueRankingsPage.re.mjs:203
-msgid "Draft starts Tuesday, September 15, 2026"
-msgstr "ドラフト開始：2026年9月15日（火）"
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+msgid "Draft starts Sunday, January 31, 2027"
+msgstr "ドラフト開始：2027年1月31日（日）"
 
 #: src/components/organisms/RatingList.re.mjs:724
 msgid "Est. DUPR"
 msgstr "推定DUPR"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:485
+#: src/components/pages/LeagueRankingsPage.re.mjs:491
 msgid "Filter by club"
 msgstr "クラブで絞り込む"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:456
+#: src/components/pages/LeagueRankingsPage.re.mjs:462
 msgid "Filter by gender"
 msgstr "性別で絞り込む"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:376
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+msgid "Jan 31, 2027"
+msgstr "2027年1月31日"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:382
 msgid "Live Standings"
 msgstr "ライブ順位"
 
@@ -80,11 +93,11 @@ msgstr "もっとプレイヤーを読み込む..."
 msgid "Loading next standings"
 msgstr "次の順位を読み込み中"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:541
+#: src/components/pages/LeagueRankingsPage.re.mjs:547
 msgid "Loading rankings..."
 msgstr "ランキングを読み込んでいます..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:437
+#: src/components/pages/LeagueRankingsPage.re.mjs:443
 msgid "Men"
 msgstr "男性"
 
@@ -92,15 +105,11 @@ msgstr "男性"
 msgid "No players found"
 msgstr "プレイヤーが見つかりません"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:257
-msgid "Over ￥200,000 in prizes"
-msgstr "賞金総額￥200,000以上"
-
 #: src/components/organisms/RatingList.re.mjs:716
 msgid "Player"
 msgstr "プレイヤー"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:214
+#: src/components/pages/LeagueRankingsPage.re.mjs:217
 msgid ""
 "Players ranked higher than James Ignatowich can receive up to 28% off RPM "
 "paddles from the RPM official website. For women, top 20 women players can "
@@ -116,11 +125,11 @@ msgstr ""
 "は、いつでもRPMパドルを15%割引で購入できます：rpmpb.com にてコードを使用して"
 "15%オフ："
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:185
+#: src/components/pages/LeagueRankingsPage.re.mjs:188
 msgid "Playoff Draft"
 msgstr "プレーオフドラフト"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:229
+#: src/components/pages/LeagueRankingsPage.re.mjs:232
 msgid "Presented by"
 msgstr "提供："
 
@@ -128,50 +137,47 @@ msgstr "提供："
 msgid "Rating"
 msgstr "評価"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:409
+#: src/components/pages/LeagueRankingsPage.re.mjs:252
+msgid "RPM Diesel paddle"
+msgstr "RPM Diesel パドル"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:415
 msgid "Search players..."
 msgstr "プレイヤーを検索..."
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:166
-#: src/components/pages/LeagueRankingsPage.re.mjs:200
-msgid "Sep 15, 2026"
-msgstr "2026年9月15日"
-
-#: src/components/pages/LeagueRankingsPage.re.mjs:234
-#: src/components/pages/LeagueRankingsPage.re.mjs:239
+#: src/components/pages/LeagueRankingsPage.re.mjs:237
+#: src/components/pages/LeagueRankingsPage.re.mjs:242
 msgid "Sponsor logo"
 msgstr "スポンサーロゴ"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:392
+#: src/components/pages/LeagueRankingsPage.re.mjs:398
 msgid "The official Pkuru.com competitive doubles rankings."
 msgstr "Pkuru.com公式競技ダブルスランキング。"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#: src/components/pages/LeagueRankingsPage.re.mjs:212
 msgid ""
 "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
-"doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
-"widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM Friction "
-"Pro V2 16mm paddle. The winning pair for mens and womens doubles receive the "
-"prize, along with 1 bonus category to be decided for the 5th winner. Only "
-"players who are physically in Japan to receive the prizes are eligible to "
-"win. Any *Rated* event on Pkuru.com can submit rated matches that can "
-"qualify you for the top 8 draft. We reserve the right to disqualify players, "
-"matches, or clubs that are suspected of cheating at our own independent "
-"discretion and without notice. There is no cost to participation and "
-"Pkuru.com does not collect any fee from organizers participating in the "
-"Playoff Draft."
+"doubles teams for the finals. Prize pool: 4 x RPM Diesel paddles, worth "
+"about ￥180,000 in total. The winning pair in men's doubles and the winning "
+"pair in women's doubles each receive 2 paddles. Only players who are "
+"physically in Japan to receive the prizes are eligible to win. Any *Rated* "
+"event on Pkuru.com can submit rated matches that can qualify you for the top "
+"8 draft. We reserve the right to disqualify players, matches, or clubs that "
+"are suspected of cheating at our own independent discretion and without "
+"notice. There is no cost to participation and Pkuru.com does not collect any "
+"fee from organizers participating in the Playoff Draft."
 msgstr ""
-"男女各上位8名が出場資格を獲得し、各ブロックはダブルス4チームに分かれてドラフ"
-"トが行われます。賞品はElla Oh Pink V2ワイドボディパドル×2本、RPM Friction "
-"Pro V2 14mmパドル×2本、RPM Friction Pro V2 16mmパドル×1本です。男女ダブルスの"
-"優勝ペアが賞品を受け取り、5人目の優勝者にはボーナスカテゴリー×1が別途決定され"
-"ます。賞品を受け取るには日本国内にいる必要があります。Pkuru.comの*認定*イベン"
-"トで行われた認定試合は上位8名のドラフト資格として申請できます。不正が疑われる"
-"プレーヤー、試合、またはクラブを独自の判断・予告なしに失格とする権利を留保し"
-"ます。参加費は無料であり、Pkuru.comはプレーオフドラフトに参加する主催者から一"
-"切の手数料を徴収しません。"
+"男子上位8名と女子上位8名が出場権を獲得 — 各ブラケットからドラフトで4組のダブ"
+"ルスチームを編成し決勝を行います。賞品:RPM Dieselパドル4本、総額約18万円相"
+"当。男子ダブルスの優勝ペアと女子ダブルスの優勝ペアが、それぞれパドル2本を獲得"
+"します。賞品を受け取るために日本国内にいるプレーヤーのみ受賞資格があります。"
+"Pkuru.com上の*レーティング付き*イベントであれば、上位8名のドラフト出場資格に"
+"つながるレーティング付きマッチを登録できます。不正が疑われるプレーヤー、マッ"
+"チ、クラブについては、当社の独自の判断により予告なく失格とする権利を留保しま"
+"す。参加は無料で、Pkuru.comはプレーオフ・ドラフトに参加する主催者から一切の手"
+"数料を徴収しません。"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:396
+#: src/components/pages/LeagueRankingsPage.re.mjs:402
 msgid ""
 "To participate, join any event with the trophy icon (competitive rated "
 "events) to receive a rating."
@@ -187,7 +193,7 @@ msgstr "検索条件やフィルターを広げてお試しください。"
 msgid "View my profile"
 msgstr "マイプロフィールを見る"
 
-#: src/components/pages/LeagueRankingsPage.re.mjs:442
+#: src/components/pages/LeagueRankingsPage.re.mjs:448
 msgid "Women"
 msgstr "女性"
 
@@ -198,6 +204,11 @@ msgstr "あなた"
 #: src/components/organisms/RatingList.re.mjs:332
 msgid "Your standing"
 msgstr "あなたの順位"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:172
+#: src/components/pages/LeagueRankingsPage.re.mjs:206
+#~ msgid "Draft starts Tuesday, September 15, 2026"
+#~ msgstr "ドラフト開始：2026年9月15日（火）"
 
 #: src/components/organisms/RatingList.re.mjs:202
 #~ msgid "Female"
@@ -210,6 +221,10 @@ msgstr "あなたの順位"
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:132
 #~ msgid "Official Dallash Flash T-Shirts and Ball Caps"
 #~ msgstr "ダラッシュフラッシュ公式Tシャツ＆ボールキャップ"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:257
+#~ msgid "Over ￥200,000 in prizes"
+#~ msgstr "賞金総額￥200,000以上"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:120
 #~ msgid ""
@@ -227,9 +242,39 @@ msgstr "あなたの順位"
 #~ msgid "Recreational Doubles"
 #~ msgstr "レクリエーショナルダブルス"
 
+#: src/components/pages/LeagueRankingsPage.re.mjs:169
+#: src/components/pages/LeagueRankingsPage.re.mjs:203
+#~ msgid "Sep 15, 2026"
+#~ msgstr "2026年9月15日"
+
 #: src/components/pages/TopPlayerAwardsBanner.re.mjs:93
 #~ msgid "The top 4 men and top 4 women players each earn a prize."
 #~ msgstr "男性上位4名・女性上位4名のプレイヤーがそれぞれ賞品を獲得します。"
+
+#: src/components/pages/LeagueRankingsPage.re.mjs:209
+#~ msgid ""
+#~ "The top 8 men and top 8 women qualify — each bracket is drafted into 4 "
+#~ "doubles teams for the finals. Prize pool includes 2 x Ella Oh Pink V2 "
+#~ "widebody paddles, 2 x RPM Friction Pro V2 14mm paddles, and 1 x RPM "
+#~ "Friction Pro V2 16mm paddle. The winning pair for mens and womens doubles "
+#~ "receive the prize, along with 1 bonus category to be decided for the 5th "
+#~ "winner. Only players who are physically in Japan to receive the prizes "
+#~ "are eligible to win. Any *Rated* event on Pkuru.com can submit rated "
+#~ "matches that can qualify you for the top 8 draft. We reserve the right to "
+#~ "disqualify players, matches, or clubs that are suspected of cheating at "
+#~ "our own independent discretion and without notice. There is no cost to "
+#~ "participation and Pkuru.com does not collect any fee from organizers "
+#~ "participating in the Playoff Draft."
+#~ msgstr ""
+#~ "男女各上位8名が出場資格を獲得し、各ブロックはダブルス4チームに分かれてドラ"
+#~ "フトが行われます。賞品はElla Oh Pink V2ワイドボディパドル×2本、RPM "
+#~ "Friction Pro V2 14mmパドル×2本、RPM Friction Pro V2 16mmパドル×1本です。男"
+#~ "女ダブルスの優勝ペアが賞品を受け取り、5人目の優勝者にはボーナスカテゴリー"
+#~ "×1が別途決定されます。賞品を受け取るには日本国内にいる必要があります。"
+#~ "Pkuru.comの*認定*イベントで行われた認定試合は上位8名のドラフト資格として申"
+#~ "請できます。不正が疑われるプレーヤー、試合、またはクラブを独自の判断・予告"
+#~ "なしに失格とする権利を留保します。参加費は無料であり、Pkuru.comはプレーオ"
+#~ "フドラフトに参加する主催者から一切の手数料を徴収しません。"
 
 #: src/components/pages/LeagueRankingsPage.re.mjs:63
 #~ msgid "To participate, please join the badminton events here:"

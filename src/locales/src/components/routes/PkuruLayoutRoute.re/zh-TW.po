@@ -282,10 +282,6 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "參加者報名時會儲存卡片，不會自動扣款。"
 
-#: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr "空閒時間"
-
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "等待批准"
@@ -376,7 +372,7 @@ msgid "club-name"
 msgstr "俱樂部名稱"
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr "俱樂部"
 
@@ -410,6 +406,10 @@ msgstr "無法儲存該位置"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "找不到 \\\"{address}\\\"。請選擇場地："
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "場地"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -493,8 +493,8 @@ msgstr "描述："
 msgid "Discard"
 msgstr "捨棄"
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr "探索"
 
@@ -757,7 +757,7 @@ msgstr "保留目前地點"
 msgid "Korea Time"
 msgstr "韓國時間"
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr "排行榜"
 
@@ -783,8 +783,8 @@ msgstr "正在載入對話記錄..."
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr "載入中..."
 
@@ -815,13 +815,17 @@ msgstr "地點："
 msgid "login with Line"
 msgstr "使用 Line 登入"
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr "地圖"
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr "地圖檢視"
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "配對"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -844,11 +848,11 @@ msgid "My events"
 msgstr "我的活動"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr "我的活動"
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr "新建"
 
@@ -856,7 +860,7 @@ msgstr "新建"
 msgid "New Comment"
 msgstr "新留言"
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr "新增活動"
 
@@ -907,7 +911,7 @@ msgstr "通知"
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr "通知"
 
@@ -960,7 +964,7 @@ msgid "Private event"
 msgstr "私人活動"
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr "個人資料"
 
@@ -1235,6 +1239,10 @@ msgstr "你可以在轉寄的郵件中附上其他活動細節，例如等級、
 #~ "參加者報名時會儲存卡片，事前不會扣款或預授權。你可以隨時從報名名單向單一參"
 #~ "加者或所有人收費，款項會進入你的 Stripe 帳戶。"
 
+#: src/components/pages/PkuruLayout.re.mjs:254
+#~ msgid "Availability"
+#~ msgstr "空閒時間"
+
 #: src/components/molecules/LevelPicker.re.mjs:27
 #~ msgid "Beginner"
 #~ msgstr "初學者"
@@ -1262,6 +1270,12 @@ msgstr "你可以在轉寄的郵件中附上其他活動細節，例如等級、
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr "完善您的球員個人資料"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr "請先完成個人檔案，再儲存時段以尋找有球友與主辦人的球場。"
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid ""

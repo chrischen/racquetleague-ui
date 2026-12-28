@@ -485,8 +485,11 @@ msgstr "플레이어 프로필을 완성하세요"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr ""
+"시간을 저장해 플레이어와 호스트가 있는 코트를 찾으려면 먼저 프로필을 완성하세"
+"요."
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
 msgid "Computed rating"
@@ -2276,6 +2279,11 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "프로필 완성하기"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
 
 #: src/components/pages/PkEventPage.re.mjs:410
 #~ msgid "Dallas Flash"

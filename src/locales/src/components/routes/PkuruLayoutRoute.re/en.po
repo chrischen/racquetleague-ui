@@ -327,8 +327,8 @@ msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr ""
 
 #: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr ""
+#~ msgid "Availability"
+#~ msgstr ""
 
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
@@ -440,7 +440,7 @@ msgid "club-name"
 msgstr ""
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr ""
 
@@ -456,6 +456,10 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr ""
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid "Complete your profile before saving times to find courts with players and hosts."
+#~ msgstr "Complete your profile before saving times to find courts with players and hosts."
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid "Complete your profile before sharing availability with players and hosts."
@@ -517,6 +521,10 @@ msgstr ""
 #: src/components/organisms/CreateEventsButton.re.mjs:393
 #~ msgid "Couldn't find this location — pick it:"
 #~ msgstr ""
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "Courts"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -632,8 +640,8 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr ""
 
@@ -1012,7 +1020,7 @@ msgstr ""
 msgid "Korea Time"
 msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr ""
 
@@ -1042,8 +1050,8 @@ msgstr ""
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr ""
 
@@ -1082,11 +1090,11 @@ msgstr ""
 #~ msgid "Male"
 #~ msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr ""
 
@@ -1097,6 +1105,10 @@ msgstr ""
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:81
 #~ msgid "Match my time"
 #~ msgstr ""
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "Matchmaking"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -1135,11 +1147,11 @@ msgid "My events"
 msgstr ""
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr ""
 
@@ -1147,7 +1159,7 @@ msgstr ""
 msgid "New Comment"
 msgstr ""
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr ""
 
@@ -1206,7 +1218,7 @@ msgstr ""
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr ""
 
@@ -1271,7 +1283,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr ""
 

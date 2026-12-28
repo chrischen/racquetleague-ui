@@ -289,10 +289,6 @@ msgstr ""
 msgid "Attendees save a card when they RSVP. Nothing is charged automatically."
 msgstr "Người tham gia lưu thẻ khi RSVP. Không có khoản nào bị trừ tự động."
 
-#: src/components/pages/PkuruLayout.re.mjs:254
-msgid "Availability"
-msgstr "Lịch rảnh"
-
 #: src/components/organisms/AIAssistantEmbed.re.mjs:462
 msgid "Awaiting approval"
 msgstr "Đang chờ phê duyệt"
@@ -383,7 +379,7 @@ msgid "club-name"
 msgstr "ten-clb"
 
 #: src/components/organisms/NavViewer.re.mjs:65
-#: src/components/pages/PkuruLayout.re.mjs:300
+#: src/components/pages/PkuruLayout.re.mjs:317
 msgid "Clubs"
 msgstr "Câu lạc bộ"
 
@@ -417,6 +413,10 @@ msgstr "Không thể lưu vị trí đó"
 #: src/components/organisms/CreateLocationEventForm.re.mjs:905
 msgid "Couldn't find \\\"{address}\\\". Choose the venue:"
 msgstr "Không tìm thấy \\\"{address}\\\". Hãy chọn địa điểm:"
+
+#: src/components/pages/PkuruLayout.re.mjs:271
+msgid "Courts"
+msgstr "Sân"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1841
 msgid "Create {0}"
@@ -500,8 +500,8 @@ msgstr "Mô tả:"
 msgid "Discard"
 msgstr "Hủy bỏ"
 
-#: src/components/pages/PkuruLayout.re.mjs:290
-#: src/components/pages/PkuruLayout.re.mjs:655
+#: src/components/pages/PkuruLayout.re.mjs:307
+#: src/components/pages/PkuruLayout.re.mjs:673
 msgid "Discover"
 msgstr "Khám phá"
 
@@ -770,7 +770,7 @@ msgstr "Giữ địa điểm hiện tại"
 msgid "Korea Time"
 msgstr "Giờ Hàn Quốc"
 
-#: src/components/pages/PkuruLayout.re.mjs:311
+#: src/components/pages/PkuruLayout.re.mjs:329
 msgid "Leaderboard"
 msgstr "Bảng xếp hạng"
 
@@ -796,8 +796,8 @@ msgstr "Đang tải lịch sử hội thoại..."
 
 #: src/components/organisms/CreateEventModal.re.mjs:74
 #: src/components/pages/PkuruSidebarClubs.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:1013
-#: src/components/pages/PkuruLayout.re.mjs:1085
+#: src/components/pages/PkuruLayout.re.mjs:1031
+#: src/components/pages/PkuruLayout.re.mjs:1103
 msgid "Loading..."
 msgstr "Đang tải..."
 
@@ -828,13 +828,17 @@ msgstr "Địa điểm:"
 msgid "login with Line"
 msgstr "đăng nhập bằng Line"
 
-#: src/components/pages/PkuruLayout.re.mjs:665
+#: src/components/pages/PkuruLayout.re.mjs:683
 msgid "Map"
 msgstr "Bản đồ"
 
-#: src/components/pages/PkuruLayout.re.mjs:321
+#: src/components/pages/PkuruLayout.re.mjs:339
 msgid "Map view"
 msgstr "Xem bản đồ"
+
+#: src/components/pages/PkuruLayout.re.mjs:255
+msgid "Matchmaking"
+msgstr "Ghép trận"
 
 #: src/components/organisms/CreateLocationEventForm.re.mjs:1461
 msgid "Max players"
@@ -857,11 +861,11 @@ msgid "My events"
 msgstr "Sự kiện của tôi"
 
 #: src/components/organisms/NewPlanChooserModal.re.mjs:354
-#: src/components/pages/PkuruLayout.re.mjs:694
+#: src/components/pages/PkuruLayout.re.mjs:712
 msgid "My Events"
 msgstr "Sự kiện của tôi"
 
-#: src/components/pages/PkuruLayout.re.mjs:679
+#: src/components/pages/PkuruLayout.re.mjs:697
 msgid "New"
 msgstr "Mới"
 
@@ -869,7 +873,7 @@ msgstr "Mới"
 msgid "New Comment"
 msgstr "Bình luận mới"
 
-#: src/components/pages/PkuruLayout.re.mjs:495
+#: src/components/pages/PkuruLayout.re.mjs:513
 msgid "New event"
 msgstr "Sự kiện mới"
 
@@ -920,7 +924,7 @@ msgstr "Thông báo"
 
 #: src/components/molecules/NotificationsPreview.re.mjs:125
 #: src/components/pages/PkuruLayout.re.mjs:192
-#: src/components/pages/PkuruLayout.re.mjs:529
+#: src/components/pages/PkuruLayout.re.mjs:547
 msgid "Notifications"
 msgstr "Thông báo"
 
@@ -973,7 +977,7 @@ msgid "Private event"
 msgstr "Sự kiện riêng tư"
 
 #: src/components/pages/PkuruLayout.re.mjs:203
-#: src/components/pages/PkuruLayout.re.mjs:704
+#: src/components/pages/PkuruLayout.re.mjs:722
 msgid "Profile"
 msgstr "Hồ sơ"
 
@@ -1258,6 +1262,10 @@ msgstr ""
 #~ "trước. Từ danh sách RSVP, bạn có thể thu tiền một người hoặc tất cả bất "
 #~ "cứ lúc nào, và tiền sẽ vào tài khoản Stripe của bạn."
 
+#: src/components/pages/PkuruLayout.re.mjs:254
+#~ msgid "Availability"
+#~ msgstr "Lịch rảnh"
+
 #: src/components/molecules/LevelPicker.re.mjs:27
 #~ msgid "Beginner"
 #~ msgstr "Người mới bắt đầu"
@@ -1285,6 +1293,14 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:449
 #~ msgid "Complete your player profile"
 #~ msgstr "Hoàn thiện hồ sơ cầu thủ của bạn"
+
+#: src/components/organisms/ProfileModal.re.mjs:
+#~ msgid ""
+#~ "Complete your profile before saving times to find courts with players and "
+#~ "hosts."
+#~ msgstr ""
+#~ "Hoàn tất hồ sơ trước khi lưu khung giờ để tìm sân có người chơi và chủ "
+#~ "sân."
 
 #: src/components/organisms/ProfileModal.re.mjs:311
 #~ msgid ""

@@ -25,13 +25,13 @@ msgstr "· {0} 대기 중"
 msgid "· +{0} waitlist"
 msgstr "· +{0} 대기자"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:497
-#: src/components/molecules/PlayIntentRow.re.mjs:635
+#: src/components/molecules/PlayIntentRow.re.mjs:594
+#: src/components/molecules/PlayIntentRow.re.mjs:732
 msgid "· peak {0}–{1}"
 msgstr "· 피크 {0}–{1}"
 
-#: src/components/organisms/PkEventRow.re.mjs:736
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:759
+#: src/components/organisms/PkEventRow.re.mjs:846
 msgid "[missing title]"
 msgstr "[제목 없음]"
 
@@ -41,9 +41,9 @@ msgstr "[제목 없음]"
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:219
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:516
 #: src/components/organisms/CourtPseudoEventGroup.re.mjs:61
-#: src/components/molecules/PlayIntentRow.re.mjs:320
-#: src/components/molecules/PlayIntentRow.re.mjs:493
-#: src/components/organisms/PkEventsList.re.mjs:243
+#: src/components/molecules/PlayIntentRow.re.mjs:353
+#: src/components/molecules/PlayIntentRow.re.mjs:590
+#: src/components/organisms/PkEventsList.re.mjs:235
 msgid "{0, plural, one {{1}} other {{2}}}"
 msgstr "{0, plural, one {{1}} other {{2}}}"
 
@@ -71,7 +71,7 @@ msgstr "연속 {0}개 공석"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:98
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:164
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:212
-#: src/components/molecules/PlayIntentRow.re.mjs:345
+#: src/components/molecules/PlayIntentRow.re.mjs:378
 msgid "{0} court"
 msgstr "{0}코트"
 
@@ -87,7 +87,7 @@ msgstr "코트 예약 {0}건"
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:99
 #: src/components/molecules/CourtAvailabilityBandOverlay.re.mjs:165
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:213
-#: src/components/molecules/PlayIntentRow.re.mjs:346
+#: src/components/molecules/PlayIntentRow.re.mjs:379
 msgid "{0} courts"
 msgstr "{0}코트"
 
@@ -95,11 +95,11 @@ msgstr "{0}코트"
 msgid "{0} courts available"
 msgstr "{0}개 코트 이용 가능"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:321
+#: src/components/molecules/PlayIntentRow.re.mjs:354
 msgid "{0} event"
 msgstr "{0}개 이벤트"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:322
+#: src/components/molecules/PlayIntentRow.re.mjs:355
 msgid "{0} events"
 msgstr "{0}개 이벤트"
 
@@ -131,42 +131,58 @@ msgstr "이 슬롯에 {0}명의 다른 플레이어가 가능합니다"
 msgid "{0} other players available in this slot"
 msgstr "이 슬롯에 {0}명의 다른 플레이어가 가능합니다"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:495
+#: src/components/molecules/PlayIntentRow.re.mjs:592
 msgid "{0} people"
 msgstr "{0}명"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:633
+#: src/components/molecules/PlayIntentRow.re.mjs:730
 msgid "{0} people want to play"
 msgstr "{0}명이 플레이를 원합니다"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:494
+#: src/components/molecules/PlayIntentRow.re.mjs:591
 msgid "{0} person"
 msgstr "{0}명"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:632
+#: src/components/molecules/PlayIntentRow.re.mjs:729
 msgid "{0} person wants to play"
 msgstr "{0}명이 플레이를 원합니다"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:220
-#: src/components/molecules/PlayIntentRow.re.mjs:333
+#: src/components/molecules/PlayIntentRow.re.mjs:366
 msgid "{0} player"
 msgstr "{0}명"
 
+#: src/components/molecules/PlayIntentRow.re.mjs:449
+msgid "{0} player is in the play queue at {name}"
+msgstr "{name}의 대기열에 {0}명이 있습니다"
+
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:221
-#: src/components/molecules/PlayIntentRow.re.mjs:334
+#: src/components/molecules/PlayIntentRow.re.mjs:367
 msgid "{0} players"
 msgstr "{0}명"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:450
+msgid "{0} players are in the play queue at {name}"
+msgstr "{name}의 대기열에 {0}명이 있습니다"
 
 #: src/components/organisms/PkRSVPSection.re.mjs:820
 msgid "{0} refused"
 msgstr "{0}건 거절됨"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:344
+#: src/components/molecules/PlayIntentRow.re.mjs:377
 msgid "{availableCourtCount, plural, one {{0}} other {{1}}}"
 msgstr "{availableCourtCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:332
-#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:448
+msgid "{count, plural, one {{0}} other {{1}}}"
+msgstr "{count, plural, one {{0}} other {{1}}}"
+
+#: src/components/shared/EventsListView.re.mjs:34
+msgid "{courtSlots, plural, one {{0}} other {{1}}}"
+msgstr "{courtSlots, plural, one {{0}} other {{1}}}"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:365
+#: src/components/molecules/PlayIntentRow.re.mjs:728
 msgid "{demandCount, plural, one {{0}} other {{1}}}"
 msgstr "{demandCount, plural, one {{0}} other {{1}}}"
 
@@ -238,11 +254,19 @@ msgstr "대기열 {position}번"
 msgid "{slotCount, plural, one {{0}} other {{1}}}"
 msgstr "{slotCount, plural, one {{0}} other {{1}}}"
 
-#: src/components/shared/EventsListView.re.mjs:138
+#: src/components/shared/EventsListView.re.mjs:35
+msgid "{slotCount} court slot"
+msgstr "코트 시간대 {slotCount}개"
+
+#: src/components/shared/EventsListView.re.mjs:36
+msgid "{slotCount} court slots"
+msgstr "코트 시간대 {slotCount}개"
+
+#: src/components/shared/EventsListView.re.mjs:182
 msgid "{totalEvents, plural, one {{0}} other {{1}}}"
 msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 
-#: src/components/shared/EventsListView.re.mjs:173
+#: src/components/shared/EventsListView.re.mjs:217
 msgid "← previous"
 msgstr "← 이전"
 
@@ -303,7 +327,7 @@ msgstr "고급"
 msgid "Advanced players"
 msgstr "상급자"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:261
+#: src/components/molecules/PlayIntentRow.re.mjs:263
 msgid "Afternoon"
 msgstr "오후"
 
@@ -329,7 +353,7 @@ msgstr "모든 레벨"
 msgid "Anything members should know: what to bring, who it's for…"
 msgstr "회원이 알아야 할 내용: 준비물, 참가 대상 등…"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:249
+#: src/components/molecules/PlayIntentRow.re.mjs:251
 msgid "Anytime"
 msgstr "언제든지"
 
@@ -465,7 +489,7 @@ msgstr "다시 알릴 수 있는 시간:"
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
 #: src/components/organisms/DuprConnectCard.re.mjs:489
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
-#: src/components/molecules/PlayIntentRow.re.mjs:392
+#: src/components/molecules/PlayIntentRow.re.mjs:489
 msgid "Cancel"
 msgstr "취소"
 
@@ -481,7 +505,7 @@ msgstr "이벤트 취소"
 msgid "Cancel invite"
 msgstr "초대 취소"
 
-#: src/components/organisms/PkEventRow.re.mjs:740
+#: src/components/organisms/PkEventRow.re.mjs:763
 msgid "Canceled"
 msgstr "취소됨"
 
@@ -536,7 +560,9 @@ msgstr ""
 msgid "Change"
 msgstr "변경"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:659
+#: src/components/molecules/PlayIntentRow.re.mjs:280
+#: src/components/molecules/PlayIntentRow.re.mjs:282
+#: src/components/molecules/PlayIntentRow.re.mjs:756
 msgid "Change times"
 msgstr "시간 변경"
 
@@ -640,8 +666,11 @@ msgstr "플레이어 프로필을 완성하세요"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr ""
+"시간을 저장해 플레이어와 호스트가 있는 코트를 찾으려면 먼저 프로필을 완성하세"
+"요."
 
 #: src/components/organisms/PlayerInviteSwipeDeck.re.mjs:374
 msgid "Computed rating"
@@ -705,8 +734,10 @@ msgstr "DUPR에 연결할 수 없습니다. 잠시 후 다시 시도해 주세�
 
 #: src/components/molecules/EventBookings.re.mjs:102
 #: src/components/organisms/PkRSVPSection.re.mjs:1484
-#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:181
+#: src/components/molecules/PlayIntentRow.re.mjs:432
+#: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 #: src/components/organisms/PkEventsDayFeed.re.mjs:27
+#: src/components/organisms/PkEventsList.re.mjs:222
 msgid "Court"
 msgstr "코트"
 
@@ -736,7 +767,7 @@ msgstr "코트"
 msgid "Courts available"
 msgstr "이용 가능한 코트"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:472
+#: src/components/molecules/PlayIntentRow.re.mjs:569
 msgid "Courts covering your complete time"
 msgstr "전체 시간을 커버하는 코트"
 
@@ -760,7 +791,7 @@ msgstr "현재 위치는 이 브라우저에서 지원되지 않습니다."
 msgid "Date to be confirmed"
 msgstr "날짜 미정"
 
-#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/PkEventRow.re.mjs:635
 #: src/components/organisms/EventStickyFooter.re.mjs:834
 msgid "Decline"
 msgstr "거절"
@@ -998,12 +1029,12 @@ msgstr "대기 중인 요청 평가 중…"
 msgid "even"
 msgstr "균등"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:267
+#: src/components/molecules/PlayIntentRow.re.mjs:269
 msgid "Evening"
 msgstr "저녁"
 
-#: src/components/shared/EventsListView.re.mjs:139
-#: src/components/organisms/PkEventsList.re.mjs:246
+#: src/components/shared/EventsListView.re.mjs:183
+#: src/components/organisms/PkEventsList.re.mjs:238
 msgid "event"
 msgstr "이벤트"
 
@@ -1036,8 +1067,8 @@ msgstr "이벤트 제목"
 msgid "Event updated"
 msgstr "이벤트가 업데이트되었습니다"
 
-#: src/components/shared/EventsListView.re.mjs:140
-#: src/components/organisms/PkEventsList.re.mjs:247
+#: src/components/shared/EventsListView.re.mjs:184
+#: src/components/organisms/PkEventsList.re.mjs:239
 msgid "events"
 msgstr "이벤트"
 
@@ -1059,7 +1090,7 @@ msgstr "외부 이벤트"
 msgid "Female"
 msgstr "여성"
 
-#: src/components/shared/EventsListView.re.mjs:114
+#: src/components/shared/EventsListView.re.mjs:158
 msgid "Filtered by date"
 msgstr "날짜별 필터"
 
@@ -1068,11 +1099,12 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "이벤트 업데이트 및 알림용입니다. 확인 링크를 이메일로 보내 드립니다."
 
+#: src/components/organisms/PkEventRow.re.mjs:459
 #: src/components/pages/PkEventPage.re.mjs:499
 msgid "Free"
 msgstr "무료"
 
-#: src/components/organisms/PkEventsList.re.mjs:458
+#: src/components/organisms/PkEventsList.re.mjs:447
 msgid "Friday"
 msgstr "금요일"
 
@@ -1105,11 +1137,11 @@ msgstr "슬롯 숨기기"
 msgid "Highly skilled players"
 msgstr "고급 플레이어"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Host an event at this time"
 msgstr "이 시간에 이벤트 주최하기"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:555
+#: src/components/molecules/PlayIntentRow.re.mjs:652
 msgid "Host event"
 msgstr "이벤트 주최"
 
@@ -1189,13 +1221,17 @@ msgstr ""
 "지금은 저장만 되고 결제되지 않으며, 행사 종료 후 주최자가 참가비를 청구합니"
 "다."
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Join"
 msgstr "참가"
 
 #: src/components/organisms/EventStickyFooter.re.mjs:270
 msgid "Join on {externalSource2}"
 msgstr "{externalSource2}에서 참가"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:435
+msgid "Join the queue"
+msgstr "대기열 참여"
 
 #: src/components/organisms/PkEventMessages.re.mjs:338
 msgid "Join this event to take part in the chat"
@@ -1253,11 +1289,11 @@ msgstr "지난 라운드"
 msgid "Last synced"
 msgstr "마지막 동기화"
 
-#: src/components/organisms/PkEventRow.re.mjs:614
+#: src/components/organisms/PkEventRow.re.mjs:636
 msgid "Leave"
 msgstr "나가기"
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/PkEventRow.re.mjs:1032
 #: src/components/organisms/EventStickyFooter.re.mjs:743
 #: src/components/organisms/EventStickyFooter.re.mjs:892
 msgid "Leave event"
@@ -1370,7 +1406,7 @@ msgid "Male"
 msgstr "남성"
 
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:376
-#: src/components/molecules/PlayIntentRow.re.mjs:578
+#: src/components/molecules/PlayIntentRow.re.mjs:675
 msgid "Mark available"
 msgstr "가능 표시"
 
@@ -1430,15 +1466,15 @@ msgstr "혼합"
 msgid "Mixed doubles: two men and two women."
 msgstr "혼합 복식: 남자 2명과 여자 2명."
 
-#: src/components/organisms/PkEventsList.re.mjs:446
+#: src/components/organisms/PkEventsList.re.mjs:435
 msgid "Monday"
 msgstr "월요일"
 
-#: src/components/shared/EventsListView.re.mjs:196
+#: src/components/shared/EventsListView.re.mjs:236
 msgid "more →"
 msgstr "더 보기 →"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:255
+#: src/components/molecules/PlayIntentRow.re.mjs:257
 msgid "Morning"
 msgstr "오전"
 
@@ -1455,7 +1491,7 @@ msgstr "내 근처"
 msgid "Near me · {radius} km"
 msgstr "내 근처 · {radius}km"
 
-#: src/components/organisms/PkEventsList.re.mjs:467
+#: src/components/organisms/PkEventsList.re.mjs:456
 msgid "Next {dayName}"
 msgstr "다음 {dayName}"
 
@@ -1467,7 +1503,7 @@ msgstr "아직 활동이 없습니다"
 msgid "No court at {venue} covers the full event window."
 msgstr "{venue}에는 전체 이벤트 시간을 커버하는 코트가 없습니다."
 
-#: src/components/molecules/PlayIntentRow.re.mjs:480
+#: src/components/molecules/PlayIntentRow.re.mjs:577
 msgid "No court is currently available for an entire selected window."
 msgstr "현재 선택한 전체 시간대에 이용 가능한 코트가 없습니다."
 
@@ -1598,7 +1634,7 @@ msgstr "{0}에서 열기"
 msgid "Open spots"
 msgstr "빈 자리"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:352
+#: src/components/molecules/PlayIntentRow.re.mjs:385
 msgid "Open the {dayWord} timeline to edit your availability"
 msgstr "{dayWord} 타임라인을 열어 가용성을 편집하세요"
 
@@ -1650,9 +1686,13 @@ msgstr "대기 중 · {0}"
 msgid "Pending approval"
 msgstr "승인 대기 중"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:558
+#: src/components/molecules/PlayIntentRow.re.mjs:655
 msgid "Pick one time window to host an event"
 msgstr "이벤트를 주최할 시간대를 선택하세요"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:308
+msgid "Pick time"
+msgstr "시간 선택"
 
 #: src/components/molecules/RatingSourceChip.re.mjs:25
 msgid "pkuru"
@@ -1666,25 +1706,9 @@ msgstr "pkuru가 Picklr에서 자리를 수락했습니다."
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
 
-#: src/components/organisms/PkEventsList.re.mjs:469
-msgid "Play {dayName}"
-msgstr "{dayName}에 경기"
-
-#: src/components/organisms/PkEventsList.re.mjs:469
-msgid "Play next {dayName}"
-msgstr "다음 {dayName}에 경기"
-
 #: src/components/atoms/EventTag.re.mjs:113
 msgid "Play queue"
 msgstr "플레이 대기열"
-
-#: src/components/molecules/PlayIntentRow.re.mjs:278
-msgid "Play today"
-msgstr "오늘 플레이"
-
-#: src/components/organisms/PkEventsList.re.mjs:433
-msgid "Play tomorrow"
-msgstr "내일 경기"
 
 #: src/components/organisms/PkEventRow.re.mjs:166
 #: src/components/organisms/PkEventRow.re.mjs:237
@@ -1770,7 +1794,7 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 플레이입니다."
 
-#: src/components/shared/EventsListView.re.mjs:153
+#: src/components/shared/EventsListView.re.mjs:197
 msgid "Refresh"
 msgstr "새로 고침"
 
@@ -1780,7 +1804,7 @@ msgstr "이벤트 세부 정보 새로 고침"
 
 #: src/components/shared/PullToRefresh.re.mjs:243
 #: src/components/pages/PkEventPage.re.mjs:1449
-#: src/components/shared/EventsListView.re.mjs:153
+#: src/components/shared/EventsListView.re.mjs:197
 msgid "Refreshing…"
 msgstr "새로 고침 중…"
 
@@ -1804,8 +1828,10 @@ msgstr "놓아서 새로 고침"
 msgid "Remove"
 msgstr "제거"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:534
-#: src/components/molecules/PlayIntentRow.re.mjs:669
+#: src/components/molecules/PlayIntentRow.re.mjs:292
+#: src/components/molecules/PlayIntentRow.re.mjs:294
+#: src/components/molecules/PlayIntentRow.re.mjs:631
+#: src/components/molecules/PlayIntentRow.re.mjs:766
 msgid "Remove all"
 msgstr "모두 삭제"
 
@@ -1886,7 +1912,7 @@ msgstr "지금 스마트 RSVP 실행"
 msgid "Same as your last invite. Write this one for them."
 msgstr "지난 초대와 동일합니다. 이번엔 새로 작성해 보세요."
 
-#: src/components/organisms/PkEventsList.re.mjs:461
+#: src/components/organisms/PkEventsList.re.mjs:450
 msgid "Saturday"
 msgstr "토요일"
 
@@ -1967,7 +1993,7 @@ msgstr "전송 중…"
 msgid "sent"
 msgstr "전송됨"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:312
+#: src/components/molecules/PlayIntentRow.re.mjs:345
 msgid "Set your time"
 msgstr "시간을 설정하세요"
 
@@ -1987,7 +2013,7 @@ msgstr ""
 "주최자나 다른 플레이어들이 초대 이유를 알 수 있도록 자신에 대해 간략히 소개해"
 "주세요."
 
-#: src/components/organisms/PkEventsList.re.mjs:323
+#: src/components/organisms/PkEventsList.re.mjs:313
 msgid "Show {0} more"
 msgstr "{0}개 더 보기"
 
@@ -2049,7 +2075,7 @@ msgstr "스마트 대기자 명단"
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 
-#: src/components/shared/EventsListView.re.mjs:141
+#: src/components/shared/EventsListView.re.mjs:185
 msgid "SORTED BY START TIME"
 msgstr "시작 시간 순 정렬"
 
@@ -2065,7 +2091,7 @@ msgstr ""
 "Stripe를 불러오지 못했습니다. 연결 상태를 확인하거나 콘텐츠 차단 기능을 끈 "
 "후 다시 시도하세요."
 
-#: src/components/organisms/PkEventsList.re.mjs:443
+#: src/components/organisms/PkEventsList.re.mjs:432
 msgid "Sunday"
 msgstr "일요일"
 
@@ -2218,7 +2244,7 @@ msgstr "결제를 확인할 수 없습니다"
 msgid "The session started before a spot opened."
 msgstr "자리가 나기 전에 세션이 시작되었습니다."
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/PkEventRow.re.mjs:1033
 #: src/components/organisms/EventStickyFooter.re.mjs:893
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
@@ -2349,7 +2375,7 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "이 경기에 잘 맞으실 것 같아요."
 
-#: src/components/organisms/PkEventsList.re.mjs:455
+#: src/components/organisms/PkEventsList.re.mjs:444
 msgid "Thursday"
 msgstr "목요일"
 
@@ -2357,8 +2383,8 @@ msgstr "목요일"
 msgid "to {0}"
 msgstr "{0}까지"
 
-#: src/components/shared/EventsListView.re.mjs:84
-#: src/components/organisms/PkEventsList.re.mjs:423
+#: src/components/shared/EventsListView.re.mjs:128
+#: src/components/organisms/PkEventsList.re.mjs:415
 msgid "Today"
 msgstr "오늘"
 
@@ -2366,8 +2392,8 @@ msgstr "오늘"
 msgid "Tokyo"
 msgstr "도쿄"
 
-#: src/components/shared/EventsListView.re.mjs:88
-#: src/components/organisms/PkEventsList.re.mjs:430
+#: src/components/shared/EventsListView.re.mjs:132
+#: src/components/organisms/PkEventsList.re.mjs:421
 msgid "Tomorrow"
 msgstr "내일"
 
@@ -2375,6 +2401,7 @@ msgstr "내일"
 msgid "TOP 6 AVG"
 msgstr "상위6평균"
 
+#: src/components/organisms/PkEventRow.re.mjs:335
 #: src/components/organisms/PkRSVPSection.re.mjs:1017
 msgid "Top court DUPR"
 msgstr "최고 코트 DUPR"
@@ -2383,7 +2410,7 @@ msgstr "최고 코트 DUPR"
 msgid "Try again"
 msgstr "다시 시도"
 
-#: src/components/organisms/PkEventsList.re.mjs:449
+#: src/components/organisms/PkEventsList.re.mjs:438
 msgid "Tuesday"
 msgstr "화요일"
 
@@ -2495,7 +2522,7 @@ msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 msgid "Waiting for your bank…"
 msgstr "은행 응답 대기 중…"
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Waitlist"
 msgstr "대기자 명단"
 
@@ -2527,15 +2554,15 @@ msgstr "이 이벤트에 참가하기 전에 몇 가지 정보가 필요합니�
 msgid "We're short a player — can you make it?"
 msgstr "한 명이 부족해요 — 와주실 수 있나요?"
 
-#: src/components/organisms/PkEventsList.re.mjs:452
+#: src/components/organisms/PkEventsList.re.mjs:441
 msgid "Wednesday"
 msgstr "수요일"
 
-#: src/components/shared/EventsListView.re.mjs:92
+#: src/components/shared/EventsListView.re.mjs:136
 msgid "Weekend"
 msgstr "주말"
 
-#: src/components/molecules/PlayIntentRow.re.mjs:384
+#: src/components/molecules/PlayIntentRow.re.mjs:481
 msgid "When can you play {dayWord}?"
 msgstr "{dayWord}에 언제 플레이할 수 있나요?"
 
@@ -2577,7 +2604,7 @@ msgstr "여자 복식."
 msgid "Would be admitted"
 msgstr "수락 예정"
 
-#: src/components/organisms/PkEventsList.re.mjs:466
+#: src/components/organisms/PkEventsList.re.mjs:455
 msgid "Yesterday"
 msgstr "어제"
 
@@ -2589,7 +2616,7 @@ msgstr ""
 "DUPR 데이터 공유를 거부하여 아무것도 연결되지 않았습니다. 다시 로그인한 후 "
 "'승인'을 선택하여 연결하세요."
 
-#: src/components/molecules/PlayIntentRow.re.mjs:613
+#: src/components/molecules/PlayIntentRow.re.mjs:710
 msgid "You want to play {dayWord}"
 msgstr "{dayWord}에 플레이를 원합니다"
 
@@ -2848,6 +2875,11 @@ msgstr ""
 #~ msgid "Complete your profile"
 #~ msgstr "프로필 완성하기"
 
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
+
 #: src/components/molecules/CourtAvailabilityGroups.re.mjs:149
 #~ msgid "Continuous availability"
 #~ msgstr "연속 이용 가능"
@@ -2985,6 +3017,22 @@ msgstr ""
 #: src/components/organisms/CourtPseudoEventRow.re.mjs:297
 #~ msgid "Plan this time"
 #~ msgstr "이 시간 계획하기"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play {dayName}"
+#~ msgstr "{dayName}에 경기"
+
+#: src/components/organisms/PkEventsList.re.mjs:455
+#~ msgid "Play next {dayName}"
+#~ msgstr "다음 {dayName}에 경기"
+
+#: src/components/molecules/PlayIntentRow.re.mjs:278
+#~ msgid "Play today"
+#~ msgstr "오늘 플레이"
+
+#: src/components/organisms/PkEventsList.re.mjs:419
+#~ msgid "Play tomorrow"
+#~ msgstr "내일 경기"
 
 #: src/components/molecules/SkillDistributionChart.re.mjs:153
 #~ msgid ""

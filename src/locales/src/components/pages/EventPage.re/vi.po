@@ -181,10 +181,10 @@ msgstr "Hoàn thiện hồ sơ cầu thủ của bạn"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
 msgstr ""
-"Hoàn thiện hồ sơ của bạn trước khi chia sẻ lịch rảnh với người chơi và người "
-"tổ chức."
+"Hoàn tất hồ sơ trước khi lưu khung giờ để tìm sân có người chơi và chủ sân."
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
@@ -865,6 +865,13 @@ msgstr ""
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "Hoàn thiện hồ sơ của bạn"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr ""
+#~ "Hoàn thiện hồ sơ của bạn trước khi chia sẻ lịch rảnh với người chơi và "
+#~ "người tổ chức."
 
 #: src/components/organisms/ProfileModal.re.mjs:303
 #~ msgid "Email cannot be changed"

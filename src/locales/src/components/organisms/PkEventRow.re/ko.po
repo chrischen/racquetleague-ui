@@ -13,8 +13,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PkEventRow.re.mjs:736
-#: src/components/organisms/PkEventRow.re.mjs:823
+#: src/components/organisms/PkEventRow.re.mjs:759
+#: src/components/organisms/PkEventRow.re.mjs:846
 msgid "[missing title]"
 msgstr "[제목 없음]"
 
@@ -48,7 +48,7 @@ msgstr "자기소개를 입력해주세요"
 msgid "Cancel"
 msgstr "취소"
 
-#: src/components/organisms/PkEventRow.re.mjs:740
+#: src/components/organisms/PkEventRow.re.mjs:763
 msgid "Canceled"
 msgstr "취소됨"
 
@@ -66,8 +66,11 @@ msgstr "플레이어 프로필을 완성하세요"
 
 #: src/components/organisms/ProfileModal.re.mjs:329
 msgid ""
-"Complete your profile before sharing availability with players and hosts."
-msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
+"Complete your profile before saving times to find courts with players and "
+"hosts."
+msgstr ""
+"시간을 저장해 플레이어와 호스트가 있는 코트를 찾으려면 먼저 프로필을 완성하세"
+"요."
 
 #: src/components/molecules/ConfirmDialog.re.mjs:41
 msgid "Confirm"
@@ -84,7 +87,7 @@ msgstr "프로필을 저장하지 못했습니다. 다시 시도해주세요."
 msgid "Date to be confirmed"
 msgstr "날짜 미정"
 
-#: src/components/organisms/PkEventRow.re.mjs:613
+#: src/components/organisms/PkEventRow.re.mjs:635
 msgid "Decline"
 msgstr "거절"
 
@@ -142,6 +145,10 @@ msgid ""
 "For event updates and notifications. We'll email you a link to confirm it."
 msgstr "이벤트 업데이트 및 알림용입니다. 확인 링크를 이메일로 보내 드립니다."
 
+#: src/components/organisms/PkEventRow.re.mjs:459
+msgid "Free"
+msgstr "무료"
+
 #: src/components/organisms/ProfileModal.re.mjs:514
 msgid "Gender"
 msgstr "성별"
@@ -166,7 +173,7 @@ msgstr "중급+"
 msgid "Invited"
 msgstr "초대됨"
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Join"
 msgstr "참가"
 
@@ -178,11 +185,11 @@ msgstr "참가함"
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "커뮤니티에 도움이 되도록 플레이어 프로필을 정확하게 유지하세요."
 
-#: src/components/organisms/PkEventRow.re.mjs:614
+#: src/components/organisms/PkEventRow.re.mjs:636
 msgid "Leave"
 msgstr "나가기"
 
-#: src/components/organisms/PkEventRow.re.mjs:1008
+#: src/components/organisms/PkEventRow.re.mjs:1032
 msgid "Leave event"
 msgstr "이벤트 나가기"
 
@@ -340,7 +347,7 @@ msgstr ""
 msgid "The invitation couldn't be declined. Try again."
 msgstr "초대를 거절하지 못했습니다. 다시 시도해 주세요."
 
-#: src/components/organisms/PkEventRow.re.mjs:1009
+#: src/components/organisms/PkEventRow.re.mjs:1033
 msgid ""
 "There are players on the waitlist. If you leave, your spot will be given to "
 "the next person. Are you sure?"
@@ -362,11 +369,15 @@ msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
 msgid "This invitation is no longer open."
 msgstr "이 초대는 더 이상 유효하지 않습니다."
 
+#: src/components/organisms/PkEventRow.re.mjs:335
+msgid "Top court DUPR"
+msgstr "최고 코트 DUPR"
+
 #: src/components/atoms/EventTag.re.mjs:36
 msgid "Upper intermediate and above"
 msgstr "중상급 이상"
 
-#: src/components/organisms/PkEventRow.re.mjs:615
+#: src/components/organisms/PkEventRow.re.mjs:637
 msgid "Waitlist"
 msgstr "대기자 명단"
 
@@ -389,6 +400,11 @@ msgstr "여자 복식."
 #: src/components/organisms/ProfileModal.re.mjs:335
 #~ msgid "Complete your profile"
 #~ msgstr "프로필 완성하기"
+
+#: src/components/organisms/ProfileModal.re.mjs:329
+#~ msgid ""
+#~ "Complete your profile before sharing availability with players and hosts."
+#~ msgstr "플레이어 및 호스트와 일정을 공유하기 전에 프로필을 완성해주세요."
 
 #: src/components/organisms/ProfileModal.re.mjs:303
 #~ msgid "Email cannot be changed"
