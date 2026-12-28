@@ -573,7 +573,7 @@ let make = (
         | "weekend-mornings" if d.isWeekend =>
           Belt.Array.concat(
             prev->Array.getUnsafe(i),
-            [{id: TimeWindowPicker.wid(), start: 9.0, end: 12.0}],
+            [{id: TimeWindowPicker.wid(), start: 7.0, end: 12.0}],
           )
         | "clear" => []
         | _ => prev->Array.getUnsafe(i)

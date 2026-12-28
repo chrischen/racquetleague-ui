@@ -78,13 +78,13 @@ function NewPlanModal(props) {
     {
       id: "anytime",
       label: t`Anytime`,
-      start: 9.0,
-      end: 22.0
+      start: 7.0,
+      end: 23.0
     },
     {
       id: "morning",
       label: t`Morning`,
-      start: 9.0,
+      start: 7.0,
       end: 12.0
     },
     {

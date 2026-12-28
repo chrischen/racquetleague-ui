@@ -588,8 +588,8 @@ let matchPreset = (draft: array<playIntent>): option<string> => {
   } else {
     let w = draft->Array.getUnsafe(0)
     switch (w.start, w.end) {
-    | (9.0, 22.0) => Some("anytime")
-    | (9.0, 12.0) => Some("morning")
+    | (7.0, 23.0) => Some("anytime")
+    | (7.0, 12.0) => Some("morning")
     | (13.0, 16.0) => Some("afternoon")
     | (19.0, 22.0) => Some("evening")
     | _ => None

@@ -39,7 +39,7 @@ let make = (
   ~onRegisterOpenEditor: option<(unit => unit) => unit>=?,
   ~renderHeader: option<React.element => React.element>=?,
   // The collapsed header trigger's copy and icon; hosts such as a club's
-  // schedule name the day ("Add to wednesday") instead of "Play today".
+  // schedule name the day ("Add to wednesday") instead of "Pick time".
   ~triggerLabel: option<string>=?,
   ~triggerIcon: option<React.element>=?,
   // Scopes the picker's demand heatmap to a club's members.
@@ -232,18 +232,43 @@ let make = (
     {id: "evening", label: ts`Evening`, start: 19.0, end: 22.0},
   ]
 
-  let compactTrigger =
+  // The day header's control: a "Pick time" link, violet when other players
+  // want to play that day; once the viewer has saved times, change and remove.
+  let compactTrigger = if isActive {
+    <div className="flex flex-shrink-0 items-center gap-1">
+      <button
+        type_="button"
+        onClick={_ => requireProfile(openEditor)}
+        className="p-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+        title={ts`Change times`}
+        ariaLabel={ts`Change times`}>
+        <Lucide.Pencil size=12 />
+      </button>
+      <button
+        type_="button"
+        onClick={_ => commitAvailability([])}
+        className="p-1 text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400"
+        title={ts`Remove all`}
+        ariaLabel={ts`Remove all`}>
+        <Lucide.X size=14 />
+      </button>
+    </div>
+  } else {
     <button
+      type_="button"
       onClick={_ =>
         if isLoggedIn {
           requireProfile(openEditor)
         } else {
           navigate("/oauth-login?return=" ++ pathname, None)
         }}
-      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white border border-dashed border-gray-300 dark:border-[#3a3b40] hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-[#2a2b30] transition-colors">
-      {triggerIcon->Option.getOr(<Lucide.CalendarClock className="w-[11px] h-[11px]" />)}
-      <span> {triggerLabel->Option.getOr(ts`Play today`)->React.string} </span>
+      className={`flex flex-shrink-0 items-center gap-1 text-xs font-semibold transition-colors ${demandCount > 0
+          ? "text-violet-600 hover:text-violet-800 dark:text-violet-400 dark:hover:text-violet-300"
+          : "text-gray-500 hover:text-[#65a30d] dark:text-gray-400 dark:hover:text-[#bdf25d]"}`}>
+      {triggerIcon->Option.getOr(<Lucide.Plus size=12 />)}
+      <span> {triggerLabel->Option.getOr(ts`Pick time`)->React.string} </span>
     </button>
+  }
 
   // Keep players, the user's availability, and court inventory in one compact
   // discovery row so court-only days still surface useful planning context.

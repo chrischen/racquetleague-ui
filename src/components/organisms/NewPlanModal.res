@@ -63,8 +63,8 @@ let make = (
   let (draft, setDraft) = React.useState(() => [TimeWindowPicker.defaultIntent()])
 
   let presets: array<TimeWindowPicker.preset> = [
-    {id: "anytime", label: ts`Anytime`, start: 9.0, end: 22.0},
-    {id: "morning", label: ts`Morning`, start: 9.0, end: 12.0},
+    {id: "anytime", label: ts`Anytime`, start: 7.0, end: 23.0},
+    {id: "morning", label: ts`Morning`, start: 7.0, end: 12.0},
     {id: "afternoon", label: ts`Afternoon`, start: 13.0, end: 16.0},
     {id: "evening", label: ts`Evening`, start: 19.0, end: 22.0},
   ]

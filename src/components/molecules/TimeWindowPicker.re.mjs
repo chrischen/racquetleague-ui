@@ -567,7 +567,7 @@ function matchPreset(draft) {
   var w = draft[0];
   var match = w.start;
   var match$1 = w.end;
-  if (match !== 9.0) {
+  if (match !== 7.0) {
     if (match !== 13.0) {
       if (match !== 19.0 || match$1 !== 22.0) {
         return ;
@@ -580,7 +580,7 @@ function matchPreset(draft) {
       return "afternoon";
     }
   } else if (match$1 !== 12.0) {
-    if (match$1 !== 22.0) {
+    if (match$1 !== 23.0) {
       return ;
     } else {
       return "anytime";

@@ -569,7 +569,7 @@ function VerticalAvailabilityGrid(props) {
                             if (d.isWeekend) {
                               return Belt_Array.concat(prev[i], [{
                                             id: TimeWindowPicker.wid(),
-                                            start: 9.0,
+                                            start: 7.0,
                                             end: 12.0
                                           }]);
                             } else {
