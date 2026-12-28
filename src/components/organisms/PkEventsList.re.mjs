@@ -129,7 +129,6 @@ function PkEventsList$Day(props) {
   var query = props.query;
   var viewer = props.viewer;
   var events = props.events;
-  var date = props.date;
   var dateDetails = props.dateDetails;
   var label = props.label;
   var showInlineCourts = __showInlineCourts !== undefined ? __showInlineCourts : false;
@@ -137,17 +136,15 @@ function PkEventsList$Day(props) {
         action();
       });
   var isPast = __isPast !== undefined ? __isPast : false;
-  var y = (date.getFullYear() | 0).toString();
-  var m = ((date.getMonth() | 0) + 1 | 0).toString().padStart(2, "0");
-  var d = (date.getDate() | 0).toString().padStart(2, "0");
-  var isoDate = y + "-" + m + "-" + d;
+  var match = React.useContext(LangProvider.LocaleContext.context);
+  var isoDate = EventsListUtils.isoDateIn(props.date, match.timezone);
   var navigate = LangProvider.Router.useNavigate();
   var createHref = CreateEventLink.useHref();
-  var match = React.useState(function () {
+  var match$1 = React.useState(function () {
         return false;
       });
-  var setShowShadow = match[1];
-  var showShadow = match[0];
+  var setShowShadow = match$1[1];
+  var showShadow = match$1[0];
   ReactRouterDom.useLocation();
   var intl = ReactIntl.useIntl();
   var isLoggedIn = Core__Option.isSome(Core__Option.flatMap(viewer, (function (v) {

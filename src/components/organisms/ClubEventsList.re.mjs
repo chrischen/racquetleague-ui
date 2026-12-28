@@ -152,18 +152,15 @@ function ClubEventsList$Day(props) {
   var query = props.query;
   var viewerUser = props.viewerUser;
   var events = props.events;
-  var date = props.date;
   var dateDetails = props.dateDetails;
   var label = props.label;
-  var y = (date.getFullYear() | 0).toString();
-  var m = ((date.getMonth() | 0) + 1 | 0).toString().padStart(2, "0");
-  var d = (date.getDate() | 0).toString().padStart(2, "0");
-  var isoDate = y + "-" + m + "-" + d;
-  var match = React.useState(function () {
+  var match = React.useContext(LangProvider.LocaleContext.context);
+  var isoDate = EventsListUtils.isoDateIn(props.date, match.timezone);
+  var match$1 = React.useState(function () {
         return [LevelTagPills.allLevel];
       });
-  var setLevelTags = match[1];
-  var levelTags = match[0];
+  var setLevelTags = match$1[1];
+  var levelTags = match$1[0];
   var hostOptions = props.showLevelPicker ? Caml_option.some(JsxRuntime.jsx(LevelTagPills.make, {
               selected: levelTags,
               onChange: (function (tags) {

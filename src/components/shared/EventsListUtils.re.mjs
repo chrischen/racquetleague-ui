@@ -110,6 +110,14 @@ var zonedDayOf = ((() => {
     };
   })());
 
+function isoDateIn(date, timeZone) {
+  var z = zonedDayOf(date.getTime(), timeZone);
+  var pad = function (n) {
+    return n.toString().padStart(2, "0");
+  };
+  return z.year.toString() + "-" + pad(z.month + 1 | 0) + "-" + pad(z.day);
+}
+
 function makeBucketSetup(timeZone, now) {
   var nowMs = Core__Option.getOr(now, Date.now());
   var today = zonedDayOf(nowMs, timeZone);
@@ -273,6 +281,7 @@ export {
   getMonthName ,
   getFullDayName ,
   zonedDayOf ,
+  isoDateIn ,
   makeBucketSetup ,
   getBucketKey ,
   getBucketDateDetails ,

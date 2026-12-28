@@ -87,6 +87,16 @@ let zonedDayOf: (float, string) => zonedDay = %raw(`
   })()
 `)
 
+// The zone's calendar date of an instant as "YYYY-MM-DD", the key court and
+// player availability rows carry. Never the runtime's own date getters: the
+// server renders in UTC, so a Tokyo midnight read there is the day before and
+// the server's HTML would not match the browser's.
+let isoDateIn = (date: Js.Date.t, timeZone: string): string => {
+  let z = zonedDayOf(date->Js.Date.getTime, timeZone)
+  let pad = n => n->Int.toString->String.padStart(2, "0")
+  z.year->Int.toString ++ "-" ++ pad(z.month + 1) ++ "-" ++ pad(z.day)
+}
+
 type bucketSetup = {
   timeZone: string,
   todayStartMs: float,

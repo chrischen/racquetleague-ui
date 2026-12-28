@@ -126,12 +126,10 @@ module Day = {
     // heading: no availability row to fill in.
     ~isPast: bool=false,
   ) => {
-    let isoDate = {
-      let y = date->Js.Date.getFullYear->Float.toInt->Int.toString
-      let m = (date->Js.Date.getMonth->Float.toInt + 1)->Int.toString->String.padStart(2, "0")
-      let d = date->Js.Date.getDate->Float.toInt->Int.toString->String.padStart(2, "0")
-      y ++ "-" ++ m ++ "-" ++ d
-    }
+    // The bucket's day in the list's zone, so the server (UTC) and the
+    // browser pick the same day's courts.
+    let {timezone} = React.useContext(LangProvider.LocaleContext.context)
+    let isoDate = date->EventsListUtils.isoDateIn(timezone)
     let navigate = LangProvider.Router.useNavigate()
     let createHref = CreateEventLink.useHref()
     let (showShadow, setShowShadow) = React.useState(() => false)
