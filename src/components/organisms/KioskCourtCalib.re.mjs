@@ -295,34 +295,49 @@ function KioskCourtCalib(props) {
   var loupeVideoRef = React.useRef(null);
   var courtState = KioskCourt.courtFit(placed, nativeW, nativeH);
   var fit = courtState.h;
-  var payload = KioskCourt.solvePayload(placed, nativeW | 0, nativeH | 0);
-  var currentKey = KioskCourt.payloadKey(payload);
+  var placing = courtState.stage !== "Perspective";
   var match$13 = React.useState(function () {
         
       });
-  var setPreview = match$13[1];
-  var preview = match$13[0];
+  var setPicked = match$13[1];
+  var current = placing ? Core__Option.orElse(match$13[0], KioskCourt.nextToPlace(placed)) : undefined;
   var match$14 = React.useState(function () {
         return false;
       });
-  var setPreviewPending = match$14[1];
+  var setDiagramRight = match$14[1];
+  var placedNow = React.useRef(placed);
+  placedNow.current = placed;
+  var payload = KioskCourt.solvePayload(placed, nativeW | 0, nativeH | 0);
+  var currentKey = KioskCourt.payloadKey(payload);
+  var match$15 = React.useState(function () {
+        
+      });
+  var setPreview = match$15[1];
+  var preview = match$15[0];
+  var match$16 = React.useState(function () {
+        return false;
+      });
+  var setPreviewPending = match$16[1];
   var isDragging = Core__Option.isSome(match$3[0]) || Core__Option.isSome(loupeDrag);
   var holding = Core__Option.isSome(selected) || isDragging || suggesting;
   React.useEffect((function () {
           onHold(holding);
         }), [holding]);
   var followed = React.useRef(placed.length > 0 ? placed : undefined);
-  var match$15 = React.useState(function () {
+  var match$17 = React.useState(function () {
         return [];
       });
-  var setCarried = match$15[1];
-  var carried = match$15[0];
+  var setCarried = match$17[1];
+  var carried = match$17[0];
   React.useEffect((function () {
           if (tracked !== undefined && tracked.length > 0 && !holding) {
             var at = function (a) {
-              return tracked.find(function (p) {
-                          return p.name === a.name;
-                        });
+              if (KioskCourt.isFollowed(a)) {
+                return tracked.find(function (p) {
+                            return p.name === a.name;
+                          });
+              }
+              
             };
             var next = placed.map(function (a) {
                   return Core__Option.mapOr(at(a), a, (function (p) {
@@ -464,11 +479,11 @@ function KioskCourtCalib(props) {
       ]);
   var lens;
   if (preview !== undefined) {
-    var match$16 = preview.outcome;
-    switch (match$16.TAG) {
+    var match$18 = preview.outcome;
+    switch (match$18.TAG) {
       case "Solved" :
           lens = preview.key === currentKey && !isDragging ? [
-              match$16._0,
+              match$18._0,
               preview.offset
             ] : undefined;
           break;
@@ -588,35 +603,38 @@ function KioskCourtCalib(props) {
                 })
           ) : await host.court.suggest(Caml_option.some(blob));
         if (outcome.TAG === "Ok") {
-          var r = outcome._0;
-          if (r.ok && r.found && r.confidence !== "low") {
-            var sx = r.width > 0 ? nativeW / r.width : 1;
-            var sy = r.height > 0 ? nativeH / r.height : 1;
-            setPlaced(function (param) {
-                  return r.points.map(function (p) {
-                              return {
-                                      name: p.name,
-                                      x: p.x * sx,
-                                      y: p.y * sy,
-                                      state: KioskCourt.autoState
-                                    };
-                            });
-                });
-            setSelected(function (param) {
-                  
-                });
-            setSuggestNote(function (param) {
-                  return r.message;
-                });
-          } else {
-            setSuggestNote(function (param) {
-                  if (quiet) {
-                    return ;
-                  } else {
-                    return r.ok ? r.message : t`Court suggestion failed`;
-                  }
-                });
+          if (!(quiet && placedNow.current.length > 0)) {
+            var r = outcome._0;
+            if (r.ok && r.found && r.confidence !== "low") {
+              var sx = r.width > 0 ? nativeW / r.width : 1;
+              var sy = r.height > 0 ? nativeH / r.height : 1;
+              setPlaced(function (param) {
+                    return r.points.map(function (p) {
+                                return {
+                                        name: p.name,
+                                        x: p.x * sx,
+                                        y: p.y * sy,
+                                        state: KioskCourt.autoState
+                                      };
+                              });
+                  });
+              setSelected(function (param) {
+                    
+                  });
+              setSuggestNote(function (param) {
+                    return r.message;
+                  });
+            } else {
+              setSuggestNote(function (param) {
+                    if (quiet) {
+                      return ;
+                    } else {
+                      return r.ok ? r.message : t`Court suggestion failed`;
+                    }
+                  });
+            }
           }
+          
         } else {
           var message = outcome._0;
           setSuggestNote(function (param) {
@@ -706,12 +724,20 @@ function KioskCourtCalib(props) {
               nudge(name, direction, fine);
             }));
     });
+  var remove = function (name) {
+    var next = unanchored(placed, name);
+    setPlaced(function (param) {
+          return next;
+        });
+    if (KioskCourt.courtFit(next, nativeW, nativeH).stage !== "Perspective") {
+      return setSelected(function (param) {
+                  
+                });
+    }
+    
+  };
   keyRemove.current = (function () {
-      Core__Option.forEach(selected, (function (name) {
-              setPlaced(function (previous) {
-                    return unanchored(previous, name);
-                  });
-            }));
+      Core__Option.forEach(selected, remove);
     });
   var confirm = function () {
     setSaveStatus(function (param) {
@@ -918,23 +944,23 @@ function KioskCourtCalib(props) {
   var autoCount = placed.filter(function (a) {
         return KioskCourt.stateOf(a) === KioskCourt.autoState;
       }).length;
-  var match$17 = courtState.stage;
-  var match$18;
-  switch (match$17) {
+  var match$19 = courtState.stage;
+  var match$20;
+  switch (match$19) {
     case "Unfitted" :
-        match$18 = [
-          t`NO FIT · ${anchored.toString()} ANCHORED`,
-          t`Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line.`
+        match$20 = [
+          t`TAP POINTS · ${anchored.toString()} OF 4`,
+          t`Tap a point on the court diagram, then tap where it is in the picture — roughly is fine. After 4 points the court appears, to fine-tune.`
         ];
         break;
     case "Affine" :
-        match$18 = [
+        match$20 = [
           t`ROUGH FIT`,
-          t`Anchor one more point (no 3 on one line) for the full perspective fit.`
+          t`Tap one more point (no 3 on one line) and the court appears, to fine-tune.`
         ];
         break;
     case "Perspective" :
-        match$18 = [
+        match$20 = [
           lens !== undefined ? (
               lens[0].k1 !== 0 ? t`FULL FIT · LENS CORRECTED` : t`FULL FIT`
             ) : t`FULL FIT`,
@@ -946,7 +972,7 @@ function KioskCourtCalib(props) {
   var hint = restoredCount === 1 ? t`1 point restored from last time (blue ?) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.` : (
       restoredCount > 1 ? t`${restoredCount.toString()} points restored from last time (blue ?) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.` : (
           autoCount === 1 ? t`1 point suggested by the court detector (violet AI) — tap it, check it in the magnifier, then Keep it or drag it onto its mark.` : (
-              autoCount > 1 ? t`${autoCount.toString()} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.` : match$18[1]
+              autoCount > 1 ? t`${autoCount.toString()} points suggested by the court detector (violet AI) — tap each, check it in the magnifier, then Keep it or drag it onto its mark.` : match$20[1]
             )
         )
     );
@@ -964,15 +990,15 @@ function KioskCourtCalib(props) {
     var fitPx = function (camera) {
       return camera.rmsPx.toFixed(1) + " px";
     };
-    var match$19 = need > 0;
-    var match$20 = isDragging || match$14[0];
+    var match$21 = need > 0;
+    var match$22 = isDragging || match$16[0];
     var tmp;
-    if (match$19) {
+    if (match$21) {
       tmp = [
         "text-amber-300",
         t`Lens correction needs ${KioskCourt.lensAnchorsNeeded.toString()} anchors (${anchored.toString()} so far): anchor ${need.toString()} more. The amber +LENS points, near the frame edges where the lens bends lines most, help most.`
       ];
-    } else if (match$20) {
+    } else if (match$22) {
       tmp = [
         "text-kiosk-muted",
         t`Lens: solving…`
@@ -1011,18 +1037,18 @@ function KioskCourtCalib(props) {
     }
     lensStatus = tmp;
   }
-  var match$21;
+  var match$23;
   var exit = 0;
   if (typeof saveStatus !== "object") {
     exit = 1;
   } else {
-    match$21 = [
+    match$23 = [
       "text-red-300",
       saveStatus._0
     ];
   }
   if (exit === 1) {
-    match$21 = suggestNote !== undefined ? [
+    match$23 = suggestNote !== undefined ? [
         "text-violet-200",
         suggestNote
       ] : (
@@ -1040,7 +1066,7 @@ function KioskCourtCalib(props) {
           )
       );
   }
-  var message = match$21[1];
+  var message = match$23[1];
   var toolbar = JsxRuntime.jsxs("div", {
         children: [
           JsxRuntime.jsxs("div", {
@@ -1052,7 +1078,7 @@ function KioskCourtCalib(props) {
                                 className: "font-extrabold text-white"
                               }),
                           JsxRuntime.jsx("span", {
-                                children: match$18[0],
+                                children: match$20[0],
                                 className: "font-mono text-xs font-semibold " + (
                                   courtState.stage === "Perspective" ? "text-kiosk-accent" : "text-amber-300"
                                 )
@@ -1067,7 +1093,7 @@ function KioskCourtCalib(props) {
                       }),
                   JsxRuntime.jsx("p", {
                         children: message,
-                        className: "mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold " + match$21[0],
+                        className: "mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold " + match$23[0],
                         title: message
                       })
                 ],
@@ -1108,6 +1134,12 @@ function KioskCourtCalib(props) {
                             setPlaced(function (param) {
                                   return [];
                                 });
+                            setPicked(function (param) {
+                                  
+                                });
+                            setSelected(function (param) {
+                                  
+                                });
                             setSuggestNote(function (param) {
                                   
                                 });
@@ -1128,31 +1160,191 @@ function KioskCourtCalib(props) {
         className: "flex flex-wrap items-center gap-x-4 gap-y-2 border-2 border-kiosk-border bg-kiosk-surface px-4 py-2"
       });
   var tmp$1;
+  if (placing && selected === undefined) {
+    var height = Math.max(160, Math.min(320, (
+              containerH > 0 ? containerH : 300
+            ) - 64));
+    var dot = function (name) {
+      return KioskCourt.diagramPoint(KioskCourt.worldOf(name));
+    };
+    tmp$1 = JsxRuntime.jsxs("div", {
+          children: [
+            JsxRuntime.jsxs("div", {
+                  children: [
+                    JsxRuntime.jsxs("p", {
+                          children: [
+                            Core__Option.isSome(current) ? t`Tap in the picture:` : t`Every point is placed`,
+                            JsxRuntime.jsx("span", {
+                                  children: Core__Option.mapOr(current, "", KioskCourt.anchorLabel),
+                                  className: "block font-mono text-sm font-extrabold text-kiosk-accent"
+                                })
+                          ],
+                          className: "min-w-0 text-[11px] font-semibold leading-tight text-kiosk-muted"
+                        }),
+                    JsxRuntime.jsx("button", {
+                          children: JsxRuntime.jsx(LucideReact.ArrowLeftRight, {
+                                size: 16,
+                                "aria-hidden": "true"
+                              }),
+                          "aria-label": t`Move the court diagram to the other side`,
+                          className: "flex h-9 w-9 shrink-0 items-center justify-center border border-white/30 text-white active:bg-white/10",
+                          type: "button",
+                          onClick: (function (param) {
+                              setDiagramRight(function (right) {
+                                    return !right;
+                                  });
+                            })
+                        })
+                  ],
+                  className: "flex items-center justify-between gap-2 px-2 pt-1"
+                }),
+            JsxRuntime.jsxs("svg", {
+                  children: [
+                    KioskCourt.segments.map(function (param, index) {
+                          var wb = param[1];
+                          var wa = param[0];
+                          var match_0 = KioskCourt.diagramPoint(wa);
+                          var match_1 = KioskCourt.diagramPoint(wb);
+                          var match = match_1;
+                          var match$1 = match_0;
+                          var net = wa[1] === 0 && wb[1] === 0;
+                          return JsxRuntime.jsx("line", {
+                                      stroke: "#ffffff",
+                                      strokeDasharray: net ? "0.12 0.08" : "",
+                                      strokeOpacity: net ? "0.9" : "0.55",
+                                      strokeWidth: net ? "0.06" : "0.035",
+                                      x1: match$1[0].toString(),
+                                      x2: match[0].toString(),
+                                      y1: match$1[1].toString(),
+                                      y2: match[1].toString()
+                                    }, index.toString());
+                        }),
+                    [
+                        [
+                          t`FAR`,
+                          -0.3
+                        ],
+                        [
+                          t`NEAR`,
+                          4.48
+                        ]
+                      ].map(function (param) {
+                          var label = param[0];
+                          return JsxRuntime.jsx("text", {
+                                      children: label,
+                                      fill: "#ffffff",
+                                      fillOpacity: "0.7",
+                                      fontFamily: "monospace",
+                                      fontSize: "0.24",
+                                      fontWeight: "800",
+                                      textAnchor: "middle",
+                                      x: "1",
+                                      y: param[1].toString()
+                                    }, label);
+                        }),
+                    KioskCourt.anchors.map(function (param) {
+                          var name = param[0];
+                          var match = dot(name);
+                          var y = match[1];
+                          var x = match[0];
+                          var isCurrent = Caml_obj.equal(current, name);
+                          var isPlaced = placed.some(function (a) {
+                                return a.name === name;
+                              });
+                          return JsxRuntime.jsxs("g", {
+                                      children: [
+                                        isCurrent ? JsxRuntime.jsx("circle", {
+                                                className: "pointer-events-none animate-pulse",
+                                                cx: x.toString(),
+                                                cy: y.toString(),
+                                                fill: "none",
+                                                r: "0.3",
+                                                stroke: "#bef264",
+                                                strokeWidth: "0.05"
+                                              }) : null,
+                                        JsxRuntime.jsx("circle", {
+                                              className: "pointer-events-none",
+                                              cx: x.toString(),
+                                              cy: y.toString(),
+                                              fill: isCurrent ? "#bef264" : (
+                                                  isPlaced ? "#ffffff" : "#111111"
+                                                ),
+                                              r: isCurrent ? "0.18" : "0.14",
+                                              stroke: isCurrent ? "#bef264" : "#ffffff",
+                                              strokeWidth: "0.04"
+                                            }),
+                                        isPlaced && !isCurrent ? JsxRuntime.jsx("path", {
+                                                className: "pointer-events-none",
+                                                d: "M " + (x - 0.07).toString() + " " + y.toString() + " l 0.05 0.05 l 0.09 -0.1",
+                                                fill: "none",
+                                                stroke: "#111111",
+                                                strokeWidth: "0.04"
+                                              }) : null,
+                                        JsxRuntime.jsx("circle", {
+                                              "aria-label": KioskCourt.anchorLabel(name),
+                                              "aria-pressed": isCurrent ? "true" : "false",
+                                              className: "cursor-pointer",
+                                              role: "button",
+                                              onClick: (function (param) {
+                                                  setPicked(function (param) {
+                                                        return name;
+                                                      });
+                                                }),
+                                              cx: x.toString(),
+                                              cy: y.toString(),
+                                              fill: "transparent",
+                                              r: "0.42"
+                                            })
+                                      ]
+                                    }, name);
+                        })
+                  ],
+                  "aria-label": t`Court diagram`,
+                  role: "group",
+                  style: {
+                    display: "block",
+                    height: height.toString() + "px",
+                    width: (height * 3.1 / 5.2).toString() + "px"
+                  },
+                  viewBox: "-0.55 -0.6 3.1 5.2"
+                })
+          ],
+          className: "absolute top-2 z-30 flex flex-col border-2 border-white/70 bg-black/75 shadow-2xl " + (
+            match$14[0] ? "right-2" : "left-2"
+          ),
+          onPointerDown: (function ($$event) {
+              $$event.stopPropagation();
+            })
+        });
+  } else {
+    tmp$1 = null;
+  }
+  var tmp$2;
   if (loupeTarget !== undefined) {
-    var match$22 = loupeTarget[1];
+    var match$24 = loupeTarget[1];
     var loupeName = loupeTarget[0];
     var el = containerRef.current;
-    var match$23;
+    var match$25;
     if (el == null) {
-      match$23 = [
+      match$25 = [
         0,
         0
       ];
     } else {
       var rect = el.getBoundingClientRect();
-      var match$24 = contentBox(rect);
-      match$23 = [
-        match$24[0] - rect.left,
-        match$24[1] - rect.top
+      var match$26 = contentBox(rect);
+      match$25 = [
+        match$26[0] - rect.left,
+        match$26[1] - rect.top
       ];
     }
-    var hx = match$23[0] + match$22[0] * sc;
-    var hy = match$23[1] + match$22[1] * sc;
+    var hx = match$25[0] + match$24[0] * sc;
+    var hy = match$25[1] + match$24[1] * sc;
     var onLeft = !(hx < loupeSize + 24 && hy < loupeSize + 64);
     var state = Core__Option.map(placed.find(function (a) {
               return a.name === loupeName;
             }), KioskCourt.stateOf);
-    tmp$1 = JsxRuntime.jsxs("div", {
+    tmp$2 = JsxRuntime.jsxs("div", {
           children: [
             JsxRuntime.jsxs("div", {
                   children: [
@@ -1403,9 +1595,7 @@ function KioskCourtCalib(props) {
                             className: "flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10",
                             type: "button",
                             onClick: (function (param) {
-                                setPlaced(function (p) {
-                                      return unanchored(p, loupeName);
-                                    });
+                                remove(loupeName);
                               })
                           })
                     ],
@@ -1417,7 +1607,7 @@ function KioskCourtCalib(props) {
           )
         });
   } else {
-    tmp$1 = null;
+    tmp$2 = null;
   }
   return JsxRuntime.jsxs("div", {
               children: [
@@ -1438,7 +1628,7 @@ function KioskCourtCalib(props) {
                         JsxRuntime.jsxs("svg", {
                               children: [
                                 KioskCourt.segments.map(function (param, index) {
-                                      var match = KioskCourt.projectSegment(fit, param[0], param[1]);
+                                      var match = courtState.stage === "Unfitted" ? undefined : KioskCourt.projectSegment(fit, param[0], param[1]);
                                       if (match === undefined) {
                                         return null;
                                       }
@@ -1463,6 +1653,7 @@ function KioskCourtCalib(props) {
                                         }
                                       }
                                       return JsxRuntime.jsx("line", {
+                                                  className: "pointer-events-none",
                                                   stroke: Core__Option.isSome(lens) ? "#ffffff" : "#bef264",
                                                   strokeDasharray: Core__Option.isSome(lens) ? "10 10" : (
                                                       courtState.stage === "Perspective" ? "" : "14 10"
@@ -1477,6 +1668,7 @@ function KioskCourtCalib(props) {
                                     }),
                                 lens !== undefined ? courtPolylines().map(function (polyline, index) {
                                         return JsxRuntime.jsx("polyline", {
+                                                    className: "pointer-events-none",
                                                     fill: "none",
                                                     points: polyline.map(function (param) {
                                                             return param[0].toString() + "," + param[1].toString();
@@ -1521,7 +1713,9 @@ function KioskCourtCalib(props) {
                               }) : null,
                         KioskCourt.anchors.map(function (param) {
                               var name = param[0];
-                              var match = positionOf(name);
+                              var match = placing && !placed.some(function (a) {
+                                    return a.name === name;
+                                  }) ? undefined : positionOf(name);
                               if (match === undefined) {
                                 return null;
                               }
@@ -1676,17 +1870,41 @@ function KioskCourtCalib(props) {
                       ],
                       className: "absolute inset-0 h-full w-full",
                       onPointerDown: (function ($$event) {
-                          if (isSelfTarget($$event)) {
-                            return setSelected(function (param) {
-                                        
-                                      });
+                          if (!isSelfTarget($$event)) {
+                            return ;
                           }
-                          
+                          var match = containerRef.current;
+                          if (selected === undefined && current !== undefined && !(match == null)) {
+                            var start_0 = pointerX($$event);
+                            var start_1 = pointerY($$event);
+                            var start = [
+                              start_0,
+                              start_1
+                            ];
+                            return Core__Option.forEach(KioskCourt.pointInFrame(contentBox(match.getBoundingClientRect()), nativeW, nativeH, start), (function (point) {
+                                          setPlaced(function (previous) {
+                                                return movedTo(previous, current, point, nativeW, nativeH);
+                                              });
+                                          grab.current = {
+                                            name: current,
+                                            start: start,
+                                            from: point,
+                                            moving: false
+                                          };
+                                          setPicked(function (param) {
+                                                
+                                              });
+                                        }));
+                          }
+                          setSelected(function (param) {
+                                
+                              });
                         }),
                       preserveAspectRatio: "xMidYMid meet",
                       viewBox: "0 0 " + nativeW.toString() + " " + nativeH.toString()
                     }),
                 tmp$1,
+                tmp$2,
                 toolbarHost !== undefined ? ReactDom.createPortal(toolbar, Caml_option.valFromOption(toolbarHost)) : null
               ],
               ref: Caml_option.some(containerRef),
@@ -1773,6 +1991,8 @@ var autoState = KioskCourt.autoState;
 
 var stateOf = KioskCourt.stateOf;
 
+var isFollowed = KioskCourt.isFollowed;
+
 var withState = KioskCourt.withState;
 
 var storageKey = KioskCourt.storageKey;
@@ -1835,6 +2055,16 @@ var lensPolylines = KioskCourt.lensPolylines;
 
 var lensSuggestions = KioskCourt.lensSuggestions;
 
+var placeOrder = KioskCourt.placeOrder;
+
+var nextToPlace = KioskCourt.nextToPlace;
+
+var pointInFrame = KioskCourt.pointInFrame;
+
+var diagramKitchen = KioskCourt.diagramKitchen;
+
+var diagramPoint = KioskCourt.diagramPoint;
+
 var loupeCss = 240;
 
 var loupeChrome = 104;
@@ -1865,6 +2095,7 @@ export {
   restoredState ,
   autoState ,
   stateOf ,
+  isFollowed ,
   withState ,
   storageKey ,
   deviceCourts ,
@@ -1896,6 +2127,11 @@ export {
   lensProject ,
   lensPolylines ,
   lensSuggestions ,
+  placeOrder ,
+  nextToPlace ,
+  pointInFrame ,
+  diagramKitchen ,
+  diagramPoint ,
   loupeStorageKey ,
   loupeCss ,
   loupeChrome ,

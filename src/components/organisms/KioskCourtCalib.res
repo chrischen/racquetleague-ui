@@ -320,6 +320,20 @@ let make = (
   let courtState = courtFit(placed, ~nativeW, ~nativeH)
   let fit = courtState.h
 
+  // ── Tap to place ───────────────────────────────────────────────────────────
+  // Until the anchors give the full fit there is no court to refine: points
+  // are placed one at a time — picked on the court diagram, then tapped in
+  // the picture. The point in hand is the one picked, else the next in order.
+  let placing = courtState.stage != Perspective
+  let (picked, setPicked) = React.useState(() => (None: option<string>))
+  let current = placing ? picked->Option.orElse(nextToPlace(placed)) : None
+  // The diagram sits on the left of the picture, or the right when the court's
+  // points are under it there.
+  let (diagramRight, setDiagramRight) = React.useState(() => false)
+  // What is placed now, for the detector's quiet pass to see when it answers.
+  let placedNow = React.useRef(placed)
+  placedNow.current = placed
+
   // ── Live lens preview ──────────────────────────────────────────────────────
   // Once the full fit exists, each settled drag asks the analysis server to
   // solve pose + lens (without saving) and reprojects the court through the
@@ -348,7 +362,10 @@ let make = (
   React.useEffect1(() => {
     switch tracked {
     | Some(points) if points->Array.length > 0 && !holding => {
-        let at = (a: placedAnchor) => points->Array.find(p => p.name == a.name)
+        // Only the points the host was asked to follow: what else it reports
+        // under a point's name is another court's mark (the confirmed court's,
+        // still followed while a suggestion waits to be checked).
+        let at = (a: placedAnchor) => isFollowed(a) ? points->Array.find(p => p.name == a.name) : None
         let next = placed->Array.map(a => at(a)->Option.mapOr(a, p => {...a, x: p.x, y: p.y}))
         let moved =
           placed->Array.filterMap(a => at(a)->Option.flatMap(p => p.x != a.x || p.y != a.y ? Some(a.name) : None))
@@ -522,6 +539,9 @@ let make = (
             | (None, None) => Error(Lingui.UtilString.t`No camera frame to detect on`)
             }
             switch outcome {
+            // A quiet pass that answers after the user began placing points
+            // leaves them be.
+            | Ok(_) if quiet && placedNow.current->Array.length > 0 => ()
             | Ok(r) if r.ok && r.found && r.confidence != "low" => {
                 // The detector saw the video's own frame; scale to the native
                 // size the overlay works in should they ever differ.
@@ -623,7 +643,16 @@ let make = (
   React.useEffect0(() => Some(() => stopRepeat.current()))
   keyNudge.current = (direction, ~fine) => selected->Option.forEach(name => nudge(name, direction, ~fine))
   // ⌫ / Delete takes the selected handle's mark off (the loupe's Reset).
-  keyRemove.current = () => selected->Option.forEach(name => setPlaced(previous => previous->unanchored(name)))
+  // Without the full fit left, the point goes back to the diagram to be placed
+  // again: nothing to keep under the magnifier.
+  let remove = (name: string) => {
+    let next = placed->unanchored(name)
+    setPlaced(_ => next)
+    if courtFit(next, ~nativeW, ~nativeH).stage != Perspective {
+      setSelected(_ => None)
+    }
+  }
+  keyRemove.current = () => selected->Option.forEach(remove)
 
   let confirm = () => {
     setSaveStatus(_ => Saving)
@@ -803,12 +832,12 @@ let make = (
   let autoCount = placed->Array.filter(a => stateOf(a) == autoState)->Array.length
   let (stageLabel, hint) = switch courtState.stage {
   | Unfitted => (
-      Lingui.UtilString.t`NO FIT · ${anchored->Int.toString} ANCHORED`,
-      Lingui.UtilString.t`Drag points onto their painted marks — only the points you move will move. The court follows once 3 of them are not on one court line.`,
+      Lingui.UtilString.t`TAP POINTS · ${anchored->Int.toString} OF 4`,
+      Lingui.UtilString.t`Tap a point on the court diagram, then tap where it is in the picture — roughly is fine. After 4 points the court appears, to fine-tune.`,
     )
   | Affine => (
       Lingui.UtilString.t`ROUGH FIT`,
-      Lingui.UtilString.t`Anchor one more point (no 3 on one line) for the full perspective fit.`,
+      Lingui.UtilString.t`Tap one more point (no 3 on one line) and the court appears, to fine-tune.`,
     )
   | Perspective => (
       switch lens {
@@ -932,6 +961,8 @@ let make = (
           type_="button"
           onClick={_ => {
             setPlaced(_ => [])
+            setPicked(_ => None)
+            setSelected(_ => None)
             setSuggestNote(_ => None)
           }}
           className="flex min-h-12 items-center justify-center border-2 border-kiosk-border bg-kiosk-raised px-4 font-extrabold text-white active:bg-kiosk-border">
@@ -980,7 +1011,22 @@ let make = (
       preserveAspectRatio="xMidYMid meet"
       onPointerDown={event =>
         if isSelfTarget(event) {
-          setSelected(_ => None)
+          // A tap on the picture puts the point in hand there (and the finger
+          // may go on dragging it); with a point under the magnifier, it
+          // closes the magnifier first.
+          switch (selected, current, containerRef.current->Nullable.toOption) {
+          | (None, Some(name), Some(el)) => {
+              let start = (pointerX(event), pointerY(event))
+              pointInFrame(~box=contentBox(getBoundingClientRect(el)), ~nativeW, ~nativeH, start)->Option.forEach(
+                point => {
+                  setPlaced(previous => previous->movedTo(name, point, ~nativeW, ~nativeH))
+                  grab.current = Some({name, start, from: point, moving: false})
+                  setPicked(_ => None)
+                },
+              )
+            }
+          | _ => setSelected(_ => None)
+          }
         }}>
       // Court wireframe, projected through the live fit. This SVG spans the
       // whole container, letterbox bars included, so the lines sit in a nested
@@ -988,10 +1034,12 @@ let make = (
       <svg x="0" y="0" width={fmt(nativeW)} height={fmt(nativeH)} overflow="hidden">
         {segments
         ->Array.mapWithIndex((((wa, wb)), index) =>
-          switch projectSegment(fit, wa, wb) {
+          // No court is drawn until the points placed give one.
+          switch courtState.stage == Unfitted ? None : projectSegment(fit, wa, wb) {
           | Some(((x1, y1), (x2, y2))) =>
             <line
               key={index->Int.toString}
+              className="pointer-events-none"
               x1={fmt(x1)}
               y1={fmt(y1)}
               x2={fmt(x2)}
@@ -1033,6 +1081,7 @@ let make = (
               strokeWidth="3.5"
               strokeOpacity="0.95"
               strokeLinejoin="round"
+              className="pointer-events-none"
             />
           )
           ->React.array
@@ -1072,7 +1121,9 @@ let make = (
       // 1 px dot at the exact point. Solid = anchored, dashed = riding the fit.
       {anchors
       ->Array.map(((name, _)) =>
-        switch positionOf(name) {
+        // While points are being placed only the placed ones show: the rest
+        // are on the diagram, and the picture stays clear to tap.
+        switch placing && !(placed->Array.some(a => a.name == name)) ? None : positionOf(name) {
         | None => React.null
         | Some((x, y)) => {
             let isPlaced = placed->Array.some(a => a.name == name)
@@ -1202,6 +1253,134 @@ let make = (
       )
       ->React.array}
     </svg>
+    // The court diagram (see KioskCourt's tap to place): pick a point here,
+    // tap it in the picture. Away while the magnifier is up.
+    {placing && selected == None
+      ? {
+          let height = Math.max(160., Math.min(320., (containerH > 0. ? containerH : 300.) -. 64.))
+          let d = Float.toString
+          let dot = name => diagramPoint(worldOf(name))
+          <div
+            className={"absolute top-2 z-30 flex flex-col border-2 border-white/70 bg-black/75 shadow-2xl " ++ (
+              diagramRight ? "right-2" : "left-2"
+            )}
+            onPointerDown={event => ReactEvent.Pointer.stopPropagation(event)}>
+            <div className="flex items-center justify-between gap-2 px-2 pt-1">
+              <p className="min-w-0 text-[11px] font-semibold leading-tight text-kiosk-muted">
+                {React.string(
+                  current->Option.isSome
+                    ? Lingui.UtilString.t`Tap in the picture:`
+                    : Lingui.UtilString.t`Every point is placed`,
+                )}
+                <span className="block font-mono text-sm font-extrabold text-kiosk-accent">
+                  {React.string(current->Option.mapOr("", anchorLabel))}
+                </span>
+              </p>
+              <button
+                type_="button"
+                ariaLabel={Lingui.UtilString.t`Move the court diagram to the other side`}
+                onClick={_ => setDiagramRight(right => !right)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/30 text-white active:bg-white/10">
+                <Lucide.ArrowLeftRight \"aria-hidden"="true" size=16 />
+              </button>
+            </div>
+            <svg
+              role="group"
+              ariaLabel={Lingui.UtilString.t`Court diagram`}
+              viewBox="-0.55 -0.6 3.1 5.2"
+              style={ReactDOM.Style.make(
+                ~height=d(height) ++ "px",
+                ~width=d(height *. 3.1 /. 5.2) ++ "px",
+                ~display="block",
+                (),
+              )}>
+              {segments
+              ->Array.mapWithIndex(((wa, wb), index) => {
+                let ((x1, y1), (x2, y2)) = (diagramPoint(wa), diagramPoint(wb))
+                let net = snd(wa) == 0. && snd(wb) == 0.
+                <line
+                  key={index->Int.toString}
+                  x1={d(x1)}
+                  y1={d(y1)}
+                  x2={d(x2)}
+                  y2={d(y2)}
+                  stroke="#ffffff"
+                  strokeOpacity={net ? "0.9" : "0.55"}
+                  strokeWidth={net ? "0.06" : "0.035"}
+                  strokeDasharray={net ? "0.12 0.08" : ""}
+                />
+              })
+              ->React.array}
+              {[(Lingui.UtilString.t`FAR`, -0.3), (Lingui.UtilString.t`NEAR`, 4.48)]
+              ->Array.map(((label, y)) =>
+                <text
+                  key=label
+                  x="1"
+                  y={d(y)}
+                  textAnchor="middle"
+                  fill="#ffffff"
+                  fillOpacity="0.7"
+                  fontSize="0.24"
+                  fontWeight="800"
+                  fontFamily="monospace">
+                  {React.string(label)}
+                </text>
+              )
+              ->React.array}
+              {anchors
+              ->Array.map(((name, _)) => {
+                let (x, y) = dot(name)
+                let isCurrent = current == Some(name)
+                let isPlaced = placed->Array.some(a => a.name == name)
+                <g key=name>
+                  {isCurrent
+                    ? <circle
+                        cx={d(x)}
+                        cy={d(y)}
+                        r="0.3"
+                        fill="none"
+                        stroke="#bef264"
+                        strokeWidth="0.05"
+                        className="pointer-events-none animate-pulse"
+                      />
+                    : React.null}
+                  <circle
+                    cx={d(x)}
+                    cy={d(y)}
+                    r={isCurrent ? "0.18" : "0.14"}
+                    fill={isCurrent ? "#bef264" : isPlaced ? "#ffffff" : "#111111"}
+                    stroke={isCurrent ? "#bef264" : "#ffffff"}
+                    strokeWidth="0.04"
+                    className="pointer-events-none"
+                  />
+                  {isPlaced && !isCurrent
+                    ? <path
+                        d={"M " ++ d(x -. 0.07) ++ " " ++ d(y) ++ " l 0.05 0.05 l 0.09 -0.1"}
+                        fill="none"
+                        stroke="#111111"
+                        strokeWidth="0.04"
+                        className="pointer-events-none"
+                      />
+                    : React.null}
+                  // The touch target: the points are a unit apart at most.
+                  <circle
+                    role="button"
+                    ariaLabel={anchorLabel(name)}
+                    ariaPressed={isCurrent ? #"true" : #"false"}
+                    cx={d(x)}
+                    cy={d(y)}
+                    r="0.42"
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onClick={_ => setPicked(_ => Some(name))}
+                  />
+                </g>
+              })
+              ->React.array}
+            </svg>
+          </div>
+        }
+      : React.null}
     {switch loupeTarget {
     | Some((loupeName, (x, y))) => {
         // Keep the loupe out from under the handle it magnifies: top-left
@@ -1355,7 +1534,7 @@ let make = (
               <button
                 type_="button"
                 ariaLabel={Lingui.UtilString.t`Reset: this corner is inferred from the others again`}
-                onClick={_ => setPlaced(p => p->unanchored(loupeName))}
+                onClick={_ => remove(loupeName)}
                 className="flex h-9 flex-1 items-center justify-center gap-1 border border-red-400/60 text-sm font-extrabold text-red-200 active:bg-white/10">
                 <Lucide.RotateCcw \"aria-hidden"="true" size=16 />
                 {React.string(Lingui.UtilString.t`Reset`)}

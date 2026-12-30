@@ -63,10 +63,27 @@ type clip = {
   poster?: string,
 }
 
+// A kept clip and the labeler: not sent, asked for, on its way, or there.
+type labelerState = NotSent | Queued | Sending | Sent
+
 // A clip the host keeps beyond its session (the apps' library): the clip, the
 // session it was made in, the space it takes, whether it has left the device
 // (saved or shared), and whether its QR download is up.
-type keptClip = {clip: clip, session: string, bytes: float, exported: bool, shared: bool}
+type keptClip = {clip: clip, session: string, bytes: float, exported: bool, shared: bool, labeler: labelerState}
+
+// Whether this device's clips are taken for the labeler, and the key the
+// tracker's allow-list names the device by (None: the tracker could not be asked).
+type contributor = {device: option<string>, clips: option<bool>}
+
+// Kept clips sent to the cloud labeler as training data (the apps, for the
+// devices the tracker allows): each clip goes once, and stays marked sent.
+type labeler = {
+  who: unit => promise<contributor>,
+  // Asks for the clips to go (those not sent yet): they go in the background, `list` says how far.
+  send: array<clip> => promise<unit>,
+  // Why the clips asked for are not getting there, as the last `list` or `send` heard it.
+  problem: unit => option<string>,
+}
 
 // The clips the host keeps beyond their sessions — every clip a session makes
 // but a rally's review — until they are deleted.
@@ -75,6 +92,8 @@ type library = {
   list: unit => promise<(array<keptClip>, float)>,
   // Kept clips deleted for good.
   delete: array<clip> => promise<unit>,
+  // Sending kept clips to the labeler; None where the host cannot.
+  labeler: option<labeler>,
 }
 
 // Kiosk mode (the apps): players use the device at the court. The operator's
@@ -261,6 +280,7 @@ type camera = {
   locked: bool, // focus and exposure held
   view: KioskCourt.view, // the court the session uses
   courtOnFile: bool, // that view has a confirmed court for this mode
+  cooled?: bool, // its frame rate was lowered because the device is hot
 }
 
 // What the camera can be set to, as the running one reports it.
@@ -456,12 +476,20 @@ type session = {
   // kitchen's line or inside), an alarm when a player hits the ball from inside a
   // kitchen, and a Challenge's kitchen hits (`capabilities.kitchen`).
   setKitchen: bool => unit,
+  // The live camera's microphone on or off: clips with their sound, or filmed in
+  // silence (`capabilities.sound`). The camera starts over when it changes.
+  setSound: bool => unit,
   takeClip: unit => promise<result<clip, clipError>>,
   challenge: unit => promise<result<challenge, challengeError>>,
   video: option<videoControls>, // a saved video's controls; None on a camera
   zoom: option<zoomControls>, // None where the host cannot zoom its picture
   // Framing a built-in camera across its lenses (the apps' camera sessions).
   lensZoom?: lensZoom,
+  // The live picture drawn or not, where the host draws it itself (the apps):
+  // a game in play shows the court's outline instead, and the host saves the drawing.
+  picture?: bool => unit,
+  // The screen's brightness at its lowest or back (a game in play nobody is touching).
+  dim?: bool => unit,
   stop: unit => unit,
 }
 
@@ -501,6 +529,7 @@ type capabilities = {
   courtSetup: bool, // court setup over the session's feed
   cameraControls: bool, // resolution, frame rate, zoom and focus lock for the running camera
   kitchen: bool, // kitchen contacts (the players' shoes against the kitchens: the apps' people model)
+  sound: bool, // the live camera records its microphone, and can be told not to
 }
 
 // Record mode (the apps): the camera recorded as a camera app records —

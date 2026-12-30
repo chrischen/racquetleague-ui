@@ -220,8 +220,51 @@ let appLikeHost = (~consent: KioskHost.dataConsent): KioskHost.t => {
   let answer = ref(consent)
   // The language choice, kept here only: the story's page stays in English.
   let language = ref(None)
+  // A library of four kept clips (stills only), on a device whose clips the
+  // labeler takes: one is there already; sending the others takes a moment.
+  let poster = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'><rect width='16' height='9' fill='%23234'/></svg>"
+  let kept = ref(
+    [("a", KioskHost.Sent), ("b", NotSent), ("c", NotSent), ("d", NotSent)]->Array.mapWithIndex((
+      (id, labeler),
+      i,
+    ): KioskHost.keptClip => {
+      clip: {
+        url: "story:clip-" ++ id,
+        view: KioskCourt.DeviceView(""),
+        durationSeconds: 8. +. i->Int.toFloat,
+        hasAudio: false,
+        capturedAt: "10:0" ++ i->Int.toString,
+        frameTimes: [],
+        debug: None,
+        heat: 0.6 +. 0.1 *. i->Int.toFloat,
+        createdAt: Date.now() -. i->Int.toFloat *. 60000.,
+        poster,
+      },
+      session: "s1",
+      bytes: 4e6,
+      exported: false,
+      shared: false,
+      labeler,
+    }),
+  )
+  let mark = (urls, state) =>
+    kept := kept.contents->Array.map(k => urls->Array.includes(k.clip.url) ? {...k, labeler: state} : k)
+  let library: KioskHost.library = {
+    list: async () => (kept.contents, kept.contents->Array.reduce(0., (sum, k) => sum +. k.bytes)),
+    delete: async gone => kept := kept.contents->Array.filter(k => !(gone->Array.some(c => c.url == k.clip.url))),
+    labeler: Some({
+      who: async (): KioskHost.contributor => {device: Some("0123456789abcdef"), clips: Some(true)},
+      send: async clips => {
+        let urls = clips->Array.map(c => c.url)
+        mark(urls, Queued)
+        let _ = setTimeout(() => mark(urls, Sent), 2500)
+      },
+      problem: () => None,
+    }),
+  }
   {
     ...BrowserHost.host,
+    library: Some(library),
     capabilities: {
       cameraChoice: true,
       captureModes: false,
@@ -231,6 +274,7 @@ let appLikeHost = (~consent: KioskHost.dataConsent): KioskHost.t => {
       courtSetup: true,
       cameraControls: true,
       kitchen: true,
+      sound: true,
     },
     tracker: Some({
       get: async () => Ok(current.contents),

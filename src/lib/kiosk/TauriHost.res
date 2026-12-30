@@ -147,24 +147,57 @@ let joinClips = async (clips: array<clip>): result<clip, string> => {
 
 // The clips the engine keeps beyond their sessions (plugin LibraryPayload). A
 // kept clip's camera view is no longer at hand: its court is the device's.
-type keptPayload = {clip: clipPayload, session: string, bytes: float, exported: bool, shared: bool}
-type libraryPayload = {clips: array<keptPayload>, bytes: float}
+type keptPayload = {
+  clip: clipPayload,
+  session: string,
+  bytes: float,
+  exported: bool,
+  shared: bool,
+  labeler?: string,
+}
+type libraryPayload = {clips: array<keptPayload>, bytes: float, labelerError?: string}
+type contributorPayload = {device: Nullable.t<string>, clips: Nullable.t<bool>}
+
+// Why clips asked for are not reaching the labeler, as the engine last said.
+let labelerProblem = ref(None)
 
 let library: library = {
   list: async () =>
     switch await call("library_clips", Object.make()) {
-    | Ok(reply: libraryPayload) => (
+    | Ok(reply: libraryPayload) =>
+      labelerProblem := reply.labelerError
+      (
         reply.clips->Array.map((kept): KioskHost.keptClip => {
           clip: clipOf(kept.clip, ~view=KioskCourt.DeviceView("")),
           session: kept.session,
           bytes: kept.bytes,
           exported: kept.exported,
           shared: kept.shared,
+          labeler: switch kept.labeler {
+          | Some("queued") => Queued
+          | Some("sending") => Sending
+          | Some("sent") => Sent
+          | _ => NotSent
+          },
         }),
         reply.bytes,
       )
     | Error(_) => ([], 0.)
     },
+  labeler: Some({
+    who: async () =>
+      switch await call("contributor", Object.make()) {
+      | Ok(reply: contributorPayload) =>
+        ({device: reply.device->Nullable.toOption, clips: reply.clips->Nullable.toOption}: KioskHost.contributor)
+      | Error(_) => ({device: None, clips: None}: KioskHost.contributor)
+      },
+    send: async clips =>
+      switch await call("contribute_clips", {"ids": clips->Array.filterMap(clip => clipIds->Dict.get(clip.url))}) {
+      | Ok(reply: libraryPayload) => labelerProblem := reply.labelerError
+      | Error(message) => labelerProblem := Some(message)
+      },
+    problem: () => labelerProblem.contents,
+  }),
   delete: async clips => {
     let ids = clips->Array.filterMap(clip => clipIds->Dict.get(clip.url))
     clips->Array.forEach(clip => clipIds->Dict.delete(clip.url))
@@ -403,6 +436,7 @@ type cameraPayload = {
   courtOnFile: bool,
   // A USB camera, which stays put when the device moves (its court is kept).
   fixed: bool,
+  cooled?: bool,
   controls: controlsPayload,
 }
 
@@ -414,6 +448,7 @@ let cameraOf = (p: cameraPayload): (camera, cameraControls) => (
     locked: p.locked,
     view: p.fixed ? KioskCourt.CameraView(p.view) : KioskCourt.DeviceView(p.view),
     courtOnFile: p.courtOnFile,
+    cooled: ?p.cooled,
   },
   {
     lenses: p.controls.lenses,
@@ -574,6 +609,7 @@ let start = async (options: startOptions): result<session, startError> => {
         },
       )->ignore,
     setKitchen: on => call("set_kitchen", {"on": on})->ignore,
+    setSound: on => call("set_sound", {"on": on})->ignore,
     takeClip: async () =>
       switch await call("take_clip", Object.make()) {
       | Ok(payload) => Ok(clipOf(payload, ~view))
@@ -600,6 +636,8 @@ let start = async (options: startOptions): result<session, startError> => {
       preview: part => call("zoom_preview", {"part": part->Nullable.fromOption})->ignore,
       set: part => call("zoom_set", {"part": part->Nullable.fromOption})->ignore,
     }),
+    picture: on => call("show_picture", {"on": on})->ignore,
+    dim: on => call("dim_recorder", {"on": on})->ignore,
     lensZoom: ?switch options.source {
     | Camera(_) =>
       Some({
@@ -789,6 +827,7 @@ let host: t = {
     courtSetup: true,
     cameraControls: true,
     kitchen: true,
+    sound: true,
   },
   health,
   tracker: Some(tracker),

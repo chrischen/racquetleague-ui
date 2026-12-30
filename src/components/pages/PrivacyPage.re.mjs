@@ -62,6 +62,12 @@ function PrivacyPage(props) {
                                       children: t`Everything that looks at the camera picture runs on the device itself: finding the ball, the court lines and the players, following them, and working out where the ball bounced. The app does not stream or upload video. The only things that ever leave the device are described below; each is off until you or the device's operator turns it on.`
                                     }),
                                 JsxRuntime.jsx(StaticDoc.H2.make, {
+                                      children: t`Sound`
+                                    }),
+                                JsxRuntime.jsx(StaticDoc.P.make, {
+                                      children: t`The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound.`
+                                    }),
+                                JsxRuntime.jsx(StaticDoc.H2.make, {
                                       children: t`Helping improve the detection, if you choose`
                                     }),
                                 JsxRuntime.jsx(StaticDoc.P.make, {

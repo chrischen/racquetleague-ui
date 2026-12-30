@@ -235,6 +235,15 @@ let restoredState = "restored"
 // re-checked: feeds the solve, labels as derived, until kept or dragged.
 let autoState = "auto"
 let stateOf = (a: placedAnchor) => a.state->Option.getOr(anchoredState)
+// Whether a host follows the point as the camera moves: only marks the user
+// has checked. A suggested point not yet kept may sit on a player or bare
+// floor (measured: a misdetected court's points rode the players, 68 px
+// jumps), and a hidden mark's look is whatever hides it — those stay put
+// until they are kept or dragged.
+let isFollowed = (a: placedAnchor) => {
+  let state = stateOf(a)
+  state == anchoredState || state == restoredState
+}
 let withState = (placed: array<placedAnchor>, name: string, state: string) =>
   placed->Array.map(a => a.name == name ? {...a, state} : a)
 
@@ -763,4 +772,60 @@ let lensSuggestions = (
     ->Array.slice(~start=0, ~end=missing)
     ->Array.map(((name, _)) => name)
   }
+}
+
+// ── Tap to place ─────────────────────────────────────────────────────────────
+// Until the anchors give the full fit, the court is placed point by point: a
+// point is picked on a small court diagram and then tapped in the picture —
+// which works whichever way the court lies in the frame, where dragging a
+// default court's handles across it does not.
+
+// The order points are offered in (any may be picked instead): the far
+// baseline and the near kitchen line first — the long quad a camera behind a
+// baseline sees whole — then the rest, corners before centres.
+let placeOrder = [
+  "far_baseline_left",
+  "far_baseline_right",
+  "near_kitchen_right",
+  "near_kitchen_left",
+  "near_baseline_left",
+  "near_baseline_right",
+  "far_kitchen_left",
+  "far_kitchen_right",
+  "net_left",
+  "net_right",
+  "near_kitchen_centre",
+  "far_kitchen_centre",
+  "near_baseline_centre",
+  "far_baseline_centre",
+]
+
+// The next point to place: the first in the order with no mark yet.
+let nextToPlace = (placed: array<placedAnchor>): option<string> =>
+  placeOrder->Array.find(name => !(placed->Array.some(a => a.name == name)))
+
+// A point of the screen (client px) in the frame's native px; None outside the
+// frame. `box` is the frame's rectangle on screen (left, top, width, height).
+let pointInFrame = (
+  ~box as (left, top, w, h): (float, float, float, float),
+  ~nativeW: float,
+  ~nativeH: float,
+  (cx, cy): (float, float),
+): option<(float, float)> =>
+  w > 0. && h > 0. && cx >= left && cx <= left +. w && cy >= top && cy <= top +. h
+    ? Some(((cx -. left) /. w *. nativeW, (cy -. top) /. h *. nativeH))
+    : None
+
+// The court diagram: a schematic, not to scale — three columns a unit apart
+// and the five lines across (far baseline at 0, net at 2, near baseline at 4)
+// spread so every point is a fingertip from the next (to scale, the kitchen
+// lines sit a third as far from the net as the baselines do).
+let diagramKitchen = 0.85
+let diagramPoint = ((wx, wy): (float, float)): (float, float) => {
+  let depth = Math.abs(wy)
+  let row =
+    depth <= kitchenDepth
+      ? depth /. kitchenDepth *. diagramKitchen
+      : diagramKitchen +. (depth -. kitchenDepth) /. (halfLen -. kitchenDepth) *. (2. -. diagramKitchen)
+  (wx /. halfWid +. 1., 2. +. (wy < 0. ? -.row : row))
 }

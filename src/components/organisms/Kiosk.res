@@ -1,4 +1,7 @@
 %%raw("import { t } from '@lingui/macro'")
+
+// The app's logo, lime on transparent (cut from tails apps/icons).
+@module("/src/assets/pickle-tails.png") external pickleTailsLogo: string = "default"
 open Util
 
 // Camera kiosk UI, converted from the Magic Patterns "COURTSIDE.AI" design.
@@ -74,6 +77,7 @@ let testModeStorageKey = "kiosk.testMode"
 // are joined into one video when the session ends.
 let autoRalliesStorageKey = "kiosk.autoRallies"
 let kitchenStorageKey = "kiosk.kitchen"
+let soundStorageKey = "kiosk.sound"
 // Before Auto-Rallies: auto-clip (hot rallies), its threshold, and Record
 // Rallies (every rally, as one video) — carried over once.
 let legacyAutoClipKey = "kiosk.autoClip"
@@ -106,11 +110,14 @@ let commonModes: array<KioskHost.cameraMode> = [
   {width: 3840, height: 2160, fps: 30},
   {width: 3840, height: 2160, fps: 60},
 ]
-// The minimum-heat slider (what makes a rally hot): rally heat from 40 % to
-// 95 %, in 5 % steps.
+// The minimum-heat slider (what makes a rally hot): rally heat from 40 to 95,
+// in steps of 5.
 let minHeatLow = 0.4
 let minHeatHigh = 0.95
 let clampMinHeat = v => Math.min(minHeatHigh, Math.max(minHeatLow, Math.round(v *. 20.) /. 20.))
+// A heat (0..1) as every screen shows it — the live bar, the settings, a
+// clip, the recording editor: a whole number from 0 to 100.
+let heatText = (heat: float) => Math.round(Math.min(1., Math.max(0., heat)) *. 100.)->Float.toInt->Int.toString
 
 // "1 clip" / "N clips".
 let clipsCount = (n: int) =>
@@ -2462,8 +2469,10 @@ module CameraPanel = {
 
 module AutoRalliesSettings = {
   // What Auto-Rallies keeps — every rally, or only the hot ones — and the heat
-  // that makes a rally hot (the history marks hot clips by it). Changes apply
-  // at once. (Joining clips into one video is the review screen's.)
+  // a rally is hot from: what the live bar marks, what Hot rallies keeps, and
+  // what every clip list marks hot by (each rally clip shows its own heat on
+  // the same scale). Changes apply at once. (Joining clips into one video is
+  // the review screen's.)
   @react.component
   let make = (~rules: KioskHost.autoRallies, ~onRules: KioskHost.autoRallies => unit) => {
     let pct = v => (v *. 100.)->Float.toFixed(~digits=0)
@@ -2502,9 +2511,9 @@ module AutoRalliesSettings = {
       <div className="px-1">
         <div className="flex items-baseline justify-between">
           <label htmlFor="kiosk-min-heat" className="text-sm font-semibold text-white">
-            {rules.level == KioskHost.EveryRally ? t`Hot from heat` : t`Minimum heat`}
+            {t`Hot from heat`}
           </label>
-          <span className="font-mono text-2xl font-bold text-kiosk-accent"> {React.string(pct(rules.minHeat))} </span>
+          <span className="font-mono text-2xl font-bold text-kiosk-accent"> {React.string(heatText(rules.minHeat))} </span>
         </div>
         <input
           id="kiosk-min-heat"
@@ -2528,12 +2537,10 @@ module AutoRalliesSettings = {
   }
 }
 
-module KitchenSwitch = {
-  // Kitchen contacts on or off (where the host's people model can tell): each
-  // player's disc over the live picture turns red on a kitchen's line or inside
-  // it, and Check call marks when shoes touched a kitchen.
+module SettingSwitch = {
+  // A setting that is on or off: what it is, what it does, and which it is now.
   @react.component
-  let make = (~on: bool, ~onToggle: unit => unit) =>
+  let make = (~on: bool, ~onToggle: unit => unit, ~icon: React.element, ~title: React.element, ~detail: React.element) =>
     <button
       type_="button"
       role="switch"
@@ -2549,13 +2556,11 @@ module KitchenSwitch = {
             "flex h-14 w-14 shrink-0 items-center justify-center border-2",
             on ? "border-kiosk-accent text-kiosk-accent" : "border-kiosk-border text-kiosk-muted",
           ])}>
-          <Lucide.Footprints \"aria-hidden"="true" size=25 />
+          icon
         </span>
         <span>
-          <span className="block text-lg font-extrabold"> {t`Kitchen contacts`} </span>
-          <span className="mt-1 block text-sm text-kiosk-muted">
-            {t`Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call`}
-          </span>
+          <span className="block text-lg font-extrabold"> title </span>
+          <span className="mt-1 block text-sm text-kiosk-muted"> detail </span>
         </span>
       </span>
       <span
@@ -2566,6 +2571,35 @@ module KitchenSwitch = {
         {on ? t`ON` : t`OFF`}
       </span>
     </button>
+}
+
+module KitchenSwitch = {
+  // Kitchen contacts on or off (where the host's people model can tell): each
+  // player's disc over the live picture turns red on a kitchen's line or inside
+  // it, and Check call marks when shoes touched a kitchen.
+  @react.component
+  let make = (~on: bool, ~onToggle: unit => unit) =>
+    <SettingSwitch
+      on
+      onToggle
+      icon={<Lucide.Footprints \"aria-hidden"="true" size=25 />}
+      title={t`Kitchen contacts`}
+      detail={t`Mark players red on the kitchen line or inside it, sound an alarm when one hits the ball from there, and mark those hits in Check call`}
+    />
+}
+
+module SoundSwitch = {
+  // The live camera's microphone on or off (where the host records one): a
+  // clip is heard as well as seen.
+  @react.component
+  let make = (~on: bool, ~onToggle: unit => unit) =>
+    <SettingSwitch
+      on
+      onToggle
+      icon={on ? <Lucide.Mic \"aria-hidden"="true" size=25 /> : <Lucide.MicOff \"aria-hidden"="true" size=25 />}
+      title={t`Record sound`}
+      detail={t`Clips carry the sound of the court, voices included. Off, the camera films in silence`}
+    />
 }
 
 // The pages the apps link to on pkuru.com (App Store listing, Settings).
@@ -2715,6 +2749,41 @@ module PrivacySettings = {
   }
 }
 
+module ContributorSettings = {
+  // Training clips (a host that can send kept clips to the labeler): whether
+  // the tracker takes this device's, and the id its allow-list names it by.
+  @react.component
+  let make = (~labeler: KioskHost.labeler) => {
+    let (who, setWho) = React.useState(() => (None: option<KioskHost.contributor>))
+    React.useEffect0(() => {
+      let cancelled = ref(false)
+      labeler.who()
+      ->Promise.thenResolve(found =>
+        if !cancelled.contents {
+          setWho(_ => Some(found))
+        }
+      )
+      ->ignore
+      Some(() => cancelled := true)
+    })
+    switch who {
+    | Some({device: Some(device), clips}) =>
+      <section className="mt-6">
+        <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`TRAINING CLIPS`} </p>
+        <div className="mt-3 border-2 border-kiosk-border bg-kiosk-raised px-4 py-3 text-white">
+          <p className="font-semibold">
+            {clips == Some(true)
+              ? t`This device can send saved clips to the labeler: Saved clips, Select, Send to labeler.`
+              : t`This device is not set up to send clips to the labeler.`}
+          </p>
+          <p className="mt-1 select-text font-mono text-sm text-kiosk-muted"> {t`Device ID ${device}`} </p>
+        </div>
+      </section>
+    | _ => React.null
+    }
+  }
+}
+
 module LanguageSettings = {
   // The page's language (a host that owns it: the apps): Automatic — the
   // phone's, named — or one the user chose, each in its own name. Applies at
@@ -2813,7 +2882,7 @@ module AboutSettings = {
     let link = "text-white underline underline-offset-4"
     <section className="mt-8">
       <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`ABOUT`} </p>
-      <p className="mt-3 text-lg font-extrabold text-white"> {React.string("Pickle Tails")} </p>
+      <img src=pickleTailsLogo alt="Pickle Tails" className="mt-3 h-16 w-auto" />
       {switch info {
       | Some(Some(found)) => {
           let appVersion = found.version
@@ -2848,6 +2917,8 @@ module SettingsPanel = {
     ~onAutoRallies: KioskHost.autoRallies => unit,
     ~kitchen: bool,
     ~onKitchen: bool => unit,
+    ~sound: bool,
+    ~onSound: bool => unit,
     // The running camera (its own controls), else the mode the next one opens with.
     ~liveCamera: option<(KioskHost.camera, KioskHost.cameraControls)>,
     ~cameraMode: option<KioskHost.cameraMode>,
@@ -2901,6 +2972,10 @@ module SettingsPanel = {
         }}
         {switch host.privacy {
         | Some(privacy) => <PrivacySettings privacy consent onConsent />
+        | None => React.null
+        }}
+        {switch host.library->Option.flatMap(library => library.labeler) {
+        | Some(labeler) => <ContributorSettings labeler />
         | None => React.null
         }}
         {switch host.language {
@@ -3017,6 +3092,14 @@ module SettingsPanel = {
               </p>
               <div className="mt-3">
                 <KitchenSwitch on=kitchen onToggle={() => onKitchen(!kitchen)} />
+              </div>
+            </div>
+          : React.null}
+        {host.capabilities.sound
+          ? <div className="mt-8">
+              <p className="font-mono text-sm font-semibold text-kiosk-muted"> {t`SOUND`} </p>
+              <div className="mt-3">
+                <SoundSwitch on=sound onToggle={() => onSound(!sound)} />
               </div>
             </div>
           : React.null}
@@ -3223,6 +3306,9 @@ module LiveHud = {
     ~onOpenSettings: unit => unit,
     // The camera controls (a running camera on a host that offers them).
     ~onOpenCamera: option<unit => unit>,
+    // The camera's picture, where the screen can go without it (the court's
+    // outline instead): whether it is shown, and showing or hiding it.
+    ~picture: option<(bool, unit => unit)>=?,
     // A saved video's name (None: the camera), and whether it has played out.
     ~video: option<string>,
     ~videoEnded: bool,
@@ -3288,7 +3374,7 @@ module LiveHud = {
             let hot = reading.phase == "hot"
             <div
               className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-wide sm:text-[11px] lg:text-xs"
-              ariaLabel={"Rally heat " ++ pct(reading.avg) ++ "%" ++ (hot ? ", hot" : "")}>
+              ariaLabel={"Rally heat " ++ heatText(reading.avg) ++ (hot ? ", hot" : "")}>
               <span className="hidden text-kiosk-muted sm:inline"> {t`HEAT`} </span>
               <span className="relative h-1.5 w-14 overflow-visible rounded-full bg-white/15 sm:w-20 lg:w-28">
                 <span
@@ -3303,12 +3389,28 @@ module LiveHud = {
                   style={ReactDOM.Style.make(~left=pct(reading.threshold) ++ "%", ())}
                 />
               </span>
-              <span className={hot ? "text-kiosk-accent" : "text-white"}>
-                {hot ? t`HOT` : React.string(pct(reading.avg) ++ "%")}
+              // The rally's heat so far, on the scale its clip will show.
+              <span className={cx(["tabular-nums", hot ? "text-kiosk-accent" : "text-white"])}>
+                {hot ? <> {t`HOT`} {React.string(" " ++ heatText(reading.avg))} </> : React.string(heatText(reading.avg))}
               </span>
             </div>
           }
         | _ => React.null
+        }}
+        {switch picture {
+        | Some((shown, toggle)) =>
+          <button
+            type_="button"
+            onClick={_ => toggle()}
+            ariaPressed={shown ? #"true" : #"false"}
+            ariaLabel={shown ? Lingui.UtilString.t`Hide camera` : Lingui.UtilString.t`Show camera`}
+            className="flex h-9 items-center gap-1.5 px-1 font-mono text-[10px] font-semibold text-kiosk-muted transition-[color,transform] duration-150 ease-out active:translate-y-0.5 active:text-white sm:h-10 sm:text-[11px] lg:text-xs">
+            {shown
+              ? <Lucide.EyeOff \"aria-hidden"="true" size=15 />
+              : <Lucide.Eye \"aria-hidden"="true" size=15 />}
+            <span className="hidden lg:inline"> {shown ? t`HIDE` : t`SHOW`} </span>
+          </button>
+        | None => React.null
         }}
         {switch onOpenCamera {
         | Some(open_) =>
@@ -3364,36 +3466,67 @@ module LiveHud = {
   }
 }
 
-module ClipButton = {
-  // One clip in a list: its length; a rally clip in the accent, a hot one red.
+// Whether a rally clip is hot by the current bar.
+let isHotClip = (rules: KioskHost.autoRallies, clip: clipState) =>
+  clip.heat->Option.mapOr(false, heat => rules->KioskHost.isHot(heat))
+
+// "N hot (from B)": how many clips are hot, and the heat they are hot from.
+let hotFromText = (n: int, rules: KioskHost.autoRallies) =>
+  Lingui.UtilString.t`${n->Int.toString} hot (from ${heatText(rules.minHeat)})`
+
+module HeatBadge = {
+  // A rally clip's heat over its still, the same on every clip list: red with
+  // a filled flame when it is hot by the Auto-Rallies bar, dark otherwise.
   @react.component
-  let make = (~clip: clipState, ~rally: bool, ~hot: bool, ~selected: bool, ~onSelect: unit => unit) => {
+  let make = (~heat: float, ~hot: bool, ~className: string) =>
+    <span
+      className={cx([
+        "flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-white",
+        hot ? "bg-red-500" : "bg-black/75",
+        className,
+      ])}>
+      <Lucide.Flame \"aria-hidden"="true" className={hot ? "fill-current" : "text-red-400"} size=13 />
+      <span className="sr-only"> {hot ? t`Hot` : t`Heat`} </span>
+      {React.string(heatText(heat))}
+    </span>
+}
+
+module ClipButton = {
+  // One clip in a list: a rally clip's heat and its length (in the accent, a
+  // hot one red), a hand-made clip's length.
+  @react.component
+  let make = (~clip: clipState, ~hot: bool, ~selected: bool, ~onSelect: unit => unit) => {
     let seconds = clip.durationSeconds->Float.toFixed(~digits=0)
     <button
       type_="button"
       onClick={_ => onSelect()}
       ariaPressed={selected ? #"true" : #"false"}
-      ariaLabel={(hot ? "Hot rally" : rally ? "Rally" : "Manual") ++ " clip, " ++ seconds ++ " seconds"}
+      ariaLabel={switch clip.heat {
+      | Some(heat) => (hot ? "Hot rally" : "Rally") ++ " clip, heat " ++ heatText(heat) ++ ", " ++ seconds ++ " seconds"
+      | None => "Manual clip, " ++ seconds ++ " seconds"
+      }}
       className={cx([
         "flex min-h-10 min-w-16 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3 font-mono text-sm font-semibold transition-[background-color,border-color,transform] duration-150 ease-out active:translate-y-0.5 lg:min-h-12 lg:min-w-20 lg:text-base",
         hot
           ? "border-red-500 bg-red-500 text-white"
-          : rally
+          : clip.heat->Option.isSome
           ? "border-kiosk-accent/50 bg-white/5 text-kiosk-accent"
           : "border-white/40 bg-white/5 text-white",
         selected ? "ring-2 ring-white ring-offset-2 ring-offset-black" : "",
       ])}>
-      {hot
-        ? <Lucide.Flame \"aria-hidden"="true" className="fill-current" size=17 />
-        : <Lucide.Film \"aria-hidden"="true" size=17 />}
+      {switch clip.heat {
+      | Some(heat) =>
+        <>
+          <Lucide.Flame \"aria-hidden"="true" className={hot ? "fill-current" : ""} size=17 />
+          <span className="tabular-nums"> {React.string(heatText(heat))} </span>
+          <span ariaHidden=true className="opacity-60"> {React.string("·")} </span>
+        </>
+      | None => <Lucide.Film \"aria-hidden"="true" size=17 />
+      }}
       {React.string(seconds ++ "s")}
     </button>
   }
 }
-
-// Whether a rally clip is hot by the current bar.
-let isHotClip = (rules: KioskHost.autoRallies, clip: clipState) =>
-  clip.heat->Option.mapOr(false, heat => rules->KioskHost.isHot(heat))
 
 module ClipList = {
   // Over the live view's bottom-left: one counter for every clip of the
@@ -3481,7 +3614,7 @@ module ClipsSheet = {
                 ? <>
                     {React.string(" · ")}
                     <span className="font-semibold text-red-400">
-                      {t`${hot->Array.length->Int.toString} hot`}
+                      {React.string(hotFromText(hot->Array.length, rules))}
                     </span>
                   </>
                 : React.null}
@@ -3515,7 +3648,7 @@ module ClipsSheet = {
                 onClick={_ => setHotOnly(_ => true)}
                 className={filter(hotOnly ? "bg-red-500 text-white" : "text-white")}>
                 <Lucide.Flame \"aria-hidden"="true" className="fill-current" size=15 />
-                {t`Hot`}
+                {t`Hot · ${heatText(rules.minHeat)}`}
               </button>
             </div>
           : React.null}
@@ -3526,7 +3659,6 @@ module ClipsSheet = {
               <ClipButton
                 key=clip.url
                 clip
-                rally={clip.heat->Option.isSome}
                 hot={isHotClip(rules, clip)}
                 selected=false
                 onSelect={() => onSelect(clip)}
@@ -3655,7 +3787,7 @@ module LiveControls = {
                     {switch autoRallies.level {
                     | KioskHost.EveryRally => t`Every rally`
                     | KioskHost.HotRallies =>
-                      t`Hot · ${(autoRallies.minHeat *. 100.)->Float.toFixed(~digits=0)}`
+                      t`Hot · ${heatText(autoRallies.minHeat)}`
                     }}
                   </span>
                   <span className="lg:hidden"> {t`Level`} </span>
@@ -3686,7 +3818,7 @@ module LiveControls = {
             title={rallyInPlay
               ? Lingui.UtilString.t`Reviews the rally in play`
               : rallyReady
-              ? Lingui.UtilString.t`Opens the last rally`
+              ? Lingui.UtilString.t`Reviews the last rally, up to now`
               : Lingui.UtilString.t`Reviews the last seconds of play`}
             onClick={_ => onAction(Challenge)}
             className={cx([
@@ -4301,7 +4433,10 @@ module ClipPlaybackScreen = {
           <Lucide.X \"aria-hidden"="true" size=24 />
         </button>
         <div className="min-w-0 rounded-full bg-black/55 px-5 py-2.5 text-center backdrop-blur-md">
-          <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-kiosk-accent"> sourceLabel </p>
+          <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-kiosk-accent">
+            sourceLabel
+            {clip.heat->Option.mapOr(React.null, heat => <> {React.string(" · ")} {t`HEAT`} {React.string(" " ++ heatText(heat))} </>)}
+          </p>
           <h1 className="truncate text-base font-bold text-white sm:text-lg">
             {t`${clip.durationSeconds->Float.toFixed(~digits=1)} seconds`}
           </h1>
@@ -4677,19 +4812,12 @@ module StillCourtSetup = {
           onDone
           onHold={on => holding.current = on}
           tracked=st.tracked
-          // Only marks the user has checked are followed: a suggested point
-          // not yet kept may sit on a player or bare floor (measured: a
-          // misdetected court's points rode the players, 68 px jumps), and a
-          // hidden mark's look is whatever hides it. The rest stay put until
-          // they are kept or dragged.
+          // Only marks the user has checked are followed (KioskCourt.isFollowed).
           onPlaced={placed =>
             track->Option.forEach(follow =>
               follow(
                 placed
-                ->Array.filter(a => {
-                  let state = KioskCourt.stateOf(a)
-                  state == KioskCourt.anchoredState || state == KioskCourt.restoredState
-                })
+                ->Array.filter(KioskCourt.isFollowed)
                 ->Array.map(a => {KioskHost.name: a.name, x: a.x, y: a.y}),
               )
             )}
@@ -4701,10 +4829,12 @@ module StillCourtSetup = {
 
 module SaveRalliesSheet = {
   // Clips — all of them, or only the hot ones — joined into one video in the
-  // order they happened (footage two share appears once) and saved: in the
-  // apps rendered with the pkuru.com mark (and the ball's trail, if asked) to
-  // the photo library; as a download in a browser.
+  // order they happened (footage two share appears once) and saved or shared:
+  // in the apps rendered with the pkuru.com mark and a clip's own export
+  // choices (ExportChoice's switches: the ball's trail, vertical) to the photo
+  // library or the share sheet; as a download in a browser.
   type scope = All | HotOnly
+  type action = Save | Share
   type phase = Choose | Joining | Rendering(float) | Saved | Failed(string)
 
   @react.component
@@ -4723,7 +4853,9 @@ module SaveRalliesSheet = {
     let deleteExported = host.library->Option.flatMap(_ => onDeleteExported)
     let (scope, setScope) = React.useState(() => All)
     let (phase, setPhase) = React.useState(() => Choose)
-    let (withTrails, setWithTrails) = React.useState(() => false)
+    let (withTrails, setWithTrails) = React.useState(() => true)
+    let (vertical, setVertical) = React.useState(() => false)
+    let (action, setAction) = React.useState(() => Save)
     let chosen = scope == HotOnly ? hot : clips
     let seconds = (list: array<clipState>) => list->Array.reduce(0., (sum, clip) => sum +. clip.durationSeconds)
     // The ball's trail, where the host can draw it over what the tracker saw.
@@ -4733,28 +4865,34 @@ module SaveRalliesSheet = {
     | Joining | Rendering(_) => true
     | _ => false
     }
-    let save = () => {
+    // Vertical follows the ball: only where its trail is known.
+    let upright = vertical && canTrail
+    let export = (action: action) => {
+      setAction(_ => action)
       setPhase(_ => Joining)
       let run = async () =>
         switch await host.joinClips(chosen) {
         | Ok(joined) => {
-            let saved = switch host.deviceExport {
-            | Some(deviceExport) =>
-              await deviceExport.save(joined, ~trails=trailing && joined.trails == Some(true), ~vertical=false, ~onProgress=fraction =>
-                setPhase(_ => Rendering(fraction))
-              )
-            | None => {
+            let trails = trailing && joined.trails == Some(true)
+            let onProgress = fraction => setPhase(_ => Rendering(fraction))
+            // Some(true): left the device; Some(false): the share sheet was dismissed.
+            let done = switch (host.deviceExport, action) {
+            | (Some(deviceExport), Save) =>
+              (await deviceExport.save(joined, ~trails, ~vertical=upright, ~onProgress))->Result.map(() => true)
+            | (Some(deviceExport), Share) => await deviceExport.share(joined, ~trails, ~vertical=upright, ~onProgress)
+            | (None, _) => {
                 ClipSave.downloadUrl(joined.url, "courtside-rallies-" ++ Date.now()->Float.toString ++ ".mp4")
-                Ok()
+                Ok(true)
               }
             }
             host.release(joined)
-            if saved->Result.isOk {
+            if done == Ok(true) {
               onExported(chosen)
             }
             setPhase(_ =>
-              switch saved {
-              | Ok() => Saved
+              switch done {
+              | Ok(true) => Saved
+              | Ok(false) => Choose
               | Error(message) => Failed(message)
               }
             )
@@ -4767,7 +4905,7 @@ module SaveRalliesSheet = {
       (All, allLabel, clips, <Lucide.Film \"aria-hidden"="true" size=22 />),
       (
         HotOnly,
-        Lingui.UtilString.t`Hot clips only`,
+        Lingui.UtilString.t`Hot clips only (from ${heatText(rules.minHeat)})`,
         hot,
         <Lucide.Flame \"aria-hidden"="true" className="fill-current text-red-500" size=22 />,
       ),
@@ -4790,11 +4928,16 @@ module SaveRalliesSheet = {
           <div className="flex flex-col items-center py-6 text-center">
             <Lucide.CheckCircle2 \"aria-hidden"="true" className="text-kiosk-accent" size=56 />
             <h2 id="save-rallies-heading" className="mt-4 text-2xl font-extrabold text-white">
-              {host.deviceExport->Option.isSome ? t`Saved to Photos` : t`Downloaded`}
+              {switch (host.deviceExport, action) {
+              | (Some(_), Save) => t`Saved to Photos`
+              | (Some(_), Share) => t`Shared`
+              | (None, _) => t`Downloaded`
+              }}
             </h2>
             <p className="mt-1 text-kiosk-muted">
               {t`${clipsCount(chosen->Array.length)} · ${formatClock(seconds(chosen))} as one video`}
               {trailing ? t` · with ball trails` : React.null}
+              {upright ? t` · vertical` : React.null}
             </p>
             {switch deleteExported {
             | Some(delete) =>
@@ -4836,7 +4979,7 @@ module SaveRalliesSheet = {
           <>
             <div className="mt-4 flex items-start justify-between gap-4">
               <div>
-                <h2 id="save-rallies-heading" className="text-2xl font-extrabold text-white"> {t`Save as one video`} </h2>
+                <h2 id="save-rallies-heading" className="text-2xl font-extrabold text-white"> {t`Export as one video`} </h2>
                 <p className="mt-1 text-sm text-kiosk-muted"> {t`Clips are joined in the order they happened.`} </p>
               </div>
               {busy
@@ -4886,35 +5029,23 @@ module SaveRalliesSheet = {
               })
               ->React.array}
             </div>
-            {host.deviceExport->Option.isSome
-              ? <button
-                  type_="button"
-                  role="switch"
-                  ariaChecked={withTrails ? #"true" : #"false"}
-                  disabled={busy || !canTrail}
-                  onClick={_ => setWithTrails(on => !on)}
-                  className="mt-4 flex min-h-16 w-full items-center gap-4 rounded-2xl bg-kiosk-raised px-4 text-left disabled:opacity-60">
-                  <Lucide.Sparkles
-                    \"aria-hidden"="true" className={withTrails ? "text-kiosk-accent" : "text-kiosk-muted"} size=22
+            {host.deviceExport->Option.isSome && !busy
+              ? <div className={cx(["mt-4 grid gap-2 text-white", canTrail ? "" : "pointer-events-none opacity-50"])}>
+                  <ExportChoice.Switch
+                    on=trailing
+                    onToggle={() => setWithTrails(on => !on)}
+                    icon={<Lucide.Sparkles \"aria-hidden"="true" size=22 />}
+                    title={Lingui.UtilString.t`Ball trails`}
+                    detail={Lingui.UtilString.t`The ball's path and its bounces drawn over the video`}
                   />
-                  <span className="flex-1">
-                    <span className="block font-extrabold text-white"> {t`Ball trails`} </span>
-                    <span className="block text-sm text-kiosk-muted"> {t`Draw the ball's path behind it`} </span>
-                  </span>
-                  <span
-                    ariaHidden=true
-                    className={cx([
-                      "relative h-8 w-[52px] shrink-0 rounded-full transition-[background-color] duration-200 ease-out",
-                      withTrails ? "bg-kiosk-accent" : "bg-white/20",
-                    ])}>
-                    <span
-                      className={cx([
-                        "absolute left-0.5 top-0.5 h-7 w-7 rounded-full bg-white shadow transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                        withTrails ? "translate-x-5" : "translate-x-0",
-                      ])}
-                    />
-                  </span>
-                </button>
+                  <ExportChoice.Switch
+                    on=upright
+                    onToggle={() => setVertical(on => !on)}
+                    icon={<Lucide.Smartphone \"aria-hidden"="true" size=22 />}
+                    title={Lingui.UtilString.t`Vertical`}
+                    detail={Lingui.UtilString.t`A 9:16 video that follows the ball`}
+                  />
+                </div>
               : React.null}
             {switch phase {
             | Failed(message) =>
@@ -4923,41 +5054,49 @@ module SaveRalliesSheet = {
             }}
             {switch phase {
             | Joining | Rendering(_) =>
-              <div className="mt-6" ariaLive=#polite>
-                <div className="flex justify-between text-sm font-semibold text-white">
-                  {switch phase {
-                  | Rendering(fraction) =>
-                    <>
-                      <span> {trailing ? t`Adding ball trails…` : t`Preparing video…`} </span>
-                      <span className="font-mono">
-                        {React.string((fraction *. 100.)->Float.toFixed(~digits=0) ++ "%")}
-                      </span>
-                    </>
-                  | _ => <span> {t`Joining ${clipsCount(chosen->Array.length)}…`} </span>
-                  }}
-                </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-kiosk-raised">
-                  {switch phase {
-                  | Rendering(fraction) =>
-                    <div
-                      className="h-full rounded-full bg-kiosk-accent transition-[width] duration-100 ease-linear"
-                      style={ReactDOM.Style.make(~width=(fraction *. 100.)->Float.toFixed(~digits=1) ++ "%", ())}
-                    />
-                  | _ => <div className="h-full w-1/3 animate-pulse rounded-full bg-kiosk-accent" />
-                  }}
-                </div>
+              <div className="mt-6 text-white" ariaLive=#polite>
+                {switch phase {
+                | Rendering(fraction) =>
+                  <ExportProgress
+                    label={upright
+                      ? Lingui.UtilString.t`Making the vertical video…`
+                      : trailing
+                      ? Lingui.UtilString.t`Adding ball trails…`
+                      : Lingui.UtilString.t`Preparing video…`}
+                    fraction
+                  />
+                | _ =>
+                  <>
+                    <div className="text-sm font-semibold"> {t`Joining ${clipsCount(chosen->Array.length)}…`} </div>
+                    <div className="mt-2 h-3 overflow-hidden rounded-full bg-kiosk-raised">
+                      <div className="h-full w-1/3 animate-pulse rounded-full bg-kiosk-accent" />
+                    </div>
+                  </>
+                }}
               </div>
             | _ =>
-              <button
-                type_="button"
-                disabled={chosen->Array.length == 0}
-                onClick={_ => save()}
-                className="mt-6 flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-kiosk-accent text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark disabled:opacity-40">
-                <Lucide.Download \"aria-hidden"="true" size=22 />
+              <div className="mt-6 flex gap-3">
+                <button
+                  type_="button"
+                  disabled={chosen->Array.length == 0}
+                  onClick={_ => export(Save)}
+                  className="flex min-h-16 flex-1 items-center justify-center gap-3 rounded-2xl bg-kiosk-accent px-4 text-lg font-extrabold text-kiosk-bg transition-[background-color,transform] duration-150 ease-out active:translate-y-0.5 active:bg-kiosk-accentDark disabled:opacity-40">
+                  <Lucide.Download \"aria-hidden"="true" size=22 />
+                  {host.deviceExport->Option.isSome
+                    ? t`Save to Photos · ${formatClock(seconds(chosen))}`
+                    : t`Download · ${formatClock(seconds(chosen))}`}
+                </button>
                 {host.deviceExport->Option.isSome
-                  ? t`Save to Photos · ${formatClock(seconds(chosen))}`
-                  : t`Download · ${formatClock(seconds(chosen))}`}
-              </button>
+                  ? <button
+                      type_="button"
+                      disabled={chosen->Array.length == 0}
+                      onClick={_ => export(Share)}
+                      className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-kiosk-raised px-6 text-lg font-extrabold text-white transition-transform duration-150 ease-out active:translate-y-0.5 disabled:opacity-40">
+                      <Lucide.Share2 \"aria-hidden"="true" size=22 />
+                      {t`Share`}
+                    </button>
+                  : React.null}
+              </div>
             }}
           </>
         }}
@@ -5063,7 +5202,7 @@ module ReviewClips = {
               {hotCount > 0
                 ? <>
                     {React.string(" · ")}
-                    <span className="font-semibold text-red-400"> {t`${hotCount->Int.toString} hot`} </span>
+                    <span className="font-semibold text-red-400"> {React.string(hotFromText(hotCount, rules))} </span>
                   </>
                 : React.null}
               {shown->Array.length > 0
@@ -5100,7 +5239,6 @@ module ReviewClips = {
           : <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
               {shown
               ->Array.mapWithIndex((clip, index) => {
-                let hot = isHotClip(rules, clip)
                 let number = (index + 1)->Int.toString
                 <li key=clip.url className="flex flex-col overflow-hidden border-2 border-kiosk-border bg-kiosk-surface">
                   <button
@@ -5113,13 +5251,9 @@ module ReviewClips = {
                       className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 font-mono text-xs font-semibold text-white">
                       {React.string(clip.durationSeconds->Float.toFixed(~digits=0) ++ "s")}
                     </span>
-                    {hot
-                      ? <span
-                          className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-red-500 px-2.5 py-1 text-xs font-bold text-white">
-                          <Lucide.Flame \"aria-hidden"="true" className="fill-current" size=13 />
-                          {t`Hot`}
-                        </span>
-                      : React.null}
+                    {clip.heat->Option.mapOr(React.null, heat =>
+                      <HeatBadge heat hot={isHotClip(rules, clip)} className="absolute left-2 top-2" />
+                    )}
                     {isExported(clip)
                       ? <span
                           className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-xs font-bold text-kiosk-accent">
@@ -5215,13 +5349,44 @@ module ClipLibraryScreen = {
     let (playing, setPlaying) = React.useState(() => (None: option<clipState>))
     let (pending, setPending) = React.useState(() => ([]: array<clipState>))
     let pendingRef = React.useRef([])
+    // The labeler: whether this device's clips are taken (asked once), and why
+    // the clips asked for are not getting there.
+    let (canSend, setCanSend) = React.useState(() => false)
+    let (sendProblem, setSendProblem) = React.useState(() => (None: option<string>))
     let refresh = () => {
       let run = async () => {
         let (clips, _) = await library.list()
         setKept(_ => Some(clips))
+        setSendProblem(_ => library.labeler->Option.flatMap(labeler => labeler.problem()))
       }
       run()->ignore
     }
+    React.useEffect0(() => {
+      let cancelled = ref(false)
+      library.labeler->Option.forEach(labeler =>
+        labeler.who()
+        ->Promise.thenResolve(who =>
+          if !cancelled.contents {
+            setCanSend(_ => who.clips == Some(true))
+          }
+        )
+        ->ignore
+      )
+      Some(() => cancelled := true)
+    })
+    // Clips on their way to the labeler: the list is read again until they are there.
+    let sending =
+      kept->Option.mapOr(false, clips =>
+        clips->Array.some(k => k.labeler == KioskHost.Queued || k.labeler == KioskHost.Sending)
+      )
+    React.useEffect1(() =>
+      sending
+        ? {
+            let timer = setInterval(refresh, 2000)
+            Some(() => clearInterval(timer))
+          }
+        : None
+    , [sending])
     React.useEffect0(() => {
       refresh()
       None
@@ -5298,6 +5463,13 @@ module ClipLibraryScreen = {
                 React.string(clipsCount(shown->Array.length) ++ " · " ++ Lingui.UtilString.t`${formatBytes(bytes)} on this device`)
               }}
             </p>
+            {switch sendProblem {
+            | Some(problem) =>
+              <p role="status" className="mt-0.5 truncate text-sm text-amber-300">
+                {t`Not sent to the labeler: ${problem}`}
+              </p>
+            | None => React.null
+            }}
           </div>
         </div>
         {shown->Array.length == 0
@@ -5336,7 +5508,7 @@ module ClipLibraryScreen = {
               <h2 className="mb-3 text-lg font-bold text-white"> {React.string(day)} </h2>
               <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 {clips
-                ->Array.map(({clip, exported, shared}) => {
+                ->Array.map(({clip, exported, shared, labeler}) => {
                   let picked = selected->Array.includes(clip.url)
                   let label =
                     clip.heat->Option.isSome
@@ -5359,13 +5531,9 @@ module ClipLibraryScreen = {
                         className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 font-mono text-xs font-semibold text-white">
                         {React.string(clip.durationSeconds->Float.toFixed(~digits=0) ++ "s")}
                       </span>
-                      {isHotClip(rules, clip)
-                        ? <span
-                            className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-red-500 px-2.5 py-1 text-xs font-bold text-white">
-                            <Lucide.Flame \"aria-hidden"="true" className="fill-current" size=13 />
-                            {t`Hot`}
-                          </span>
-                        : React.null}
+                      {clip.heat->Option.mapOr(React.null, heat =>
+                        <HeatBadge heat hot={isHotClip(rules, clip)} className="absolute left-2 top-2" />
+                      )}
                       {exported
                         ? <span
                             className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-xs font-bold text-kiosk-accent">
@@ -5393,7 +5561,17 @@ module ClipLibraryScreen = {
                     </button>
                     <div className="flex min-h-14 items-center gap-2 p-2 pl-3 text-sm font-semibold text-white">
                       <Lucide.Film \"aria-hidden"="true" className="shrink-0 text-kiosk-muted" size=16 />
-                      <span className="truncate"> {React.string(label)} </span>
+                      <span className="min-w-0 flex-1 truncate"> {React.string(label)} </span>
+                      {switch labeler {
+                      | Sent =>
+                        <span className="flex shrink-0 items-center gap-1 pr-1 text-xs font-bold text-kiosk-accent">
+                          <Lucide.Check \"aria-hidden"="true" size=13 />
+                          {t`In labeler`}
+                        </span>
+                      | Queued | Sending =>
+                        <span className="shrink-0 pr-1 text-xs font-bold text-kiosk-muted"> {t`Sending…`} </span>
+                      | NotSent => React.null
+                      }}
                     </div>
                   </li>
                 })
@@ -5410,7 +5588,30 @@ module ClipLibraryScreen = {
             <span className="font-semibold text-white">
               {chosen->Array.length == 0 ? t`Select clips` : React.string(clipsCount(chosen->Array.length))}
             </span>
-            <span className="flex gap-3">
+            <span className="flex flex-wrap justify-end gap-3">
+              {switch (canSend, library.labeler) {
+              | (true, Some(labeler)) =>
+                // The chosen clips not in the labeler yet go there (each goes once).
+                let unsent =
+                  shown->Array.filter(k => selected->Array.includes(k.clip.url) && k.labeler == KioskHost.NotSent)
+                <button
+                  type_="button"
+                  disabled={unsent->Array.length == 0}
+                  onClick={_ => {
+                    let run = async () => {
+                      await labeler.send(unsent->Array.map(k => k.clip))
+                      refresh()
+                    }
+                    run()->ignore
+                    setSelecting(_ => false)
+                    setSelected(_ => [])
+                  }}
+                  className="flex min-h-14 items-center gap-2 rounded-2xl bg-kiosk-raised px-5 font-extrabold text-white transition-transform duration-150 ease-out active:translate-y-0.5 disabled:opacity-40">
+                  <Lucide.Upload \"aria-hidden"="true" size=20 />
+                  {t`Send to labeler`}
+                </button>
+              | _ => React.null
+              }}
               <button
                 type_="button"
                 disabled={chosen->Array.length == 0}
@@ -5686,6 +5887,15 @@ let zoomLabel = (zoom: float) =>
     ? Math.round(zoom)->Float.toFixed(~digits=0)
     : zoom->Float.toFixed(~digits=1)) ++ "×"
 
+// A live game left untouched this long dims its screen.
+let dimAfterMs = 30_000
+// `f` on every touch anywhere on the page (before what it touches hears it) → stops listening.
+let onAnyTouch: (unit => unit) => unit => unit = %raw(`(f) => {
+  const h = () => f();
+  window.addEventListener("pointerdown", h, true);
+  return () => window.removeEventListener("pointerdown", h, true);
+}`)
+
 module LensZoom = {
   // A camera zoomed across its lenses as the Camera app's (record mode, a
   // camera session's framing): two fingers on the picture zoom it, the lenses'
@@ -5913,6 +6123,10 @@ module LiveSession = {
     ~lensZoom: option<KioskHost.lensZoom>=?,
     ~onFramed: unit => unit=() => (),
     ~onReframe: option<unit => unit>=?,
+    // The host's own picture drawn or not (`KioskHost.session.picture`).
+    ~onPicture: option<bool => unit>=?,
+    // The screen dimmed or back (`KioskHost.session.dim`).
+    ~onDim: option<bool => unit>=?,
   ) => {
     let host = KioskHostContext.use()
     let lensInitial = React.useMemo1(() =>
@@ -5979,6 +6193,71 @@ module LiveSession = {
       {left: 0., top: 0., width: fst(screen), height: snd(screen)},
       fitBox(screen, _),
     )
+    // A game in play needs no picture: once the camera's court is set, the
+    // screen shows its outline (the lines as they lie in the frame) and the
+    // controls, and the picture is not drawn — it comes back while the court is
+    // framed or set up, and when asked for (Show camera). A saved video is
+    // watched, and a camera without a court has nothing else to show: their
+    // picture is drawn until it is asked off (Hide camera), which leaves the
+    // outline when there is one and a black screen otherwise.
+    let (asked, setAsked) = React.useState(() => (None: option<bool>))
+    let outline = React.useMemo4(() =>
+      switch frameSize {
+      | Some((w, h)) =>
+        KioskCourt.loadStoredPlaced(~view, ~width=w, ~height=h)->Option.map(placed => {
+          let fit = KioskCourt.courtFit(placed, ~nativeW=w->Int.toFloat, ~nativeH=h->Int.toFloat)
+          (w, h, KioskCourt.segments->Array.filterMap(((a, b)) => KioskCourt.projectSegment(fit.h, a, b)))
+        })
+      | None => None
+      }
+    , (view, frameSize, calibOpen, framing))
+    let pictureShown = asked->Option.getOr(
+      switch source {
+      | Camera(_) => outline->Option.isNone
+      | SavedVideo(_) => true
+      },
+    )
+    let pictureOff = !pictureShown && !framing && !calibOpen
+    React.useEffect1(() => {
+      onPicture->Option.forEach(show => show(!pictureOff))
+      None
+    }, [pictureOff])
+    // A game nobody is touching dims the screen (the picture is off by then,
+    // and a lit screen is the next cost): after `dimAfterMs` without a touch,
+    // while nothing is open over the live view. Any touch brings it back — and
+    // does what it touched (Check call is not a tap further away).
+    let (touchedAt, setTouchedAt) = React.useState(() => 0.)
+    let (dimmed, setDimmed) = React.useState(() => false)
+    React.useEffect0(() => {
+      let wake = () => {
+        setTouchedAt(_ => Date.now())
+        setDimmed(_ => false)
+      }
+      Some(onAnyTouch(wake))
+    })
+    let idle =
+      pictureOff &&
+      onDim->Option.isSome &&
+      !reviewOpen &&
+      !cameraOpen &&
+      !tunerOpen &&
+      !streamShareOpen &&
+      !endAsked &&
+      reviewClip->Option.isNone &&
+      challenge->Option.isNone
+    React.useEffect2(() =>
+      if idle {
+        let timer = setTimeout(() => setDimmed(_ => true), dimAfterMs)
+        Some(() => clearTimeout(timer))
+      } else {
+        setDimmed(_ => false)
+        None
+      }
+    , (idle, touchedAt))
+    React.useEffect1(() => {
+      onDim->Option.forEach(dim => dim(dimmed))
+      None
+    }, [dimmed])
     // The digital zoom: the part of the frame on screen (None: all of it).
     // Another frame (another camera) starts unzoomed, as the host does.
     let (part, setPart) = React.useState(() => (None: option<PinchZoom.visible>))
@@ -6098,7 +6377,54 @@ module LiveSession = {
             </div>
           </div>
         : <>
-            <LiveFeed stream native=nativePreview />
+            {switch (pictureOff, outline) {
+            | (true, Some((w, h, lines))) =>
+              // Where the host draws under the page (the apps), the screen stays see-through:
+              // its black view shows, and the ball's tail on it.
+              <div className={"absolute inset-0 " ++ (nativePreview ? "" : "bg-kiosk-bg")}>
+                <svg
+                  ariaLabel={Lingui.UtilString.t`Court outline`}
+                  role="img"
+                  viewBox={`0 0 ${w->Int.toString} ${h->Int.toString}`}
+                  preserveAspectRatio="xMidYMid meet"
+                  className="absolute"
+                  style={ReactDOM.Style.make(
+                    ~left=box.left->Float.toString ++ "px",
+                    ~top=box.top->Float.toString ++ "px",
+                    ~width=box.width->Float.toString ++ "px",
+                    ~height=box.height->Float.toString ++ "px",
+                    (),
+                  )}>
+                  {lines
+                  ->Array.mapWithIndex((((x1, y1), (x2, y2)), i) =>
+                    <line
+                      key={i->Int.toString}
+                      x1={x1->Float.toString}
+                      y1={y1->Float.toString}
+                      x2={x2->Float.toString}
+                      y2={y2->Float.toString}
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      vectorEffect="non-scaling-stroke"
+                      className="text-white/45"
+                    />
+                  )
+                  ->React.array}
+                </svg>
+              </div>
+            | (true, None) => <div className={"absolute inset-0 " ++ (nativePreview ? "" : "bg-kiosk-bg")} />
+            | (false, _) => <LiveFeed stream native=nativePreview />
+            }}
+            {switch camera {
+            | Some(({cooled: true, mode}, _)) =>
+              <div
+                role="status"
+                className="absolute left-1/2 top-[max(4.5rem,env(safe-area-inset-top,0px))] z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-amber-500/90 px-4 py-2 text-sm font-bold text-black">
+                <Lucide.Flame \"aria-hidden"="true" size=16 />
+                {t`Phone is hot — frame rate reduced to ${mode.fps->Int.toString} fps`}
+              </div>
+            | _ => React.null
+            }}
             {framing
               ? // The court is framed before it is set up: the camera zooms across
                 // its lenses (pinch the picture, or a lens's stop), then Set up the court.
@@ -6206,6 +6532,7 @@ module LiveSession = {
               onOpenCamera={host.capabilities.cameraControls && camera->Option.isSome
                 ? Some(() => lock.guard(() => setCameraOpen(_ => true)))
                 : None}
+              picture=?{framing ? None : Some((pictureShown, () => setAsked(_ => Some(!pictureShown))))}
               video={switch source {
               | SavedVideo({name}) => Some(name)
               | Camera(_) => None
@@ -6386,7 +6713,7 @@ module AutoRalliesSwitch = {
           <span className="mt-1 block text-sm text-kiosk-muted">
             {switch rules.level {
             | KioskHost.EveryRally => t`Keep every rally as a clip`
-            | KioskHost.HotRallies => t`Keep rallies hotter than ${(rules.minHeat *. 100.)->Float.toFixed(~digits=0)}`
+            | KioskHost.HotRallies => t`Keep rallies from heat ${heatText(rules.minHeat)}`
             }}
           </span>
         </span>
@@ -7099,7 +7426,7 @@ module VideoEditor = {
             value={threshold->Float.toString}
             ariaValuetext={threshold == 0.
               ? Lingui.UtilString.t`All rallies`
-              : Math.round(threshold *. 100.)->Float.toInt->Int.toString}
+              : heatText(threshold)}
             onChange={e =>
               ReactEvent.Form.target(e)["value"]
               ->Float.fromString
@@ -7107,7 +7434,7 @@ module VideoEditor = {
             className="w-28 accent-[#ff6b3d] sm:w-40"
           />
           <span className="w-7 font-mono tabular-nums">
-            {threshold == 0. ? t`All` : React.string(Math.round(threshold *. 100.)->Float.toInt->Int.toString)}
+            {threshold == 0. ? t`All` : React.string(heatText(threshold))}
           </span>
         </label>
         <button
@@ -7254,7 +7581,7 @@ module VideoEditor = {
           </svg>
           {shown
           ->Array.map(((i, r)) => {
-            let heat = Math.round(r.heat *. 100.)->Float.toInt->Int.toString
+            let heat = heatText(r.heat)
             let at = recordedClock(r.start)
             let number = (i + 1)->Int.toString
             <button
@@ -7277,7 +7604,7 @@ module VideoEditor = {
           {shown->Array.length == 0
             ? <p className="sticky left-0 top-2 inline-block px-3 text-sm text-kiosk-muted">
                 {
-                  let heat = Math.round(threshold *. 100.)->Float.toInt->Int.toString
+                  let heat = heatText(threshold)
                   t`No rally reaches heat ${heat}: lower Hot from to see more.`
                 }
               </p>
@@ -7670,7 +7997,7 @@ module BasicStart = {
     <main
       className="flex min-h-dvh w-full flex-col gap-4 bg-kiosk-bg pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] text-white sm:h-dvh sm:min-h-0 sm:gap-5 sm:overflow-hidden">
       <header className="flex items-center justify-between gap-4">
-        <h1 className="text-xl font-extrabold tracking-tight text-kiosk-accent"> {React.string("Pickle Tails")} </h1>
+        <h1> <img src=pickleTailsLogo alt="Pickle Tails" className="h-12 w-auto sm:h-14" /> </h1>
         <div className="flex items-center gap-4">
           <span
             ariaLive=#polite
@@ -7846,6 +8173,8 @@ let make = (
   let (autoRallies, setAutoRallies) = React.useState(() => KioskHost.defaultAutoRallies)
   // Kitchen contacts (the host's people model): the live picture's player discs and Check call's list.
   let (kitchen, setKitchen) = React.useState(() => false)
+  // The live camera's microphone: clips with their sound (on until turned off).
+  let (sound, setSound) = React.useState(() => true)
   // For the session's event handlers (made once per session).
   let autoRalliesRef = React.useRef(KioskHost.defaultAutoRallies)
   let (rallyClips, setRallyClips) = React.useState(() => ([]: array<clipState>))
@@ -7994,6 +8323,10 @@ let make = (
     }
     switch stored(kitchenStorageKey) {
     | Some("1") => setKitchen(_ => true)
+    | _ => ()
+    }
+    switch stored(soundStorageKey) {
+    | Some("0") => setSound(_ => false)
     | _ => ()
     }
     switch getStoredItem(cameraModeStorageKey)->Nullable.toOption->Option.flatMap(modeOfKey) {
@@ -8320,7 +8653,9 @@ let make = (
         let seen = (camera.view, camera.mode.width, camera.mode.height)
         // A camera that zooms across its lenses (the apps' back camera) is framed
         // first — zooming it then is another view each time, and no court yet.
-        let frames = sessionRef.current->Option.flatMap(s => s.lensZoom)->Option.isSome && !camera.courtOnFile
+        // (Told by the report itself — its lenses' stops: the first one comes
+        // while the session is still starting, before there is one to ask.)
+        let frames = controls.zoomStops->Array.length > 0 && !camera.courtOnFile
         switch cameraViewRef.current {
         // The session's start: its court is set up on the camera it reports
         // (a built-in camera's court lasts the session, a USB camera's is kept).
@@ -8365,6 +8700,7 @@ let make = (
         setSessionSource(_ => source)
         session.setAutoRallies(autoRallies)
         session.setKitchen(kitchen)
+        session.setSound(sound)
         setElapsed(_ => 0)
         setStage(_ => Active)
         // Court setup opens over a live session's feed — a saved video's now,
@@ -8484,6 +8820,12 @@ let make = (
     sessionRef.current->Option.forEach(session => session.setKitchen(on))
   }
 
+  let handleSound = (on: bool) => {
+    setSound(_ => on)
+    setStoredItem(soundStorageKey, on ? "1" : "0")
+    sessionRef.current->Option.forEach(session => session.setSound(on))
+  }
+
   // Whether the tracker has a rally in play (Check call is about it).
   let rallyInPlay =
     heat
@@ -8521,13 +8863,14 @@ let make = (
         }
         run()->ignore
       }
-    // Check call: the rally in play, cut and analysed now (from its start) —
-    // between rallies, the last one's review, already made; with neither, the
-    // last seconds. The clip stays reviewable even when analysis fails.
+    // Check call: cut and analysed now, through this moment — the rally in
+    // play from its start; between rallies the last one from its start (not
+    // its review, which ends where the tracker ended it: the ball a call is
+    // about may be one the tracker missed); with neither, the last seconds
+    // (the host's cut). The last rally's review opens instead only when
+    // nothing could be cut. The clip stays reviewable even when analysis fails.
     | Challenge =>
-      switch (rallyInPlay, rallyReviews->Array.get(0)) {
-      | (false, Some(review)) => openReview(review)
-      | _ =>
+      {
         if !clipping {
           setClipping(_ => true)
           setResultMode(_ => LiveResult(Challenge))
@@ -8540,9 +8883,13 @@ let make = (
                   setChallenge(_ => Some(result))
                   setStage(_ => Result)
                 }
-              | Error(KioskHost.ChallengeClipFailed) => {
-                  setNotice(_ => Some(ClipFailed))
-                  setStage(_ => Active)
+              | Error(KioskHost.ChallengeClipFailed) =>
+                switch rallyReviewsRef.current->Array.get(0) {
+                | Some(review) => openReview(review)
+                | None => {
+                    setNotice(_ => Some(ClipFailed))
+                    setStage(_ => Active)
+                  }
                 }
               | Error(KioskHost.TestClipMissing(_)) => {
                   setNotice(_ => Some(TestClipMissing))
@@ -8734,6 +9081,8 @@ let make = (
           onCameraFocusAt=focusCameraAt
           framing={framing && !calibOpen}
           lensZoom=?{sessionRef.current->Option.flatMap(s => s.lensZoom)}
+          onPicture=?{sessionRef.current->Option.flatMap(s => s.picture)}
+          onDim=?{sessionRef.current->Option.flatMap(s => s.dim)}
           onFramed={() => {
             frame(false)
             setCalibOpen(_ => true)
@@ -9038,6 +9387,8 @@ let make = (
           onAutoRallies=handleAutoRallies
           kitchen
           onKitchen=handleKitchen
+          sound
+          onSound=handleSound
           liveCamera
           cameraMode
           cameraBusy

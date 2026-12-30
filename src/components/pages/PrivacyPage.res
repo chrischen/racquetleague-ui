@@ -37,6 +37,10 @@ let make = () =>
         <P>
           {t`Everything that looks at the camera picture runs on the device itself: finding the ball, the court lines and the players, following them, and working out where the ball bounced. The app does not stream or upload video. The only things that ever leave the device are described below; each is off until you or the device's operator turns it on.`}
         </P>
+        <H2> {t`Sound`} </H2>
+        <P>
+          {t`The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound.`}
+        </P>
         <H2> {t`Helping improve the detection, if you choose`} </H2>
         <P>
           {t`When you first open the app, it asks whether you want to help improve its ball and court detection. You can change your answer at any time in Settings → Privacy. If you say yes, the app sends two kinds of still images to our tracker service at ${trackerUrl}:`}

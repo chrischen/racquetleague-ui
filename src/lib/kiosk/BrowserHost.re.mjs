@@ -601,6 +601,9 @@ async function start(options) {
   var inPlayStart = {
     contents: undefined
   };
+  var lastRallyStart = {
+    contents: undefined
+  };
   var consumers = {
     contents: Promise.resolve()
   };
@@ -690,6 +693,7 @@ async function start(options) {
     var message = await Footage.clip(footage.videoTrack, footage.audioTrack, laid);
     if (message.TAG === "Ok") {
       var result = message._0;
+      lastRallyStart.contents = result.startSeconds;
       var newrecord = Caml_obj.obj_dup(clipOf$1(result, [], undefined));
       newrecord.capturedAt = momentLabel(rally.end);
       events.onRallyReview(await reviewOf(result, newrecord, streamId, footage.videoTrack, KioskHost.lastBounce));
@@ -1256,33 +1260,72 @@ async function start(options) {
       }
       
     }
-    var rallyStart = inPlayStart.contents;
-    var cut = rallyStart !== undefined ? await session.takeClip(undefined, [
-            rallyStart,
+    var inPlay = inPlayStart.contents;
+    var lastSeconds = function () {
+      return session.takeClip(8, undefined);
+    };
+    var match$1 = lastRallyStart.contents;
+    var match$2;
+    if (inPlay !== undefined) {
+      match$2 = [
+        await session.takeClip(undefined, [
+              inPlay,
+              performance.now() / 1000
+            ]),
+        inPlay
+      ];
+    } else if (match$1 !== undefined) {
+      var result = await session.takeClip(undefined, [
+            match$1,
             performance.now() / 1000
-          ]) : await session.takeClip(8, undefined);
+          ]);
+      if (result.TAG === "Ok") {
+        var result$1 = result._0;
+        match$2 = result$1.startSeconds <= match$1 + 1e-6 ? [
+            {
+              TAG: "Ok",
+              _0: result$1
+            },
+            match$1
+          ] : [
+            await lastSeconds(),
+            undefined
+          ];
+      } else {
+        match$2 = [
+          await lastSeconds(),
+          undefined
+        ];
+      }
+    } else {
+      match$2 = [
+        await lastSeconds(),
+        undefined
+      ];
+    }
+    var cut = match$2[0];
     if (cut.TAG === "Ok") {
-      var result = cut._0;
-      var clip$1 = clipOf$1(result, streamLive ? [] : result.frameTimes, undefined);
-      var enc = result.encoded;
-      var match$1 = enc !== undefined ? [
+      var result$2 = cut._0;
+      var clip$1 = clipOf$1(result$2, streamLive ? [] : result$2.frameTimes, undefined);
+      var enc = result$2.encoded;
+      var match$3 = enc !== undefined ? [
           enc.width,
           enc.height
         ] : [
           1920,
           1080
         ];
-      var nativeH = match$1[1];
-      var nativeW = match$1[0];
-      var crop = Core__Option.flatMap(result.encoded, (function (enc) {
+      var nativeH = match$3[1];
+      var nativeW = match$3[0];
+      var crop = Core__Option.flatMap(result$2.encoded, (function (enc) {
               return courtCrop$1(enc.width, enc.height);
             }));
-      var match$2;
+      var match$4;
       if (streamLive) {
-        var a$1 = await Tails.challengeStreamAnalysis(streamSessionId.contents, result.startSeconds, result.startSeconds + result.durationSeconds);
+        var a$1 = await Tails.challengeStreamAnalysis(streamSessionId.contents, result$2.startSeconds, result$2.startSeconds + result$2.durationSeconds);
         if (a$1.TAG === "Ok") {
           var a$2 = KioskHost.reprojectAnalysis(a$1._0, crop);
-          match$2 = [
+          match$4 = [
             a$2.bounces,
             a$2.paths,
             nativeW,
@@ -1291,7 +1334,7 @@ async function start(options) {
             undefined
           ];
         } else {
-          match$2 = [
+          match$4 = [
             [],
             [],
             nativeW,
@@ -1301,16 +1344,16 @@ async function start(options) {
           ];
         }
       } else {
-        var match$3 = result.encoded;
-        var analysisBlob = crop !== undefined && match$3 !== undefined ? await ClipCrop.crop(match$3, crop) : ({
+        var match$5 = result$2.encoded;
+        var analysisBlob = crop !== undefined && match$5 !== undefined ? await ClipCrop.crop(match$5, crop) : ({
               TAG: "Ok",
-              _0: result.blob
+              _0: result$2.blob
             });
         if (analysisBlob.TAG === "Ok") {
           var message$1 = await Tails.challengeBounces(analysisBlob._0);
           if (message$1.TAG === "Ok") {
             var a$3 = KioskHost.reprojectAnalysis(message$1._0[1], crop);
-            match$2 = [
+            match$4 = [
               a$3.bounces,
               a$3.paths,
               nativeW,
@@ -1319,7 +1362,7 @@ async function start(options) {
               undefined
             ];
           } else {
-            match$2 = [
+            match$4 = [
               [],
               [],
               nativeW,
@@ -1329,7 +1372,7 @@ async function start(options) {
             ];
           }
         } else {
-          match$2 = [
+          match$4 = [
             [],
             [],
             nativeW,
@@ -1339,19 +1382,19 @@ async function start(options) {
           ];
         }
       }
-      var bounces = match$2[0];
+      var bounces = match$4[0];
       return {
               TAG: "Ok",
               _0: {
                 clip: clip$1,
                 bounces: bounces,
-                paths: match$2[1],
+                paths: match$4[1],
                 kitchen: [],
-                frameW: match$2[2],
-                frameH: match$2[3],
-                fps: match$2[4],
-                error: match$2[5],
-                focus: Core__Option.flatMap(rallyStart, (function (param) {
+                frameW: match$4[2],
+                frameH: match$4[3],
+                fps: match$4[4],
+                error: match$4[5],
+                focus: Core__Option.flatMap(match$2[1], (function (param) {
                         return KioskHost.lastBounce(bounces);
                       }))
               }
@@ -1388,6 +1431,9 @@ async function start(options) {
   var session_setKitchen = function (param) {
     
   };
+  var session_setSound = function (param) {
+    
+  };
   var session = {
     setCamera: setCamera,
     lockFocus: lockFocus,
@@ -1395,6 +1441,7 @@ async function start(options) {
     courtChecked: session_courtChecked,
     setAutoRallies: setAutoRallies,
     setKitchen: session_setKitchen,
+    setSound: session_setSound,
     takeClip: takeClip,
     challenge: challenge,
     stop: stop
@@ -1524,7 +1571,8 @@ var host_capabilities = {
   felica: true,
   courtSetup: true,
   cameraControls: true,
-  kitchen: false
+  kitchen: false,
+  sound: false
 };
 
 var host_pickVideo = pickVideo;

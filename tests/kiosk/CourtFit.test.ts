@@ -106,3 +106,40 @@ describe("KioskCourtCalib staged court fit", () => {
     expect(fit(placed).stage).not.toBe("Perspective");
   });
 });
+
+describe("KioskCourt tap to place", () => {
+  it("offers the points in order, skipping the placed ones", () => {
+    expect(Calib.nextToPlace([])).toBe("far_baseline_left");
+    expect(Calib.nextToPlace(place("far_baseline_left", "near_kitchen_right"))).toBe("far_baseline_right");
+    const all = Calib.anchors.map(([name]: [string]) => ({ name, x: 0, y: 0 }));
+    expect(Calib.nextToPlace(all)).toBeUndefined();
+    expect([...Calib.placeOrder].sort()).toEqual(Calib.anchors.map(([n]: [string]) => n).sort());
+  });
+
+  it("the first four offered give the full fit", () => {
+    const camera = Calib.defaultFit(W, H);
+    const placed = Calib.placeOrder.slice(0, 4).map((name: string) => {
+      const [x, y] = Calib.projectVisible(camera, Calib.worldOf(name));
+      return { name, x, y };
+    });
+    expect(fit(placed.slice(0, 3)).stage).not.toBe("Perspective");
+    expect(fit(placed).stage).toBe("Perspective");
+  });
+
+  it("maps a tap on the letterboxed frame to native px, and nothing outside it", () => {
+    const box = [100, 50, 960, 540];
+    expect(Calib.pointInFrame(box, W, H, [100, 50])).toEqual([0, 0]);
+    expect(Calib.pointInFrame(box, W, H, [580, 320])).toEqual([960, 540]);
+    expect(Calib.pointInFrame(box, W, H, [99, 320])).toBeUndefined();
+    expect(Calib.pointInFrame(box, W, H, [580, 591])).toBeUndefined();
+  });
+
+  it("lays the diagram out on a 2 x 4 grid, kitchen lines between net and baselines", () => {
+    expect(Calib.diagramPoint(Calib.worldOf("far_baseline_left"))).toEqual([0, 0]);
+    expect(Calib.diagramPoint(Calib.worldOf("near_baseline_right"))).toEqual([2, 4]);
+    expect(Calib.diagramPoint(Calib.worldOf("net_left"))).toEqual([0, 2]);
+    const [x, y] = Calib.diagramPoint(Calib.worldOf("near_kitchen_centre"));
+    expect(x).toBe(1);
+    expect(y).toBeCloseTo(2.85, 9);
+  });
+});

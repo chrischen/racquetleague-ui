@@ -451,6 +451,9 @@ let start = async (options: startOptions): result<session, startError> => {
   // started in stream time (None: no rally in play).
   let take = ref(RallyTake.empty)
   let inPlayStart: ref<option<float>> = ref(None)
+  // The last ended rally's first frame (its review's): between rallies Check
+  // call cuts from it through now, while the buffer still holds it.
+  let lastRallyStart: ref<option<float>> = ref(None)
   // What a reply asks of the host (cuts, muxes, reviews) runs here, in order,
   // off the upload path.
   let consumers = ref(Promise.resolve())
@@ -544,6 +547,7 @@ let start = async (options: startOptions): result<session, startError> => {
       switch await Footage.clip(~videoTrack=footage.videoTrack, ~audioTrack=footage.audioTrack, laid) {
       | Error(message) => Js.Console.error2("[kiosk] rally clip mux failed:", message)
       | Ok(result) => {
+          lastRallyStart := Some(result.startSeconds)
           // Rallies come seconds apart: each is named by when it ended.
           let reviewClip = {...clipOf(result, ~frameTimes=[], ~debug=None), capturedAt: momentLabel(rally.end)}
           events.onRallyReview(
@@ -971,11 +975,20 @@ let start = async (options: startOptions): result<session, startError> => {
           | Error(_) => ()
           }
         }
-        // The rally in play from its start (Check call's rally), else the last seconds.
-        let rallyStart = inPlayStart.contents
-        let cut = switch rallyStart {
-        | Some(start) => await session.takeClip(~range=(start, performanceNow() /. 1000.))
-        | None => await session.takeClip(~seconds=challengeSeconds)
+        // The rally in play from its start (Check call's rally); between
+        // rallies the last one from its start, through now, while the buffer
+        // holds it (a cut starting later than asked has lost it); else the
+        // last seconds.
+        let inPlay = inPlayStart.contents
+        let lastSeconds = () => session.takeClip(~seconds=challengeSeconds)
+        let (cut, rallyStart) = switch (inPlay, lastRallyStart.contents) {
+        | (Some(start), _) => (await session.takeClip(~range=(start, performanceNow() /. 1000.)), inPlay)
+        | (None, Some(start)) =>
+          switch await session.takeClip(~range=(start, performanceNow() /. 1000.)) {
+          | Ok(result) if result.startSeconds <= start +. 1e-6 => (Ok(result), Some(start))
+          | _ => (await lastSeconds(), None)
+          }
+        | (None, None) => (await lastSeconds(), None)
         }
         switch cut {
         | Ok(result) => {
@@ -1064,6 +1077,8 @@ let start = async (options: startOptions): result<session, startError> => {
     setAutoRallies,
     // No people model in a page: no kitchen contacts (`capabilities.kitchen`).
     setKitchen: _ => (),
+    // A page's clips are the camera's picture alone (`capabilities.sound`).
+    setSound: _ => (),
     takeClip,
     challenge,
     video: None,
@@ -1159,6 +1174,7 @@ let host: t = {
     courtSetup: true,
     cameraControls: true,
     kitchen: false,
+    sound: false,
   },
   health,
   tracker: None,

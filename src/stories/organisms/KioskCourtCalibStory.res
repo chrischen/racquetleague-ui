@@ -10,8 +10,33 @@ open StoryFixturesServices
 let make = (
   ~anchors: [#none | #wholeCourt | #kitchenOnly]=#none,
   ~sidecar: sidecar=#online,
+  // A host that still follows a court's marks to somewhere else in the frame
+  // (the confirmed court's, after the camera moved): each still says so.
+  ~followsElsewhere: bool=false,
   ~onDone=() => (),
 ) => {
+  let (tick, setTick) = React.useState(() => 0)
+  React.useEffect1(() => {
+    if followsElsewhere {
+      let timer = setInterval(() => setTick(t => t + 1), 300)
+      Some(() => clearInterval(timer))
+    } else {
+      None
+    }
+  }, [followsElsewhere])
+  let tracked = React.useMemo2(
+    () =>
+      followsElsewhere
+        ? Some(
+            KioskCourt.placeOrder->Array.mapWithIndex((name, i) => {
+              KioskHost.name,
+              x: 200. +. 100. *. Int.toFloat(i),
+              y: 150.,
+            }),
+          )
+        : None,
+    (followsElsewhere, tick),
+  )
   useSidecar(sidecar)
   // The overlay reads its stored anchors on its first render, so they are
   // written before it mounts.
@@ -49,7 +74,7 @@ let make = (
         playsInline=true
         className="absolute inset-0 h-full w-full object-contain"
       />
-      <KioskCourtCalib feed=Some(KioskCourtCalib.Live(stream)) view=KioskCourt.CameraView("") toolbarHost onDone />
+      <KioskCourtCalib feed=Some(KioskCourtCalib.Live(stream)) view=KioskCourt.CameraView("") toolbarHost onDone ?tracked />
     </div>
   </div>
 }

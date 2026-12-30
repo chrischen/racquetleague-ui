@@ -165,6 +165,10 @@ async function joinClips(clips) {
   }
 }
 
+var labelerProblem = {
+  contents: undefined
+};
+
 async function library_list() {
   var reply = await call("library_clips", {});
   if (reply.TAG !== "Ok") {
@@ -174,8 +178,28 @@ async function library_list() {
           ];
   }
   var reply$1 = reply._0;
+  labelerProblem.contents = reply$1.labelerError;
   return [
           reply$1.clips.map(function (kept) {
+                var match = kept.labeler;
+                var tmp;
+                if (match !== undefined) {
+                  switch (match) {
+                    case "queued" :
+                        tmp = "Queued";
+                        break;
+                    case "sending" :
+                        tmp = "Sending";
+                        break;
+                    case "sent" :
+                        tmp = "Sent";
+                        break;
+                    default:
+                      tmp = "NotSent";
+                  }
+                } else {
+                  tmp = "NotSent";
+                }
                 return {
                         clip: clipOf(kept.clip, {
                               TAG: "DeviceView",
@@ -184,7 +208,8 @@ async function library_list() {
                         session: kept.session,
                         bytes: kept.bytes,
                         exported: kept.exported,
-                        shared: kept.shared
+                        shared: kept.shared,
+                        labeler: tmp
                       };
               }),
           reply$1.bytes
@@ -203,9 +228,42 @@ async function library_delete(clips) {
       });
 }
 
+var library_labeler = {
+  who: (async function () {
+      var reply = await call("contributor", {});
+      if (reply.TAG !== "Ok") {
+        return {
+                device: undefined,
+                clips: undefined
+              };
+      }
+      var reply$1 = reply._0;
+      return {
+              device: Caml_option.nullable_to_opt(reply$1.device),
+              clips: Caml_option.nullable_to_opt(reply$1.clips)
+            };
+    }),
+  send: (async function (clips) {
+      var reply = await call("contribute_clips", {
+            ids: Core__Array.filterMap(clips, (function (clip) {
+                    return clipIds[clip.url];
+                  }))
+          });
+      if (reply.TAG === "Ok") {
+        labelerProblem.contents = reply._0.labelerError;
+      } else {
+        labelerProblem.contents = reply._0;
+      }
+    }),
+  problem: (function () {
+      return labelerProblem.contents;
+    })
+};
+
 var library = {
   list: library_list,
-  delete: library_delete
+  delete: library_delete,
+  labeler: library_labeler
 };
 
 function kioskOf(payload) {
@@ -582,7 +640,8 @@ function cameraOf(p) {
                   TAG: "DeviceView",
                   _0: p.view
                 }),
-            courtOnFile: p.courtOnFile
+            courtOnFile: p.courtOnFile,
+            cooled: p.cooled
           },
           {
             lenses: p.controls.lenses,
@@ -840,6 +899,11 @@ async function start(options) {
           on: on
         });
   };
+  var session_setSound = function (on) {
+    call("set_sound", {
+          on: on
+        });
+  };
   var session_takeClip = async function () {
     var payload = await call("take_clip", {});
     if (payload.TAG === "Ok") {
@@ -890,6 +954,16 @@ async function start(options) {
             });
       })
   };
+  var session_picture = (function (on) {
+      call("show_picture", {
+            on: on
+          });
+    });
+  var session_dim = (function (on) {
+      call("dim_recorder", {
+            on: on
+          });
+    });
   var session_stop = function () {
     call("stop_session", {});
   };
@@ -900,11 +974,14 @@ async function start(options) {
     courtChecked: session_courtChecked,
     setAutoRallies: session_setAutoRallies,
     setKitchen: session_setKitchen,
+    setSound: session_setSound,
     takeClip: session_takeClip,
     challenge: session_challenge,
     video: tmp,
     zoom: session_zoom,
     lensZoom: tmp$1,
+    picture: session_picture,
+    dim: session_dim,
     stop: session_stop
   };
   var message = await call("start_session", {
@@ -1185,7 +1262,8 @@ var host_capabilities = {
   felica: false,
   courtSetup: true,
   cameraControls: true,
-  kitchen: true
+  kitchen: true,
+  sound: true
 };
 
 var host_tracker = tracker;
@@ -1264,6 +1342,7 @@ export {
   release ,
   prepareShare ,
   joinClips ,
+  labelerProblem ,
   library ,
   kioskOf ,
   kiosk ,

@@ -2,9 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { make as KioskCourtCalibStory } from "./KioskCourtCalibStory.gen";
 import { must } from "../support";
+// @ts-expect-error compiled ReScript, no types
+import * as Court from "../../lib/kiosk/KioskCourt.re.mjs";
 
-// The kiosk's court-setup overlay: drag four or more reticles onto the court's
-// painted marks, the court wireframe re-fits live, and Confirm sends the
+// The kiosk's court-setup overlay: four points are picked on the court diagram
+// and tapped in the picture, the court appears with every point a reticle to
+// drag onto its painted mark, the wireframe re-fits live, and Confirm sends the
 // anchors to the analysis sidecar to solve the camera pose. The feed here is a
 // synthetic court camera (a canvas stream; no real camera) and the sidecar is
 // a stand-in, so Confirm never reaches a real localhost:3003. Anchors come
@@ -48,6 +51,36 @@ const reticleCentre = (target: Element) => {
   return { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
 };
 
+// Where the synthetic court camera (StoryFixturesServices.baselineCamera)
+// paints a landmark, in native px.
+const painted = (name: string): [number, number] => {
+  const hw = 3.05, hl = 6.705;
+  const h = Court.solveHomography([
+    [[-hw, hl], [380, 1010]],
+    [[hw, hl], [1540, 1010]],
+    [[hw, -hl], [1185, 318]],
+    [[-hw, -hl], [735, 318]],
+  ]);
+  return must(Court.projectVisible(h, Court.worldOf(name)), `landmark ${name}`);
+};
+
+// Tap to place: pick a point on the court diagram (or take the one offered),
+// then tap the picture at (x, y) native px.
+const pick = async (root: HTMLElement, label: string) => {
+  const diagram = await within(root).findByRole("group", { name: "Court diagram" });
+  await userEvent.click(within(diagram).getByRole("button", { name: label }));
+};
+const tapPicture = (root: HTMLElement, x: number, y: number) => {
+  const svg = must(root.querySelector("svg"), "calibration overlay");
+  fireEvent.pointerDown(svg, toClient(svg, x, y));
+  fireEvent.pointerUp(must(svg.parentElement, "overlay surface"));
+};
+const place = async (root: HTMLElement, label: string, name: string, off: [number, number] = [0, 0]) => {
+  await pick(root, label);
+  const [x, y] = painted(name);
+  tapPicture(root, x + off[0], y + off[1]);
+};
+
 // A drag moves the point by the finger's travel: pressed on the point, let go
 // over (x, y).
 const drag = async (root: HTMLElement, label: string, x: number, y: number) => {
@@ -59,47 +92,90 @@ const drag = async (root: HTMLElement, label: string, x: number, y: number) => {
   fireEvent.pointerUp(surface);
 };
 
-/** A tap selects a corner without moving it — even off-centre on its touch
- * target and with the finger wobbling a few pixels; a mark comes off with
- * Remove (or ⌫), and the corner rides the fit again. */
+/** A tap selects a placed corner without moving it — even off-centre on its
+ * touch target and with the finger wobbling a few pixels; a mark comes off
+ * with Reset (or ⌫), and the point is back on the diagram to place. */
 export const TapAndRemove: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const svg = must(canvasElement.querySelector("svg"), "calibration overlay");
     const surface = must(svg.parentElement, "overlay surface");
+    await place(canvasElement, "FAR L", "far_baseline_left");
+    await expect(await canvas.findByRole("button", { name: "Anchor 3 more" })).toBeDisabled();
     const target = await reticle(canvasElement, "FAR L");
+    const before = { x: target.getAttribute("cx"), y: target.getAttribute("cy") };
     const at = reticleCentre(target);
     fireEvent.pointerDown(target, { clientX: at.clientX + 14, clientY: at.clientY - 10 });
     fireEvent.pointerMove(surface, { clientX: at.clientX + 17, clientY: at.clientY - 7 });
     fireEvent.pointerUp(surface);
-    await expect(canvas.getByRole("button", { name: "Anchor 4 more" })).toBeDisabled();
-    await drag(canvasElement, "FAR L", 735, 318);
-    await expect(await canvas.findByRole("button", { name: "Anchor 3 more" })).toBeInTheDocument();
-    await userEvent.click(await canvas.findByRole("button", { name: /^Remove/ }));
+    const after = await reticle(canvasElement, "FAR L");
+    await expect({ x: after.getAttribute("cx"), y: after.getAttribute("cy") }).toEqual(before);
+    await userEvent.click(await canvas.findByRole("button", { name: /^Reset/ }));
     await expect(await canvas.findByRole("button", { name: "Anchor 4 more" })).toBeInTheDocument();
-    await drag(canvasElement, "FAR L", 735, 318);
+    await place(canvasElement, "FAR L", "far_baseline_left");
     await expect(await canvas.findByRole("button", { name: "Anchor 3 more" })).toBeInTheDocument();
+    fireEvent.pointerDown(await reticle(canvasElement, "FAR L"));
+    fireEvent.pointerUp(surface);
     await userEvent.keyboard("{Backspace}");
     await expect(await canvas.findByRole("button", { name: "Anchor 4 more" })).toBeInTheDocument();
   },
 };
 
-/** First setup: nothing anchored, so every reticle rides the default fit
- * (dashed) and sits off the painted lines; Confirm needs four anchors. */
+/** First setup: no court is drawn over the picture. The court diagram offers
+ * a point (any other may be picked); Confirm needs four. */
 export const FirstSetup: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("button", { name: "Anchor 4 more" })).toBeDisabled();
+    const diagram = await canvas.findByRole("group", { name: "Court diagram" });
+    await expect(within(diagram).getByRole("button", { name: "FAR L" })).toHaveAttribute("aria-pressed", "true");
+    await expect(canvasElement.querySelector("circle.cursor-grab")).toBeNull();
+    await pick(canvasElement, "NK C");
+    await expect(within(diagram).getByRole("button", { name: "NK C" })).toHaveAttribute("aria-pressed", "true");
   },
 };
 
-/** Two far baseline corners dragged onto their painted marks: those two go
- * solid, the rest of the wireframe follows, and the magnifier stays up on the
- * last handle touched. */
+/** Tap to place: four points, each tapped roughly where it is in the picture
+ * (the diagram offers the next one after each tap), bring up the fitted court
+ * — every landmark a reticle to drag — and the diagram goes. */
+export const TapToPlace: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByRole("group", { name: "Court diagram" });
+    const rough: [string, [number, number]][] = [
+      ["far_baseline_left", [9, -6]],
+      ["far_baseline_right", [-7, 8]],
+      ["near_kitchen_right", [12, 5]],
+    ];
+    for (const [name, [dx, dy]] of rough) {
+      const [x, y] = painted(name);
+      tapPicture(canvasElement, x + dx, y + dy);
+    }
+    await expect(await canvas.findByRole("button", { name: "Anchor 1 more" })).toBeDisabled();
+    await place(canvasElement, "NEAR L", "near_baseline_left", [-10, -4]);
+    await expect(await canvas.findByRole("button", { name: "Confirm court (4 anchored)" })).toBeEnabled();
+    await expect(canvas.queryByRole("group", { name: "Court diagram" })).toBeNull();
+    // The rest ride the fit, near their painted marks.
+    const net = await reticle(canvasElement, "NET R");
+    const [nx, ny] = painted("net_right");
+    await expect(Math.hypot(Number(net.getAttribute("cx")) - nx, Number(net.getAttribute("cy")) - ny)).toBeLessThan(30);
+  },
+};
+
+/** A tap may go on as a drag: the point follows the finger's travel from
+ * where it was put, and a placed point drags as before. */
 export const DraggingHandles: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await drag(canvasElement, "FAR L", 735, 318);
+    await canvas.findByRole("group", { name: "Court diagram" });
+    const svg = must(canvasElement.querySelector("svg"), "calibration overlay");
+    const surface = must(svg.parentElement, "overlay surface");
+    fireEvent.pointerDown(svg, toClient(svg, 700, 300));
+    fireEvent.pointerMove(surface, toClient(svg, 735, 318));
+    fireEvent.pointerUp(surface);
+    const far = await reticle(canvasElement, "FAR L");
+    await expect(Number(far.getAttribute("cx"))).toBeCloseTo(735, 0);
+    await place(canvasElement, "FAR R", "far_baseline_right", [20, 20]);
     await drag(canvasElement, "FAR R", 1185, 318);
     await expect(await canvas.findByRole("button", { name: "Anchor 2 more" })).toBeDisabled();
     await expect(canvas.getByRole("button", { name: "Close magnifier" })).toBeVisible();
@@ -212,6 +288,30 @@ export const SuggestedCorners: Story = {
     await expect(states["net_right"]).toBe("anchored");
     await expect(states["far_baseline_left"]).toBe("anchored");
     await expect(Object.values(states).filter((s) => s === "auto").length).toBe(corners.length - 2);
+  },
+};
+
+/** A court is restored and its host still follows its marks (here to a row
+ * near the top of the frame). Suggest replaces the court with the detector's:
+ * its unchecked points stay where the detector put them — the host's marks
+ * are the old court's, not theirs. */
+export const SuggestOverRestored: Story = {
+  args: { anchors: "wholeCourt", sidecar: "suggests", followsElsewhere: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const svg = must(canvasElement.querySelector("svg"), "calibration overlay");
+    const followedY = toClient(svg, 0, 150).clientY;
+    const y = async (label: string) => reticleCentre(await reticle(canvasElement, label)).clientY;
+    // The restored court goes where the host follows it.
+    await waitFor(async () => expect(Math.abs((await y("FAR L")) - followedY)).toBeLessThan(2), { timeout: 10000 });
+    await userEvent.click(canvas.getByRole("button", { name: "Suggest" }));
+    await expect(await canvas.findByText(/Suggested court: 12 of 14/, undefined, { timeout: 10000 })).toBeInTheDocument();
+    const suggestedY = toClient(svg, ...painted("far_baseline_left")).clientY;
+    await waitFor(async () => expect(Math.abs((await y("FAR L")) - suggestedY)).toBeLessThan(12));
+    // Stills keep coming with the old court's marks: the suggestion holds.
+    await new Promise((done) => setTimeout(done, 1200));
+    await expect(Math.abs((await y("FAR L")) - suggestedY)).toBeLessThan(12);
+    await expect(Math.abs((await y("NEAR R")) - followedY)).toBeGreaterThan(40);
   },
 };
 

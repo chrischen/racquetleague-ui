@@ -327,15 +327,9 @@ function withLensZoom(host) {
           court: host.court,
           start: (async function (options) {
               var lensy = function (camera, controls) {
+                var newrecord = Caml_obj.obj_dup(camera);
                 return [
-                        {
-                          lens: camera.lens,
-                          mode: camera.mode,
-                          zoom: zoom.contents.now,
-                          locked: camera.locked,
-                          view: camera.view,
-                          courtOnFile: false
-                        },
+                        (newrecord.courtOnFile = false, newrecord.zoom = zoom.contents.now, newrecord),
                         {
                           lenses: controls.lenses,
                           modes: controls.modes,
@@ -460,6 +454,104 @@ function appLikeHost(consent) {
   var language = {
     contents: undefined
   };
+  var kept = {
+    contents: [
+        [
+          "a",
+          "Sent"
+        ],
+        [
+          "b",
+          "NotSent"
+        ],
+        [
+          "c",
+          "NotSent"
+        ],
+        [
+          "d",
+          "NotSent"
+        ]
+      ].map(function (param, i) {
+          return {
+                  clip: {
+                    url: "story:clip-" + param[0],
+                    view: {
+                      TAG: "DeviceView",
+                      _0: ""
+                    },
+                    durationSeconds: 8 + i,
+                    hasAudio: false,
+                    capturedAt: "10:0" + i.toString(),
+                    frameTimes: [],
+                    heat: 0.6 + 0.1 * i,
+                    createdAt: Date.now() - i * 60000,
+                    poster: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'><rect width='16' height='9' fill='%23234'/></svg>"
+                  },
+                  session: "s1",
+                  bytes: 4e6,
+                  exported: false,
+                  shared: false,
+                  labeler: param[1]
+                };
+        })
+  };
+  var mark = function (urls, state) {
+    kept.contents = kept.contents.map(function (k) {
+          if (urls.includes(k.clip.url)) {
+            return {
+                    clip: k.clip,
+                    session: k.session,
+                    bytes: k.bytes,
+                    exported: k.exported,
+                    shared: k.shared,
+                    labeler: state
+                  };
+          } else {
+            return k;
+          }
+        });
+  };
+  var library_list = async function () {
+    return [
+            kept.contents,
+            Core__Array.reduce(kept.contents, 0, (function (sum, k) {
+                    return sum + k.bytes;
+                  }))
+          ];
+  };
+  var library_delete = async function (gone) {
+    kept.contents = kept.contents.filter(function (k) {
+          return !gone.some(function (c) {
+                      return c.url === k.clip.url;
+                    });
+        });
+  };
+  var library_labeler = {
+    who: (async function () {
+        return {
+                device: "0123456789abcdef",
+                clips: true
+              };
+      }),
+    send: (async function (clips) {
+        var urls = clips.map(function (c) {
+              return c.url;
+            });
+        mark(urls, "Queued");
+        setTimeout((function () {
+                mark(urls, "Sent");
+              }), 2500);
+      }),
+    problem: (function () {
+        
+      })
+  };
+  var library = {
+    list: library_list,
+    delete: library_delete,
+    labeler: library_labeler
+  };
   return {
           capabilities: {
             cameraChoice: true,
@@ -469,7 +561,8 @@ function appLikeHost(consent) {
             felica: false,
             courtSetup: true,
             cameraControls: true,
-            kitchen: true
+            kitchen: true,
+            sound: true
           },
           health: BrowserHost.host.health,
           tracker: {
@@ -506,7 +599,7 @@ function appLikeHost(consent) {
           prepareShare: BrowserHost.host.prepareShare,
           joinClips: BrowserHost.host.joinClips,
           deviceExport: BrowserHost.host.deviceExport,
-          library: BrowserHost.host.library,
+          library: library,
           kiosk: BrowserHost.host.kiosk,
           privacy: {
             consent: (async function () {

@@ -423,8 +423,19 @@ function projectWith(h, w) {
 
 var anchoredState = "anchored";
 
+var restoredState = "restored";
+
 function stateOf(a) {
   return Core__Option.getOr(a.state, anchoredState);
+}
+
+function isFollowed(a) {
+  var state = stateOf(a);
+  if (state === anchoredState) {
+    return true;
+  } else {
+    return state === restoredState;
+  }
 }
 
 function withState(placed, name, state) {
@@ -1088,6 +1099,59 @@ function lensSuggestions(fit, placed, nativeW, nativeH) {
   }
 }
 
+var placeOrder = [
+  "far_baseline_left",
+  "far_baseline_right",
+  "near_kitchen_right",
+  "near_kitchen_left",
+  "near_baseline_left",
+  "near_baseline_right",
+  "far_kitchen_left",
+  "far_kitchen_right",
+  "net_left",
+  "net_right",
+  "near_kitchen_centre",
+  "far_kitchen_centre",
+  "near_baseline_centre",
+  "far_baseline_centre"
+];
+
+function nextToPlace(placed) {
+  return placeOrder.find(function (name) {
+              return !placed.some(function (a) {
+                          return a.name === name;
+                        });
+            });
+}
+
+function pointInFrame(param, nativeW, nativeH, param$1) {
+  var cy = param$1[1];
+  var cx = param$1[0];
+  var h = param[3];
+  var w = param[2];
+  var top = param[1];
+  var left = param[0];
+  if (w > 0 && h > 0 && cx >= left && cx <= left + w && cy >= top && cy <= top + h) {
+    return [
+            (cx - left) / w * nativeW,
+            (cy - top) / h * nativeH
+          ];
+  }
+  
+}
+
+function diagramPoint(param) {
+  var wy = param[1];
+  var depth = Math.abs(wy);
+  var row = depth <= 2.13 ? depth / 2.13 * 0.85 : 0.85 + (depth - 2.13) / (6.705 - 2.13) * (2 - 0.85);
+  return [
+          param[0] / 3.05 + 1,
+          2 + (
+            wy < 0 ? - row : row
+          )
+        ];
+}
+
 var halfWid = 3.05;
 
 var halfLen = 6.705;
@@ -1097,8 +1161,6 @@ var kitchenDepth = 2.13;
 var wEps = 0.01;
 
 var occludedState = "occluded";
-
-var restoredState = "restored";
 
 var autoState = "auto";
 
@@ -1113,6 +1175,8 @@ var imageMinShape = 0.04;
 var imageMinSpanPx = 8;
 
 var lensAnchorsNeeded = 6;
+
+var diagramKitchen = 0.85;
 
 export {
   cornersStorageKey ,
@@ -1134,6 +1198,7 @@ export {
   restoredState ,
   autoState ,
   stateOf ,
+  isFollowed ,
   withState ,
   storageKey ,
   deviceCourts ,
@@ -1165,5 +1230,10 @@ export {
   lensProject ,
   lensPolylines ,
   lensSuggestions ,
+  placeOrder ,
+  nextToPlace ,
+  pointInFrame ,
+  diagramKitchen ,
+  diagramPoint ,
 }
 /* No side effect */

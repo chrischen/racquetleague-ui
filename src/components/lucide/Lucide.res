@@ -1022,3 +1022,13 @@ module BracketsOut = {
   external make: (~size: int=?, ~className: string=?, ~\"aria-hidden": string=?) => React.element =
     "ArrowLeftToLine"
 }
+
+module ArrowLeftRight = {
+  @module("lucide-react") @react.component
+  external make: (
+    ~size: int=?,
+    ~className: string=?,
+    ~strokeWidth: float=?,
+    ~\"aria-hidden": string=?,
+  ) => React.element = "ArrowLeftRight"
+}

@@ -279,6 +279,8 @@ var BracketsIn = {};
 
 var BracketsOut = {};
 
+var ArrowLeftRight = {};
+
 export {
   CalendarClock ,
   CalendarPlus ,
@@ -419,5 +421,6 @@ export {
   Mic ,
   BracketsIn ,
   BracketsOut ,
+  ArrowLeftRight ,
 }
 /* No side effect */

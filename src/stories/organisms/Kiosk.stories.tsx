@@ -121,6 +121,21 @@ export const AppSettings: Story = {
   },
 };
 
+/** Settings in the apps: the camera's microphone is on until turned off (the
+ * running camera then starts over without it). */
+export const AppSound: Story = {
+  args: { startScreen: "basic", appHost: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Open kiosk settings" }));
+    const sound = await canvas.findByRole("switch", { name: /Record sound/ });
+    await expect(sound).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(sound);
+    await expect(sound).toHaveAttribute("aria-checked", "false");
+    await expect(localStorage.getItem("kiosk.sound")).toBe("0");
+  },
+};
+
 /** The apps at first launch: may court stills and contact crops leave the
  * device? Not now leaves them on it, and Settings → Privacy shows the answer. */
 export const AppConsent: Story = {
@@ -523,24 +538,27 @@ export const RallyClipReview: Story = {
 
 /** The tracker streams through a live game: each rally it ends is cut from
  * the buffer and analysed in the background (the live view lists none);
- * between rallies Check call opens the last one on its last bounce, with the
- * rallies to switch between. The stand-in tracker follows the synthetic
+ * between rallies Check call cuts the last one again, from its start up to
+ * now, and opens it on its last bounce, with the rallies to switch between. The stand-in tracker follows the synthetic
  * camera's rally loop. */
 export const CheckCallBounce: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await startLive(canvas);
     await userEvent.click(await canvas.findByRole("button", { name: "Skip" }));
-    // A rally has ended and none is in play: Check call opens its review.
+    // A rally has ended and none is in play: Check call reviews it, up to now.
     await waitFor(
-      () => expect(canvas.getByRole("button", { name: "Check call" })).toHaveAttribute("title", "Opens the last rally"),
+      () =>
+        expect(canvas.getByRole("button", { name: "Check call" })).toHaveAttribute(
+          "title",
+          "Reviews the last rally, up to now",
+        ),
       { timeout: 40000 },
     );
     await expect(canvas.queryByText("Bounces")).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Check call" }));
     const review = await canvas.findByRole("dialog", { name: "Check call review" });
     await expect(within(review).getByRole("heading", { name: /^Bounce \d+ · \d\d:\d\d:\d\d$/ })).toBeVisible();
-    await expect(within(review).getByText(/Rally \d+ \(latest\)/)).toBeVisible();
     // Opens paused on the rally's last bounce, looping around it.
     await expect(within(review).getByRole("button", { name: "Play" })).toBeVisible();
     await expect(within(review).getByRole("button", { name: /^Loop/ })).toHaveAttribute("aria-pressed", "true");
@@ -563,7 +581,8 @@ export const AutoRallies: Story = {
     const list = await canvas.findByRole("dialog", { name: "Clips" });
     await userEvent.click(within(list).getByRole("button", { name: /^(Hot rally|Rally) clip/ }));
     const playback = await canvas.findByRole("dialog", { name: "Clip playback" }, { timeout: 15000 });
-    await expect(within(playback).getByText("RALLY CLIP")).toBeVisible();
+    // A rally clip says so, with its heat on the live bar's scale.
+    await expect(within(playback).getByText(/^RALLY CLIP · HEAT \d+$/)).toBeVisible();
     await userEvent.click(within(playback).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(canvas.queryByRole("dialog", { name: "Clip playback" })).toBeNull());
     await userEvent.click(within(list).getByRole("button", { name: "Close" }));
@@ -571,7 +590,7 @@ export const AutoRallies: Story = {
     const ask = await canvas.findByRole("alertdialog", { name: "End session?" });
     await userEvent.click(within(ask).getByRole("button", { name: "Review & export clips" }));
     await expect(await canvas.findByRole("heading", { name: "Review clips" })).toBeVisible();
-    await expect(canvas.queryByRole("dialog", { name: "Save as one video" })).toBeNull();
+    await expect(canvas.queryByRole("dialog", { name: "Export as one video" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Delete clip 1" }));
     await expect(await canvas.findByText("Clip deleted")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
@@ -598,8 +617,10 @@ export const ReviewClips: Story = {
     await userEvent.click(within(list).getByRole("button", { name: "Review Clips" }));
     await expect(await canvas.findByRole("heading", { name: "Review clips" })).toBeVisible();
     await expect(canvas.getByText(/1 not exported/)).toBeVisible();
+    // The rally clip shows its heat, hot or not by the Auto-Rallies bar.
+    await expect(canvas.getByText(/^(Hot|Heat)$/)).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Export clips" }));
-    const sheet = await canvas.findByRole("dialog", { name: "Save as one video" });
+    const sheet = await canvas.findByRole("dialog", { name: "Export as one video" });
     await expect(within(sheet).getByRole("radio", { name: /All clips/ })).toBeChecked();
   },
 };
