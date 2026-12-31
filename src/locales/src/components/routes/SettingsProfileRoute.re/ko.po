@@ -111,7 +111,7 @@ msgid "Canada"
 msgstr "캐나다"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:496
 msgid "Cancel"
 msgstr "취소"
@@ -162,7 +162,7 @@ msgstr "저장하지 못했습니다. 다시 시도해 주세요."
 msgid "Country"
 msgstr "국가"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 
@@ -170,11 +170,11 @@ msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 msgid "Disable notifications"
 msgstr "알림 비활성화"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "DUPR 연결 해제"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "DUPR 연결을 해제할까요?"
 
@@ -186,7 +186,7 @@ msgstr "표시 이름"
 msgid "Doe John"
 msgstr "Doe John"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "DUPR 계정이 없으신가요?"
 
@@ -194,7 +194,7 @@ msgstr "DUPR 계정이 없으신가요?"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -202,7 +202,7 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR 로그인을 완료하지 못했습니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
@@ -210,16 +210,16 @@ msgstr ""
 "DUPR에서 지난 하루 동안 이 계정을 확인하지 않았습니다. DUPR 이벤트에 참여할 "
 "때 다시 확인합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "지금은 DUPR 연결을 사용할 수 없습니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "DUPR 로그인"
 
@@ -231,7 +231,7 @@ msgstr ""
 "계정을 연결하려면 먼저 DUPR에서 계정 설정을 완료해야 합니다. DUPR 패널의 단계"
 "를 따른 후 다시 로그인하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
@@ -290,7 +290,7 @@ msgstr "초대 추천"
 msgid "Japan"
 msgstr "일본"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr "마지막 동기화"
@@ -319,7 +319,7 @@ msgstr ""
 "한 대기 목록에 자리가 났다는 Picklr 이메일이 오면 대신 수락할 수 있습니다(멤"
 "버십으로 무료인 세션에 한함)."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -327,12 +327,12 @@ msgstr ""
 "DUPR 계정을 연결하면 인증된 DUPR 레이팅을 여기서 사용할 수 있습니다. 연결된 "
 "동안에는 자가 평가를 대체합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr "연결됨"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "연결 중"
 
@@ -346,11 +346,11 @@ msgstr "이 계정은 연결이 해제되어 있습니다. 오류라고 생각�
 msgid "Linking PlayByPoint isn't available right now."
 msgstr "지금은 PlayByPoint를 연결할 수 없습니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "계정 연결 중…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "DUPR 불러오는 중…"
 
@@ -358,8 +358,8 @@ msgstr "DUPR 불러오는 중…"
 msgid "Loading..."
 msgstr "로딩 중..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "DUPR으로 로그인"
 
@@ -388,8 +388,8 @@ msgstr "아무도"
 msgid "Not connected"
 msgstr "연결 안 됨"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "연결 안 됨"
 
@@ -484,6 +484,14 @@ msgstr "이벤트 알림 및 업데이트를 푸시 알림으로 받아보세요
 msgid "Receiving emails"
 msgstr "수신 이메일"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPR 다시 연결"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "다시 연결 필요"
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:447
 msgid "Remove"
 msgstr "제거"
@@ -520,7 +528,7 @@ msgstr "자가 평가"
 msgid "Send link"
 msgstr "링크 보내기"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -696,7 +704,15 @@ msgstr ""
 "계정에 아직 이메일이 없습니다. 여기서 처음 확인한 주소가 계정 이메일이 됩니"
 "다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr ""
+"DUPR 연결이 만료되었습니다. DUPR 이벤트와 DUPR 경기에 계속 참가하려면 다시 연"
+"결하세요."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."

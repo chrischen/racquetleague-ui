@@ -111,7 +111,7 @@ msgid "Canada"
 msgstr "カナダ"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:496
 msgid "Cancel"
 msgstr "キャンセル"
@@ -162,7 +162,7 @@ msgstr "保存できませんでした。もう一度お試しください。"
 msgid "Country"
 msgstr "国"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com またはDUPRアプリで作成できます"
 
@@ -170,11 +170,11 @@ msgstr "mydupr.com またはDUPRアプリで作成できます"
 msgid "Disable notifications"
 msgstr "通知を無効にする"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "DUPRの連携を解除"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "DUPRの連携を解除しますか？"
 
@@ -186,7 +186,7 @@ msgstr "表示名"
 msgid "Doe John"
 msgstr "ジョン・ドウ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "DUPRアカウントをお持ちではありませんか？"
 
@@ -194,7 +194,7 @@ msgstr "DUPRアカウントをお持ちではありませんか？"
 msgid "doubles"
 msgstr "ダブルス"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -202,7 +202,7 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPRでサインインを完了できませんでした。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
@@ -210,16 +210,16 @@ msgstr ""
 "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際に改"
 "めて確認されます。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "現在DUPRの連携はご利用いただけません。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "DUPRログイン"
 
@@ -231,7 +231,7 @@ msgstr ""
 "連携するには、DUPRでアカウント設定を完了する必要があります。DUPRパネルの手順"
 "に従ってから、もう一度サインインしてください。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
@@ -290,7 +290,7 @@ msgstr "招待の候補"
 msgid "Japan"
 msgstr "日本"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr "最終同期"
@@ -320,7 +320,7 @@ msgstr ""
 "用のメンバーシップで無料のセッションであれば、代わりに参加を確定することもで"
 "きます。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -328,12 +328,12 @@ msgstr ""
 "DUPRアカウントを連携すると、認証済みのDUPRレーティングをここで使用できます。"
 "連携中は自己評価の代わりに適用されます。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr "連携済み"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "連携中"
 
@@ -349,11 +349,11 @@ msgstr ""
 msgid "Linking PlayByPoint isn't available right now."
 msgstr "現在PlayByPointの連携はご利用いただけません。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "アカウントを連携しています…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "DUPRを読み込み中…"
 
@@ -361,8 +361,8 @@ msgstr "DUPRを読み込み中…"
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "DUPRでログイン"
 
@@ -391,8 +391,8 @@ msgstr "なし"
 msgid "Not connected"
 msgstr "未接続"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "未連携"
 
@@ -488,6 +488,14 @@ msgstr "イベントのリマインダーや更新情報をプッシュ通知で
 msgid "Receiving emails"
 msgstr "受信用メールアドレス"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPRを再連携"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "再連携が必要です"
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:447
 msgid "Remove"
 msgstr "削除"
@@ -524,7 +532,7 @@ msgstr "自己評価"
 msgid "Send link"
 msgstr "リンクを送信"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -702,7 +710,15 @@ msgstr ""
 "アカウントにはまだメールアドレスがありません。ここで最初に確認したアドレスが"
 "アカウントのメールアドレスになります。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr ""
+"DUPRとの連携が期限切れです。DUPRイベントやDUPRマッチに引き続き参加するには再"
+"連携してください。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."

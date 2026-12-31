@@ -302,6 +302,8 @@ function PkRSVPSection(props) {
           return t`This player hasn't linked DUPR, so they can't join a DUPR event.`;
       case "DUPR_PLUS_REQUIRED" :
           return t`This player isn't DUPR+, so they can't join a DUPR+ event.`;
+      case "DUPR_RECONNECT_REQUIRED" :
+          return t`This player has to reconnect their DUPR account before they can join a DUPR event.`;
       case "DUPR_RESTRICTED" :
           return t`DUPR restricts this player from rated play, so they can't join a DUPR event.`;
       case "DUPR_UNVERIFIED" :

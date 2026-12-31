@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:658
+#: src/components/organisms/PlayQueueCard.re.mjs:662
 msgid "{count} players"
 msgstr "{count}人のプレーヤー"
 
@@ -21,11 +21,11 @@ msgstr "{count}人のプレーヤー"
 msgid "{count} players waiting"
 msgstr "{count}人が待機中"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:543
+#: src/components/organisms/PlayQueueCard.re.mjs:547
 msgid "{count} waiting"
 msgstr "{count}人待機中"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:567
+#: src/components/organisms/PlayQueueCard.re.mjs:571
 msgid ""
 "{joined} of {size} players so far. Members who join the queue are added to "
 "your game until it's full."
@@ -33,15 +33,15 @@ msgstr ""
 "現在{size}人中{joined}人。キューに参加したメンバーが、満員になるまであなたの"
 "ゲームに追加されます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:561
+#: src/components/organisms/PlayQueueCard.re.mjs:565
 msgid "{joined}/{size} players"
 msgstr "{joined}/{size}人"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:555
+#: src/components/organisms/PlayQueueCard.re.mjs:559
 msgid "{readyText}/{slotsText} ready"
 msgstr "{readyText}/{slotsText}人が待機中"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:656
+#: src/components/organisms/PlayQueueCard.re.mjs:660
 msgid "1 player"
 msgstr "1人のプレーヤー"
 
@@ -49,31 +49,31 @@ msgstr "1人のプレーヤー"
 msgid "1 player waiting"
 msgstr "1人が待機中"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:264
+#: src/components/organisms/PlayQueueCard.re.mjs:268
 msgid "A party can be three players at most."
 msgstr "パーティーは最大3人までです。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1493
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
 msgid "A party of men and women plays mixed doubles."
 msgstr "男女のパーティーはミックスダブルスになります。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1282
-#: src/components/organisms/PlayQueueCard.re.mjs:1284
+#: src/components/organisms/PlayQueueCard.re.mjs:1293
+#: src/components/organisms/PlayQueueCard.re.mjs:1295
 msgid "Add a player"
 msgstr "プレーヤーを追加"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1297
+#: src/components/organisms/PlayQueueCard.re.mjs:1308
 msgid ""
 "Add up to two players. You'll be put in the same game; they're told, and can "
 "leave."
 msgstr ""
 "最大2人まで追加できます。同じゲームに入り、相手には通知され、退出もできます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:631
+#: src/components/organisms/PlayQueueCard.re.mjs:635
 msgid "Afternoon"
 msgstr "午後"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1731
+#: src/components/organisms/PlayQueueCard.re.mjs:1754
 msgid ""
 "An event is created as soon as another member who can play at the same time "
 "joins. You'll be notified; you can leave this page."
@@ -81,64 +81,64 @@ msgstr ""
 "同じ時間にプレーできるメンバーが参加するとすぐにイベントが作成されます。通知"
 "が届くので、このページを離れても大丈夫です。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:243
+#: src/components/organisms/PlayQueueCard.re.mjs:247
 msgid "Choose a start and an end time for each day."
 msgstr "各日の開始時刻と終了時刻を選んでください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1534
+#: src/components/organisms/PlayQueueCard.re.mjs:1557
 msgid "Choose when you can play"
 msgstr "プレーできる時間を選んでください"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:269
+#: src/components/organisms/PlayQueueCard.re.mjs:273
 msgid "Choose when you can play."
 msgstr "プレーできる時間を選択してください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1978
-#: src/components/organisms/PlayQueueCard.re.mjs:2011
+#: src/components/organisms/PlayQueueCard.re.mjs:2001
+#: src/components/organisms/PlayQueueCard.re.mjs:2034
 msgid "Choose your queue"
 msgstr "キューを選択"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:491
+#: src/components/organisms/PlayQueueCard.re.mjs:495
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1989
-#: src/components/organisms/PlayQueueCard.re.mjs:2071
+#: src/components/organisms/PlayQueueCard.re.mjs:2012
+#: src/components/organisms/PlayQueueCard.re.mjs:2094
 msgid "Competitive"
 msgstr "コンペティティブ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1772
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
 msgid "Competitive match"
 msgstr "コンペティティブマッチ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1373
+#: src/components/organisms/PlayQueueCard.re.mjs:1384
 msgid "Competitive queue"
 msgstr "コンペティティブキュー"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1355
+#: src/components/organisms/PlayQueueCard.re.mjs:1366
 msgid "Confirm details"
 msgstr "内容を確認"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:237
-#: src/components/organisms/PlayQueueCard.re.mjs:1413
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr ""
+"DUPRでアカウントを確認できませんでした。しばらくしてからもう一度お試しくださ"
+"い。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:241
+#: src/components/organisms/PlayQueueCard.re.mjs:1424
 msgid "DUPR doesn't allow your account to play rated matches."
 msgstr "DUPRにより、このアカウントはレーティングマッチに参加できません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:239
-msgid "DUPR hasn't confirmed your account yet. Try again later."
-msgstr ""
-"DUPRがまだアカウントを確認していません。しばらくしてからもう一度お試しくださ"
-"い。"
-
-#: src/components/organisms/PlayQueueCard.re.mjs:635
+#: src/components/organisms/PlayQueueCard.re.mjs:639
 msgid "Evening"
 msgstr "夜"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:262
+#: src/components/organisms/PlayQueueCard.re.mjs:266
 msgid "Everyone in your party must be able to use this queue."
 msgstr "パーティー全員がこのキューを利用できる必要があります。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:255
+#: src/components/organisms/PlayQueueCard.re.mjs:259
 msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
 msgstr "DUPRマッチには、パーティー全員のDUPRアカウント連携が必要です。"
 
@@ -146,12 +146,12 @@ msgstr "DUPRマッチには、パーティー全員のDUPRアカウント連携�
 msgid "Find a venue"
 msgstr "会場を探す"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1377
+#: src/components/organisms/PlayQueueCard.re.mjs:1388
 msgid "Find players to practice with"
 msgstr "練習相手を見つけよう"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1377
-#: src/components/organisms/PlayQueueCard.re.mjs:2022
+#: src/components/organisms/PlayQueueCard.re.mjs:1388
+#: src/components/organisms/PlayQueueCard.re.mjs:2045
 msgid "Find your next ranked match"
 msgstr "次のランクマッチを見つけよう"
 
@@ -161,31 +161,31 @@ msgid ""
 "four of you settle one afterwards."
 msgstr ""
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2004
+#: src/components/organisms/PlayQueueCard.re.mjs:2027
 msgid "Get repetitions and play time without rating pressure."
 msgstr "レーティングを気にせず、反復練習やプレーの時間を確保できます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:281
+#: src/components/organisms/PlayQueueCard.re.mjs:285
 msgid "h"
 msgstr "時間"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2113
+#: src/components/organisms/PlayQueueCard.re.mjs:2136
 msgid "It's no longer looking for players."
 msgstr "これ以上メンバーは募集されません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1541
+#: src/components/organisms/PlayQueueCard.re.mjs:1564
 msgid "Join competitive"
 msgstr "コンペティティブに参加"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1541
+#: src/components/organisms/PlayQueueCard.re.mjs:1564
 msgid "Join practice"
 msgstr "練習に参加"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1540
+#: src/components/organisms/PlayQueueCard.re.mjs:1563
 msgid "Joining..."
 msgstr "参加中..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1412
+#: src/components/organisms/PlayQueueCard.re.mjs:1423
 msgid ""
 "Leans your match towards players who also play for DUPR. When all four do, "
 "the results go to DUPR."
@@ -193,11 +193,11 @@ msgstr ""
 "同じくDUPRを希望するプレーヤーとマッチしやすくなります。4人全員がDUPR希望の場"
 "合、結果はDUPRに送信されます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1885
+#: src/components/organisms/PlayQueueCard.re.mjs:1908
 msgid "Leave queue"
 msgstr "キューから抜ける"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1419
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
 msgid "Link DUPR"
 msgstr "DUPRを連携"
 
@@ -205,28 +205,28 @@ msgstr "DUPRを連携"
 msgid "Link your DUPR account to queue for DUPR matches."
 msgstr "DUPRマッチに参加するにはDUPRアカウントを連携してください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1767
+#: src/components/organisms/PlayQueueCard.re.mjs:1790
 msgid "Looking for players"
 msgstr "メンバーを探しています"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:549
+#: src/components/organisms/PlayQueueCard.re.mjs:553
 msgid "Matches at {needed} players, or after {wait}"
 msgstr "{needed}人集まるか、{wait}経過でマッチ成立"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1948
+#: src/components/organisms/PlayQueueCard.re.mjs:1971
 #: src/components/pages/MatchmakingPage.re.mjs:136
 msgid "Matchmaking"
 msgstr "マッチメイキング"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:279
+#: src/components/organisms/PlayQueueCard.re.mjs:283
 msgid "min"
 msgstr "分"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:633
+#: src/components/organisms/PlayQueueCard.re.mjs:637
 msgid "Morning"
 msgstr "午前"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1415
+#: src/components/organisms/PlayQueueCard.re.mjs:1437
 msgid "Needs a linked DUPR account in good standing."
 msgstr "有効なDUPRアカウントの連携が必要です。"
 
@@ -234,11 +234,11 @@ msgstr "有効なDUPRアカウントの連携が必要です。"
 msgid "No one waiting"
 msgstr "待機者なし"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1196
+#: src/components/organisms/PlayQueueCard.re.mjs:1207
 msgid "No one yet"
 msgstr "まだ誰もいません"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:382
+#: src/components/organisms/PlayQueueCard.re.mjs:386
 msgid "No players found"
 msgstr "プレイヤーが見つかりません"
 
@@ -247,19 +247,19 @@ msgid "Nobody is in a queue yet. Open a venue's page to start its queue."
 msgstr ""
 "まだ誰も順番待ちをしていません。会場のページを開いて順番待ちを始めましょう。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:251
+#: src/components/organisms/PlayQueueCard.re.mjs:255
 msgid "Only whoever queued your party can change when it plays."
 msgstr "プレー時間を変更できるのは、パーティーを登録した人だけです。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1721
+#: src/components/organisms/PlayQueueCard.re.mjs:1744
 msgid "Open the event"
 msgstr "イベントを開く"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:578
+#: src/components/organisms/PlayQueueCard.re.mjs:582
 msgid "Party of {members}"
 msgstr "{members}人のパーティー"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1211
+#: src/components/organisms/PlayQueueCard.re.mjs:1222
 msgid "Passed"
 msgstr "過ぎました"
 
@@ -268,7 +268,7 @@ msgid ""
 "Pick a venue and a time, and get matched into a competitive or practice game."
 msgstr "会場と時間を選ぶと、競技ゲームまたは練習ゲームにマッチングされます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1442
+#: src/components/organisms/PlayQueueCard.re.mjs:1465
 msgid ""
 "Pick every time you could play. You get one game, with players who picked "
 "the same time."
@@ -286,28 +286,28 @@ msgid ""
 msgstr ""
 "どの会場でもプレー：地域全体のプレーヤーや公開イベントとマッチングされます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2003
-#: src/components/organisms/PlayQueueCard.re.mjs:2072
+#: src/components/organisms/PlayQueueCard.re.mjs:2026
+#: src/components/organisms/PlayQueueCard.re.mjs:2095
 msgid "Practice"
 msgstr "練習"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1373
+#: src/components/organisms/PlayQueueCard.re.mjs:1384
 msgid "Practice queue"
 msgstr "練習キュー"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1772
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
 msgid "Practice session"
 msgstr "練習セッション"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1408
+#: src/components/organisms/PlayQueueCard.re.mjs:1419
 msgid "Prefer DUPR"
 msgstr "DUPRを優先"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1521
+#: src/components/organisms/PlayQueueCard.re.mjs:1544
 msgid "Rated"
 msgstr "レーティング戦"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:582
+#: src/components/organisms/PlayQueueCard.re.mjs:586
 msgid ""
 "Rated doubles with players near your level. You're put on an open event that "
 "fits, or one is created for four of you, at a time you picked."
@@ -315,61 +315,65 @@ msgstr ""
 "レベルの近いプレイヤーとのレーティング付きダブルス。条件に合う公開イベントに"
 "参加するか、選んだ時間に4人分の新しいイベントが作成されます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1990
+#: src/components/organisms/PlayQueueCard.re.mjs:2013
 msgid "Rated matches balanced around your rating."
 msgstr "あなたのレーティングに合わせたレーティング付きマッチ。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
 msgid "Rating"
 msgstr "評価"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
 msgid "Rating · prefers DUPR"
 msgstr "レーティング · DUPRを優先"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2005
+#: src/components/organisms/PlayQueueCard.re.mjs:2028
 msgid "Rating off"
 msgstr "レーティングなし"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1991
+#: src/components/organisms/PlayQueueCard.re.mjs:2014
 msgid "Rating on"
 msgstr "レーティングあり"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1508
+#: src/components/organisms/PlayQueueCard.re.mjs:1531
 msgid "Ready to queue"
 msgstr "参加の準備完了"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1431
+msgid "Reconnect DUPR"
+msgstr "DUPRを再連携"
 
 #: src/components/pages/MatchmakingPage.re.mjs:167
 msgid "Region"
 msgstr "地域"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1263
+#: src/components/organisms/PlayQueueCard.re.mjs:1274
 msgid "Remove"
 msgstr "削除"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:467
-#: src/components/organisms/PlayQueueCard.re.mjs:470
+#: src/components/organisms/PlayQueueCard.re.mjs:471
+#: src/components/organisms/PlayQueueCard.re.mjs:474
 msgid "Search players..."
 msgstr "プレイヤーを検索..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1768
+#: src/components/organisms/PlayQueueCard.re.mjs:1791
 msgid "Searching for a match"
 msgstr "対戦相手を探しています"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:509
+#: src/components/organisms/PlayQueueCard.re.mjs:513
 msgid "Searching..."
 msgstr "検索中..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1954
+#: src/components/organisms/PlayQueueCard.re.mjs:1977
 msgid "See your notifications"
 msgstr "通知を見る"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2032
+#: src/components/organisms/PlayQueueCard.re.mjs:2055
 msgid "Set it in your profile"
 msgstr "プロフィールで設定する"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:241
-#: src/components/organisms/PlayQueueCard.re.mjs:2028
+#: src/components/organisms/PlayQueueCard.re.mjs:245
+#: src/components/organisms/PlayQueueCard.re.mjs:2051
 msgid "Set your gender in your profile to use the play queue."
 msgstr "プレーキューを利用するには、プロフィールで性別を設定してください。"
 
@@ -378,35 +382,35 @@ msgstr "プレーキューを利用するには、プロフィールで性別を
 msgid "Sign in to join a queue."
 msgstr "順番待ちに参加するにはサインインしてください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:247
+#: src/components/organisms/PlayQueueCard.re.mjs:251
 msgid "Sign in to use the play queue."
 msgstr "プレーキューを利用するにはログインしてください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1514
+#: src/components/organisms/PlayQueueCard.re.mjs:1537
 msgid "Solo"
 msgstr "ソロ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:257
+#: src/components/organisms/PlayQueueCard.re.mjs:261
 msgid "Someone in your party hasn't set their gender in their profile yet."
 msgstr "パーティーの誰かがまだプロフィールで性別を設定していません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:253
+#: src/components/organisms/PlayQueueCard.re.mjs:257
 msgid "Someone in your party is already in this queue."
 msgstr "パーティーの誰かがすでにこのキューに参加しています。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:271
+#: src/components/organisms/PlayQueueCard.re.mjs:275
 msgid "Something went wrong. Try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1885
+#: src/components/organisms/PlayQueueCard.re.mjs:1908
 msgid "Stop looking for players"
 msgstr "メンバー募集をやめる"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1799
+#: src/components/organisms/PlayQueueCard.re.mjs:1822
 msgid "Tap a time to add or remove it. You keep your place."
 msgstr "時間をタップして追加・削除できます。順番はそのまま保持されます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:267
+#: src/components/organisms/PlayQueueCard.re.mjs:271
 msgid "The play queue isn't available."
 msgstr "プレーキューは利用できません。"
 
@@ -415,33 +419,33 @@ msgstr "プレーキューは利用できません。"
 msgid "This venue has no play queue yet."
 msgstr "この会場にはまだプレーの順番待ちがありません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:603
-#: src/components/organisms/PlayQueueCard.re.mjs:1050
-#: src/components/organisms/PlayQueueCard.re.mjs:1117
+#: src/components/organisms/PlayQueueCard.re.mjs:607
+#: src/components/organisms/PlayQueueCard.re.mjs:1054
+#: src/components/organisms/PlayQueueCard.re.mjs:1128
 msgid "Today"
 msgstr "今日"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1959
+#: src/components/organisms/PlayQueueCard.re.mjs:1982
 #: src/components/pages/MatchmakingPage.re.mjs:171
 #: src/components/pages/MatchmakingPage.re.mjs:291
 msgid "Tokyo"
 msgstr "東京"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:604
-#: src/components/organisms/PlayQueueCard.re.mjs:1052
+#: src/components/organisms/PlayQueueCard.re.mjs:608
+#: src/components/organisms/PlayQueueCard.re.mjs:1056
 msgid "Tomorrow"
 msgstr "明日"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:502
+#: src/components/organisms/PlayQueueCard.re.mjs:506
 msgid "Type a name to find a player"
 msgstr "名前を入力してプレーヤーを検索"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1482
-#: src/components/organisms/PlayQueueCard.re.mjs:1521
+#: src/components/organisms/PlayQueueCard.re.mjs:1505
+#: src/components/organisms/PlayQueueCard.re.mjs:1544
 msgid "Unrated"
 msgstr "レーティング対象外"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:586
+#: src/components/organisms/PlayQueueCard.re.mjs:590
 msgid ""
 "Unrated play and drilling. You're put on an open event that fits, or one is "
 "created as soon as two of you can play at the same time and filled to four."
@@ -453,23 +457,23 @@ msgstr ""
 msgid "Venues"
 msgstr "会場"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1234
+#: src/components/organisms/PlayQueueCard.re.mjs:1245
 msgid "Warmer colors mean more players."
 msgstr "色が暖かいほどプレイヤーが多いことを示します。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1598
+#: src/components/organisms/PlayQueueCard.re.mjs:1621
 msgid "We'll notify you when your match is ready."
 msgstr "マッチが決まったらお知らせします。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1438
+#: src/components/organisms/PlayQueueCard.re.mjs:1461
 msgid "When can you play?"
 msgstr "いつプレーできますか？"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:245
+#: src/components/organisms/PlayQueueCard.re.mjs:249
 msgid "You can't use this play queue."
 msgstr "このプレーキューは利用できません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1739
+#: src/components/organisms/PlayQueueCard.re.mjs:1762
 msgid "You'll be notified when your game is made. You can leave this page."
 msgstr "ゲームが成立したら通知します。このページを離れても大丈夫です。"
 
@@ -477,19 +481,19 @@ msgstr "ゲームが成立したら通知します。このページを離れて
 msgid "You're already in this queue."
 msgstr "すでにこのキューに参加しています。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:249
+#: src/components/organisms/PlayQueueCard.re.mjs:253
 msgid "You're not in this queue."
 msgstr "このキューには参加していません。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2096
+#: src/components/organisms/PlayQueueCard.re.mjs:2119
 msgid "You're on an event at a time you picked."
 msgstr "選んだ時間のイベントに参加しています。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2091
+#: src/components/organisms/PlayQueueCard.re.mjs:2114
 msgid "You've been matched!"
 msgstr "マッチが成立しました！"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1743
+#: src/components/organisms/PlayQueueCard.re.mjs:1766
 msgid ""
 "You've waited long enough: your game is made as soon as any four players can "
 "play together."
@@ -497,7 +501,27 @@ msgstr ""
 "十分にお待ちいただきました。一緒にプレーできる4人がそろい次第、ゲームが成立し"
 "ます。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1446
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid ""
+"Your DUPR account has no doubles rating yet, so it can't queue for DUPR "
+"matches."
+msgstr ""
+"DUPRアカウントにダブルスのレーティングがまだないため、DUPRマッチの待機列に参"
+"加できません。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "DUPRとの連携が期限切れです。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid ""
+"Your DUPR connection has expired. Reconnect DUPR in your settings to queue "
+"for DUPR matches."
+msgstr ""
+"DUPRとの連携が期限切れです。DUPRマッチの待機列に参加するには、設定からDUPRを"
+"再連携してください。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1469
 msgid ""
 "Your game can be at any venue in Tokyo: wherever the players or the open "
 "event you're matched with are."
@@ -505,7 +529,7 @@ msgstr ""
 "試合は東京都内のどの会場でも行われます。マッチしたプレイヤーや公開イベントの"
 "ある場所次第です。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:573
+#: src/components/organisms/PlayQueueCard.re.mjs:577
 msgid ""
 "Your game is made once {needed} players who can play together are waiting. "
 "In {left}, it's made as soon as any four can."
@@ -513,7 +537,7 @@ msgstr ""
 "一緒にプレーできる人が{needed}人待機するとゲームが成立します。あと{left}経つ"
 "と、4人そろい次第成立します。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1247
+#: src/components/organisms/PlayQueueCard.re.mjs:1258
 msgid "Your party"
 msgstr "あなたのパーティー"
 
@@ -521,15 +545,15 @@ msgstr "あなたのパーティー"
 msgid "Your party can't play one of the kinds of game you chose."
 msgstr "選択した種目の中に、このパーティーではプレーできないものがあります。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1767
+#: src/components/organisms/PlayQueueCard.re.mjs:1790
 msgid "Your practice game"
 msgstr "あなたの練習ゲーム"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2108
+#: src/components/organisms/PlayQueueCard.re.mjs:2131
 msgid "Your practice game is set."
 msgstr "練習ゲームのメンバーが決まりました。"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1795
+#: src/components/organisms/PlayQueueCard.re.mjs:1818
 msgid "Your times"
 msgstr "あなたの時間帯"
 
@@ -1679,6 +1703,12 @@ msgstr "あなたの時間帯"
 #~ "DUPRはこの1日、このアカウントを確認していません。DUPRイベントに参加する際"
 #~ "に改めて確認されます。"
 
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+#~ msgid "DUPR hasn't confirmed your account yet. Try again later."
+#~ msgstr ""
+#~ "DUPRがまだアカウントを確認していません。しばらくしてからもう一度お試しくだ"
+#~ "さい。"
+
 #: src/components/organisms/DuprConnectCard.re.mjs:392
 #~ msgid "DUPR ID"
 #~ msgstr "DUPR ID"
@@ -1886,7 +1916,6 @@ msgstr "あなたの時間帯"
 #~ msgstr "日付でフィルター中"
 
 #: src/components/pages/PkLocationPage.re.mjs:
-#, fuzzy
 #~ msgid "Find a game at this venue"
 #~ msgstr "会場を探す"
 
@@ -2612,7 +2641,6 @@ msgstr "あなたの時間帯"
 #~ msgstr "場所を選択するか、現在地を使用してください。"
 
 #: src/components/pages/PkLocationPage.re.mjs:
-#, fuzzy
 #~ msgid "Pick a time and get matched with players near your level."
 #~ msgstr ""
 #~ "会場と時間を選ぶと、競技ゲームまたは練習ゲームにマッチングされます。"

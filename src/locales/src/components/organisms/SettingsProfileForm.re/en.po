@@ -102,7 +102,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:496
 msgid "Cancel"
 msgstr ""
@@ -157,7 +157,7 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr ""
 
@@ -169,11 +169,11 @@ msgstr ""
 msgid "Disable notifications"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr ""
 
@@ -185,7 +185,7 @@ msgstr ""
 msgid "Doe John"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr ""
 
@@ -193,7 +193,7 @@ msgstr ""
 msgid "doubles"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr ""
 
@@ -201,20 +201,20 @@ msgstr ""
 msgid "DUPR couldn't complete the sign-in."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr ""
 
@@ -222,7 +222,7 @@ msgstr ""
 msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
 
@@ -294,7 +294,7 @@ msgstr ""
 msgid "Japan"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:399
 msgid "Last synced"
 msgstr ""
@@ -315,16 +315,16 @@ msgstr ""
 msgid "Link the PlayByPoint account you book Picklr Tokyo Toyosu with. pkuru signs in as you to keep your Picklr bookings, programs and waitlists in your events, and can accept a spot for you on the waitlists you choose when Picklr emails that one opened, if the session is free with your membership."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 #: src/components/organisms/PlayByPointConnectCard.re.mjs:359
 msgid "Linked"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr ""
 
@@ -336,11 +336,11 @@ msgstr ""
 msgid "Linking PlayByPoint isn't available right now."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr ""
 
@@ -348,8 +348,8 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr ""
 
@@ -378,8 +378,8 @@ msgstr ""
 msgid "Not connected"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr ""
 
@@ -469,6 +469,14 @@ msgstr ""
 msgid "Receiving emails"
 msgstr ""
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr ""
+
 #: src/components/organisms/ReceivingEmailsCard.re.mjs:447
 msgid "Remove"
 msgstr ""
@@ -517,7 +525,7 @@ msgstr ""
 #~ msgid "shows a badge next to your name in RSVP lists to tell people you are looking for a partner"
 #~ msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
 msgstr ""
 
@@ -669,7 +677,11 @@ msgstr ""
 msgid "Your account has no email yet. The first address you confirm here becomes your account email."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 

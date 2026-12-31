@@ -143,6 +143,13 @@ var v0 = [
                 "kind": "ScalarField",
                 "name": "access",
                 "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "needsReconnect",
+                "storageKey": null
               }
             ],
             "storageKey": null
@@ -190,12 +197,12 @@ return {
     "selections": (v0/*: any*/)
   },
   "params": {
-    "cacheID": "9b33ebe389f163ae3e6e724b8279803d",
+    "cacheID": "c80741faa355e31843c3eceeb2c75ba5",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardDisconnectMutation",
     "operationKind": "mutation",
-    "text": "mutation DuprConnectCardDisconnectMutation {\n  disconnectDupr {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation DuprConnectCardDisconnectMutation {\n  disconnectDupr {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n        needsReconnect\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());

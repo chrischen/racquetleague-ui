@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
 msgstr ""
 
@@ -26,24 +26,24 @@ msgstr ""
 msgid "Add Member"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 msgid "Cancel"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr ""
 
@@ -59,11 +59,11 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/RsvpOptions.re.mjs:199
 msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/RsvpOptions.re.mjs:197
 msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
 
@@ -87,7 +87,7 @@ msgstr ""
 msgid "Join Waitlist"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr ""
 
@@ -107,7 +107,7 @@ msgstr ""
 #~ msgid "Maybe"
 #~ msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr ""
 
@@ -115,8 +115,8 @@ msgstr ""
 #~ msgid "more"
 #~ msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr ""
 
@@ -153,23 +153,23 @@ msgstr ""
 msgid "Previewing…"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr ""
 
@@ -177,7 +177,7 @@ msgstr ""
 msgid "Required rating: {0} (DUPR {1})"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr ""
 
@@ -231,8 +231,12 @@ msgstr ""
 msgid "This event is full, so leaving the event will give your spot to someone on the waitlist. If you rejoin, you will join the waitlist. Are you sure you want to leave this event?"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
+msgstr ""
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
 msgstr ""
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
@@ -243,7 +247,7 @@ msgstr ""
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
 msgstr ""
 
@@ -252,15 +256,15 @@ msgstr ""
 msgid "Type a status message for people to see... such as 'I will arrive at 19:00.'"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 msgid "View Profile"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr ""
 

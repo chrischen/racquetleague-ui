@@ -303,10 +303,15 @@ function DuprConnectCard(props) {
                 });
           }), undefined);
   };
-  var match$6 = link !== undefined ? [
-      t`Linked`,
-      "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
-    ] : (
+  var match$6 = link !== undefined ? (
+      link.needsReconnect ? [
+          t`Reconnect needed`,
+          "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400"
+        ] : [
+          t`Linked`,
+          "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+        ]
+    ) : (
       typeof phase !== "object" ? (
           phase === "Linking" ? [
               t`Linking`,
@@ -354,10 +359,16 @@ function DuprConnectCard(props) {
                     } else {
                       tmp$2 = null;
                     }
-                    var match$2 = link.access;
+                    var match$2 = link.needsReconnect;
+                    var match$3 = link.access;
                     var tmp$3;
-                    if (match$2 === "restricted" || match$2 === "plus" || match$2 === "basic" || match$2 === "unverified") {
-                      switch (match$2) {
+                    if (match$2) {
+                      tmp$3 = JsxRuntime.jsx("p", {
+                            children: t`Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches.`,
+                            className: "text-sm text-amber-700 dark:text-amber-400"
+                          });
+                    } else if (match$3 === "restricted" || match$3 === "plus" || match$3 === "basic" || match$3 === "unverified") {
+                      switch (match$3) {
                         case "restricted" :
                             tmp$3 = JsxRuntime.jsx("p", {
                                   children: t`DUPR restricts this account from rated play, so it can't join DUPR events.`,
@@ -413,11 +424,80 @@ function DuprConnectCard(props) {
                           className: "text-sm text-red-600 dark:text-red-400"
                         });
                   var tmp$5;
+                  if (link !== undefined) {
+                    var match$4 = link.needsReconnect;
+                    tmp$5 = JsxRuntime.jsxs("div", {
+                          children: [
+                            match$4 && ssoUrl !== undefined ? JsxRuntime.jsx("button", {
+                                    children: t`Reconnect DUPR`,
+                                    className: "bg-[#a3e635] text-gray-900 py-2.5 px-5 rounded-lg font-bold hover:bg-[#84cc16] focus:outline-none focus:ring-2 focus:ring-[#a3e635]",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        setPhase(function (param) {
+                                              return "AwaitingLogin";
+                                            });
+                                        setFrameLoaded(function (param) {
+                                              return false;
+                                            });
+                                      })
+                                  }) : null,
+                            JsxRuntime.jsx("button", {
+                                  children: t`Disconnect DUPR`,
+                                  className: "text-sm font-medium text-red-600 hover:text-red-700 dark:text-red-400 disabled:opacity-50",
+                                  disabled: isDisconnecting,
+                                  type: "button",
+                                  onClick: (function (param) {
+                                      setConfirmOpen(function (param) {
+                                            return true;
+                                          });
+                                    })
+                                })
+                          ],
+                          className: "flex flex-wrap items-center gap-x-5 gap-y-3"
+                        });
+                  } else {
+                    tmp$5 = ssoUrl !== undefined ? JsxRuntime.jsxs("div", {
+                            children: [
+                              JsxRuntime.jsx("button", {
+                                    children: t`Log in with DUPR`,
+                                    className: "w-full sm:w-auto bg-[#a3e635] text-gray-900 py-2.5 px-5 rounded-lg font-bold hover:bg-[#84cc16] focus:outline-none focus:ring-2 focus:ring-[#a3e635] transition-colors",
+                                    type: "button",
+                                    onClick: (function (param) {
+                                        setPhase(function (param) {
+                                              return "AwaitingLogin";
+                                            });
+                                        setFrameLoaded(function (param) {
+                                              return false;
+                                            });
+                                      })
+                                  }),
+                              JsxRuntime.jsxs("p", {
+                                    children: [
+                                      t`Don't have a DUPR account?`,
+                                      " ",
+                                      JsxRuntime.jsx("a", {
+                                            children: t`Create one at mydupr.com or in the DUPR app`,
+                                            className: "underline hover:text-gray-700 dark:hover:text-gray-200",
+                                            href: "https://mydupr.com",
+                                            rel: "noopener noreferrer",
+                                            target: "_blank"
+                                          })
+                                    ],
+                                    className: "text-xs text-gray-500 dark:text-gray-400"
+                                  })
+                            ],
+                            className: "space-y-3"
+                          }) : JsxRuntime.jsx("p", {
+                            children: t`DUPR linking isn't available right now.`,
+                            className: "text-sm text-gray-500 dark:text-gray-400"
+                          });
+                  }
+                  var tmp$6;
                   var exit = 0;
                   if (typeof phase !== "object") {
                     switch (phase) {
                       case "Idle" :
-                          tmp$5 = null;
+                          tmp$6 = null;
                           break;
                       case "AwaitingLogin" :
                       case "Linking" :
@@ -426,16 +506,16 @@ function DuprConnectCard(props) {
                       
                     }
                   } else {
-                    tmp$5 = null;
+                    tmp$6 = null;
                   }
                   if (exit === 1) {
                     if (ssoUrl !== undefined) {
-                      var tmp$6;
-                      tmp$6 = typeof phase !== "object" && phase === "Linking" ? JsxRuntime.jsx("div", {
+                      var tmp$7;
+                      tmp$7 = typeof phase !== "object" && phase === "Linking" ? JsxRuntime.jsx("div", {
                               children: t`Linking your account…`,
                               className: "absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-black/60 text-sm font-medium"
                             }) : null;
-                      tmp$5 = JsxRuntime.jsxs(Dialog.Dialog.make, {
+                      tmp$6 = JsxRuntime.jsxs(Dialog.Dialog.make, {
                             open: true,
                             onClose: (function (param) {
                                 if (typeof phase !== "object" && phase === "Linking") {
@@ -472,7 +552,7 @@ function DuprConnectCard(props) {
                                                       }), {
                                                     allow: "payment"
                                                   }),
-                                              tmp$6
+                                              tmp$7
                                             ],
                                             className: "relative h-[70vh] min-h-[480px] w-full"
                                           }),
@@ -495,7 +575,7 @@ function DuprConnectCard(props) {
                             ]
                           });
                     } else {
-                      tmp$5 = null;
+                      tmp$6 = null;
                     }
                   }
                   return JsxRuntime.jsxs("div", {
@@ -515,61 +595,13 @@ function DuprConnectCard(props) {
                                                 tmp,
                                                 JsxRuntime.jsx("div", {
                                                       children: tmp$1,
-                                                      className: "space-y-1"
+                                                      className: "min-w-0 space-y-1"
                                                     })
                                               ],
-                                              className: "flex items-start gap-3"
+                                              className: "flex flex-wrap items-start gap-3"
                                             }),
                                         tmp$4,
-                                        link !== undefined ? JsxRuntime.jsx("div", {
-                                                children: JsxRuntime.jsx("button", {
-                                                      children: t`Disconnect DUPR`,
-                                                      className: "text-sm font-medium text-red-600 hover:text-red-700 dark:text-red-400 disabled:opacity-50",
-                                                      disabled: isDisconnecting,
-                                                      type: "button",
-                                                      onClick: (function (param) {
-                                                          setConfirmOpen(function (param) {
-                                                                return true;
-                                                              });
-                                                        })
-                                                    })
-                                              }) : (
-                                            ssoUrl !== undefined ? JsxRuntime.jsxs("div", {
-                                                    children: [
-                                                      JsxRuntime.jsx("button", {
-                                                            children: t`Log in with DUPR`,
-                                                            className: "w-full sm:w-auto bg-[#a3e635] text-gray-900 py-2.5 px-5 rounded-lg font-bold hover:bg-[#84cc16] focus:outline-none focus:ring-2 focus:ring-[#a3e635] transition-colors",
-                                                            type: "button",
-                                                            onClick: (function (param) {
-                                                                setPhase(function (param) {
-                                                                      return "AwaitingLogin";
-                                                                    });
-                                                                setFrameLoaded(function (param) {
-                                                                      return false;
-                                                                    });
-                                                              })
-                                                          }),
-                                                      JsxRuntime.jsxs("p", {
-                                                            children: [
-                                                              t`Don't have a DUPR account?`,
-                                                              " ",
-                                                              JsxRuntime.jsx("a", {
-                                                                    children: t`Create one at mydupr.com or in the DUPR app`,
-                                                                    className: "underline hover:text-gray-700 dark:hover:text-gray-200",
-                                                                    href: "https://mydupr.com",
-                                                                    rel: "noopener noreferrer",
-                                                                    target: "_blank"
-                                                                  })
-                                                            ],
-                                                            className: "text-xs text-gray-500 dark:text-gray-400"
-                                                          })
-                                                    ],
-                                                    className: "space-y-3"
-                                                  }) : JsxRuntime.jsx("p", {
-                                                    children: t`DUPR linking isn't available right now.`,
-                                                    className: "text-sm text-gray-500 dark:text-gray-400"
-                                                  })
-                                          )
+                                        tmp$5
                                       ],
                                       className: "px-4 pb-6 space-y-4"
                                     }),
@@ -580,7 +612,7 @@ function DuprConnectCard(props) {
                                       setIsOpen: setConfirmOpen,
                                       isOpen: confirmOpen
                                     }),
-                                tmp$5
+                                tmp$6
                               ],
                               className: "mt-8 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden bg-white dark:bg-[#1a1a1a] transition-colors"
                             });

@@ -16,6 +16,8 @@ function reasonOfCode(code) {
         return "LinkRequired";
     case "DUPR_PLUS_REQUIRED" :
         return "PlusRequired";
+    case "DUPR_RECONNECT_REQUIRED" :
+        return "ReconnectRequired";
     case "DUPR_RESTRICTED" :
         return "Restricted";
     case "DUPR_UNVERIFIED" :
@@ -90,6 +92,27 @@ function DuprJoinGate(props) {
                                         notNow,
                                         tryAgain
                                       ]
+                                    })
+                              ]
+                            });
+                        break;
+                    case "ReconnectRequired" :
+                        tmp = JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                              children: [
+                                JsxRuntime.jsx(Dialog.DialogTitle.make, {
+                                      children: t`Reconnect your DUPR account`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogDescription.make, {
+                                      children: t`Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in.`
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogBody.make, {
+                                      children: JsxRuntime.jsx(DuprConnectCard.make, {
+                                            query: query,
+                                            onChanged: onLinked
+                                          })
+                                    }),
+                                JsxRuntime.jsx(Dialog.DialogActions.make, {
+                                      children: notNow
                                     })
                               ]
                             });

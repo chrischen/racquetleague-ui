@@ -77,11 +77,11 @@ msgstr ""
 msgid "...more"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:808
+#: src/components/organisms/PkRSVPSection.re.mjs:810
 msgid "· {0} pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· +{0} waitlist"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 msgid "{0} characters left"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:819
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "{0} charged"
 msgstr ""
 
@@ -153,7 +153,7 @@ msgstr ""
 msgid "{0} events"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:805
 msgid "{0} joined"
 msgstr ""
 
@@ -201,7 +201,7 @@ msgstr ""
 msgid "{0} players are in the play queue at {name}"
 msgstr "{0} players are in the play queue at {name}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:820
+#: src/components/organisms/PkRSVPSection.re.mjs:822
 msgid "{0} refused"
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr ""
 msgid "{n} outdoor"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid "{name} paid {paid}. Refund it and remove them from the event, or keep the payment and cancel their RSVP without a refund."
 msgstr ""
 
@@ -297,7 +297,7 @@ msgstr ""
 msgid "← previous"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1088
+#: src/components/organisms/PkRSVPSection.re.mjs:1090
 msgid "♂/♀ SKILL"
 msgstr ""
 
@@ -309,7 +309,7 @@ msgstr ""
 msgid "A card is required to hold your spot"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:980
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid "A declined card is retried only if its player has saved a new one; a payment waiting on its player's bank is skipped."
 msgstr ""
 
@@ -353,7 +353,7 @@ msgstr ""
 msgid "Add details participants should know before arriving"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:887
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "Add player"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Approve for {eventTitle}"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr ""
 
@@ -440,7 +440,7 @@ msgstr ""
 msgid "Approved players have moved into the confirmed list."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr ""
 
@@ -497,7 +497,7 @@ msgstr ""
 msgid "Back to event"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:590
+#: src/components/organisms/PkRSVPSection.re.mjs:592
 msgid "balanced"
 msgstr ""
 
@@ -544,12 +544,12 @@ msgstr ""
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:489
 #: src/components/organisms/ClubEventsMerge.re.mjs:295
@@ -610,7 +610,7 @@ msgstr ""
 msgid "Capacity"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr ""
 
@@ -644,16 +644,16 @@ msgstr ""
 msgid "Change times"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:834
+#: src/components/organisms/PkRSVPSection.re.mjs:836
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:831
+#: src/components/organisms/PkRSVPSection.re.mjs:833
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:899
-#: src/components/organisms/PkRSVPSection.re.mjs:975
+#: src/components/organisms/PkRSVPSection.re.mjs:901
+#: src/components/organisms/PkRSVPSection.re.mjs:977
 msgid "Charge all payments"
 msgstr ""
 
@@ -661,11 +661,11 @@ msgstr ""
 msgid "Charge failed"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:813
+#: src/components/organisms/PkRSVPSection.re.mjs:815
 msgid "Charging…"
 msgstr ""
 
@@ -682,7 +682,7 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1377
+#: src/components/organisms/PkRSVPSection.re.mjs:1379
 msgid "Clear preview"
 msgstr ""
 
@@ -690,7 +690,7 @@ msgstr ""
 msgid "Click to edit"
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/DuprJoinGate.re.mjs:132
 msgid "Close"
 msgstr ""
 
@@ -776,7 +776,7 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1175
+#: src/components/organisms/PkRSVPSection.re.mjs:1177
 msgid "Confirmed · {0}"
 msgstr ""
 
@@ -811,7 +811,7 @@ msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr ""
 
 #: src/components/molecules/EventBookings.re.mjs:102
-#: src/components/organisms/PkRSVPSection.re.mjs:1484
+#: src/components/organisms/PkRSVPSection.re.mjs:1486
 #: src/components/molecules/PlayIntentRow.re.mjs:432
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 msgid "Court"
@@ -854,7 +854,7 @@ msgstr ""
 msgid "Create event"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr ""
 
@@ -888,7 +888,7 @@ msgstr ""
 msgid "declined"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1535
+#: src/components/organisms/PkRSVPSection.re.mjs:1537
 msgid "Declined · {0}"
 msgstr ""
 
@@ -910,11 +910,11 @@ msgstr ""
 #~ msgid "Deposit required to confirm your spot"
 #~ msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr ""
 
@@ -930,7 +930,7 @@ msgstr ""
 msgid "Display name is required"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr ""
 
@@ -946,9 +946,9 @@ msgstr ""
 msgid "doubles"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1062
-#: src/components/organisms/PkRSVPSection.re.mjs:1079
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/PkRSVPSection.re.mjs:1064
+#: src/components/organisms/PkRSVPSection.re.mjs:1081
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr ""
 
@@ -956,28 +956,28 @@ msgstr ""
 msgid "DUPR couldn't complete the sign-in."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:308
+#: src/components/organisms/RsvpOptions.re.mjs:199
+#: src/components/organisms/PkRSVPSection.re.mjs:310
 msgid "DUPR couldn't confirm this player just now, so they can't join a DUPR event yet."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
+#: src/components/organisms/DuprJoinGate.re.mjs:83
 msgid "DUPR didn't confirm your account just now. Try again in a moment, or reconnect DUPR in your settings."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
+#: src/components/organisms/DuprJoinGate.re.mjs:124
 msgid "DUPR has restricted your account"
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
+#: src/components/organisms/DuprJoinGate.re.mjs:127
 msgid "DUPR has restricted your account from rated play, so you can't join DUPR events. Contact DUPR support for help."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid "DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr ""
 
@@ -986,11 +986,11 @@ msgid "DUPR level key"
 msgstr ""
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr ""
 
@@ -998,16 +998,16 @@ msgstr ""
 msgid "DUPR needs you to finish setting up your account before it can be linked. Follow the steps in the DUPR panel, then sign in again."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:306
+#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
+#: src/components/organisms/DuprJoinGate.re.mjs:89
 msgid "DUPR settings"
 msgstr ""
 
@@ -1016,7 +1016,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:912
+#: src/components/organisms/PkRSVPSection.re.mjs:914
 msgid "Edit capacity"
 msgstr ""
 
@@ -1084,12 +1084,12 @@ msgstr ""
 msgid "Equal scores — this will be recorded as a draw"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Evaluating pending requests…"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:586
-#: src/components/organisms/PkRSVPSection.re.mjs:680
+#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid "even"
 msgstr ""
 
@@ -1351,7 +1351,7 @@ msgstr ""
 msgid "Keep {0} pending"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr ""
 
@@ -1363,7 +1363,7 @@ msgstr ""
 msgid "Last Round"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 msgid "Last synced"
 msgstr ""
 
@@ -1398,8 +1398,8 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:766
-#: src/components/organisms/PkRSVPSection.re.mjs:787
+#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "LEVEL RESTRICTION"
 msgstr ""
 
@@ -1411,7 +1411,7 @@ msgstr ""
 msgid "Link PlayByPoint"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid "Link your DUPR account to use your verified DUPR rating here. While it's linked, it replaces your self-rating."
 msgstr ""
 
@@ -1419,19 +1419,19 @@ msgstr ""
 msgid "Link your Picklr account to have pkuru accept a spot for you when one opens."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 msgid "Linked"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr ""
 
@@ -1447,8 +1447,8 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr ""
 
@@ -1473,11 +1473,11 @@ msgstr ""
 msgid "Matches will be submitted to DUPR."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:920
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "Max players"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1071
+#: src/components/organisms/PkRSVPSection.re.mjs:1073
 msgid "MEDIAN"
 msgstr ""
 
@@ -1510,7 +1510,7 @@ msgstr ""
 msgid "Merged into another event"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr ""
 
@@ -1531,7 +1531,7 @@ msgstr ""
 #~ msgid "Minimum event level"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:593
+#: src/components/organisms/PkRSVPSection.re.mjs:595
 msgid "mixed"
 msgstr ""
 
@@ -1555,8 +1555,8 @@ msgstr ""
 msgid "Morning"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr ""
 
@@ -1580,7 +1580,7 @@ msgstr ""
 msgid "No courts available"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/PkRSVPSection.re.mjs:932
 #: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr ""
@@ -1610,7 +1610,7 @@ msgstr ""
 msgid "No restriction on skill level. Open to all players."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:837
+#: src/components/organisms/PkRSVPSection.re.mjs:839
 msgid "No saved cards are waiting to be charged."
 msgstr ""
 
@@ -1622,13 +1622,13 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr ""
 
 #: src/components/organisms/ProfileModal.re.mjs:601
-#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/DuprJoinGate.re.mjs:39
 #: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr ""
@@ -1674,7 +1674,7 @@ msgstr ""
 msgid "One of these events was cancelled or already merged. Refresh and try again."
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
+#: src/components/organisms/DuprJoinGate.re.mjs:148
 msgid "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try again."
 msgstr ""
 
@@ -1731,7 +1731,7 @@ msgstr ""
 msgid "Other times at {venue}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "Participants"
 msgstr ""
 
@@ -1775,7 +1775,7 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1312
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Pending · {0}"
 msgstr ""
 
@@ -1799,7 +1799,7 @@ msgstr ""
 msgid "pkuru accepted a spot for you on Picklr."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Placing on the waitlist…"
 msgstr ""
 
@@ -1853,11 +1853,11 @@ msgstr ""
 msgid "Presented by"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Preview Smart RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Previewing…"
 msgstr ""
 
@@ -1901,6 +1901,18 @@ msgstr ""
 msgid "Rebalance match"
 msgstr ""
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr ""
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr ""
+
 #: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr ""
@@ -1923,15 +1935,15 @@ msgstr ""
 msgid "Refreshing…"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr ""
 
@@ -1958,11 +1970,11 @@ msgstr ""
 msgid "Remove all"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr ""
 
@@ -1970,11 +1982,11 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:770
+#: src/components/organisms/PkRSVPSection.re.mjs:772
 msgid "Required: DUPR {minDuprStr}+"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:791
+#: src/components/organisms/PkRSVPSection.re.mjs:793
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr ""
 
@@ -1982,7 +1994,7 @@ msgstr ""
 msgid "Reserve"
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:60
+#: src/components/organisms/DuprJoinGate.re.mjs:62
 msgid "Results from this event are sent to DUPR, so only players with a linked DUPR account can join. Link yours below, then you're in."
 msgstr ""
 
@@ -1990,11 +2002,11 @@ msgstr ""
 msgid "Results will be submitted to competitive ratings."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1328
+#: src/components/organisms/PkRSVPSection.re.mjs:1330
 msgid "Review {0} pending requests with swipe cards"
 msgstr ""
 
@@ -2023,7 +2035,7 @@ msgstr ""
 #~ msgid "Run Smart RSVP (best-fit, test)"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Run Smart RSVP now"
 msgstr ""
 
@@ -2053,7 +2065,7 @@ msgstr ""
 msgid "Save a different card"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:913
+#: src/components/organisms/PkRSVPSection.re.mjs:915
 msgid "Save capacity"
 msgstr ""
 
@@ -2174,7 +2186,7 @@ msgstr ""
 msgid "Sign in to answer this invitation."
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid "Sign in to DUPR to link your account. We store your DUPR ID and ratings — never your DUPR password."
 msgstr ""
 
@@ -2198,15 +2210,15 @@ msgstr ""
 msgid "Skip {0}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:741
+#: src/components/organisms/PkRSVPSection.re.mjs:743
 msgid "SMART RSVP"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1375
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Smart Waitlist"
 msgstr ""
 
@@ -2234,7 +2246,7 @@ msgstr ""
 #~ msgid "Spot held — pay to confirm"
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "SPREAD"
 msgstr ""
 
@@ -2258,7 +2270,7 @@ msgstr ""
 msgid "Swipe left to skip · right to invite"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1326
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Swipe review"
 msgstr ""
 
@@ -2403,7 +2415,7 @@ msgstr ""
 #~ msgid "This event admits players automatically. Your request will be reviewed and you will be notified once a spot is confirmed."
 #~ msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:745
+#: src/components/organisms/PkRSVPSection.re.mjs:747
 msgid "This event admits players by level rather than by the time of RSVP. Your request will be reviewed and you will be notified once a spot is confirmed."
 msgstr ""
 
@@ -2447,11 +2459,11 @@ msgstr ""
 #~ msgid "This is a deposit hold only. You still need to pay the organizer in full at the event. The hold will be released after the event."
 #~ msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:57
+#: src/components/organisms/DuprJoinGate.re.mjs:59
 msgid "This is a DUPR event"
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
+#: src/components/organisms/DuprJoinGate.re.mjs:145
 msgid "This is a DUPR+ event"
 msgstr ""
 
@@ -2475,8 +2487,13 @@ msgstr ""
 msgid "This organizer can't take {refusedName} cards. Save a different card to hold your spot."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
+msgstr ""
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
 msgstr ""
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
@@ -2497,7 +2514,7 @@ msgstr ""
 msgid "This session has already started."
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid "This user will be removed from the Going/Waitlist. Their position will be lost if you move them back in. Are you sure you want to restrict their RSVP?"
 msgstr ""
 
@@ -2527,12 +2544,12 @@ msgstr ""
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1056
 msgid "TOP 6 AVG"
 msgstr ""
 
 #: src/components/organisms/PkEventRow.re.mjs:335
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1019
 msgid "Top court DUPR"
 msgstr ""
 
@@ -2540,7 +2557,7 @@ msgstr ""
 #~ msgid "Top Player Awards"
 #~ msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:44
+#: src/components/organisms/DuprJoinGate.re.mjs:46
 msgid "Try again"
 msgstr ""
 
@@ -2609,11 +2626,11 @@ msgstr ""
 msgid "View Full Draws"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View less"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr ""
 
@@ -2621,11 +2638,11 @@ msgstr ""
 msgid "View message thread with {name}"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View more"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 #: src/components/organisms/EventInvites.re.mjs:592
 msgid "View Profile"
 msgstr ""
@@ -2648,7 +2665,7 @@ msgstr ""
 msgid "Waiting for the player to authenticate the payment"
 msgstr ""
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr ""
 
@@ -2660,7 +2677,7 @@ msgstr ""
 msgid "Waitlist"
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1244
+#: src/components/organisms/PkRSVPSection.re.mjs:1246
 msgid "Waitlist · {0}"
 msgstr ""
 
@@ -2676,7 +2693,7 @@ msgstr ""
 msgid "was invited to the event"
 msgstr ""
 
-#: src/components/organisms/DuprJoinGate.re.mjs:78
+#: src/components/organisms/DuprJoinGate.re.mjs:80
 msgid "We couldn't confirm your DUPR account"
 msgstr ""
 
@@ -2734,7 +2751,7 @@ msgstr "Women's"
 msgid "Women's doubles."
 msgstr "Women's doubles."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1420
+#: src/components/organisms/PkRSVPSection.re.mjs:1422
 msgid "Would be admitted"
 msgstr ""
 
@@ -2806,7 +2823,15 @@ msgstr ""
 msgid "Your card was declined"
 msgstr ""
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr ""
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid "Your DUPR rating will stop being used here and your self-rating picker comes back."
 msgstr ""
 
@@ -2818,7 +2843,7 @@ msgstr ""
 msgid "Your PlayByPoint account needs to be linked again first."
 msgstr ""
 
-#: src/components/organisms/PkRSVPSection.re.mjs:774
+#: src/components/organisms/PkRSVPSection.re.mjs:776
 msgid "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ {viewerDuprHi}) is below the minimum. You will be placed in the pending list."
 msgstr ""
 

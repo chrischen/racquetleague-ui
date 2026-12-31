@@ -38,7 +38,7 @@ msgid "Biography is required"
 msgstr "กรุณากรอกประวัติย่อ"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -80,7 +80,7 @@ msgstr "จองที่"
 msgid "Claim spot · {0}"
 msgstr "จองสปอต · {0}"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/DuprJoinGate.re.mjs:132
 msgid "Close"
 msgstr "ปิด"
 
@@ -123,7 +123,7 @@ msgstr "ไม่สามารถบันทึกโปรไฟล์ได
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "เชื่อมต่อ DUPR ไม่ได้ กรุณาลองใหม่อีกครั้งในอีกสักครู่"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "สร้างบัญชีได้ที่ mydupr.com หรือในแอป DUPR"
 
@@ -140,11 +140,11 @@ msgstr "ปฏิเสธคำเชิญ"
 msgid "Declining..."
 msgstr "กำลังปฏิเสธ..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "ยกเลิกเชื่อมต่อ DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "ยกเลิกเชื่อมต่อ DUPR?"
 
@@ -156,7 +156,7 @@ msgstr "ชื่อที่แสดง"
 msgid "Display name is required"
 msgstr "ต้องกรอกชื่อที่แสดง"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "ยังไม่มีบัญชี DUPR?"
 
@@ -164,7 +164,7 @@ msgstr "ยังไม่มีบัญชี DUPR?"
 msgid "doubles"
 msgstr "คู่"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -172,18 +172,18 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR ไม่สามารถลงชื่อเข้าใช้ให้เสร็จสมบูรณ์ได้"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
+#: src/components/organisms/DuprJoinGate.re.mjs:83
 msgid ""
 "DUPR didn't confirm your account just now. Try again in a moment, or "
 "reconnect DUPR in your settings."
 msgstr ""
 "DUPR ยังไม่ยืนยันบัญชีของคุณในขณะนี้ ลองอีกครั้งในอีกสักครู่ หรือเชื่อมต่อ DUPR ใหม่ในการตั้งค่า"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
+#: src/components/organisms/DuprJoinGate.re.mjs:124
 msgid "DUPR has restricted your account"
 msgstr "DUPR ได้จำกัดบัญชีของคุณ"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
+#: src/components/organisms/DuprJoinGate.re.mjs:127
 msgid ""
 "DUPR has restricted your account from rated play, so you can't join DUPR "
 "events. Contact DUPR support for help."
@@ -191,23 +191,23 @@ msgstr ""
 "DUPR ได้จำกัดบัญชีของคุณจากการเล่นที่นับคะแนน คุณจึงเข้าร่วมอีเวนต์ DUPR ไม่ได้ "
 "ติดต่อฝ่ายสนับสนุนของ DUPR เพื่อขอความช่วยเหลือ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
 msgstr ""
 "DUPR ยังไม่ได้ยืนยันบัญชีนี้ในช่วงหนึ่งวันที่ผ่านมา ระบบจะตรวจสอบอีกครั้งเมื่อคุณเข้าร่วมอีเวนต์ DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "ขณะนี้ยังไม่สามารถเชื่อมต่อ DUPR ได้"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "เข้าสู่ระบบ DUPR"
 
@@ -219,12 +219,12 @@ msgstr ""
 "DUPR ต้องการให้คุณตั้งค่าบัญชีให้เสร็จก่อนจึงจะเชื่อมโยงได้ ทำตามขั้นตอนในแผง DUPR "
 "แล้วลงชื่อเข้าใช้อีกครั้ง"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr "DUPR จำกัดบัญชีนี้จากการเล่นที่นับคะแนน จึงเข้าร่วมอีเวนต์ DUPR ไม่ได้"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
+#: src/components/organisms/DuprJoinGate.re.mjs:89
 msgid "DUPR settings"
 msgstr "การตั้งค่า DUPR"
 
@@ -301,7 +301,7 @@ msgstr "กำลังเข้าร่วม..."
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "รักษาโปรไฟล์นักกีฬาของคุณให้ถูกต้องและเป็นประโยชน์ต่อชุมชน"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 msgid "Last synced"
 msgstr "ซิงค์ล่าสุด"
 
@@ -322,7 +322,7 @@ msgstr "กำลังออก..."
 msgid "Level"
 msgstr "ระดับ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -330,19 +330,19 @@ msgstr ""
 "เชื่อมต่อบัญชี DUPR เพื่อใช้เรตติ้ง DUPR ที่ยืนยันแล้วที่นี่ ระหว่างที่เชื่อมต่ออยู่ "
 "ระบบจะใช้แทนเรตติ้งที่คุณประเมินเอง"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 msgid "Linked"
 msgstr "เชื่อมต่อแล้ว"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "กำลังเชื่อมต่อ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "กำลังเชื่อมต่อบัญชีของคุณ…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "กำลังโหลด DUPR…"
 
@@ -354,8 +354,8 @@ msgstr "กำลังโหลด DUPR…"
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "เข้าสู่ระบบด้วย DUPR"
 
@@ -363,12 +363,12 @@ msgstr "เข้าสู่ระบบด้วย DUPR"
 msgid "Male"
 msgstr "ชาย"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "ยังไม่ได้เชื่อมต่อ"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/DuprJoinGate.re.mjs:39
 #: src/components/organisms/ProfileModal.re.mjs:601
 msgid "Not now"
 msgstr "ไม่ใช่ตอนนี้"
@@ -381,7 +381,7 @@ msgstr "NR"
 msgid "On waitlist"
 msgstr "อยู่ในรายชื่อรอ"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
+#: src/components/organisms/DuprJoinGate.re.mjs:148
 msgid ""
 "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try "
 "again."
@@ -417,7 +417,19 @@ msgstr "โปร"
 msgid "provisional"
 msgstr "ชั่วคราว"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:60
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "เชื่อมต่อ DUPR อีกครั้ง"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "ต้องเชื่อมต่อใหม่"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "เชื่อมต่อบัญชี DUPR ของคุณอีกครั้ง"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:62
 msgid ""
 "Results from this event are sent to DUPR, so only players with a linked DUPR "
 "account can join. Link yours below, then you're in."
@@ -452,7 +464,7 @@ msgstr "แนะนำตัวเองเล็กน้อยเพื่อ
 msgid "Sign in to answer this invitation."
 msgstr "ลงชื่อเข้าใช้เพื่อตอบรับคำเชิญนี้"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -536,15 +548,15 @@ msgstr ""
 msgid "This invitation is no longer open."
 msgstr "คำเชิญนี้ปิดรับแล้ว"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:57
+#: src/components/organisms/DuprJoinGate.re.mjs:59
 msgid "This is a DUPR event"
 msgstr "นี่คืออีเวนต์ DUPR"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
+#: src/components/organisms/DuprJoinGate.re.mjs:145
 msgid "This is a DUPR+ event"
 msgstr "นี่คืออีเวนต์ DUPR+"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:44
+#: src/components/organisms/DuprJoinGate.re.mjs:46
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
@@ -553,7 +565,7 @@ msgstr "ลองอีกครั้ง"
 msgid "Use a different card"
 msgstr "ใช้บัตรอื่น"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:78
+#: src/components/organisms/DuprJoinGate.re.mjs:80
 msgid "We couldn't confirm your DUPR account"
 msgstr "ไม่สามารถยืนยันบัญชี DUPR ของคุณได้"
 
@@ -591,7 +603,22 @@ msgstr "ผู้ออกบัตรของคุณต้องการใ
 msgid "Your card was declined"
 msgstr "บัตรของคุณถูกปฏิเสธ"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid ""
+"Your DUPR connection has expired, so we can't confirm your account with "
+"DUPR. Reconnect it below, then you're in."
+msgstr ""
+"การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว เราจึงยืนยันบัญชีของคุณกับ DUPR ไม่ได้ เชื่อมต่อใหม่ด้านล่าง "
+"แล้วคุณก็พร้อมเล่น"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr ""
+"การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว เชื่อมต่อใหม่เพื่อเข้าร่วมอีเวนต์ DUPR และแมตช์ DUPR ต่อไป"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."

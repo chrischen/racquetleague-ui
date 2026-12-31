@@ -38,7 +38,7 @@ msgid "Biography is required"
 msgstr "자기소개를 입력해주세요"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 msgid "Cancel"
 msgstr "취소"
@@ -83,7 +83,7 @@ msgstr "자리 확보"
 msgid "Claim spot · {0}"
 msgstr "참가 신청 · {0}"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/DuprJoinGate.re.mjs:132
 msgid "Close"
 msgstr "닫기"
 
@@ -128,7 +128,7 @@ msgstr "프로필을 저장하지 못했습니다. 다시 시도해주세요."
 msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "DUPR에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 
@@ -145,11 +145,11 @@ msgstr "초대 거절"
 msgid "Declining..."
 msgstr "거절하는 중..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "DUPR 연결 해제"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "DUPR 연결을 해제할까요?"
 
@@ -161,7 +161,7 @@ msgstr "표시 이름"
 msgid "Display name is required"
 msgstr "표시 이름이 필요합니다"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "DUPR 계정이 없으신가요?"
 
@@ -169,7 +169,7 @@ msgstr "DUPR 계정이 없으신가요?"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -177,7 +177,7 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR 로그인을 완료하지 못했습니다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
+#: src/components/organisms/DuprJoinGate.re.mjs:83
 msgid ""
 "DUPR didn't confirm your account just now. Try again in a moment, or "
 "reconnect DUPR in your settings."
@@ -185,11 +185,11 @@ msgstr ""
 "DUPR에서 지금 계정을 확인하지 못했습니다. 잠시 후 다시 시도하거나 설정에서 "
 "DUPR을 다시 연결하세요."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
+#: src/components/organisms/DuprJoinGate.re.mjs:124
 msgid "DUPR has restricted your account"
 msgstr "DUPR에서 계정을 제한했습니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
+#: src/components/organisms/DuprJoinGate.re.mjs:127
 msgid ""
 "DUPR has restricted your account from rated play, so you can't join DUPR "
 "events. Contact DUPR support for help."
@@ -197,7 +197,7 @@ msgstr ""
 "DUPR에서 레이팅 경기 참여를 제한했기 때문에 DUPR 이벤트에 참여할 수 없습니"
 "다. 도움이 필요하면 DUPR 고객지원에 문의하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
@@ -205,16 +205,16 @@ msgstr ""
 "DUPR에서 지난 하루 동안 이 계정을 확인하지 않았습니다. DUPR 이벤트에 참여할 "
 "때 다시 확인합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "지금은 DUPR 연결을 사용할 수 없습니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "DUPR 로그인"
 
@@ -226,14 +226,14 @@ msgstr ""
 "계정을 연결하려면 먼저 DUPR에서 계정 설정을 완료해야 합니다. DUPR 패널의 단계"
 "를 따른 후 다시 로그인하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
 "DUPR에서 이 계정의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니"
 "다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
+#: src/components/organisms/DuprJoinGate.re.mjs:89
 msgid "DUPR settings"
 msgstr "DUPR 설정"
 
@@ -313,7 +313,7 @@ msgstr "참가 중..."
 msgid "Keep your player profile accurate and useful to the community."
 msgstr "커뮤니티에 도움이 되도록 플레이어 프로필을 정확하게 유지하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 msgid "Last synced"
 msgstr "마지막 동기화"
 
@@ -334,7 +334,7 @@ msgstr "나가는 중..."
 msgid "Level"
 msgstr "레벨"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -342,19 +342,19 @@ msgstr ""
 "DUPR 계정을 연결하면 인증된 DUPR 레이팅을 여기서 사용할 수 있습니다. 연결된 "
 "동안에는 자가 평가를 대체합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 msgid "Linked"
 msgstr "연결됨"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "연결 중"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "계정 연결 중…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "DUPR 불러오는 중…"
 
@@ -366,8 +366,8 @@ msgstr "DUPR 불러오는 중…"
 msgid "Loading..."
 msgstr "로딩 중..."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "DUPR으로 로그인"
 
@@ -375,12 +375,12 @@ msgstr "DUPR으로 로그인"
 msgid "Male"
 msgstr "남성"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "연결 안 됨"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/DuprJoinGate.re.mjs:39
 #: src/components/organisms/ProfileModal.re.mjs:601
 msgid "Not now"
 msgstr "나중에"
@@ -393,7 +393,7 @@ msgstr "NR"
 msgid "On waitlist"
 msgstr "대기 중"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
+#: src/components/organisms/DuprJoinGate.re.mjs:148
 msgid ""
 "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try "
 "again."
@@ -430,7 +430,19 @@ msgstr "프로"
 msgid "provisional"
 msgstr "잠정"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:60
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPR 다시 연결"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "다시 연결 필요"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "DUPR 계정을 다시 연결하세요"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:62
 msgid ""
 "Results from this event are sent to DUPR, so only players with a linked DUPR "
 "account can join. Link yours below, then you're in."
@@ -467,7 +479,7 @@ msgstr ""
 msgid "Sign in to answer this invitation."
 msgstr "이 초대에 응답하려면 로그인하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -555,15 +567,15 @@ msgstr ""
 msgid "This invitation is no longer open."
 msgstr "이 초대는 더 이상 유효하지 않습니다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:57
+#: src/components/organisms/DuprJoinGate.re.mjs:59
 msgid "This is a DUPR event"
 msgstr "DUPR 이벤트입니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
+#: src/components/organisms/DuprJoinGate.re.mjs:145
 msgid "This is a DUPR+ event"
 msgstr "DUPR+ 이벤트입니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:44
+#: src/components/organisms/DuprJoinGate.re.mjs:46
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -572,7 +584,7 @@ msgstr "다시 시도"
 msgid "Use a different card"
 msgstr "다른 카드 사용"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:78
+#: src/components/organisms/DuprJoinGate.re.mjs:80
 msgid "We couldn't confirm your DUPR account"
 msgstr "DUPR 계정을 확인할 수 없습니다"
 
@@ -610,7 +622,23 @@ msgstr "카드사에서 이 결제의 확인을 요구합니다"
 msgid "Your card was declined"
 msgstr "카드가 거절되었습니다"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid ""
+"Your DUPR connection has expired, so we can't confirm your account with "
+"DUPR. Reconnect it below, then you're in."
+msgstr ""
+"DUPR 연결이 만료되어 DUPR에서 계정을 확인할 수 없습니다. 아래에서 다시 연결하"
+"면 바로 참가할 수 있습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr ""
+"DUPR 연결이 만료되었습니다. DUPR 이벤트와 DUPR 경기에 계속 참가하려면 다시 연"
+"결하세요."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."

@@ -12958,6 +12958,55 @@ msgstr "เสียง"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "แอปจะบันทึกเสียงในสนามพร้อมกับภาพ ดังนั้นคลิปและการบันทึกจะทั้งได้ยินและมองเห็น เสียงพูดของคนที่อยู่ใกล้อุปกรณ์อาจติดไปด้วย เสียงถูกจัดการเช่นเดียวกับวิดีโอ คือจะอยู่ในอุปกรณ์เท่านั้น เว้นแต่คุณจะบันทึกหรือแชร์คลิป หรือผู้ดูแลอุปกรณ์เปิดโหมดคีออสก์ไว้ ซึ่งคลิปที่อัปโหลดจะมีเสียงติดไปด้วย คุณสามารถปิดได้ที่ การตั้งค่า → เสียง หรือโดยไม่อนุญาตให้แอปใช้ไมโครโฟน ภาพที่ส่งไปเพื่อปรับปรุงการตรวจจับเป็นภาพนิ่งและไม่มีเสียง"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "เชื่อมต่อ DUPR อีกครั้ง"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "ต้องเชื่อมต่อใหม่"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "เชื่อมต่อบัญชี DUPR ของคุณอีกครั้ง"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "ผู้เล่นรายนี้ต้องเชื่อมต่อบัญชี DUPR อีกครั้งก่อนจึงจะเข้าร่วมอีเวนต์ DUPR ได้"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว เราจึงยืนยันบัญชีของคุณกับ DUPR ไม่ได้ เชื่อมต่อใหม่ด้านล่าง แล้วคุณก็พร้อมเล่น"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว เชื่อมต่อใหม่เพื่อเข้าร่วมอีเวนต์ DUPR และแมตช์ DUPR ต่อไป"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "DUPR ยังไม่ได้ยืนยันบัญชีของคุณในตอนนี้ โปรดลองอีกครั้งในอีกสักครู่"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "บัญชี DUPR ของคุณยังไม่มีเรตติ้งประเภทคู่ จึงไม่สามารถเข้าคิวแมตช์ DUPR ได้"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "การเชื่อมต่อ DUPR ของคุณหมดอายุแล้ว เชื่อมต่อ DUPR อีกครั้งในการตั้งค่าเพื่อเข้าคิวแมตช์ DUPR"
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "ค้นหาสนาม"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "เลือกสนามและเวลา แล้วจับคู่เข้าเกมแข่งขันหรือเกมซ้อม"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -13186,3 +13235,13 @@ msgstr "แอปจะบันทึกเสียงในสนามพร
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "วิดีโอที่บันทึกจะรออยู่ในส่วนการบันทึกจนกว่าวิดีโอที่สร้างจากมันจะถูกบันทึกหรือแชร์ — จากนั้นจะเก็บไว้เฉพาะวิดีโอนั้น"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "เลือกเวลา"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "คุณจะถูกจับคู่กับผู้เล่นที่เล่นได้ในเวลาเดียวกันเท่านั้น และนั่นคือเวลาของกิจกรรมคุณ นี่คือเวลาว่างของคุณสำหรับวันนี้ คุณเปลี่ยนได้ระหว่างรอ"

@@ -20,6 +20,7 @@ module CardFragment = %relay(`
           doublesReliability
           syncedAt
           access
+          needsReconnect
         }
       }
     }
@@ -39,6 +40,7 @@ module ConnectMutation = %relay(`
           singlesReliable
           syncedAt
           access
+          needsReconnect
         }
       }
       errors {
@@ -61,6 +63,7 @@ module DisconnectMutation = %relay(`
           singlesReliable
           syncedAt
           access
+          needsReconnect
         }
       }
       errors {
@@ -204,6 +207,10 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
 
   let statusPill = {
     let (label, tone) = switch (link, phase) {
+    | (Some({needsReconnect: true}), _) => (
+        ts`Reconnect needed`,
+        "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
+      )
     | (Some(_), _) => (ts`Linked`, "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400")
     | (None, Linking) => (ts`Linking`, "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400")
     | (None, _) => (ts`Not linked`, "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400")
@@ -226,7 +233,7 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
           </h3>
         </div>
         <div className="px-4 pb-6 space-y-4">
-          <div className="flex items-start gap-3">
+          <div className="flex flex-wrap items-start gap-3">
             {statusPill}
             // DUPR+ is DUPR's own name for its membership, never translated.
             {switch link->Option.map(l => l.access) {
@@ -237,7 +244,7 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
               </span>
             | _ => React.null
             }}
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               {switch link {
               | Some(link) =>
                 <>
@@ -267,12 +274,19 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
                     | None => React.null
                     }}
                   </p>
-                  {switch link.access {
-                  | Restricted =>
+                  {switch (link.needsReconnect, link.access) {
+                  /* The link's token is gone (DUPR refused its renewal): the
+                     rating still shows, but DUPR can't be asked about the
+                     account until it is connected again. */
+                  | (true, _) =>
+                    <p className="text-sm text-amber-700 dark:text-amber-400">
+                      {t`Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches.`}
+                    </p>
+                  | (false, Restricted) =>
                     <p className="text-sm text-red-600 dark:text-red-400">
                       {t`DUPR restricts this account from rated play, so it can't join DUPR events.`}
                     </p>
-                  | Unverified =>
+                  | (false, Unverified) =>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       {t`DUPR hasn't confirmed this account in the last day. It's checked again when you join a DUPR event.`}
                     </p>
@@ -292,8 +306,21 @@ let make = (~query, ~onChanged: unit => unit=() => ()) => {
           | _ => React.null
           }}
           {switch (link, ssoUrl) {
-          | (Some(_), _) =>
-            <div>
+          | (Some(link), _) =>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {switch (link.needsReconnect, ssoUrl) {
+              | (true, Some(_)) =>
+                <button
+                  type_="button"
+                  onClick={_ => {
+                    setPhase(_ => AwaitingLogin)
+                    setFrameLoaded(_ => false)
+                  }}
+                  className="bg-[#a3e635] text-gray-900 py-2.5 px-5 rounded-lg font-bold hover:bg-[#84cc16] focus:outline-none focus:ring-2 focus:ring-[#a3e635]">
+                  {t`Reconnect DUPR`}
+                </button>
+              | _ => React.null
+              }}
               <button
                 type_="button"
                 disabled={isDisconnecting}

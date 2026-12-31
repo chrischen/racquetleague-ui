@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid ""
 "{name} paid {paid}. Refund it and remove them from the event, or keep the "
 "payment and cancel their RSVP without a refund."
@@ -21,20 +21,20 @@ msgstr ""
 "{name} đã thanh toán {paid}. Hoàn tiền và xóa họ khỏi sự kiện, hoặc giữ "
 "khoản thanh toán và hủy đăng ký của họ mà không hoàn tiền."
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr "Duyệt tham dự"
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "Bạn có chắc muốn xóa người này khỏi sự kiện không?"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr "Thu tiền thanh toán"
 
@@ -46,7 +46,7 @@ msgstr "Thẻ đã lưu"
 msgid "Charge failed"
 msgstr "Thu tiền thất bại"
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr "Thu tiền thanh toán"
 
@@ -58,7 +58,7 @@ msgstr "Xác nhận"
 msgid "declined"
 msgstr "đã từ chối"
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/RsvpOptions.re.mjs:199
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -66,23 +66,23 @@ msgstr ""
 "DUPR chưa xác nhận được người chơi này lúc này, nên họ chưa thể tham gia sự "
 "kiện DUPR."
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/RsvpOptions.re.mjs:197
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
 "DUPR hạn chế người chơi này tham gia các trận có tính điểm, nên họ không thể "
 "tham gia sự kiện DUPR."
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr "Giữ khoản thanh toán"
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr "Tin nhắn"
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr "Chuyển vào danh sách chờ duyệt"
 
@@ -94,27 +94,27 @@ msgstr "Thanh toán đã được ủy quyền"
 msgid "Payment charged"
 msgstr "Đã thu tiền"
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr "Hoàn tiền cho {name}?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr "Hoàn tiền và xóa"
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr "Hoàn tiền"
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr "Xóa khỏi sự kiện"
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr "Xóa RSVP này"
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr "Thử thu tiền lại"
 
@@ -122,9 +122,17 @@ msgstr "Thử thu tiền lại"
 msgid "sent"
 msgstr "đã gửi"
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
 msgstr "Người chơi này"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+msgid ""
+"This player has to reconnect their DUPR account before they can join a DUPR "
+"event."
+msgstr ""
+"Người chơi này phải kết nối lại tài khoản DUPR trước khi có thể tham gia sự "
+"kiện DUPR."
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
@@ -136,7 +144,7 @@ msgstr ""
 "Người chơi này không phải thành viên DUPR+, nên không thể tham gia sự kiện "
 "DUPR+."
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -144,7 +152,7 @@ msgstr ""
 "Người dùng này sẽ bị xóa khỏi danh sách Tham dự/Chờ. Vị trí của họ sẽ mất "
 "nếu thêm lại. Bạn có chắc muốn hạn chế RSVP của họ không?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr "Xem cuộc trò chuyện"
 
@@ -152,7 +160,7 @@ msgstr "Xem cuộc trò chuyện"
 msgid "View message thread with {name}"
 msgstr "Xem cuộc trò chuyện với {name}"
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 msgid "View Profile"
 msgstr "Xem hồ sơ"
 
@@ -160,7 +168,7 @@ msgstr "Xem hồ sơ"
 msgid "Waiting for the player to authenticate the payment"
 msgstr "Đang chờ người chơi xác thực thanh toán"
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "Đang chờ người chơi xác thực thanh toán (3-D Secure)"
 

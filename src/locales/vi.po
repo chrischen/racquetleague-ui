@@ -12512,6 +12512,55 @@ msgstr "Âm thanh"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "Ứng dụng ghi lại âm thanh của sân cùng với hình ảnh, nên các đoạn clip và bản ghi vừa nghe được vừa xem được; giọng nói gần thiết bị có thể lọt vào. Âm thanh được xử lý như video: nó chỉ lưu trên thiết bị trừ khi bạn lưu hoặc chia sẻ một clip, hoặc người vận hành thiết bị bật chế độ kiosk, khi đó các clip được tải lên sẽ kèm âm thanh. Bạn có thể tắt trong Cài đặt → Âm thanh, hoặc từ chối quyền micrô cho ứng dụng. Hình ảnh gửi đi để cải thiện khả năng nhận diện là ảnh tĩnh và không có âm thanh."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "Kết nối lại DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "Cần kết nối lại"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "Kết nối lại tài khoản DUPR của bạn"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "Người chơi này phải kết nối lại tài khoản DUPR trước khi có thể tham gia sự kiện DUPR."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "Kết nối DUPR của bạn đã hết hạn nên chúng tôi không thể xác nhận tài khoản của bạn với DUPR. Hãy kết nối lại bên dưới là xong."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "Kết nối DUPR của bạn đã hết hạn. Hãy kết nối lại để tiếp tục tham gia các sự kiện và trận đấu DUPR."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "DUPR chưa xác nhận tài khoản của bạn lúc này. Vui lòng thử lại sau giây lát."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "Tài khoản DUPR của bạn chưa có điểm đánh đôi nên không thể xếp hàng cho các trận đấu DUPR."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "Kết nối DUPR của bạn đã hết hạn."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "Kết nối DUPR của bạn đã hết hạn. Hãy kết nối lại DUPR trong phần cài đặt để xếp hàng cho các trận đấu DUPR."
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "Tìm sân"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "Chọn sân và thời gian, rồi được ghép vào trận đấu thi đấu hoặc tập luyện."
+
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy
 #~ msgid "Some events require your legal name as shown on an ID card.omeventsequoegashownour passporta"
@@ -12705,3 +12754,13 @@ msgstr "Ứng dụng ghi lại âm thanh của sân cùng với hình ảnh, nê
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "Bản quay được giữ trong mục Bản quay cho đến khi một video tạo từ nó được lưu hoặc chia sẻ — khi đó chỉ video đó được giữ lại."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "Chọn giờ"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "Bạn chỉ được ghép với những người chơi được vào cùng thời điểm, và đó cũng là lúc diễn ra sự kiện của bạn. Đây là lịch rảnh của bạn trong ngày; bạn có thể thay đổi trong lúc chờ."

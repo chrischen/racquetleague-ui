@@ -11,16 +11,20 @@
      as the link lands.
    - Unverified: DUPR didn't confirm the account just now. Trying again asks
      DUPR afresh; reconnecting in settings renews the link.
+   - ReconnectRequired: the link has no token left to ask DUPR with (DUPR
+     refused its renewal), so trying again can't help: the connect card
+     reconnects in place, and the join goes ahead once it lands.
    - Restricted: DUPR restricts the account from rated play (no BASIC_L1).
    - PlusRequired: a DUPR+ event, and the viewer isn't DUPR+. Trying again
      asks DUPR afresh, so a membership bought just now counts. */
-type reason = LinkRequired | Unverified | Restricted | PlusRequired
+type reason = LinkRequired | Unverified | ReconnectRequired | Restricted | PlusRequired
 
 /* The reason a refused join answers with, from the server's code. */
 let reasonOfCode = (code: string): option<reason> =>
   switch code {
   | "DUPR_LINK_REQUIRED" => Some(LinkRequired)
   | "DUPR_UNVERIFIED" => Some(Unverified)
+  | "DUPR_RECONNECT_REQUIRED" => Some(ReconnectRequired)
   | "DUPR_RESTRICTED" => Some(Restricted)
   | "DUPR_PLUS_REQUIRED" => Some(PlusRequired)
   | _ => None
@@ -69,6 +73,17 @@ let make = (
               {notNow}
               {tryAgain}
             </Dialog.DialogActions>
+          </>
+        | ReconnectRequired =>
+          <>
+            <Dialog.DialogTitle> {t`Reconnect your DUPR account`} </Dialog.DialogTitle>
+            <Dialog.DialogDescription>
+              {t`Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in.`}
+            </Dialog.DialogDescription>
+            <Dialog.DialogBody>
+              <DuprConnectCard query onChanged=onLinked />
+            </Dialog.DialogBody>
+            <Dialog.DialogActions> {notNow} </Dialog.DialogActions>
           </>
         | Restricted =>
           <>

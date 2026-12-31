@@ -10,6 +10,7 @@ module Types = {
     doublesReliability: option<float>,
     doublesReliable: bool,
     duprId: string,
+    needsReconnect: bool,
     singles: option<float>,
     singlesReliable: bool,
     syncedAt: option<Util.Datetime.t>,
@@ -173,6 +174,13 @@ let node: operationType = %raw(json` {
                   "args": null,
                   "kind": "ScalarField",
                   "name": "access",
+                  "storageKey": null
+                },
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "needsReconnect",
                   "storageKey": null
                 }
               ],

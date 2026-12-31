@@ -104,7 +104,7 @@ module ViewerFragment = %relay(`
   fragment PlayQueueCard_viewer on Viewer {
     user {
       id
-      dupr { access }
+      dupr { access needsReconnect }
     }
     # The session's user carries no gender (it is built from the sign-in
     # session, not the database); the profile is the stored user.
@@ -177,7 +177,10 @@ let errorCopy = (code: string): string => {
   | "ALREADY_QUEUED" => ts`You're already in this queue.`
   | "PARTNER_ALREADY_QUEUED" => ts`Someone in your party is already in this queue.`
   | "DUPR_LINK_REQUIRED" => ts`Link your DUPR account to queue for DUPR matches.`
-  | "DUPR_UNVERIFIED" => ts`DUPR hasn't confirmed your account yet. Try again later.`
+  | "DUPR_UNVERIFIED" => ts`DUPR didn't confirm your account just now. Try again in a moment.`
+  | "DUPR_RECONNECT_REQUIRED" =>
+    ts`Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches.`
+  | "DUPR_NO_RATING" => ts`Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches.`
   | "DUPR_RESTRICTED" => ts`DUPR doesn't allow your account to play rated matches.`
   | "PARTNER_DUPR_REQUIRED" =>
     ts`Everyone in your party needs a linked DUPR account for DUPR matches.`
@@ -803,9 +806,12 @@ let make = (
     // last day, which is the usual state: joining asks again, and answers
     // with DUPR_UNVERIFIED or DUPR_RESTRICTED if it comes to that.
     let duprAccess = user.dupr->Option.map(d => d.access)
+    // The link has no token left to ask DUPR with: joining for DUPR would be
+    // refused (DUPR_RECONNECT_REQUIRED) once DUPR's last answer is a day old.
+    let duprReconnect = user.dupr->Option.map(d => d.needsReconnect)->Option.getOr(false)
     let duprReady = switch duprAccess {
     | Some(Restricted) | None => false
-    | Some(_) => true
+    | Some(_) => !duprReconnect
     }
     let accentOf = (practice: bool) => practice ? cyan : lime
 
@@ -1124,6 +1130,12 @@ let make = (
                         ? t`Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR.`
                         : duprAccess == Some(Restricted)
                         ? t`DUPR doesn't allow your account to play rated matches.`
+                        : duprReconnect
+                        ? <>
+                          {t`Your DUPR connection has expired.`}
+                          {" "->React.string}
+                          <Link to="/settings/profile" className=link> {t`Reconnect DUPR`} </Link>
+                        </>
                         : <>
                           {t`Needs a linked DUPR account in good standing.`}
                           {" "->React.string}

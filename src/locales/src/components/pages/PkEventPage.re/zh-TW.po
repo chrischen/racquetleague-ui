@@ -17,11 +17,11 @@ msgstr ""
 msgid "...more"
 msgstr "...更多"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:808
+#: src/components/organisms/PkRSVPSection.re.mjs:810
 msgid "· {0} pending"
 msgstr "· {0} 待處理"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· +{0} waitlist"
 msgstr "· +{0} 候補"
 
@@ -34,7 +34,7 @@ msgstr "{1}"
 msgid "{0} characters left"
 msgstr "還可輸入 {0} 個字"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:819
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "{0} charged"
 msgstr "{0} 已扣款"
 
@@ -64,7 +64,7 @@ msgstr "{0} 個場地預訂"
 msgid "{0} courts"
 msgstr "{0} 場"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:805
 msgid "{0} joined"
 msgstr "{0} 已參加"
 
@@ -80,7 +80,7 @@ msgstr "{0} 個地點"
 msgid "{0} more characters needed"
 msgstr "還需要 {0} 個字"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:820
+#: src/components/organisms/PkRSVPSection.re.mjs:822
 msgid "{0} refused"
 msgstr "{0} 遭拒絕"
 
@@ -114,7 +114,7 @@ msgstr "{n} 室內"
 msgid "{n} outdoor"
 msgstr "{n} 室外"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid ""
 "{name} paid {paid}. Refund it and remove them from the event, or keep the "
 "payment and cancel their RSVP without a refund."
@@ -129,7 +129,7 @@ msgstr "{openingCount, plural, one {{0}} other {{1}}}"
 msgid "{position} in queue"
 msgstr "排隊第 {position} 位"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1088
+#: src/components/organisms/PkRSVPSection.re.mjs:1090
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 技術"
 
@@ -141,7 +141,7 @@ msgstr "1 個場地預訂"
 msgid "A card is required to hold your spot"
 msgstr "需提供信用卡以保留名額"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:980
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -173,7 +173,7 @@ msgstr "加上個人留言——對方會在邀請中看到。"
 msgid "Add details participants should know before arriving"
 msgstr "新增參加者抵達前應知道的詳細資訊"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:887
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "Add player"
 msgstr "新增球員"
 
@@ -213,7 +213,7 @@ msgstr "批准 {0}"
 msgid "Approve for {eventTitle}"
 msgstr "為 {eventTitle} 批准"
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr "批准報名"
 
@@ -221,7 +221,7 @@ msgstr "批准報名"
 msgid "Approved players have moved into the confirmed list."
 msgstr "已批准的球員已移至確認名單。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "您確定要將此人從活動中移除嗎？"
 
@@ -279,7 +279,7 @@ msgstr "全程皆可參加"
 msgid "Back to event"
 msgstr "返回活動"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:590
+#: src/components/organisms/PkRSVPSection.re.mjs:592
 msgid "balanced"
 msgstr "平衡"
 
@@ -317,12 +317,12 @@ msgid "Can notify again:"
 msgstr "可再次通知："
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 msgid "Cancel"
@@ -364,7 +364,7 @@ msgstr "取消期限已過。因為你剛剛才報名，仍可在 {minutes} 分�
 msgid "Cannot access variable \\\"title\\\""
 msgstr "無法存取變數 \\\"title\\\""
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr "收取款項"
 
@@ -379,16 +379,16 @@ msgid ""
 msgstr ""
 "已存卡片：{cardLabel}。現在不會扣款：主辦人將於活動後收取 {unpaidFee}。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:834
+#: src/components/organisms/PkRSVPSection.re.mjs:836
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "要對 {cardCount} 張已儲存的信用卡收款，總計 {chargeAmountLabel} 嗎？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:831
+#: src/components/organisms/PkRSVPSection.re.mjs:833
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "要對 1 張已儲存的信用卡收款，總計 {chargeAmountLabel} 嗎？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:899
-#: src/components/organisms/PkRSVPSection.re.mjs:975
+#: src/components/organisms/PkRSVPSection.re.mjs:901
+#: src/components/organisms/PkRSVPSection.re.mjs:977
 msgid "Charge all payments"
 msgstr "收取所有款項"
 
@@ -396,11 +396,11 @@ msgstr "收取所有款項"
 msgid "Charge failed"
 msgstr "扣款失敗"
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr "收取款項"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:813
+#: src/components/organisms/PkRSVPSection.re.mjs:815
 msgid "Charging…"
 msgstr "收款中…"
 
@@ -413,7 +413,7 @@ msgstr "報名參加"
 msgid "Claim spot · {0}"
 msgstr "預約名額 · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1377
+#: src/components/organisms/PkRSVPSection.re.mjs:1379
 msgid "Clear preview"
 msgstr "清除預覽"
 
@@ -421,7 +421,7 @@ msgstr "清除預覽"
 msgid "Click to edit"
 msgstr "點擊即可編輯"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/DuprJoinGate.re.mjs:132
 msgid "Close"
 msgstr "關閉"
 
@@ -504,7 +504,7 @@ msgstr "確認你的付款"
 msgid "Confirmed"
 msgstr "已確認"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1175
+#: src/components/organisms/PkRSVPSection.re.mjs:1177
 msgid "Confirmed · {0}"
 msgstr "已確認 · {0}"
 
@@ -539,7 +539,7 @@ msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "無法連線至 DUPR，請稍後再試。"
 
 #: src/components/molecules/EventBookings.re.mjs:102
-#: src/components/organisms/PkRSVPSection.re.mjs:1484
+#: src/components/organisms/PkRSVPSection.re.mjs:1486
 msgid "Court"
 msgstr "場地"
 
@@ -576,7 +576,7 @@ msgstr "場地數："
 msgid "Create event"
 msgstr "建立賽事"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "可至 mydupr.com 或 DUPR App 建立帳號"
 
@@ -597,7 +597,7 @@ msgstr "拒絕邀請"
 msgid "declined"
 msgstr "已拒絕"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1535
+#: src/components/organisms/PkRSVPSection.re.mjs:1537
 msgid "Declined · {0}"
 msgstr "已拒絕 · {0}"
 
@@ -615,11 +615,11 @@ msgstr "刪除比賽"
 msgid "Delete this match?"
 msgstr "刪除這場比賽？"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "解除連結 DUPR"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "要解除連結 DUPR 嗎？"
 
@@ -631,7 +631,7 @@ msgstr "顯示名稱"
 msgid "Display name is required"
 msgstr "請輸入顯示名稱"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "還沒有 DUPR 帳號？"
 
@@ -643,9 +643,9 @@ msgstr "完成編輯"
 msgid "doubles"
 msgstr "雙打"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1062
-#: src/components/organisms/PkRSVPSection.re.mjs:1079
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/PkRSVPSection.re.mjs:1064
+#: src/components/organisms/PkRSVPSection.re.mjs:1081
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -653,24 +653,24 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR 無法完成登入。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:308
+#: src/components/organisms/RsvpOptions.re.mjs:199
+#: src/components/organisms/PkRSVPSection.re.mjs:310
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
 msgstr "DUPR 目前無法確認這位球員，因此暫時無法參加 DUPR 活動。"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
+#: src/components/organisms/DuprJoinGate.re.mjs:83
 msgid ""
 "DUPR didn't confirm your account just now. Try again in a moment, or "
 "reconnect DUPR in your settings."
 msgstr "DUPR 目前無法確認你的帳號。請稍後再試，或在設定中重新連結 DUPR。"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
+#: src/components/organisms/DuprJoinGate.re.mjs:124
 msgid "DUPR has restricted your account"
 msgstr "DUPR 已限制你的帳號"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
+#: src/components/organisms/DuprJoinGate.re.mjs:127
 msgid ""
 "DUPR has restricted your account from rated play, so you can't join DUPR "
 "events. Contact DUPR support for help."
@@ -678,13 +678,13 @@ msgstr ""
 "DUPR 已限制你的帳號參加計分比賽，因此你無法參加 DUPR 活動。如需協助，請聯絡 "
 "DUPR 客服。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
 msgstr "DUPR 在過去一天內未確認此帳號。參加 DUPR 活動時會再次確認。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
@@ -693,11 +693,11 @@ msgid "DUPR level key"
 msgstr "DUPR 等級說明"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "目前無法連結 DUPR。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "DUPR 登入"
 
@@ -709,18 +709,18 @@ msgstr ""
 "DUPR 需要您先完成帳號設定才能連結。請依照 DUPR 面板中的步驟操作，然後重新登"
 "入。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr "DUPR 已限制此帳號參加計分比賽，因此無法參加 DUPR 活動。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:306
+#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr "DUPR 已限制這位球員參加計分比賽，因此無法參加 DUPR 活動。"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
+#: src/components/organisms/DuprJoinGate.re.mjs:89
 msgid "DUPR settings"
 msgstr "DUPR 設定"
 
@@ -729,7 +729,7 @@ msgstr "DUPR 設定"
 msgid "Edit"
 msgstr "編輯"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:912
+#: src/components/organisms/PkRSVPSection.re.mjs:914
 msgid "Edit capacity"
 msgstr "編輯人數上限"
 
@@ -789,12 +789,12 @@ msgstr "輸入比賽比分"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "分數相同 — 此場將記錄為平局"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Evaluating pending requests…"
 msgstr "正在評估待處理的請求…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:586
-#: src/components/organisms/PkRSVPSection.re.mjs:680
+#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid "even"
 msgstr "均衡"
 
@@ -970,7 +970,7 @@ msgstr "保留"
 msgid "Keep {0} pending"
 msgstr "保留 {0} 待審"
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr "保留款項"
 
@@ -982,7 +982,7 @@ msgstr "保持您的球員個人資料準確且對社群有用。"
 msgid "Last Round"
 msgstr "上一輪"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 msgid "Last synced"
 msgstr "上次同步"
 
@@ -1012,8 +1012,8 @@ msgstr "收起"
 msgid "Level"
 msgstr "等級"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:766
-#: src/components/organisms/PkRSVPSection.re.mjs:787
+#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "LEVEL RESTRICTION"
 msgstr "等級限制"
 
@@ -1025,7 +1025,7 @@ msgstr "程度：{levelNames}"
 msgid "Link PlayByPoint"
 msgstr "連結 PlayByPoint"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -1038,19 +1038,19 @@ msgid ""
 "Link your Picklr account to have pkuru accept a spot for you when one opens."
 msgstr "連結您的 Picklr 帳號，名額空出時 pkuru 就能為您接受。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 msgid "Linked"
 msgstr "已連結"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "連結中"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "正在連結你的帳號…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "正在載入 DUPR…"
 
@@ -1066,8 +1066,8 @@ msgstr "載入中..."
 msgid "Location"
 msgstr "地點"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "使用 DUPR 登入"
 
@@ -1088,11 +1088,11 @@ msgstr "男性"
 msgid "Matches will be submitted to DUPR."
 msgstr "比賽將提交至 DUPR。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:920
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "Max players"
 msgstr "人數上限"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1071
+#: src/components/organisms/PkRSVPSection.re.mjs:1073
 msgid "MEDIAN"
 msgstr "中位數"
 
@@ -1116,7 +1116,7 @@ msgstr "由 {count} 個活動合併而成"
 msgid "Merged into another event"
 msgstr "已合併到另一個活動"
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr "訊息"
 
@@ -1128,7 +1128,7 @@ msgstr "傳訊息給此活動的所有人"
 msgid "Message everyone in this event…"
 msgstr "傳訊息給此活動的所有人…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:593
+#: src/components/organisms/PkRSVPSection.re.mjs:595
 msgid "mixed"
 msgstr "混合"
 
@@ -1140,8 +1140,8 @@ msgstr "混雙"
 msgid "Mixed doubles: two men and two women."
 msgstr "混合雙打：兩男兩女。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr "移至待審核名單"
 
@@ -1157,7 +1157,7 @@ msgstr "{venue} 沒有球場能涵蓋完整的活動時段。"
 msgid "No courts available"
 msgstr "沒有可用球場"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/PkRSVPSection.re.mjs:932
 msgid "No limit"
 msgstr "無限制"
 
@@ -1186,7 +1186,7 @@ msgstr "找不到球員"
 msgid "No restriction on skill level. Open to all players."
 msgstr "技能等級無限制。對所有球員開放。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:837
+#: src/components/organisms/PkRSVPSection.re.mjs:839
 msgid "No saved cards are waiting to be charged."
 msgstr "沒有等待收款的已儲存信用卡。"
 
@@ -1198,12 +1198,12 @@ msgstr "無比分"
 msgid "Not available"
 msgstr "不可用"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "未連結"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/DuprJoinGate.re.mjs:39
 #: src/components/organisms/ProfileModal.re.mjs:601
 #: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
@@ -1242,7 +1242,7 @@ msgstr "NR"
 msgid "On waitlist"
 msgstr "候補中"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
+#: src/components/organisms/DuprJoinGate.re.mjs:148
 msgid ""
 "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try "
 "again."
@@ -1282,7 +1282,7 @@ msgstr "此時段的其他地點"
 msgid "Other times at {venue}"
 msgstr "{venue} 的其他時間"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "Participants"
 msgstr "參與者"
 
@@ -1310,7 +1310,7 @@ msgstr "付款失敗"
 msgid "Payment required to confirm your spot"
 msgstr "需完成付款以確認您的名額"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1312
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Pending · {0}"
 msgstr "待處理 · {0}"
 
@@ -1326,7 +1326,7 @@ msgstr "pkuru"
 msgid "pkuru accepted a spot for you on Picklr."
 msgstr "pkuru 已在 Picklr 為您接受名額。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Placing on the waitlist…"
 msgstr "正在加入候補名單…"
 
@@ -1346,11 +1346,11 @@ msgstr "季後賽選秀"
 msgid "Presented by"
 msgstr "由...呈獻"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Preview Smart RSVP"
 msgstr "預覽智慧報名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Previewing…"
 msgstr "預覽中…"
 
@@ -1394,6 +1394,18 @@ msgstr "評分"
 msgid "Rebalance match"
 msgstr "重新平衡比賽"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "重新連結 DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "需要重新連結"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "重新連結你的 DUPR 帳號"
+
 #: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "休閒"
@@ -1412,15 +1424,15 @@ msgstr "重新整理活動詳情"
 msgid "Refreshing…"
 msgstr "重新整理中…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr "退款給 {name}？"
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr "退款並移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr "退款"
 
@@ -1428,11 +1440,11 @@ msgstr "退款"
 msgid "Release to refresh"
 msgstr "放開以重新整理"
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr "從活動中移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr "移除此 RSVP"
 
@@ -1440,11 +1452,11 @@ msgstr "移除此 RSVP"
 msgid "Repeat"
 msgstr "重複"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:770
+#: src/components/organisms/PkRSVPSection.re.mjs:772
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "需要: DUPR {minDuprStr}以上"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:791
+#: src/components/organisms/PkRSVPSection.re.mjs:793
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "參加需要 DUPR {minDuprStr}以上"
 
@@ -1452,7 +1464,7 @@ msgstr "參加需要 DUPR {minDuprStr}以上"
 msgid "Reserve"
 msgstr "預訂"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:60
+#: src/components/organisms/DuprJoinGate.re.mjs:62
 msgid ""
 "Results from this event are sent to DUPR, so only players with a linked DUPR "
 "account can join. Link yours below, then you're in."
@@ -1464,11 +1476,11 @@ msgstr ""
 msgid "Results will be submitted to competitive ratings."
 msgstr "結果將提交至競技評分。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr "重試扣款"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1328
+#: src/components/organisms/PkRSVPSection.re.mjs:1330
 msgid "Review {0} pending requests with swipe cards"
 msgstr "以滑動卡片審核 {0} 筆待審請求"
 
@@ -1493,7 +1505,7 @@ msgstr "循環賽抽籤"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Run Smart RSVP now"
 msgstr "立即執行智慧 RSVP"
 
@@ -1515,7 +1527,7 @@ msgstr "儲存卡片以取得名額"
 msgid "Save a different card"
 msgstr "改存其他卡片"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:913
+#: src/components/organisms/PkRSVPSection.re.mjs:915
 msgid "Save capacity"
 msgstr "儲存人數上限"
 
@@ -1600,7 +1612,7 @@ msgstr "顯示地點詳細資訊"
 msgid "Sign in to answer this invitation."
 msgstr "請登入以回覆此邀請。"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -1624,16 +1636,16 @@ msgstr "跳過"
 msgid "Skip {0}"
 msgstr "跳過 {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:741
+#: src/components/organisms/PkRSVPSection.re.mjs:743
 msgid "SMART RSVP"
 msgstr "智慧報名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1375
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "智慧報名將從 {1} 筆待處理申請中錄取 {0} 筆：已於下方標示。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Smart Waitlist"
 msgstr "智慧候補名單"
 
@@ -1644,7 +1656,7 @@ msgstr "智慧候補名單"
 msgid "Something went wrong. Please try again."
 msgstr "發生錯誤，請再試一次。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "SPREAD"
 msgstr "分布"
 
@@ -1666,7 +1678,7 @@ msgstr "向左滑動保留待審・向右滑動批准"
 msgid "Swipe left to skip · right to invite"
 msgstr "左滑跳過 · 右滑邀請"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1326
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Swipe review"
 msgstr "滑動審核"
 
@@ -1791,7 +1803,7 @@ msgid ""
 "the next person. Are you sure?"
 msgstr "候補名單中有球員。如果您退出，您的位置將會給下一位。確定嗎？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:745
+#: src/components/organisms/PkRSVPSection.re.mjs:747
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -1836,11 +1848,11 @@ msgstr "這場比賽由社團的對戰佇列配對而成。"
 msgid "This invitation is no longer open."
 msgstr "此邀請已結束。"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:57
+#: src/components/organisms/DuprJoinGate.re.mjs:59
 msgid "This is a DUPR event"
 msgstr "這是 DUPR 賽事"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
+#: src/components/organisms/DuprJoinGate.re.mjs:145
 msgid "This is a DUPR+ event"
 msgstr "這是 DUPR+ 活動"
 
@@ -1871,9 +1883,16 @@ msgid ""
 "your spot."
 msgstr "此主辦方無法接受 {refusedName} 卡。請儲存其他卡片以保留名額。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
 msgstr "此球員"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid ""
+"This player has to reconnect their DUPR account before they can join a DUPR "
+"event."
+msgstr "這位球員必須先重新連結 DUPR 帳號，才能參加 DUPR 賽事。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 #: src/components/organisms/PkRSVPSection.re.mjs:302
@@ -1893,7 +1912,7 @@ msgstr "此操作將為所有已回覆出席的人重新安排時間。再次點
 msgid "This session has already started."
 msgstr "此場次已開始。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -1905,15 +1924,15 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "覺得這場很適合你。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1056
 msgid "TOP 6 AVG"
 msgstr "前6均值"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1019
 msgid "Top court DUPR"
 msgstr "最高球場 DUPR"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:44
+#: src/components/organisms/DuprJoinGate.re.mjs:46
 msgid "Try again"
 msgstr "再試一次"
 
@@ -1974,11 +1993,11 @@ msgstr "查看活動"
 msgid "View Full Draws"
 msgstr "查看完整抽籤"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View less"
 msgstr "收合"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr "查看訊息對話"
 
@@ -1986,11 +2005,11 @@ msgstr "查看訊息對話"
 msgid "View message thread with {name}"
 msgstr "查看與 {name} 的訊息對話"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View more"
 msgstr "顯示更多"
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 #: src/components/organisms/EventInvites.re.mjs:592
 msgid "View Profile"
 msgstr "查看個人資料"
@@ -2009,7 +2028,7 @@ msgstr "等待批准加入"
 msgid "Waiting for the player to authenticate the payment"
 msgstr "等待球員完成付款驗證"
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "等待球員完成付款驗證（3-D Secure）"
 
@@ -2017,7 +2036,7 @@ msgstr "等待球員完成付款驗證（3-D Secure）"
 msgid "Waiting for your bank…"
 msgstr "等待銀行回應…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1244
+#: src/components/organisms/PkRSVPSection.re.mjs:1246
 msgid "Waitlist · {0}"
 msgstr "候補名單 · {0}"
 
@@ -2029,7 +2048,7 @@ msgstr "已被管理員新增至活動"
 msgid "was invited to the event"
 msgstr "已受邀參加活動"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:78
+#: src/components/organisms/DuprJoinGate.re.mjs:80
 msgid "We couldn't confirm your DUPR account"
 msgstr "無法確認你的 DUPR 帳號"
 
@@ -2074,7 +2093,7 @@ msgstr "女子"
 msgid "Women's doubles."
 msgstr "女子雙打。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1420
+#: src/components/organisms/PkRSVPSection.re.mjs:1422
 msgid "Would be admitted"
 msgstr "將被錄取"
 
@@ -2123,7 +2142,21 @@ msgstr "發卡機構需要你確認這筆付款"
 msgid "Your card was declined"
 msgstr "你的卡片遭拒絕"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid ""
+"Your DUPR connection has expired, so we can't confirm your account with "
+"DUPR. Reconnect it below, then you're in."
+msgstr ""
+"你的 DUPR 連結已過期，我們無法向 DUPR 確認你的帳號。請在下方重新連結，即可完"
+"成。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr "你的 DUPR 連結已過期。請重新連結，才能繼續參加 DUPR 賽事和 DUPR 對戰。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."
@@ -2138,7 +2171,7 @@ msgstr "開啟自動加入前，需要先處理您的 PlayByPoint 帳號。"
 msgid "Your PlayByPoint account needs to be linked again first."
 msgstr "請先重新連結您的 PlayByPoint 帳號。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:774
+#: src/components/organisms/PkRSVPSection.re.mjs:776
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

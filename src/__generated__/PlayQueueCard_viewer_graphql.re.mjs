@@ -83,6 +83,13 @@ return {
               "kind": "ScalarField",
               "name": "access",
               "storageKey": null
+            },
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "needsReconnect",
+              "storageKey": null
             }
           ],
           "storageKey": null

@@ -10,6 +10,7 @@ module Types = {
   }
   and fragment_user_dupr = {
     access: RelaySchemaAssets_graphql.enum_DuprAccess,
+    needsReconnect: bool,
   }
   and fragment_user = {
     dupr: option<fragment_user_dupr>,
@@ -118,6 +119,13 @@ return {
               "args": null,
               "kind": "ScalarField",
               "name": "access",
+              "storageKey": null
+            },
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "needsReconnect",
               "storageKey": null
             }
           ],

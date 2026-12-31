@@ -233,10 +233,14 @@ function errorCopy(code) {
         return t`Your party can't play one of the kinds of game you chose.`;
     case "DUPR_LINK_REQUIRED" :
         return t`Link your DUPR account to queue for DUPR matches.`;
+    case "DUPR_NO_RATING" :
+        return t`Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches.`;
+    case "DUPR_RECONNECT_REQUIRED" :
+        return t`Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches.`;
     case "DUPR_RESTRICTED" :
         return t`DUPR doesn't allow your account to play rated matches.`;
     case "DUPR_UNVERIFIED" :
-        return t`DUPR hasn't confirmed your account yet. Try again later.`;
+        return t`DUPR didn't confirm your account just now. Try again in a moment.`;
     case "GENDER_REQUIRED" :
         return t`Set your gender in your profile to use the play queue.`;
     case "INVALID_WINDOW" :
@@ -1083,7 +1087,14 @@ function PlayQueueCard(props) {
   var duprAccess = Core__Option.map(match$14.dupr, (function (d) {
           return d.access;
         }));
-  var duprReady = duprAccess !== undefined && !((duprAccess === "restricted" || duprAccess === "plus" || duprAccess === "basic" || duprAccess === "unverified") && duprAccess === "restricted") ? true : false;
+  var duprReconnect = Core__Option.getOr(Core__Option.map(match$14.dupr, (function (d) {
+              return d.needsReconnect;
+            })), false);
+  var duprReady = duprAccess !== undefined ? (
+      duprAccess === "restricted" || duprAccess === "plus" || duprAccess === "basic" || duprAccess === "unverified" ? (
+          duprAccess === "restricted" ? false : !duprReconnect
+        ) : !duprReconnect
+    ) : false;
   var choose = function (practice) {
     setError(function (param) {
           
@@ -1410,17 +1421,29 @@ function PlayQueueCard(props) {
                                                         }),
                                                     JsxRuntime.jsx("span", {
                                                           children: duprReady ? t`Leans your match towards players who also play for DUPR. When all four do, the results go to DUPR.` : (
-                                                              Caml_obj.equal(duprAccess, "restricted") ? t`DUPR doesn't allow your account to play rated matches.` : JsxRuntime.jsxs(JsxRuntime.Fragment, {
-                                                                      children: [
-                                                                        t`Needs a linked DUPR account in good standing.`,
-                                                                        " ",
-                                                                        JsxRuntime.jsx(LangProvider.Router.Link.make, {
-                                                                              to: "/settings/profile",
-                                                                              children: t`Link DUPR`,
-                                                                              className: link
-                                                                            })
-                                                                      ]
-                                                                    })
+                                                              Caml_obj.equal(duprAccess, "restricted") ? t`DUPR doesn't allow your account to play rated matches.` : (
+                                                                  duprReconnect ? JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                                          children: [
+                                                                            t`Your DUPR connection has expired.`,
+                                                                            " ",
+                                                                            JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                                                                                  to: "/settings/profile",
+                                                                                  children: t`Reconnect DUPR`,
+                                                                                  className: link
+                                                                                })
+                                                                          ]
+                                                                        }) : JsxRuntime.jsxs(JsxRuntime.Fragment, {
+                                                                          children: [
+                                                                            t`Needs a linked DUPR account in good standing.`,
+                                                                            " ",
+                                                                            JsxRuntime.jsx(LangProvider.Router.Link.make, {
+                                                                                  to: "/settings/profile",
+                                                                                  children: t`Link DUPR`,
+                                                                                  className: link
+                                                                                })
+                                                                          ]
+                                                                        })
+                                                                )
                                                             ),
                                                           className: "mt-0.5 block text-xs leading-relaxed text-gray-500"
                                                         })

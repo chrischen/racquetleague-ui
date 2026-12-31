@@ -81,7 +81,7 @@ msgstr "{hoursText} {minutesText}"
 msgid "{minutes, plural, one {{0}} other {{1}}}"
 msgstr "{minutes, plural, one {{0}} other {{1}}}"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid ""
 "{name} paid {paid}. Refund it and remove them from the event, or keep the "
 "payment and cancel their RSVP without a refund."
@@ -114,11 +114,11 @@ msgstr "상급자"
 msgid "Apple iCal"
 msgstr "Apple iCal"
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr "참가 승인"
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "이 사람을 이벤트에서 제거하시겠습니까?"
 
@@ -135,7 +135,7 @@ msgid "Biography is required"
 msgstr "자기소개를 입력해주세요"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 msgid "Cancel"
 msgstr "취소"
 
@@ -151,11 +151,11 @@ msgstr "취소됨"
 msgid "Cannot access variable \\\"title\\\""
 msgstr "변수 \\\"title\\\"에 접근할 수 없습니다"
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr "결제 승인"
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr "결제 청구"
 
@@ -240,7 +240,7 @@ msgstr "표시 이름이 필요합니다"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/RsvpOptions.re.mjs:199
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -248,7 +248,7 @@ msgstr ""
 "DUPR에서 지금 이 플레이어를 확인하지 못해 아직 DUPR 이벤트에 참여할 수 없습니"
 "다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/RsvpOptions.re.mjs:197
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
@@ -356,7 +356,7 @@ msgstr "대기자 명단에서 참가"
 msgid "joined the event"
 msgstr "이벤트에 참가했습니다"
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr "결제 유지"
 
@@ -416,7 +416,7 @@ msgstr "남자"
 msgid "Men's doubles."
 msgstr "남자 복식."
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr "메시지"
 
@@ -428,8 +428,8 @@ msgstr "혼합"
 msgid "Mixed doubles: two men and two women."
 msgstr "혼합 복식: 남자 2명과 여자 2명."
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr "대기 목록으로 이동"
 
@@ -539,23 +539,23 @@ msgid ""
 "Recreational play that will not be submitted to competitive ratings nor DUPR."
 msgstr "경쟁 레이팅이나 DUPR에 제출되지 않는 레크리에이션 플레이입니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr "{name}님을 환불할까요?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr "환불 후 제외"
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr "결제 환불"
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr "이벤트에서 제거"
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr "이 RSVP 제거"
 
@@ -571,7 +571,7 @@ msgstr "필요 레이팅: {0} (DUPR {1})"
 msgid "Results will be submitted to competitive ratings."
 msgstr "결과가 경쟁 레이팅에 제출됩니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr "결제 재시도"
 
@@ -722,9 +722,16 @@ msgstr "이 이벤트는 비공개입니다. 주최자의 허가 없이 공유�
 msgid "This game was made by the club's play queue."
 msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
 msgstr "이 참가자"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+msgid ""
+"This player has to reconnect their DUPR account before they can join a DUPR "
+"event."
+msgstr ""
+"이 선수는 DUPR 이벤트에 참가하려면 먼저 DUPR 계정을 다시 연결해야 합니다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 msgid "This player hasn't linked DUPR, so they can't join a DUPR event."
@@ -734,7 +741,7 @@ msgstr "이 플레이어는 DUPR을 연결하지 않아 DUPR 이벤트에 참여
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "이 플레이어는 DUPR+ 회원이 아니어서 DUPR+ 이벤트에 참여할 수 없습니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -773,11 +780,11 @@ msgstr "중상급 이상"
 msgid "View Full Draws"
 msgstr "전체 대진 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr "메시지 스레드 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 msgid "View Profile"
 msgstr "프로필 보기"
 
@@ -787,7 +794,7 @@ msgstr "프로필 보기"
 msgid "VS"
 msgstr "VS"
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 

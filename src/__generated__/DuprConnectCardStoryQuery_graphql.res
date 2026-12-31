@@ -193,6 +193,13 @@ let node: operationType = %raw(json` {
                     "kind": "ScalarField",
                     "name": "access",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "needsReconnect",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -206,12 +213,12 @@ let node: operationType = %raw(json` {
     ]
   },
   "params": {
-    "cacheID": "75f54c174a8a1ff052a98a6d9d47de42",
+    "cacheID": "e0c6c1df333d7bce0d64b04863979171",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardStoryQuery",
     "operationKind": "query",
-    "text": "query DuprConnectCardStoryQuery {\n  ...DuprConnectCard_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n      }\n    }\n  }\n}\n"
+    "text": "query DuprConnectCardStoryQuery {\n  ...DuprConnectCard_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n        needsReconnect\n      }\n    }\n  }\n}\n"
   }
 } `)
 

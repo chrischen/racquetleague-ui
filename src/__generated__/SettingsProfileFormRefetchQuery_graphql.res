@@ -203,6 +203,13 @@ return {
                     "kind": "ScalarField",
                     "name": "access",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "needsReconnect",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -383,12 +390,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "9527388f8722a19c91b784674454e790",
+    "cacheID": "a028a779f65ff1e51d50b2736acfb703",
     "id": null,
     "metadata": {},
     "name": "SettingsProfileFormRefetchQuery",
     "operationKind": "query",
-    "text": "query SettingsProfileFormRefetchQuery {\n  ...SettingsProfileForm_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n      }\n    }\n  }\n}\n\nfragment InviteSuggestionsCard_user on User {\n  id\n  suggestForInvites\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n\nfragment ReceivingEmailsCard_user on User {\n  id\n  email\n  alternateEmails {\n    address\n    verified\n  }\n}\n\nfragment SettingsProfileForm_query on Query {\n  ...DuprConnectCard_query\n  viewer {\n    user {\n      stripeAccountId\n      stripeChargesEnabled\n      id\n    }\n    profile {\n      id\n      fullName\n      biography\n      lineUsername\n      gender\n      email\n      selfRating\n      ...ReceivingEmailsCard_user\n      ...PlayByPointConnectCard_user\n      ...InviteSuggestionsCard_user\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n"
+    "text": "query SettingsProfileFormRefetchQuery {\n  ...SettingsProfileForm_query\n}\n\nfragment DuprConnectCard_query on Query {\n  duprSsoUrl\n  viewer {\n    profile {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n        syncedAt\n        access\n        needsReconnect\n      }\n    }\n  }\n}\n\nfragment InviteSuggestionsCard_user on User {\n  id\n  suggestForInvites\n}\n\nfragment PlayByPointConnectCard_user on User {\n  id\n  features\n  playByPointLink {\n    status\n    email\n    lastSyncedAt\n    error\n    autoJoinEvents {\n      id\n      title\n      startDate\n      timezone\n    }\n  }\n}\n\nfragment ReceivingEmailsCard_user on User {\n  id\n  email\n  alternateEmails {\n    address\n    verified\n  }\n}\n\nfragment SettingsProfileForm_query on Query {\n  ...DuprConnectCard_query\n  viewer {\n    user {\n      stripeAccountId\n      stripeChargesEnabled\n      id\n    }\n    profile {\n      id\n      fullName\n      biography\n      lineUsername\n      gender\n      email\n      selfRating\n      ...ReceivingEmailsCard_user\n      ...PlayByPointConnectCard_user\n      ...InviteSuggestionsCard_user\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        doublesReliability\n      }\n    }\n  }\n}\n"
   }
 };
 })() `)

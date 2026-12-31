@@ -13,11 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:808
+#: src/components/organisms/PkRSVPSection.re.mjs:810
 msgid "· {0} pending"
 msgstr "· {0} 待处理"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· +{0} waitlist"
 msgstr "· +{0} 候补"
 
@@ -25,11 +25,11 @@ msgstr "· +{0} 候补"
 msgid "{0} characters left"
 msgstr "还可输入 {0} 个字符"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:819
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "{0} charged"
 msgstr "已扣款 {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:805
 msgid "{0} joined"
 msgstr "{0} 已参加"
 
@@ -37,11 +37,11 @@ msgstr "{0} 已参加"
 msgid "{0} more characters needed"
 msgstr "还需 {0} 个字符"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:820
+#: src/components/organisms/PkRSVPSection.re.mjs:822
 msgid "{0} refused"
 msgstr "被拒付 {0}"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid ""
 "{name} paid {paid}. Refund it and remove them from the event, or keep the "
 "payment and cancel their RSVP without a refund."
@@ -49,11 +49,11 @@ msgstr ""
 "{name} 已支付 {paid}。可以退款并将其从活动中移除，或保留付款并取消其报名（不"
 "退款）。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1088
+#: src/components/organisms/PkRSVPSection.re.mjs:1090
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 技术"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:980
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -73,7 +73,7 @@ msgstr "关于"
 msgid "Add a personal note — they'll see this in their invite."
 msgstr "添加一条个人留言——对方会在邀请中看到。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:887
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "Add player"
 msgstr "添加球员"
 
@@ -94,7 +94,7 @@ msgstr "批准 {0}"
 msgid "Approve for {eventTitle}"
 msgstr "为 {eventTitle} 批准"
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr "批准报名"
 
@@ -102,7 +102,7 @@ msgstr "批准报名"
 msgid "Approved players have moved into the confirmed list."
 msgstr "已批准的选手已移至确认列表。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "您确定要将这个人从活动中移除吗？"
 
@@ -122,7 +122,7 @@ msgstr "全程可参加"
 msgid "Back to event"
 msgstr "返回活动"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:590
+#: src/components/organisms/PkRSVPSection.re.mjs:592
 msgid "balanced"
 msgstr "平衡"
 
@@ -136,7 +136,7 @@ msgid "Beginner"
 msgstr "初级"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableInline.re.mjs:53
 msgid "Cancel"
@@ -146,7 +146,7 @@ msgstr "取消"
 msgid "Cancel invite"
 msgstr "取消邀请"
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr "收取付款"
 
@@ -154,16 +154,16 @@ msgstr "收取付款"
 msgid "Card on file"
 msgstr "已绑定银行卡"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:834
+#: src/components/organisms/PkRSVPSection.re.mjs:836
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "对 {cardCount} 张已保存的银行卡扣款，共计 {chargeAmountLabel}？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:831
+#: src/components/organisms/PkRSVPSection.re.mjs:833
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "对 1 张已保存的银行卡扣款，共计 {chargeAmountLabel}？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:899
-#: src/components/organisms/PkRSVPSection.re.mjs:975
+#: src/components/organisms/PkRSVPSection.re.mjs:901
+#: src/components/organisms/PkRSVPSection.re.mjs:977
 msgid "Charge all payments"
 msgstr "扣取全部款项"
 
@@ -171,15 +171,15 @@ msgstr "扣取全部款项"
 msgid "Charge failed"
 msgstr "扣款失败"
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr "收取款项"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:813
+#: src/components/organisms/PkRSVPSection.re.mjs:815
 msgid "Charging…"
 msgstr "扣款中…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1377
+#: src/components/organisms/PkRSVPSection.re.mjs:1379
 msgid "Clear preview"
 msgstr "清除预览"
 
@@ -207,11 +207,11 @@ msgstr "计算评级"
 msgid "Confirm"
 msgstr "确认"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1175
+#: src/components/organisms/PkRSVPSection.re.mjs:1177
 msgid "Confirmed · {0}"
 msgstr "已确认 · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1484
+#: src/components/organisms/PkRSVPSection.re.mjs:1486
 msgid "Court"
 msgstr "场地"
 
@@ -219,17 +219,17 @@ msgstr "场地"
 msgid "declined"
 msgstr "已拒绝"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1535
+#: src/components/organisms/PkRSVPSection.re.mjs:1537
 msgid "Declined · {0}"
 msgstr "已拒绝 · {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1062
-#: src/components/organisms/PkRSVPSection.re.mjs:1079
+#: src/components/organisms/PkRSVPSection.re.mjs:1064
+#: src/components/organisms/PkRSVPSection.re.mjs:1081
 msgid "DUPR"
 msgstr "DUPR"
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:308
+#: src/components/organisms/RsvpOptions.re.mjs:199
+#: src/components/organisms/PkRSVPSection.re.mjs:310
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -239,8 +239,8 @@ msgstr "DUPR 目前无法确认这位球员，因此暂时无法参加 DUPR 活�
 msgid "DUPR level key"
 msgstr "DUPR 等级说明"
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:306
+#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr "DUPR 已限制这位球员参加计分比赛，因此无法参加 DUPR 活动。"
@@ -249,16 +249,16 @@ msgstr "DUPR 已限制这位球员参加计分比赛，因此无法参加 DUPR �
 msgid "Edit"
 msgstr "编辑"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:912
+#: src/components/organisms/PkRSVPSection.re.mjs:914
 msgid "Edit capacity"
 msgstr "编辑容量"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Evaluating pending requests…"
 msgstr "正在评估待处理请求…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:586
-#: src/components/organisms/PkRSVPSection.re.mjs:680
+#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid "even"
 msgstr "均衡"
 
@@ -325,12 +325,12 @@ msgstr "保留"
 msgid "Keep {0} pending"
 msgstr "将 {0} 保留为待定"
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr "保留付款"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:766
-#: src/components/organisms/PkRSVPSection.re.mjs:787
+#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "LEVEL RESTRICTION"
 msgstr "级别限制"
 
@@ -338,28 +338,28 @@ msgstr "级别限制"
 msgid "Male"
 msgstr "男性"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:920
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "Max players"
 msgstr "最大人数"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1071
+#: src/components/organisms/PkRSVPSection.re.mjs:1073
 msgid "MEDIAN"
 msgstr "中位数"
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr "消息"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:593
+#: src/components/organisms/PkRSVPSection.re.mjs:595
 msgid "mixed"
 msgstr "混合"
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr "移至待审核列表"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/PkRSVPSection.re.mjs:932
 msgid "No limit"
 msgstr "无限制"
 
@@ -371,7 +371,7 @@ msgstr "请求未附留言"
 msgid "No players found"
 msgstr "未找到球员"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:837
+#: src/components/organisms/PkRSVPSection.re.mjs:839
 msgid "No saved cards are waiting to be charged."
 msgstr "没有等待扣款的已保存银行卡。"
 
@@ -387,7 +387,7 @@ msgstr "尚未评级"
 msgid "Open invite actions for {0}"
 msgstr "打开 {0} 的邀请操作"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "Participants"
 msgstr "参与者"
 
@@ -399,7 +399,7 @@ msgstr "付款已授权"
 msgid "Payment charged"
 msgstr "款项已扣取"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1312
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Pending · {0}"
 msgstr "待处理 · {0}"
 
@@ -407,7 +407,7 @@ msgstr "待处理 · {0}"
 msgid "pkuru"
 msgstr "pkuru"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Placing on the waitlist…"
 msgstr "正在加入候补名单…"
 
@@ -415,11 +415,11 @@ msgstr "正在加入候补名单…"
 msgid "Player level distribution from DUPR 2.0 to 8.0. Top court DUPR is {0}."
 msgstr "球员水平分布：DUPR 2.0 至 8.0。本场最高 DUPR 为 {0}。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Preview Smart RSVP"
 msgstr "预览智能报名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Previewing…"
 msgstr "预览中…"
 
@@ -436,39 +436,39 @@ msgstr "临时"
 msgid "Rating"
 msgstr "评分"
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr "为 {name} 退款？"
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr "退款并移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr "退款"
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr "从活动中移除"
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr "移除此 RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:770
+#: src/components/organisms/PkRSVPSection.re.mjs:772
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "需要: DUPR {minDuprStr}以上"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:791
+#: src/components/organisms/PkRSVPSection.re.mjs:793
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "参加需要 DUPR {minDuprStr}以上"
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr "重试扣款"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1328
+#: src/components/organisms/PkRSVPSection.re.mjs:1330
 msgid "Review {0} pending requests with swipe cards"
 msgstr "通过滑动卡片审核 {0} 条待定请求"
 
@@ -480,7 +480,7 @@ msgstr "通过滑动卡片查看 {0} 位潜在球员"
 msgid "Review requests"
 msgstr "审核请求"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Run Smart RSVP now"
 msgstr "立即运行智能报名"
 
@@ -488,7 +488,7 @@ msgstr "立即运行智能报名"
 msgid "Same as your last invite. Write this one for them."
 msgstr "和你上次的邀请一样。为对方单独写一条吧。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:913
+#: src/components/organisms/PkRSVPSection.re.mjs:915
 msgid "Save capacity"
 msgstr "保存容量"
 
@@ -521,20 +521,20 @@ msgstr "跳过"
 msgid "Skip {0}"
 msgstr "跳过 {0}"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:741
+#: src/components/organisms/PkRSVPSection.re.mjs:743
 msgid "SMART RSVP"
 msgstr "智能报名"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1375
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr "智能报名将从 {1} 个待处理请求中通过 {0} 个：已在下方标记。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Smart Waitlist"
 msgstr "智能候补名单"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "SPREAD"
 msgstr "分布"
 
@@ -550,20 +550,27 @@ msgstr "左滑保留待定 · 右滑批准"
 msgid "Swipe left to skip · right to invite"
 msgstr "左滑跳过 · 右滑邀请"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1326
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Swipe review"
 msgstr "滑动审核"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:745
+#: src/components/organisms/PkRSVPSection.re.mjs:747
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
 msgstr ""
 "本活动按水平录取球员，而非按报名时间。你的申请将被审核，名额确认后会通知你。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
 msgstr "该球员"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid ""
+"This player has to reconnect their DUPR account before they can join a DUPR "
+"event."
+msgstr "该球员需先重新连接 DUPR 账户，才能参加 DUPR 赛事。"
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 #: src/components/organisms/PkRSVPSection.re.mjs:302
@@ -575,7 +582,7 @@ msgstr "这位球员尚未关联 DUPR，因此无法参加 DUPR 活动。"
 msgid "This player isn't DUPR+, so they can't join a DUPR+ event."
 msgstr "这位球员不是 DUPR+ 会员，因此无法参加 DUPR+ 活动。"
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -587,19 +594,19 @@ msgstr ""
 msgid "Thought you'd be a good fit for this one."
 msgstr "觉得你很适合这场。"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1056
 msgid "TOP 6 AVG"
 msgstr "前6均值"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1019
 msgid "Top court DUPR"
 msgstr "最高球场 DUPR"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View less"
 msgstr "收起"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr "查看消息对话"
 
@@ -607,11 +614,11 @@ msgstr "查看消息对话"
 msgid "View message thread with {name}"
 msgstr "查看与 {name} 的消息对话"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View more"
 msgstr "查看更多"
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 #: src/components/organisms/EventInvites.re.mjs:592
 msgid "View Profile"
 msgstr "查看资料"
@@ -624,11 +631,11 @@ msgstr "等待加入审批"
 msgid "Waiting for the player to authenticate the payment"
 msgstr "等待该球员完成付款验证"
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "等待该球员完成付款验证（3-D Secure）"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1244
+#: src/components/organisms/PkRSVPSection.re.mjs:1246
 msgid "Waitlist · {0}"
 msgstr "候补名单 · {0}"
 
@@ -636,11 +643,11 @@ msgstr "候补名单 · {0}"
 msgid "We're short a player — can you make it?"
 msgstr "我们还差一人——你能来吗？"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1420
+#: src/components/organisms/PkRSVPSection.re.mjs:1422
 msgid "Would be admitted"
 msgstr "将被通过"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:774
+#: src/components/organisms/PkRSVPSection.re.mjs:776
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

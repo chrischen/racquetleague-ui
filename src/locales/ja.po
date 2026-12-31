@@ -13192,6 +13192,55 @@ msgstr "サウンド"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "アプリは映像とともにコートの音も録音するため、クリップや録画は映像だけでなく音声も再生されます。端末の近くの声が入ることもあります。音声は映像と同じ扱いで、クリップを保存または共有しない限り端末内に留まります。ただし端末の運用者がキオスクモードを有効にしている場合は、アップロードされるクリップに音声も含まれます。設定 → サウンドでオフにするか、アプリのマイク使用を拒否することもできます。検出精度の向上のために送信される画像は静止画で、音声は含まれません。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPRを再連携"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "再連携が必要です"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "DUPRアカウントを再連携してください"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "このプレーヤーはDUPRイベントに参加する前に、DUPRアカウントを再連携する必要があります。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "DUPRとの連携が期限切れのため、アカウントをDUPRで確認できません。以下から再連携すれば参加できます。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "DUPRとの連携が期限切れです。DUPRイベントやDUPRマッチに引き続き参加するには再連携してください。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "DUPRでアカウントを確認できませんでした。しばらくしてからもう一度お試しください。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "DUPRアカウントにダブルスのレーティングがまだないため、DUPRマッチの待機列に参加できません。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "DUPRとの連携が期限切れです。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "DUPRとの連携が期限切れです。DUPRマッチの待機列に参加するには、設定からDUPRを再連携してください。"
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "会場を探す"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "会場と時間を選ぶと、競技ゲームまたは練習ゲームにマッチングされます。"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -13480,3 +13529,13 @@ msgstr "アプリは映像とともにコートの音も録音するため、ク
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "録画は、そこから作成した動画が保存または共有されるまで「録画」に残ります。その後はその動画のみが保持されます。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "時間を選択"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "同じ時間にプレーできるプレーヤーのみとマッチングされ、その時間がイベントの開催時刻になります。これはその日のあなたの参加可能時間です。待っている間に変更できます。"

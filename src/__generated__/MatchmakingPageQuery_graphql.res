@@ -679,6 +679,13 @@ return {
                     "kind": "ScalarField",
                     "name": "access",
                     "storageKey": null
+                  },
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "needsReconnect",
+                    "storageKey": null
                   }
                 ],
                 "storageKey": null
@@ -711,12 +718,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "6cc3b96bfbe5dd0a697452320459bf85",
+    "cacheID": "a19e4823a1b5475f4dd378c104e4c6ff",
     "id": null,
     "metadata": {},
     "name": "MatchmakingPageQuery",
     "operationKind": "query",
-    "text": "query MatchmakingPageQuery(\n  $venue: ID!\n  $hasVenue: Boolean!\n) {\n  playQueueRegion {\n    id\n    waiting\n    playQueue {\n      id\n    }\n    practiceQueue {\n      id\n    }\n    ...PlayQueueCard_region\n    venues {\n      waiting\n      location {\n        id\n        name\n      }\n    }\n  }\n  location(id: $venue) @include(if: $hasVenue) {\n    id\n    name\n    playQueue {\n      id\n    }\n    practiceQueue {\n      id\n    }\n    ...PlayQueueCard_location\n  }\n  viewer {\n    user {\n      id\n    }\n    ...PlayQueueCard_viewer\n  }\n}\n\nfragment PlayQueueCard_location on Location {\n  id\n  playQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n  practiceQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n}\n\nfragment PlayQueueCard_queue on PlayQueue {\n  id\n  practice\n  minPlayers\n  maxWaitMinutes\n  location {\n    id\n    name\n  }\n  viewerChoice\n  dates\n  viewerAvailability {\n    localDate\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  viewerTicket {\n    id\n    queuedAt\n    categories\n    dupr\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n    players {\n      id\n      lineUsername\n      picture\n    }\n    event {\n      id\n      startDate\n      endDate\n      tags\n      rsvps(first: 10) {\n        edges {\n          node {\n            id\n            listType\n            user {\n              id\n              lineUsername\n            }\n          }\n        }\n      }\n    }\n  }\n  tickets {\n    id\n    players {\n      id\n    }\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n\nfragment PlayQueueCard_region on PlayQueueRegion {\n  id\n  playQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n  practiceQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n}\n\nfragment PlayQueueCard_viewer on Viewer {\n  user {\n    id\n    dupr {\n      access\n    }\n  }\n  profile {\n    id\n    gender\n  }\n}\n"
+    "text": "query MatchmakingPageQuery(\n  $venue: ID!\n  $hasVenue: Boolean!\n) {\n  playQueueRegion {\n    id\n    waiting\n    playQueue {\n      id\n    }\n    practiceQueue {\n      id\n    }\n    ...PlayQueueCard_region\n    venues {\n      waiting\n      location {\n        id\n        name\n      }\n    }\n  }\n  location(id: $venue) @include(if: $hasVenue) {\n    id\n    name\n    playQueue {\n      id\n    }\n    practiceQueue {\n      id\n    }\n    ...PlayQueueCard_location\n  }\n  viewer {\n    user {\n      id\n    }\n    ...PlayQueueCard_viewer\n  }\n}\n\nfragment PlayQueueCard_location on Location {\n  id\n  playQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n  practiceQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n}\n\nfragment PlayQueueCard_queue on PlayQueue {\n  id\n  practice\n  minPlayers\n  maxWaitMinutes\n  location {\n    id\n    name\n  }\n  viewerChoice\n  dates\n  viewerAvailability {\n    localDate\n    intervals {\n      startHour\n      endHour\n    }\n  }\n  viewerTicket {\n    id\n    queuedAt\n    categories\n    dupr\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n    players {\n      id\n      lineUsername\n      picture\n    }\n    event {\n      id\n      startDate\n      endDate\n      tags\n      rsvps(first: 10) {\n        edges {\n          node {\n            id\n            listType\n            user {\n              id\n              lineUsername\n            }\n          }\n        }\n      }\n    }\n  }\n  tickets {\n    id\n    players {\n      id\n    }\n    availability {\n      localDate\n      intervals {\n        startHour\n        endHour\n      }\n    }\n  }\n}\n\nfragment PlayQueueCard_region on PlayQueueRegion {\n  id\n  playQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n  practiceQueue {\n    ...PlayQueueCard_queue\n    id\n  }\n}\n\nfragment PlayQueueCard_viewer on Viewer {\n  user {\n    id\n    dupr {\n      access\n      needsReconnect\n    }\n  }\n  profile {\n    id\n    gender\n  }\n}\n"
   }
 };
 })() `)

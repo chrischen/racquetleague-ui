@@ -12512,6 +12512,55 @@ msgstr "소리"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "앱은 영상과 함께 코트의 소리도 녹음하므로 클립과 녹화물은 보이는 것뿐 아니라 들리기도 하며, 기기 근처의 목소리가 포함될 수 있습니다. 소리는 영상과 동일하게 처리됩니다. 클립을 저장하거나 공유하지 않는 한, 또는 기기 운영자가 키오스크 모드를 켜지 않는 한 기기에만 보관되며, 키오스크 모드에서는 업로드되는 클립에 소리가 포함됩니다. 설정 → 소리에서 끄거나 앱의 마이크 권한을 거부할 수 있습니다. 감지 개선을 위해 전송되는 이미지는 정지 화면이며 소리를 포함하지 않습니다."
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPR 다시 연결"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "다시 연결 필요"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "DUPR 계정을 다시 연결하세요"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "이 선수는 DUPR 이벤트에 참가하려면 먼저 DUPR 계정을 다시 연결해야 합니다."
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "DUPR 연결이 만료되어 DUPR에서 계정을 확인할 수 없습니다. 아래에서 다시 연결하면 바로 참가할 수 있습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "DUPR 연결이 만료되었습니다. DUPR 이벤트와 DUPR 경기에 계속 참가하려면 다시 연결하세요."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "방금 DUPR에서 계정을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "DUPR 계정에 복식 레이팅이 아직 없어 DUPR 경기 대기열에 참가할 수 없습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "DUPR 연결이 만료되었습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "DUPR 연결이 만료되었습니다. DUPR 경기 대기열에 참가하려면 설정에서 DUPR을 다시 연결하세요."
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "장소 찾기"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "장소와 시간을 선택하면 경쟁 경기나 연습 경기에 매칭해 드립니다."
+
 #: src/components/organisms/SettingsProfileForm.re.mjs:270
 #, fuzzy
 #~ msgid "Some events require your legal name as shown on an ID card.omeventsequoegashownour passporta"
@@ -12705,3 +12754,13 @@ msgstr "앱은 영상과 함께 코트의 소리도 녹음하므로 클립과 �
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "녹화본은 이를 바탕으로 만든 영상이 저장되거나 공유될 때까지 녹화 목록에 보관되며, 그 이후에는 해당 영상만 남습니다."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "시간 선택"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "같은 시간에 플레이할 수 있는 플레이어와만 매칭되며, 그 시간이 바로 경기 시간이 됩니다. 이것은 오늘의 가능 시간이며, 기다리는 동안 변경할 수 있습니다."

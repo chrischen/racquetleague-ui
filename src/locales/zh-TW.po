@@ -12958,6 +12958,55 @@ msgstr "聲音"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "本應用程式會連同畫面錄下球場的聲音，因此片段與錄影不僅看得到也聽得到；裝置附近的談話聲也可能被錄入。聲音的處理方式與影片相同：除非你儲存或分享片段，或裝置管理者開啟了自助服務模式（此時上傳的片段會含聲音），否則聲音只會保留在裝置上。你可以在「設定 → 聲音」中關閉，或拒絕應用程式使用麥克風。為改善偵測而傳送的影像為靜態圖片，不含聲音。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "重新連結 DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "需要重新連結"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "重新連結你的 DUPR 帳號"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "這位球員必須先重新連結 DUPR 帳號，才能參加 DUPR 賽事。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "你的 DUPR 連結已過期，我們無法向 DUPR 確認你的帳號。請在下方重新連結，即可完成。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "你的 DUPR 連結已過期。請重新連結，才能繼續參加 DUPR 賽事和 DUPR 對戰。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "DUPR 目前無法確認你的帳號，請稍後再試。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "你的 DUPR 帳號尚無雙打評分，因此無法排隊參加 DUPR 對戰。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "你的 DUPR 連結已過期。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "你的 DUPR 連結已過期。請到設定中重新連結 DUPR，才能排隊參加 DUPR 對戰。"
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "尋找球場"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "選擇球場與時間，即可配對競賽或練習場次。"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -13191,3 +13240,13 @@ msgstr "本應用程式會連同畫面錄下球場的聲音，因此片段與錄
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "錄影會保留在「錄影」中，直到以其製作的影片儲存或分享為止，之後只會保留該影片。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "選擇時間"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "系統只會把你和同一時段能打球的玩家配對，活動就安排在那個時間。這是你當天的有空時間；等待期間你隨時可以更改。"

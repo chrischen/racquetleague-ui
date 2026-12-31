@@ -157,6 +157,8 @@ let make = (
               ts`This player hasn't linked DUPR, so they can't join a DUPR event.`
             | "DUPR_UNVERIFIED" =>
               ts`DUPR couldn't confirm this player just now, so they can't join a DUPR event yet.`
+            | "DUPR_RECONNECT_REQUIRED" =>
+              ts`This player has to reconnect their DUPR account before they can join a DUPR event.`
             | "DUPR_RESTRICTED" =>
               ts`DUPR restricts this player from rated play, so they can't join a DUPR event.`
             | "DUPR_PLUS_REQUIRED" => ts`This player isn't DUPR+, so they can't join a DUPR+ event.`

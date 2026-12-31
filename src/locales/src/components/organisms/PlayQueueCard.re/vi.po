@@ -13,15 +13,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Plural-Forms: \n"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:658
+#: src/components/organisms/PlayQueueCard.re.mjs:662
 msgid "{count} players"
 msgstr "{count} người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:543
+#: src/components/organisms/PlayQueueCard.re.mjs:547
 msgid "{count} waiting"
 msgstr "{count} người đang chờ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:567
+#: src/components/organisms/PlayQueueCard.re.mjs:571
 msgid ""
 "{joined} of {size} players so far. Members who join the queue are added to "
 "your game until it's full."
@@ -29,32 +29,32 @@ msgstr ""
 "Hiện có {joined}/{size} người chơi. Thành viên vào hàng chờ sẽ được thêm vào "
 "trận của bạn cho đến khi đủ người."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:561
+#: src/components/organisms/PlayQueueCard.re.mjs:565
 msgid "{joined}/{size} players"
 msgstr "{joined}/{size} người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:555
+#: src/components/organisms/PlayQueueCard.re.mjs:559
 msgid "{readyText}/{slotsText} ready"
 msgstr "{readyText}/{slotsText} sẵn sàng"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:656
+#: src/components/organisms/PlayQueueCard.re.mjs:660
 msgid "1 player"
 msgstr "1 người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:264
+#: src/components/organisms/PlayQueueCard.re.mjs:268
 msgid "A party can be three players at most."
 msgstr "Một nhóm tối đa ba người chơi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1493
+#: src/components/organisms/PlayQueueCard.re.mjs:1516
 msgid "A party of men and women plays mixed doubles."
 msgstr "Nhóm có cả nam và nữ sẽ chơi đôi nam nữ."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1282
-#: src/components/organisms/PlayQueueCard.re.mjs:1284
+#: src/components/organisms/PlayQueueCard.re.mjs:1293
+#: src/components/organisms/PlayQueueCard.re.mjs:1295
 msgid "Add a player"
 msgstr "Thêm người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1297
+#: src/components/organisms/PlayQueueCard.re.mjs:1308
 msgid ""
 "Add up to two players. You'll be put in the same game; they're told, and can "
 "leave."
@@ -62,11 +62,11 @@ msgstr ""
 "Thêm tối đa hai người chơi. Bạn sẽ được xếp vào cùng một trận; họ sẽ được "
 "thông báo và có thể rời đi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:631
+#: src/components/organisms/PlayQueueCard.re.mjs:635
 msgid "Afternoon"
 msgstr "Buổi chiều"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1731
+#: src/components/organisms/PlayQueueCard.re.mjs:1754
 msgid ""
 "An event is created as soon as another member who can play at the same time "
 "joins. You'll be notified; you can leave this page."
@@ -74,71 +74,72 @@ msgstr ""
 "Sự kiện sẽ được tạo ngay khi có thêm một thành viên chơi được cùng thời gian "
 "tham gia. Bạn sẽ được thông báo; bạn có thể rời trang này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:243
+#: src/components/organisms/PlayQueueCard.re.mjs:247
 msgid "Choose a start and an end time for each day."
 msgstr "Hãy chọn giờ bắt đầu và giờ kết thúc cho mỗi ngày."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1534
+#: src/components/organisms/PlayQueueCard.re.mjs:1557
 msgid "Choose when you can play"
 msgstr "Hãy chọn thời gian bạn chơi được"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:269
+#: src/components/organisms/PlayQueueCard.re.mjs:273
 msgid "Choose when you can play."
 msgstr "Chọn thời điểm bạn có thể chơi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1978
-#: src/components/organisms/PlayQueueCard.re.mjs:2011
+#: src/components/organisms/PlayQueueCard.re.mjs:2001
+#: src/components/organisms/PlayQueueCard.re.mjs:2034
 msgid "Choose your queue"
 msgstr "Chọn hàng chờ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:491
+#: src/components/organisms/PlayQueueCard.re.mjs:495
 msgid "Close"
 msgstr "Đóng"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1989
-#: src/components/organisms/PlayQueueCard.re.mjs:2071
+#: src/components/organisms/PlayQueueCard.re.mjs:2012
+#: src/components/organisms/PlayQueueCard.re.mjs:2094
 msgid "Competitive"
 msgstr "Thi đấu"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1772
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
 msgid "Competitive match"
 msgstr "Trận thi đấu"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1373
+#: src/components/organisms/PlayQueueCard.re.mjs:1384
 msgid "Competitive queue"
 msgstr "Hàng chờ thi đấu"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1355
+#: src/components/organisms/PlayQueueCard.re.mjs:1366
 msgid "Confirm details"
 msgstr "Xác nhận chi tiết"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:237
-#: src/components/organisms/PlayQueueCard.re.mjs:1413
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr ""
+"DUPR chưa xác nhận tài khoản của bạn lúc này. Vui lòng thử lại sau giây lát."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:241
+#: src/components/organisms/PlayQueueCard.re.mjs:1424
 msgid "DUPR doesn't allow your account to play rated matches."
 msgstr "DUPR không cho phép tài khoản của bạn chơi trận tính điểm."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:239
-msgid "DUPR hasn't confirmed your account yet. Try again later."
-msgstr "DUPR chưa xác nhận tài khoản của bạn. Hãy thử lại sau."
-
-#: src/components/organisms/PlayQueueCard.re.mjs:635
+#: src/components/organisms/PlayQueueCard.re.mjs:639
 msgid "Evening"
 msgstr "Buổi tối"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:262
+#: src/components/organisms/PlayQueueCard.re.mjs:266
 msgid "Everyone in your party must be able to use this queue."
 msgstr "Mọi người trong nhóm của bạn đều phải đủ điều kiện dùng hàng chờ này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:255
+#: src/components/organisms/PlayQueueCard.re.mjs:259
 msgid "Everyone in your party needs a linked DUPR account for DUPR matches."
 msgstr "Mọi người trong nhóm cần liên kết tài khoản DUPR để chơi trận DUPR."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1377
+#: src/components/organisms/PlayQueueCard.re.mjs:1388
 msgid "Find players to practice with"
 msgstr "Tìm người cùng tập"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1377
-#: src/components/organisms/PlayQueueCard.re.mjs:2022
+#: src/components/organisms/PlayQueueCard.re.mjs:1388
+#: src/components/organisms/PlayQueueCard.re.mjs:2045
 msgid "Find your next ranked match"
 msgstr "Tìm trận xếp hạng tiếp theo của bạn"
 
@@ -148,31 +149,31 @@ msgid ""
 "four of you settle one afterwards."
 msgstr ""
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2004
+#: src/components/organisms/PlayQueueCard.re.mjs:2027
 msgid "Get repetitions and play time without rating pressure."
 msgstr "Luyện tập và có thời gian chơi mà không lo về điểm số."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:281
+#: src/components/organisms/PlayQueueCard.re.mjs:285
 msgid "h"
 msgstr "giờ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2113
+#: src/components/organisms/PlayQueueCard.re.mjs:2136
 msgid "It's no longer looking for players."
 msgstr "Trận không còn tìm thêm người chơi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1541
+#: src/components/organisms/PlayQueueCard.re.mjs:1564
 msgid "Join competitive"
 msgstr "Tham gia thi đấu"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1541
+#: src/components/organisms/PlayQueueCard.re.mjs:1564
 msgid "Join practice"
 msgstr "Tham gia tập luyện"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1540
+#: src/components/organisms/PlayQueueCard.re.mjs:1563
 msgid "Joining..."
 msgstr "Đang tham gia..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1412
+#: src/components/organisms/PlayQueueCard.re.mjs:1423
 msgid ""
 "Leans your match towards players who also play for DUPR. When all four do, "
 "the results go to DUPR."
@@ -180,11 +181,11 @@ msgstr ""
 "Ưu tiên ghép bạn với những người cũng muốn đấu tính DUPR. Khi cả bốn người "
 "đều chọn, kết quả sẽ được gửi lên DUPR."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1885
+#: src/components/organisms/PlayQueueCard.re.mjs:1908
 msgid "Leave queue"
 msgstr "Rời hàng chờ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1419
+#: src/components/organisms/PlayQueueCard.re.mjs:1441
 msgid "Link DUPR"
 msgstr "Liên kết DUPR"
 
@@ -192,55 +193,55 @@ msgstr "Liên kết DUPR"
 msgid "Link your DUPR account to queue for DUPR matches."
 msgstr "Hãy liên kết tài khoản DUPR để xếp hàng cho trận DUPR."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1767
+#: src/components/organisms/PlayQueueCard.re.mjs:1790
 msgid "Looking for players"
 msgstr "Đang tìm người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:549
+#: src/components/organisms/PlayQueueCard.re.mjs:553
 msgid "Matches at {needed} players, or after {wait}"
 msgstr "Ghép trận khi đủ {needed} người, hoặc sau {wait}"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1948
+#: src/components/organisms/PlayQueueCard.re.mjs:1971
 msgid "Matchmaking"
 msgstr "Ghép trận"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:279
+#: src/components/organisms/PlayQueueCard.re.mjs:283
 msgid "min"
 msgstr "phút"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:633
+#: src/components/organisms/PlayQueueCard.re.mjs:637
 msgid "Morning"
 msgstr "Buổi sáng"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1415
+#: src/components/organisms/PlayQueueCard.re.mjs:1437
 msgid "Needs a linked DUPR account in good standing."
 msgstr "Cần tài khoản DUPR đã liên kết và hợp lệ."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1196
+#: src/components/organisms/PlayQueueCard.re.mjs:1207
 msgid "No one yet"
 msgstr "Chưa có ai"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:382
+#: src/components/organisms/PlayQueueCard.re.mjs:386
 msgid "No players found"
 msgstr "Không tìm thấy người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:251
+#: src/components/organisms/PlayQueueCard.re.mjs:255
 msgid "Only whoever queued your party can change when it plays."
 msgstr "Chỉ người đã xếp hàng cho nhóm của bạn mới có thể thay đổi giờ chơi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1721
+#: src/components/organisms/PlayQueueCard.re.mjs:1744
 msgid "Open the event"
 msgstr "Mở sự kiện"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:578
+#: src/components/organisms/PlayQueueCard.re.mjs:582
 msgid "Party of {members}"
 msgstr "Nhóm {members} người"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1211
+#: src/components/organisms/PlayQueueCard.re.mjs:1222
 msgid "Passed"
 msgstr "Đã qua"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1442
+#: src/components/organisms/PlayQueueCard.re.mjs:1465
 msgid ""
 "Pick every time you could play. You get one game, with players who picked "
 "the same time."
@@ -252,28 +253,28 @@ msgstr ""
 msgid "Play anytime instead"
 msgstr ""
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2003
-#: src/components/organisms/PlayQueueCard.re.mjs:2072
+#: src/components/organisms/PlayQueueCard.re.mjs:2026
+#: src/components/organisms/PlayQueueCard.re.mjs:2095
 msgid "Practice"
 msgstr "Tập luyện"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1373
+#: src/components/organisms/PlayQueueCard.re.mjs:1384
 msgid "Practice queue"
 msgstr "Hàng chờ tập luyện"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1772
+#: src/components/organisms/PlayQueueCard.re.mjs:1795
 msgid "Practice session"
 msgstr "Buổi tập"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1408
+#: src/components/organisms/PlayQueueCard.re.mjs:1419
 msgid "Prefer DUPR"
 msgstr "Ưu tiên DUPR"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1521
+#: src/components/organisms/PlayQueueCard.re.mjs:1544
 msgid "Rated"
 msgstr "Có xếp hạng"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:582
+#: src/components/organisms/PlayQueueCard.re.mjs:586
 msgid ""
 "Rated doubles with players near your level. You're put on an open event that "
 "fits, or one is created for four of you, at a time you picked."
@@ -282,117 +283,121 @@ msgstr ""
 "một sự kiện mở phù hợp, hoặc tạo mới cho bốn người, vào khung giờ bạn đã "
 "chọn."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1990
+#: src/components/organisms/PlayQueueCard.re.mjs:2013
 msgid "Rated matches balanced around your rating."
 msgstr "Các trận có tính điểm được cân bằng theo điểm của bạn."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
 msgid "Rating"
 msgstr "Xếp hạng"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1483
+#: src/components/organisms/PlayQueueCard.re.mjs:1506
 msgid "Rating · prefers DUPR"
 msgstr "Điểm · ưu tiên DUPR"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2005
+#: src/components/organisms/PlayQueueCard.re.mjs:2028
 msgid "Rating off"
 msgstr "Không tính điểm"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1991
+#: src/components/organisms/PlayQueueCard.re.mjs:2014
 msgid "Rating on"
 msgstr "Có tính điểm"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1508
+#: src/components/organisms/PlayQueueCard.re.mjs:1531
 msgid "Ready to queue"
 msgstr "Sẵn sàng vào hàng chờ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1263
+#: src/components/organisms/PlayQueueCard.re.mjs:1431
+msgid "Reconnect DUPR"
+msgstr "Kết nối lại DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1274
 msgid "Remove"
 msgstr "Xóa"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:467
-#: src/components/organisms/PlayQueueCard.re.mjs:470
+#: src/components/organisms/PlayQueueCard.re.mjs:471
+#: src/components/organisms/PlayQueueCard.re.mjs:474
 msgid "Search players..."
 msgstr "Tìm kiếm người chơi..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1768
+#: src/components/organisms/PlayQueueCard.re.mjs:1791
 msgid "Searching for a match"
 msgstr "Đang tìm trận"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:509
+#: src/components/organisms/PlayQueueCard.re.mjs:513
 msgid "Searching..."
 msgstr "Đang tìm..."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1954
+#: src/components/organisms/PlayQueueCard.re.mjs:1977
 msgid "See your notifications"
 msgstr "Xem thông báo của bạn"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2032
+#: src/components/organisms/PlayQueueCard.re.mjs:2055
 msgid "Set it in your profile"
 msgstr "Đặt trong hồ sơ"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:241
-#: src/components/organisms/PlayQueueCard.re.mjs:2028
+#: src/components/organisms/PlayQueueCard.re.mjs:245
+#: src/components/organisms/PlayQueueCard.re.mjs:2051
 msgid "Set your gender in your profile to use the play queue."
 msgstr "Hãy đặt giới tính trong hồ sơ để dùng hàng chờ."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:247
+#: src/components/organisms/PlayQueueCard.re.mjs:251
 msgid "Sign in to use the play queue."
 msgstr "Đăng nhập để dùng hàng chờ."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1514
+#: src/components/organisms/PlayQueueCard.re.mjs:1537
 msgid "Solo"
 msgstr "Một mình"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:257
+#: src/components/organisms/PlayQueueCard.re.mjs:261
 msgid "Someone in your party hasn't set their gender in their profile yet."
 msgstr "Có người trong nhóm chưa đặt giới tính trong hồ sơ."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:253
+#: src/components/organisms/PlayQueueCard.re.mjs:257
 msgid "Someone in your party is already in this queue."
 msgstr "Có người trong nhóm của bạn đã ở trong hàng chờ này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:271
+#: src/components/organisms/PlayQueueCard.re.mjs:275
 msgid "Something went wrong. Try again."
 msgstr "Đã xảy ra lỗi. Hãy thử lại."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1885
+#: src/components/organisms/PlayQueueCard.re.mjs:1908
 msgid "Stop looking for players"
 msgstr "Ngừng tìm người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1799
+#: src/components/organisms/PlayQueueCard.re.mjs:1822
 msgid "Tap a time to add or remove it. You keep your place."
 msgstr "Chạm vào một khung giờ để thêm hoặc bỏ. Bạn vẫn giữ chỗ của mình."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:267
+#: src/components/organisms/PlayQueueCard.re.mjs:271
 msgid "The play queue isn't available."
 msgstr "Hàng chờ chơi hiện không khả dụng."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:603
-#: src/components/organisms/PlayQueueCard.re.mjs:1050
-#: src/components/organisms/PlayQueueCard.re.mjs:1117
+#: src/components/organisms/PlayQueueCard.re.mjs:607
+#: src/components/organisms/PlayQueueCard.re.mjs:1054
+#: src/components/organisms/PlayQueueCard.re.mjs:1128
 msgid "Today"
 msgstr "Hôm nay"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1959
+#: src/components/organisms/PlayQueueCard.re.mjs:1982
 msgid "Tokyo"
 msgstr "Tokyo"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:604
-#: src/components/organisms/PlayQueueCard.re.mjs:1052
+#: src/components/organisms/PlayQueueCard.re.mjs:608
+#: src/components/organisms/PlayQueueCard.re.mjs:1056
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:502
+#: src/components/organisms/PlayQueueCard.re.mjs:506
 msgid "Type a name to find a player"
 msgstr "Nhập tên để tìm người chơi"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1482
-#: src/components/organisms/PlayQueueCard.re.mjs:1521
+#: src/components/organisms/PlayQueueCard.re.mjs:1505
+#: src/components/organisms/PlayQueueCard.re.mjs:1544
 msgid "Unrated"
 msgstr "Không tính điểm"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:586
+#: src/components/organisms/PlayQueueCard.re.mjs:590
 msgid ""
 "Unrated play and drilling. You're put on an open event that fits, or one is "
 "created as soon as two of you can play at the same time and filled to four."
@@ -401,23 +406,23 @@ msgstr ""
 "phù hợp, hoặc tạo mới ngay khi có hai người chơi cùng khung giờ và sẽ được "
 "lấp đầy bốn người."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1234
+#: src/components/organisms/PlayQueueCard.re.mjs:1245
 msgid "Warmer colors mean more players."
 msgstr "Màu càng ấm nghĩa là càng nhiều người chơi."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1598
+#: src/components/organisms/PlayQueueCard.re.mjs:1621
 msgid "We'll notify you when your match is ready."
 msgstr "Chúng tôi sẽ thông báo khi trận của bạn sẵn sàng."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1438
+#: src/components/organisms/PlayQueueCard.re.mjs:1461
 msgid "When can you play?"
 msgstr "Bạn có thể chơi lúc nào?"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:245
+#: src/components/organisms/PlayQueueCard.re.mjs:249
 msgid "You can't use this play queue."
 msgstr "Bạn không thể dùng hàng chờ chơi này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1739
+#: src/components/organisms/PlayQueueCard.re.mjs:1762
 msgid "You'll be notified when your game is made. You can leave this page."
 msgstr "Bạn sẽ được thông báo khi trận được tạo. Bạn có thể rời trang này."
 
@@ -425,19 +430,19 @@ msgstr "Bạn sẽ được thông báo khi trận được tạo. Bạn có th�
 msgid "You're already in this queue."
 msgstr "Bạn đã ở trong hàng chờ này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:249
+#: src/components/organisms/PlayQueueCard.re.mjs:253
 msgid "You're not in this queue."
 msgstr "Bạn không ở trong hàng chờ này."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2096
+#: src/components/organisms/PlayQueueCard.re.mjs:2119
 msgid "You're on an event at a time you picked."
 msgstr "Bạn đã có sự kiện vào khung giờ bạn chọn."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2091
+#: src/components/organisms/PlayQueueCard.re.mjs:2114
 msgid "You've been matched!"
 msgstr "Bạn đã được ghép trận!"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1743
+#: src/components/organisms/PlayQueueCard.re.mjs:1766
 msgid ""
 "You've waited long enough: your game is made as soon as any four players can "
 "play together."
@@ -445,7 +450,27 @@ msgstr ""
 "Bạn đã chờ đủ lâu: trận của bạn sẽ được tạo ngay khi có bốn người chơi có "
 "thể chơi cùng nhau."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1446
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid ""
+"Your DUPR account has no doubles rating yet, so it can't queue for DUPR "
+"matches."
+msgstr ""
+"Tài khoản DUPR của bạn chưa có điểm đánh đôi nên không thể xếp hàng cho các "
+"trận đấu DUPR."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "Kết nối DUPR của bạn đã hết hạn."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid ""
+"Your DUPR connection has expired. Reconnect DUPR in your settings to queue "
+"for DUPR matches."
+msgstr ""
+"Kết nối DUPR của bạn đã hết hạn. Hãy kết nối lại DUPR trong phần cài đặt để "
+"xếp hàng cho các trận đấu DUPR."
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1469
 msgid ""
 "Your game can be at any venue in Tokyo: wherever the players or the open "
 "event you're matched with are."
@@ -453,7 +478,7 @@ msgstr ""
 "Trận của bạn có thể diễn ra ở bất kỳ địa điểm nào tại Tokyo: nơi có người "
 "chơi hoặc sự kiện mở mà bạn được ghép."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:573
+#: src/components/organisms/PlayQueueCard.re.mjs:577
 msgid ""
 "Your game is made once {needed} players who can play together are waiting. "
 "In {left}, it's made as soon as any four can."
@@ -461,7 +486,7 @@ msgstr ""
 "Trận của bạn được tạo khi có {needed} người chơi có thể chơi cùng nhau đang "
 "chờ. Sau {left} nữa, trận sẽ được tạo ngay khi có đủ bốn người."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1247
+#: src/components/organisms/PlayQueueCard.re.mjs:1258
 msgid "Your party"
 msgstr "Nhóm của bạn"
 
@@ -469,15 +494,15 @@ msgstr "Nhóm của bạn"
 msgid "Your party can't play one of the kinds of game you chose."
 msgstr "Nhóm của bạn không thể chơi một trong các thể loại đã chọn."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1767
+#: src/components/organisms/PlayQueueCard.re.mjs:1790
 msgid "Your practice game"
 msgstr "Trận tập của bạn"
 
-#: src/components/organisms/PlayQueueCard.re.mjs:2108
+#: src/components/organisms/PlayQueueCard.re.mjs:2131
 msgid "Your practice game is set."
 msgstr "Trận tập của bạn đã chốt."
 
-#: src/components/organisms/PlayQueueCard.re.mjs:1795
+#: src/components/organisms/PlayQueueCard.re.mjs:1818
 msgid "Your times"
 msgstr "Khung giờ của bạn"
 
@@ -553,6 +578,10 @@ msgstr "Khung giờ của bạn"
 #: src/components/organisms/PlayQueueCard.re.mjs:1422
 #~ msgid "Club rating · prefers DUPR"
 #~ msgstr "Điểm câu lạc bộ · ưu tiên DUPR"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+#~ msgid "DUPR hasn't confirmed your account yet. Try again later."
+#~ msgstr "DUPR chưa xác nhận tài khoản của bạn. Hãy thử lại sau."
 
 #: src/components/organisms/PlayQueueCard.re.mjs:260
 #~ msgid "Everyone in your party must be a member of this club."

@@ -12954,6 +12954,55 @@ msgstr "声音"
 msgid "The app records the sound of the court with the picture, so clips and recordings are heard as well as seen; voices near the device can be in them. Sound is treated as the video is: it stays on the device unless you save or share a clip, or the device's operator turned on kiosk mode, where the clips uploaded carry their sound. You can turn it off in Settings → Sound, or by refusing the app the microphone. The images sent to improve the detection are stills and carry no sound."
 msgstr "应用会在录制画面的同时录制球场的声音，因此片段和录像既能看到也能听到；设备附近的说话声也可能被录入。声音的处理方式与视频相同：除非你保存或分享片段，或设备管理者开启了自助展示模式（此时上传的片段会带有声音），否则声音只会保留在设备本地。你可以在“设置 → 声音”中将其关闭，或拒绝应用使用麦克风。用于改进识别而发送的图像为静态图片，不含声音。"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "重新连接 DUPR"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "需要重新连接"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "重新连接你的 DUPR 账户"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid "This player has to reconnect their DUPR account before they can join a DUPR event."
+msgstr "该球员需先重新连接 DUPR 账户，才能参加 DUPR 赛事。"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid "Your DUPR connection has expired, so we can't confirm your account with DUPR. Reconnect it below, then you're in."
+msgstr "你的 DUPR 连接已过期，我们无法通过 DUPR 验证你的账户。请在下方重新连接，即可加入。"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid "Your DUPR connection has expired. Reconnect it to keep joining DUPR events and DUPR matches."
+msgstr "你的 DUPR 连接已过期。请重新连接以继续参加 DUPR 赛事和 DUPR 比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:243
+msgid "DUPR didn't confirm your account just now. Try again in a moment."
+msgstr "DUPR 刚才未能验证你的账户。请稍后再试。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:237
+msgid "Your DUPR account has no doubles rating yet, so it can't queue for DUPR matches."
+msgstr "你的 DUPR 账户尚无双打评级，因此无法排队参加 DUPR 比赛。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:1427
+msgid "Your DUPR connection has expired."
+msgstr "你的 DUPR 连接已过期。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:239
+msgid "Your DUPR connection has expired. Reconnect DUPR in your settings to queue for DUPR matches."
+msgstr "你的 DUPR 连接已过期。请在设置中重新连接 DUPR，以排队参加 DUPR 比赛。"
+
+#: src/components/pages/PkLocationPage.re.mjs:120
+msgid "Find a game at this venue"
+msgstr "查找场馆"
+
+#: src/components/pages/PkLocationPage.re.mjs:124
+msgid "Pick a time and get matched with players near your level."
+msgstr "选择场馆和时间，匹配进入竞技或练习比赛。"
+
 #: src/components/organisms/EventManager.re.mjs:204
 #, fuzzy
 #~ msgid "Current Round: {0}"
@@ -13187,3 +13236,13 @@ msgstr "应用会在录制画面的同时录制球场的声音，因此片段和
 #: src/components/organisms/Kiosk.re.mjs:13047
 #~ msgid "The recording waits under Recordings until a video made from it is saved or shared — then only that video is kept."
 #~ msgstr "录像会保留在“录像”中，直到用它制作的视频被保存或分享——之后只保留该视频。"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "or pick a time"
+#~ msgstr "选择时间"
+
+#: src/components/organisms/PlayQueueCard.re.mjs:
+#, fuzzy
+#~ msgid "With a time, you're only matched with players who can play then. It's saved as your availability for the day."
+#~ msgstr "你只会与同一时间能打球的球员匹配，活动也会安排在那个时间。这是你当天的可打球时间；等待期间可随时更改。"

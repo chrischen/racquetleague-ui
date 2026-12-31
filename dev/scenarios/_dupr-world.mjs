@@ -59,6 +59,7 @@ const link = (duprId, doubles, singles, reliability, access = "basic") => ({
   doublesReliability: reliability,
   syncedAt: ago(2 * HOUR),
   access,
+  needsReconnect: false,
 });
 const MIKA_LINK = link("8K5K5Q", 3.62, 3.41, 72);
 const players = {
@@ -151,12 +152,16 @@ const nameOf = (id) => (id === mika.id ? mika.lineUsername : others[id]?.lineUse
  * `hosting`: whether DUPR Match Day (yours, today) exists, with one match
  * DUPR already holds. `plus`: whether you're DUPR+ (else DUPR-verified only).
  */
-export function duprWorld({ linked, hosting = false, plus = false }) {
+// `expired`: the link's token is gone (DUPR refused its renewal): the rating
+// still shows, but DUPR can't be asked, so DUPR events refuse you with
+// DUPR_RECONNECT_REQUIRED until you connect again.
+export function duprWorld({ linked, hosting = false, plus = false, expired = false }) {
   let state;
 
   function reset() {
     state = {
       linked,
+      expired,
       joined: new Set(),
       // syncId -> { id, syncId, winners, losers, score, createdAt }
       matches: new Map(),
@@ -192,7 +197,8 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
       ? {
           ...MIKA_LINK,
           duprId: state.linked === true ? MIKA_LINK.duprId : state.linked,
-          access: plus ? "plus" : "basic",
+          access: state.expired ? "unverified" : plus ? "plus" : "basic",
+          needsReconnect: state.expired,
         }
       : null;
   const linkOf = (id) => (id === mika.id ? viewerLink() : others[id]?.dupr ?? null);
@@ -370,6 +376,7 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
         if (Object.values(others).some((p) => p.dupr?.duprId === duprId))
           return { viewer: null, errors: [{ message: "DUPR_ALREADY_LINKED" }] };
         state.linked = duprId === MIKA_LINK.duprId ? true : duprId;
+        state.expired = false;
         return { viewer: { id: mika.id }, errors: null };
       },
       disconnectDupr: () => {
@@ -399,6 +406,7 @@ export function duprWorld({ linked, hosting = false, plus = false }) {
         const key = args.eventId.replace(/^Event_/, "");
         const isDupr = [`Event_${ladder.key}`, `Event_${showcase.key}`].includes(args.eventId);
         if (isDupr && !state.linked) return { errors: [{ message: "DUPR_LINK_REQUIRED" }], edge: null };
+        if (isDupr && state.expired) return { errors: [{ message: "DUPR_RECONNECT_REQUIRED" }], edge: null };
         // A DUPR+ event takes you only if you're DUPR+.
         if (args.eventId === `Event_${showcase.key}` && !plus)
           return { errors: [{ message: "DUPR_PLUS_REQUIRED" }], edge: null };

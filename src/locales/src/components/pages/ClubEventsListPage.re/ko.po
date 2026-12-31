@@ -77,11 +77,11 @@ msgstr "모든 레벨"
 msgid "...more"
 msgstr "...더 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:808
+#: src/components/organisms/PkRSVPSection.re.mjs:810
 msgid "· {0} pending"
 msgstr "· {0} 대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:806
+#: src/components/organisms/PkRSVPSection.re.mjs:808
 msgid "· +{0} waitlist"
 msgstr "· +{0} 대기자"
 
@@ -107,7 +107,7 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0} characters left"
 msgstr "{0}자 남음"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:819
+#: src/components/organisms/PkRSVPSection.re.mjs:821
 msgid "{0} charged"
 msgstr "{0}건 결제 완료"
 
@@ -149,7 +149,7 @@ msgstr "{0}개 이벤트"
 msgid "{0} events"
 msgstr "{0}개 이벤트"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:803
+#: src/components/organisms/PkRSVPSection.re.mjs:805
 msgid "{0} joined"
 msgstr "{0} 참가함"
 
@@ -197,7 +197,7 @@ msgstr "{0}명"
 msgid "{0} players are in the play queue at {name}"
 msgstr "{name}의 대기열에 {0}명이 있습니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:820
+#: src/components/organisms/PkRSVPSection.re.mjs:822
 msgid "{0} refused"
 msgstr "{0}건 거절됨"
 
@@ -253,7 +253,7 @@ msgstr "실내 {n}개"
 msgid "{n} outdoor"
 msgstr "실외 {n}개"
 
-#: src/components/organisms/RsvpOptions.re.mjs:383
+#: src/components/organisms/RsvpOptions.re.mjs:385
 msgid ""
 "{name} paid {paid}. Refund it and remove them from the event, or keep the "
 "payment and cancel their RSVP without a refund."
@@ -289,7 +289,7 @@ msgstr "{totalEvents, plural, one {{0}} other {{1}}}"
 msgid "← previous"
 msgstr "← 이전"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1088
+#: src/components/organisms/PkRSVPSection.re.mjs:1090
 msgid "♂/♀ SKILL"
 msgstr "♂/♀ 스킬"
 
@@ -301,7 +301,7 @@ msgstr "코트 예약 1건"
 msgid "A card is required to hold your spot"
 msgstr "자리를 확보하려면 카드 등록이 필요합니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:980
+#: src/components/organisms/PkRSVPSection.re.mjs:982
 msgid ""
 "A declined card is retried only if its player has saved a new one; a payment "
 "waiting on its player's bank is skipped."
@@ -337,7 +337,7 @@ msgstr "개인 메시지를 남겨보세요 — 초대장에 표시됩니다."
 msgid "Add details participants should know before arriving"
 msgstr "참가자가 도착 전에 알아야 할 세부 정보를 추가하세요"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:887
+#: src/components/organisms/PkRSVPSection.re.mjs:889
 msgid "Add player"
 msgstr "선수 추가"
 
@@ -416,7 +416,7 @@ msgstr "{0} 승인"
 msgid "Approve for {eventTitle}"
 msgstr "{eventTitle}에 대해 승인"
 
-#: src/components/organisms/RsvpOptions.re.mjs:242
+#: src/components/organisms/RsvpOptions.re.mjs:244
 msgid "Approve RSVP"
 msgstr "참가 승인"
 
@@ -424,7 +424,7 @@ msgstr "참가 승인"
 msgid "Approved players have moved into the confirmed list."
 msgstr "승인된 플레이어가 확정 목록으로 이동했습니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:461
+#: src/components/organisms/RsvpOptions.re.mjs:463
 msgid "Are you sure you want to remove this person from the event?"
 msgstr "이 사람을 이벤트에서 제거하시겠습니까?"
 
@@ -485,7 +485,7 @@ msgstr "전체 이벤트 참가 가능"
 msgid "Back to event"
 msgstr "이벤트로 돌아가기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:590
+#: src/components/organisms/PkRSVPSection.re.mjs:592
 msgid "balanced"
 msgstr "균형"
 
@@ -524,12 +524,12 @@ msgstr "다시 알릴 수 있는 시간:"
 
 #: src/components/molecules/ConfirmDialog.re.mjs:33
 #: src/components/organisms/DeclineInviteDialog.re.mjs:128
-#: src/components/organisms/RsvpOptions.re.mjs:389
+#: src/components/organisms/RsvpOptions.re.mjs:391
 #: src/components/organisms/InviteMessageComposer.re.mjs:162
 #: src/components/molecules/EditableInline.re.mjs:53
 #: src/components/molecules/EditableSection.re.mjs:88
 #: src/components/organisms/ClubNotifyButton.re.mjs:269
-#: src/components/organisms/DuprConnectCard.re.mjs:489
+#: src/components/organisms/DuprConnectCard.re.mjs:569
 #: src/components/organisms/StripePaymentEmbed.re.mjs:125
 #: src/components/molecules/PlayIntentRow.re.mjs:489
 #: src/components/organisms/ClubEventsMerge.re.mjs:295
@@ -584,7 +584,7 @@ msgstr "변수 \\\"title\\\"에 접근할 수 없습니다"
 msgid "Capacity"
 msgstr "정원"
 
-#: src/components/organisms/RsvpOptions.re.mjs:274
+#: src/components/organisms/RsvpOptions.re.mjs:276
 msgid "Capture payment"
 msgstr "결제 승인"
 
@@ -606,16 +606,16 @@ msgstr ""
 msgid "Change times"
 msgstr "시간 변경"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:834
+#: src/components/organisms/PkRSVPSection.re.mjs:836
 msgid "Charge {cardCount} saved cards, {chargeAmountLabel} in total?"
 msgstr "저장된 카드 {cardCount}장, 총 {chargeAmountLabel}을(를) 결제할까요?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:831
+#: src/components/organisms/PkRSVPSection.re.mjs:833
 msgid "Charge 1 saved card, {chargeAmountLabel} in total?"
 msgstr "저장된 카드 1장, 총 {chargeAmountLabel}을(를) 결제할까요?"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:899
-#: src/components/organisms/PkRSVPSection.re.mjs:975
+#: src/components/organisms/PkRSVPSection.re.mjs:901
+#: src/components/organisms/PkRSVPSection.re.mjs:977
 msgid "Charge all payments"
 msgstr "모든 결제 청구"
 
@@ -623,11 +623,11 @@ msgstr "모든 결제 청구"
 msgid "Charge failed"
 msgstr "결제 실패"
 
-#: src/components/organisms/RsvpOptions.re.mjs:295
+#: src/components/organisms/RsvpOptions.re.mjs:297
 msgid "Charge payment"
 msgstr "결제 청구"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:813
+#: src/components/organisms/PkRSVPSection.re.mjs:815
 msgid "Charging…"
 msgstr "결제 중…"
 
@@ -644,7 +644,7 @@ msgstr "참가 신청 · {0}"
 msgid "Clear"
 msgstr "지우기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1377
+#: src/components/organisms/PkRSVPSection.re.mjs:1379
 msgid "Clear preview"
 msgstr "미리보기 지우기"
 
@@ -652,7 +652,7 @@ msgstr "미리보기 지우기"
 msgid "Click to edit"
 msgstr "클릭하여 편집"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:109
+#: src/components/organisms/DuprJoinGate.re.mjs:132
 msgid "Close"
 msgstr "닫기"
 
@@ -738,7 +738,7 @@ msgstr "결제를 확인하세요"
 msgid "Confirmed"
 msgstr "확인됨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1175
+#: src/components/organisms/PkRSVPSection.re.mjs:1177
 msgid "Confirmed · {0}"
 msgstr "확인됨 · {0}"
 
@@ -773,7 +773,7 @@ msgid "Couldn't reach DUPR. Please try again in a moment."
 msgstr "DUPR에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
 #: src/components/molecules/EventBookings.re.mjs:102
-#: src/components/organisms/PkRSVPSection.re.mjs:1484
+#: src/components/organisms/PkRSVPSection.re.mjs:1486
 #: src/components/molecules/PlayIntentRow.re.mjs:432
 #: src/components/organisms/PkEventsAvailabilityDay.re.mjs:187
 msgid "Court"
@@ -816,7 +816,7 @@ msgstr "코트:"
 msgid "Create event"
 msgstr "이벤트 만들기"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:557
+#: src/components/organisms/DuprConnectCard.re.mjs:479
 msgid "Create one at mydupr.com or in the DUPR app"
 msgstr "mydupr.com 또는 DUPR 앱에서 계정을 만드세요"
 
@@ -838,7 +838,7 @@ msgstr "초대 거절"
 msgid "declined"
 msgstr "거절함"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1535
+#: src/components/organisms/PkRSVPSection.re.mjs:1537
 msgid "Declined · {0}"
 msgstr "거절함 · {0}"
 
@@ -856,11 +856,11 @@ msgstr "경기 삭제"
 msgid "Delete this match?"
 msgstr "이 경기를 삭제하시겠습니까?"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:526
+#: src/components/organisms/DuprConnectCard.re.mjs:445
 msgid "Disconnect DUPR"
 msgstr "DUPR 연결 해제"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:577
+#: src/components/organisms/DuprConnectCard.re.mjs:609
 msgid "Disconnect DUPR?"
 msgstr "DUPR 연결을 해제할까요?"
 
@@ -876,7 +876,7 @@ msgstr "표시 이름"
 msgid "Display name is required"
 msgstr "표시 이름이 필요합니다"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:554
+#: src/components/organisms/DuprConnectCard.re.mjs:476
 msgid "Don't have a DUPR account?"
 msgstr "DUPR 계정이 없으신가요?"
 
@@ -892,9 +892,9 @@ msgstr "편집 완료"
 msgid "doubles"
 msgstr "복식"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1062
-#: src/components/organisms/PkRSVPSection.re.mjs:1079
-#: src/components/organisms/DuprConnectCard.re.mjs:505
+#: src/components/organisms/PkRSVPSection.re.mjs:1064
+#: src/components/organisms/PkRSVPSection.re.mjs:1081
+#: src/components/organisms/DuprConnectCard.re.mjs:585
 msgid "DUPR"
 msgstr "DUPR"
 
@@ -902,8 +902,8 @@ msgstr "DUPR"
 msgid "DUPR couldn't complete the sign-in."
 msgstr "DUPR 로그인을 완료하지 못했습니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:197
-#: src/components/organisms/PkRSVPSection.re.mjs:308
+#: src/components/organisms/RsvpOptions.re.mjs:199
+#: src/components/organisms/PkRSVPSection.re.mjs:310
 msgid ""
 "DUPR couldn't confirm this player just now, so they can't join a DUPR event "
 "yet."
@@ -911,7 +911,7 @@ msgstr ""
 "DUPR에서 지금 이 플레이어를 확인하지 못해 아직 DUPR 이벤트에 참여할 수 없습니"
 "다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:81
+#: src/components/organisms/DuprJoinGate.re.mjs:83
 msgid ""
 "DUPR didn't confirm your account just now. Try again in a moment, or "
 "reconnect DUPR in your settings."
@@ -919,11 +919,11 @@ msgstr ""
 "DUPR에서 지금 계정을 확인하지 못했습니다. 잠시 후 다시 시도하거나 설정에서 "
 "DUPR을 다시 연결하세요."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:101
+#: src/components/organisms/DuprJoinGate.re.mjs:124
 msgid "DUPR has restricted your account"
 msgstr "DUPR에서 계정을 제한했습니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:104
+#: src/components/organisms/DuprJoinGate.re.mjs:127
 msgid ""
 "DUPR has restricted your account from rated play, so you can't join DUPR "
 "events. Contact DUPR support for help."
@@ -931,7 +931,7 @@ msgstr ""
 "DUPR에서 레이팅 경기 참여를 제한했기 때문에 DUPR 이벤트에 참여할 수 없습니"
 "다. 도움이 필요하면 DUPR 고객지원에 문의하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:369
+#: src/components/organisms/DuprConnectCard.re.mjs:380
 msgid ""
 "DUPR hasn't confirmed this account in the last day. It's checked again when "
 "you join a DUPR event."
@@ -939,7 +939,7 @@ msgstr ""
 "DUPR에서 지난 하루 동안 이 계정을 확인하지 않았습니다. DUPR 이벤트에 참여할 "
 "때 다시 확인합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:392
+#: src/components/organisms/DuprConnectCard.re.mjs:403
 msgid "DUPR ID"
 msgstr "DUPR ID"
 
@@ -948,11 +948,11 @@ msgid "DUPR level key"
 msgstr "DUPR 레벨 범례"
 
 #: src/components/organisms/DuprConnectCard.re.mjs:176
-#: src/components/organisms/DuprConnectCard.re.mjs:569
+#: src/components/organisms/DuprConnectCard.re.mjs:491
 msgid "DUPR linking isn't available right now."
 msgstr "지금은 DUPR 연결을 사용할 수 없습니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:465
+#: src/components/organisms/DuprConnectCard.re.mjs:545
 msgid "DUPR login"
 msgstr "DUPR 로그인"
 
@@ -964,22 +964,22 @@ msgstr ""
 "계정을 연결하려면 먼저 DUPR에서 계정 설정을 완료해야 합니다. DUPR 패널의 단계"
 "를 따른 후 다시 로그인하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:363
+#: src/components/organisms/DuprConnectCard.re.mjs:374
 msgid ""
 "DUPR restricts this account from rated play, so it can't join DUPR events."
 msgstr ""
 "DUPR에서 이 계정의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습니"
 "다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:195
-#: src/components/organisms/PkRSVPSection.re.mjs:306
+#: src/components/organisms/RsvpOptions.re.mjs:197
+#: src/components/organisms/PkRSVPSection.re.mjs:308
 msgid ""
 "DUPR restricts this player from rated play, so they can't join a DUPR event."
 msgstr ""
 "DUPR에서 이 플레이어의 레이팅 경기 참여를 제한해 DUPR 이벤트에 참여할 수 없습"
 "니다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:87
+#: src/components/organisms/DuprJoinGate.re.mjs:89
 msgid "DUPR settings"
 msgstr "DUPR 설정"
 
@@ -988,7 +988,7 @@ msgstr "DUPR 설정"
 msgid "Edit"
 msgstr "편집"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:912
+#: src/components/organisms/PkRSVPSection.re.mjs:914
 msgid "Edit capacity"
 msgstr "정원 수정"
 
@@ -1052,12 +1052,12 @@ msgstr "경기 점수 입력"
 msgid "Equal scores — this will be recorded as a draw"
 msgstr "동점 — 무승부로 기록됩니다"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Evaluating pending requests…"
 msgstr "대기 중인 요청 평가 중…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:586
-#: src/components/organisms/PkRSVPSection.re.mjs:680
+#: src/components/organisms/PkRSVPSection.re.mjs:588
+#: src/components/organisms/PkRSVPSection.re.mjs:682
 msgid "even"
 msgstr "균등"
 
@@ -1309,7 +1309,7 @@ msgstr "유지"
 msgid "Keep {0} pending"
 msgstr "{0} 대기 상태로 유지"
 
-#: src/components/organisms/RsvpOptions.re.mjs:398
+#: src/components/organisms/RsvpOptions.re.mjs:400
 msgid "Keep payment"
 msgstr "결제 유지"
 
@@ -1321,7 +1321,7 @@ msgstr "커뮤니티에 도움이 되도록 플레이어 프로필을 정확하�
 msgid "Last Round"
 msgstr "지난 라운드"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:346
+#: src/components/organisms/DuprConnectCard.re.mjs:351
 msgid "Last synced"
 msgstr "마지막 동기화"
 
@@ -1356,8 +1356,8 @@ msgstr "간략히"
 msgid "Level"
 msgstr "레벨"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:766
-#: src/components/organisms/PkRSVPSection.re.mjs:787
+#: src/components/organisms/PkRSVPSection.re.mjs:768
+#: src/components/organisms/PkRSVPSection.re.mjs:789
 msgid "LEVEL RESTRICTION"
 msgstr "레벨 제한"
 
@@ -1369,7 +1369,7 @@ msgstr "레벨: {levelNames}"
 msgid "Link PlayByPoint"
 msgstr "PlayByPoint 연결"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:406
+#: src/components/organisms/DuprConnectCard.re.mjs:417
 msgid ""
 "Link your DUPR account to use your verified DUPR rating here. While it's "
 "linked, it replaces your self-rating."
@@ -1382,19 +1382,19 @@ msgid ""
 "Link your Picklr account to have pkuru accept a spot for you when one opens."
 msgstr "Picklr 계정을 연결하면 자리가 났을 때 pkuru가 대신 수락합니다."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:307
+#: src/components/organisms/DuprConnectCard.re.mjs:311
 msgid "Linked"
 msgstr "연결됨"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:312
+#: src/components/organisms/DuprConnectCard.re.mjs:317
 msgid "Linking"
 msgstr "연결 중"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:435
+#: src/components/organisms/DuprConnectCard.re.mjs:515
 msgid "Linking your account…"
 msgstr "계정 연결 중…"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:460
+#: src/components/organisms/DuprConnectCard.re.mjs:540
 msgid "Loading DUPR…"
 msgstr "DUPR 불러오는 중…"
 
@@ -1410,8 +1410,8 @@ msgstr "로딩 중..."
 msgid "Location"
 msgstr "장소"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:450
-#: src/components/organisms/DuprConnectCard.re.mjs:540
+#: src/components/organisms/DuprConnectCard.re.mjs:462
+#: src/components/organisms/DuprConnectCard.re.mjs:530
 msgid "Log in with DUPR"
 msgstr "DUPR으로 로그인"
 
@@ -1436,11 +1436,11 @@ msgstr "가능 표시"
 msgid "Matches will be submitted to DUPR."
 msgstr "경기 결과가 DUPR에 제출됩니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:920
+#: src/components/organisms/PkRSVPSection.re.mjs:922
 msgid "Max players"
 msgstr "최대 인원"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1071
+#: src/components/organisms/PkRSVPSection.re.mjs:1073
 msgid "MEDIAN"
 msgstr "중간값"
 
@@ -1473,7 +1473,7 @@ msgstr "이벤트 {count}개를 통합"
 msgid "Merged into another event"
 msgstr "다른 이벤트에 통합됨"
 
-#: src/components/organisms/RsvpOptions.re.mjs:443
+#: src/components/organisms/RsvpOptions.re.mjs:445
 msgid "Message"
 msgstr "메시지"
 
@@ -1485,7 +1485,7 @@ msgstr "이 이벤트의 모든 참가자에게 메시지 보내기"
 msgid "Message everyone in this event…"
 msgstr "이 이벤트의 모든 참가자에게 메시지 보내기…"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:593
+#: src/components/organisms/PkRSVPSection.re.mjs:595
 msgid "mixed"
 msgstr "혼합"
 
@@ -1509,8 +1509,8 @@ msgstr "더 보기 →"
 msgid "Morning"
 msgstr "오전"
 
-#: src/components/organisms/RsvpOptions.re.mjs:252
-#: src/components/organisms/RsvpOptions.re.mjs:471
+#: src/components/organisms/RsvpOptions.re.mjs:254
+#: src/components/organisms/RsvpOptions.re.mjs:473
 msgid "Move to Pending List"
 msgstr "대기 목록으로 이동"
 
@@ -1534,7 +1534,7 @@ msgstr "현재 선택한 전체 시간대에 이용 가능한 코트가 없습�
 msgid "No courts available"
 msgstr "사용 가능한 코트 없음"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:930
+#: src/components/organisms/PkRSVPSection.re.mjs:932
 #: src/components/organisms/ClubEventsMerge.re.mjs:398
 msgid "No limit"
 msgstr "제한 없음"
@@ -1564,7 +1564,7 @@ msgstr "플레이어를 찾을 수 없습니다"
 msgid "No restriction on skill level. Open to all players."
 msgstr "실력 제한 없음. 모든 플레이어 환영."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:837
+#: src/components/organisms/PkRSVPSection.re.mjs:839
 msgid "No saved cards are waiting to be charged."
 msgstr "결제 대기 중인 저장된 카드가 없습니다."
 
@@ -1576,13 +1576,13 @@ msgstr "점수 없음"
 msgid "Not available"
 msgstr "사용 불가"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:315
-#: src/components/organisms/DuprConnectCard.re.mjs:319
+#: src/components/organisms/DuprConnectCard.re.mjs:320
+#: src/components/organisms/DuprConnectCard.re.mjs:324
 msgid "Not linked"
 msgstr "연결 안 됨"
 
 #: src/components/organisms/ProfileModal.re.mjs:601
-#: src/components/organisms/DuprJoinGate.re.mjs:37
+#: src/components/organisms/DuprJoinGate.re.mjs:39
 #: src/components/organisms/StripePaymentEmbed.re.mjs:371
 msgid "Not now"
 msgstr "나중에"
@@ -1626,7 +1626,7 @@ msgid ""
 msgstr ""
 "취소되었거나 이미 통합된 이벤트가 있습니다. 새로고침 후 다시 시도하세요."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:125
+#: src/components/organisms/DuprJoinGate.re.mjs:148
 msgid ""
 "Only DUPR+ members can join this event. Get DUPR+ in the DUPR app, then try "
 "again."
@@ -1685,7 +1685,7 @@ msgstr "이 시간대의 다른 장소"
 msgid "Other times at {venue}"
 msgstr "{venue}의 다른 시간대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:881
+#: src/components/organisms/PkRSVPSection.re.mjs:883
 msgid "Participants"
 msgstr "참가자"
 
@@ -1717,7 +1717,7 @@ msgstr "자리 확정을 위해 결제가 필요합니다"
 msgid "Pending"
 msgstr "대기 중"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1312
+#: src/components/organisms/PkRSVPSection.re.mjs:1314
 msgid "Pending · {0}"
 msgstr "대기 중 · {0}"
 
@@ -1741,7 +1741,7 @@ msgstr "pkuru"
 msgid "pkuru accepted a spot for you on Picklr."
 msgstr "pkuru가 Picklr에서 자리를 수락했습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Placing on the waitlist…"
 msgstr "대기자 명단에 등록 중…"
 
@@ -1776,11 +1776,11 @@ msgstr "플레이오프 드래프트"
 msgid "Presented by"
 msgstr "제공"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Preview Smart RSVP"
 msgstr "스마트 RSVP 미리보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1353
+#: src/components/organisms/PkRSVPSection.re.mjs:1355
 msgid "Previewing…"
 msgstr "미리보는 중…"
 
@@ -1824,6 +1824,18 @@ msgstr "레이팅"
 msgid "Rebalance match"
 msgstr "경기 재조정"
 
+#: src/components/organisms/DuprConnectCard.re.mjs:432
+msgid "Reconnect DUPR"
+msgstr "DUPR 다시 연결"
+
+#: src/components/organisms/DuprConnectCard.re.mjs:308
+msgid "Reconnect needed"
+msgstr "다시 연결 필요"
+
+#: src/components/organisms/DuprJoinGate.re.mjs:103
+msgid "Reconnect your DUPR account"
+msgstr "DUPR 계정을 다시 연결하세요"
+
 #: src/components/atoms/EventTag.re.mjs:119
 msgid "Recreational"
 msgstr "레크리에이션"
@@ -1847,15 +1859,15 @@ msgstr "이벤트 세부 정보 새로 고침"
 msgid "Refreshing…"
 msgstr "새로 고침 중…"
 
-#: src/components/organisms/RsvpOptions.re.mjs:380
+#: src/components/organisms/RsvpOptions.re.mjs:382
 msgid "Refund {name}?"
 msgstr "{name}님을 환불할까요?"
 
-#: src/components/organisms/RsvpOptions.re.mjs:405
+#: src/components/organisms/RsvpOptions.re.mjs:407
 msgid "Refund and remove"
 msgstr "환불 후 제외"
 
-#: src/components/organisms/RsvpOptions.re.mjs:316
+#: src/components/organisms/RsvpOptions.re.mjs:318
 msgid "Refund payment"
 msgstr "결제 환불"
 
@@ -1874,11 +1886,11 @@ msgstr "제거"
 msgid "Remove all"
 msgstr "모두 삭제"
 
-#: src/components/organisms/RsvpOptions.re.mjs:343
+#: src/components/organisms/RsvpOptions.re.mjs:345
 msgid "Remove from event"
 msgstr "이벤트에서 제거"
 
-#: src/components/organisms/RsvpOptions.re.mjs:460
+#: src/components/organisms/RsvpOptions.re.mjs:462
 msgid "Remove this RSVP"
 msgstr "이 RSVP 제거"
 
@@ -1886,11 +1898,11 @@ msgstr "이 RSVP 제거"
 msgid "Repeat"
 msgstr "반복"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:770
+#: src/components/organisms/PkRSVPSection.re.mjs:772
 msgid "Required: DUPR {minDuprStr}+"
 msgstr "필수: DUPR {minDuprStr}+"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:791
+#: src/components/organisms/PkRSVPSection.re.mjs:793
 msgid "Requires DUPR {minDuprStr}+ to join"
 msgstr "참가하려면 DUPR {minDuprStr}+ 필요"
 
@@ -1898,7 +1910,7 @@ msgstr "참가하려면 DUPR {minDuprStr}+ 필요"
 msgid "Reserve"
 msgstr "예약"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:60
+#: src/components/organisms/DuprJoinGate.re.mjs:62
 msgid ""
 "Results from this event are sent to DUPR, so only players with a linked DUPR "
 "account can join. Link yours below, then you're in."
@@ -1910,11 +1922,11 @@ msgstr ""
 msgid "Results will be submitted to competitive ratings."
 msgstr "결과가 경쟁 레이팅에 제출됩니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:282
+#: src/components/organisms/RsvpOptions.re.mjs:284
 msgid "Retry charge"
 msgstr "결제 재시도"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1328
+#: src/components/organisms/PkRSVPSection.re.mjs:1330
 msgid "Review {0} pending requests with swipe cards"
 msgstr "스와이프 카드로 대기 중인 요청 {0}건 검토"
 
@@ -1939,7 +1951,7 @@ msgstr "라운드 로빈 대진"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1345
+#: src/components/organisms/PkRSVPSection.re.mjs:1347
 msgid "Run Smart RSVP now"
 msgstr "지금 스마트 RSVP 실행"
 
@@ -1965,7 +1977,7 @@ msgstr "자리를 확보하려면 카드를 저장하세요"
 msgid "Save a different card"
 msgstr "다른 카드 저장"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:913
+#: src/components/organisms/PkRSVPSection.re.mjs:915
 msgid "Save capacity"
 msgstr "정원 저장"
 
@@ -2073,7 +2085,7 @@ msgstr "위치 상세 정보 보기"
 msgid "Sign in to answer this invitation."
 msgstr "이 초대에 응답하려면 로그인하세요."
 
-#: src/components/organisms/DuprConnectCard.re.mjs:453
+#: src/components/organisms/DuprConnectCard.re.mjs:533
 msgid ""
 "Sign in to DUPR to link your account. We store your DUPR ID and ratings — "
 "never your DUPR password."
@@ -2101,18 +2113,18 @@ msgstr "건너뛰기"
 msgid "Skip {0}"
 msgstr "{0} 건너뛰기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:741
+#: src/components/organisms/PkRSVPSection.re.mjs:743
 msgid "SMART RSVP"
 msgstr "스마트 RSVP"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1375
+#: src/components/organisms/PkRSVPSection.re.mjs:1377
 msgid ""
 "Smart RSVP would admit {0} of {1} pending requests: they are marked below."
 msgstr ""
 "스마트 RSVP가 대기 중인 요청 {1}건 중 {0}건을 수락합니다. 아래에 표시되어 있"
 "습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1362
+#: src/components/organisms/PkRSVPSection.re.mjs:1364
 msgid "Smart Waitlist"
 msgstr "스마트 대기자 명단"
 
@@ -2135,7 +2147,7 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "SORTED BY START TIME"
 msgstr "시작 시간 순 정렬"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1132
+#: src/components/organisms/PkRSVPSection.re.mjs:1134
 msgid "SPREAD"
 msgstr "분산"
 
@@ -2163,7 +2175,7 @@ msgstr "왼쪽으로 스와이프하면 대기 유지 · 오른쪽으로 스와�
 msgid "Swipe left to skip · right to invite"
 msgstr "왼쪽으로 스와이프하여 건너뛰기 · 오른쪽으로 초대"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1326
+#: src/components/organisms/PkRSVPSection.re.mjs:1328
 msgid "Swipe review"
 msgstr "스와이프 검토"
 
@@ -2340,7 +2352,7 @@ msgstr "종목이 다른 이벤트가 있습니다."
 msgid "These events don't all belong to this club."
 msgstr "이 클럽에 속하지 않은 이벤트가 있습니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:745
+#: src/components/organisms/PkRSVPSection.re.mjs:747
 msgid ""
 "This event admits players by level rather than by the time of RSVP. Your "
 "request will be reviewed and you will be notified once a spot is confirmed."
@@ -2389,11 +2401,11 @@ msgstr "이 경기는 클럽의 플레이 대기열로 성사되었습니다."
 msgid "This invitation is no longer open."
 msgstr "이 초대는 더 이상 유효하지 않습니다."
 
-#: src/components/organisms/DuprJoinGate.re.mjs:57
+#: src/components/organisms/DuprJoinGate.re.mjs:59
 msgid "This is a DUPR event"
 msgstr "DUPR 이벤트입니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:122
+#: src/components/organisms/DuprJoinGate.re.mjs:145
 msgid "This is a DUPR+ event"
 msgstr "DUPR+ 이벤트입니다"
 
@@ -2426,9 +2438,17 @@ msgstr ""
 "이 주최자는 {refusedName} 카드를 받지 않습니다. 자리를 확보하려면 다른 카드"
 "를 저장하세요."
 
-#: src/components/organisms/RsvpOptions.re.mjs:367
+#: src/components/organisms/RsvpOptions.re.mjs:369
 msgid "This player"
 msgstr "이 참가자"
+
+#: src/components/organisms/RsvpOptions.re.mjs:195
+#: src/components/organisms/PkRSVPSection.re.mjs:306
+msgid ""
+"This player has to reconnect their DUPR account before they can join a DUPR "
+"event."
+msgstr ""
+"이 선수는 DUPR 이벤트에 참가하려면 먼저 DUPR 계정을 다시 연결해야 합니다."
 
 #: src/components/organisms/RsvpOptions.re.mjs:191
 #: src/components/organisms/PkRSVPSection.re.mjs:302
@@ -2450,7 +2470,7 @@ msgstr ""
 msgid "This session has already started."
 msgstr "이 세션은 이미 시작되었습니다."
 
-#: src/components/organisms/RsvpOptions.re.mjs:472
+#: src/components/organisms/RsvpOptions.re.mjs:474
 msgid ""
 "This user will be removed from the Going/Waitlist. Their position will be "
 "lost if you move them back in. Are you sure you want to restrict their RSVP?"
@@ -2484,16 +2504,16 @@ msgstr "오늘"
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1054
+#: src/components/organisms/PkRSVPSection.re.mjs:1056
 msgid "TOP 6 AVG"
 msgstr "상위6평균"
 
 #: src/components/organisms/PkEventRow.re.mjs:335
-#: src/components/organisms/PkRSVPSection.re.mjs:1017
+#: src/components/organisms/PkRSVPSection.re.mjs:1019
 msgid "Top court DUPR"
 msgstr "최고 코트 DUPR"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:44
+#: src/components/organisms/DuprJoinGate.re.mjs:46
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -2562,11 +2582,11 @@ msgstr "이벤트 보기"
 msgid "View Full Draws"
 msgstr "전체 대진 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View less"
 msgstr "간략히 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:437
+#: src/components/organisms/RsvpOptions.re.mjs:439
 msgid "View message thread"
 msgstr "메시지 스레드 보기"
 
@@ -2574,11 +2594,11 @@ msgstr "메시지 스레드 보기"
 msgid "View message thread with {name}"
 msgstr "{name}님과의 메시지 스레드 보기"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1028
+#: src/components/organisms/PkRSVPSection.re.mjs:1030
 msgid "View more"
 msgstr "더 보기"
 
-#: src/components/organisms/RsvpOptions.re.mjs:430
+#: src/components/organisms/RsvpOptions.re.mjs:432
 #: src/components/organisms/EventInvites.re.mjs:592
 msgid "View Profile"
 msgstr "프로필 보기"
@@ -2597,7 +2617,7 @@ msgstr "참가 승인 대기 중"
 msgid "Waiting for the player to authenticate the payment"
 msgstr "참가자의 결제 인증을 기다리는 중"
 
-#: src/components/organisms/RsvpOptions.re.mjs:313
+#: src/components/organisms/RsvpOptions.re.mjs:315
 msgid "Waiting for the player to authenticate the payment (3-D Secure)"
 msgstr "참가자의 결제 인증(3-D Secure)을 기다리는 중"
 
@@ -2609,7 +2629,7 @@ msgstr "은행 응답 대기 중…"
 msgid "Waitlist"
 msgstr "대기자 명단"
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1244
+#: src/components/organisms/PkRSVPSection.re.mjs:1246
 msgid "Waitlist · {0}"
 msgstr "대기자 명단 · {0}"
 
@@ -2625,7 +2645,7 @@ msgstr "관리자에 의해 이벤트에 추가되었습니다"
 msgid "was invited to the event"
 msgstr "이벤트에 초대되었습니다"
 
-#: src/components/organisms/DuprJoinGate.re.mjs:78
+#: src/components/organisms/DuprJoinGate.re.mjs:80
 msgid "We couldn't confirm your DUPR account"
 msgstr "DUPR 계정을 확인할 수 없습니다"
 
@@ -2687,7 +2707,7 @@ msgstr "여자"
 msgid "Women's doubles."
 msgstr "여자 복식."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:1420
+#: src/components/organisms/PkRSVPSection.re.mjs:1422
 msgid "Would be admitted"
 msgstr "수락 예정"
 
@@ -2747,7 +2767,23 @@ msgstr "카드사에서 이 결제의 확인을 요구합니다"
 msgid "Your card was declined"
 msgstr "카드가 거절되었습니다"
 
-#: src/components/organisms/DuprConnectCard.re.mjs:578
+#: src/components/organisms/DuprJoinGate.re.mjs:106
+msgid ""
+"Your DUPR connection has expired, so we can't confirm your account with "
+"DUPR. Reconnect it below, then you're in."
+msgstr ""
+"DUPR 연결이 만료되어 DUPR에서 계정을 확인할 수 없습니다. 아래에서 다시 연결하"
+"면 바로 참가할 수 있습니다."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:367
+msgid ""
+"Your DUPR connection has expired. Reconnect it to keep joining DUPR events "
+"and DUPR matches."
+msgstr ""
+"DUPR 연결이 만료되었습니다. DUPR 이벤트와 DUPR 경기에 계속 참가하려면 다시 연"
+"결하세요."
+
+#: src/components/organisms/DuprConnectCard.re.mjs:610
 msgid ""
 "Your DUPR rating will stop being used here and your self-rating picker comes "
 "back."
@@ -2763,7 +2799,7 @@ msgstr "자동 참가를 켜기 전에 PlayByPoint 계정을 확인해야 합니
 msgid "Your PlayByPoint account needs to be linked again first."
 msgstr "먼저 PlayByPoint 계정을 다시 연결해야 합니다."
 
-#: src/components/organisms/PkRSVPSection.re.mjs:774
+#: src/components/organisms/PkRSVPSection.re.mjs:776
 msgid ""
 "Your rating {viewerOrdinal2Str} ~ {viewerMuStr} (DUPR {viewerDuprLo} ~ "
 "{viewerDuprHi}) is below the minimum. You will be placed in the pending list."

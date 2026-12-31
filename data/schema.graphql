@@ -609,6 +609,18 @@ type DuprLink {
   doublesReliable: Boolean!
   duprId: String!
 
+  """
+  Whether the viewer has to connect DUPR again. DUPR's answer about a player
+   is asked for with the player's own token, and the daily renewal drops a
+   token pair DUPR has refused while keeping the link and its ratings. A link
+   without a token still shows a rating, but DUPR can no longer be asked, so
+   once its last answer is a day old no DUPR event or DUPR queue takes the
+   player (`DUPR_RECONNECT_REQUIRED`) until they connect again.
+  
+   Answered only for the viewer's own link; false for anyone else's.
+  """
+  needsReconnect: Boolean!
+
   """Singles rating, absent when DUPR has not rated this player in singles."""
   singles: Float
   singlesReliability: Float
@@ -1821,7 +1833,8 @@ type Mutation {
    with both genders, or Mixed with three of one), PARTY_TOO_LARGE,
    INVALID_PARTNER, PARTNER_IS_SELF, PARTNER_DUPLICATE, PARTNER_NOT_A_MEMBER,
    ALREADY_QUEUED, PARTNER_ALREADY_QUEUED, and with `dupr`: DUPR_LINK_REQUIRED,
-   DUPR_UNVERIFIED, DUPR_RESTRICTED, PARTNER_DUPR_REQUIRED; INVALID_WINDOW (a
+   DUPR_UNVERIFIED, DUPR_RECONNECT_REQUIRED, DUPR_NO_RATING, DUPR_RESTRICTED,
+   PARTNER_DUPR_REQUIRED; INVALID_WINDOW (a
    day that is not one of the queue's, or hours that are not hours) and
    TIME_REQUIRED (`days` given, and the viewer has no availability ahead on the
    queue's days).

@@ -156,6 +156,13 @@ v1 = [
                 "kind": "ScalarField",
                 "name": "access",
                 "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "needsReconnect",
+                "storageKey": null
               }
             ],
             "storageKey": null
@@ -203,12 +210,12 @@ return {
     "selections": (v1/*: any*/)
   },
   "params": {
-    "cacheID": "bc774502da29d99110caf498163091a0",
+    "cacheID": "ef679187bf0eb78a201539743c7a82e7",
     "id": null,
     "metadata": {},
     "name": "DuprConnectCardConnectMutation",
     "operationKind": "mutation",
-    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
+    "text": "mutation DuprConnectCardConnectMutation(\n  $input: ConnectDuprInput!\n) {\n  connectDupr(input: $input) {\n    viewer {\n      id\n      dupr {\n        duprId\n        doubles\n        singles\n        doublesReliable\n        singlesReliable\n        syncedAt\n        access\n        needsReconnect\n      }\n    }\n    errors {\n      message\n    }\n  }\n}\n"
   }
 };
 })());
